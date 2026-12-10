@@ -1,0 +1,7 @@
+# Updated open problems — sharp-pattern frontier
+
+1. **Unrestricted D(6).** Now 6 <= D(6) <= 33, with the clique-collision prefix PQQQ exactly optimal at deficit 6. The deficit-seven fixed-pattern checker is implemented and cross-checked. All broad incidence enumerations and the five-vertex DP are incomplete. Investigate remaining 15 words (homogeneous words trivially obstructed) and seek analytic reductions before attempting a certified exhaustive search.
+2. **Analytic exact D(5).** Same-algorithm exhaustive computation reproduced byte-for-byte; T27 handles PQQ; homogeneous words are immediate. Other mixed words still need an analytic classification or a formally verified computational certificate.
+3. **Sharp coefficient.** Conjecture D(r)=binom(r-2,2) still open in unrestricted model; exact and rigid for prefix P Q^(r-3). New liminf >=1/2, limsup <=17/8. Seek analogous classifications for other words or a general witness-selection invariant.
+4. **Alternation and representation.** T25 three side changes incl. terminal, T20 two; T28 gives exact restricted optimum, not all three-change patterns. Determine full cost/width/alternation tradeoff, including efficient representations and charged vocabulary.
+5. **Broader programme.** Nonmonotone predicates, proof extraction, Paper 03 projection equality, other interfaces, formal verification and literature novelty remain open. N224 remains separate and untouched.
