@@ -1,0 +1,28 @@
+ID	Claim	Status	Conditions / dependencies
+T1	Exchange-interpolation cost equivalence kappa+1 <= B* <= 2kappa+2	Proof draft	Directional monotone oriented circuits; representation cost only
+T2	Fixed-alphabet success iff eventual fixed point empty	Proof draft	Finite alphabet and interface; exact local entailment
+T3	Full coordinate projections imply width > d	Proof draft	Even arbitrary messages
+T4	Charged definition barrier D+B >= kappa+1	Proof draft	Shared monotone Boolean definition DAG; graph of definitions
+T5	min(A,D)<=W<=A; first informative width min(A,D)	Proof draft	General clique-colouring; equality of W if A<=D
+T6	Global Q-sound predicate excluding minimal clique includes all its edges	Proof draft	Even nonmonotone predicate
+T7	First P-message prefix clique-cover obstruction	Proof draft	Directional monotone; global Q soundness before first P non-tautology
+T8	Spectral U(d) and greedy L(d) estimates	Proof draft	L bound k<=M/8, d<=M²/(32k)
+T9	Tight leading log B_d*, R_d* near minimum width	Proof draft	Paper 03 regime; A<=d<=M²/(32k)
+T10	Exact prefix cover number gamma_d*	Proof draft	d>=A; not full transcript optimum
+T11	W2=m; support union lower bound W_r>=ceil(m/(r-1))	Proof draft	Terminal zero convention
+T12	W3=m	Proof draft	4<=k<=M-1
+T13	Universal W4<=m-1; rcrit=4 for clique-colouring	Proof draft	Monotone separator; T12 for exact threshold
+T14	W4=m-1	Proof draft; priority audit	6<=k<=M-2; four compressed forms, mixed cases detailed
+T15	One-sided thresholds floor(k/2)+2 and M-k+3	Proof draft	4<=k<=M-1; message count, not circuit cost
+T16	Covering design upper bound	Proof draft	k<=l<=M
+T17	Private-leaf selection from t sets each >9t² edges	Proof draft	Star/matching argument
+T18	W_r>=m-9(r-1)^2	Proof draft	k>=2(r-1)+1 and M-k>=r-1; directional monotonicity
+T19	Universal deficit h at <=2^(2h-1)+2 messages	Proof draft	m>=3h-1; monotone separator
+C1	Omega(log r)<=D(r)<=O(r²)	Derived draft	T18,T19; limit over min(k,M-k) tending to infinity
+C2	Paper 03 split-interface lower bounds	Conditional transfer	Original manuscript projection inclusions; no assumption of equality
+E1	Pudlak monotone real-circuit lower bound	Inherited external theorem	Paper 03 section 2; cited there; not reproved
+E2	Semantic CP and B&B interpolation	Inherited external theorems	Paper 03; not newly extracted into restricted transcripts
+X1	General W=min(A,D) when D<A	Withdrawn / unresolved	Balanced partition does not give full upper-bound construction
+X2	Exact W5, optimal deficit growth	Open	See OPEN_PROBLEMS.md
+X3	Nonmonotone bounded deficit, general proof-system transfer	Open	No proof
+X4	Independent verification and novelty	Open	No formal certification or comprehensive literature assessment

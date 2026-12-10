@@ -1,0 +1,7 @@
+claim	status	scope	evidence
+V1 under min-support (closure, free reuse) cost no lemma has positive value	proved; 400 random checks max value 0	any closure operator	N182_RESEARCH_NOTE.md; results.json
+V2 redundant lemma schemas (instances already base instances with same points) never lower levels; value <= 0	proved; L2 levels never lower on 18 queries	goal-directed instantiation	results.json
+V2 search-cost value tracks reach not difficulty: trivial f(x/2)=f(x)/2 most valuable (32916)	measured	Cauchy, 18 chosen queries, one scheme	results.json
+V3 lemma interactions of both signs (22 negative, 6 positive of 28), no modular law; not submodular	measured	same	results.json
+V4 schematic lemma amortises (L5: 2537 vs 32427 at n=8) while ground lemma saves <= 221	measured	query family f(5a)=5f(a)	results.json
+no novelty claim; elementary V1; cut-introduction established	limitation	N182	N182_RESEARCH_NOTE.md

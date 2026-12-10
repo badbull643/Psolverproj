@@ -1,0 +1,268 @@
+{
+ "V1_closure_cost_no_lemma_gain": {
+  "cases": 400,
+  "value_le_0": 400,
+  "max_value": 0
+ },
+ "baseline_costs": {
+  "2": 4,
+  "3": 29,
+  "4": 29,
+  "5": 225,
+  "6": 225,
+  "7": 225,
+  "8": 225,
+  "10": 2161,
+  "12": 2161,
+  "15": 2161,
+  "16": 2161,
+  "20": 25265,
+  "1/2": 4,
+  "5/2": 225,
+  "3/4": 29,
+  "-1": 29,
+  "-3": 225,
+  "-5": 225
+ },
+ "baseline_total": 35608,
+ "V2_single_lemma_values": {
+  "-1": {
+   "value": 1943,
+   "proof_cost": 29,
+   "with_lemma_total": 33636,
+   "queries_improved": 7,
+   "queries_worse": 11
+  },
+  "2": {
+   "value": -660,
+   "proof_cost": 4,
+   "with_lemma_total": 36264,
+   "queries_improved": 0,
+   "queries_worse": 18
+  },
+  "3": {
+   "value": 30731,
+   "proof_cost": 29,
+   "with_lemma_total": 4848,
+   "queries_improved": 12,
+   "queries_worse": 6
+  },
+  "4": {
+   "value": 32077,
+   "proof_cost": 29,
+   "with_lemma_total": 3502,
+   "queries_improved": 13,
+   "queries_worse": 5
+  },
+  "5": {
+   "value": 32563,
+   "proof_cost": 225,
+   "with_lemma_total": 2820,
+   "queries_improved": 13,
+   "queries_worse": 5
+  },
+  "1/2": {
+   "value": 32916,
+   "proof_cost": 4,
+   "with_lemma_total": 2688,
+   "queries_improved": 13,
+   "queries_worse": 5
+  },
+  "6": {
+   "value": 32563,
+   "proof_cost": 225,
+   "with_lemma_total": 2820,
+   "queries_improved": 13,
+   "queries_worse": 5
+  },
+  "10": {
+   "value": 29579,
+   "proof_cost": 2161,
+   "with_lemma_total": 3868,
+   "queries_improved": 11,
+   "queries_worse": 7
+  }
+ },
+ "V2_L2_levels_never_lower": true,
+ "V3_pair_values": {
+  "-1,2": {
+   "value": 1274,
+   "interaction": -9
+  },
+  "-1,3": {
+   "value": 27723,
+   "interaction": -4951
+  },
+  "-1,4": {
+   "value": 30249,
+   "interaction": -3771
+  },
+  "-1,5": {
+   "value": 29891,
+   "interaction": -4615
+  },
+  "-1,1/2": {
+   "value": 30175,
+   "interaction": -4684
+  },
+  "-1,6": {
+   "value": 29416,
+   "interaction": -5090
+  },
+  "-1,10": {
+   "value": 27381,
+   "interaction": -4141
+  },
+  "2,3": {
+   "value": 30436,
+   "interaction": 365
+  },
+  "2,4": {
+   "value": 31852,
+   "interaction": 435
+  },
+  "2,5": {
+   "value": 32370,
+   "interaction": 467
+  },
+  "2,1/2": {
+   "value": 32713,
+   "interaction": 457
+  },
+  "2,6": {
+   "value": 32370,
+   "interaction": 467
+  },
+  "2,10": {
+   "value": 29348,
+   "interaction": 429
+  },
+  "3,4": {
+   "value": 30759,
+   "interaction": -32049
+  },
+  "3,5": {
+   "value": 31998,
+   "interaction": -31296
+  },
+  "3,1/2": {
+   "value": 32120,
+   "interaction": -31527
+  },
+  "3,6": {
+   "value": 31899,
+   "interaction": -31395
+  },
+  "3,10": {
+   "value": 31987,
+   "interaction": -28323
+  },
+  "4,5": {
+   "value": 34022,
+   "interaction": -30618
+  },
+  "4,1/2": {
+   "value": 34144,
+   "interaction": -30849
+  },
+  "4,6": {
+   "value": 34022,
+   "interaction": -30618
+  },
+  "4,10": {
+   "value": 32185,
+   "interaction": -29471
+  },
+  "5,1/2": {
+   "value": 31447,
+   "interaction": -34032
+  },
+  "5,6": {
+   "value": 31525,
+   "interaction": -33601
+  },
+  "5,10": {
+   "value": 29082,
+   "interaction": -33060
+  },
+  "1/2,6": {
+   "value": 34146,
+   "interaction": -31333
+  },
+  "1/2,10": {
+   "value": 29303,
+   "interaction": -33192
+  },
+  "6,10": {
+   "value": 31890,
+   "interaction": -30252
+  }
+ },
+ "V3_interaction_summary": {
+  "pairs": 28,
+  "positive": 6,
+  "negative": 22,
+  "zero": 0
+ },
+ "V4_amortisation_L5": [
+  {
+   "n": 1,
+   "baseline": 225,
+   "schematic_total": 231,
+   "ground_total": 225
+  },
+  {
+   "n": 2,
+   "baseline": 2386,
+   "schematic_total": 293,
+   "ground_total": 2386
+  },
+  {
+   "n": 3,
+   "baseline": 2611,
+   "schematic_total": 299,
+   "ground_total": 2390
+  },
+  {
+   "n": 4,
+   "baseline": 4772,
+   "schematic_total": 1353,
+   "ground_total": 4551
+  },
+  {
+   "n": 5,
+   "baseline": 30037,
+   "schematic_total": 1415,
+   "ground_total": 29816
+  },
+  {
+   "n": 6,
+   "baseline": 30041,
+   "schematic_total": 1421,
+   "ground_total": 29820
+  },
+  {
+   "n": 7,
+   "baseline": 30266,
+   "schematic_total": 1483,
+   "ground_total": 30045
+  },
+  {
+   "n": 8,
+   "baseline": 32427,
+   "schematic_total": 2537,
+   "ground_total": 32206
+  }
+ ],
+ "V5_greedy_selection": [
+  {
+   "add": "1/2",
+   "total_value": 32916
+  },
+  {
+   "add": "6",
+   "total_value": 34146
+  }
+ ],
+ "seconds": 150.6
+}

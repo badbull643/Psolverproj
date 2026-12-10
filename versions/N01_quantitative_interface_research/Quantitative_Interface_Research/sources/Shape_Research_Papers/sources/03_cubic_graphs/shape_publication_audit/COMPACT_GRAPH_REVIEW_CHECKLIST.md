@@ -1,0 +1,12 @@
+# Targeted independent review checklist: compact explicit cubic stable-set proofs
+
+Read COMPACT_CUBIC_PROOF_HARDNESS.md first, then prior bridge if useful. Goal: try to invalidate the new result rather than verify a general P vs NP claim.
+
+1. Verify gate-to-CNF encoding (including count overflow, colour range, constants, private proxy equalities). Does every full side group saturation exactly encode a legal witness? Does one crossing edge per shared label suffice? Inspect separate label implications, not just conflicts when both witnesses are chosen.
+2. Exact deficit one: upper bound by pigeonhole when every group full, lower bound by choosing exactly one same-colour pair within the selected k-subset then deleting one crossing endpoint. No assumption that arbitrary incomplete group selection extends to a full witness.
+3. Cubic lift: unique maximum on odd path, degree-deficit fillers, all crossing labels and private witnesses survive. Size Θ(M² log M) per copy, counting edges as well as vertices; R copies share host labels. Verify the exponent algebra and growing interval.
+4. The auxiliary split IP uses common host bits only in labelled inequalities, not in the original natural graph IP. Verify REAL implication of every natural row, including edited incident edges; B&B replay needs real LP infeasibility, not mere Boolean implication. Hrubeš signs and binary semantic inference; Gläser–Pfetsch signs and general disjunctions. Published monotone REAL lower bound, not Boolean lower bound. Verify all assumptions in the cited source statements.
+5. Direct O(n)-line endpoint: port-deleted even-path matchings; combine pair bounds, triangle divide-and-round, filler bound, sum disjoint supports. Graph variables only. Check count is lines not bit length, and ordinary CP rules. Confirm edited endpoint proof substitution retains validity. No polynomial B&B endpoint claim.
+6. Falsity, finite hardness, polynomial endpoint are distinct. Do not claim connectivity, random graph results, arbitrary extended formulations, arbitrary branch-and-cut, unrestricted algorithmic lower bounds, or a resolution of random constant-width CP. Is there prior literature with the same sparse natural formulation? Correctness and priority must be evaluated separately.
+
+Reproduce `python check_compact_graph.py` (Python 3 + NetworkX). It checks small verifier choices and actual CP endpoint proofs; it does not search for shortest refutations or reprove the external interpolation theorem. No independent reviewer has yet been contacted.

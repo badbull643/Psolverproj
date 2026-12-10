@@ -1,0 +1,49 @@
+{
+ "log": [
+  {
+   "step": "U sends interval consequences of U",
+   "certificates": {
+    "lower": {
+     "status": "certified",
+     "bound": "0",
+     "exact_optimum": true,
+     "verified": true
+    },
+    "upper": {
+     "status": "certified",
+     "bound": "3/2",
+     "exact_optimum": false,
+     "verified": true
+    }
+   },
+   "interval": [
+    "0",
+    "3/2"
+   ]
+  },
+  {
+   "step": "T: integers z in interval with z = 2x+1",
+   "values": [
+    1
+   ]
+  },
+  {
+   "step": "U receives z = 1 and certifies y^2 - 1 = 0 (real radical)",
+   "status": "certified",
+   "verified": true
+  },
+  {
+   "step": "controls",
+   "U_alone_countermodel": {
+    "z": "1/4",
+    "y": "1/2"
+   },
+   "T_alone_countermodel": {
+    "x": 1,
+    "z": 3
+   },
+   "note": "U alone allows z = 1/4; T alone allows z = 3; the conclusion z = 1 needs the exchange"
+  }
+ ],
+ "seconds": 0.57
+}

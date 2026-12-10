@@ -1,0 +1,1 @@
+N182 lemma value. Read N182_RESEARCH_NOTE.md. lemma.py: schemas, incremental exact span, goal-directed search cost, lemma proof cost and value. checks.py -> results.json (RUN_LOG.txt; about 150 s). Pure Python (fractions). Run: python checks.py

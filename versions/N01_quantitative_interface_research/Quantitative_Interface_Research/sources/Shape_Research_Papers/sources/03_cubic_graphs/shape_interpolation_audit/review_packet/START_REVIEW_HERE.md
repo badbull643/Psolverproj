@@ -1,0 +1,13 @@
+# Independent review request — explicit individual cubic proof lower bound
+
+No independent review has been performed. This packet is separate from the random-cubic candidate. Read the complete prior interpolation proof first, then the audit. The original full-system transfer requires only §2 of CHVATAL_ADDITION_BRIDGE.md. The old historical claims about block-resolution and random graphs are not dependencies. Original certificate source reduction.tex contains historical statements and open premises; its §Certificate system is authoritative for local rules. The relaxed root extension is explicitly defined in the audit. External theorem: de Rezende–Vinyals CCC 2025 Theorem 3(4), DOI 10.4230/LIPIcs.CCC.2025.36, exact HTML URL in both notes. The lower bound is stretched exponential, not exp(Omega(n)), and not for arbitrary algorithms. Please look for a counterexample, not just confirm the intended argument.
+
+1. Check the separate crossing-label implications for every private input and every crossing edge, not only selected conflicting pairs.
+2. Check the two B formulas with zero, oversized, and loose thresholds; check A when either child threshold is clamped at zero, and arbitrary proof-DAG sharing, including M enlarging supports when read backwards.
+3. Check exact alpha(J)=a+b-c, especially the extension of partial assignments and disjointness of matching conflicts. Check n versus M exponent and applicability to the *partial* clique-colouring function.
+4. Check cubic path optimum and filler, both private lifted witness families, crossing labels and fixed baseline. Check restriction to common core and strict integer threshold inequalities.
+5. Check six-rule bridge directly against source definitions, in particular corrected forced set, dead facts, overcoverage, decreasing costs, arbitrary integer g, stripped isolates, double-cover LP matching, disjoint composition and shared contexts. Check relaxed-root extension explicitly. No converse simulation is assumed.
+6. Independently challenge the diagonal compiler, free separable axioms, matching-volume bound and cubic easy endpoint in the new audit. The endpoint is only in B/M/A; the original proof upper bound is open.
+7. Preserve wrong-statement analysis: maximum independent-set countermodel below optimum and finite exact branching above; do not infer falsity from long or failed search.
+
+Tests are in checks/ with actual logs. Run scripts there using Python 3 and NetworkX; the bridge copy has a one-line relaxed-root assertion change, documented in the audit. Finite checks are not a replacement for review. Report exact line, assumptions and counterexample if found. No reviewer contacted; no novelty claim.

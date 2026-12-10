@@ -1,0 +1,430 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,enumitem,booktabs,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\LP}{\mathrm{LP}}
+\newcommand{\aub}{\alpha_{\mathrm{ub}}}
+\newcommand{\Pstar}{(\mathrm P^*)}
+\newcommand{\cE}{\mathcal E}
+
+\title{A deficit invariant for vertex-cover certificates:\\ reducing exponential lower bounds on random cubic graphs\\ to induced-subgraph independence}
+\author{Draft for external review, version 4}
+\date{1 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study certificates that a cubic graph $G$ has no vertex cover of size $\tau(G)-1$. They are built from exact branching, merged dynamic-programming layers (which may forget earlier choices), edge deletion, splitting into components, linear-programming closures and arbitrary reuse of sub-certificates. The size of a certificate is its number of nodes. We prove an invariant that holds along the route of any fixed independent set $I$ through any such certificate: the part of $I$ outside a node's residual graph is at most $\alpha(G)$ minus the residual's independence number. Taking $I$ to be the output of a finite-radius local algorithm, every route through the certificate then has a stopping point that forces a rare event: either a lower-tail deviation of a fixed-set count or the inclusion of a large prescribed set. That gives exponential lower bounds whenever $G$ satisfies a condition about induced subgraphs alone. For random cubic graphs it suffices that, for some $\eta>0$ and some $a_n=o(n)$, with high probability every $U$ with $|U|\le n/2$ satisfies $\alpha(G[U])\ge(2\aub-\rho_L+\eta)|U|-a_n$. Here $\aub=0.4507853$ is a rigorous upper bound on the independence ratio, from Harangi, and $\rho_L$ is the density of the local algorithm. With the density $0.445327$ that Cs\'oka reports, from an uncertified numerical computation, the threshold is $0.4562436$. In fact it suffices that every family of disjoint sets, each of size at most $n/2$ and of total size at least about $n/2$, gains $(\aub-\rho_L+\eta)n$ in total over $\rho_L$ per vertex. It is enough to check families of at most three sets (Theorem~\ref{thm:bisection} and Proposition~\ref{prop:threeparts}). The condition is open. A companion note shows that the condition follows from one inequality, given a certified density for the fooling rule. The cut bounds it uses are certified by interval arithmetic. It says that every locally tree-like graph with degrees $2$ and $3$, whose degree-$2$ vertices are pairwise non-adjacent, has $\alpha\ge\rho_Ln_3+\frac12n_2-o(n)$.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Lower bounds for proof systems on random instances have recently been obtained for systems that branch and share subproofs: cutting planes on random CNFs \cite{FPPR,HP}, branch-and-bound and related branching proofs \cite{DT}, and regular and bounded-depth resolution over parities, via random walks with restarts \cite{AI,IPS}. This paper concerns a dynamic-programming proof system for vertex cover, with linear-programming closures. It is natural because the best known algorithms for vertex cover above the linear-programming bound \cite{LNRRS}, and the canonical dynamic programme along a vertex order, are both certificates in it.
+
+\paragraph{The system.} An \emph{instance} is a pair $(H,b)$: a graph $H$ of maximum degree at most $3$ and an integer $b$. It claims $\tau(H)>b$, where $\tau$ is the vertex-cover number. A certificate (Definition~\ref{def:cert}) is a finite rooted directed acyclic graph built from the following rules:
+\begin{itemize}[nosep]
+\item exact branching on a vertex;
+\item weakening, which deletes edges;
+\item composition, which splits an instance into components and adds their claims;
+\item linear-programming closure;
+\item trivial leaves;
+\item \emph{layered segments}: a $\Pi_{\mathrm{cut}}$ dynamic programme along any vertex order, in which one fact may stand for many partial covers. Facts may be closed by sub-certificates of their residual instances.
+\end{itemize}
+Instance nodes may be shared arbitrarily, orders may differ between segments, and nesting is unbounded. A layered fact over-approximates coverage and under-approximates cost, so it \emph{forgets} which vertices were left out. A later fact may remember them again. We call this \emph{the full system}.
+
+\paragraph{The conjecture.} For a random cubic graph, $\tau-\LP=\tau-n/2=\Theta(n)$ with high probability. Branching algorithms with linear-programming leaves give certificates of size $2^{O(\tau-\LP)}\mathrm{poly}(n)$ for every graph \cite{LNRRS}. The \emph{expander conjecture} says that random cubic graphs need $2^{\Omega(n)}$ nodes in the full system. Its tree-shaped case, and the cases with bounded forgetting or bounded nesting, have direct proofs in a companion note. Those arguments break down when forgetting and sharing interact, and this paper takes a different route.
+
+\paragraph{Results.}
+\begin{enumerate}[nosep,label=(\arabic*)]
+\item \emph{A route-free invariant} (Lemma~\ref{lem:deficit}). Follow any independent set $I$ of $G$ down any certificate. At every node $w$ on its route,
+\[
+|I\setminus V(H_w)|\ \le\ \alpha(G)-\alpha(H_w)-\sigma_w,\qquad \sigma_w=\tau(H_w)-1-b_w\ge0 .
+\]
+This holds in the full system. A certificate may forget. Along the route of $I$, any forgetting is paid for out of $I$'s own deficit $\alpha(G)-|I|$, so for a maximum independent set it costs nothing.
+\item \emph{A fooling-set reduction} (Theorem~\ref{thm:fooling}). For every probability measure $\mu$ on independent sets, every certificate has at least $1/(3\cE(\mu))$ nodes. Here $\cE(\mu)$ is the largest $\mu$-mass of three explicit families of events about $G$. A typical one is $|I\setminus W|\le\alpha-\sum_i\alpha(G[W_i])$, for $|W|\approx n/2$ partitioned into parts $W_i$.
+\item \emph{A separation-potential theorem} (Theorem~\ref{thm:potential}). Take $\mu$ to be the output of a finite-radius local algorithm. Each such event is then a lower-tail deviation, of size equal to a \emph{separation potential}, of the count of the algorithm's output on a fixed set. Bounded differences make it exponentially unlikely. No union bound over $W$ is needed, because $\cE$ is a maximum of probabilities, not a sum. There is no conditioning on the size of $I$.
+\item \emph{Reduction to induced subgraphs} (Theorem~\ref{thm:main}). The potential is linear in $n$ for random cubic graphs if the following holds for some $\eta>0$ and $a_n=o(n)$:
+\[
+\Pstar\qquad \text{w.h.p., for every }U\subseteq V(G)\text{ with }|U|\le n/2:\quad \alpha(G[U])\ \ge\ (2\aub-\rho_L+\eta)\,|U|-a_n .
+\]
+\item \emph{The partition-gain condition} (Theorem~\ref{thm:bisection}). It suffices that every family of disjoint sets, each of size at most $n/2$ and of total size at least $(\frac12-\delta)n$, has total gain $\sum_i(\alpha(G[W_i])-\rho_L|W_i|)\ge(\aub-\rho_L+\eta)n$. Merging parts never increases the gain, so families of at most three parts suffice (Proposition~\ref{prop:threeparts}). Section~\ref{sec:bisection} also summarises a companion working note that attacks this condition.
+\end{enumerate}
+The additive error $a_n$ in $\Pstar$ is necessary. A random cubic graph contains a triangle with probability bounded away from zero, and a triangle has ratio $1/3$.
+
+\paragraph{Model and numbers.} Throughout, a random cubic graph is uniform among simple cubic graphs on $n$ vertices ($n$ even), equivalently the configuration model conditioned on simplicity. Harangi's $5$-RSB bound gives $\alpha^*_3\le0.45078521$ \cite{Harangi}, so $\alpha(G)\le\aub n$ with $\aub=0.4507853$ with high probability. Cs\'oka reports a local algorithm of density $0.445327$, rounded to $0.44533$ in the abstract of~\cite{Csoka}. His computation integrates the Hoppen--Wormald differential equations. It is numerically stable, but its error bound is not certified. So all theorems below keep $\rho_L$ symbolic. The value $2\aub-0.445327=0.4562436$ is indicative only. The companion note works with $\rho_L=0.44526$, which lies below its certified fluid value $0.4452988$; there the threshold is $0.4563106$ and $\Delta=0.0055253$. In experiments the least $\alpha(G[W])/|W|$ found on halves is about $0.475$; these are heuristic searches, so they give upper bounds on the minimum.
+
+\paragraph{Related work.} Beame, Impagliazzo and Sabharwal proved exponential resolution lower bounds for refuting large independent sets, and the corresponding vertex covers, in random graphs of constant average degree. Their bounds also apply to Chv\'atal's branching system \cite{BIS,Chv}. Korhonen proved lower bounds for pure dynamic programming for maximum weight independent set, via tropical circuits, on structured graphs \cite{Kor}. Proof systems based on ordered binary decision diagrams, which share our layered segments' fixed-order dynamic programming, have exponential lower bounds by interpolation and communication arguments \cite{AKV,Kraj}. Dey, Dubey and Molinaro proved lower bounds for general branch-and-bound trees \cite{DDM}. As far as we found, none of these systems combines DAG-like dynamic programming that may forget with linear-programming closures and composition, and none uses a local algorithm's output as the fooling distribution. The search was not exhaustive.
+
+\paragraph{Status.} Lemma~\ref{lem:deficit} and Theorems~\ref{thm:fooling}, \ref{thm:potential}, \ref{thm:main} and~\ref{thm:bisection} are proved here. Conditions $\Pstar$ and (PG) are open.
+
+\section{The certificate system}\label{sec:system}
+
+Throughout, $G$ is a cubic graph on vertex set $V$, $|V|=n$, with $\alpha=\alpha(G)$ and $\tau=n-\alpha$. Instance graphs are subgraphs of $G$ \emph{without isolated vertices}. For a graph $H'$ on a subset of $V$, write $H'^\circ$ for $H'$ with its isolated vertices deleted. An instance $(H,b)$ is \emph{true} if $\tau(H)\ge b+1$, and then $\sigma(H,b)=\tau(H)-1-b\ge0$ is its \emph{slack}. For a vertex set $P$, $\delta(P)$ is the set of edges with an end in $P$.
+
+\begin{definition}[Layered segment]\label{def:segment}
+Let $(H,b)$ be an instance and $v_1,\dots,v_m$ an order of $V(H)$, with $A_j=\{v_1,\dots,v_j\}$.
+\begin{itemize}[nosep]
+\item A \emph{fact} at layer $j$ is a pair $F=(C,g)$ with $C\subseteq E(H)$ and $g\in\mathbb Z$.
+\item $F$ \emph{dominates} $(C',g')$ if $C'\subseteq C$ and $g\le g'$.
+\item A \emph{prefix} at layer $j$ is a set $P\subseteq A_j$ of taken vertices, identified with the pair $(\delta(P),|P|)$.
+\end{itemize}
+A segment consists of finite, ordered sets $L_0,\dots,L_m$ of facts such that:
+\begin{itemize}[nosep]
+\item some fact of $L_0$ dominates $(\emptyset,0)$;
+\item each fact $(C,g)\in L_j$ with $j<m$ is either \emph{extended} or \emph{closed}. Extended means that both its skip extension $(C,g)$ and its take extension $(C\cup\delta(v_{j+1}),g+1)$ are dominated by facts of $L_{j+1}$;
+\item every fact $(E(H),g)\in L_m$ has $g>b$. The facts of $L_m$ are leaves.
+\end{itemize}
+For a fact $F=(C,g)$ at layer $j$, let $J_F\subseteq A_j$ be the processed vertices with an incident edge outside $C$. Call $F$ \emph{dead} if some edge outside $C$ has both ends in $A_j$. For $F$ not dead, its \emph{forced set} is the set of unprocessed ends of uncovered edges at $J_F$,
+\[
+\Phi_F\ =\ N_{H-C}(J_F)\setminus A_j ,
+\]
+and its \emph{residual instance} is
+\[
+H_F=\bigl(H-A_j-\Phi_F-C\bigr)^\circ,\qquad b_F=b-g-|\Phi_F| .
+\]
+Here $-C$ deletes the edges of $C$ that remain. A closed fact that is not dead must be closed by an instance node of the certificate whose instance is $(H_F,b_F)$. A dead fact may be closed without justification.
+\end{definition}
+
+\begin{remark}
+An earlier version defined $\Phi_F=N_H(J_F)\setminus A_j$. That also forces neighbours joined to $J_F$ by edges that are already in $C$, and the soundness argument then fails. For example, take the path $b$--$a$--$c$ with $A_1=\{a\}$ and $C=\{ab\}$. The old definition forces $b$, yet $\{c\}$ is a valid completion. A brute-force check over $3000$ random facts on small graphs, with over-approximated coverage, confirms the identity $\min_Q|Q|=|\Phi_F|+\tau(H_F)$ for the corrected definition in every case. The old definition fails it in $393$ cases. We thank the referee for this correction.
+\end{remark}
+
+\begin{definition}[Certificate]\label{def:cert}
+A \emph{certificate} for $(G,\tau-1)$ is a finite directed acyclic graph with a root and two kinds of node.
+\begin{itemize}[nosep]
+\item An \emph{instance node} $w$ carries an instance $(H_w,b_w)$ and applies one of the rules below. The root is an instance node carrying $(G,\tau-1)$.
+\item A \emph{fact node} carries a fact together with its fixed context: its segment, hence the segment's instance and order, and its layer $j$. Fact nodes are of four kinds:
+\begin{itemize}[nosep]
+\item \emph{extended}, with the dominating next-layer facts as children;
+\item \emph{closed and not dead}, whose only child is its closing instance node;
+\item \emph{closed and dead}, with no children;
+\item \emph{terminal}, meaning facts of $L_m$, with no children.
+\end{itemize}
+A fact node that is not dead carries its residual instance $(H_w,b_w)=(H_F,b_F)$.
+\end{itemize}
+Each fact node belongs to exactly one segment. Instance nodes may have any number of parents, including closed facts of different segments.
+
+The rules for instance nodes are:
+\begin{itemize}[nosep]
+\item[(E)] \emph{Exact step} at a vertex $v$. There are two children: $((H-v)^\circ,\,b-1)$ and $((H-N_H[v])^\circ,\,b-\deg_H v)$.
+\item[(W)] \emph{Weakening}. There is one child, $((H-F)^\circ,\,b)$, for a set $F$ of edges.
+\item[(C)] \emph{Composition}. $H$ is the disjoint union of $H_1,\dots,H_k$ with $k\ge2$, each a union of components of $H$. The children are $(H_i,b_i)$, with $\sum_ib_i+k-1=b$.
+\item[(L)] \emph{Linear-programming closure}. A leaf with $\LP(H)>b$, where $\LP$ is the fractional vertex-cover number.
+\item[(T)] \emph{Trivial leaf}. $H$ is empty and $b<0$.
+\item[(S)] \emph{Segment}. A layered segment for $(H,b)$. Its children are the fact nodes of $L_0$.
+\end{itemize}
+The size of the certificate is its number of nodes of both kinds.
+\end{definition}
+
+Within a segment, facts are shared freely: one fact may dominate the extensions of many. Sharing \emph{across} segments goes through instance nodes, which may be closing nodes for facts of any number of segments.
+
+\begin{lemma}[Residual identity]\label{lem:residual}
+Let $F=(C,g)$ be a fact at layer $j$ that is not dead. Then
+\[
+\min\bigl\{|Q|\ :\ Q\subseteq V(H)\setminus A_j,\ C\cup\delta(Q)=E(H)\bigr\}\ =\ |\Phi_F|+\tau(H_F).
+\]
+\end{lemma}
+\begin{proof}
+Every uncovered edge at $J_F$ has its other end unprocessed, since $F$ is not dead. So every such $Q$ contains $\Phi_F$. Every edge of $H_F$ lies outside $C$ and avoids $A_j\cup\Phi_F$, so $Q\setminus\Phi_F$ covers $H_F$. Conversely, let $K$ be a cover of $H_F$, and take $Q=K\cup\Phi_F$. Edges at $A_j\setminus J_F$ lie in $C$, uncovered edges at $J_F$ end in $\Phi_F$, and every other edge outside $C$ is an edge of $H_F$ or meets $\Phi_F$. So $C\cup\delta(Q)=E(H)$.
+\end{proof}
+
+The system is sound, by induction over the acyclic graph from the leaves. Call a fact $F=(C,g)$ at layer $j$ \emph{safe} if every set $Q$ of unprocessed vertices with $C\cup\delta(Q)=E(H)$ has $g+|Q|>b$. By Lemma~\ref{lem:residual}, a fact that is not dead is safe if and only if its residual instance is true. The cases are as follows.
+\begin{itemize}[nosep]
+\item \emph{Closed facts that are not dead} are safe because their closing node is true, by induction.
+\item \emph{Dead facts} are safe vacuously: no $Q$ covers an uncovered edge inside $A_j$.
+\item \emph{Terminal facts} are safe. If $C=E(H)$, the only completion is $Q=\emptyset$, and the segment condition gives $g>b$. Otherwise some edge outside $C$ lies inside $A_m=V(H)$, so the fact is dead.
+\item \emph{Extended facts} are safe by backward induction over the layers.
+\end{itemize}
+The fact dominating $(\emptyset,0)$ then gives $\tau(H)>b$. Composition is sound because $\tau(H)=\sum_i\tau(H_i)\ge\sum_i(b_i+1)=b+1$.
+
+The system contains memoised branch-and-bound with linear-programming pruning, in any adaptive order. It also contains the canonical dynamic programme along any order, whose size is exponential only in the cut width; branching on a few vertices and solving each branch by a separate dynamic programme in its own order; and splitting a weakened graph into pieces and certifying each piece. Triangle-replaced expanders and disjoint $K_4$'s have polynomial-size certificates, through weakening and composition, so any lower bound must use properties of random graphs.
+
+\section{The route of an independent set, and the deficit invariant}\label{sec:deficit}
+
+Fix an independent set $I$ of $G$. Its \emph{route} is a path from the root, chosen as follows.
+\begin{itemize}[nosep]
+\item At (E), go to the first child if $v\notin I$, and to the second otherwise.
+\item At (W), go to the child.
+\item At (C), go to the child with the most vertices, breaking ties by a fixed rule.
+\item At (S), go to the first fact of $L_0$, in its fixed order, that dominates $(\emptyset,0)$.
+\item At a fact $F\in L_j$ that dominates the prefix $P_j=A_j\setminus I$: if $F$ is closed, go to its closing node. Otherwise go to the first fact of $L_{j+1}$ dominating the extension of $F$ that matches $v_{j+1}$, namely the skip extension if $v_{j+1}\in I$ and the take extension otherwise.
+\item At (L), (T) and facts of $L_m$, stop.
+\end{itemize}
+Domination is transitive, and extension preserves it. So by induction the fact reached at layer $j$ dominates $P_j$. Then $C\supseteq\delta(A_j\setminus I)$, hence $J_F\subseteq X_j:=I\cap A_j$ and $g\le|A_j|-|X_j|$. The set $X_j$ is independent, so $F$ is not dead. Its forced set is disjoint from $I$, because it consists of neighbours of $J_F\subseteq I$, and $|\Phi_F|\le3|J_F|$. A fact of $L_m$ on the route has $C=E(H)$, so $J_F=\emptyset$ and its residual is $(\emptyset,b-g)$.
+
+For a node $w$ on the route, write $V_w=V(H_w)$, and define the \emph{deficit}
+\[
+D_w\ =\ |V_w|-|I\cap V_w|-b_w-1 .
+\]
+
+\begin{lemma}[Deficit invariant]\label{lem:deficit}
+For every node $w$ on the route of $I$, $D_w\le D_{\mathrm{root}}=\alpha-|I|$. Consequently
+\[
+|I\setminus V_w|\ \le\ \alpha-\alpha(H_w)-\sigma_w .
+\]
+More precisely, at every step from $u$ to $w$ along the route, $D_w+|Z\setminus I|\le D_{u'}$. Here $Z$ is the set of isolated vertices deleted in forming $H_w$, and $u'=u$, except when $w$ is a fact of a segment with root $s$, where $u'=s$.
+\end{lemma}
+
+\begin{proof}
+Truth gives $\tau(H_w)\ge b_w+1$, so $D_w=\alpha(H_w)-|I\cap V_w|+\sigma_w$. With $D_w\le\alpha-|I|$, this is the displayed inequality. The first statement follows from the step bound by induction, since $D_{\mathrm{root}}=n-|I|-\tau=\alpha-|I|$. We check each step.
+\begin{itemize}[nosep]
+\item \emph{(E), $v\notin I$.} $|V|$ drops by $1+|Z|$, $|I\cap V|$ by $|I\cap Z|$, and $b$ by $1$. So $D$ drops by $|Z\setminus I|$.
+\item \emph{(E), $v\in I$.} $N_H(v)\cap I=\emptyset$. $|V|$ drops by $1+\deg v+|Z|$, $|I\cap V|$ by $1+|I\cap Z|$, and $b$ by $\deg v$. So again $D$ drops by $|Z\setminus I|$.
+\item \emph{(W).} $D$ drops by $|Z\setminus I|$.
+\item \emph{(C).} $\sum_iD_i=|V|-|I\cap V|-(b-k+1)-k=D$. Every $D_i\ge\alpha(H_i)-|I\cap V_i|\ge0$, so $D_i\le D$. Here $Z=\emptyset$.
+\item \emph{A fact $w=F$ at layer $j$ of a segment with root $s$.} $V_F=V_s\setminus(A_j\cup\Phi_F\cup Z)$. Since $\Phi_F\cap I=\emptyset$,
+\[
+D_F=D_s-\bigl(|A_j|-|X_j|-g\bigr)-|Z\setminus I|\ \le\ D_s-|Z\setminus I| .
+\]
+\item \emph{A closing node} carries the same instance as its fact.\qedhere
+\end{itemize}
+\end{proof}
+
+Along a maximum independent set, every node on the route is tight: $\sigma_w=0$, and $I\cap V_w$ is a maximum independent set of $H_w$. The bound depends only on the node, not on the route, and this is what makes it immune to sharing. Note that $D$ need not decrease between consecutive facts. A later fact may remember a left-out vertex that an earlier one forgot, so its residual can be larger. The lemma compares every fact with its segment's root.
+
+\section{The fooling-set reduction}\label{sec:fooling}
+
+\begin{definition}[Steps and full sets]
+A \emph{step} is a pair $(u,w)$ of consecutive nodes on a route. Let $Z(u,w)$ be defined as follows.
+\begin{itemize}[nosep]
+\item At (E) and (W), it is the set of isolated vertices deleted in forming $H_w$.
+\item When $w$ is a fact at layer $j'$, it is the set of vertices of $V_u\setminus V_w$ outside $A_{j'}\cup\Phi_w$. Here $j'=0$ if $u$ is the segment's root, and $j'=j+1$ if $u$ is a fact at layer $j$. These vertices are isolated in $H_s-A_{j'}-\Phi_w-C_w$, so they lie in the set $Z$ of Lemma~\ref{lem:deficit} for $w$.
+\item At compositions and closing steps, it is empty.
+\end{itemize}
+The \emph{full set} of the step is $\bar W(u,w)=V_w\cup Z(u,w)$, and $\bar H(u,w)$ denotes $H_w$ with the vertices of $Z(u,w)$ added as isolated vertices.
+\end{definition}
+
+\begin{lemma}[Small steps]\label{lem:small}
+For every step $(u,w)$ in which $u$ is not a composition, $|\bar W(u,w)|\ge|V_u|-4$, unless $w$ is a fact, in which case $|\bar W(u,w)|\ge|V_u|-1-3|J_w|$.
+\end{lemma}
+\begin{proof}
+The vertices of $V_u\setminus V_w$ that are not in $Z(u,w)$ are deleted explicitly. At (E) these are $v$ and at most $3$ neighbours. At (W) and at closing steps there are none. When $w$ is a fact at layer $j'$, they are the vertices of $A_{j'}\cap V_u$, which is at most $v_{j'}$, together with those of $\Phi_w\cap V_u$, and $|\Phi_w|\le3|J_w|$.
+\end{proof}
+
+Let $\mu$ be any probability measure on independent sets of $G$, and let $\gamma\in(0,\frac1{12})$. Write $\cE(\mu)$ for the largest $\mu$-mass of an event of one of the following three types.
+\begin{enumerate}[nosep,label=(\Alph*)]
+\item \emph{Partition events.} For $W\subseteq V$ with $|W|\ge\frac n2-4-3\gamma n$, partitioned into parts $W_1,\dots,W_k$ each of size at most $\frac n2$: the event $|I\setminus W|\le\alpha-\sum_i\alpha(G[W_i])$.
+\item \emph{Closure events.} For $W\subseteq V$ with $|W|>\frac n2$: the event $|I\setminus W|<\alpha+1-\frac{|W|}{2}$.
+\item \emph{Memory events.} For $J\subseteq V$ with $|J|\ge\gamma n$: the event $J\subseteq I$.
+\end{enumerate}
+
+\begin{theorem}[Fooling-set reduction]\label{thm:fooling}
+Every certificate for $(G,\tau-1)$ has at least $1/(3\,\cE(\mu))$ nodes.
+\end{theorem}
+
+\begin{proof}
+Follow the route of $I$. By induction it visits only nodes $u$ with $|V_u|>n/2$, and it stops at the first of the following.
+\begin{itemize}[nosep]
+\item[(C)] A fact $u$ with $|J_u|\ge\gamma n$. Stop at $u$. The memory event holds with $J=J_u$, since $J_u\subseteq X_j\subseteq I$.
+\item[(B)] An (L) leaf $u$. Stop at $u$.
+\item[(A1)] A composition $u$ whose children all have fewer than $n/2$ vertices. Stop at $u$.
+\item[(A2)] Otherwise let $w$ be the next node. If $w$ is a fact with $|J_w|\ge\gamma n$, move to $w$, which stops as (C). Otherwise, if $|V_w|\le n/2$, stop at the step $(u,w)$, and if $|V_w|>n/2$, move to $w$.
+\end{itemize}
+Every route stops. The root has $n>n/2$ vertices. A route reaching a leaf other than an (L) leaf, namely a (T) leaf or a fact of $L_m$, whose residuals are empty, must first take a step into a node with at most $n/2$ vertices.
+
+\emph{Each stopping $I$ satisfies the event attached to its stop.}
+\begin{itemize}[nosep]
+\item \emph{(A1).} Take $W=V_u$, with the vertex sets $W_i$ of the children as parts, each of size less than $n/2$. Then $\alpha-|I|\ge D_u=\sum_iD_i\ge\sum_i(\alpha(H_i)-|I\cap W_i|)$, and $\alpha(H_i)\ge\alpha(G[W_i])$, which gives the event.
+\item \emph{(A2).} Take $W=\bar W(u,w)$, with the vertex sets of the components of $\bar H(u,w)$ as parts. Each part is a component of $H_w$, of size at most $|V_w|\le n/2$, or a single isolated vertex.
+\begin{itemize}[nosep]
+\item \emph{Size.} After a composition that does not stop, $|W|=|V_w|=n/2$. Otherwise $|J_w|<\gamma n$, and Lemma~\ref{lem:small} gives $|W|\ge\frac n2-4-3\gamma n$.
+\item \emph{Event.} The instance $(\bar H,b_w)$ is true, with deficit $D_w+|Z(u,w)\setminus I|\le D_w+|Z\setminus I|\le\alpha-|I|$ by Lemma~\ref{lem:deficit}. Hence $|I\setminus W|\le\alpha-\alpha(\bar H)$. Finally, $\alpha(\bar H)=\sum\alpha(\text{components})\ge\sum_i\alpha(G[W_i])$, because each component is a spanning subgraph of $G[W_i]$.
+\end{itemize}
+\item \emph{(B).} With $W=V_u$, $b_u<\LP(H_u)\le|W|/2$ and $D_u\le\alpha-|I|$. So
+\[
+|I\setminus W|\ =\ |I|-|W|+b_u+1+D_u\ \le\ \alpha+1+b_u-|W|\ <\ \alpha+1-\tfrac{|W|}2 .
+\]
+\end{itemize}
+Each $I$ has exactly one route and one stop. So the stops partition the support of $\mu$, and each part has mass at most $\cE(\mu)$. A stop of type (A2) is a pair $(u,w)$. A node has at most two possible successors on routes:
+\begin{itemize}[nosep]
+\item its two children at (E);
+\item one child at (W) and at (C), where routes take the largest child;
+\item at a fact, either its closing node or one of the two first dominating facts.
+\end{itemize}
+So there are at most $3$ stops per node.
+\end{proof}
+
+\begin{remark}
+Two things go wrong if events are attached to nodes rather than steps. A weakening can isolate, and so delete, arbitrarily many vertices at once. And a step between facts can change the forced set by up to $3(|J_u|+|J_w|)$. The full sets $\bar W$ handle the first, and the memory events handle the second. The near-maximum version of the theorem follows from this one: if $|I|\ge\alpha-s$, the partition event implies $\sum_i(\alpha(G[W_i])-|I\cap W_i|)\le s$.
+\end{remark}
+
+\section{Local measures and the separation potential}\label{sec:main}
+
+A \emph{local rule of radius $r$} assigns independent uniform labels $\ell_v\in[0,1]$ to the vertices. It decides whether $v\in L$ by a measurable function of the isomorphism class of the labelled rooted ball $B_r(v)$, and it always outputs an independent set. A final cleanup round that removes both ends of every conflicting edge makes any rule do so, without changing its output where that output is already independent. Its \emph{density} $\rho_L$ is $\Pr[\mathrm{root}\in L]$ on the $3$-regular tree.
+
+\begin{definition}[Separation potential]
+For $W\subseteq V$ with a partition into parts $W_i$, put
+\[
+f(W;\{W_i\})\ =\ \rho_L\,|V\setminus W|+\sum_i\alpha(G[W_i])-\alpha .
+\]
+\end{definition}
+
+The partition event says exactly that $|I\setminus W|\le\rho_L|V\setminus W|-f$, a deficit of $f$ below the nominal mean $\rho_L|V\setminus W|$ on the fixed set $V\setminus W$. The true mean differs from it by $o(n)$, because of the vertices with non-tree neighbourhoods. The closure event is the case of a single part with $\alpha(G[W])$ replaced by $|W|/2-1$.
+
+\begin{theorem}[Separation potential]\label{thm:potential}
+Let $L$ be a local rule of radius $r$, with $r$ fixed independently of $n$. Let $G$ be cubic, with $o(n)$ vertices whose $2r$-ball is not a tree. Let $t>0$ and $\gamma\in(0,\frac1{12})$; $\gamma$ is the memory threshold in the definition of the events. Suppose that:
+\begin{itemize}[nosep]
+\item every $W$ with $|W|\ge(\frac12-3\gamma)n-4$, and every partition of $W$ into parts of size at most $n/2$, has $f(W;\{W_i\})\ge tn$;
+\item $\alpha\le(\frac14+\frac{\rho_L}2-t)\,n$.
+\end{itemize}
+Then every certificate for $(G,\tau-1)$ has at least
+\[
+\tfrac13\exp\Bigl(\frac1{4^r}\min\Bigl\{\frac{2t^2}9,\ \frac{\gamma\ln2}3\Bigr\}\,n-o(n)\Bigr)\quad\text{nodes.}
+\]
+All $o(n)$ terms are uniform over the sets involved.
+\end{theorem}
+
+\begin{proof}
+Let $\mu$ be the law of $L$. It is not conditioned on anything. We use three facts about $L$.
+\begin{itemize}[nosep]
+\item \emph{Means.} A vertex with a tree-like $r$-ball is in $L$ with probability $\rho_L$. So $\mathbb E|L\setminus W|\ge\rho_L|V\setminus W|-o(n)$.
+\item \emph{Concentration.} Changing one label changes membership only inside an $r$-ball, which has at most $3\cdot2^r$ vertices. So the bounded-differences inequality \cite{McD} gives, for every fixed set $S$ and every $t>0$,
+\[
+\Pr\bigl[|L\cap S|\le\mathbb E|L\cap S|-t\bigr]\ \le\ \exp\bigl(-2t^2/(9\cdot4^rn)\bigr).
+\]
+\item \emph{Independence.} The events $\{v\in L\}$, for vertices at pairwise distance greater than $2r$, depend on disjoint sets of labels.
+\end{itemize}
+We bound each type of event.
+\begin{itemize}[nosep]
+\item \emph{(A).} The event says $|L\setminus W|\le\rho_L|V\setminus W|-f\le\mathbb E|L\setminus W|-tn+o(n)$. Its probability is at most $\exp(-2(tn-o(n))^2/(9\cdot4^rn))=\exp(-\frac{2t^2}{9\cdot4^r}n+o(n))$.
+\item \emph{(B).} For $|W|>n/2$, $\rho_L|V\setminus W|-(\alpha+1-\frac{|W|}2)=\rho_Ln+(\frac12-\rho_L)|W|-\alpha-1>(\frac14+\frac{\rho_L}2)n-\alpha-1\ge tn-1$. So the same bound applies.
+\item \emph{(C).} Delete from $J$ the $o(n)$ vertices whose $2r$-ball is not a tree. Then choose greedily $J'\subseteq J$ with pairwise distances greater than $2r$. Since $|B_{2r}(v)|\le3\cdot4^r$, $|J'|\ge(\gamma n-o(n))/(3\cdot4^r)$. Then $\Pr[J\subseteq L]\le\rho_L^{|J'|}\le2^{-|J'|}=\exp(-\frac{\gamma\ln2}{3\cdot4^r}n+o(n))$.
+\end{itemize}
+Theorem~\ref{thm:fooling} finishes the proof.
+\end{proof}
+
+\begin{remark}
+The first hypothesis is a property of $G$ alone. The second is unconditional for random cubic graphs whenever $\frac14+\frac{\rho_L}2-\aub>t$, since $\alpha\le\aub n$ with high probability. For a rule with $\rho_L=0.445327$, $\frac14+\frac{\rho_L}2-\aub=0.0219$. The partition hypothesis can be weakened further. The proof uses it only at the stops that routes of the given certificate actually reach. So it suffices that every route meets a step or composition with $f\ge tn$, an (L) leaf with $|V_u|>n/2$, or a fact with $|J|\ge\gamma n$. The two parameters play different roles. Taking $\gamma=t^2$ costs nothing in the exponent, since $\frac{\ln2}3t^2\ge\frac29t^2$, and it makes the partition stops lie within $3t^2n+4$ of half size. That form is weaker than the hypothesis, but it is a property of certificates rather than of $G$.
+\end{remark}
+
+\begin{theorem}[Reduction to induced subgraphs]\label{thm:main}
+Let $L$ be a local rule of radius $r$ and density $\rho_L$, and put $\Delta=\aub-\rho_L$. Suppose that, for some $\eta>0$ with $\eta<8(\frac14+\frac{\rho_L}2-\aub)$ and some $a_n=o(n)$, a random cubic graph satisfies, with high probability and simultaneously for every $U\subseteq V$ with $|U|\le n/2$,
+\[
+\Pstar\qquad \alpha(G[U])\ \ge\ (2\aub-\rho_L+\eta)\,|U|-a_n .
+\]
+Then, with high probability, every certificate for $(G,\tau-1)$ has at least $\frac13\exp\bigl(\eta^2n/(288\cdot4^r)-o(n)\bigr)$ nodes.
+\end{theorem}
+
+\begin{proof}
+With high probability, $\alpha\le\aub n$ \cite{Harangi}, and there are $O(\log n)$ cycles of length at most $4r+1$, so $o(n)$ vertices have non-tree $2r$-balls. We apply Theorem~\ref{thm:potential} with $t=\gamma=\eta'=\eta/8$. Its second hypothesis holds because $\aub<\frac14+\frac{\rho_L}2-\frac\eta8$. We also need $c:=2\Delta+\eta<1$. A local rule's output is an independent set of expected size $\rho_Ln-o(n)$, so $\rho_L\le\aub$ and $\Delta\ge0$. The hypothesis on $\eta$ then gives $c<2-4\aub<1$.
+
+For the first, let $|W|\ge(\frac12-3\eta')n-4$, with a partition into parts of size at most $n/2$. Pack the parts by first fit into bins of capacity $n/2$. All bins but one are more than half full, and $|W|\le n$, so there are at most $4$ bins $U_1,\dots,U_4$. Since $\alpha(G[U_a])\le\sum_{W_i\subseteq U_a}\alpha(G[W_i])$, $\Pstar$ gives
+\[
+\textstyle\sum_i\alpha(G[W_i])\ \ge\ (2\aub-\rho_L+\eta)|W|-4a_n .
+\]
+Hence
+\begin{align*}
+f\ &\ge\ \rho_L(n-|W|)+(2\aub-\rho_L+\eta)|W|-4a_n-\aub n\ =\ (2\Delta+\eta)|W|-\Delta n-4a_n\\
+&\ge\ \tfrac{\eta n}2-3\eta'(2\Delta+\eta)n-O(1)-4a_n\ \ge\ \tfrac{\eta n}2-\tfrac{3\eta n}8-o(n)\ =\ \eta'n-o(n),
+\end{align*}
+More precisely, with $\frac\eta2=\frac\eta8+\frac{3\eta}8$, the bound reads $f\ge\frac\eta8n+\frac{3\eta(1-c)}8n-o(n)$. Since $c<1$, this is at least $\eta'n$ for $n$ large, as Theorem~\ref{thm:potential} requires. The exponent is $\frac1{4^r}\min\{\frac{2\eta'^2}9,\frac{\eta'\ln2}3\}=\frac{\eta^2}{288\cdot4^r}$.
+\end{proof}
+
+\begin{corollary}[Indicative numbers]\label{cor:numbers}
+Suppose a local rule of density $\rho_L>2\aub-\frac12=0.4015706$ exists, and $\Pstar$ holds with threshold $2\cdot0.4507853-\rho_L$. Then the expander conjecture holds for the full system. The lower bound on $\rho_L$ is the linear-programming closure condition $\frac14+\frac{\rho_L}2-\aub>0$. If Cs\'oka's reported density $0.445327$ is confirmed by a certified computation, the threshold is $0.4562436$. A fallback with a proved numerical error bound is the Gaussian-process construction of Cs\'oka, Gerencs\'er, Harangi and Vir\'ag \cite{CGHV}, of density about $0.436$, used after approximation by finite-radius rules. It gives threshold $0.4655$ and a total requirement $\Delta\approx0.0147$, about $2.7$ times the indicative one.
+\end{corollary}
+
+\paragraph{Why a local measure.} Theorem~\ref{thm:fooling} allows any $\mu$. Near-maximum independent sets would make $|I|$ larger, but nothing forces their counts on an adversarial $W$ to concentrate. In annealing experiments, an adversarial quarter-size $W$ held $27\%$ of $100$ annealed samples in the corresponding event. The local measure concentrates on every fixed set. Its price is the gap between $\rho_L$ and $\alpha/n$. That gap is the source of the factor $2$ in $2\aub-\rho_L$: a half must exceed $\aub$ by as much as the local rule falls below it.
+
+\section{The partition-gain condition}\label{sec:bisection}
+
+The first hypothesis of Theorem~\ref{thm:potential} is a property of $G$ alone. Replacing $\alpha$ by its upper bound $\aub n$ gives the following condition. Write $\gamma(U)=\alpha(G[U])-\rho_L|U|$ for the gain of a set $U$, and $\Delta=\aub-\rho_L$.
+\begin{quote}
+(PG) For some $\eta,\delta>0$, with high probability, every family of disjoint sets $W_1,\dots,W_k\subseteq V$, each of size at most $n/2$ and with $\sum_i|W_i|\ge(\frac12-\delta)n$, satisfies $\sum_i\gamma(W_i)\ge(\Delta+\eta)\,n$.
+\end{quote}
+
+\begin{theorem}[Partition-gain form]\label{thm:bisection}
+Let $L$ be a local rule of radius $r$ and density $\rho_L$. Suppose a random cubic graph satisfies (PG), with $\eta<\frac14+\frac{\rho_L}2-\aub$. Put $\gamma=\min(\eta^2,\delta/4,1/13)$. Then, with high probability, every certificate for $(G,\tau-1)$ has at least $\frac13\exp\bigl(\frac1{4^r}\min\{\frac{2\eta^2}9,\frac{\gamma\ln2}3\}n-o(n)\bigr)$ nodes.
+\end{theorem}
+\begin{proof}
+With high probability $\alpha\le\aub n$ \cite{Harangi}, and only $o(n)$ vertices have non-tree $2r$-balls. Apply Theorem~\ref{thm:potential} with $t=\eta$ and this $\gamma<\frac1{12}$. For $n$ large, $(\frac12-3\gamma)n-4\ge(\frac12-\delta)n$. So every $W$ in the first hypothesis, with its partition, is a family covered by (PG), and
+\[
+f\ =\ \rho_L(n-|W|)+\sum_i\alpha(G[W_i])-\alpha\ \ge\ \rho_Ln+(\Delta+\eta)n-\aub n\ =\ \eta n .
+\]
+The second hypothesis holds because $\alpha\le\aub n\le(\frac14+\frac{\rho_L}2-\eta)n$.
+\end{proof}
+
+The proof of Theorem~\ref{thm:main} shows that $\Pstar$ implies (PG). (PG) is weaker: it asks for a total gain of $\Delta n\approx0.0055n$, not a gain proportional to $|U|$ for every $U$ up to size $n/2$.
+
+\begin{proposition}[Three parts suffice]\label{prop:threeparts}
+If (PG) holds for every family with at most three parts in which every two parts have total size greater than $n/2$, then it holds for all families.
+\end{proposition}
+\begin{proof}
+Suppose two parts have $|W_i|+|W_j|\le n/2$. Replace them by $W_i\cup W_j$. Since $\alpha(G[W_i\cup W_j])\le\alpha(G[W_i])+\alpha(G[W_j])$, the total gain does not increase. The total size and the size bound are preserved. Repeat until every two parts have total size greater than $n/2$. Four such parts would have total size greater than $n$. So the result has at most three parts, and its total gain is at most the original one.
+\end{proof}
+
+So three cases remain:
+\begin{itemize}[nosep]
+\item \emph{One part:} $(\frac12-\delta)n\le|W_1|\le n/2$.
+\item \emph{Two parts:} $|W_1|+|W_2|>n/2$.
+\item \emph{Three parts:} pairwise totals above $n/2$, so the total size exceeds $3n/4$.
+\end{itemize}
+In the larger cases the required average gain per vertex of the family is smaller. More generally, it would suffice to find a function $g$ with $\gamma(U)\ge n\,g(|U|/n)-o(n)$ for all $U$ of size at most $n/2$, and to check $\sum_ig(x_i)>\Delta$ over the three cases. The strict pairwise inequalities define a relatively open set of size vectors; we work with its closure, which is compact. $\Pstar$ corresponds to the linear choice $g(x)=(2\Delta+\eta)x$, and a nonlinear $g$ can exploit the stronger expansion of smaller sets.
+
+\paragraph{What the companion note claims.} The status of each kind of statement differs, so they are listed separately.
+\begin{itemize}[nosep]
+\item \emph{Proved there, and checked mechanically.} Exact reductions, and a swap lemma for cut minimisers of fixed size. An amortised potential argument, due to the referee: with $\Psi(H)=\rho_L|V(H)|+(\frac12-\rho_L)b(H)$, where $b$ counts missing degrees, only isolated-edge reductions overspend, and degree-$3$ leaf reductions pay for them through a count of components. Together with a size-interpolation lemma for minimum cuts, this gives $\gamma(U)\ge(\frac12-\rho_L)\,m_G(|U|)-o(n)$ for every $U$, conditionally on the inequality below. Tree components are charged by their vertices, not by their cut edges.
+\item \emph{Certified by interval arithmetic.} After the merging proposition, every family with total size at least $(\frac12-10^{-5})n$ satisfies $\max\{\sum_im_G(|W_i|),\,m_G(\sum_i|W_i|)\}\ge0.10310n$, which is the form the potential argument uses. A single half-size part shows that no such bound can exceed Lichev--Mitsche's $0.103295n$. This is modulo Lichev--Mitsche's bisection bound \cite{LM} and the standard first-moment inequalities. It uses a two-sided swap lemma for cut minimisers, an extension lemma showing that the minimum cut grows by at most $\frac35$ per vertex towards half size, and elementary entropy inequalities. (PG) needs $\Delta/(\frac12-\rho_L)$, which is $0.099835n$ at Cs\'oka's density $0.445327$ and $0.10094n$ at the density $\rho_L=0.44526$ that the note fixes for its conjecture. Equivalently, any local rule of density at least $0.4451280$ suffices.
+\item \emph{Certified fooling density.} The note derives the fluid equations of Cs\'oka's untuned process afresh and reproduces his value $0.445312$. An a posteriori interval enclosure then shows that the fluid value is at least $0.4452988$. It also certifies the nondegeneracy conditions at every phase switch that Wormald's phase theorem needs: each new phase starts strictly subcritical, and the critical value is crossed transversally. Turning the fluid value into a local rule of density above $0.445128$ then rests on the Hoppen--Wormald transfer, applied to Cs\'oka's encoding of folds. That encoding is asserted but not proved in the literature, and the note does not prove it either.
+\item \emph{Open.} The isolated-defect independence inequality, $\alpha(H)\ge\rho_Ln_3+\frac12n_2-o(n)$, for locally tree-like $H$ with degrees $2$ and $3$ whose degree-$2$ vertices are pairwise non-adjacent. It is the degree-$2$/$3$ case of a degree-free statement: every locally tree-like graph of minimum degree $2$ has $\alpha\ge\frac{|V|}2-(1-2\rho_L)(|E|-|V|)-o(n)$. That statement is tight on long cycles and, by the definition of $\rho_L$, on cubic graphs. Every exact reduction, including folding, preserves it. It holds with positive slack in every random degree mixture we tested, from $2$ to $7$, and in periodic defect arrangements on random cubic backgrounds. Exact tests against an adversary that subdivides edges so as to keep $\alpha$ low find a gain of exactly $\frac12$ per degree-$2$ vertex, up to an additive constant. A second exact adversary deletes edges of a random cubic graph while $\alpha$ is unchanged. The inequality is violated asymptotically if it can delete more than $0.0505n$ such edges. Up to $n=200$ its greedy deficit stays at about $1.4$, and the exact maximum over deletion sets, computable up to $n=56$, gives $1.2$--$1.5$ on average. These are deficits of order $1$, though such sizes cannot exclude slow growth. Equivalently, contracting any edge set $S$ of a locally tree-like cubic graph costs at most $\frac12|S|$ against the local bound. The note proves this whenever $G/S$ is $4$-, $5$- or $6$-regular, whatever the arrangement. It also shows that rules ignoring $S$ pay $0.87$ per contraction, so any proof must use a rule that reacts to $S$.
+\item \emph{Numerical evidence only.} Measured gains per defect are $0.068$ on the hardest arrangement found, against the $0.0547$ the inequality requires.
+\end{itemize}
+None of these is proved in this paper. The working note is \cite{note}.
+
+\section{Discussion}\label{sec:discussion}
+
+\begin{itemize}[nosep]
+\item \emph{What is new.} The invariant of Lemma~\ref{lem:deficit} replaces the analysis of how certificates forget and share with a statement about one independent set at a time. With a local measure, the remaining question is a property of the graph: the partition-gain condition (PG).
+\item \emph{Physics, as prediction only.} Non-rigorous cavity calculations predict that the hard-core model on random cubic graphs breaks replica symmetry continuously, without frozen clusters \cite{BKZZ}. Nothing here depends on that prediction. The local measure concentrates on every fixed set whatever the cluster structure.
+\item \emph{The threshold.} $2\aub-\rho_L$ improves with every better local rule or upper bound. Recent second-moment work improves lower bounds on the independence ratio for degree $d\ge10$ \cite{GH}. At $d=3$ the gap between the best local rule and $\aub$ is about $0.0055$.
+\item \emph{Structured graphs.} $\Pstar$ fails for graphs with linearly many short cycles, such as triangle-replaced graphs, where unions of triangles have ratio $1/3$. Those graphs have short certificates, so the condition sits in the right place.
+\end{itemize}
+
+\appendix
+\section{Code and reproducibility}
+The experiments quoted here and in the working note use random cubic graphs generated by \texttt{networkx.random\_regular\_graph}, with fixed seeds recorded in each script. Exact independence numbers come from a MILP solver. The scripts and their outputs are archived with the working note:
+\begin{itemize}[nosep]
+\item \texttt{residual\_check.py}: the residual identity, $3000$ random facts;
+\item \texttt{check\_invariant.py}: the deficit invariant on certificates, $n=30,40$;
+\item \texttt{pstar.py}, \texttt{hw\_adversary.py}: induced-subgraph ratios on halves;
+\item \texttt{anneal.c}, \texttt{analyse.py}, \texttt{eventtest.py}: annealed near-maximum sets;
+\item \texttt{profile\_fm*.py}, \texttt{swap\_fm*.py}, \texttt{parts\_cases.py}: first-moment counts;
+\item \texttt{pendant\_check*.py}: the enumeration behind the charging scheme;
+\item \texttt{defect\_gain.py}, \texttt{defect\_adv.py}, \texttt{defect\_search.py}, \texttt{anneal\_ladder.py}: defect gains.
+\end{itemize}
+Heuristic minima are upper bounds on the true minima. First-moment exponents are evaluated with Stirling's formula and local optimisation, without interval arithmetic.
+
+\begin{thebibliography}{99}\small
+\bibitem{AI} Y.~Alekseev and D.~Itsykson. Lifting to bounded-depth and regular resolutions over parities via games. STOC 2025; ECCC TR24-128.
+\bibitem{AKV} A.~Atserias, P.~G.~Kolaitis and M.~Y.~Vardi. Constraint propagation as a proof system. CP 2004, LNCS 3258, 77--91.
+\bibitem{BIS} P.~Beame, R.~Impagliazzo and A.~Sabharwal. The resolution complexity of independent sets and vertex covers in random graphs. Comput.\ Complexity 16 (2007), 245--297.
+\bibitem{BKZZ} J.~Barbier, F.~Krzakala, L.~Zdeborov\'a and P.~Zhang. The hard-core model on random graphs revisited. arXiv:1306.4121, 2013.
+\bibitem{Chv} V.~Chv\'atal. Determining the stability number of a graph. SIAM J.\ Comput.\ 6 (1977), 643--662.
+\bibitem{CGHV} E.~Cs\'oka, B.~Gerencs\'er, V.~Harangi and B.~Vir\'ag. Invariant Gaussian processes and independent sets on regular graphs of large girth. Random Structures Algorithms 47 (2015), 284--303.
+\bibitem{Csoka} E.~Cs\'oka. Independent sets and cuts in large-girth regular graphs. arXiv:1602.02747, 2016.
+\bibitem{DDM} S.~S.~Dey, Y.~Dubey and M.~Molinaro. Lower bounds on the size of general branch-and-bound trees. arXiv:2103.09807, 2021.
+\bibitem{DT} D.~Dadush and S.~Tiwari. On the complexity of branching proofs. CCC 2020, LIPIcs 169, 34:1--34:35.
+\bibitem{FPPR} N.~Fleming, D.~Pankratov, T.~Pitassi and R.~Robere. Random $\Theta(\log n)$-CNFs are hard for cutting planes. FOCS 2017, 109--120.
+\bibitem{GH} B.~Gerencs\'er and V.~Harangi. Boosted second moment method in random regular graphs. arXiv:2510.12600, 2025.
+\bibitem{Harangi} V.~Harangi. Improved replica bounds for the independence ratio of random regular graphs. J.\ Stat.\ Phys.\ 190 (2023), 60.
+\bibitem{HW} C.~Hoppen and N.~Wormald. Local algorithms, regular graphs of large girth, and random regular graphs. Combinatorica 38 (2018), 619--664.
+\bibitem{HP} P.~Hrube\v{s} and P.~Pudl\'ak. Random formulas, monotone circuits, and interpolation. FOCS 2017, 121--131.
+\bibitem{IPS} D.~Itsykson, V.~Podolskii and A.~Shekhovtsov. Resolution width lifts to near-quadratic-depth Res($\oplus$) size. CCC 2026.
+\bibitem{Kor} T.~Korhonen. Lower bounds on dynamic programming for maximum weight independent set. ICALP 2021, LIPIcs 198, 87.
+\bibitem{Kraj} J.~Kraj\'{\i}\v{c}ek. An exponential lower bound for a constraint propagation proof system based on ordered binary decision diagrams. J.\ Symbolic Logic 73 (2008), 227--237.
+\bibitem{LM} L.~Lichev and D.~Mitsche. On the minimum bisection of random 3-regular graphs. Electron.\ J.\ Combin.\ 30(2) (2023), P2.40.
+\bibitem{LNRRS} D.~Lokshtanov, N.~S.~Narayanaswamy, V.~Raman, M.~S.~Ramanujan and S.~Saurabh. Faster parameterized algorithms using linear programming. ACM Trans.\ Algorithms 11(2) (2014), 15.
+\bibitem{note} Towards the partition-gain condition. Working note accompanying this paper, 1 December 2026, with code archive.
+\bibitem{McD} C.~McDiarmid. On the method of bounded differences. Surveys in Combinatorics (1989), 148--188.
+\end{thebibliography}
+\end{document}

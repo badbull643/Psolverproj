@@ -1,0 +1,1 @@
+N179 general consequence operators. Read N179_RESEARCH_NOTE.md. consequence.py: generic finite consequence systems (any statements given extensionally), hulls, overlap, linear filtration, mixed decomposition, load-bearing. tests.py: seeded checks -> results.json (RUN_LOG.txt). Requires sympy 1.14.0. Run: python tests.py
