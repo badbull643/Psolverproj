@@ -1,0 +1,7366 @@
+{
+  "family": [
+    {
+      "n": 8,
+      "planted_degree": 1,
+      "seed": 1729,
+      "elapsed_seconds": 0.0005356249998840212,
+      "attempts": [
+        {
+          "status": "PROVED_UNREACHABLE",
+          "degree": 1,
+          "features": 8,
+          "rank": 5,
+          "rounds": 6,
+          "rule_checks": 28,
+          "residual_column_terms": 35,
+          "compiled_terms": 12,
+          "polynomial": [
+            1,
+            4,
+            8,
+            16,
+            32,
+            128
+          ],
+          "trace": [
+            [
+              1,
+              0,
+              5
+            ],
+            [
+              2,
+              0,
+              9
+            ],
+            [
+              3,
+              0,
+              17
+            ],
+            [
+              4,
+              0,
+              33
+            ],
+            [
+              6,
+              0,
+              129
+            ]
+          ]
+        }
+      ],
+      "reachable_control": {
+        "status": "NO_CONSERVATION_SEPARATOR",
+        "degree": 1,
+        "features": 8,
+        "rank": 1,
+        "rounds": 1,
+        "rule_checks": 1,
+        "residual_column_terms": 1,
+        "compiled_terms": 12,
+        "witnesses": [
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            2
+          ]
+        ]
+      },
+      "bfs": {
+        "visited": 128,
+        "rule_checks": 896,
+        "seconds": 0.0025385080002706673
+      }
+    },
+    {
+      "n": 8,
+      "planted_degree": 1,
+      "seed": 4049,
+      "elapsed_seconds": 0.00018023299980995944,
+      "attempts": [
+        {
+          "status": "PROVED_UNREACHABLE",
+          "degree": 1,
+          "features": 8,
+          "rank": 4,
+          "rounds": 5,
+          "rule_checks": 20,
+          "residual_column_terms": 24,
+          "compiled_terms": 11,
+          "polynomial": [
+            1,
+            2,
+            8,
+            32,
+            128
+          ],
+          "trace": [
+            [
+              0,
+              0,
+              129
+            ],
+            [
+              1,
+              0,
+              130
+            ],
+            [
+              3,
+              0,
+              136
+            ],
+            [
+              5,
+              0,
+              160
+            ]
+          ]
+        }
+      ],
+      "reachable_control": {
+        "status": "NO_CONSERVATION_SEPARATOR",
+        "degree": 1,
+        "features": 8,
+        "rank": 1,
+        "rounds": 1,
+        "rule_checks": 1,
+        "residual_column_terms": 1,
+        "compiled_terms": 11,
+        "witnesses": [
+          [
+            0,
+            0,
+            129
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            129
+          ]
+        ]
+      },
+      "bfs": {
+        "visited": 128,
+        "rule_checks": 896,
+        "seconds": 0.002648904000125185
+      }
+    },
+    {
+      "n": 8,
+      "planted_degree": 1,
+      "seed": 9001,
+      "elapsed_seconds": 0.0001763379996191361,
+      "attempts": [
+        {
+          "status": "PROVED_UNREACHABLE",
+          "degree": 1,
+          "features": 8,
+          "rank": 5,
+          "rounds": 6,
+          "rule_checks": 28,
+          "residual_column_terms": 35,
+          "compiled_terms": 12,
+          "polynomial": [
+            1,
+            2,
+            8,
+            16,
+            64,
+            128
+          ],
+          "trace": [
+            [
+              0,
+              0,
+              3
+            ],
+            [
+              2,
+              0,
+              9
+            ],
+            [
+              3,
+              0,
+              17
+            ],
+            [
+              5,
+              0,
+              65
+            ],
+            [
+              6,
+              0,
+              129
+            ]
+          ]
+        }
+      ],
+      "reachable_control": {
+        "status": "NO_CONSERVATION_SEPARATOR",
+        "degree": 1,
+        "features": 8,
+        "rank": 1,
+        "rounds": 1,
+        "rule_checks": 1,
+        "residual_column_terms": 1,
+        "compiled_terms": 12,
+        "witnesses": [
+          [
+            0,
+            0,
+            3
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            3
+          ]
+        ]
+      },
+      "bfs": {
+        "visited": 128,
+        "rule_checks": 896,
+        "seconds": 0.002544373000091582
+      }
+    },
+    {
+      "n": 12,
+      "planted_degree": 1,
+      "seed": 1729,
+      "elapsed_seconds": 0.00039881099974081735,
+      "attempts": [
+        {
+          "status": "PROVED_UNREACHABLE",
+          "degree": 1,
+          "features": 12,
+          "rank": 6,
+          "rounds": 7,
+          "rule_checks": 44,
+          "residual_column_terms": 48,
+          "compiled_terms": 17,
+          "polynomial": [
+            1,
+            2,
+            32,
+            64,
+            128,
+            256,
+            1024
+          ],
+          "trace": [
+            [
+              0,
+              0,
+              1025
+            ],
+            [
+              1,
+              0,
+              1026
+            ],
+            [
+              5,
+              0,
+              1056
+            ],
+            [
+              6,
+              0,
+              1088
+            ],
+            [
+              7,
+              0,
+              1152
+            ],
+            [
+              8,
+              0,
+              1280
+            ]
+          ]
+        }
+      ],
+      "reachable_control": {
+        "status": "NO_CONSERVATION_SEPARATOR",
+        "degree": 1,
+        "features": 12,
+        "rank": 1,
+        "rounds": 1,
+        "rule_checks": 1,
+        "residual_column_terms": 1,
+        "compiled_terms": 17,
+        "witnesses": [
+          [
+            0,
+            0,
+            1025
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            1025
+          ]
+        ]
+      },
+      "bfs": {
+        "visited": 2048,
+        "rule_checks": 22528,
+        "seconds": 0.09365662599975622
+      }
+    },
+    {
+      "n": 12,
+      "planted_degree": 1,
+      "seed": 4049,
+      "elapsed_seconds": 0.0004010009997728048,
+      "attempts": [
+        {
+          "status": "PROVED_UNREACHABLE",
+          "degree": 1,
+          "features": 12,
+          "rank": 7,
+          "rounds": 8,
+          "rule_checks": 62,
+          "residual_column_terms": 63,
+          "compiled_terms": 18,
+          "polynomial": [
+            2,
+            8,
+            64,
+            128,
+            256,
+            512,
+            1024,
+            2048
+          ],
+          "trace": [
+            [
+              1,
+              0,
+              1026
+            ],
+            [
+              3,
+              0,
+              1032
+            ],
+            [
+              6,
+              0,
+              1088
+            ],
+            [
+              7,
+              0,
+              1152
+            ],
+            [
+              8,
+              0,
+              1280
+            ],
+            [
+              9,
+              0,
+              1536
+            ],
+            [
+              10,
+              0,
+              3072
+            ]
+          ]
+        }
+      ],
+      "reachable_control": {
+        "status": "NO_CONSERVATION_SEPARATOR",
+        "degree": 1,
+        "features": 12,
+        "rank": 1,
+        "rounds": 1,
+        "rule_checks": 1,
+        "residual_column_terms": 1,
+        "compiled_terms": 18,
+        "witnesses": [
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "bfs": {
+        "visited": 2048,
+        "rule_checks": 22528,
+        "seconds": 0.09635204000005615
+      }
+    },
+    {
+      "n": 12,
+      "planted_degree": 1,
+      "seed": 9001,
+      "elapsed_seconds": 0.0003638500002125511,
+      "attempts": [
+        {
+          "status": "PROVED_UNREACHABLE",
+          "degree": 1,
+          "features": 12,
+          "rank": 6,
+          "rounds": 7,
+          "rule_checks": 54,
+          "residual_column_terms": 48,
+          "compiled_terms": 17,
+          "polynomial": [
+            1,
+            4,
+            32,
+            128,
+            256,
+            1024,
+            2048
+          ],
+          "trace": [
+            [
+              1,
+              0,
+              5
+            ],
+            [
+              4,
+              0,
+              33
+            ],
+            [
+              6,
+              0,
+              129
+            ],
+            [
+              7,
+              0,
+              257
+            ],
+            [
+              9,
+              0,
+              1025
+            ],
+            [
+              10,
+              0,
+              2049
+            ]
+          ]
+        }
+      ],
+      "reachable_control": {
+        "status": "NO_CONSERVATION_SEPARATOR",
+        "degree": 1,
+        "features": 12,
+        "rank": 1,
+        "rounds": 1,
+        "rule_checks": 1,
+        "residual_column_terms": 1,
+        "compiled_terms": 17,
+        "witnesses": [
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            2
+          ]
+        ]
+      },
+      "bfs": {
+        "visited": 2048,
+        "rule_checks": 22528,
+        "seconds": 0.09488885200016739
+      }
+    },
+    {
+      "n": 20,
+      "planted_degree": 1,
+      "seed": 1729,
+      "elapsed_seconds": 0.0013581909997810726,
+      "attempts": [
+        {
+          "status": "PROVED_UNREACHABLE",
+          "degree": 1,
+          "features": 20,
+          "rank": 12,
+          "rounds": 13,
+          "rule_checks": 125,
+          "residual_column_terms": 168,
+          "compiled_terms": 31,
+          "polynomial": [
+            1,
+            2,
+            4,
+            8,
+            32,
+            64,
+            128,
+            512,
+            2048,
+            16384,
+            32768,
+            65536,
+            131072
+          ],
+          "trace": [
+            [
+              0,
+              0,
+              3
+            ],
+            [
+              1,
+              0,
+              6
+            ],
+            [
+              2,
+              0,
+              10
+            ],
+            [
+              4,
+              0,
+              34
+            ],
+            [
+              5,
+              0,
+              66
+            ],
+            [
+              6,
+              0,
+              130
+            ],
+            [
+              8,
+              0,
+              514
+            ],
+            [
+              10,
+              0,
+              2050
+            ],
+            [
+              13,
+              0,
+              16386
+            ],
+            [
+              14,
+              0,
+              32770
+            ],
+            [
+              15,
+              0,
+              65538
+            ],
+            [
+              16,
+              0,
+              131074
+            ]
+          ]
+        }
+      ],
+      "reachable_control": {
+        "status": "NO_CONSERVATION_SEPARATOR",
+        "degree": 1,
+        "features": 20,
+        "rank": 1,
+        "rounds": 1,
+        "rule_checks": 1,
+        "residual_column_terms": 1,
+        "compiled_terms": 31,
+        "witnesses": [
+          [
+            0,
+            0,
+            3
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "n": 20,
+      "planted_degree": 1,
+      "seed": 4049,
+      "elapsed_seconds": 0.0011013240000465885,
+      "attempts": [
+        {
+          "status": "PROVED_UNREACHABLE",
+          "degree": 1,
+          "features": 20,
+          "rank": 13,
+          "rounds": 14,
+          "rule_checks": 156,
+          "residual_column_terms": 195,
+          "compiled_terms": 32,
+          "polynomial": [
+            2,
+            4,
+            8,
+            32,
+            64,
+            128,
+            1024,
+            2048,
+            8192,
+            16384,
+            65536,
+            131072,
+            262144,
+            524288
+          ],
+          "trace": [
+            [
+              1,
+              0,
+              16386
+            ],
+            [
+              2,
+              0,
+              16388
+            ],
+            [
+              3,
+              0,
+              16392
+            ],
+            [
+              5,
+              0,
+              16416
+            ],
+            [
+              6,
+              0,
+              16448
+            ],
+            [
+              7,
+              0,
+              16512
+            ],
+            [
+              10,
+              0,
+              17408
+            ],
+            [
+              11,
+              0,
+              18432
+            ],
+            [
+              13,
+              0,
+              24576
+            ],
+            [
+              15,
+              0,
+              81920
+            ],
+            [
+              16,
+              0,
+              147456
+            ],
+            [
+              17,
+              0,
+              278528
+            ],
+            [
+              18,
+              0,
+              540672
+            ]
+          ]
+        }
+      ],
+      "reachable_control": {
+        "status": "NO_CONSERVATION_SEPARATOR",
+        "degree": 1,
+        "features": 20,
+        "rank": 1,
+        "rounds": 1,
+        "rule_checks": 1,
+        "residual_column_terms": 1,
+        "compiled_terms": 32,
+        "witnesses": [
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "n": 20,
+      "planted_degree": 1,
+      "seed": 9001,
+      "elapsed_seconds": 0.0009878569999273168,
+      "attempts": [
+        {
+          "status": "PROVED_UNREACHABLE",
+          "degree": 1,
+          "features": 20,
+          "rank": 11,
+          "rounds": 12,
+          "rule_checks": 142,
+          "residual_column_terms": 143,
+          "compiled_terms": 30,
+          "polynomial": [
+            1,
+            2,
+            8,
+            32,
+            512,
+            1024,
+            8192,
+            16384,
+            32768,
+            65536,
+            262144,
+            524288
+          ],
+          "trace": [
+            [
+              0,
+              0,
+              3
+            ],
+            [
+              2,
+              0,
+              10
+            ],
+            [
+              4,
+              0,
+              34
+            ],
+            [
+              8,
+              0,
+              514
+            ],
+            [
+              9,
+              0,
+              1026
+            ],
+            [
+              12,
+              0,
+              8194
+            ],
+            [
+              13,
+              0,
+              16386
+            ],
+            [
+              14,
+              0,
+              32770
+            ],
+            [
+              15,
+              0,
+              65538
+            ],
+            [
+              17,
+              0,
+              262146
+            ],
+            [
+              18,
+              0,
+              524290
+            ]
+          ]
+        }
+      ],
+      "reachable_control": {
+        "status": "NO_CONSERVATION_SEPARATOR",
+        "degree": 1,
+        "features": 20,
+        "rank": 1,
+        "rounds": 1,
+        "rule_checks": 1,
+        "residual_column_terms": 1,
+        "compiled_terms": 30,
+        "witnesses": [
+          [
+            0,
+            0,
+            3
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "n": 8,
+      "planted_degree": 2,
+      "seed": 1729,
+      "elapsed_seconds": 0.0006770850000066275,
+      "attempts": [
+        {
+          "status": "NO_CONSERVATION_SEPARATOR",
+          "degree": 1,
+          "features": 8,
+          "rank": 2,
+          "rounds": 2,
+          "rule_checks": 2,
+          "residual_column_terms": 3,
+          "compiled_terms": 17,
+          "witnesses": [
+            [
+              0,
+              128,
+              131
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ],
+          "trace": [
+            [
+              0,
+              128,
+              131
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "status": "PROVED_UNREACHABLE",
+          "degree": 2,
+          "features": 36,
+          "rank": 10,
+          "rounds": 11,
+          "rule_checks": 27,
+          "residual_column_terms": 73,
+          "compiled_terms": 142,
+          "polynomial": [
+            1,
+            4,
+            8,
+            72,
+            80,
+            130,
+            136
+          ],
+          "trace": [
+            [
+              0,
+              128,
+              131
+            ],
+            [
+              1,
+              0,
+              5
+            ],
+            [
+              0,
+              132,
+              135
+            ],
+            [
+              0,
+              4,
+              6
+            ],
+            [
+              2,
+              0,
+              9
+            ],
+            [
+              0,
+              136,
+              139
+            ],
+            [
+              0,
+              8,
+              10
+            ],
+            [
+              2,
+              64,
+              72
+            ],
+            [
+              2,
+              128,
+              136
+            ],
+            [
+              3,
+              64,
+              81
+            ]
+          ]
+        }
+      ],
+      "reachable_control": {
+        "status": "NO_CONSERVATION_SEPARATOR",
+        "degree": 2,
+        "features": 36,
+        "rank": 1,
+        "rounds": 1,
+        "rule_checks": 1,
+        "residual_column_terms": 1,
+        "compiled_terms": 142,
+        "witnesses": [
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            2
+          ]
+        ]
+      },
+      "bfs": {
+        "visited": 128,
+        "rule_checks": 896,
+        "seconds": 0.002871901999697002
+      }
+    },
+    {
+      "n": 8,
+      "planted_degree": 2,
+      "seed": 4049,
+      "elapsed_seconds": 0.0006784959996366524,
+      "attempts": [
+        {
+          "status": "NO_CONSERVATION_SEPARATOR",
+          "degree": 1,
+          "features": 8,
+          "rank": 2,
+          "rounds": 2,
+          "rule_checks": 2,
+          "residual_column_terms": 5,
+          "compiled_terms": 16,
+          "witnesses": [
+            [
+              0,
+              0,
+              129
+            ],
+            [
+              0,
+              16,
+              17
+            ]
+          ],
+          "trace": [
+            [
+              0,
+              0,
+              129
+            ],
+            [
+              0,
+              16,
+              17
+            ]
+          ]
+        },
+        {
+          "status": "PROVED_UNREACHABLE",
+          "degree": 2,
+          "features": 36,
+          "rank": 10,
+          "rounds": 11,
+          "rule_checks": 26,
+          "residual_column_terms": 84,
+          "compiled_terms": 135,
+          "polynomial": [
+            1,
+            10,
+            17,
+            24,
+            80,
+            128
+          ],
+          "trace": [
+            [
+              0,
+              0,
+              129
+            ],
+            [
+              0,
+              1,
+              128
+            ],
+            [
+              0,
+              16,
+              17
+            ],
+            [
+              1,
+              8,
+              138
+            ],
+            [
+              0,
+              8,
+              137
+            ],
+            [
+              0,
+              2,
+              131
+            ],
+            [
+              3,
+              16,
+              152
+            ],
+            [
+              1,
+              24,
+              154
+            ],
+            [
+              4,
+              64,
+              208
+            ],
+            [
+              0,
+              64,
+              193
+            ]
+          ]
+        }
+      ],
+      "reachable_control": {
+        "status": "NO_CONSERVATION_SEPARATOR",
+        "degree": 2,
+        "features": 36,
+        "rank": 1,
+        "rounds": 1,
+        "rule_checks": 1,
+        "residual_column_terms": 1,
+        "compiled_terms": 135,
+        "witnesses": [
+          [
+            0,
+            0,
+            129
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            129
+          ]
+        ]
+      },
+      "bfs": {
+        "visited": 128,
+        "rule_checks": 896,
+        "seconds": 0.0025424840000596305
+      }
+    },
+    {
+      "n": 8,
+      "planted_degree": 2,
+      "seed": 9001,
+      "elapsed_seconds": 0.0005640970002787071,
+      "attempts": [
+        {
+          "status": "NO_CONSERVATION_SEPARATOR",
+          "degree": 1,
+          "features": 8,
+          "rank": 2,
+          "rounds": 2,
+          "rule_checks": 2,
+          "residual_column_terms": 3,
+          "compiled_terms": 16,
+          "witnesses": [
+            [
+              0,
+              16,
+              19
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ],
+          "trace": [
+            [
+              0,
+              16,
+              19
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "status": "PROVED_UNREACHABLE",
+          "degree": 2,
+          "features": 36,
+          "rank": 7,
+          "rounds": 8,
+          "rule_checks": 25,
+          "residual_column_terms": 67,
+          "compiled_terms": 135,
+          "polynomial": [
+            1,
+            16,
+            18,
+            36,
+            68,
+            160
+          ],
+          "trace": [
+            [
+              0,
+              16,
+              19
+            ],
+            [
+              1,
+              32,
+              37
+            ],
+            [
+              1,
+              64,
+              69
+            ],
+            [
+              3,
+              0,
+              17
+            ],
+            [
+              1,
+              48,
+              53
+            ],
+            [
+              1,
+              16,
+              20
+            ],
+            [
+              4,
+              128,
+              161
+            ]
+          ]
+        }
+      ],
+      "reachable_control": {
+        "status": "NO_CONSERVATION_SEPARATOR",
+        "degree": 2,
+        "features": 36,
+        "rank": 1,
+        "rounds": 1,
+        "rule_checks": 1,
+        "residual_column_terms": 1,
+        "compiled_terms": 135,
+        "witnesses": [
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            2
+          ]
+        ]
+      },
+      "bfs": {
+        "visited": 128,
+        "rule_checks": 896,
+        "seconds": 0.0029753359999631357
+      }
+    },
+    {
+      "n": 12,
+      "planted_degree": 2,
+      "seed": 1729,
+      "elapsed_seconds": 0.0023548710000795836,
+      "attempts": [
+        {
+          "status": "NO_CONSERVATION_SEPARATOR",
+          "degree": 1,
+          "features": 12,
+          "rank": 2,
+          "rounds": 2,
+          "rule_checks": 2,
+          "residual_column_terms": 5,
+          "compiled_terms": 27,
+          "witnesses": [
+            [
+              0,
+              0,
+              1025
+            ],
+            [
+              0,
+              8,
+              9
+            ]
+          ],
+          "trace": [
+            [
+              0,
+              0,
+              1025
+            ],
+            [
+              0,
+              8,
+              9
+            ]
+          ]
+        },
+        {
+          "status": "PROVED_UNREACHABLE",
+          "degree": 2,
+          "features": 78,
+          "rank": 22,
+          "rounds": 23,
+          "rule_checks": 62,
+          "residual_column_terms": 241,
+          "compiled_terms": 334,
+          "polynomial": [
+            1,
+            2,
+            6,
+            9,
+            64,
+            72,
+            128,
+            288,
+            520,
+            1024,
+            2052
+          ],
+          "trace": [
+            [
+              0,
+              0,
+              1025
+            ],
+            [
+              0,
+              1,
+              1024
+            ],
+            [
+              0,
+              8,
+              9
+            ],
+            [
+              1,
+              0,
+              1026
+            ],
+            [
+              0,
+              2,
+              1027
+            ],
+            [
+              0,
+              10,
+              11
+            ],
+            [
+              1,
+              4,
+              6
+            ],
+            [
+              2,
+              2048,
+              3076
+            ],
+            [
+              0,
+              2048,
+              3073
+            ],
+            [
+              3,
+              64,
+              1096
+            ],
+            [
+              0,
+              64,
+              1089
+            ],
+            [
+              1,
+              8,
+              1034
+            ],
+            [
+              3,
+              512,
+              1544
+            ],
+            [
+              0,
+              512,
+              1537
+            ],
+            [
+              5,
+              256,
+              1312
+            ],
+            [
+              0,
+              256,
+              1281
+            ],
+            [
+              0,
+              32,
+              1057
+            ],
+            [
+              6,
+              0,
+              1088
+            ],
+            [
+              0,
+              72,
+              73
+            ],
+            [
+              7,
+              0,
+              1152
+            ],
+            [
+              0,
+              128,
+              1153
+            ],
+            [
+              0,
+              136,
+              137
+            ]
+          ]
+        }
+      ],
+      "reachable_control": {
+        "status": "NO_CONSERVATION_SEPARATOR",
+        "degree": 2,
+        "features": 78,
+        "rank": 1,
+        "rounds": 1,
+        "rule_checks": 1,
+        "residual_column_terms": 1,
+        "compiled_terms": 334,
+        "witnesses": [
+          [
+            0,
+            0,
+            1025
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            1025
+          ]
+        ]
+      },
+      "bfs": {
+        "visited": 2048,
+        "rule_checks": 22528,
+        "seconds": 0.10163701400006175
+      }
+    },
+    {
+      "n": 12,
+      "planted_degree": 2,
+      "seed": 4049,
+      "elapsed_seconds": 0.002336487999855308,
+      "attempts": [
+        {
+          "status": "NO_CONSERVATION_SEPARATOR",
+          "degree": 1,
+          "features": 12,
+          "rank": 2,
+          "rounds": 2,
+          "rule_checks": 2,
+          "residual_column_terms": 5,
+          "compiled_terms": 27,
+          "witnesses": [
+            [
+              0,
+              0,
+              1025
+            ],
+            [
+              0,
+              256,
+              257
+            ]
+          ],
+          "trace": [
+            [
+              0,
+              0,
+              1025
+            ],
+            [
+              0,
+              256,
+              257
+            ]
+          ]
+        },
+        {
+          "status": "PROVED_UNREACHABLE",
+          "degree": 2,
+          "features": 78,
+          "rank": 21,
+          "rounds": 22,
+          "rule_checks": 75,
+          "residual_column_terms": 251,
+          "compiled_terms": 332,
+          "polynomial": [
+            1,
+            66,
+            72,
+            130,
+            256,
+            257,
+            264,
+            512,
+            576,
+            1024,
+            2048
+          ],
+          "trace": [
+            [
+              0,
+              0,
+              1025
+            ],
+            [
+              0,
+              1,
+              1024
+            ],
+            [
+              0,
+              256,
+              257
+            ],
+            [
+              1,
+              64,
+              1090
+            ],
+            [
+              0,
+              64,
+              1089
+            ],
+            [
+              0,
+              2,
+              1027
+            ],
+            [
+              1,
+              128,
+              1154
+            ],
+            [
+              0,
+              128,
+              1153
+            ],
+            [
+              3,
+              64,
+              1096
+            ],
+            [
+              0,
+              8,
+              1033
+            ],
+            [
+              3,
+              256,
+              1288
+            ],
+            [
+              1,
+              320,
+              1346
+            ],
+            [
+              6,
+              512,
+              1600
+            ],
+            [
+              0,
+              512,
+              1537
+            ],
+            [
+              8,
+              0,
+              1280
+            ],
+            [
+              1,
+              256,
+              258
+            ],
+            [
+              9,
+              0,
+              1536
+            ],
+            [
+              0,
+              768,
+              769
+            ],
+            [
+              10,
+              0,
+              3072
+            ],
+            [
+              0,
+              2048,
+              3073
+            ],
+            [
+              0,
+              2304,
+              2305
+            ]
+          ]
+        }
+      ],
+      "reachable_control": {
+        "status": "NO_CONSERVATION_SEPARATOR",
+        "degree": 2,
+        "features": 78,
+        "rank": 1,
+        "rounds": 1,
+        "rule_checks": 1,
+        "residual_column_terms": 1,
+        "compiled_terms": 332,
+        "witnesses": [
+          [
+            0,
+            0,
+            1025
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            1025
+          ]
+        ]
+      },
+      "bfs": {
+        "visited": 2048,
+        "rule_checks": 22528,
+        "seconds": 0.0932274189999589
+      }
+    },
+    {
+      "n": 12,
+      "planted_degree": 2,
+      "seed": 9001,
+      "elapsed_seconds": 0.0020178980003038305,
+      "attempts": [
+        {
+          "status": "NO_CONSERVATION_SEPARATOR",
+          "degree": 1,
+          "features": 12,
+          "rank": 2,
+          "rounds": 2,
+          "rule_checks": 2,
+          "residual_column_terms": 3,
+          "compiled_terms": 24,
+          "witnesses": [
+            [
+              0,
+              64,
+              67
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ],
+          "trace": [
+            [
+              0,
+              64,
+              67
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "status": "PROVED_UNREACHABLE",
+          "degree": 2,
+          "features": 78,
+          "rank": 9,
+          "rounds": 10,
+          "rule_checks": 44,
+          "residual_column_terms": 99,
+          "compiled_terms": 299,
+          "polynomial": [
+            1,
+            8,
+            24,
+            66,
+            288,
+            516,
+            2304,
+            2560
+          ],
+          "trace": [
+            [
+              0,
+              64,
+              67
+            ],
+            [
+              1,
+              512,
+              517
+            ],
+            [
+              2,
+              0,
+              9
+            ],
+            [
+              0,
+              72,
+              75
+            ],
+            [
+              0,
+              8,
+              10
+            ],
+            [
+              2,
+              16,
+              24
+            ],
+            [
+              4,
+              256,
+              289
+            ],
+            [
+              7,
+              2048,
+              2305
+            ],
+            [
+              8,
+              2048,
+              2561
+            ]
+          ]
+        }
+      ],
+      "reachable_control": {
+        "status": "NO_CONSERVATION_SEPARATOR",
+        "degree": 2,
+        "features": 78,
+        "rank": 1,
+        "rounds": 1,
+        "rule_checks": 1,
+        "residual_column_terms": 1,
+        "compiled_terms": 299,
+        "witnesses": [
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            2
+          ]
+        ]
+      },
+      "bfs": {
+        "visited": 2048,
+        "rule_checks": 22528,
+        "seconds": 0.09752243499997348
+      }
+    },
+    {
+      "n": 16,
+      "planted_degree": 2,
+      "seed": 1729,
+      "elapsed_seconds": 0.004950054999881104,
+      "attempts": [
+        {
+          "status": "NO_CONSERVATION_SEPARATOR",
+          "degree": 1,
+          "features": 16,
+          "rank": 2,
+          "rounds": 2,
+          "rule_checks": 2,
+          "residual_column_terms": 3,
+          "compiled_terms": 34,
+          "witnesses": [
+            [
+              0,
+              512,
+              515
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "trace": [
+            [
+              0,
+              512,
+              515
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "status": "PROVED_UNREACHABLE",
+          "degree": 2,
+          "features": 136,
+          "rank": 17,
+          "rounds": 18,
+          "rule_checks": 74,
+          "residual_column_terms": 207,
+          "compiled_terms": 555,
+          "polynomial": [
+            2,
+            16,
+            32,
+            288,
+            512,
+            513,
+            1028,
+            2112,
+            2560,
+            4100,
+            16392,
+            16416
+          ],
+          "trace": [
+            [
+              0,
+              512,
+              515
+            ],
+            [
+              1,
+              1024,
+              1030
+            ],
+            [
+              1,
+              4096,
+              4102
+            ],
+            [
+              1,
+              1536,
+              1542
+            ],
+            [
+              1,
+              512,
+              516
+            ],
+            [
+              2,
+              16384,
+              16394
+            ],
+            [
+              3,
+              0,
+              18
+            ],
+            [
+              0,
+              528,
+              531
+            ],
+            [
+              0,
+              16,
+              17
+            ],
+            [
+              4,
+              0,
+              34
+            ],
+            [
+              0,
+              544,
+              547
+            ],
+            [
+              0,
+              32,
+              33
+            ],
+            [
+              4,
+              256,
+              288
+            ],
+            [
+              4,
+              16384,
+              16416
+            ],
+            [
+              5,
+              2048,
+              2114
+            ],
+            [
+              8,
+              0,
+              514
+            ],
+            [
+              8,
+              2048,
+              2560
+            ]
+          ]
+        }
+      ],
+      "reachable_control": {
+        "status": "NO_CONSERVATION_SEPARATOR",
+        "degree": 2,
+        "features": 136,
+        "rank": 1,
+        "rounds": 1,
+        "rule_checks": 1,
+        "residual_column_terms": 1,
+        "compiled_terms": 555,
+        "witnesses": [
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "n": 16,
+      "planted_degree": 2,
+      "seed": 4049,
+      "elapsed_seconds": 0.004448657000011735,
+      "attempts": [
+        {
+          "status": "NO_CONSERVATION_SEPARATOR",
+          "degree": 1,
+          "features": 16,
+          "rank": 2,
+          "rounds": 2,
+          "rule_checks": 4,
+          "residual_column_terms": 5,
+          "compiled_terms": 36,
+          "witnesses": [
+            [
+              1,
+              4,
+              16390
+            ],
+            [
+              1,
+              0,
+              2
+            ]
+          ],
+          "trace": [
+            [
+              1,
+              4,
+              16390
+            ],
+            [
+              1,
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "status": "PROVED_UNREACHABLE",
+          "degree": 2,
+          "features": 136,
+          "rank": 27,
+          "rounds": 28,
+          "rule_checks": 131,
+          "residual_column_terms": 408,
+          "compiled_terms": 583,
+          "polynomial": [
+            6,
+            20,
+            32,
+            64,
+            66,
+            128,
+            132,
+            136,
+            288,
+            1024,
+            2048,
+            3072,
+            10240,
+            16384
+          ],
+          "trace": [
+            [
+              1,
+              4,
+              16390
+            ],
+            [
+              1,
+              64,
+              16450
+            ],
+            [
+              2,
+              16384,
+              16388
+            ],
+            [
+              1,
+              16384,
+              16386
+            ],
+            [
+              1,
+              68,
+              70
+            ],
+            [
+              2,
+              16,
+              16404
+            ],
+            [
+              1,
+              20,
+              16406
+            ],
+            [
+              2,
+              128,
+              16516
+            ],
+            [
+              1,
+              132,
+              16518
+            ],
+            [
+              3,
+              128,
+              16520
+            ],
+            [
+              1,
+              12,
+              16398
+            ],
+            [
+              5,
+              0,
+              16416
+            ],
+            [
+              1,
+              36,
+              16422
+            ],
+            [
+              1,
+              32,
+              34
+            ],
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              5,
+              256,
+              288
+            ],
+            [
+              6,
+              0,
+              16448
+            ],
+            [
+              7,
+              0,
+              16512
+            ],
+            [
+              1,
+              128,
+              130
+            ],
+            [
+              10,
+              0,
+              17408
+            ],
+            [
+              1,
+              1028,
+              17414
+            ],
+            [
+              1,
+              1024,
+              1026
+            ],
+            [
+              10,
+              2048,
+              3072
+            ],
+            [
+              11,
+              0,
+              18432
+            ],
+            [
+              1,
+              2052,
+              18438
+            ],
+            [
+              1,
+              2048,
+              2050
+            ],
+            [
+              11,
+              8192,
+              10240
+            ]
+          ]
+        }
+      ],
+      "reachable_control": {
+        "status": "NO_CONSERVATION_SEPARATOR",
+        "degree": 2,
+        "features": 136,
+        "rank": 1,
+        "rounds": 1,
+        "rule_checks": 1,
+        "residual_column_terms": 1,
+        "compiled_terms": 583,
+        "witnesses": [
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "n": 16,
+      "planted_degree": 2,
+      "seed": 9001,
+      "elapsed_seconds": 0.0035158570003659406,
+      "attempts": [
+        {
+          "status": "NO_CONSERVATION_SEPARATOR",
+          "degree": 1,
+          "features": 16,
+          "rank": 2,
+          "rounds": 2,
+          "rule_checks": 2,
+          "residual_column_terms": 5,
+          "compiled_terms": 32,
+          "witnesses": [
+            [
+              0,
+              256,
+              259
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "trace": [
+            [
+              0,
+              256,
+              259
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "status": "PROVED_UNREACHABLE",
+          "degree": 2,
+          "features": 136,
+          "rank": 14,
+          "rounds": 15,
+          "rule_checks": 79,
+          "residual_column_terms": 203,
+          "compiled_terms": 527,
+          "polynomial": [
+            2,
+            257,
+            520,
+            768,
+            1025,
+            2176,
+            4096,
+            4160,
+            32776,
+            49152
+          ],
+          "trace": [
+            [
+              0,
+              256,
+              259
+            ],
+            [
+              0,
+              1024,
+              1027
+            ],
+            [
+              2,
+              512,
+              522
+            ],
+            [
+              2,
+              32768,
+              32778
+            ],
+            [
+              2,
+              768,
+              778
+            ],
+            [
+              2,
+              256,
+              264
+            ],
+            [
+              0,
+              1280,
+              1281
+            ],
+            [
+              5,
+              4096,
+              4162
+            ],
+            [
+              6,
+              2048,
+              2178
+            ],
+            [
+              7,
+              512,
+              770
+            ],
+            [
+              11,
+              0,
+              4098
+            ],
+            [
+              0,
+              4352,
+              4355
+            ],
+            [
+              0,
+              4096,
+              4097
+            ],
+            [
+              13,
+              32768,
+              49154
+            ]
+          ]
+        }
+      ],
+      "reachable_control": {
+        "status": "NO_CONSERVATION_SEPARATOR",
+        "degree": 2,
+        "features": 136,
+        "rank": 1,
+        "rounds": 1,
+        "rule_checks": 1,
+        "residual_column_terms": 1,
+        "compiled_terms": 527,
+        "witnesses": [
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "n": 24,
+      "planted_degree": 2,
+      "seed": 1729,
+      "elapsed_seconds": 0.05055434499990952,
+      "attempts": [
+        {
+          "status": "NO_CONSERVATION_SEPARATOR",
+          "degree": 1,
+          "features": 24,
+          "rank": 2,
+          "rounds": 2,
+          "rule_checks": 2,
+          "residual_column_terms": 5,
+          "compiled_terms": 52,
+          "witnesses": [
+            [
+              0,
+              4096,
+              1052673
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "trace": [
+            [
+              0,
+              4096,
+              1052673
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "status": "PROVED_UNREACHABLE",
+          "degree": 2,
+          "features": 300,
+          "rank": 39,
+          "rounds": 40,
+          "rule_checks": 191,
+          "residual_column_terms": 669,
+          "compiled_terms": 1263,
+          "polynomial": [
+            4,
+            8,
+            12,
+            68,
+            128,
+            192,
+            384,
+            2080,
+            4097,
+            32769,
+            32776,
+            163840,
+            262208,
+            262656,
+            1048576,
+            2097152,
+            2113536,
+            8388608
+          ],
+          "trace": [
+            [
+              0,
+              4096,
+              1052673
+            ],
+            [
+              0,
+              32768,
+              1081345
+            ],
+            [
+              2,
+              0,
+              1048580
+            ],
+            [
+              0,
+              4100,
+              1052677
+            ],
+            [
+              0,
+              4,
+              5
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              2,
+              8,
+              12
+            ],
+            [
+              2,
+              64,
+              68
+            ],
+            [
+              2,
+              4096,
+              1052676
+            ],
+            [
+              2,
+              32768,
+              1081348
+            ],
+            [
+              2,
+              4104,
+              4108
+            ],
+            [
+              0,
+              1048576,
+              1048577
+            ],
+            [
+              0,
+              36864,
+              36865
+            ],
+            [
+              3,
+              0,
+              1048584
+            ],
+            [
+              0,
+              4104,
+              1052681
+            ],
+            [
+              0,
+              8,
+              9
+            ],
+            [
+              3,
+              32768,
+              32776
+            ],
+            [
+              5,
+              2048,
+              1050656
+            ],
+            [
+              0,
+              6144,
+              1054721
+            ],
+            [
+              0,
+              4128,
+              1052705
+            ],
+            [
+              6,
+              128,
+              1048768
+            ],
+            [
+              0,
+              4224,
+              1052801
+            ],
+            [
+              0,
+              4160,
+              1052737
+            ],
+            [
+              6,
+              262144,
+              1310784
+            ],
+            [
+              0,
+              266240,
+              1314817
+            ],
+            [
+              7,
+              0,
+              1048704
+            ],
+            [
+              0,
+              128,
+              129
+            ],
+            [
+              7,
+              256,
+              384
+            ],
+            [
+              9,
+              262144,
+              1311232
+            ],
+            [
+              0,
+              4608,
+              1053185
+            ],
+            [
+              14,
+              2097152,
+              3162112
+            ],
+            [
+              0,
+              2101248,
+              3149825
+            ],
+            [
+              15,
+              131072,
+              1212416
+            ],
+            [
+              0,
+              135168,
+              1183745
+            ],
+            [
+              20,
+              0,
+              3145728
+            ],
+            [
+              0,
+              2097152,
+              2097153
+            ],
+            [
+              22,
+              0,
+              9437184
+            ],
+            [
+              0,
+              8392704,
+              9441281
+            ],
+            [
+              0,
+              8388608,
+              8388609
+            ]
+          ]
+        }
+      ],
+      "reachable_control": {
+        "status": "NO_CONSERVATION_SEPARATOR",
+        "degree": 2,
+        "features": 300,
+        "rank": 1,
+        "rounds": 1,
+        "rule_checks": 1,
+        "residual_column_terms": 1,
+        "compiled_terms": 1263,
+        "witnesses": [
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "n": 24,
+      "planted_degree": 2,
+      "seed": 4049,
+      "elapsed_seconds": 0.013276087000122061,
+      "attempts": [
+        {
+          "status": "NO_CONSERVATION_SEPARATOR",
+          "degree": 1,
+          "features": 24,
+          "rank": 2,
+          "rounds": 2,
+          "rule_checks": 4,
+          "residual_column_terms": 5,
+          "compiled_terms": 56,
+          "witnesses": [
+            [
+              1,
+              256,
+              2097410
+            ],
+            [
+              1,
+              0,
+              2
+            ]
+          ],
+          "trace": [
+            [
+              1,
+              256,
+              2097410
+            ],
+            [
+              1,
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "status": "PROVED_UNREACHABLE",
+          "degree": 2,
+          "features": 300,
+          "rank": 51,
+          "rounds": 52,
+          "rule_checks": 312,
+          "residual_column_terms": 891,
+          "compiled_terms": 1359,
+          "polynomial": [
+            24,
+            32,
+            64,
+            128,
+            144,
+            192,
+            258,
+            1024,
+            2048,
+            32768,
+            32832,
+            34816,
+            65538,
+            69632,
+            131072,
+            131076,
+            270336,
+            1048576,
+            2097152,
+            4194304,
+            4259840,
+            8912896
+          ],
+          "trace": [
+            [
+              1,
+              256,
+              2097410
+            ],
+            [
+              1,
+              65536,
+              2162690
+            ],
+            [
+              2,
+              131072,
+              2228228
+            ],
+            [
+              1,
+              131328,
+              2228482
+            ],
+            [
+              1,
+              260,
+              2097414
+            ],
+            [
+              2,
+              131328,
+              2228484
+            ],
+            [
+              2,
+              256,
+              260
+            ],
+            [
+              1,
+              2097152,
+              2097154
+            ],
+            [
+              1,
+              65792,
+              65794
+            ],
+            [
+              3,
+              16,
+              2097176
+            ],
+            [
+              1,
+              272,
+              2097426
+            ],
+            [
+              1,
+              264,
+              2097418
+            ],
+            [
+              4,
+              128,
+              2097296
+            ],
+            [
+              1,
+              384,
+              2097538
+            ],
+            [
+              5,
+              0,
+              2097184
+            ],
+            [
+              1,
+              288,
+              2097442
+            ],
+            [
+              1,
+              32,
+              34
+            ],
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              6,
+              0,
+              2097216
+            ],
+            [
+              1,
+              320,
+              2097474
+            ],
+            [
+              1,
+              64,
+              66
+            ],
+            [
+              6,
+              128,
+              192
+            ],
+            [
+              6,
+              32768,
+              32832
+            ],
+            [
+              7,
+              0,
+              2097280
+            ],
+            [
+              1,
+              128,
+              130
+            ],
+            [
+              10,
+              0,
+              2098176
+            ],
+            [
+              1,
+              1280,
+              2098434
+            ],
+            [
+              1,
+              1024,
+              1026
+            ],
+            [
+              11,
+              0,
+              2099200
+            ],
+            [
+              1,
+              2304,
+              2099458
+            ],
+            [
+              1,
+              2048,
+              2050
+            ],
+            [
+              11,
+              32768,
+              34816
+            ],
+            [
+              12,
+              65536,
+              2166784
+            ],
+            [
+              1,
+              4352,
+              2101506
+            ],
+            [
+              13,
+              262144,
+              2367488
+            ],
+            [
+              1,
+              262400,
+              2359554
+            ],
+            [
+              1,
+              8448,
+              2105602
+            ],
+            [
+              15,
+              0,
+              2129920
+            ],
+            [
+              1,
+              33024,
+              2130178
+            ],
+            [
+              1,
+              32768,
+              32770
+            ],
+            [
+              16,
+              4194304,
+              6356992
+            ],
+            [
+              1,
+              4194560,
+              6291714
+            ],
+            [
+              17,
+              0,
+              2228224
+            ],
+            [
+              1,
+              131072,
+              131074
+            ],
+            [
+              19,
+              8388608,
+              11010048
+            ],
+            [
+              1,
+              8388864,
+              10486018
+            ],
+            [
+              20,
+              0,
+              3145728
+            ],
+            [
+              1,
+              1048832,
+              3145986
+            ],
+            [
+              1,
+              1048576,
+              1048578
+            ],
+            [
+              21,
+              0,
+              6291456
+            ],
+            [
+              1,
+              4194304,
+              4194306
+            ]
+          ]
+        }
+      ],
+      "reachable_control": {
+        "status": "NO_CONSERVATION_SEPARATOR",
+        "degree": 2,
+        "features": 300,
+        "rank": 1,
+        "rounds": 1,
+        "rule_checks": 1,
+        "residual_column_terms": 1,
+        "compiled_terms": 1359,
+        "witnesses": [
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "n": 24,
+      "planted_degree": 2,
+      "seed": 9001,
+      "elapsed_seconds": 0.011436649000188481,
+      "attempts": [
+        {
+          "status": "NO_CONSERVATION_SEPARATOR",
+          "degree": 1,
+          "features": 24,
+          "rank": 2,
+          "rounds": 2,
+          "rule_checks": 2,
+          "residual_column_terms": 5,
+          "compiled_terms": 52,
+          "witnesses": [
+            [
+              0,
+              32768,
+              32771
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "trace": [
+            [
+              0,
+              32768,
+              32771
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "status": "PROVED_UNREACHABLE",
+          "degree": 2,
+          "features": 300,
+          "rank": 28,
+          "rounds": 29,
+          "rule_checks": 224,
+          "residual_column_terms": 540,
+          "compiled_terms": 1261,
+          "polynomial": [
+            2,
+            80,
+            1024,
+            16384,
+            32769,
+            81920,
+            131584,
+            263168,
+            524288,
+            524289,
+            524304,
+            526336,
+            1048576,
+            1048832,
+            2097408,
+            4194304,
+            4194432,
+            12582912
+          ],
+          "trace": [
+            [
+              0,
+              32768,
+              32771
+            ],
+            [
+              0,
+              524288,
+              524291
+            ],
+            [
+              3,
+              64,
+              82
+            ],
+            [
+              3,
+              32832,
+              32850
+            ],
+            [
+              3,
+              32768,
+              32784
+            ],
+            [
+              0,
+              557056,
+              557057
+            ],
+            [
+              3,
+              524288,
+              524306
+            ],
+            [
+              6,
+              4194304,
+              4194434
+            ],
+            [
+              7,
+              1048576,
+              1048834
+            ],
+            [
+              7,
+              2097152,
+              2097410
+            ],
+            [
+              8,
+              131072,
+              131586
+            ],
+            [
+              9,
+              0,
+              1026
+            ],
+            [
+              0,
+              33792,
+              33795
+            ],
+            [
+              0,
+              1024,
+              1025
+            ],
+            [
+              9,
+              262144,
+              263168
+            ],
+            [
+              10,
+              524288,
+              526338
+            ],
+            [
+              13,
+              0,
+              16386
+            ],
+            [
+              0,
+              49152,
+              49155
+            ],
+            [
+              0,
+              16384,
+              16385
+            ],
+            [
+              13,
+              65536,
+              81920
+            ],
+            [
+              18,
+              0,
+              524290
+            ],
+            [
+              19,
+              0,
+              1048578
+            ],
+            [
+              0,
+              1081344,
+              1081347
+            ],
+            [
+              0,
+              1048576,
+              1048577
+            ],
+            [
+              21,
+              0,
+              4194306
+            ],
+            [
+              0,
+              4227072,
+              4227075
+            ],
+            [
+              0,
+              4194304,
+              4194305
+            ],
+            [
+              21,
+              8388608,
+              12582912
+            ]
+          ]
+        }
+      ],
+      "reachable_control": {
+        "status": "NO_CONSERVATION_SEPARATOR",
+        "degree": 2,
+        "features": 300,
+        "rank": 1,
+        "rounds": 1,
+        "rule_checks": 1,
+        "residual_column_terms": 1,
+        "compiled_terms": 1261,
+        "witnesses": [
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "n": 8,
+      "planted_degree": 3,
+      "seed": 1729,
+      "elapsed_seconds": 0.0024879900001906208,
+      "attempts": [
+        {
+          "status": "NO_CONSERVATION_SEPARATOR",
+          "degree": 1,
+          "features": 8,
+          "rank": 2,
+          "rounds": 2,
+          "rule_checks": 2,
+          "residual_column_terms": 3,
+          "compiled_terms": 21,
+          "witnesses": [
+            [
+              0,
+              80,
+              83
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ],
+          "trace": [
+            [
+              0,
+              80,
+              83
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "status": "NO_CONSERVATION_SEPARATOR",
+          "degree": 2,
+          "features": 36,
+          "rank": 19,
+          "rounds": 19,
+          "rule_checks": 31,
+          "residual_column_terms": 123,
+          "compiled_terms": 182,
+          "witnesses": [
+            [
+              0,
+              80,
+              83
+            ],
+            [
+              2,
+              0,
+              9
+            ],
+            [
+              0,
+              88,
+              91
+            ],
+            [
+              0,
+              8,
+              10
+            ],
+            [
+              2,
+              160,
+              168
+            ],
+            [
+              2,
+              128,
+              137
+            ],
+            [
+              2,
+              32,
+              41
+            ],
+            [
+              0,
+              208,
+              211
+            ],
+            [
+              0,
+              128,
+              130
+            ],
+            [
+              0,
+              112,
+              115
+            ],
+            [
+              0,
+              32,
+              34
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ],
+          "trace": [
+            [
+              0,
+              80,
+              83
+            ],
+            [
+              0,
+              64,
+              66
+            ],
+            [
+              0,
+              16,
+              18
+            ],
+            [
+              1,
+              0,
+              5
+            ],
+            [
+              0,
+              84,
+              87
+            ],
+            [
+              0,
+              4,
+              6
+            ],
+            [
+              1,
+              64,
+              69
+            ],
+            [
+              2,
+              0,
+              9
+            ],
+            [
+              0,
+              88,
+              91
+            ],
+            [
+              0,
+              8,
+              10
+            ],
+            [
+              2,
+              64,
+              73
+            ],
+            [
+              2,
+              160,
+              168
+            ],
+            [
+              2,
+              128,
+              137
+            ],
+            [
+              2,
+              32,
+              41
+            ],
+            [
+              0,
+              208,
+              211
+            ],
+            [
+              0,
+              128,
+              130
+            ],
+            [
+              0,
+              112,
+              115
+            ],
+            [
+              0,
+              32,
+              34
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "status": "PROVED_UNREACHABLE",
+          "degree": 3,
+          "features": 92,
+          "rank": 18,
+          "rounds": 19,
+          "rule_checks": 40,
+          "residual_column_terms": 161,
+          "compiled_terms": 695,
+          "polynomial": [
+            1,
+            4,
+            8,
+            82,
+            88,
+            168,
+            176
+          ],
+          "trace": [
+            [
+              0,
+              80,
+              83
+            ],
+            [
+              1,
+              0,
+              5
+            ],
+            [
+              0,
+              84,
+              87
+            ],
+            [
+              0,
+              68,
+              70
+            ],
+            [
+              0,
+              20,
+              22
+            ],
+            [
+              1,
+              1,
+              4
+            ],
+            [
+              2,
+              0,
+              9
+            ],
+            [
+              0,
+              88,
+              91
+            ],
+            [
+              0,
+              72,
+              74
+            ],
+            [
+              0,
+              24,
+              26
+            ],
+            [
+              1,
+              8,
+              13
+            ],
+            [
+              0,
+              92,
+              95
+            ],
+            [
+              0,
+              12,
+              14
+            ],
+            [
+              1,
+              72,
+              77
+            ],
+            [
+              2,
+              1,
+              8
+            ],
+            [
+              2,
+              80,
+              88
+            ],
+            [
+              2,
+              160,
+              168
+            ],
+            [
+              3,
+              160,
+              177
+            ]
+          ]
+        }
+      ],
+      "reachable_control": {
+        "status": "NO_CONSERVATION_SEPARATOR",
+        "degree": 3,
+        "features": 92,
+        "rank": 1,
+        "rounds": 1,
+        "rule_checks": 1,
+        "residual_column_terms": 1,
+        "compiled_terms": 695,
+        "witnesses": [
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            2
+          ]
+        ]
+      },
+      "bfs": {
+        "visited": 128,
+        "rule_checks": 896,
+        "seconds": 0.002731519999997545
+      }
+    },
+    {
+      "n": 8,
+      "planted_degree": 3,
+      "seed": 4049,
+      "elapsed_seconds": 0.0022202539998943394,
+      "attempts": [
+        {
+          "status": "NO_CONSERVATION_SEPARATOR",
+          "degree": 1,
+          "features": 8,
+          "rank": 2,
+          "rounds": 2,
+          "rule_checks": 2,
+          "residual_column_terms": 7,
+          "compiled_terms": 20,
+          "witnesses": [
+            [
+              0,
+              0,
+              129
+            ],
+            [
+              0,
+              36,
+              37
+            ]
+          ],
+          "trace": [
+            [
+              0,
+              0,
+              129
+            ],
+            [
+              0,
+              36,
+              37
+            ]
+          ]
+        },
+        {
+          "status": "NO_CONSERVATION_SEPARATOR",
+          "degree": 2,
+          "features": 36,
+          "rank": 16,
+          "rounds": 16,
+          "rule_checks": 21,
+          "residual_column_terms": 159,
+          "compiled_terms": 173,
+          "witnesses": [
+            [
+              0,
+              36,
+              37
+            ],
+            [
+              0,
+              8,
+              137
+            ],
+            [
+              0,
+              4,
+              133
+            ],
+            [
+              0,
+              2,
+              131
+            ],
+            [
+              1,
+              8,
+              10
+            ],
+            [
+              1,
+              4,
+              6
+            ],
+            [
+              0,
+              44,
+              45
+            ],
+            [
+              0,
+              96,
+              97
+            ],
+            [
+              0,
+              64,
+              193
+            ],
+            [
+              1,
+              76,
+              206
+            ],
+            [
+              1,
+              64,
+              66
+            ],
+            [
+              0,
+              38,
+              39
+            ]
+          ],
+          "trace": [
+            [
+              0,
+              0,
+              129
+            ],
+            [
+              0,
+              1,
+              128
+            ],
+            [
+              0,
+              36,
+              37
+            ],
+            [
+              0,
+              32,
+              161
+            ],
+            [
+              1,
+              12,
+              142
+            ],
+            [
+              0,
+              8,
+              137
+            ],
+            [
+              0,
+              4,
+              133
+            ],
+            [
+              0,
+              2,
+              131
+            ],
+            [
+              1,
+              8,
+              10
+            ],
+            [
+              1,
+              4,
+              6
+            ],
+            [
+              0,
+              44,
+              45
+            ],
+            [
+              0,
+              96,
+              97
+            ],
+            [
+              0,
+              64,
+              193
+            ],
+            [
+              1,
+              76,
+              206
+            ],
+            [
+              1,
+              64,
+              66
+            ],
+            [
+              0,
+              38,
+              39
+            ]
+          ]
+        },
+        {
+          "status": "PROVED_UNREACHABLE",
+          "degree": 3,
+          "features": 92,
+          "rank": 12,
+          "rounds": 13,
+          "rule_checks": 23,
+          "residual_column_terms": 124,
+          "compiled_terms": 663,
+          "polynomial": [
+            1,
+            14,
+            37,
+            56,
+            97,
+            128
+          ],
+          "trace": [
+            [
+              0,
+              0,
+              129
+            ],
+            [
+              0,
+              1,
+              128
+            ],
+            [
+              0,
+              36,
+              37
+            ],
+            [
+              0,
+              96,
+              97
+            ],
+            [
+              1,
+              12,
+              142
+            ],
+            [
+              0,
+              12,
+              141
+            ],
+            [
+              0,
+              10,
+              139
+            ],
+            [
+              0,
+              6,
+              135
+            ],
+            [
+              3,
+              48,
+              184
+            ],
+            [
+              0,
+              48,
+              177
+            ],
+            [
+              0,
+              40,
+              169
+            ],
+            [
+              0,
+              24,
+              153
+            ]
+          ]
+        }
+      ],
+      "reachable_control": {
+        "status": "NO_CONSERVATION_SEPARATOR",
+        "degree": 3,
+        "features": 92,
+        "rank": 1,
+        "rounds": 1,
+        "rule_checks": 1,
+        "residual_column_terms": 1,
+        "compiled_terms": 663,
+        "witnesses": [
+          [
+            0,
+            0,
+            129
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            129
+          ]
+        ]
+      },
+      "bfs": {
+        "visited": 128,
+        "rule_checks": 896,
+        "seconds": 0.002925635000337934
+      }
+    },
+    {
+      "n": 8,
+      "planted_degree": 3,
+      "seed": 9001,
+      "elapsed_seconds": 0.0019739340000342054,
+      "attempts": [
+        {
+          "status": "NO_CONSERVATION_SEPARATOR",
+          "degree": 1,
+          "features": 8,
+          "rank": 2,
+          "rounds": 2,
+          "rule_checks": 2,
+          "residual_column_terms": 5,
+          "compiled_terms": 20,
+          "witnesses": [
+            [
+              0,
+              0,
+              3
+            ],
+            [
+              0,
+              132,
+              134
+            ]
+          ],
+          "trace": [
+            [
+              0,
+              0,
+              3
+            ],
+            [
+              0,
+              132,
+              134
+            ]
+          ]
+        },
+        {
+          "status": "NO_CONSERVATION_SEPARATOR",
+          "degree": 2,
+          "features": 36,
+          "rank": 13,
+          "rounds": 13,
+          "rule_checks": 17,
+          "residual_column_terms": 109,
+          "compiled_terms": 173,
+          "witnesses": [
+            [
+              1,
+              40,
+              45
+            ],
+            [
+              1,
+              32,
+              36
+            ],
+            [
+              1,
+              8,
+              12
+            ],
+            [
+              0,
+              32,
+              35
+            ],
+            [
+              0,
+              164,
+              166
+            ],
+            [
+              0,
+              8,
+              11
+            ],
+            [
+              0,
+              140,
+              142
+            ],
+            [
+              1,
+              1,
+              5
+            ]
+          ],
+          "trace": [
+            [
+              0,
+              0,
+              3
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              132,
+              134
+            ],
+            [
+              0,
+              128,
+              131
+            ],
+            [
+              0,
+              4,
+              7
+            ],
+            [
+              1,
+              40,
+              45
+            ],
+            [
+              1,
+              32,
+              36
+            ],
+            [
+              1,
+              8,
+              12
+            ],
+            [
+              0,
+              32,
+              35
+            ],
+            [
+              0,
+              164,
+              166
+            ],
+            [
+              0,
+              8,
+              11
+            ],
+            [
+              0,
+              140,
+              142
+            ],
+            [
+              1,
+              1,
+              5
+            ]
+          ]
+        },
+        {
+          "status": "PROVED_UNREACHABLE",
+          "degree": 3,
+          "features": 92,
+          "rank": 6,
+          "rounds": 7,
+          "rule_checks": 18,
+          "residual_column_terms": 70,
+          "compiled_terms": 661,
+          "polynomial": [
+            1,
+            2,
+            44,
+            52,
+            134,
+            176
+          ],
+          "trace": [
+            [
+              0,
+              0,
+              3
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              132,
+              134
+            ],
+            [
+              1,
+              40,
+              45
+            ],
+            [
+              1,
+              48,
+              53
+            ],
+            [
+              3,
+              160,
+              177
+            ]
+          ]
+        }
+      ],
+      "reachable_control": {
+        "status": "NO_CONSERVATION_SEPARATOR",
+        "degree": 3,
+        "features": 92,
+        "rank": 1,
+        "rounds": 1,
+        "rule_checks": 1,
+        "residual_column_terms": 2,
+        "compiled_terms": 661,
+        "witnesses": [
+          [
+            0,
+            0,
+            3
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            3
+          ]
+        ]
+      },
+      "bfs": {
+        "visited": 128,
+        "rule_checks": 896,
+        "seconds": 0.002717665000091074
+      }
+    },
+    {
+      "n": 12,
+      "planted_degree": 3,
+      "seed": 1729,
+      "elapsed_seconds": 0.011825342000065575,
+      "attempts": [
+        {
+          "status": "NO_CONSERVATION_SEPARATOR",
+          "degree": 1,
+          "features": 12,
+          "rank": 2,
+          "rounds": 2,
+          "rule_checks": 2,
+          "residual_column_terms": 9,
+          "compiled_terms": 33,
+          "witnesses": [
+            [
+              0,
+              0,
+              1025
+            ],
+            [
+              0,
+              36,
+              37
+            ]
+          ],
+          "trace": [
+            [
+              0,
+              0,
+              1025
+            ],
+            [
+              0,
+              36,
+              37
+            ]
+          ]
+        },
+        {
+          "status": "NO_CONSERVATION_SEPARATOR",
+          "degree": 2,
+          "features": 78,
+          "rank": 11,
+          "rounds": 11,
+          "rule_checks": 11,
+          "residual_column_terms": 126,
+          "compiled_terms": 418,
+          "witnesses": [
+            [
+              0,
+              1,
+              1024
+            ],
+            [
+              0,
+              260,
+              261
+            ],
+            [
+              0,
+              2336,
+              2337
+            ],
+            [
+              0,
+              2084,
+              2085
+            ]
+          ],
+          "trace": [
+            [
+              0,
+              0,
+              1025
+            ],
+            [
+              0,
+              1,
+              1024
+            ],
+            [
+              0,
+              36,
+              37
+            ],
+            [
+              0,
+              32,
+              1057
+            ],
+            [
+              0,
+              260,
+              261
+            ],
+            [
+              0,
+              256,
+              1281
+            ],
+            [
+              0,
+              2336,
+              2337
+            ],
+            [
+              0,
+              2048,
+              3073
+            ],
+            [
+              0,
+              2304,
+              2305
+            ],
+            [
+              0,
+              4,
+              1029
+            ],
+            [
+              0,
+              2084,
+              2085
+            ]
+          ]
+        },
+        {
+          "status": "PROVED_UNREACHABLE",
+          "degree": 3,
+          "features": 298,
+          "rank": 75,
+          "rounds": 76,
+          "rule_checks": 150,
+          "residual_column_terms": 2187,
+          "compiled_terms": 2421,
+          "polynomial": [
+            1,
+            32,
+            37,
+            64,
+            261,
+            296,
+            1024,
+            2048,
+            2180,
+            2305,
+            2312
+          ],
+          "trace": [
+            [
+              0,
+              0,
+              1025
+            ],
+            [
+              0,
+              1,
+              1024
+            ],
+            [
+              0,
+              36,
+              37
+            ],
+            [
+              0,
+              260,
+              261
+            ],
+            [
+              0,
+              2304,
+              2305
+            ],
+            [
+              2,
+              2176,
+              3204
+            ],
+            [
+              0,
+              2176,
+              3201
+            ],
+            [
+              0,
+              2052,
+              3077
+            ],
+            [
+              3,
+              288,
+              1320
+            ],
+            [
+              0,
+              288,
+              1313
+            ],
+            [
+              0,
+              264,
+              1289
+            ],
+            [
+              0,
+              40,
+              1065
+            ],
+            [
+              3,
+              2304,
+              3336
+            ],
+            [
+              0,
+              2308,
+              3333
+            ],
+            [
+              0,
+              2056,
+              3081
+            ],
+            [
+              5,
+              0,
+              1056
+            ],
+            [
+              0,
+              32,
+              1057
+            ],
+            [
+              0,
+              33,
+              1056
+            ],
+            [
+              0,
+              292,
+              1317
+            ],
+            [
+              0,
+              2336,
+              2337
+            ],
+            [
+              0,
+              2080,
+              3105
+            ],
+            [
+              0,
+              2084,
+              2085
+            ],
+            [
+              0,
+              2340,
+              2341
+            ],
+            [
+              2,
+              257,
+              1285
+            ],
+            [
+              2,
+              33,
+              1061
+            ],
+            [
+              0,
+              256,
+              1281
+            ],
+            [
+              0,
+              4,
+              1029
+            ],
+            [
+              2,
+              256,
+              260
+            ],
+            [
+              2,
+              32,
+              36
+            ],
+            [
+              0,
+              257,
+              1280
+            ],
+            [
+              2,
+              2208,
+              3236
+            ],
+            [
+              0,
+              160,
+              1185
+            ],
+            [
+              2,
+              2080,
+              2084
+            ],
+            [
+              2,
+              160,
+              164
+            ],
+            [
+              0,
+              2048,
+              3073
+            ],
+            [
+              0,
+              128,
+              1153
+            ],
+            [
+              0,
+              164,
+              165
+            ],
+            [
+              0,
+              132,
+              1157
+            ],
+            [
+              0,
+              388,
+              389
+            ],
+            [
+              0,
+              384,
+              1409
+            ],
+            [
+              0,
+              2432,
+              2433
+            ],
+            [
+              0,
+              2212,
+              2213
+            ],
+            [
+              2,
+              2048,
+              2052
+            ],
+            [
+              2,
+              128,
+              132
+            ],
+            [
+              0,
+              2049,
+              3072
+            ],
+            [
+              3,
+              2336,
+              2344
+            ],
+            [
+              3,
+              2080,
+              2088
+            ],
+            [
+              0,
+              2312,
+              2313
+            ],
+            [
+              0,
+              268,
+              269
+            ],
+            [
+              0,
+              44,
+              45
+            ],
+            [
+              3,
+              2048,
+              2056
+            ],
+            [
+              3,
+              256,
+              264
+            ],
+            [
+              3,
+              32,
+              40
+            ],
+            [
+              0,
+              129,
+              1152
+            ],
+            [
+              0,
+              2464,
+              2465
+            ],
+            [
+              0,
+              8,
+              1033
+            ],
+            [
+              0,
+              9,
+              1032
+            ],
+            [
+              0,
+              2344,
+              2345
+            ],
+            [
+              0,
+              12,
+              1037
+            ],
+            [
+              0,
+              2092,
+              2093
+            ],
+            [
+              0,
+              5,
+              1028
+            ],
+            [
+              2,
+              1,
+              5
+            ],
+            [
+              6,
+              0,
+              1088
+            ],
+            [
+              0,
+              64,
+              1089
+            ],
+            [
+              0,
+              65,
+              1088
+            ],
+            [
+              0,
+              100,
+              101
+            ],
+            [
+              0,
+              96,
+              1121
+            ],
+            [
+              0,
+              324,
+              325
+            ],
+            [
+              0,
+              320,
+              1345
+            ],
+            [
+              0,
+              2400,
+              2401
+            ],
+            [
+              0,
+              2112,
+              3137
+            ],
+            [
+              0,
+              2368,
+              2369
+            ],
+            [
+              0,
+              68,
+              1093
+            ],
+            [
+              0,
+              2148,
+              2149
+            ],
+            [
+              10,
+              0,
+              3072
+            ]
+          ]
+        }
+      ],
+      "reachable_control": {
+        "status": "NO_CONSERVATION_SEPARATOR",
+        "degree": 3,
+        "features": 298,
+        "rank": 1,
+        "rounds": 1,
+        "rule_checks": 1,
+        "residual_column_terms": 1,
+        "compiled_terms": 2421,
+        "witnesses": [
+          [
+            0,
+            0,
+            1025
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            1025
+          ]
+        ]
+      },
+      "bfs": {
+        "visited": 2048,
+        "rule_checks": 22528,
+        "seconds": 0.09725559099979364
+      }
+    },
+    {
+      "n": 12,
+      "planted_degree": 3,
+      "seed": 4049,
+      "elapsed_seconds": 0.012421372000062547,
+      "attempts": [
+        {
+          "status": "NO_CONSERVATION_SEPARATOR",
+          "degree": 1,
+          "features": 12,
+          "rank": 2,
+          "rounds": 2,
+          "rule_checks": 2,
+          "residual_column_terms": 5,
+          "compiled_terms": 32,
+          "witnesses": [
+            [
+              0,
+              320,
+              1345
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "trace": [
+            [
+              0,
+              320,
+              1345
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "status": "NO_CONSERVATION_SEPARATOR",
+          "degree": 2,
+          "features": 78,
+          "rank": 5,
+          "rounds": 5,
+          "rule_checks": 5,
+          "residual_column_terms": 25,
+          "compiled_terms": 405,
+          "witnesses": [
+            [
+              0,
+              320,
+              1345
+            ],
+            [
+              0,
+              784,
+              1809
+            ],
+            [
+              0,
+              592,
+              1617
+            ],
+            [
+              0,
+              1024,
+              1025
+            ]
+          ],
+          "trace": [
+            [
+              0,
+              320,
+              1345
+            ],
+            [
+              0,
+              528,
+              1553
+            ],
+            [
+              0,
+              784,
+              1809
+            ],
+            [
+              0,
+              592,
+              1617
+            ],
+            [
+              0,
+              1024,
+              1025
+            ]
+          ]
+        },
+        {
+          "status": "PROVED_UNREACHABLE",
+          "degree": 3,
+          "features": 298,
+          "rank": 81,
+          "rounds": 82,
+          "rule_checks": 182,
+          "residual_column_terms": 1717,
+          "compiled_terms": 2353,
+          "polynomial": [
+            128,
+            256,
+            266,
+            274,
+            296,
+            321,
+            512,
+            529,
+            648,
+            1024
+          ],
+          "trace": [
+            [
+              0,
+              320,
+              1345
+            ],
+            [
+              0,
+              528,
+              1553
+            ],
+            [
+              1,
+              264,
+              1290
+            ],
+            [
+              0,
+              328,
+              1353
+            ],
+            [
+              0,
+              600,
+              1625
+            ],
+            [
+              0,
+              592,
+              1617
+            ],
+            [
+              0,
+              536,
+              1561
+            ],
+            [
+              0,
+              322,
+              1347
+            ],
+            [
+              0,
+              594,
+              1619
+            ],
+            [
+              0,
+              530,
+              1555
+            ],
+            [
+              0,
+              330,
+              1355
+            ],
+            [
+              1,
+              272,
+              1298
+            ],
+            [
+              0,
+              336,
+              1361
+            ],
+            [
+              0,
+              784,
+              1809
+            ],
+            [
+              1,
+              280,
+              282
+            ],
+            [
+              1,
+              328,
+              1354
+            ],
+            [
+              1,
+              320,
+              322
+            ],
+            [
+              1,
+              72,
+              74
+            ],
+            [
+              0,
+              1280,
+              1281
+            ],
+            [
+              0,
+              1088,
+              1089
+            ],
+            [
+              0,
+              848,
+              849
+            ],
+            [
+              0,
+              768,
+              769
+            ],
+            [
+              0,
+              576,
+              577
+            ],
+            [
+              3,
+              288,
+              1320
+            ],
+            [
+              0,
+              352,
+              1377
+            ],
+            [
+              0,
+              624,
+              1649
+            ],
+            [
+              0,
+              560,
+              1585
+            ],
+            [
+              0,
+              360,
+              1385
+            ],
+            [
+              3,
+              640,
+              1672
+            ],
+            [
+              0,
+              656,
+              1681
+            ],
+            [
+              0,
+              464,
+              1489
+            ],
+            [
+              0,
+              448,
+              1473
+            ],
+            [
+              0,
+              456,
+              1481
+            ],
+            [
+              7,
+              0,
+              1152
+            ],
+            [
+              0,
+              912,
+              1937
+            ],
+            [
+              0,
+              720,
+              1745
+            ],
+            [
+              0,
+              1152,
+              1153
+            ],
+            [
+              0,
+              1024,
+              1025
+            ],
+            [
+              8,
+              0,
+              1280
+            ],
+            [
+              0,
+              832,
+              1857
+            ],
+            [
+              0,
+              1536,
+              1537
+            ],
+            [
+              0,
+              1040,
+              1041
+            ],
+            [
+              7,
+              256,
+              1408
+            ],
+            [
+              0,
+              384,
+              385
+            ],
+            [
+              7,
+              512,
+              1664
+            ],
+            [
+              0,
+              640,
+              641
+            ],
+            [
+              7,
+              768,
+              1920
+            ],
+            [
+              8,
+              128,
+              1408
+            ],
+            [
+              9,
+              0,
+              1536
+            ],
+            [
+              1,
+              776,
+              1802
+            ],
+            [
+              0,
+              344,
+              1369
+            ],
+            [
+              1,
+              768,
+              770
+            ],
+            [
+              1,
+              520,
+              522
+            ],
+            [
+              1,
+              24,
+              26
+            ],
+            [
+              0,
+              272,
+              273
+            ],
+            [
+              0,
+              520,
+              521
+            ],
+            [
+              0,
+              264,
+              265
+            ],
+            [
+              0,
+              1026,
+              1027
+            ],
+            [
+              0,
+              514,
+              515
+            ],
+            [
+              0,
+              18,
+              19
+            ],
+            [
+              0,
+              10,
+              11
+            ],
+            [
+              3,
+              656,
+              1688
+            ],
+            [
+              3,
+              528,
+              536
+            ],
+            [
+              3,
+              144,
+              152
+            ],
+            [
+              0,
+              144,
+              145
+            ],
+            [
+              0,
+              80,
+              81
+            ],
+            [
+              0,
+              72,
+              73
+            ],
+            [
+              0,
+              24,
+              25
+            ],
+            [
+              0,
+              66,
+              67
+            ],
+            [
+              3,
+              512,
+              520
+            ],
+            [
+              3,
+              128,
+              136
+            ],
+            [
+              3,
+              16,
+              24
+            ],
+            [
+              1,
+              256,
+              258
+            ],
+            [
+              1,
+              64,
+              66
+            ],
+            [
+              1,
+              8,
+              10
+            ],
+            [
+              0,
+              512,
+              513
+            ],
+            [
+              0,
+              256,
+              257
+            ],
+            [
+              0,
+              128,
+              129
+            ],
+            [
+              0,
+              64,
+              65
+            ],
+            [
+              0,
+              16,
+              17
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        }
+      ],
+      "reachable_control": {
+        "status": "NO_CONSERVATION_SEPARATOR",
+        "degree": 3,
+        "features": 298,
+        "rank": 1,
+        "rounds": 1,
+        "rule_checks": 1,
+        "residual_column_terms": 1,
+        "compiled_terms": 2353,
+        "witnesses": [
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "bfs": {
+        "visited": 2048,
+        "rule_checks": 22528,
+        "seconds": 0.10040190599966081
+      }
+    },
+    {
+      "n": 12,
+      "planted_degree": 3,
+      "seed": 9001,
+      "elapsed_seconds": 0.0076186999999663385,
+      "attempts": [
+        {
+          "status": "NO_CONSERVATION_SEPARATOR",
+          "degree": 1,
+          "features": 12,
+          "rank": 2,
+          "rounds": 2,
+          "rule_checks": 2,
+          "residual_column_terms": 3,
+          "compiled_terms": 30,
+          "witnesses": [
+            [
+              0,
+              48,
+              51
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ],
+          "trace": [
+            [
+              0,
+              48,
+              51
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "status": "NO_CONSERVATION_SEPARATOR",
+          "degree": 2,
+          "features": 78,
+          "rank": 15,
+          "rounds": 15,
+          "rule_checks": 20,
+          "residual_column_terms": 85,
+          "compiled_terms": 379,
+          "witnesses": [
+            [
+              0,
+              48,
+              51
+            ],
+            [
+              1,
+              0,
+              5
+            ],
+            [
+              0,
+              52,
+              55
+            ],
+            [
+              0,
+              4,
+              6
+            ],
+            [
+              1,
+              2304,
+              2308
+            ],
+            [
+              1,
+              2048,
+              2053
+            ],
+            [
+              1,
+              256,
+              261
+            ],
+            [
+              0,
+              2096,
+              2099
+            ],
+            [
+              0,
+              2048,
+              2050
+            ],
+            [
+              0,
+              304,
+              307
+            ],
+            [
+              0,
+              256,
+              258
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ],
+          "trace": [
+            [
+              0,
+              48,
+              51
+            ],
+            [
+              0,
+              32,
+              34
+            ],
+            [
+              0,
+              16,
+              18
+            ],
+            [
+              1,
+              0,
+              5
+            ],
+            [
+              0,
+              52,
+              55
+            ],
+            [
+              0,
+              4,
+              6
+            ],
+            [
+              1,
+              32,
+              37
+            ],
+            [
+              1,
+              2304,
+              2308
+            ],
+            [
+              1,
+              2048,
+              2053
+            ],
+            [
+              1,
+              256,
+              261
+            ],
+            [
+              0,
+              2096,
+              2099
+            ],
+            [
+              0,
+              2048,
+              2050
+            ],
+            [
+              0,
+              304,
+              307
+            ],
+            [
+              0,
+              256,
+              258
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "status": "PROVED_UNREACHABLE",
+          "degree": 3,
+          "features": 298,
+          "rank": 11,
+          "rounds": 12,
+          "rule_checks": 41,
+          "residual_column_terms": 142,
+          "compiled_terms": 2207,
+          "polynomial": [
+            1,
+            4,
+            50,
+            448,
+            896,
+            1060,
+            2308,
+            3104
+          ],
+          "trace": [
+            [
+              0,
+              48,
+              51
+            ],
+            [
+              1,
+              0,
+              5
+            ],
+            [
+              0,
+              52,
+              55
+            ],
+            [
+              0,
+              36,
+              38
+            ],
+            [
+              0,
+              20,
+              22
+            ],
+            [
+              1,
+              1,
+              4
+            ],
+            [
+              1,
+              1056,
+              1060
+            ],
+            [
+              1,
+              2304,
+              2308
+            ],
+            [
+              4,
+              3072,
+              3105
+            ],
+            [
+              5,
+              384,
+              449
+            ],
+            [
+              6,
+              768,
+              897
+            ]
+          ]
+        }
+      ],
+      "reachable_control": {
+        "status": "NO_CONSERVATION_SEPARATOR",
+        "degree": 3,
+        "features": 298,
+        "rank": 1,
+        "rounds": 1,
+        "rule_checks": 1,
+        "residual_column_terms": 1,
+        "compiled_terms": 2207,
+        "witnesses": [
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            2
+          ]
+        ]
+      },
+      "bfs": {
+        "visited": 2048,
+        "rule_checks": 22528,
+        "seconds": 0.096200274000239
+      }
+    },
+    {
+      "n": 16,
+      "planted_degree": 3,
+      "seed": 1729,
+      "elapsed_seconds": 0.027605125000263797,
+      "attempts": [
+        {
+          "status": "NO_CONSERVATION_SEPARATOR",
+          "degree": 1,
+          "features": 16,
+          "rank": 2,
+          "rounds": 2,
+          "rule_checks": 2,
+          "residual_column_terms": 5,
+          "compiled_terms": 42,
+          "witnesses": [
+            [
+              0,
+              528,
+              531
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "trace": [
+            [
+              0,
+              528,
+              531
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "status": "NO_CONSERVATION_SEPARATOR",
+          "degree": 2,
+          "features": 136,
+          "rank": 5,
+          "rounds": 5,
+          "rule_checks": 5,
+          "residual_column_terms": 25,
+          "compiled_terms": 699,
+          "witnesses": [
+            [
+              0,
+              20480,
+              20483
+            ],
+            [
+              0,
+              16912,
+              16915
+            ],
+            [
+              0,
+              4624,
+              4627
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ],
+          "trace": [
+            [
+              0,
+              528,
+              531
+            ],
+            [
+              0,
+              20480,
+              20483
+            ],
+            [
+              0,
+              16912,
+              16915
+            ],
+            [
+              0,
+              4624,
+              4627
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "status": "PROVED_UNREACHABLE",
+          "degree": 3,
+          "features": 696,
+          "rank": 39,
+          "rounds": 40,
+          "rule_checks": 100,
+          "residual_column_terms": 516,
+          "compiled_terms": 5475,
+          "polynomial": [
+            2,
+            32,
+            64,
+            76,
+            529,
+            1024,
+            1168,
+            4360,
+            16576,
+            20481,
+            49160,
+            50176
+          ],
+          "trace": [
+            [
+              0,
+              528,
+              531
+            ],
+            [
+              0,
+              20480,
+              20483
+            ],
+            [
+              1,
+              72,
+              78
+            ],
+            [
+              1,
+              600,
+              606
+            ],
+            [
+              1,
+              576,
+              580
+            ],
+            [
+              1,
+              528,
+              532
+            ],
+            [
+              1,
+              80,
+              84
+            ],
+            [
+              1,
+              520,
+              524
+            ],
+            [
+              1,
+              24,
+              28
+            ],
+            [
+              0,
+              592,
+              595
+            ],
+            [
+              0,
+              536,
+              539
+            ],
+            [
+              0,
+              532,
+              535
+            ],
+            [
+              0,
+              576,
+              577
+            ],
+            [
+              0,
+              21008,
+              21009
+            ],
+            [
+              2,
+              4352,
+              4362
+            ],
+            [
+              2,
+              49152,
+              49162
+            ],
+            [
+              3,
+              1152,
+              1170
+            ],
+            [
+              4,
+              0,
+              34
+            ],
+            [
+              0,
+              560,
+              563
+            ],
+            [
+              0,
+              20512,
+              20515
+            ],
+            [
+              0,
+              16944,
+              16947
+            ],
+            [
+              0,
+              16912,
+              16915
+            ],
+            [
+              0,
+              4656,
+              4659
+            ],
+            [
+              0,
+              4624,
+              4627
+            ],
+            [
+              0,
+              34,
+              35
+            ],
+            [
+              0,
+              2,
+              3
+            ],
+            [
+              5,
+              0,
+              66
+            ],
+            [
+              0,
+              20544,
+              20547
+            ],
+            [
+              0,
+              16976,
+              16979
+            ],
+            [
+              0,
+              4688,
+              4691
+            ],
+            [
+              0,
+              66,
+              67
+            ],
+            [
+              5,
+              16512,
+              16576
+            ],
+            [
+              9,
+              0,
+              1026
+            ],
+            [
+              0,
+              1552,
+              1555
+            ],
+            [
+              0,
+              21504,
+              21507
+            ],
+            [
+              0,
+              17936,
+              17939
+            ],
+            [
+              0,
+              5648,
+              5651
+            ],
+            [
+              0,
+              1026,
+              1027
+            ],
+            [
+              9,
+              49152,
+              50176
+            ]
+          ]
+        }
+      ],
+      "reachable_control": {
+        "status": "NO_CONSERVATION_SEPARATOR",
+        "degree": 3,
+        "features": 696,
+        "rank": 1,
+        "rounds": 1,
+        "rule_checks": 1,
+        "residual_column_terms": 1,
+        "compiled_terms": 5475,
+        "witnesses": [
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "n": 16,
+      "planted_degree": 3,
+      "seed": 4049,
+      "elapsed_seconds": 0.031988592999823595,
+      "attempts": [
+        {
+          "status": "NO_CONSERVATION_SEPARATOR",
+          "degree": 1,
+          "features": 16,
+          "rank": 2,
+          "rounds": 2,
+          "rule_checks": 2,
+          "residual_column_terms": 5,
+          "compiled_terms": 44,
+          "witnesses": [
+            [
+              0,
+              320,
+              16705
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "trace": [
+            [
+              0,
+              320,
+              16705
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "status": "NO_CONSERVATION_SEPARATOR",
+          "degree": 2,
+          "features": 136,
+          "rank": 14,
+          "rounds": 14,
+          "rule_checks": 19,
+          "residual_column_terms": 122,
+          "compiled_terms": 733,
+          "witnesses": [
+            [
+              0,
+              320,
+              16705
+            ],
+            [
+              1,
+              544,
+              16930
+            ],
+            [
+              0,
+              832,
+              17217
+            ],
+            [
+              0,
+              352,
+              16737
+            ],
+            [
+              0,
+              322,
+              16707
+            ],
+            [
+              1,
+              512,
+              514
+            ],
+            [
+              1,
+              32,
+              34
+            ],
+            [
+              0,
+              512,
+              513
+            ],
+            [
+              0,
+              32,
+              33
+            ],
+            [
+              0,
+              2,
+              3
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              2
+            ]
+          ],
+          "trace": [
+            [
+              0,
+              320,
+              16705
+            ],
+            [
+              1,
+              80,
+              16466
+            ],
+            [
+              0,
+              2304,
+              18689
+            ],
+            [
+              1,
+              544,
+              16930
+            ],
+            [
+              0,
+              832,
+              17217
+            ],
+            [
+              0,
+              352,
+              16737
+            ],
+            [
+              0,
+              322,
+              16707
+            ],
+            [
+              1,
+              512,
+              514
+            ],
+            [
+              1,
+              32,
+              34
+            ],
+            [
+              0,
+              512,
+              513
+            ],
+            [
+              0,
+              32,
+              33
+            ],
+            [
+              0,
+              2,
+              3
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "status": "PROVED_UNREACHABLE",
+          "degree": 3,
+          "features": 696,
+          "rank": 107,
+          "rounds": 108,
+          "rule_checks": 217,
+          "residual_column_terms": 2127,
+          "compiled_terms": 5737,
+          "polynomial": [
+            28,
+            32,
+            64,
+            82,
+            128,
+            321,
+            546,
+            1024,
+            2048,
+            2088,
+            2305,
+            4416,
+            16384,
+            33536
+          ],
+          "trace": [
+            [
+              0,
+              320,
+              16705
+            ],
+            [
+              0,
+              2304,
+              18689
+            ],
+            [
+              1,
+              80,
+              16466
+            ],
+            [
+              0,
+              336,
+              16721
+            ],
+            [
+              0,
+              2320,
+              18705
+            ],
+            [
+              1,
+              544,
+              16930
+            ],
+            [
+              0,
+              864,
+              17249
+            ],
+            [
+              0,
+              832,
+              17217
+            ],
+            [
+              0,
+              352,
+              16737
+            ],
+            [
+              0,
+              834,
+              17219
+            ],
+            [
+              0,
+              322,
+              16707
+            ],
+            [
+              0,
+              354,
+              16739
+            ],
+            [
+              1,
+              2128,
+              18514
+            ],
+            [
+              1,
+              624,
+              626
+            ],
+            [
+              1,
+              576,
+              578
+            ],
+            [
+              1,
+              96,
+              98
+            ],
+            [
+              1,
+              528,
+              530
+            ],
+            [
+              1,
+              336,
+              16722
+            ],
+            [
+              1,
+              320,
+              322
+            ],
+            [
+              0,
+              338,
+              16723
+            ],
+            [
+              1,
+              272,
+              274
+            ],
+            [
+              1,
+              48,
+              50
+            ],
+            [
+              0,
+              16640,
+              16641
+            ],
+            [
+              0,
+              16448,
+              16449
+            ],
+            [
+              0,
+              2368,
+              2369
+            ],
+            [
+              2,
+              24,
+              16412
+            ],
+            [
+              0,
+              344,
+              16729
+            ],
+            [
+              0,
+              328,
+              16713
+            ],
+            [
+              0,
+              340,
+              16725
+            ],
+            [
+              0,
+              324,
+              16709
+            ],
+            [
+              0,
+              332,
+              16717
+            ],
+            [
+              3,
+              2080,
+              18472
+            ],
+            [
+              0,
+              2336,
+              18721
+            ],
+            [
+              1,
+              112,
+              16498
+            ],
+            [
+              0,
+              368,
+              16753
+            ],
+            [
+              0,
+              2312,
+              18697
+            ],
+            [
+              1,
+              88,
+              16474
+            ],
+            [
+              0,
+              360,
+              16745
+            ],
+            [
+              5,
+              0,
+              16416
+            ],
+            [
+              1,
+              608,
+              16994
+            ],
+            [
+              0,
+              2816,
+              19201
+            ],
+            [
+              1,
+              592,
+              16978
+            ],
+            [
+              0,
+              848,
+              17233
+            ],
+            [
+              0,
+              2306,
+              18691
+            ],
+            [
+              1,
+              16448,
+              16450
+            ],
+            [
+              0,
+              528,
+              529
+            ],
+            [
+              0,
+              48,
+              49
+            ],
+            [
+              0,
+              514,
+              515
+            ],
+            [
+              0,
+              34,
+              35
+            ],
+            [
+              1,
+              2160,
+              18546
+            ],
+            [
+              1,
+              2080,
+              2082
+            ],
+            [
+              0,
+              2080,
+              2081
+            ],
+            [
+              0,
+              96,
+              97
+            ],
+            [
+              1,
+              2048,
+              2050
+            ],
+            [
+              1,
+              64,
+              66
+            ],
+            [
+              1,
+              16,
+              18
+            ],
+            [
+              0,
+              2048,
+              2049
+            ],
+            [
+              0,
+              64,
+              65
+            ],
+            [
+              0,
+              16,
+              17
+            ],
+            [
+              0,
+              2,
+              3
+            ],
+            [
+              6,
+              0,
+              16448
+            ],
+            [
+              1,
+              2592,
+              18978
+            ],
+            [
+              1,
+              2560,
+              2562
+            ],
+            [
+              0,
+              2560,
+              2561
+            ],
+            [
+              0,
+              576,
+              577
+            ],
+            [
+              0,
+              2050,
+              2051
+            ],
+            [
+              0,
+              66,
+              67
+            ],
+            [
+              1,
+              2640,
+              19026
+            ],
+            [
+              1,
+              16384,
+              16386
+            ],
+            [
+              6,
+              4352,
+              4416
+            ],
+            [
+              7,
+              0,
+              16512
+            ],
+            [
+              0,
+              448,
+              16833
+            ],
+            [
+              1,
+              208,
+              16594
+            ],
+            [
+              0,
+              2432,
+              18817
+            ],
+            [
+              1,
+              672,
+              17058
+            ],
+            [
+              0,
+              960,
+              17345
+            ],
+            [
+              0,
+              480,
+              16865
+            ],
+            [
+              0,
+              450,
+              16835
+            ],
+            [
+              1,
+              640,
+              642
+            ],
+            [
+              1,
+              160,
+              162
+            ],
+            [
+              0,
+              640,
+              641
+            ],
+            [
+              0,
+              160,
+              161
+            ],
+            [
+              0,
+              130,
+              131
+            ],
+            [
+              1,
+              512,
+              514
+            ],
+            [
+              1,
+              128,
+              130
+            ],
+            [
+              1,
+              32,
+              34
+            ],
+            [
+              0,
+              512,
+              513
+            ],
+            [
+              0,
+              128,
+              129
+            ],
+            [
+              0,
+              32,
+              33
+            ],
+            [
+              8,
+              33280,
+              49920
+            ],
+            [
+              0,
+              33600,
+              49985
+            ],
+            [
+              10,
+              0,
+              17408
+            ],
+            [
+              0,
+              1344,
+              17729
+            ],
+            [
+              1,
+              1104,
+              17490
+            ],
+            [
+              0,
+              3328,
+              19713
+            ],
+            [
+              1,
+              1568,
+              17954
+            ],
+            [
+              0,
+              1856,
+              18241
+            ],
+            [
+              0,
+              1376,
+              17761
+            ],
+            [
+              0,
+              1346,
+              17731
+            ],
+            [
+              1,
+              1536,
+              1538
+            ],
+            [
+              1,
+              1056,
+              1058
+            ],
+            [
+              0,
+              1536,
+              1537
+            ],
+            [
+              0,
+              1056,
+              1057
+            ],
+            [
+              0,
+              1026,
+              1027
+            ],
+            [
+              1,
+              1024,
+              1026
+            ],
+            [
+              0,
+              1024,
+              1025
+            ],
+            [
+              11,
+              0,
+              18432
+            ]
+          ]
+        }
+      ],
+      "reachable_control": {
+        "status": "NO_CONSERVATION_SEPARATOR",
+        "degree": 3,
+        "features": 696,
+        "rank": 1,
+        "rounds": 1,
+        "rule_checks": 1,
+        "residual_column_terms": 1,
+        "compiled_terms": 5737,
+        "witnesses": [
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "n": 16,
+      "planted_degree": 3,
+      "seed": 9001,
+      "elapsed_seconds": 0.028831180999986827,
+      "attempts": [
+        {
+          "status": "NO_CONSERVATION_SEPARATOR",
+          "degree": 1,
+          "features": 16,
+          "rank": 2,
+          "rounds": 2,
+          "rule_checks": 2,
+          "residual_column_terms": 3,
+          "compiled_terms": 41,
+          "witnesses": [
+            [
+              0,
+              16400,
+              16403
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "trace": [
+            [
+              0,
+              16400,
+              16403
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "status": "NO_CONSERVATION_SEPARATOR",
+          "degree": 2,
+          "features": 136,
+          "rank": 13,
+          "rounds": 13,
+          "rule_checks": 18,
+          "residual_column_terms": 89,
+          "compiled_terms": 682,
+          "witnesses": [
+            [
+              0,
+              16400,
+              16403
+            ],
+            [
+              1,
+              0,
+              6
+            ],
+            [
+              0,
+              16404,
+              16407
+            ],
+            [
+              0,
+              4,
+              5
+            ],
+            [
+              1,
+              2112,
+              2116
+            ],
+            [
+              1,
+              2048,
+              2054
+            ],
+            [
+              1,
+              64,
+              70
+            ],
+            [
+              0,
+              18448,
+              18451
+            ],
+            [
+              0,
+              16464,
+              16467
+            ],
+            [
+              0,
+              2048,
+              2049
+            ],
+            [
+              0,
+              64,
+              65
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "trace": [
+            [
+              0,
+              16400,
+              16403
+            ],
+            [
+              1,
+              0,
+              6
+            ],
+            [
+              0,
+              16404,
+              16407
+            ],
+            [
+              0,
+              4,
+              5
+            ],
+            [
+              1,
+              16384,
+              16390
+            ],
+            [
+              1,
+              2112,
+              2116
+            ],
+            [
+              1,
+              2048,
+              2054
+            ],
+            [
+              1,
+              64,
+              70
+            ],
+            [
+              0,
+              18448,
+              18451
+            ],
+            [
+              0,
+              16464,
+              16467
+            ],
+            [
+              0,
+              2048,
+              2049
+            ],
+            [
+              0,
+              64,
+              65
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "status": "PROVED_UNREACHABLE",
+          "degree": 3,
+          "features": 696,
+          "rank": 80,
+          "rounds": 81,
+          "rule_checks": 161,
+          "residual_column_terms": 1439,
+          "compiled_terms": 5329,
+          "polynomial": [
+            2,
+            4,
+            352,
+            2116,
+            3076,
+            4164,
+            4384,
+            16384,
+            16401,
+            40976,
+            49408
+          ],
+          "trace": [
+            [
+              0,
+              16400,
+              16403
+            ],
+            [
+              1,
+              0,
+              6
+            ],
+            [
+              0,
+              16404,
+              16407
+            ],
+            [
+              1,
+              2,
+              4
+            ],
+            [
+              1,
+              2112,
+              2116
+            ],
+            [
+              1,
+              3072,
+              3076
+            ],
+            [
+              1,
+              4160,
+              4164
+            ],
+            [
+              1,
+              16400,
+              16406
+            ],
+            [
+              1,
+              18512,
+              18516
+            ],
+            [
+              1,
+              18432,
+              18438
+            ],
+            [
+              1,
+              16448,
+              16454
+            ],
+            [
+              1,
+              2064,
+              2070
+            ],
+            [
+              1,
+              80,
+              86
+            ],
+            [
+              0,
+              18448,
+              18451
+            ],
+            [
+              0,
+              16464,
+              16467
+            ],
+            [
+              0,
+              18432,
+              18433
+            ],
+            [
+              0,
+              16448,
+              16449
+            ],
+            [
+              3,
+              40960,
+              40978
+            ],
+            [
+              4,
+              320,
+              354
+            ],
+            [
+              4,
+              4352,
+              4386
+            ],
+            [
+              7,
+              49152,
+              49410
+            ],
+            [
+              13,
+              0,
+              16386
+            ],
+            [
+              1,
+              16384,
+              16390
+            ],
+            [
+              1,
+              16,
+              22
+            ],
+            [
+              0,
+              16388,
+              16389
+            ],
+            [
+              0,
+              20,
+              21
+            ],
+            [
+              0,
+              6,
+              7
+            ],
+            [
+              1,
+              18496,
+              18500
+            ],
+            [
+              1,
+              2128,
+              2132
+            ],
+            [
+              0,
+              2064,
+              2065
+            ],
+            [
+              0,
+              80,
+              81
+            ],
+            [
+              0,
+              2050,
+              2051
+            ],
+            [
+              0,
+              66,
+              67
+            ],
+            [
+              1,
+              2048,
+              2054
+            ],
+            [
+              0,
+              18452,
+              18455
+            ],
+            [
+              0,
+              2052,
+              2053
+            ],
+            [
+              1,
+              6208,
+              6214
+            ],
+            [
+              1,
+              6144,
+              6150
+            ],
+            [
+              0,
+              20560,
+              20563
+            ],
+            [
+              0,
+              20496,
+              20499
+            ],
+            [
+              0,
+              18512,
+              18515
+            ],
+            [
+              0,
+              16468,
+              16471
+            ],
+            [
+              0,
+              4160,
+              4161
+            ],
+            [
+              0,
+              2112,
+              2113
+            ],
+            [
+              0,
+              68,
+              69
+            ],
+            [
+              1,
+              4096,
+              4102
+            ],
+            [
+              0,
+              20500,
+              20503
+            ],
+            [
+              0,
+              4100,
+              4101
+            ],
+            [
+              1,
+              64,
+              70
+            ],
+            [
+              1,
+              20480,
+              20486
+            ],
+            [
+              1,
+              7168,
+              7172
+            ],
+            [
+              1,
+              5120,
+              5126
+            ],
+            [
+              0,
+              22544,
+              22547
+            ],
+            [
+              0,
+              21520,
+              21523
+            ],
+            [
+              0,
+              17424,
+              17427
+            ],
+            [
+              0,
+              17428,
+              17431
+            ],
+            [
+              0,
+              6144,
+              6145
+            ],
+            [
+              0,
+              5120,
+              5121
+            ],
+            [
+              0,
+              1028,
+              1029
+            ],
+            [
+              1,
+              1024,
+              1030
+            ],
+            [
+              1,
+              3136,
+              3142
+            ],
+            [
+              1,
+              1088,
+              1094
+            ],
+            [
+              0,
+              19472,
+              19475
+            ],
+            [
+              0,
+              3072,
+              3073
+            ],
+            [
+              1,
+              17408,
+              17414
+            ],
+            [
+              1,
+              5184,
+              5188
+            ],
+            [
+              0,
+              17488,
+              17491
+            ],
+            [
+              0,
+              1088,
+              1089
+            ],
+            [
+              1,
+              18,
+              20
+            ],
+            [
+              1,
+              4176,
+              4180
+            ],
+            [
+              1,
+              4112,
+              4118
+            ],
+            [
+              1,
+              7184,
+              7188
+            ],
+            [
+              1,
+              1040,
+              1046
+            ],
+            [
+              1,
+              3088,
+              3092
+            ],
+            [
+              1,
+              5200,
+              5204
+            ],
+            [
+              0,
+              16384,
+              16385
+            ],
+            [
+              0,
+              2048,
+              2049
+            ],
+            [
+              0,
+              64,
+              65
+            ],
+            [
+              0,
+              16,
+              17
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        }
+      ],
+      "reachable_control": {
+        "status": "NO_CONSERVATION_SEPARATOR",
+        "degree": 3,
+        "features": 696,
+        "rank": 1,
+        "rounds": 1,
+        "rule_checks": 1,
+        "residual_column_terms": 1,
+        "compiled_terms": 5329,
+        "witnesses": [
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    }
+  ],
+  "random_rank_checks": 210,
+  "random_query_comparisons": 1050,
+  "directed_counterexample": {
+    "status": "NO_CONSERVATION_SEPARATOR",
+    "degree": 1,
+    "features": 1,
+    "rank": 1,
+    "rounds": 1,
+    "rule_checks": 1,
+    "residual_column_terms": 2,
+    "compiled_terms": 2,
+    "witnesses": [
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "trace": [
+      [
+        0,
+        0,
+        1
+      ]
+    ]
+  }
+}

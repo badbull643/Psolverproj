@@ -1,0 +1,8 @@
+id	statement	status	limitations
+O1	Linear conserved separator or finite span obstruction	internally derived elementary proof	Fixed finite feature vocabulary; conservation only
+O2	Exact adaptive rank refinement, at most N failed candidates	internally derived proof and tested	Exact verifier required; no bound on arbitrary verification cost
+O3	Boolean guarded polynomial residual checking and polynomial-time fixed-degree synthesis	internally derived proof and tested	Degree and rule count assumptions; no formal checker certification
+O4	Canonical quotient of conserved observables; full degree gives weak components	internally derived proof	Not directed reachability in general
+O5	Planted triangular flip family exact invariant degree and BFS separation	internally derived proof and 30 seeded tests	Synthetic family; no general solver superiority
+O6	Adjacent-swap minimum separator degree 2^v2(|a-b|)	internally derived proof and 6 tests	Boolean parity polynomials, not all proofs
+E1	30 planted positives, 30 reachable controls, 210 rank and 1050 query comparisons, 6 transfer positives, 2 transfer controls	actual logged exploratory tests	No independent formal verification or preregistration
