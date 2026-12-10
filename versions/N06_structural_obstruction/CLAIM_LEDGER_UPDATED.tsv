@@ -1,0 +1,54 @@
+ID	Claim	Status	Conditions / dependencies
+T1	Exchange-interpolation cost equivalence kappa+1 <= B* <= 2kappa+2	Internally proof-checked (audit)	Directional monotone oriented circuits; representation cost only
+T2	Fixed-alphabet success iff eventual fixed point empty	Argument-level review; no gap found	Finite alphabet and interface; exact local entailment
+T3	Full coordinate projections imply width > d	Argument-level review; no gap found	Even arbitrary messages
+T4	Charged definition barrier D+B >= kappa+1	Argument-level review; no gap found	Shared monotone Boolean definition DAG; graph of definitions
+T5	min(A,D)<=W<=A; first informative width min(A,D)	Argument-level review; no gap found	General clique-colouring; equality of W if A<=D
+T6	Global Q-sound predicate excluding minimal clique includes all its edges	Argument-level review; no gap found	Even nonmonotone predicate
+T7	First P-message prefix clique-cover obstruction	Argument-level review; no gap found	Directional monotone; global Q soundness before first P non-tautology
+T8	Spectral U(d) and greedy L(d) estimates	Argument-level review; no gap found	L bound k<=M/8, d<=M²/(32k)
+T9	Tight leading log B_d*, R_d* near minimum width	Argument-level review; no gap found	Paper 03 regime; A<=d<=M²/(32k)
+T10	Exact prefix cover number gamma_d*	Argument-level review; no gap found	d>=A; not full transcript optimum
+T11	W2=m; support union lower bound W_r>=ceil(m/(r-1))	Argument-level review; no gap found	Terminal zero convention
+T12	W3=m	Internally proof-checked (audit)	4<=k<=M-1
+T13	Universal W4<=m-1; rcrit=4 for clique-colouring	Internally proof-checked (audit)	Monotone separator; T12 for exact threshold
+T14	W4=m-1	Internally proof-checked (audit)	6<=k<=M-2; four compressed forms, mixed cases detailed
+T15	One-sided thresholds floor(k/2)+2 and M-k+3	Argument-level review; no gap found	4<=k<=M-1; message count, not circuit cost
+T16	Covering design upper bound	Argument-level review; no gap found	k<=l<=M
+T17	Private-leaf selection from t sets each >9t² edges	Internally proof-checked (audit)	Star/matching argument
+T18	W_r>=m-9(r-1)^2	Internally proof-checked (audit)	k>=2(r-1)+1 and M-k>=r-1; directional monotonicity
+T19	Universal deficit h at <=2^(2h-1)+2 messages	Internally proof-checked (audit)	m>=3h-1; monotone separator
+C1	D(r)=Theta(r²)	New internal proof (T20 + T18); asymptotic order resolved	Canonical clique-colouring directional monotone model; T22 stabilizes limsup
+C2	Paper 03 split-interface lower bounds	Conditional transfer	Original manuscript projection inclusions; no assumption of equality
+E1	Pudlak monotone real-circuit lower bound	Inherited external theorem	Paper 03 section 2; cited there; not reproved
+E2	Semantic CP and B&B interpolation	Inherited external theorems	Paper 03; not newly extracted into restricted transcripts
+X1	General W=min(A,D) when D<A	Withdrawn / unresolved	Balanced partition does not give full upper-bound construction
+X2	Exact W5 and sharp asymptotic constant	D(5) computer-assisted exact; sharp coefficient open	T25–T26: D(5)=3; liminf D(r)/r²>=1/2, limsup<=15/4
+X3	Nonmonotone bounded deficit, general proof-system transfer	Open	No proof
+X4	Independent verification and novelty	Open	No formal certification or comprehensive literature assessment
+A1	s(t)<=8(t-1)^2+1; s(t)>=binom(t,2)+1 for t>=2	Internally proof-checked new refinement	Private-leaf selection only; see AUDIT_REPORT.md
+A2	W_r>=m-8(r-2)^2; 1<=D(5)<=72	Internally proof-checked derived refinement	A1 and T18; same finite parameter hypotheses
+T20	Anchor/probe construction: Delta_r>=floor((r-2)^2/4)	New internal proof + finite checks	M>=r-2+floor((r-2)^2/4), 2<=k<=M; canonical pair, directional monotone; counts terminal zero
+T21	Exact bipartite type-pruning reduction for fixed omitted sets and side word	New internal proof; implemented	k>=n+1, M-k>=n, n incident vertices; no representation-size bounds
+T22	D(r) eventually stabilizes and is effectively computable	New internal proof	T21 + uniform deficit upper bound; computational practicality not claimed
+T23	Delta_r<=floor((6t-7)floor(5(t-1)/4)/2), t=r-1>=3	Internally rechecked proof	k>=2t+1, M-k>=t; T18; implies D(5)<=25
+F1	No feasible four 3-edge omission sets on <=5 vertices for five-message transcript	Completed finite computation	T21, T18; 24,000 n=4 and 6,912,000 n=5 ordered tuples modulo first-set symmetry; eight prefix side words
+T24	Exact surviving-pair witness-tree test	New internal proof + independent finite checker comparison	At t=4 at most 7 relations; every certificate lifts at k>=15 and M-k>=14
+T25	Clique-collision construction: D(r)>=binom(r-2,2)	New internal direct proof	M>=r-2+binom(r-2,2); canonical directional monotone exchange; three side changes counting terminal
+T26	D(5)=3; W5=m-3 when k>=15 and M-k>=14	Computer-assisted proof; independent review pending	T24 exhaustive d=4 search + T25; no formal certificate
+F2	Full four 4-edge omission-set search: 0 feasible encodings	Completed computation	Up to 32 vertices; exact witness tree and safe symmetry/monotonicity pruning
+F3	Independent full-type comparison: 52,447 cases, zero disagreements	Completed computation	Not an independent repetition of full d=4 search
+X5	D(r)=floor((r-2)^2/4)	Disproved	T25 counterexample r=5
+X6	D(r)=binom(r-2,2)	Open conjecture	Lower bound proved; upper bound open for r>=6
+T27	Exact support classification for prefix P Q^(t-2): S1 subset E(U) and disjoint from some later set	New internal proof + finite check	T21/T24; nonempty omissions; eventual regime; U union of mandatory endpoints
+T28	D_cc(r)=binom(r-2,2) with rigidity at equality for r>=5	New internal proof	Restricted clique-collision prefix only; T25/T27; does not imply unrestricted equality
+T29	D(r)<=floor(17(r-2)^2/8-(r-2)/4)	New internal proof	Private-leaf greedy counting; T18 finite conditions; coefficient <=17/8
+F4	T26 deficit-four computation reproduced byte-for-byte	Completed same-algorithm reproduction	Archived exact_five.cpp; not independent formal certification
+F5	Six-message full-type comparisons 17707; block criterion comparisons 17707; no disagreements	Completed finite tests	Independent full subset/partition reference; T27 compared on same suite
+F6	Deficit-seven exploration 7000 cases no feasible pattern	Completed sample only	Unrestricted and capped exhaustive searches incomplete; D(6) open
+T30	D_{Q^a P Q^b}(r)=binom(r−2,2) for a+b=r−3	New internal proof + finite tests	Exact for all single-P prefix patterns; T25 reordered globally sound anchor messages; witness-tree upper bound
+T31	D_{PPQ^b}(r)<=binom(r−2,2) for b>=1	New internal proof + finite tests	Private pair certificates; includes b=1,d=4 K2,2 exception; no matching restricted lower asserted
+T32	W_5=m−3 for k>=8,M−k>=7	New simpler computer-assisted proof and lifting refinement	Singleton-only exhaustive computation; direct union-find evaluator agrees with prior singleton reference; symmetry enumeration reused
+T33	Consecutive same-side omission updates commute	New internal proof	T21 fixed support pruning; final nonterminal can join last run; not arbitrary opposite-side commutation
+F7	3500 single-P and 4200 two-P certificate tests passed	Completed finite checks	Seeded tests include 3000 K2,2 cases; complement analytic proofs
+F8	Singleton-only deficit-four enumeration gives zero full encodings	Completed exhaustive computation	Both implementations byte-identical logs; 321 reference comparisons no disagreement
