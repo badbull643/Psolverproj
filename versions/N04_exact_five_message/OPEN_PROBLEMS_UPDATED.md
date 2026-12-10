@@ -1,0 +1,7 @@
+# Updated open problems
+
+1. **Audit T24–T26.** Independently check tree construction, monotonicity, enumeration completeness and symmetry pruning. The complete symmetry-pruned computation gives D(5)=3; unpruned attempt not completed. Seek a short analytic proof of D(5)<=3 and/or formal certificate.
+2. **Exact D(6).** T25 gives D(6)>=6. Generalize tree search to five nonterminal messages and test deficit seven (up to 70 vertices); use larger/dynamic bitsets, improved symmetry, and witness constraints. Five-message checker is hardcoded for t=4,d<=4 and cannot solve this directly.
+3. **Sharp coefficient.** The old balanced-product conjecture is false. New tentative conjecture D(r)=binom(r−2,2); do not assume. Known 1/2<=liminf D(r)/r²<=limsup D(r)/r²<=15/4. Determine whether limit exists and improve upper bound. Private-leaf threshold exact constants remain open.
+4. **Alternation and representation.** T20 achieves coefficient 1/4 with two changes, T25 coefficient 1/2 with three changes (terminal counted). Determine constrained optima and cost of explicit clique predicates; no small representation claim.
+5. **Inherited open questions.** Full width-cost function, general minimum width, nonmonotone exchange, proof-system extraction, charged definitions and stronger features, other interfaces, literature novelty, and formalization remain open. See previous checkpoint for P4–P13. No change to Paper 03 projection transfer or N224 separate branch.
