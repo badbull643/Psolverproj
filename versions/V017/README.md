@@ -1,0 +1,4 @@
+# V17 recursive reasoning obligations checkpoint
+Start with RESEARCH_STRATEGY_GUIDE.md (unchanged) and CONTINUE_FROM_V17.md. Full theory and results in RESEARCH_REPORT.md, status in CLAIM_LEDGER.tsv. Frozen primary protocol and first attempts; retrospective transfer and exact diagnostic checks. Python standard library only.
+
+Reproduce: `python experiment.py > run.log`; `python audit.py > audit.log`; `python transfer.py > transfer.log`. Outputs overwrite timing-bearing JSON/logs; hashes refer to saved original execution. Run in copy of checkpoint. `sha256sum -c SHA256SUMS.txt` verifies saved files; `sha256sum -c PROTOCOL.sha256` and other individual manifests verify lock records. Independent audit evaluates same rule semantics by separate worklist. See limitations in report. Complete prior archive resides in separate continuation bundle.
