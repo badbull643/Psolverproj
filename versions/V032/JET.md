@@ -1,0 +1,2 @@
+# Exploratory repair after seeing the zero-dimensional and nested examples
+Take every input with three outputs and generically invertible Jacobian. From a regular rational point p, solve for all real q in its fibre. Use first derivatives to force all possible affine transformations, and test the full polynomial equality. Compare against the 48 signed permutations from the primary run. Additional rejection control (x³−x,y,z) at p=0. Compare exact real generic orbit completeness analytically. No degree expansion in the original arm.

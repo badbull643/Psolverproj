@@ -1,0 +1,1 @@
+During the primary run the product-of-denominators nullspace gave degree eight fields on high_mix. Recheck all cases using ordinary coordinate gcd removal on each resulting polynomial direction before asking for a flow. This can change the parameterisation and zero locus. It preserves rational span. Single pass. Compare successes, retain raw run.

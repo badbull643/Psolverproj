@@ -1,0 +1,1 @@
+Final verification variant. Certify global polynomial flows by the transport equation and uniqueness of the finite Lie exponential on coordinates. This avoids expansion of nested compositions. Same seven derivative tests and primitive directions. Audit via the transport equation. Preserve original and sparse verification attempts.

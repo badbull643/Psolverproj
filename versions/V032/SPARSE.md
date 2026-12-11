@@ -1,0 +1,1 @@
+The primitive experiment ran for more than a minute without moving past high_mix. Preserve the first pass and also use sparse polynomial substitution with precomputed powers on all cases. Same fields, six-step limit and return and inverse checks. This changes verification cost. Report separately.

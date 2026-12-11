@@ -1,0 +1,1 @@
+Post hoc bridge to V31. Reuse all feasible V31 records. Compare maximal dimension of simultaneous translations that preserve both endpoint polynomials with maximal dimension of translations under which some valid answer is invariant. Derive shifts from the computed V31 certificate, verify by exact matrix products. No separate transfer claim. 
