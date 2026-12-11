@@ -1,0 +1,3 @@
+# Human troubleshooting pilot — prepared, not run
+
+For the facilitator: read FACILITATOR.md first. Start with a consenting adult who has some mathematical problem-solving experience. Four tasks, 5 minutes unassisted + 7 minutes with the prompt if unfinished, and short feedback. This is a usability/diagnosis pilot, not proof of improvement. Use LOG_TEMPLATE.csv plus written work. The separate active control is for a subsequent participant-randomised study; no participants have yet been recruited, tested or graded. Keep solutions private until all attempts are recorded. Send only PARTICIPANT_PROBLEMS.md, then the relevant card when appropriate, then FEEDBACK_SHEET.md. Never give the entire ZIP to a participant before testing.

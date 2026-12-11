@@ -1,0 +1,32 @@
+{
+  "cases": 17,
+  "queries": 124,
+  "overlaps": 4,
+  "fixed_success": 108,
+  "extension_success": 6,
+  "calls": {
+    "eager": 620,
+    "fixed": 353,
+    "guided": 279
+  },
+  "ms": {
+    "eager": 920.754691,
+    "fixed": 325.01872,
+    "guided": 317.375692
+  },
+  "first": {
+    "affine": 28,
+    "halfspace": 31,
+    "mod2": 22,
+    "mod3": 18,
+    "quadratic": 9,
+    "unresolved": 16
+  },
+  "skips": {
+    "halfspace": 10,
+    "mod2": 40,
+    "mod3": 24
+  },
+  "extension_ms": 0.64872,
+  "extension_tests": 6
+}

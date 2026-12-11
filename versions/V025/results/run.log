@@ -1,0 +1,49 @@
+progressions 25 12 12 [['affine'], ['halfspace'], ['quadratic']]
+interval 5 4 4 [['halfspace']]
+sum_mod2 25 16 16 [['mod2']]
+sum_mod3 17 16 16 [['mod3']]
+parabola 7 6 6 [['quadratic']]
+circle 12 8 8 [['quadratic']]
+collinearity 25 6 6 [['quadratic']]
+handshake 54 16 16 [['mod2']]
+occupancy 56 16 16 [['affine'], ['halfspace'], ['quadratic']]
+mixed_order_mod 3 2 2 [['halfspace', 'mod2']]
+mixed_moduli 3 4 4 [['mod2', 'mod3']]
+cubic 9 4 1 [['halfspace']]
+new_prime5 7 3 0 [[]]
+new_prime7 7 3 0 [[]]
+prime_power 5 3 0 [[]]
+overlap_control 3 2 1 [['halfspace']]
+orientation_anchor 3 3 0 [[]]
+{
+  "cases": 17,
+  "queries": 124,
+  "overlaps": 4,
+  "fixed_success": 108,
+  "extension_success": 6,
+  "calls": {
+    "eager": 620,
+    "fixed": 353,
+    "guided": 279
+  },
+  "ms": {
+    "eager": 920.754691,
+    "fixed": 325.01872,
+    "guided": 317.375692
+  },
+  "first": {
+    "affine": 28,
+    "halfspace": 31,
+    "mod2": 22,
+    "mod3": 18,
+    "quadratic": 9,
+    "unresolved": 16
+  },
+  "skips": {
+    "halfspace": 10,
+    "mod2": 40,
+    "mod3": 24
+  },
+  "extension_ms": 0.64872,
+  "extension_tests": 6
+}

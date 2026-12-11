@@ -1,0 +1,45 @@
+# V25 — human feasibility pilot (facilitator only)
+
+**Status:** prepared, unrun. Do not report participant outcomes until they exist. Intended for voluntary adult mathematical problem solvers, not for assessing intelligence. Use a participant code rather than identifying information. Explain purpose, time, that participation is optional and may stop without consequence. Ask permission before retaining anonymised work or quotations; recording is not required. Store the material privately; share only de-identified work with consent. For formal research follow the relevant institutional ethics requirements. Do not recruit through pressure or offer evaluation of the person's ability.
+
+## One-person troubleshooting session
+
+Use A1, N1, G1, C1 in that fixed order. Reserve A2 and N2 for a separate session or calibration, not replacements for failures. Four tasks take up to 48 minutes of problem-solving (5 + 7 minutes each), plus feedback and a short rest. Shorten or stop if tired; record deviations and retain every attempted task. This is qualitative feasibility testing, not a causal treatment comparison. Difficulty and familiarity are uncalibrated. Do not tell the participant the expected method or label the problem by its trick.
+
+For each problem:
+
+1. Give the statement alone; record whether participant recognises it, and start 5 minutes of unaided work. Do not interrupt with hints. If they finish, record completion, stop timer, collect proof and move to feedback. Do not force an unnecessary intervention; mark `not_delivered`.
+2. At minute 5, photograph/copy or label the current written work with timestamp (do not erase it). Ask the same neutral checkpoint question on all tasks: “What are you trying to establish next, and what is blocking you, if anything?” Preserve their words; this question itself may help and is an intervention common to later arms.
+3. Provide FRAMEWORK_CARD.md verbatim if not finished, and start a 7-minute timer including up to 90 seconds spent using the card. Do not name mathematical techniques, choose an anchor for them, or evaluate intermediate claims. If asked for mathematical help say “For the timed part, please continue however you think best.” Clarify wording of instructions only, record it. Capture the final written attempt separately. Stop at 7 minutes or earlier completion. If participant persists with original route that is not a failure of compliance.
+4. Ask FEEDBACK_SHEET questions after recording final attempt; open-ended answers before optional categories. If participant agrees, ask them to point to the actual changed mathematical step. Do not suggest a cause of difficulty before their account. Record actual question used, what they wrote, if it helped, and any uncertainty.
+5. Optional AFTER the scored attempt (separate field): ask one tailored diagnostic question from the mapping below, based on their own words; record exactly what you said and the next action. Do not combine this with scored results. Offer solutions and debrief after all selected problems. No need to continue a frustrating task.
+
+**Do not send the participant the research report, facilitator file or solutions.** Give only PARTICIPANT_PROBLEMS.md and the appropriate card at intervention time. For a test of the user's own problem solving, a different facilitator should choose unseen tasks, since the user may see examples and solutions in the research record.
+
+## Later active-control comparison (design, not preregistered or run)
+
+Recruit independent participants of broadly comparable mathematical experience. Before collecting data, select/calibrate a fresh balanced problem set independently, freeze instructions, timing, ordering, sampling and grading. Randomly assign participants (not individual problems within one person) to F or C; use the same 5-minute unaided phase, checkpoint question, 7-minute card phase, written-work and feedback procedures. The active control is ACTIVE_CONTROL_CARD.md. Randomise problem order in balanced blocks across arms; use the same tasks per arm. One person can learn the framework and carry it over to subsequent trials, so no within-person crossover claim. Use an external grader unaware of condition, remove card annotations/condition labels from grading copies but retain originals. Ideally two graders with disagreement adjudication. Keep familiarity, solved-before-prompt, withdrawals, missing data, and invalid proofs in the record; lock the handling before results. Use participant-level complete-proof rates (primary) to avoid treating multiple problems per person as independent participants. Report group uncertainty and time costs; subgroup analyses exploratory. Preprompt vs postprompt within one person cannot attribute improvement to the prompt (additional time, ordinary progress, practice, expectations). Do not infer a human/AI cognitive equivalence from similar outward behaviour. The prompt experiment alone is not an executable certificate-assistance experiment; preserve V15's separate model gate.
+
+## Grading rubric (developmental, not olympiad scoring)
+
+0 = no relevant valid mathematical progress; 1 = at least one justified relevant fact; 2 = substantial valid progress with a material gap; 3 = complete valid proof (including equality cases where requested). Any valid alternative proof earns 3. Grade pre and post attempts separately. Mark `uncertain` for a grader's doubt and adjudicate; do not give credit to an invalid inference that happens to reach the right answer. Include solved-before-prompt in total coverage, but do not count them as prompt-induced successes. Record whether first new justified step occurred after prompt, and when, if observable. Preserve invalid steps and revisions. Subjective usefulness and valid proof progress are separate measures.
+
+## Troubleshooting categories and post-score adaptive questions
+
+- G (goal): they cannot name a claim. Ask: “What would you have to show to make the conclusion follow?”
+- O (overstrong obligation): they claim to need more than sufficient; only code if a weaker sufficiency argument can be exhibited. Ask: “Would a weaker statement already finish this step?”
+- I (missing distinction): their representation merges possibilities relevant to their task; only code certified if one can exhibit a valid conflicting pair, otherwise suspected. Ask: “Can two cases look identical to the quantity you are using but require different conclusions?”
+- L (limited language): their chosen operation class has a proof of insufficiency, not merely repeated failure. Ask: “What relationship would your proposed new operation need to reveal?”
+- K (missing technique/knowledge): they explicitly know what they need but cannot implement it. Ask: “Which specific fact or procedure would let you carry this out?”
+- E (execution): a calculation/justification error or an unfinished adequate argument. Ask: “Which exact step remains to be checked?”
+- P (productive continuation): new justified facts are appearing; no evidence for a switch. Ask no diagnostic question unless requested.
+- U (unclear): record uncertainty. Codes can coexist. A repeated tactic is not proof of mathematical impossibility; at most a candidate stall. When two comparable attempts after the checkpoint yield no identifiable new justified fact, record `repeat_candidate` and the evidence, not a psychological diagnosis. A proof of impossibility refers to a precisely specified representation only. No speculative claim about inner mental processes.
+
+After each session, write down one proposed framework repair (e.g. replace a vague question with an actionable task) and the evidence for it. Freeze the revised version and test on new problems/participants; never retrospectively edit the original attempt. Code failure as: wrong diagnosis, missing representation candidate, missing mathematical operation, transfer proof failure, unnecessary obligation, prompt overhead, or uncertain. If the participant requests a substantive mathematical hint, give it only in the unscored follow-up, distinguish hint exposure from discovery. Store raw work and quotes separately from interpretation. Compare report and written behaviour; discrepancies are useful data, not grounds to dismiss either.
+
+## Background
+
+- Blech et al., “Why do people fail to see simple solutions? Using think-aloud protocols to uncover the mechanism behind the Einstellung (mental set) effect,” Thinking & Reasoning, DOI 10.1080/13546783.2019.1685001. Study concerns water jug tasks, not human/LLM mathematical reasoning equivalence.
+- “Assessing Metacognitive Regulation during Problem Solving: A Comparison of Three Measures,” https://pmc.ncbi.nlm.nih.gov/articles/PMC9862149/ — observed and self-reported regulation may diverge. Our pilot collects both written work and feedback; it is not a validated psychological instrument.
+
+Use SOLUTIONS_FACILITATOR_ONLY.md only for grading after attempts. Use LOG_TEMPLATE.csv for one row per attempted problem and retain raw written work under anonymous IDs. Never invent missing responses or grade data.
