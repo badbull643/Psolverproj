@@ -1,0 +1,11 @@
+claim	status	scope/limitation
+R1 constraint factorization	proved and tested	Finite Cartesian domains; constant contradictions handled; standard product principle.
+R1 row reduction preserves feasibility/count	proved and tested	Rational equalities and GF2 polynomial coefficients; not integer row lattice or guard transport.
+R2 exact guarded action chart	proved and tested	Affine XOR effects, single parity guards; chart invariant under affine coordinate recoding with fixed action order.
+R2 reachable-set factorization	proved and tested	Disjoint guard/effect coordinate supports; no claim for interacting components or arbitrary maps.
+R3 enabled-span closure	proved and tested	Sound overapproximation, outside-span negative only.
+R3 sufficient full-span counting	proved and tested	Reversible connecting effects and guard annihilation; not necessary.
+Primary decision coverage	observed	36 synthetic tasks, raw/canonical/factor comparators; stronger global portfolio 36/36.
+Fresh counting improvement	observed	24 synthetic tasks, factor 24/24 vs global 18/24; reach advantage only vs tested enumeration/saturation methods.
+General representation-cost invariant	open	Task-dependent accessibility evidence only; no universal optimum or lower bound.
+LLM amplification	open	No V8 Qwen inference; prior Qwen experiments do not show net symbolic advantage.

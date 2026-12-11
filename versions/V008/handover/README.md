@@ -1,0 +1,1 @@
+Read CONTINUE_FROM_V8.md first. Upload the original N176 archive separately. This bundle preserves available post-N176 archives and selected early raw traces; it does not contain the GGUF model or Python environment.
