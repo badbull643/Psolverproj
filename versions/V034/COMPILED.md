@@ -1,0 +1,1 @@
+The subset search through size eight found no solution. Exhaust all 2^31 odd combinations of the 32 dependency basis rows using a compiled Gray-code loop on this single 64-row case. Then construct plans. Keep both previous searches and costs.

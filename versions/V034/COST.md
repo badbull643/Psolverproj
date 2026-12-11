@@ -1,0 +1,2 @@
+# Post-hoc cost challenge
+The primary splitter interleaved rows, ignoring cancellation. Given the same minimum certificate, greedily divide each node into equal-sized halves by adding to the first half a row that minimises current aggregate support, with smallest-index tie break. Compare with original width-one and 32 random balanced trees at the same depth, seed 3405. Track worst path coefficient touches without cross-node reuse and construction time. No selection using graph labels. Check emitted nodes. No claim of optimality.

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/26ec5480797e/v34/cost.py", line 38, in <module>
+    L,d,u=verify(tr);assert sorted(L)==I and d==r['1'][0],(s,j,L,I,d,r)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('r8_4_0', 0, [0], [0, 10], 1, {'s': 2, '1': [1, 1, 4], '3': [1, 1, 4], '12': [1, 1, 4]})
