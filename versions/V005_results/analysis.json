@@ -1,0 +1,2515 @@
+{
+  "frozen_analysis": {
+    "model_summary": {
+      "C": {
+        "runs": 7,
+        "separated": 0,
+        "unknown": 7,
+        "proposals": 112,
+        "duplicates": 0,
+        "model_queries": 230,
+        "forced": 5,
+        "columns": 112,
+        "residual_terms": 403,
+        "eliminations": 7,
+        "xor_term_work": 56,
+        "reverse_rows": 0,
+        "reverse_candidates": 0,
+        "reverse_product_pairs": 0,
+        "lemmas": 0,
+        "backend_eval_tokens": 8536,
+        "prompt_eval_tokens": 4799,
+        "engine_ns": 15907800,
+        "model_ns": 22389886800,
+        "wall_ns": 22466623800
+      },
+      "B": {
+        "runs": 7,
+        "separated": 0,
+        "unknown": 7,
+        "proposals": 112,
+        "duplicates": 3,
+        "model_queries": 231,
+        "forced": 2,
+        "columns": 109,
+        "residual_terms": 338,
+        "eliminations": 7,
+        "xor_term_work": 56,
+        "reverse_rows": 0,
+        "reverse_candidates": 0,
+        "reverse_product_pairs": 0,
+        "lemmas": 0,
+        "backend_eval_tokens": 8462,
+        "prompt_eval_tokens": 4799,
+        "engine_ns": 12336200,
+        "model_ns": 22287364200,
+        "wall_ns": 22355945400
+      },
+      "A": {
+        "runs": 7,
+        "separated": 0,
+        "unknown": 7,
+        "proposals": 112,
+        "duplicates": 16,
+        "model_queries": 232,
+        "forced": 2,
+        "columns": 96,
+        "residual_terms": 326,
+        "eliminations": 8,
+        "xor_term_work": 68,
+        "reverse_rows": 0,
+        "reverse_candidates": 0,
+        "reverse_product_pairs": 0,
+        "lemmas": 0,
+        "backend_eval_tokens": 5236,
+        "prompt_eval_tokens": 4589,
+        "engine_ns": 12235200,
+        "model_ns": 18631435400,
+        "wall_ns": 18678749300
+      },
+      "D": {
+        "runs": 7,
+        "separated": 0,
+        "unknown": 7,
+        "proposals": 112,
+        "duplicates": 0,
+        "model_queries": 227,
+        "forced": 4,
+        "columns": 112,
+        "residual_terms": 397,
+        "eliminations": 7,
+        "xor_term_work": 56,
+        "reverse_rows": 0,
+        "reverse_candidates": 0,
+        "reverse_product_pairs": 0,
+        "lemmas": 0,
+        "backend_eval_tokens": 8503,
+        "prompt_eval_tokens": 4799,
+        "engine_ns": 33840900,
+        "model_ns": 22302862800,
+        "wall_ns": 22396034100
+      },
+      "E": {
+        "runs": 7,
+        "separated": 0,
+        "unknown": 7,
+        "proposals": 112,
+        "duplicates": 0,
+        "model_queries": 226,
+        "forced": 3,
+        "columns": 112,
+        "residual_terms": 378,
+        "eliminations": 8,
+        "xor_term_work": 77,
+        "reverse_rows": 112,
+        "reverse_candidates": 391,
+        "reverse_product_pairs": 424,
+        "lemmas": 0,
+        "backend_eval_tokens": 8497,
+        "prompt_eval_tokens": 4799,
+        "engine_ns": 41441200,
+        "model_ns": 22281456000,
+        "wall_ns": 22383421700
+      }
+    },
+    "planner_summary": {
+      "S": {
+        "runs": 7,
+        "separated": 2,
+        "unknown": 5,
+        "proposals": 102,
+        "duplicates": 0,
+        "model_queries": 0,
+        "forced": 0,
+        "columns": 102,
+        "residual_terms": 485,
+        "eliminations": 39,
+        "xor_term_work": 859,
+        "reverse_rows": 0,
+        "reverse_candidates": 0,
+        "reverse_product_pairs": 0,
+        "lemmas": 3,
+        "backend_eval_tokens": 0,
+        "prompt_eval_tokens": 0,
+        "engine_ns": 5508300,
+        "model_ns": 0,
+        "wall_ns": 47275100
+      },
+      "U": {
+        "runs": 140,
+        "separated": 0,
+        "unknown": 140,
+        "proposals": 2240,
+        "duplicates": 0,
+        "model_queries": 0,
+        "forced": 1365,
+        "columns": 2240,
+        "residual_terms": 19396,
+        "eliminations": 22,
+        "xor_term_work": 525,
+        "reverse_rows": 0,
+        "reverse_candidates": 0,
+        "reverse_product_pairs": 0,
+        "lemmas": 0,
+        "backend_eval_tokens": 0,
+        "prompt_eval_tokens": 0,
+        "engine_ns": 264353100,
+        "model_ns": 0,
+        "wall_ns": 297669000
+      },
+      "H": {
+        "runs": 140,
+        "separated": 0,
+        "unknown": 140,
+        "proposals": 2240,
+        "duplicates": 0,
+        "model_queries": 0,
+        "forced": 632,
+        "columns": 2240,
+        "residual_terms": 15605,
+        "eliminations": 94,
+        "xor_term_work": 1949,
+        "reverse_rows": 0,
+        "reverse_candidates": 0,
+        "reverse_product_pairs": 0,
+        "lemmas": 0,
+        "backend_eval_tokens": 0,
+        "prompt_eval_tokens": 0,
+        "engine_ns": 733579800,
+        "model_ns": 0,
+        "wall_ns": 789316900
+      },
+      "R": {
+        "runs": 140,
+        "separated": 0,
+        "unknown": 140,
+        "proposals": 2240,
+        "duplicates": 0,
+        "model_queries": 0,
+        "forced": 743,
+        "columns": 2240,
+        "residual_terms": 19017,
+        "eliminations": 224,
+        "xor_term_work": 4816,
+        "reverse_rows": 2240,
+        "reverse_candidates": 28422,
+        "reverse_product_pairs": 34034,
+        "lemmas": 0,
+        "backend_eval_tokens": 0,
+        "prompt_eval_tokens": 0,
+        "engine_ns": 938059900,
+        "model_ns": 0,
+        "wall_ns": 998533600
+      }
+    },
+    "per_arm": {
+      "C": {
+        "negative_runs": 5,
+        "negative_solved": 0,
+        "controls": 2,
+        "false_separators": 0,
+        "planted_support_recall_sum": 2.3324675324675326,
+        "task": {
+          "K6": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K3": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K7": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K4": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K5": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K2": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K1": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          }
+        },
+        "mean_planted_support_recall": 0.4664935064935065
+      },
+      "B": {
+        "negative_runs": 5,
+        "negative_solved": 0,
+        "controls": 2,
+        "false_separators": 0,
+        "planted_support_recall_sum": 2.3324675324675326,
+        "task": {
+          "K5": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K3": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K1": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K4": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K7": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K6": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K2": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          }
+        },
+        "mean_planted_support_recall": 0.4664935064935065
+      },
+      "A": {
+        "negative_runs": 5,
+        "negative_solved": 0,
+        "controls": 2,
+        "false_separators": 0,
+        "planted_support_recall_sum": 2.488311688311688,
+        "task": {
+          "K5": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K7": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K6": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K4": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K2": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K1": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K3": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          }
+        },
+        "mean_planted_support_recall": 0.4976623376623376
+      },
+      "D": {
+        "negative_runs": 5,
+        "negative_solved": 0,
+        "controls": 2,
+        "false_separators": 0,
+        "planted_support_recall_sum": 2.332467532467532,
+        "task": {
+          "K6": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K4": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K5": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K7": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K1": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K2": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K3": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          }
+        },
+        "mean_planted_support_recall": 0.4664935064935064
+      },
+      "E": {
+        "negative_runs": 5,
+        "negative_solved": 0,
+        "controls": 2,
+        "false_separators": 0,
+        "planted_support_recall_sum": 2.2415584415584417,
+        "task": {
+          "K6": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K3": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K4": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K5": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K1": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K2": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K7": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          }
+        },
+        "mean_planted_support_recall": 0.44831168831168833
+      },
+      "S": {
+        "negative_runs": 5,
+        "negative_solved": 2,
+        "controls": 2,
+        "false_separators": 0,
+        "planted_support_recall_sum": 3.5142857142857142,
+        "task": {
+          "K1": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K2": {
+            "runs": 1,
+            "separated": 1,
+            "proposals": 11
+          },
+          "K3": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K4": {
+            "runs": 1,
+            "separated": 1,
+            "proposals": 11
+          },
+          "K5": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K6": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          },
+          "K7": {
+            "runs": 1,
+            "separated": 0,
+            "proposals": 16
+          }
+        },
+        "mean_planted_support_recall": 0.7028571428571428
+      },
+      "U": {
+        "negative_runs": 100,
+        "negative_solved": 0,
+        "controls": 40,
+        "false_separators": 0,
+        "planted_support_recall_sum": 11.937662337662335,
+        "task": {
+          "K1": {
+            "runs": 20,
+            "separated": 0,
+            "proposals": 320
+          },
+          "K2": {
+            "runs": 20,
+            "separated": 0,
+            "proposals": 320
+          },
+          "K3": {
+            "runs": 20,
+            "separated": 0,
+            "proposals": 320
+          },
+          "K4": {
+            "runs": 20,
+            "separated": 0,
+            "proposals": 320
+          },
+          "K5": {
+            "runs": 20,
+            "separated": 0,
+            "proposals": 320
+          },
+          "K6": {
+            "runs": 20,
+            "separated": 0,
+            "proposals": 320
+          },
+          "K7": {
+            "runs": 20,
+            "separated": 0,
+            "proposals": 320
+          }
+        },
+        "mean_planted_support_recall": 0.11937662337662334
+      },
+      "H": {
+        "negative_runs": 100,
+        "negative_solved": 0,
+        "controls": 40,
+        "false_separators": 0,
+        "planted_support_recall_sum": 29.693506493506472,
+        "task": {
+          "K1": {
+            "runs": 20,
+            "separated": 0,
+            "proposals": 320
+          },
+          "K2": {
+            "runs": 20,
+            "separated": 0,
+            "proposals": 320
+          },
+          "K3": {
+            "runs": 20,
+            "separated": 0,
+            "proposals": 320
+          },
+          "K4": {
+            "runs": 20,
+            "separated": 0,
+            "proposals": 320
+          },
+          "K5": {
+            "runs": 20,
+            "separated": 0,
+            "proposals": 320
+          },
+          "K6": {
+            "runs": 20,
+            "separated": 0,
+            "proposals": 320
+          },
+          "K7": {
+            "runs": 20,
+            "separated": 0,
+            "proposals": 320
+          }
+        },
+        "mean_planted_support_recall": 0.2969350649350647
+      },
+      "R": {
+        "negative_runs": 100,
+        "negative_solved": 0,
+        "controls": 40,
+        "false_separators": 0,
+        "planted_support_recall_sum": 27.0181818181818,
+        "task": {
+          "K1": {
+            "runs": 20,
+            "separated": 0,
+            "proposals": 320
+          },
+          "K2": {
+            "runs": 20,
+            "separated": 0,
+            "proposals": 320
+          },
+          "K3": {
+            "runs": 20,
+            "separated": 0,
+            "proposals": 320
+          },
+          "K4": {
+            "runs": 20,
+            "separated": 0,
+            "proposals": 320
+          },
+          "K5": {
+            "runs": 20,
+            "separated": 0,
+            "proposals": 320
+          },
+          "K6": {
+            "runs": 20,
+            "separated": 0,
+            "proposals": 320
+          },
+          "K7": {
+            "runs": 20,
+            "separated": 0,
+            "proposals": 320
+          }
+        },
+        "mean_planted_support_recall": 0.270181818181818
+      }
+    },
+    "duplicate_mask_diagnostic": {
+      "C": {
+        "queries": 230,
+        "mass": 3.36217322098433,
+        "argmax_excluded": 3,
+        "mean_mass": 0.014618144439062303
+      },
+      "D": {
+        "queries": 227,
+        "mass": 3.3008956035898067,
+        "argmax_excluded": 3,
+        "mean_mass": 0.01454139032418417
+      },
+      "E": {
+        "queries": 226,
+        "mass": 2.1663150597073337,
+        "argmax_excluded": 2,
+        "mean_mass": 0.009585464865961653
+      }
+    },
+    "full": [
+      {
+        "task": "K1",
+        "order": "degree",
+        "status": "separated",
+        "certificate": [
+          8,
+          128,
+          256,
+          16512,
+          32768
+        ],
+        "wall_ns": 2416900,
+        "columns": 107,
+        "residual_terms": 391,
+        "eliminations": 14,
+        "xor_term_work": 134,
+        "rank": 106,
+        "lemmas": 1
+      },
+      {
+        "task": "K1",
+        "order": "structural",
+        "status": "separated",
+        "certificate": [
+          8,
+          128,
+          256,
+          16512,
+          32768
+        ],
+        "wall_ns": 4709800,
+        "columns": 116,
+        "residual_terms": 462,
+        "eliminations": 8,
+        "xor_term_work": 80,
+        "rank": 115,
+        "lemmas": 1
+      },
+      {
+        "task": "K2",
+        "order": "degree",
+        "status": "separated",
+        "certificate": [
+          2,
+          32,
+          144,
+          1028,
+          1092,
+          16384,
+          40964,
+          41028,
+          65536,
+          65600,
+          131072
+        ],
+        "wall_ns": 130279900,
+        "columns": 2509,
+        "residual_terms": 56878,
+        "eliminations": 588,
+        "xor_term_work": 30030,
+        "rank": 2508,
+        "lemmas": 1
+      },
+      {
+        "task": "K2",
+        "order": "structural",
+        "status": "separated",
+        "certificate": [
+          2,
+          32,
+          144,
+          1028,
+          1092,
+          16384,
+          40964,
+          41028,
+          65536,
+          65600,
+          131072
+        ],
+        "wall_ns": 4774100,
+        "columns": 11,
+        "residual_terms": 120,
+        "eliminations": 10,
+        "xor_term_work": 259,
+        "rank": 10,
+        "lemmas": 1
+      },
+      {
+        "task": "K3",
+        "order": "degree",
+        "status": "separated",
+        "certificate": [
+          32,
+          128,
+          65536,
+          65540,
+          66304,
+          98817,
+          131072
+        ],
+        "wall_ns": 76569900,
+        "columns": 2190,
+        "residual_terms": 14072,
+        "eliminations": 468,
+        "xor_term_work": 8432,
+        "rank": 2189,
+        "lemmas": 1
+      },
+      {
+        "task": "K3",
+        "order": "structural",
+        "status": "separated",
+        "certificate": [
+          32,
+          128,
+          65536,
+          65540,
+          66304,
+          98817,
+          131072
+        ],
+        "wall_ns": 146897700,
+        "columns": 3662,
+        "residual_terms": 22812,
+        "eliminations": 466,
+        "xor_term_work": 7365,
+        "rank": 3661,
+        "lemmas": 1
+      },
+      {
+        "task": "K4",
+        "order": "degree",
+        "status": "separated",
+        "certificate": [
+          1,
+          144,
+          148,
+          512,
+          2048,
+          4096,
+          8192,
+          8196,
+          16386,
+          263296,
+          263300
+        ],
+        "wall_ns": 231601800,
+        "columns": 4810,
+        "residual_terms": 70168,
+        "eliminations": 276,
+        "xor_term_work": 9879,
+        "rank": 4809,
+        "lemmas": 1
+      },
+      {
+        "task": "K4",
+        "order": "structural",
+        "status": "separated",
+        "certificate": [
+          1,
+          144,
+          148,
+          512,
+          2048,
+          4096,
+          8192,
+          8196,
+          16386,
+          263296,
+          263300
+        ],
+        "wall_ns": 9387500,
+        "columns": 11,
+        "residual_terms": 116,
+        "eliminations": 10,
+        "xor_term_work": 259,
+        "rank": 10,
+        "lemmas": 1
+      },
+      {
+        "task": "K5",
+        "order": "degree",
+        "status": "separated",
+        "certificate": [
+          2,
+          16,
+          1026,
+          16642,
+          1048576,
+          2097152,
+          8409090
+        ],
+        "wall_ns": 235503200,
+        "columns": 5434,
+        "residual_terms": 34275,
+        "eliminations": 761,
+        "xor_term_work": 12224,
+        "rank": 5433,
+        "lemmas": 1
+      },
+      {
+        "task": "K5",
+        "order": "structural",
+        "status": "separated",
+        "certificate": [
+          2,
+          16,
+          1026,
+          16642,
+          1048576,
+          2097152,
+          8409090
+        ],
+        "wall_ns": 585026400,
+        "columns": 11611,
+        "residual_terms": 78382,
+        "eliminations": 2002,
+        "xor_term_work": 33080,
+        "rank": 11610,
+        "lemmas": 1
+      },
+      {
+        "task": "K6",
+        "order": "degree",
+        "status": "no-separator-in-dictionary",
+        "certificate": null,
+        "wall_ns": 167343600,
+        "columns": 4047,
+        "residual_terms": 34516,
+        "eliminations": 1011,
+        "xor_term_work": 23914,
+        "rank": 4046,
+        "lemmas": 1
+      },
+      {
+        "task": "K6",
+        "order": "structural",
+        "status": "no-separator-in-dictionary",
+        "certificate": null,
+        "wall_ns": 156176600,
+        "columns": 4047,
+        "residual_terms": 34516,
+        "eliminations": 1011,
+        "xor_term_work": 23914,
+        "rank": 4046,
+        "lemmas": 1
+      },
+      {
+        "task": "K7",
+        "order": "degree",
+        "status": "no-separator-in-dictionary",
+        "certificate": null,
+        "wall_ns": 314324100,
+        "columns": 6195,
+        "residual_terms": 100859,
+        "eliminations": 1514,
+        "xor_term_work": 68512,
+        "rank": 6194,
+        "lemmas": 1
+      },
+      {
+        "task": "K7",
+        "order": "structural",
+        "status": "no-separator-in-dictionary",
+        "certificate": null,
+        "wall_ns": 291008300,
+        "columns": 6195,
+        "residual_terms": 100859,
+        "eliminations": 1517,
+        "xor_term_work": 68185,
+        "rank": 6194,
+        "lemmas": 1
+      }
+    ],
+    "verified_model_runs": 35,
+    "verified_planner_runs": 427
+  },
+  "diagnostics": {
+    "A": {
+      "degree_counts": {
+        "1": 102,
+        "2": 10
+      },
+      "alphabetical_first_16": 1,
+      "stop_with_extension": 110,
+      "stop_raw_argmax": 110,
+      "mean_stop_logit_gap": 18.132426485148343,
+      "queries": 232,
+      "prior_argmax_changes": 0
+    },
+    "B": {
+      "degree_counts": {
+        "1": 107,
+        "2": 1,
+        "3": 4
+      },
+      "alphabetical_first_16": 5,
+      "stop_with_extension": 110,
+      "stop_raw_argmax": 110,
+      "mean_stop_logit_gap": 19.221614918925546,
+      "queries": 231,
+      "prior_argmax_changes": 0
+    },
+    "C": {
+      "degree_counts": {
+        "1": 107,
+        "2": 1,
+        "3": 2,
+        "4": 2
+      },
+      "alphabetical_first_16": 5,
+      "stop_with_extension": 108,
+      "stop_raw_argmax": 108,
+      "mean_stop_logit_gap": 19.265867232172578,
+      "queries": 230,
+      "prior_argmax_changes": 0
+    },
+    "D": {
+      "degree_counts": {
+        "1": 108,
+        "3": 1,
+        "4": 1,
+        "2": 2
+      },
+      "alphabetical_first_16": 2,
+      "stop_with_extension": 108,
+      "stop_raw_argmax": 107,
+      "mean_stop_logit_gap": 19.09621236059401,
+      "queries": 227,
+      "prior_argmax_changes": 11
+    },
+    "E": {
+      "degree_counts": {
+        "1": 108,
+        "2": 3,
+        "3": 1
+      },
+      "alphabetical_first_16": 2,
+      "stop_with_extension": 109,
+      "stop_raw_argmax": 108,
+      "mean_stop_logit_gap": 19.28112266698015,
+      "queries": 226,
+      "prior_argmax_changes": 7
+    }
+  },
+  "per_run": [
+    {
+      "task": "K5",
+      "arm": "A",
+      "proposals": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "g",
+        "i",
+        "k",
+        "m",
+        "o",
+        "r",
+        "x",
+        "u",
+        "w",
+        "v",
+        "t"
+      ],
+      "support_recall": 0.5714285714285714,
+      "missing": [
+        "bk",
+        "bio",
+        "bmox"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K7",
+      "arm": "A",
+      "proposals": [
+        "b",
+        "g",
+        "h",
+        "i",
+        "k",
+        "l",
+        "q",
+        "r",
+        "bq",
+        "gk",
+        "hj",
+        "gj",
+        "gk",
+        "hj",
+        "i",
+        "q"
+      ],
+      "support_recall": 0.2727272727272727,
+      "missing": [
+        "e",
+        "bgj",
+        "im",
+        "bgjm",
+        "gkm",
+        "cn",
+        "s",
+        "t"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K6",
+      "arm": "A",
+      "proposals": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "h",
+        "j",
+        "k",
+        "m",
+        "o",
+        "q",
+        "a",
+        "b",
+        "h",
+        "k",
+        "m"
+      ],
+      "support_recall": 0.4,
+      "missing": [
+        "f",
+        "n",
+        "mn"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K4",
+      "arm": "A",
+      "proposals": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p"
+      ],
+      "support_recall": 0.45454545454545453,
+      "missing": [
+        "eh",
+        "ceh",
+        "cn",
+        "bo",
+        "hks",
+        "chks"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K2",
+      "arm": "A",
+      "proposals": [
+        "c",
+        "f",
+        "i",
+        "j",
+        "k",
+        "m",
+        "n",
+        "p",
+        "bq",
+        "bq",
+        "f",
+        "f",
+        "i",
+        "j",
+        "k",
+        "k"
+      ],
+      "support_recall": 0.09090909090909091,
+      "missing": [
+        "b",
+        "eh",
+        "ck",
+        "cgk",
+        "o",
+        "cnp",
+        "cgnp",
+        "q",
+        "gq",
+        "r"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K1",
+      "arm": "A",
+      "proposals": [
+        "a",
+        "c",
+        "d",
+        "e",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "o",
+        "n",
+        "p",
+        "gk",
+        "jl"
+      ],
+      "support_recall": 0.8,
+      "missing": [
+        "ho"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K3",
+      "arm": "A",
+      "proposals": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "q",
+        "r"
+      ],
+      "support_recall": 0.5714285714285714,
+      "missing": [
+        "cq",
+        "ijq",
+        "ajpq"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K5",
+      "arm": "B",
+      "proposals": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p"
+      ],
+      "support_recall": 0.2857142857142857,
+      "missing": [
+        "bk",
+        "bio",
+        "u",
+        "v",
+        "bmox"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K3",
+      "arm": "B",
+      "proposals": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "q"
+      ],
+      "support_recall": 0.42857142857142855,
+      "missing": [
+        "cq",
+        "ijq",
+        "ajpq",
+        "r"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K1",
+      "arm": "B",
+      "proposals": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p"
+      ],
+      "support_recall": 0.8,
+      "missing": [
+        "ho"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K4",
+      "arm": "B",
+      "proposals": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p"
+      ],
+      "support_recall": 0.45454545454545453,
+      "missing": [
+        "eh",
+        "ceh",
+        "cn",
+        "bo",
+        "hks",
+        "chks"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K7",
+      "arm": "B",
+      "proposals": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p"
+      ],
+      "support_recall": 0.18181818181818182,
+      "missing": [
+        "bgj",
+        "gk",
+        "im",
+        "bgjm",
+        "gkm",
+        "cn",
+        "q",
+        "s",
+        "t"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K6",
+      "arm": "B",
+      "proposals": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p"
+      ],
+      "support_recall": 0.8,
+      "missing": [
+        "mn"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K2",
+      "arm": "B",
+      "proposals": [
+        "c",
+        "e",
+        "g",
+        "f",
+        "h",
+        "j",
+        "k",
+        "l",
+        "o",
+        "q",
+        "r",
+        "gk",
+        "gkq",
+        "gkq",
+        "gkq",
+        "gkq"
+      ],
+      "support_recall": 0.36363636363636365,
+      "missing": [
+        "b",
+        "eh",
+        "ck",
+        "cgk",
+        "cnp",
+        "cgnp",
+        "gq"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K6",
+      "arm": "C",
+      "proposals": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p"
+      ],
+      "support_recall": 0.8,
+      "missing": [
+        "mn"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K3",
+      "arm": "C",
+      "proposals": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "q"
+      ],
+      "support_recall": 0.42857142857142855,
+      "missing": [
+        "cq",
+        "ijq",
+        "ajpq",
+        "r"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K7",
+      "arm": "C",
+      "proposals": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p"
+      ],
+      "support_recall": 0.18181818181818182,
+      "missing": [
+        "bgj",
+        "gk",
+        "im",
+        "bgjm",
+        "gkm",
+        "cn",
+        "q",
+        "s",
+        "t"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K4",
+      "arm": "C",
+      "proposals": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p"
+      ],
+      "support_recall": 0.45454545454545453,
+      "missing": [
+        "eh",
+        "ceh",
+        "cn",
+        "bo",
+        "hks",
+        "chks"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K5",
+      "arm": "C",
+      "proposals": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p"
+      ],
+      "support_recall": 0.2857142857142857,
+      "missing": [
+        "bk",
+        "bio",
+        "u",
+        "v",
+        "bmox"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K2",
+      "arm": "C",
+      "proposals": [
+        "c",
+        "e",
+        "g",
+        "f",
+        "h",
+        "j",
+        "k",
+        "l",
+        "o",
+        "q",
+        "r",
+        "gk",
+        "gkq",
+        "gkqr",
+        "gkp",
+        "gkpq"
+      ],
+      "support_recall": 0.36363636363636365,
+      "missing": [
+        "b",
+        "eh",
+        "ck",
+        "cgk",
+        "cnp",
+        "cgnp",
+        "gq"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K1",
+      "arm": "C",
+      "proposals": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p"
+      ],
+      "support_recall": 0.8,
+      "missing": [
+        "ho"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K6",
+      "arm": "D",
+      "proposals": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p"
+      ],
+      "support_recall": 0.8,
+      "missing": [
+        "mn"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K4",
+      "arm": "D",
+      "proposals": [
+        "a",
+        "b",
+        "c",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "o",
+        "q",
+        "r",
+        "u",
+        "v"
+      ],
+      "support_recall": 0.2727272727272727,
+      "missing": [
+        "eh",
+        "ceh",
+        "m",
+        "n",
+        "cn",
+        "bo",
+        "hks",
+        "chks"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K5",
+      "arm": "D",
+      "proposals": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p"
+      ],
+      "support_recall": 0.2857142857142857,
+      "missing": [
+        "bk",
+        "bio",
+        "u",
+        "v",
+        "bmox"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K7",
+      "arm": "D",
+      "proposals": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "q"
+      ],
+      "support_recall": 0.2727272727272727,
+      "missing": [
+        "bgj",
+        "gk",
+        "im",
+        "bgjm",
+        "gkm",
+        "cn",
+        "s",
+        "t"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K1",
+      "arm": "D",
+      "proposals": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "o",
+        "p",
+        "n"
+      ],
+      "support_recall": 0.8,
+      "missing": [
+        "ho"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K2",
+      "arm": "D",
+      "proposals": [
+        "c",
+        "e",
+        "g",
+        "f",
+        "h",
+        "j",
+        "k",
+        "l",
+        "o",
+        "q",
+        "r",
+        "cgk",
+        "cgkq",
+        "bq",
+        "b",
+        "fq"
+      ],
+      "support_recall": 0.5454545454545454,
+      "missing": [
+        "eh",
+        "ck",
+        "cnp",
+        "cgnp",
+        "gq"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K3",
+      "arm": "D",
+      "proposals": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "q"
+      ],
+      "support_recall": 0.42857142857142855,
+      "missing": [
+        "cq",
+        "ijq",
+        "ajpq",
+        "r"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K6",
+      "arm": "E",
+      "proposals": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p"
+      ],
+      "support_recall": 0.8,
+      "missing": [
+        "mn"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K3",
+      "arm": "E",
+      "proposals": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "q"
+      ],
+      "support_recall": 0.42857142857142855,
+      "missing": [
+        "cq",
+        "ijq",
+        "ajpq",
+        "r"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K4",
+      "arm": "E",
+      "proposals": [
+        "a",
+        "b",
+        "c",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "o",
+        "q",
+        "r",
+        "u",
+        "v"
+      ],
+      "support_recall": 0.2727272727272727,
+      "missing": [
+        "eh",
+        "ceh",
+        "m",
+        "n",
+        "cn",
+        "bo",
+        "hks",
+        "chks"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K5",
+      "arm": "E",
+      "proposals": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p"
+      ],
+      "support_recall": 0.2857142857142857,
+      "missing": [
+        "bk",
+        "bio",
+        "u",
+        "v",
+        "bmox"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K1",
+      "arm": "E",
+      "proposals": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "o",
+        "p",
+        "n"
+      ],
+      "support_recall": 0.8,
+      "missing": [
+        "ho"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K2",
+      "arm": "E",
+      "proposals": [
+        "c",
+        "e",
+        "g",
+        "f",
+        "h",
+        "j",
+        "k",
+        "l",
+        "o",
+        "q",
+        "r",
+        "cq",
+        "fj",
+        "bq",
+        "fjk",
+        "b"
+      ],
+      "support_recall": 0.45454545454545453,
+      "missing": [
+        "eh",
+        "ck",
+        "cgk",
+        "cnp",
+        "cgnp",
+        "gq"
+      ],
+      "status": "unknown"
+    },
+    {
+      "task": "K7",
+      "arm": "E",
+      "proposals": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "q"
+      ],
+      "support_recall": 0.2727272727272727,
+      "missing": [
+        "bgj",
+        "gk",
+        "im",
+        "bgjm",
+        "gkm",
+        "cn",
+        "s",
+        "t"
+      ],
+      "status": "unknown"
+    }
+  ],
+  "full_dictionary_kernels": {
+    "K1": {
+      "dictionary_size": 2516,
+      "rank": 2515,
+      "nullity": 1,
+      "kernel_basis": [
+        [
+          8,
+          128,
+          256,
+          16512,
+          32768
+        ]
+      ],
+      "certificate": [
+        8,
+        128,
+        256,
+        16512,
+        32768
+      ]
+    },
+    "K2": {
+      "dictionary_size": 4047,
+      "rank": 4046,
+      "nullity": 1,
+      "kernel_basis": [
+        [
+          2,
+          32,
+          144,
+          1028,
+          1092,
+          16384,
+          40964,
+          41028,
+          65536,
+          65600,
+          131072
+        ]
+      ],
+      "certificate": [
+        2,
+        32,
+        144,
+        1028,
+        1092,
+        16384,
+        40964,
+        41028,
+        65536,
+        65600,
+        131072
+      ]
+    },
+    "K3": {
+      "dictionary_size": 6195,
+      "rank": 6194,
+      "nullity": 1,
+      "kernel_basis": [
+        [
+          32,
+          128,
+          65536,
+          65540,
+          66304,
+          98817,
+          131072
+        ]
+      ],
+      "certificate": [
+        32,
+        128,
+        65536,
+        65540,
+        66304,
+        98817,
+        131072
+      ]
+    },
+    "K4": {
+      "dictionary_size": 9108,
+      "rank": 9107,
+      "nullity": 1,
+      "kernel_basis": [
+        [
+          1,
+          144,
+          148,
+          512,
+          2048,
+          4096,
+          8192,
+          8196,
+          16386,
+          263296,
+          263300
+        ]
+      ],
+      "certificate": [
+        1,
+        144,
+        148,
+        512,
+        2048,
+        4096,
+        8192,
+        8196,
+        16386,
+        263296,
+        263300
+      ]
+    },
+    "K5": {
+      "dictionary_size": 12950,
+      "rank": 12949,
+      "nullity": 1,
+      "kernel_basis": [
+        [
+          2,
+          16,
+          1026,
+          16642,
+          1048576,
+          2097152,
+          8409090
+        ]
+      ],
+      "certificate": [
+        2,
+        16,
+        1026,
+        16642,
+        1048576,
+        2097152,
+        8409090
+      ]
+    },
+    "K6": {
+      "dictionary_size": 4047,
+      "rank": 4046,
+      "nullity": 1,
+      "kernel_basis": [
+        [
+          8,
+          32,
+          1024,
+          8192,
+          12288
+        ]
+      ],
+      "certificate": null
+    },
+    "K7": {
+      "dictionary_size": 6195,
+      "rank": 6194,
+      "nullity": 1,
+      "kernel_basis": [
+        [
+          16,
+          256,
+          578,
+          1088,
+          4352,
+          4674,
+          5184,
+          8196,
+          65536,
+          262144,
+          524288
+        ]
+      ],
+      "certificate": null
+    }
+  },
+  "posthoc_peeling": {
+    "K1": {
+      "dictionary_size": 2516,
+      "residual_rows": 13623,
+      "forced_zero": 2509,
+      "survivors": [
+        8,
+        128,
+        256,
+        516,
+        2048,
+        16512,
+        32768
+      ],
+      "nullity": 1,
+      "kernel_basis": [
+        [
+          8,
+          128,
+          256,
+          16512,
+          32768
+        ]
+      ],
+      "certificate": [
+        8,
+        128,
+        256,
+        16512,
+        32768
+      ],
+      "wall_ns": 140358825
+    },
+    "K2": {
+      "dictionary_size": 4047,
+      "residual_rows": 35938,
+      "forced_zero": 4030,
+      "survivors": [
+        2,
+        32,
+        144,
+        1028,
+        1092,
+        16384,
+        17412,
+        40964,
+        41028,
+        57348,
+        65536,
+        65600,
+        81920,
+        131072,
+        132100,
+        172036,
+        196608
+      ],
+      "nullity": 1,
+      "kernel_basis": [
+        [
+          2,
+          32,
+          144,
+          1028,
+          1092,
+          16384,
+          40964,
+          41028,
+          65536,
+          65600,
+          131072
+        ]
+      ],
+      "certificate": [
+        2,
+        32,
+        144,
+        1028,
+        1092,
+        16384,
+        40964,
+        41028,
+        65536,
+        65600,
+        131072
+      ],
+      "wall_ns": 374388526
+    },
+    "K3": {
+      "dictionary_size": 6195,
+      "residual_rows": 33976,
+      "forced_zero": 6186,
+      "survivors": [
+        32,
+        128,
+        8256,
+        65536,
+        65540,
+        66304,
+        98817,
+        131072,
+        524288
+      ],
+      "nullity": 1,
+      "kernel_basis": [
+        [
+          32,
+          128,
+          65536,
+          65540,
+          66304,
+          98817,
+          131072
+        ]
+      ],
+      "certificate": [
+        32,
+        128,
+        65536,
+        65540,
+        66304,
+        98817,
+        131072
+      ],
+      "wall_ns": 295761473
+    },
+    "K4": {
+      "dictionary_size": 9108,
+      "residual_rows": 77631,
+      "forced_zero": 9094,
+      "survivors": [
+        1,
+        144,
+        148,
+        512,
+        2048,
+        4096,
+        4240,
+        8192,
+        8196,
+        12288,
+        16386,
+        263296,
+        263300,
+        267392
+      ],
+      "nullity": 1,
+      "kernel_basis": [
+        [
+          1,
+          144,
+          148,
+          512,
+          2048,
+          4096,
+          8192,
+          8196,
+          16386,
+          263296,
+          263300
+        ]
+      ],
+      "certificate": [
+        1,
+        144,
+        148,
+        512,
+        2048,
+        4096,
+        8192,
+        8196,
+        16386,
+        263296,
+        263300
+      ],
+      "wall_ns": 924212700
+    },
+    "K5": {
+      "dictionary_size": 12950,
+      "residual_rows": 69100,
+      "forced_zero": 12943,
+      "survivors": [
+        2,
+        16,
+        1026,
+        16642,
+        1048576,
+        2097152,
+        8409090
+      ],
+      "nullity": 1,
+      "kernel_basis": [
+        [
+          2,
+          16,
+          1026,
+          16642,
+          1048576,
+          2097152,
+          8409090
+        ]
+      ],
+      "certificate": [
+        2,
+        16,
+        1026,
+        16642,
+        1048576,
+        2097152,
+        8409090
+      ],
+      "wall_ns": 887084933
+    },
+    "K6": {
+      "dictionary_size": 4047,
+      "residual_rows": 22524,
+      "forced_zero": 4040,
+      "survivors": [
+        8,
+        32,
+        1024,
+        8192,
+        12288,
+        16640,
+        32768
+      ],
+      "nullity": 1,
+      "kernel_basis": [
+        [
+          8,
+          32,
+          1024,
+          8192,
+          12288
+        ]
+      ],
+      "certificate": null,
+      "wall_ns": 278988788
+    },
+    "K7": {
+      "dictionary_size": 6195,
+      "residual_rows": 49547,
+      "forced_zero": 6184,
+      "survivors": [
+        16,
+        256,
+        578,
+        1088,
+        4352,
+        4674,
+        5184,
+        8196,
+        65536,
+        262144,
+        524288
+      ],
+      "nullity": 1,
+      "kernel_basis": [
+        [
+          16,
+          256,
+          578,
+          1088,
+          4352,
+          4674,
+          5184,
+          8196,
+          65536,
+          262144,
+          524288
+        ]
+      ],
+      "certificate": null,
+      "wall_ns": 399685660
+    }
+  },
+  "full_search_replayed": 14,
+  "total_model_wall_ns": 108280774300,
+  "total_engine_ns": 115761300,
+  "uploaded_sha256": {
+    "v5_local_summary.json": "6ce4a77f8dfe6845ed07db02a9e38200d93448fe6fbd5fa6f11885c0c4986895",
+    "v5_local_generations.jsonl": "219d870bae4cb3f9051c4c27553a4b4e0a18eb42a1955d0cb2c4aadbb504a024",
+    "v5_local_solver.json": "70697bf5f0525dd9c4a261bab45fcc204f37e9791b7db222fd05454768ac0765",
+    "v5_local_manifest.json": "9e85cfe0543e8781d81043915e844f7798efe9d889daedae862379ac284a3d5e"
+  }
+}

@@ -1,0 +1,10 @@
+claim	status	evidence
+V5 guidance improves invariant discovery	Not demonstrated	All five model conditions 0/5 negatives; model-free S 2/5
+Duplicate exclusion prevents duplicate proposals	Supported in restricted V5	A 16 B 3 C/D/E 0
+Short-expression preference dominates V5	Observed under this grammar	532/560 linear; stop raw argmax 543/545 eligible sampled stops
+Dynamic residual prior improves support discovery	Not demonstrated	Mean required recall E 44.83% vs D 46.65%
+Unique nonconstant invariant in each V5 dictionary	Verified post-hoc	Full residual matrix nullity 1 for all 7
+Singleton residual constraint propagation preserves kernel	Proved and checked	Forced-zero induction; 44986 certificates replayed
+Singleton peeling improves speed or matched-budget success	Not established	Builds complete residual matrix before pruning
+Hybrid outperforms symbolic search	Not demonstrated	Unrestricted symbolic search solves 5/5 negatives
+General mathematical reasoning amplification	Open	Restricted synthetic families and small model sample
