@@ -1,0 +1,15 @@
+weighted hitting sets: 180 exhaustive comparisons PASS
+random weighted vocabulary checks: 80 conservation + 80 directional PASS
+sparse 6 2 pool 15 chosen 1 queries 4 seconds 0.0
+sparse 8 2 pool 28 chosen 2 queries 6 seconds 0.001
+sparse 10 2 pool 45 chosen 3 queries 13 seconds 0.001
+sparse 12 2 pool 66 chosen 2 queries 7 seconds 0.001
+sparse 16 2 pool 120 chosen 1 queries 4 seconds 0.001
+sparse 8 3 pool 84 chosen 2 queries 17 seconds 0.002
+sparse 12 3 pool 286 chosen 1 queries 10 seconds 0.002
+directed 4 pool 9 chosen [6] queries 4 seconds 0.0
+directed 5 pool 14 chosen [6, 24] queries 7 seconds 0.0
+directed 6 pool 20 chosen [6, 24, 48] queries 10 seconds 0.001
+directed 7 pool 62 chosen [48, 14] queries 11 seconds 0.002
+directed 8 pool 35 chosen [6, 24, 96] queries 10 seconds 0.004
+PASS all tests 0.092 seconds

@@ -1,0 +1,9 @@
+id	statement	status	limitations
+O7	Conservation span certificate yields necessary feature-residual cut	Internally derived proof and tested	Fixed supplied finite pool; linear conserved combinations
+O8	Exact minimum additive acquisition cost via implicit hitting sets	Internally derived proof and tested	Exact oracle and optimiser; worst-case exponential; not total proof cost
+O9	Directional quotient duality and abstract path feature cuts	Internally derived proof and tested	Arbitrary predicate on selected finite signatures; path may be spurious
+O10	Symbolic directional inductiveness checking; at most 2^q-1 refinements per query	Internally derived proof and tested	Boolean polynomial rules; fixed q and bounded degrees for polynomial complexity
+O11	Joint vocabulary optimisation across fixed queries	Theoretical corollary only	No empirical reuse or generalisation guarantee
+E2	180 hitting-set checks, 160 weighted exhaustive vocabulary checks, 1680 symbolic/explicit comparisons, 60 weighted symbolic/explicit optima checks	Logged exploratory tests	Shared primitives; selected small systems
+E3	7 sparse conservation, 5 explicit directional, 6 symbolic directional positives; 5 reversed controls and 5 full-pool conservation failures	Logged exploratory tests	Synthetic systems; no real-domain or solver-superiority claim
+E4	13 certificate replays; 71754 cheaper feature subsets excluded	Logged independent optimiser cross-check	Unit costs; shared polynomial primitives; no formal certification
