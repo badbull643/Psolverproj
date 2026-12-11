@@ -1,0 +1,6 @@
+# V30 handover
+Start with the unchanged RESEARCH_STRATEGY_GUIDE.md, V30_RESEARCH_REPORT.md and CLAIM_LEDGER.tsv. The continuation includes the original V29 continuation and V30 checkpoint. Earlier archives are nested.
+
+The coupled affine extension uses every positive row dependency, while the polynomial experiment exploits constant total slack on all of real space. The latter forces the variable part of a polynomial answer. Two methods recovered 19 nonconstant measurements through degree four, and the conventional method was faster. The primary three unsupported systems were analysed by hand. The free upper-bound case suggests V31 should ask how to generate sufficient measurements directly from inequalities with slack. Charge discovery and evaluation cost, use strong conventional controls and avoid specialising further in decomposition alone. Public transfer last ran in V29, IMO 2016 Day 1, P3 initially incomplete.
+
+Human pilot is for the user later. No human or weaker-model results this round. Preserve past failures, missing full N176, positive-upper-slack conjecture, transport questions, N163E/N177, N181, cone interfaces, N155/N224, approximate interfaces and general amplification as open.
