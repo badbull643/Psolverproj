@@ -1,0 +1,1932 @@
+{
+  "summary": {
+    "filtered_library": {
+      "verdicts": {
+        "UNREACHABLE": 20,
+        "UNKNOWN": 24,
+        "REACHABLE": 2
+      },
+      "elapsed_ns": 36174637
+    },
+    "filtered_fresh": {
+      "verdicts": {
+        "UNREACHABLE": 20,
+        "UNKNOWN": 24,
+        "REACHABLE": 2
+      },
+      "elapsed_ns": 33403960
+    },
+    "archive_retained": {
+      "verdicts": {
+        "UNREACHABLE": 23,
+        "UNKNOWN": 21,
+        "REACHABLE": 2
+      },
+      "elapsed_ns": 32020604
+    },
+    "filtered_library_checks": {
+      "instances": 118,
+      "symbolic_tests": 118
+    },
+    "archive_checks": {
+      "instances": 123,
+      "symbolic_tests": 123
+    },
+    "archive_rescues": 3
+  },
+  "rows": [
+    {
+      "system": "holdout-07",
+      "family": "or",
+      "q": {
+        "s": 7,
+        "t": 778,
+        "reachable": false
+      },
+      "active": 2,
+      "filtered_library": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            4,
+            128,
+            132
+          ]
+        },
+        "item": "train-00",
+        "elapsed_ns": 244126
+      },
+      "filtered_fresh": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            4,
+            128,
+            132
+          ]
+        },
+        "elapsed_ns": 169823
+      },
+      "archive_retained": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            4,
+            128,
+            132
+          ]
+        },
+        "item": "train-00",
+        "elapsed_ns": 108623
+      }
+    },
+    {
+      "system": "holdout-07",
+      "family": "or",
+      "q": {
+        "s": 7,
+        "t": 287,
+        "reachable": true
+      },
+      "active": 2,
+      "filtered_library": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1363086
+      },
+      "filtered_fresh": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "elapsed_ns": 1527909
+      },
+      "archive_retained": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1387268
+      }
+    },
+    {
+      "system": "holdout-07",
+      "family": "or",
+      "q": {
+        "s": 753,
+        "t": 57,
+        "reachable": false
+      },
+      "active": 2,
+      "filtered_library": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            4,
+            128,
+            132
+          ]
+        },
+        "item": "train-00",
+        "elapsed_ns": 72600
+      },
+      "filtered_fresh": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            4,
+            128,
+            132
+          ]
+        },
+        "elapsed_ns": 69126
+      },
+      "archive_retained": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            4,
+            128,
+            132
+          ]
+        },
+        "item": "train-00",
+        "elapsed_ns": 53517
+      }
+    },
+    {
+      "system": "holdout-07",
+      "family": "or",
+      "q": {
+        "s": 753,
+        "t": 218,
+        "reachable": true
+      },
+      "active": 2,
+      "filtered_library": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1041452
+      },
+      "filtered_fresh": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "elapsed_ns": 987753
+      },
+      "archive_retained": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 983422
+      }
+    },
+    {
+      "system": "holdout-07",
+      "family": "or",
+      "q": {
+        "s": 82,
+        "t": 665,
+        "reachable": false
+      },
+      "active": 2,
+      "filtered_library": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            4,
+            128,
+            132
+          ]
+        },
+        "item": "train-00",
+        "elapsed_ns": 68926
+      },
+      "filtered_fresh": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            4,
+            128,
+            132
+          ]
+        },
+        "elapsed_ns": 68171
+      },
+      "archive_retained": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            4,
+            128,
+            132
+          ]
+        },
+        "item": "train-00",
+        "elapsed_ns": 56483
+      }
+    },
+    {
+      "system": "holdout-07",
+      "family": "or",
+      "q": {
+        "s": 82,
+        "t": 297,
+        "reachable": true
+      },
+      "active": 2,
+      "filtered_library": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1136482
+      },
+      "filtered_fresh": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "elapsed_ns": 1073385
+      },
+      "archive_retained": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1094428
+      }
+    },
+    {
+      "system": "holdout-08",
+      "family": "twist2",
+      "q": {
+        "s": 22,
+        "t": 33,
+        "reachable": false
+      },
+      "active": 3,
+      "filtered_library": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            32,
+            528
+          ]
+        },
+        "item": "train-01",
+        "elapsed_ns": 187203
+      },
+      "filtered_fresh": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            32,
+            528
+          ]
+        },
+        "elapsed_ns": 189608
+      },
+      "archive_retained": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            32,
+            528
+          ]
+        },
+        "item": "train-01",
+        "elapsed_ns": 142606
+      }
+    },
+    {
+      "system": "holdout-08",
+      "family": "twist2",
+      "q": {
+        "s": 22,
+        "t": 700,
+        "reachable": true
+      },
+      "active": 3,
+      "filtered_library": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1319818
+      },
+      "filtered_fresh": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "elapsed_ns": 1219820
+      },
+      "archive_retained": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1232116
+      }
+    },
+    {
+      "system": "holdout-08",
+      "family": "twist2",
+      "q": {
+        "s": 49,
+        "t": 581,
+        "reachable": false
+      },
+      "active": 3,
+      "filtered_library": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            32,
+            528
+          ]
+        },
+        "item": "train-01",
+        "elapsed_ns": 68537
+      },
+      "filtered_fresh": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            32,
+            528
+          ]
+        },
+        "elapsed_ns": 60306
+      },
+      "archive_retained": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            32,
+            528
+          ]
+        },
+        "item": "train-01",
+        "elapsed_ns": 52330
+      }
+    },
+    {
+      "system": "holdout-08",
+      "family": "twist2",
+      "q": {
+        "s": 49,
+        "t": 686,
+        "reachable": true
+      },
+      "active": 3,
+      "filtered_library": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1114815
+      },
+      "filtered_fresh": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "elapsed_ns": 1023405
+      },
+      "archive_retained": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1002700
+      }
+    },
+    {
+      "system": "holdout-08",
+      "family": "twist2",
+      "q": {
+        "s": 266,
+        "t": 868,
+        "reachable": false
+      },
+      "active": 3,
+      "filtered_library": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            32,
+            528
+          ]
+        },
+        "item": "train-01",
+        "elapsed_ns": 71092
+      },
+      "filtered_fresh": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            32,
+            528
+          ]
+        },
+        "elapsed_ns": 63775
+      },
+      "archive_retained": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            32,
+            528
+          ]
+        },
+        "item": "train-01",
+        "elapsed_ns": 55112
+      }
+    },
+    {
+      "system": "holdout-08",
+      "family": "twist2",
+      "q": {
+        "s": 266,
+        "t": 566,
+        "reachable": true
+      },
+      "active": 3,
+      "filtered_library": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1346897
+      },
+      "filtered_fresh": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "elapsed_ns": 1182190
+      },
+      "archive_retained": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1229834
+      }
+    },
+    {
+      "system": "holdout-09",
+      "family": "twist3",
+      "q": {
+        "s": 1880,
+        "t": 1187,
+        "reachable": false
+      },
+      "active": 4,
+      "filtered_library": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            2,
+            448
+          ]
+        },
+        "item": "train-02",
+        "elapsed_ns": 353609
+      },
+      "filtered_fresh": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            2,
+            448
+          ]
+        },
+        "elapsed_ns": 413470
+      },
+      "archive_retained": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            2,
+            448
+          ]
+        },
+        "item": "train-02",
+        "elapsed_ns": 318930
+      }
+    },
+    {
+      "system": "holdout-09",
+      "family": "twist3",
+      "q": {
+        "s": 1880,
+        "t": 1232,
+        "reachable": true
+      },
+      "active": 4,
+      "filtered_library": {
+        "status": "REACHABLE",
+        "certificate": {
+          "kind": "bool_path",
+          "moves": [
+            4,
+            7,
+            10
+          ]
+        },
+        "item": null,
+        "elapsed_ns": 1074342
+      },
+      "filtered_fresh": {
+        "status": "REACHABLE",
+        "certificate": {
+          "kind": "bool_path",
+          "moves": [
+            4,
+            7,
+            10
+          ]
+        },
+        "elapsed_ns": 926366
+      },
+      "archive_retained": {
+        "status": "REACHABLE",
+        "certificate": {
+          "kind": "bool_path",
+          "moves": [
+            4,
+            7,
+            10
+          ]
+        },
+        "item": null,
+        "elapsed_ns": 968319
+      }
+    },
+    {
+      "system": "holdout-09",
+      "family": "twist3",
+      "q": {
+        "s": 577,
+        "t": 750,
+        "reachable": false
+      },
+      "active": 4,
+      "filtered_library": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            2,
+            448
+          ]
+        },
+        "item": "train-02",
+        "elapsed_ns": 90135
+      },
+      "filtered_fresh": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            2,
+            448
+          ]
+        },
+        "elapsed_ns": 78588
+      },
+      "archive_retained": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            2,
+            448
+          ]
+        },
+        "item": "train-02",
+        "elapsed_ns": 74663
+      }
+    },
+    {
+      "system": "holdout-09",
+      "family": "twist3",
+      "q": {
+        "s": 577,
+        "t": 944,
+        "reachable": true
+      },
+      "active": 4,
+      "filtered_library": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1363103
+      },
+      "filtered_fresh": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "elapsed_ns": 1295918
+      },
+      "archive_retained": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1284653
+      }
+    },
+    {
+      "system": "holdout-09",
+      "family": "twist3",
+      "q": {
+        "s": 997,
+        "t": 396,
+        "reachable": false
+      },
+      "active": 4,
+      "filtered_library": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            2,
+            448
+          ]
+        },
+        "item": "train-02",
+        "elapsed_ns": 96180
+      },
+      "filtered_fresh": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            2,
+            448
+          ]
+        },
+        "elapsed_ns": 82464
+      },
+      "archive_retained": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            2,
+            448
+          ]
+        },
+        "item": "train-02",
+        "elapsed_ns": 101817
+      }
+    },
+    {
+      "system": "holdout-09",
+      "family": "twist3",
+      "q": {
+        "s": 997,
+        "t": 1086,
+        "reachable": true
+      },
+      "active": 4,
+      "filtered_library": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1066420
+      },
+      "filtered_fresh": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "elapsed_ns": 1054305
+      },
+      "archive_retained": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 991670
+      }
+    },
+    {
+      "system": "holdout-10",
+      "family": "or",
+      "q": {
+        "s": 484,
+        "t": 2700,
+        "reachable": false
+      },
+      "active": 2,
+      "filtered_library": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            1024,
+            2048,
+            3072
+          ]
+        },
+        "item": "train-00",
+        "elapsed_ns": 135063
+      },
+      "filtered_fresh": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            1024,
+            2048,
+            3072
+          ]
+        },
+        "elapsed_ns": 166803
+      },
+      "archive_retained": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            1024,
+            2048,
+            3072
+          ]
+        },
+        "item": "train-00",
+        "elapsed_ns": 141944
+      }
+    },
+    {
+      "system": "holdout-10",
+      "family": "or",
+      "q": {
+        "s": 484,
+        "t": 802,
+        "reachable": true
+      },
+      "active": 2,
+      "filtered_library": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1494855
+      },
+      "filtered_fresh": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "elapsed_ns": 1092509
+      },
+      "archive_retained": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1116305
+      }
+    },
+    {
+      "system": "holdout-10",
+      "family": "or",
+      "q": {
+        "s": 1463,
+        "t": 5,
+        "reachable": false
+      },
+      "active": 2,
+      "filtered_library": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            1024,
+            2048,
+            3072
+          ]
+        },
+        "item": "train-00",
+        "elapsed_ns": 95571
+      },
+      "filtered_fresh": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            1024,
+            2048,
+            3072
+          ]
+        },
+        "elapsed_ns": 92458
+      },
+      "archive_retained": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            1024,
+            2048,
+            3072
+          ]
+        },
+        "item": "train-00",
+        "elapsed_ns": 64206
+      }
+    },
+    {
+      "system": "holdout-10",
+      "family": "or",
+      "q": {
+        "s": 1463,
+        "t": 3088,
+        "reachable": true
+      },
+      "active": 2,
+      "filtered_library": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1416248
+      },
+      "filtered_fresh": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "elapsed_ns": 755522
+      },
+      "archive_retained": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 2518967
+      }
+    },
+    {
+      "system": "holdout-10",
+      "family": "or",
+      "q": {
+        "s": 2686,
+        "t": 55,
+        "reachable": false
+      },
+      "active": 2,
+      "filtered_library": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            1024,
+            2048,
+            3072
+          ]
+        },
+        "item": "train-00",
+        "elapsed_ns": 87214
+      },
+      "filtered_fresh": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            1024,
+            2048,
+            3072
+          ]
+        },
+        "elapsed_ns": 78280
+      },
+      "archive_retained": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            1024,
+            2048,
+            3072
+          ]
+        },
+        "item": "train-00",
+        "elapsed_ns": 62477
+      }
+    },
+    {
+      "system": "holdout-10",
+      "family": "or",
+      "q": {
+        "s": 2686,
+        "t": 1397,
+        "reachable": true
+      },
+      "active": 2,
+      "filtered_library": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 846319
+      },
+      "filtered_fresh": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "elapsed_ns": 714031
+      },
+      "archive_retained": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 745241
+      }
+    },
+    {
+      "system": "holdout-11",
+      "family": "twist2",
+      "q": {
+        "s": 3964,
+        "t": 3692,
+        "reachable": false
+      },
+      "active": 3,
+      "filtered_library": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            80,
+            2048
+          ]
+        },
+        "item": "train-01",
+        "elapsed_ns": 188715
+      },
+      "filtered_fresh": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            80,
+            2048
+          ]
+        },
+        "elapsed_ns": 228661
+      },
+      "archive_retained": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            80,
+            2048
+          ]
+        },
+        "item": "train-01",
+        "elapsed_ns": 163628
+      }
+    },
+    {
+      "system": "holdout-11",
+      "family": "twist2",
+      "q": {
+        "s": 3964,
+        "t": 2512,
+        "reachable": true
+      },
+      "active": 3,
+      "filtered_library": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1141809
+      },
+      "filtered_fresh": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "elapsed_ns": 1067803
+      },
+      "archive_retained": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1018853
+      }
+    },
+    {
+      "system": "holdout-11",
+      "family": "twist2",
+      "q": {
+        "s": 3014,
+        "t": 1896,
+        "reachable": false
+      },
+      "active": 3,
+      "filtered_library": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            80,
+            2048
+          ]
+        },
+        "item": "train-01",
+        "elapsed_ns": 92747
+      },
+      "filtered_fresh": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            80,
+            2048
+          ]
+        },
+        "elapsed_ns": 88173
+      },
+      "archive_retained": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            80,
+            2048
+          ]
+        },
+        "item": "train-01",
+        "elapsed_ns": 60701
+      }
+    },
+    {
+      "system": "holdout-11",
+      "family": "twist2",
+      "q": {
+        "s": 3014,
+        "t": 3973,
+        "reachable": true
+      },
+      "active": 3,
+      "filtered_library": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 884470
+      },
+      "filtered_fresh": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "elapsed_ns": 827049
+      },
+      "archive_retained": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 781198
+      }
+    },
+    {
+      "system": "holdout-11",
+      "family": "twist2",
+      "q": {
+        "s": 4086,
+        "t": 3882,
+        "reachable": false
+      },
+      "active": 3,
+      "filtered_library": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            80,
+            2048
+          ]
+        },
+        "item": "train-01",
+        "elapsed_ns": 86666
+      },
+      "filtered_fresh": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            80,
+            2048
+          ]
+        },
+        "elapsed_ns": 247359
+      },
+      "archive_retained": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            80,
+            2048
+          ]
+        },
+        "item": "train-01",
+        "elapsed_ns": 64403
+      }
+    },
+    {
+      "system": "holdout-11",
+      "family": "twist2",
+      "q": {
+        "s": 4086,
+        "t": 810,
+        "reachable": true
+      },
+      "active": 3,
+      "filtered_library": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1223579
+      },
+      "filtered_fresh": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "elapsed_ns": 961325
+      },
+      "archive_retained": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1014802
+      }
+    },
+    {
+      "system": "holdout-12",
+      "family": "twist3",
+      "q": {
+        "s": 137,
+        "t": 350,
+        "reachable": false
+      },
+      "active": 4,
+      "filtered_library": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            1,
+            1184
+          ]
+        },
+        "item": "train-02",
+        "elapsed_ns": 428047
+      },
+      "filtered_fresh": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            1,
+            1184
+          ]
+        },
+        "elapsed_ns": 440660
+      },
+      "archive_retained": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            1,
+            1184
+          ]
+        },
+        "item": "train-02",
+        "elapsed_ns": 371482
+      }
+    },
+    {
+      "system": "holdout-12",
+      "family": "twist3",
+      "q": {
+        "s": 137,
+        "t": 529,
+        "reachable": true
+      },
+      "active": 4,
+      "filtered_library": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1402332
+      },
+      "filtered_fresh": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "elapsed_ns": 1307171
+      },
+      "archive_retained": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1316959
+      }
+    },
+    {
+      "system": "holdout-12",
+      "family": "twist3",
+      "q": {
+        "s": 565,
+        "t": 1916,
+        "reachable": false
+      },
+      "active": 4,
+      "filtered_library": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            1,
+            1184
+          ]
+        },
+        "item": "train-02",
+        "elapsed_ns": 102876
+      },
+      "filtered_fresh": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            1,
+            1184
+          ]
+        },
+        "elapsed_ns": 152716
+      },
+      "archive_retained": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            1,
+            1184
+          ]
+        },
+        "item": "train-02",
+        "elapsed_ns": 84239
+      }
+    },
+    {
+      "system": "holdout-12",
+      "family": "twist3",
+      "q": {
+        "s": 565,
+        "t": 367,
+        "reachable": true
+      },
+      "active": 4,
+      "filtered_library": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 990629
+      },
+      "filtered_fresh": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "elapsed_ns": 847985
+      },
+      "archive_retained": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1106855
+      }
+    },
+    {
+      "system": "holdout-12",
+      "family": "twist3",
+      "q": {
+        "s": 2809,
+        "t": 2092,
+        "reachable": false
+      },
+      "active": 4,
+      "filtered_library": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            1,
+            1184
+          ]
+        },
+        "item": "train-02",
+        "elapsed_ns": 99316
+      },
+      "filtered_fresh": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            1,
+            1184
+          ]
+        },
+        "elapsed_ns": 84117
+      },
+      "archive_retained": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            1,
+            1184
+          ]
+        },
+        "item": "train-02",
+        "elapsed_ns": 94170
+      }
+    },
+    {
+      "system": "holdout-12",
+      "family": "twist3",
+      "q": {
+        "s": 2809,
+        "t": 3703,
+        "reachable": true
+      },
+      "active": 4,
+      "filtered_library": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1589861
+      },
+      "filtered_fresh": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "elapsed_ns": 1343307
+      },
+      "archive_retained": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1315922
+      }
+    },
+    {
+      "system": "holdout-13",
+      "family": "twist4",
+      "q": {
+        "s": 174,
+        "t": 337,
+        "reachable": false
+      },
+      "active": 5,
+      "filtered_library": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 2102064
+      },
+      "filtered_fresh": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "elapsed_ns": 2197714
+      },
+      "archive_retained": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            128,
+            596
+          ]
+        },
+        "item": "train-03",
+        "elapsed_ns": 1078955
+      }
+    },
+    {
+      "system": "holdout-13",
+      "family": "twist4",
+      "q": {
+        "s": 174,
+        "t": 852,
+        "reachable": true
+      },
+      "active": 5,
+      "filtered_library": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1331142
+      },
+      "filtered_fresh": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "elapsed_ns": 1174049
+      },
+      "archive_retained": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1351643
+      }
+    },
+    {
+      "system": "holdout-13",
+      "family": "twist4",
+      "q": {
+        "s": 492,
+        "t": 52,
+        "reachable": false
+      },
+      "active": 5,
+      "filtered_library": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1172498
+      },
+      "filtered_fresh": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "elapsed_ns": 1111450
+      },
+      "archive_retained": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            128,
+            596
+          ]
+        },
+        "item": "train-03",
+        "elapsed_ns": 109190
+      }
+    },
+    {
+      "system": "holdout-13",
+      "family": "twist4",
+      "q": {
+        "s": 492,
+        "t": 636,
+        "reachable": true
+      },
+      "active": 5,
+      "filtered_library": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1035070
+      },
+      "filtered_fresh": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "elapsed_ns": 976436
+      },
+      "archive_retained": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 978647
+      }
+    },
+    {
+      "system": "holdout-13",
+      "family": "twist4",
+      "q": {
+        "s": 731,
+        "t": 734,
+        "reachable": false
+      },
+      "active": 5,
+      "filtered_library": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 912059
+      },
+      "filtered_fresh": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "elapsed_ns": 868451
+      },
+      "archive_retained": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            128,
+            596
+          ]
+        },
+        "item": "train-03",
+        "elapsed_ns": 108427
+      }
+    },
+    {
+      "system": "holdout-13",
+      "family": "twist4",
+      "q": {
+        "s": 731,
+        "t": 688,
+        "reachable": true
+      },
+      "active": 5,
+      "filtered_library": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1126705
+      },
+      "filtered_fresh": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "elapsed_ns": 1013800
+      },
+      "archive_retained": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 1106705
+      }
+    },
+    {
+      "system": "holdout-directional",
+      "family": "one_way",
+      "q": {
+        "s": 1,
+        "t": 0,
+        "reachable": false
+      },
+      "active": 1,
+      "filtered_library": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "inductive",
+          "features": [
+            1
+          ],
+          "reach": [
+            1
+          ]
+        },
+        "item": null,
+        "elapsed_ns": 229729
+      },
+      "filtered_fresh": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "inductive",
+          "features": [
+            1
+          ],
+          "reach": [
+            1
+          ]
+        },
+        "elapsed_ns": 185952
+      },
+      "archive_retained": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "inductive",
+          "features": [
+            1
+          ],
+          "reach": [
+            1
+          ]
+        },
+        "item": null,
+        "elapsed_ns": 223921
+      }
+    },
+    {
+      "system": "holdout-directional",
+      "family": "one_way",
+      "q": {
+        "s": 0,
+        "t": 1,
+        "reachable": true
+      },
+      "active": 1,
+      "filtered_library": {
+        "status": "REACHABLE",
+        "certificate": {
+          "kind": "bool_path",
+          "moves": [
+            0
+          ]
+        },
+        "item": null,
+        "elapsed_ns": 177312
+      },
+      "filtered_fresh": {
+        "status": "REACHABLE",
+        "certificate": {
+          "kind": "bool_path",
+          "moves": [
+            0
+          ]
+        },
+        "elapsed_ns": 149278
+      },
+      "archive_retained": {
+        "status": "REACHABLE",
+        "certificate": {
+          "kind": "bool_path",
+          "moves": [
+            0
+          ]
+        },
+        "item": null,
+        "elapsed_ns": 161556
+      }
+    },
+    {
+      "system": "holdout-directional",
+      "family": "one_way",
+      "q": {
+        "s": 1,
+        "t": 255,
+        "reachable": true
+      },
+      "active": 1,
+      "filtered_library": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 2193914
+      },
+      "filtered_fresh": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "elapsed_ns": 2184930
+      },
+      "archive_retained": {
+        "status": "UNKNOWN",
+        "certificate": {
+          "kind": "unknown",
+          "reason": "concrete state cap"
+        },
+        "item": null,
+        "elapsed_ns": 2277743
+      }
+    },
+    {
+      "system": "holdout-directional",
+      "family": "one_way",
+      "q": {
+        "s": 255,
+        "t": 0,
+        "reachable": false
+      },
+      "active": 1,
+      "filtered_library": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "inductive",
+          "features": [
+            1
+          ],
+          "reach": [
+            1
+          ]
+        },
+        "item": null,
+        "elapsed_ns": 1509004
+      },
+      "filtered_fresh": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "inductive",
+          "features": [
+            1
+          ],
+          "reach": [
+            1
+          ]
+        },
+        "elapsed_ns": 1559589
+      },
+      "archive_retained": {
+        "status": "UNREACHABLE",
+        "certificate": {
+          "kind": "inductive",
+          "features": [
+            1
+          ],
+          "reach": [
+            1
+          ]
+        },
+        "item": null,
+        "elapsed_ns": 1442974
+      }
+    }
+  ]
+}

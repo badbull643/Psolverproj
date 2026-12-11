@@ -1,0 +1,54 @@
+discovery [('or', [1, 2, 3], 2), ('twist2', [1, 6], 2), ('twist3', [1, 14], 3), ('twist4', [1, 30], 4)]
+promotion or True validation hits 3 regression Counter({'UNREACHABLE': 240, 'REACHABLE': 179, 'UNKNOWN': 2})
+promotion twist2 True validation hits 3 regression Counter({'UNREACHABLE': 240, 'REACHABLE': 179, 'UNKNOWN': 2})
+promotion twist3 True validation hits 3 regression Counter({'UNREACHABLE': 240, 'REACHABLE': 179, 'UNKNOWN': 2})
+promotion twist4 False validation hits 0 regression Counter({'UNREACHABLE': 240, 'REACHABLE': 179, 'UNKNOWN': 2})
+heldout holdout-07 or [('UNKNOWN', 'UNREACHABLE', 'UNREACHABLE', 'train-00'), ('UNKNOWN', 'UNKNOWN', 'UNKNOWN', None), ('UNKNOWN', 'UNREACHABLE', 'UNREACHABLE', 'train-00'), ('UNKNOWN', 'UNKNOWN', 'UNKNOWN', None), ('UNKNOWN', 'UNREACHABLE', 'UNREACHABLE', 'train-00'), ('UNKNOWN', 'UNKNOWN', 'UNKNOWN', None)]
+heldout holdout-08 twist2 [('UNKNOWN', 'UNREACHABLE', 'UNREACHABLE', 'train-01'), ('UNKNOWN', 'UNKNOWN', 'UNKNOWN', None), ('UNKNOWN', 'UNREACHABLE', 'UNREACHABLE', 'train-01'), ('UNKNOWN', 'UNKNOWN', 'UNKNOWN', None), ('UNKNOWN', 'UNREACHABLE', 'UNREACHABLE', 'train-01'), ('UNKNOWN', 'UNKNOWN', 'UNKNOWN', None)]
+heldout holdout-09 twist3 [('UNKNOWN', 'UNREACHABLE', 'UNREACHABLE', 'train-02'), ('REACHABLE', 'REACHABLE', 'REACHABLE', None), ('UNKNOWN', 'UNREACHABLE', 'UNREACHABLE', 'train-02'), ('UNKNOWN', 'UNKNOWN', 'UNKNOWN', None), ('UNKNOWN', 'UNREACHABLE', 'UNREACHABLE', 'train-02'), ('UNKNOWN', 'UNKNOWN', 'UNKNOWN', None)]
+heldout holdout-10 or [('UNKNOWN', 'UNREACHABLE', 'UNREACHABLE', 'train-00'), ('UNKNOWN', 'UNKNOWN', 'UNKNOWN', None), ('UNKNOWN', 'UNREACHABLE', 'UNREACHABLE', 'train-00'), ('UNKNOWN', 'UNKNOWN', 'UNKNOWN', None), ('UNKNOWN', 'UNREACHABLE', 'UNREACHABLE', 'train-00'), ('UNKNOWN', 'UNKNOWN', 'UNKNOWN', None)]
+heldout holdout-11 twist2 [('UNKNOWN', 'UNREACHABLE', 'UNREACHABLE', 'train-01'), ('UNKNOWN', 'UNKNOWN', 'UNKNOWN', None), ('UNKNOWN', 'UNREACHABLE', 'UNREACHABLE', 'train-01'), ('UNKNOWN', 'UNKNOWN', 'UNKNOWN', None), ('UNKNOWN', 'UNREACHABLE', 'UNREACHABLE', 'train-01'), ('UNKNOWN', 'UNKNOWN', 'UNKNOWN', None)]
+heldout holdout-12 twist3 [('UNKNOWN', 'UNREACHABLE', 'UNREACHABLE', 'train-02'), ('UNKNOWN', 'UNKNOWN', 'UNKNOWN', None), ('UNKNOWN', 'UNREACHABLE', 'UNREACHABLE', 'train-02'), ('UNKNOWN', 'UNKNOWN', 'UNKNOWN', None), ('UNKNOWN', 'UNREACHABLE', 'UNREACHABLE', 'train-02'), ('UNKNOWN', 'UNKNOWN', 'UNKNOWN', None)]
+heldout holdout-13 twist4 [('UNKNOWN', 'UNKNOWN', 'UNKNOWN', None), ('UNKNOWN', 'UNKNOWN', 'UNKNOWN', None), ('UNKNOWN', 'UNKNOWN', 'UNKNOWN', None), ('UNKNOWN', 'UNKNOWN', 'UNKNOWN', None), ('UNKNOWN', 'UNKNOWN', 'UNKNOWN', None), ('UNKNOWN', 'UNKNOWN', 'UNKNOWN', None)]
+heldout holdout-directional one_way [('UNREACHABLE', 'UNREACHABLE', 'UNREACHABLE', None), ('REACHABLE', 'REACHABLE', 'REACHABLE', None), ('UNKNOWN', 'UNKNOWN', 'UNKNOWN', None), ('UNREACHABLE', 'UNREACHABLE', 'UNREACHABLE', None)]
+{
+  "base": {
+    "verdicts": {
+      "UNKNOWN": 42,
+      "REACHABLE": 2,
+      "UNREACHABLE": 2
+    },
+    "elapsed_ns": 52293762
+  },
+  "learned": {
+    "verdicts": {
+      "UNREACHABLE": 20,
+      "UNKNOWN": 24,
+      "REACHABLE": 2
+    },
+    "elapsed_ns": 410544573
+  },
+  "cold_degree3": {
+    "verdicts": {
+      "UNREACHABLE": 20,
+      "UNKNOWN": 24,
+      "REACHABLE": 2
+    },
+    "elapsed_ns": 131003358
+  },
+  "shortcut_hits": {
+    "train-00": 6,
+    "train-01": 6,
+    "train-02": 6
+  },
+  "rescues": 18,
+  "checks": {
+    "instances": 14199,
+    "prefilter_rejected": 14193,
+    "symbolic_tests": 6
+  },
+  "library_compile_ns": 375040057,
+  "training_ns": 4650661,
+  "candidate_gate_ns": 798956117,
+  "combined_regression_ns": 178795452
+}

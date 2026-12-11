@@ -1,0 +1,230 @@
+[
+  {
+    "item": "train-00",
+    "family": "or",
+    "regression": {
+      "queries": 421,
+      "verdicts": {
+        "REACHABLE": 179,
+        "UNREACHABLE": 240,
+        "UNKNOWN": 2
+      },
+      "hits": {
+        "train-00": 64
+      },
+      "elapsed_ns": 178930631,
+      "checks": {
+        "instances": 59,
+        "prefilter_rejected": 56,
+        "symbolic_tests": 3
+      }
+    },
+    "validation_transfers": [
+      {
+        "system": "validation-04",
+        "query": {
+          "s": 87,
+          "t": 9,
+          "reachable": false
+        },
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            32,
+            64,
+            96
+          ]
+        }
+      },
+      {
+        "system": "validation-04",
+        "query": {
+          "s": 115,
+          "t": 10,
+          "reachable": false
+        },
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            32,
+            64,
+            96
+          ]
+        }
+      },
+      {
+        "system": "validation-04",
+        "query": {
+          "s": 18,
+          "t": 88,
+          "reachable": false
+        },
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            32,
+            64,
+            96
+          ]
+        }
+      }
+    ],
+    "promoted": true,
+    "gate_ns": 182934084
+  },
+  {
+    "item": "train-01",
+    "family": "twist2",
+    "regression": {
+      "queries": 421,
+      "verdicts": {
+        "REACHABLE": 179,
+        "UNREACHABLE": 240,
+        "UNKNOWN": 2
+      },
+      "hits": {},
+      "elapsed_ns": 181695884,
+      "checks": {
+        "instances": 255,
+        "prefilter_rejected": 255
+      }
+    },
+    "validation_transfers": [
+      {
+        "system": "validation-05",
+        "query": {
+          "s": 78,
+          "t": 59,
+          "reachable": false
+        },
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            24,
+            128
+          ]
+        }
+      },
+      {
+        "system": "validation-05",
+        "query": {
+          "s": 67,
+          "t": 226,
+          "reachable": false
+        },
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            24,
+            128
+          ]
+        }
+      },
+      {
+        "system": "validation-05",
+        "query": {
+          "s": 133,
+          "t": 54,
+          "reachable": false
+        },
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            24,
+            128
+          ]
+        }
+      }
+    ],
+    "promoted": true,
+    "gate_ns": 188670320
+  },
+  {
+    "item": "train-02",
+    "family": "twist3",
+    "regression": {
+      "queries": 421,
+      "verdicts": {
+        "REACHABLE": 179,
+        "UNREACHABLE": 240,
+        "UNKNOWN": 2
+      },
+      "hits": {},
+      "elapsed_ns": 180636819,
+      "checks": {
+        "instances": 348,
+        "prefilter_rejected": 348
+      }
+    },
+    "validation_transfers": [
+      {
+        "system": "validation-06",
+        "query": {
+          "s": 38,
+          "t": 204,
+          "reachable": false
+        },
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            8,
+            290
+          ]
+        }
+      },
+      {
+        "system": "validation-06",
+        "query": {
+          "s": 317,
+          "t": 303,
+          "reachable": false
+        },
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            8,
+            290
+          ]
+        }
+      },
+      {
+        "system": "validation-06",
+        "query": {
+          "s": 472,
+          "t": 432,
+          "reachable": false
+        },
+        "certificate": {
+          "kind": "conservation",
+          "poly": [
+            8,
+            290
+          ]
+        }
+      }
+    ],
+    "promoted": true,
+    "gate_ns": 198195013
+  },
+  {
+    "item": "train-03",
+    "family": "twist4",
+    "regression": {
+      "queries": 421,
+      "verdicts": {
+        "REACHABLE": 179,
+        "UNREACHABLE": 240,
+        "UNKNOWN": 2
+      },
+      "hits": {},
+      "elapsed_ns": 188586423,
+      "checks": {
+        "instances": 310,
+        "prefilter_rejected": 310
+      }
+    },
+    "validation_transfers": [],
+    "promoted": false,
+    "gate_ns": 229156700
+  }
+]
