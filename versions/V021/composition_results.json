@@ -1,0 +1,4642 @@
+{
+  "cases": 462,
+  "rational_combined": 57,
+  "cancelled_switches": [
+    {
+      "i": "I17",
+      "j": "I18",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": true,
+      "combined_zero": true,
+      "combined": "0",
+      "residual": "0"
+    }
+  ],
+  "setup_ms": 198.4403199994631,
+  "prediction_ms": 929.7669509905973,
+  "independent_reference_ms": 7858.62198500854,
+  "total_seconds": 9.57127027200022,
+  "rows": [
+    {
+      "i": "I01",
+      "j": "I02",
+      "sign": 1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "7",
+      "residual": "0"
+    },
+    {
+      "i": "I01",
+      "j": "I02",
+      "sign": -1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "-7",
+      "residual": "0"
+    },
+    {
+      "i": "I01",
+      "j": "I03",
+      "sign": 1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "x",
+      "residual": "0"
+    },
+    {
+      "i": "I01",
+      "j": "I03",
+      "sign": -1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "-x",
+      "residual": "0"
+    },
+    {
+      "i": "I01",
+      "j": "I04",
+      "sign": 1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "2*x",
+      "residual": "0"
+    },
+    {
+      "i": "I01",
+      "j": "I04",
+      "sign": -1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "-2*x",
+      "residual": "0"
+    },
+    {
+      "i": "I01",
+      "j": "I05",
+      "sign": 1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "-2*x",
+      "residual": "0"
+    },
+    {
+      "i": "I01",
+      "j": "I05",
+      "sign": -1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "2*x",
+      "residual": "0"
+    },
+    {
+      "i": "I01",
+      "j": "I06",
+      "sign": 1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "8*x**7 + 2*x + 1",
+      "residual": "0"
+    },
+    {
+      "i": "I01",
+      "j": "I06",
+      "sign": -1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "-8*x**7 - 2*x - 1",
+      "residual": "0"
+    },
+    {
+      "i": "I01",
+      "j": "I07",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "1/(x + 1)",
+      "residual": "1/(x + 1)"
+    },
+    {
+      "i": "I01",
+      "j": "I07",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "-1/(x + 1)",
+      "residual": "-1/(x + 1)"
+    },
+    {
+      "i": "I01",
+      "j": "I08",
+      "sign": 1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "x**2 + x",
+      "residual": "0"
+    },
+    {
+      "i": "I01",
+      "j": "I08",
+      "sign": -1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "-x**2 - x",
+      "residual": "0"
+    },
+    {
+      "i": "I01",
+      "j": "I09",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "1/(x**2 + 1)",
+      "residual": "1/(x**2 + 1)"
+    },
+    {
+      "i": "I01",
+      "j": "I09",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "-1/(x**2 + 1)",
+      "residual": "-1/(x**2 + 1)"
+    },
+    {
+      "i": "I01",
+      "j": "I10",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "36/(x**5 - 2*x**4 - 2*x**3 + 4*x**2 + x - 2)",
+      "residual": "12/(x**2 - x - 2)"
+    },
+    {
+      "i": "I01",
+      "j": "I10",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "-36/(x**5 - 2*x**4 - 2*x**3 + 4*x**2 + x - 2)",
+      "residual": "-12/(x**2 - x - 2)"
+    },
+    {
+      "i": "I01",
+      "j": "I11",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**4 - 3*x**2 + 6)/(x**6 - 5*x**4 + 5*x**2 + 4)",
+      "residual": "(x**4 - 3*x**2 + 6)/(x**6 - 5*x**4 + 5*x**2 + 4)"
+    },
+    {
+      "i": "I01",
+      "j": "I11",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**4 + 3*x**2 - 6)/(x**6 - 5*x**4 + 5*x**2 + 4)",
+      "residual": "(-x**4 + 3*x**2 - 6)/(x**6 - 5*x**4 + 5*x**2 + 4)"
+    },
+    {
+      "i": "I01",
+      "j": "I12",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**7 - 24*x**4 - 4*x**2 + 8*x - 8)/(x**8 + 6*x**6 + 12*x**4 + 8*x**2)",
+      "residual": "1/x"
+    },
+    {
+      "i": "I01",
+      "j": "I12",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**7 + 24*x**4 + 4*x**2 - 8*x + 8)/(x**8 + 6*x**6 + 12*x**4 + 8*x**2)",
+      "residual": "-1/x"
+    },
+    {
+      "i": "I01",
+      "j": "I13",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**7 - 24*x**4 - 4*x**2 + 8*x - 8)/(x**6 + 6*x**4 + 12*x**2 + 8)",
+      "residual": "(-6*x - 10)/(x**2 + 2)"
+    },
+    {
+      "i": "I01",
+      "j": "I13",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**7 + 24*x**4 + 4*x**2 - 8*x + 8)/(x**6 + 6*x**4 + 12*x**2 + 8)",
+      "residual": "(6*x + 10)/(x**2 + 2)"
+    },
+    {
+      "i": "I01",
+      "j": "I14",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**5 - x**4 + 4*x**3 + x**2 - x + 5)/(x**4 - 2*x**3 + 5*x**2 - 4*x + 4)",
+      "residual": "(7*x + 3)/(7*x**2 - 7*x + 14)"
+    },
+    {
+      "i": "I01",
+      "j": "I14",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**5 + x**4 - 4*x**3 - x**2 + x - 5)/(x**4 - 2*x**3 + 5*x**2 - 4*x + 4)",
+      "residual": "(-7*x - 3)/(7*x**2 - 7*x + 14)"
+    },
+    {
+      "i": "I01",
+      "j": "I15",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "1/(x**2 + x + 1)",
+      "residual": "1/(x**2 + x + 1)"
+    },
+    {
+      "i": "I01",
+      "j": "I15",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "-1/(x**2 + x + 1)",
+      "residual": "-1/(x**2 + x + 1)"
+    },
+    {
+      "i": "I01",
+      "j": "I16",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "1/(x**3 + 1)",
+      "residual": "1/(x**3 + 1)"
+    },
+    {
+      "i": "I01",
+      "j": "I16",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "-1/(x**3 + 1)",
+      "residual": "-1/(x**3 + 1)"
+    },
+    {
+      "i": "I01",
+      "j": "I17",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "-x/(x**2 - 1)",
+      "residual": "-x/(x**2 - 1)"
+    },
+    {
+      "i": "I01",
+      "j": "I17",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "x/(x**2 - 1)",
+      "residual": "x/(x**2 - 1)"
+    },
+    {
+      "i": "I01",
+      "j": "I18",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "x/(x**2 - 1)",
+      "residual": "x/(x**2 - 1)"
+    },
+    {
+      "i": "I01",
+      "j": "I18",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "-x/(x**2 - 1)",
+      "residual": "-x/(x**2 - 1)"
+    },
+    {
+      "i": "I01",
+      "j": "I19",
+      "sign": 1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "(x**2 - 2*x - 15)/(4*x**2 - 8*x + 4)",
+      "residual": "0"
+    },
+    {
+      "i": "I01",
+      "j": "I19",
+      "sign": -1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "(-x**2 + 2*x + 15)/(4*x**2 - 8*x + 4)",
+      "residual": "0"
+    },
+    {
+      "i": "I01",
+      "j": "I20",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "1/(x**2 + 16)",
+      "residual": "1/(x**2 + 16)"
+    },
+    {
+      "i": "I01",
+      "j": "I20",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "-1/(x**2 + 16)",
+      "residual": "-1/(x**2 + 16)"
+    },
+    {
+      "i": "I01",
+      "j": "I21",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(3*x**2 + 2*x + 1)/(x**3 + x**2 + x)",
+      "residual": "(3*x**2 + 2*x + 1)/(x**3 + x**2 + x)"
+    },
+    {
+      "i": "I01",
+      "j": "I21",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-3*x**2 - 2*x - 1)/(x**3 + x**2 + x)",
+      "residual": "(-3*x**2 - 2*x - 1)/(x**3 + x**2 + x)"
+    },
+    {
+      "i": "I01",
+      "j": "I22",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(6*x**2 + 15*x + 12)/(x**3 + 4*x**2 + 6*x)",
+      "residual": "(6*x**2 + 15*x + 12)/(x**3 + 4*x**2 + 6*x)"
+    },
+    {
+      "i": "I01",
+      "j": "I22",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-6*x**2 - 15*x - 12)/(x**3 + 4*x**2 + 6*x)",
+      "residual": "(-6*x**2 - 15*x - 12)/(x**3 + 4*x**2 + 6*x)"
+    },
+    {
+      "i": "I02",
+      "j": "I03",
+      "sign": 1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "x + 7",
+      "residual": "0"
+    },
+    {
+      "i": "I02",
+      "j": "I03",
+      "sign": -1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "7 - x",
+      "residual": "0"
+    },
+    {
+      "i": "I02",
+      "j": "I04",
+      "sign": 1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "2*x + 7",
+      "residual": "0"
+    },
+    {
+      "i": "I02",
+      "j": "I04",
+      "sign": -1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "7 - 2*x",
+      "residual": "0"
+    },
+    {
+      "i": "I02",
+      "j": "I05",
+      "sign": 1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "7 - 2*x",
+      "residual": "0"
+    },
+    {
+      "i": "I02",
+      "j": "I05",
+      "sign": -1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "2*x + 7",
+      "residual": "0"
+    },
+    {
+      "i": "I02",
+      "j": "I06",
+      "sign": 1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "8*x**7 + 2*x + 8",
+      "residual": "0"
+    },
+    {
+      "i": "I02",
+      "j": "I06",
+      "sign": -1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "-8*x**7 - 2*x + 6",
+      "residual": "0"
+    },
+    {
+      "i": "I02",
+      "j": "I07",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(7*x + 8)/(x + 1)",
+      "residual": "1/(x + 1)"
+    },
+    {
+      "i": "I02",
+      "j": "I07",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(7*x + 6)/(x + 1)",
+      "residual": "-1/(x + 1)"
+    },
+    {
+      "i": "I02",
+      "j": "I08",
+      "sign": 1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "x**2 + x + 7",
+      "residual": "0"
+    },
+    {
+      "i": "I02",
+      "j": "I08",
+      "sign": -1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "-x**2 - x + 7",
+      "residual": "0"
+    },
+    {
+      "i": "I02",
+      "j": "I09",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(7*x**2 + 8)/(x**2 + 1)",
+      "residual": "1/(x**2 + 1)"
+    },
+    {
+      "i": "I02",
+      "j": "I09",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(7*x**2 + 6)/(x**2 + 1)",
+      "residual": "-1/(x**2 + 1)"
+    },
+    {
+      "i": "I02",
+      "j": "I10",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(7*x**5 - 14*x**4 - 14*x**3 + 28*x**2 + 7*x + 22)/(x**5 - 2*x**4 - 2*x**3 + 4*x**2 + x - 2)",
+      "residual": "12/(x**2 - x - 2)"
+    },
+    {
+      "i": "I02",
+      "j": "I10",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(7*x**5 - 14*x**4 - 14*x**3 + 28*x**2 + 7*x - 50)/(x**5 - 2*x**4 - 2*x**3 + 4*x**2 + x - 2)",
+      "residual": "-12/(x**2 - x - 2)"
+    },
+    {
+      "i": "I02",
+      "j": "I11",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(7*x**6 - 34*x**4 + 32*x**2 + 34)/(x**6 - 5*x**4 + 5*x**2 + 4)",
+      "residual": "(x**4 - 3*x**2 + 6)/(x**6 - 5*x**4 + 5*x**2 + 4)"
+    },
+    {
+      "i": "I02",
+      "j": "I11",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(7*x**6 - 36*x**4 + 38*x**2 + 22)/(x**6 - 5*x**4 + 5*x**2 + 4)",
+      "residual": "(-x**4 + 3*x**2 - 6)/(x**6 - 5*x**4 + 5*x**2 + 4)"
+    },
+    {
+      "i": "I02",
+      "j": "I12",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(7*x**8 + x**7 + 42*x**6 + 60*x**4 + 52*x**2 + 8*x - 8)/(x**8 + 6*x**6 + 12*x**4 + 8*x**2)",
+      "residual": "1/x"
+    },
+    {
+      "i": "I02",
+      "j": "I12",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(7*x**8 - x**7 + 42*x**6 + 108*x**4 + 60*x**2 - 8*x + 8)/(x**8 + 6*x**6 + 12*x**4 + 8*x**2)",
+      "residual": "-1/x"
+    },
+    {
+      "i": "I02",
+      "j": "I13",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**7 + 7*x**6 + 18*x**4 + 80*x**2 + 8*x + 48)/(x**6 + 6*x**4 + 12*x**2 + 8)",
+      "residual": "(-6*x - 10)/(x**2 + 2)"
+    },
+    {
+      "i": "I02",
+      "j": "I13",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**7 + 7*x**6 + 66*x**4 + 88*x**2 - 8*x + 64)/(x**6 + 6*x**4 + 12*x**2 + 8)",
+      "residual": "(6*x + 10)/(x**2 + 2)"
+    },
+    {
+      "i": "I02",
+      "j": "I14",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**5 + 6*x**4 - 10*x**3 + 36*x**2 - 29*x + 33)/(x**4 - 2*x**3 + 5*x**2 - 4*x + 4)",
+      "residual": "(7*x + 3)/(7*x**2 - 7*x + 14)"
+    },
+    {
+      "i": "I02",
+      "j": "I14",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**5 + 8*x**4 - 18*x**3 + 34*x**2 - 27*x + 23)/(x**4 - 2*x**3 + 5*x**2 - 4*x + 4)",
+      "residual": "(-7*x - 3)/(7*x**2 - 7*x + 14)"
+    },
+    {
+      "i": "I02",
+      "j": "I15",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(7*x**2 + 7*x + 8)/(x**2 + x + 1)",
+      "residual": "1/(x**2 + x + 1)"
+    },
+    {
+      "i": "I02",
+      "j": "I15",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(7*x**2 + 7*x + 6)/(x**2 + x + 1)",
+      "residual": "-1/(x**2 + x + 1)"
+    },
+    {
+      "i": "I02",
+      "j": "I16",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(7*x**3 + 8)/(x**3 + 1)",
+      "residual": "1/(x**3 + 1)"
+    },
+    {
+      "i": "I02",
+      "j": "I16",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(7*x**3 + 6)/(x**3 + 1)",
+      "residual": "-1/(x**3 + 1)"
+    },
+    {
+      "i": "I02",
+      "j": "I17",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(7*x**2 - x - 7)/(x**2 - 1)",
+      "residual": "-x/(x**2 - 1)"
+    },
+    {
+      "i": "I02",
+      "j": "I17",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(7*x**2 + x - 7)/(x**2 - 1)",
+      "residual": "x/(x**2 - 1)"
+    },
+    {
+      "i": "I02",
+      "j": "I18",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(7*x**2 + x - 7)/(x**2 - 1)",
+      "residual": "x/(x**2 - 1)"
+    },
+    {
+      "i": "I02",
+      "j": "I18",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(7*x**2 - x - 7)/(x**2 - 1)",
+      "residual": "-x/(x**2 - 1)"
+    },
+    {
+      "i": "I02",
+      "j": "I19",
+      "sign": 1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "(29*x**2 - 58*x + 13)/(4*x**2 - 8*x + 4)",
+      "residual": "0"
+    },
+    {
+      "i": "I02",
+      "j": "I19",
+      "sign": -1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "(27*x**2 - 54*x + 43)/(4*x**2 - 8*x + 4)",
+      "residual": "0"
+    },
+    {
+      "i": "I02",
+      "j": "I20",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(7*x**2 + 113)/(x**2 + 16)",
+      "residual": "1/(x**2 + 16)"
+    },
+    {
+      "i": "I02",
+      "j": "I20",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(7*x**2 + 111)/(x**2 + 16)",
+      "residual": "-1/(x**2 + 16)"
+    },
+    {
+      "i": "I02",
+      "j": "I21",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(7*x**3 + 10*x**2 + 9*x + 1)/(x**3 + x**2 + x)",
+      "residual": "(3*x**2 + 2*x + 1)/(x**3 + x**2 + x)"
+    },
+    {
+      "i": "I02",
+      "j": "I21",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(7*x**3 + 4*x**2 + 5*x - 1)/(x**3 + x**2 + x)",
+      "residual": "(-3*x**2 - 2*x - 1)/(x**3 + x**2 + x)"
+    },
+    {
+      "i": "I02",
+      "j": "I22",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(7*x**3 + 34*x**2 + 57*x + 12)/(x**3 + 4*x**2 + 6*x)",
+      "residual": "(6*x**2 + 15*x + 12)/(x**3 + 4*x**2 + 6*x)"
+    },
+    {
+      "i": "I02",
+      "j": "I22",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(7*x**3 + 22*x**2 + 27*x - 12)/(x**3 + 4*x**2 + 6*x)",
+      "residual": "(-6*x**2 - 15*x - 12)/(x**3 + 4*x**2 + 6*x)"
+    },
+    {
+      "i": "I03",
+      "j": "I04",
+      "sign": 1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "3*x",
+      "residual": "0"
+    },
+    {
+      "i": "I03",
+      "j": "I04",
+      "sign": -1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "-x",
+      "residual": "0"
+    },
+    {
+      "i": "I03",
+      "j": "I05",
+      "sign": 1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "-x",
+      "residual": "0"
+    },
+    {
+      "i": "I03",
+      "j": "I05",
+      "sign": -1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "3*x",
+      "residual": "0"
+    },
+    {
+      "i": "I03",
+      "j": "I06",
+      "sign": 1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "8*x**7 + 3*x + 1",
+      "residual": "0"
+    },
+    {
+      "i": "I03",
+      "j": "I06",
+      "sign": -1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "-8*x**7 - x - 1",
+      "residual": "0"
+    },
+    {
+      "i": "I03",
+      "j": "I07",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**2 + x + 1)/(x + 1)",
+      "residual": "1/(x + 1)"
+    },
+    {
+      "i": "I03",
+      "j": "I07",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**2 + x - 1)/(x + 1)",
+      "residual": "-1/(x + 1)"
+    },
+    {
+      "i": "I03",
+      "j": "I08",
+      "sign": 1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "x**2 + 2*x",
+      "residual": "0"
+    },
+    {
+      "i": "I03",
+      "j": "I08",
+      "sign": -1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "-x**2",
+      "residual": "0"
+    },
+    {
+      "i": "I03",
+      "j": "I09",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**3 + x + 1)/(x**2 + 1)",
+      "residual": "1/(x**2 + 1)"
+    },
+    {
+      "i": "I03",
+      "j": "I09",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**3 + x - 1)/(x**2 + 1)",
+      "residual": "-1/(x**2 + 1)"
+    },
+    {
+      "i": "I03",
+      "j": "I10",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**6 - 2*x**5 - 2*x**4 + 4*x**3 + x**2 - 2*x + 36)/(x**5 - 2*x**4 - 2*x**3 + 4*x**2 + x - 2)",
+      "residual": "12/(x**2 - x - 2)"
+    },
+    {
+      "i": "I03",
+      "j": "I10",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**6 - 2*x**5 - 2*x**4 + 4*x**3 + x**2 - 2*x - 36)/(x**5 - 2*x**4 - 2*x**3 + 4*x**2 + x - 2)",
+      "residual": "-12/(x**2 - x - 2)"
+    },
+    {
+      "i": "I03",
+      "j": "I11",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**7 - 5*x**5 + x**4 + 5*x**3 - 3*x**2 + 4*x + 6)/(x**6 - 5*x**4 + 5*x**2 + 4)",
+      "residual": "(x**4 - 3*x**2 + 6)/(x**6 - 5*x**4 + 5*x**2 + 4)"
+    },
+    {
+      "i": "I03",
+      "j": "I11",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**7 - 5*x**5 - x**4 + 5*x**3 + 3*x**2 + 4*x - 6)/(x**6 - 5*x**4 + 5*x**2 + 4)",
+      "residual": "(-x**4 + 3*x**2 - 6)/(x**6 - 5*x**4 + 5*x**2 + 4)"
+    },
+    {
+      "i": "I03",
+      "j": "I12",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**9 + 7*x**7 + 12*x**5 - 24*x**4 + 8*x**3 - 4*x**2 + 8*x - 8)/(x**8 + 6*x**6 + 12*x**4 + 8*x**2)",
+      "residual": "1/x"
+    },
+    {
+      "i": "I03",
+      "j": "I12",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**9 + 5*x**7 + 12*x**5 + 24*x**4 + 8*x**3 + 4*x**2 - 8*x + 8)/(x**8 + 6*x**6 + 12*x**4 + 8*x**2)",
+      "residual": "-1/x"
+    },
+    {
+      "i": "I03",
+      "j": "I13",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**7 + 6*x**5 - 24*x**4 + 12*x**3 - 4*x**2 + 16*x - 8)/(x**6 + 6*x**4 + 12*x**2 + 8)",
+      "residual": "(-6*x - 10)/(x**2 + 2)"
+    },
+    {
+      "i": "I03",
+      "j": "I13",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(6*x**5 + 24*x**4 + 12*x**3 + 4*x**2 + 8)/(x**6 + 6*x**4 + 12*x**2 + 8)",
+      "residual": "(6*x + 10)/(x**2 + 2)"
+    },
+    {
+      "i": "I03",
+      "j": "I14",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**5 - 3*x**4 + 9*x**3 - 3*x**2 + 3*x + 5)/(x**4 - 2*x**3 + 5*x**2 - 4*x + 4)",
+      "residual": "(7*x + 3)/(7*x**2 - 7*x + 14)"
+    },
+    {
+      "i": "I03",
+      "j": "I14",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**4 + x**3 - 5*x**2 + 5*x - 5)/(x**4 - 2*x**3 + 5*x**2 - 4*x + 4)",
+      "residual": "(-7*x - 3)/(7*x**2 - 7*x + 14)"
+    },
+    {
+      "i": "I03",
+      "j": "I15",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**3 + x**2 + x + 1)/(x**2 + x + 1)",
+      "residual": "1/(x**2 + x + 1)"
+    },
+    {
+      "i": "I03",
+      "j": "I15",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**3 + x**2 + x - 1)/(x**2 + x + 1)",
+      "residual": "-1/(x**2 + x + 1)"
+    },
+    {
+      "i": "I03",
+      "j": "I16",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**4 + x + 1)/(x**3 + 1)",
+      "residual": "1/(x**3 + 1)"
+    },
+    {
+      "i": "I03",
+      "j": "I16",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**4 + x - 1)/(x**3 + 1)",
+      "residual": "-1/(x**3 + 1)"
+    },
+    {
+      "i": "I03",
+      "j": "I17",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**3 - 2*x)/(x**2 - 1)",
+      "residual": "-x/(x**2 - 1)"
+    },
+    {
+      "i": "I03",
+      "j": "I17",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "x**3/(x**2 - 1)",
+      "residual": "x/(x**2 - 1)"
+    },
+    {
+      "i": "I03",
+      "j": "I18",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "x**3/(x**2 - 1)",
+      "residual": "x/(x**2 - 1)"
+    },
+    {
+      "i": "I03",
+      "j": "I18",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**3 - 2*x)/(x**2 - 1)",
+      "residual": "-x/(x**2 - 1)"
+    },
+    {
+      "i": "I03",
+      "j": "I19",
+      "sign": 1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "(4*x**3 - 7*x**2 + 2*x - 15)/(4*x**2 - 8*x + 4)",
+      "residual": "0"
+    },
+    {
+      "i": "I03",
+      "j": "I19",
+      "sign": -1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "(4*x**3 - 9*x**2 + 6*x + 15)/(4*x**2 - 8*x + 4)",
+      "residual": "0"
+    },
+    {
+      "i": "I03",
+      "j": "I20",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**3 + 16*x + 1)/(x**2 + 16)",
+      "residual": "1/(x**2 + 16)"
+    },
+    {
+      "i": "I03",
+      "j": "I20",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**3 + 16*x - 1)/(x**2 + 16)",
+      "residual": "-1/(x**2 + 16)"
+    },
+    {
+      "i": "I03",
+      "j": "I21",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**4 + x**3 + 4*x**2 + 2*x + 1)/(x**3 + x**2 + x)",
+      "residual": "(3*x**2 + 2*x + 1)/(x**3 + x**2 + x)"
+    },
+    {
+      "i": "I03",
+      "j": "I21",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**4 + x**3 - 2*x**2 - 2*x - 1)/(x**3 + x**2 + x)",
+      "residual": "(-3*x**2 - 2*x - 1)/(x**3 + x**2 + x)"
+    },
+    {
+      "i": "I03",
+      "j": "I22",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**4 + 4*x**3 + 12*x**2 + 15*x + 12)/(x**3 + 4*x**2 + 6*x)",
+      "residual": "(6*x**2 + 15*x + 12)/(x**3 + 4*x**2 + 6*x)"
+    },
+    {
+      "i": "I03",
+      "j": "I22",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**4 + 4*x**3 - 15*x - 12)/(x**3 + 4*x**2 + 6*x)",
+      "residual": "(-6*x**2 - 15*x - 12)/(x**3 + 4*x**2 + 6*x)"
+    },
+    {
+      "i": "I04",
+      "j": "I05",
+      "sign": 1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": true,
+      "combined": "0",
+      "residual": "0"
+    },
+    {
+      "i": "I04",
+      "j": "I05",
+      "sign": -1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "4*x",
+      "residual": "0"
+    },
+    {
+      "i": "I04",
+      "j": "I06",
+      "sign": 1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "8*x**7 + 4*x + 1",
+      "residual": "0"
+    },
+    {
+      "i": "I04",
+      "j": "I06",
+      "sign": -1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "-8*x**7 - 1",
+      "residual": "0"
+    },
+    {
+      "i": "I04",
+      "j": "I07",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**2 + 2*x + 1)/(x + 1)",
+      "residual": "1/(x + 1)"
+    },
+    {
+      "i": "I04",
+      "j": "I07",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**2 + 2*x - 1)/(x + 1)",
+      "residual": "-1/(x + 1)"
+    },
+    {
+      "i": "I04",
+      "j": "I08",
+      "sign": 1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "x**2 + 3*x",
+      "residual": "0"
+    },
+    {
+      "i": "I04",
+      "j": "I08",
+      "sign": -1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "-x**2 + x",
+      "residual": "0"
+    },
+    {
+      "i": "I04",
+      "j": "I09",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**3 + 2*x + 1)/(x**2 + 1)",
+      "residual": "1/(x**2 + 1)"
+    },
+    {
+      "i": "I04",
+      "j": "I09",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**3 + 2*x - 1)/(x**2 + 1)",
+      "residual": "-1/(x**2 + 1)"
+    },
+    {
+      "i": "I04",
+      "j": "I10",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**6 - 4*x**5 - 4*x**4 + 8*x**3 + 2*x**2 - 4*x + 36)/(x**5 - 2*x**4 - 2*x**3 + 4*x**2 + x - 2)",
+      "residual": "12/(x**2 - x - 2)"
+    },
+    {
+      "i": "I04",
+      "j": "I10",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**6 - 4*x**5 - 4*x**4 + 8*x**3 + 2*x**2 - 4*x - 36)/(x**5 - 2*x**4 - 2*x**3 + 4*x**2 + x - 2)",
+      "residual": "-12/(x**2 - x - 2)"
+    },
+    {
+      "i": "I04",
+      "j": "I11",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**7 - 10*x**5 + x**4 + 10*x**3 - 3*x**2 + 8*x + 6)/(x**6 - 5*x**4 + 5*x**2 + 4)",
+      "residual": "(x**4 - 3*x**2 + 6)/(x**6 - 5*x**4 + 5*x**2 + 4)"
+    },
+    {
+      "i": "I04",
+      "j": "I11",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**7 - 10*x**5 - x**4 + 10*x**3 + 3*x**2 + 8*x - 6)/(x**6 - 5*x**4 + 5*x**2 + 4)",
+      "residual": "(-x**4 + 3*x**2 - 6)/(x**6 - 5*x**4 + 5*x**2 + 4)"
+    },
+    {
+      "i": "I04",
+      "j": "I12",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**9 + 13*x**7 + 24*x**5 - 24*x**4 + 16*x**3 - 4*x**2 + 8*x - 8)/(x**8 + 6*x**6 + 12*x**4 + 8*x**2)",
+      "residual": "1/x"
+    },
+    {
+      "i": "I04",
+      "j": "I12",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**9 + 11*x**7 + 24*x**5 + 24*x**4 + 16*x**3 + 4*x**2 - 8*x + 8)/(x**8 + 6*x**6 + 12*x**4 + 8*x**2)",
+      "residual": "-1/x"
+    },
+    {
+      "i": "I04",
+      "j": "I13",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(3*x**7 + 12*x**5 - 24*x**4 + 24*x**3 - 4*x**2 + 24*x - 8)/(x**6 + 6*x**4 + 12*x**2 + 8)",
+      "residual": "(-6*x - 10)/(x**2 + 2)"
+    },
+    {
+      "i": "I04",
+      "j": "I13",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**7 + 12*x**5 + 24*x**4 + 24*x**3 + 4*x**2 + 8*x + 8)/(x**6 + 6*x**4 + 12*x**2 + 8)",
+      "residual": "(6*x + 10)/(x**2 + 2)"
+    },
+    {
+      "i": "I04",
+      "j": "I14",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(3*x**5 - 5*x**4 + 14*x**3 - 7*x**2 + 7*x + 5)/(x**4 - 2*x**3 + 5*x**2 - 4*x + 4)",
+      "residual": "(7*x + 3)/(7*x**2 - 7*x + 14)"
+    },
+    {
+      "i": "I04",
+      "j": "I14",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**5 - 3*x**4 + 6*x**3 - 9*x**2 + 9*x - 5)/(x**4 - 2*x**3 + 5*x**2 - 4*x + 4)",
+      "residual": "(-7*x - 3)/(7*x**2 - 7*x + 14)"
+    },
+    {
+      "i": "I04",
+      "j": "I15",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**3 + 2*x**2 + 2*x + 1)/(x**2 + x + 1)",
+      "residual": "1/(x**2 + x + 1)"
+    },
+    {
+      "i": "I04",
+      "j": "I15",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**3 + 2*x**2 + 2*x - 1)/(x**2 + x + 1)",
+      "residual": "-1/(x**2 + x + 1)"
+    },
+    {
+      "i": "I04",
+      "j": "I16",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**4 + 2*x + 1)/(x**3 + 1)",
+      "residual": "1/(x**3 + 1)"
+    },
+    {
+      "i": "I04",
+      "j": "I16",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**4 + 2*x - 1)/(x**3 + 1)",
+      "residual": "-1/(x**3 + 1)"
+    },
+    {
+      "i": "I04",
+      "j": "I17",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**3 - 3*x)/(x**2 - 1)",
+      "residual": "-x/(x**2 - 1)"
+    },
+    {
+      "i": "I04",
+      "j": "I17",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**3 - x)/(x**2 - 1)",
+      "residual": "x/(x**2 - 1)"
+    },
+    {
+      "i": "I04",
+      "j": "I18",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**3 - x)/(x**2 - 1)",
+      "residual": "x/(x**2 - 1)"
+    },
+    {
+      "i": "I04",
+      "j": "I18",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**3 - 3*x)/(x**2 - 1)",
+      "residual": "-x/(x**2 - 1)"
+    },
+    {
+      "i": "I04",
+      "j": "I19",
+      "sign": 1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "(8*x**3 - 15*x**2 + 6*x - 15)/(4*x**2 - 8*x + 4)",
+      "residual": "0"
+    },
+    {
+      "i": "I04",
+      "j": "I19",
+      "sign": -1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "(8*x**3 - 17*x**2 + 10*x + 15)/(4*x**2 - 8*x + 4)",
+      "residual": "0"
+    },
+    {
+      "i": "I04",
+      "j": "I20",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**3 + 32*x + 1)/(x**2 + 16)",
+      "residual": "1/(x**2 + 16)"
+    },
+    {
+      "i": "I04",
+      "j": "I20",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**3 + 32*x - 1)/(x**2 + 16)",
+      "residual": "-1/(x**2 + 16)"
+    },
+    {
+      "i": "I04",
+      "j": "I21",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**4 + 2*x**3 + 5*x**2 + 2*x + 1)/(x**3 + x**2 + x)",
+      "residual": "(3*x**2 + 2*x + 1)/(x**3 + x**2 + x)"
+    },
+    {
+      "i": "I04",
+      "j": "I21",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**4 + 2*x**3 - x**2 - 2*x - 1)/(x**3 + x**2 + x)",
+      "residual": "(-3*x**2 - 2*x - 1)/(x**3 + x**2 + x)"
+    },
+    {
+      "i": "I04",
+      "j": "I22",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**4 + 8*x**3 + 18*x**2 + 15*x + 12)/(x**3 + 4*x**2 + 6*x)",
+      "residual": "(6*x**2 + 15*x + 12)/(x**3 + 4*x**2 + 6*x)"
+    },
+    {
+      "i": "I04",
+      "j": "I22",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**4 + 8*x**3 + 6*x**2 - 15*x - 12)/(x**3 + 4*x**2 + 6*x)",
+      "residual": "(-6*x**2 - 15*x - 12)/(x**3 + 4*x**2 + 6*x)"
+    },
+    {
+      "i": "I05",
+      "j": "I06",
+      "sign": 1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "8*x**7 + 1",
+      "residual": "0"
+    },
+    {
+      "i": "I05",
+      "j": "I06",
+      "sign": -1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "-8*x**7 - 4*x - 1",
+      "residual": "0"
+    },
+    {
+      "i": "I05",
+      "j": "I07",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-2*x**2 - 2*x + 1)/(x + 1)",
+      "residual": "1/(x + 1)"
+    },
+    {
+      "i": "I05",
+      "j": "I07",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-2*x**2 - 2*x - 1)/(x + 1)",
+      "residual": "-1/(x + 1)"
+    },
+    {
+      "i": "I05",
+      "j": "I08",
+      "sign": 1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "x**2 - x",
+      "residual": "0"
+    },
+    {
+      "i": "I05",
+      "j": "I08",
+      "sign": -1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "-x**2 - 3*x",
+      "residual": "0"
+    },
+    {
+      "i": "I05",
+      "j": "I09",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-2*x**3 - 2*x + 1)/(x**2 + 1)",
+      "residual": "1/(x**2 + 1)"
+    },
+    {
+      "i": "I05",
+      "j": "I09",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-2*x**3 - 2*x - 1)/(x**2 + 1)",
+      "residual": "-1/(x**2 + 1)"
+    },
+    {
+      "i": "I05",
+      "j": "I10",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-2*x**6 + 4*x**5 + 4*x**4 - 8*x**3 - 2*x**2 + 4*x + 36)/(x**5 - 2*x**4 - 2*x**3 + 4*x**2 + x - 2)",
+      "residual": "12/(x**2 - x - 2)"
+    },
+    {
+      "i": "I05",
+      "j": "I10",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-2*x**6 + 4*x**5 + 4*x**4 - 8*x**3 - 2*x**2 + 4*x - 36)/(x**5 - 2*x**4 - 2*x**3 + 4*x**2 + x - 2)",
+      "residual": "-12/(x**2 - x - 2)"
+    },
+    {
+      "i": "I05",
+      "j": "I11",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-2*x**7 + 10*x**5 + x**4 - 10*x**3 - 3*x**2 - 8*x + 6)/(x**6 - 5*x**4 + 5*x**2 + 4)",
+      "residual": "(x**4 - 3*x**2 + 6)/(x**6 - 5*x**4 + 5*x**2 + 4)"
+    },
+    {
+      "i": "I05",
+      "j": "I11",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-2*x**7 + 10*x**5 - x**4 - 10*x**3 + 3*x**2 - 8*x - 6)/(x**6 - 5*x**4 + 5*x**2 + 4)",
+      "residual": "(-x**4 + 3*x**2 - 6)/(x**6 - 5*x**4 + 5*x**2 + 4)"
+    },
+    {
+      "i": "I05",
+      "j": "I12",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-2*x**9 - 11*x**7 - 24*x**5 - 24*x**4 - 16*x**3 - 4*x**2 + 8*x - 8)/(x**8 + 6*x**6 + 12*x**4 + 8*x**2)",
+      "residual": "1/x"
+    },
+    {
+      "i": "I05",
+      "j": "I12",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-2*x**9 - 13*x**7 - 24*x**5 + 24*x**4 - 16*x**3 + 4*x**2 - 8*x + 8)/(x**8 + 6*x**6 + 12*x**4 + 8*x**2)",
+      "residual": "-1/x"
+    },
+    {
+      "i": "I05",
+      "j": "I13",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**7 - 12*x**5 - 24*x**4 - 24*x**3 - 4*x**2 - 8*x - 8)/(x**6 + 6*x**4 + 12*x**2 + 8)",
+      "residual": "(-6*x - 10)/(x**2 + 2)"
+    },
+    {
+      "i": "I05",
+      "j": "I13",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-3*x**7 - 12*x**5 + 24*x**4 - 24*x**3 + 4*x**2 - 24*x + 8)/(x**6 + 6*x**4 + 12*x**2 + 8)",
+      "residual": "(6*x + 10)/(x**2 + 2)"
+    },
+    {
+      "i": "I05",
+      "j": "I14",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**5 + 3*x**4 - 6*x**3 + 9*x**2 - 9*x + 5)/(x**4 - 2*x**3 + 5*x**2 - 4*x + 4)",
+      "residual": "(7*x + 3)/(7*x**2 - 7*x + 14)"
+    },
+    {
+      "i": "I05",
+      "j": "I14",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-3*x**5 + 5*x**4 - 14*x**3 + 7*x**2 - 7*x - 5)/(x**4 - 2*x**3 + 5*x**2 - 4*x + 4)",
+      "residual": "(-7*x - 3)/(7*x**2 - 7*x + 14)"
+    },
+    {
+      "i": "I05",
+      "j": "I15",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-2*x**3 - 2*x**2 - 2*x + 1)/(x**2 + x + 1)",
+      "residual": "1/(x**2 + x + 1)"
+    },
+    {
+      "i": "I05",
+      "j": "I15",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-2*x**3 - 2*x**2 - 2*x - 1)/(x**2 + x + 1)",
+      "residual": "-1/(x**2 + x + 1)"
+    },
+    {
+      "i": "I05",
+      "j": "I16",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-2*x**4 - 2*x + 1)/(x**3 + 1)",
+      "residual": "1/(x**3 + 1)"
+    },
+    {
+      "i": "I05",
+      "j": "I16",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-2*x**4 - 2*x - 1)/(x**3 + 1)",
+      "residual": "-1/(x**3 + 1)"
+    },
+    {
+      "i": "I05",
+      "j": "I17",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-2*x**3 + x)/(x**2 - 1)",
+      "residual": "-x/(x**2 - 1)"
+    },
+    {
+      "i": "I05",
+      "j": "I17",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-2*x**3 + 3*x)/(x**2 - 1)",
+      "residual": "x/(x**2 - 1)"
+    },
+    {
+      "i": "I05",
+      "j": "I18",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-2*x**3 + 3*x)/(x**2 - 1)",
+      "residual": "x/(x**2 - 1)"
+    },
+    {
+      "i": "I05",
+      "j": "I18",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-2*x**3 + x)/(x**2 - 1)",
+      "residual": "-x/(x**2 - 1)"
+    },
+    {
+      "i": "I05",
+      "j": "I19",
+      "sign": 1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "(-8*x**3 + 17*x**2 - 10*x - 15)/(4*x**2 - 8*x + 4)",
+      "residual": "0"
+    },
+    {
+      "i": "I05",
+      "j": "I19",
+      "sign": -1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "(-8*x**3 + 15*x**2 - 6*x + 15)/(4*x**2 - 8*x + 4)",
+      "residual": "0"
+    },
+    {
+      "i": "I05",
+      "j": "I20",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-2*x**3 - 32*x + 1)/(x**2 + 16)",
+      "residual": "1/(x**2 + 16)"
+    },
+    {
+      "i": "I05",
+      "j": "I20",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-2*x**3 - 32*x - 1)/(x**2 + 16)",
+      "residual": "-1/(x**2 + 16)"
+    },
+    {
+      "i": "I05",
+      "j": "I21",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-2*x**4 - 2*x**3 + x**2 + 2*x + 1)/(x**3 + x**2 + x)",
+      "residual": "(3*x**2 + 2*x + 1)/(x**3 + x**2 + x)"
+    },
+    {
+      "i": "I05",
+      "j": "I21",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-2*x**4 - 2*x**3 - 5*x**2 - 2*x - 1)/(x**3 + x**2 + x)",
+      "residual": "(-3*x**2 - 2*x - 1)/(x**3 + x**2 + x)"
+    },
+    {
+      "i": "I05",
+      "j": "I22",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-2*x**4 - 8*x**3 - 6*x**2 + 15*x + 12)/(x**3 + 4*x**2 + 6*x)",
+      "residual": "(6*x**2 + 15*x + 12)/(x**3 + 4*x**2 + 6*x)"
+    },
+    {
+      "i": "I05",
+      "j": "I22",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-2*x**4 - 8*x**3 - 18*x**2 - 15*x - 12)/(x**3 + 4*x**2 + 6*x)",
+      "residual": "(-6*x**2 - 15*x - 12)/(x**3 + 4*x**2 + 6*x)"
+    },
+    {
+      "i": "I06",
+      "j": "I07",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(8*x**8 + 8*x**7 + 2*x**2 + 3*x + 2)/(x + 1)",
+      "residual": "1/(x + 1)"
+    },
+    {
+      "i": "I06",
+      "j": "I07",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(8*x**8 + 8*x**7 + 2*x**2 + 3*x)/(x + 1)",
+      "residual": "-1/(x + 1)"
+    },
+    {
+      "i": "I06",
+      "j": "I08",
+      "sign": 1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "8*x**7 + x**2 + 3*x + 1",
+      "residual": "0"
+    },
+    {
+      "i": "I06",
+      "j": "I08",
+      "sign": -1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "8*x**7 - x**2 + x + 1",
+      "residual": "0"
+    },
+    {
+      "i": "I06",
+      "j": "I09",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(8*x**9 + 8*x**7 + 2*x**3 + x**2 + 2*x + 2)/(x**2 + 1)",
+      "residual": "1/(x**2 + 1)"
+    },
+    {
+      "i": "I06",
+      "j": "I09",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(8*x**9 + 8*x**7 + 2*x**3 + x**2 + 2*x)/(x**2 + 1)",
+      "residual": "-1/(x**2 + 1)"
+    },
+    {
+      "i": "I06",
+      "j": "I10",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(8*x**12 - 16*x**11 - 16*x**10 + 32*x**9 + 8*x**8 - 16*x**7 + 2*x**6 - 3*x**5 - 6*x**4 + 6*x**3 + 6*x**2 - 3*x + 34)/(x**5 - 2*x**4 - 2*x**3 + 4*x**2 + x - 2)",
+      "residual": "12/(x**2 - x - 2)"
+    },
+    {
+      "i": "I06",
+      "j": "I10",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(8*x**12 - 16*x**11 - 16*x**10 + 32*x**9 + 8*x**8 - 16*x**7 + 2*x**6 - 3*x**5 - 6*x**4 + 6*x**3 + 6*x**2 - 3*x - 38)/(x**5 - 2*x**4 - 2*x**3 + 4*x**2 + x - 2)",
+      "residual": "-12/(x**2 - x - 2)"
+    },
+    {
+      "i": "I06",
+      "j": "I11",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(8*x**13 - 40*x**11 + 40*x**9 + 34*x**7 + x**6 - 10*x**5 - 4*x**4 + 10*x**3 + 2*x**2 + 8*x + 10)/(x**6 - 5*x**4 + 5*x**2 + 4)",
+      "residual": "(x**4 - 3*x**2 + 6)/(x**6 - 5*x**4 + 5*x**2 + 4)"
+    },
+    {
+      "i": "I06",
+      "j": "I11",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(8*x**13 - 40*x**11 + 40*x**9 + 34*x**7 + x**6 - 10*x**5 - 6*x**4 + 10*x**3 + 8*x**2 + 8*x - 2)/(x**6 - 5*x**4 + 5*x**2 + 4)",
+      "residual": "(-x**4 + 3*x**2 - 6)/(x**6 - 5*x**4 + 5*x**2 + 4)"
+    },
+    {
+      "i": "I06",
+      "j": "I12",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(8*x**15 + 48*x**13 + 96*x**11 + 66*x**9 + x**8 + 13*x**7 + 6*x**6 + 24*x**5 - 12*x**4 + 16*x**3 + 4*x**2 + 8*x - 8)/(x**8 + 6*x**6 + 12*x**4 + 8*x**2)",
+      "residual": "1/x"
+    },
+    {
+      "i": "I06",
+      "j": "I12",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(8*x**15 + 48*x**13 + 96*x**11 + 66*x**9 + x**8 + 11*x**7 + 6*x**6 + 24*x**5 + 36*x**4 + 16*x**3 + 12*x**2 - 8*x + 8)/(x**8 + 6*x**6 + 12*x**4 + 8*x**2)",
+      "residual": "-1/x"
+    },
+    {
+      "i": "I06",
+      "j": "I13",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(8*x**13 + 48*x**11 + 96*x**9 + 67*x**7 + x**6 + 12*x**5 - 18*x**4 + 24*x**3 + 8*x**2 + 24*x)/(x**6 + 6*x**4 + 12*x**2 + 8)",
+      "residual": "(-6*x - 10)/(x**2 + 2)"
+    },
+    {
+      "i": "I06",
+      "j": "I13",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(8*x**13 + 48*x**11 + 96*x**9 + 65*x**7 + x**6 + 12*x**5 + 30*x**4 + 24*x**3 + 16*x**2 + 8*x + 16)/(x**6 + 6*x**4 + 12*x**2 + 8)",
+      "residual": "(6*x + 10)/(x**2 + 2)"
+    },
+    {
+      "i": "I06",
+      "j": "I14",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(8*x**11 - 16*x**10 + 40*x**9 - 32*x**8 + 32*x**7 + 3*x**5 - 4*x**4 + 12*x**3 - 2*x**2 + 3*x + 9)/(x**4 - 2*x**3 + 5*x**2 - 4*x + 4)",
+      "residual": "(7*x + 3)/(7*x**2 - 7*x + 14)"
+    },
+    {
+      "i": "I06",
+      "j": "I14",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(8*x**11 - 16*x**10 + 40*x**9 - 32*x**8 + 32*x**7 + x**5 - 2*x**4 + 4*x**3 - 4*x**2 + 5*x - 1)/(x**4 - 2*x**3 + 5*x**2 - 4*x + 4)",
+      "residual": "(-7*x - 3)/(7*x**2 - 7*x + 14)"
+    },
+    {
+      "i": "I06",
+      "j": "I15",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(8*x**9 + 8*x**8 + 8*x**7 + 2*x**3 + 3*x**2 + 3*x + 2)/(x**2 + x + 1)",
+      "residual": "1/(x**2 + x + 1)"
+    },
+    {
+      "i": "I06",
+      "j": "I15",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(8*x**9 + 8*x**8 + 8*x**7 + 2*x**3 + 3*x**2 + 3*x)/(x**2 + x + 1)",
+      "residual": "-1/(x**2 + x + 1)"
+    },
+    {
+      "i": "I06",
+      "j": "I16",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(8*x**10 + 8*x**7 + 2*x**4 + x**3 + 2*x + 2)/(x**3 + 1)",
+      "residual": "1/(x**3 + 1)"
+    },
+    {
+      "i": "I06",
+      "j": "I16",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(8*x**10 + 8*x**7 + 2*x**4 + x**3 + 2*x)/(x**3 + 1)",
+      "residual": "-1/(x**3 + 1)"
+    },
+    {
+      "i": "I06",
+      "j": "I17",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(8*x**9 - 8*x**7 + 2*x**3 + x**2 - 3*x - 1)/(x**2 - 1)",
+      "residual": "-x/(x**2 - 1)"
+    },
+    {
+      "i": "I06",
+      "j": "I17",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(8*x**9 - 8*x**7 + 2*x**3 + x**2 - x - 1)/(x**2 - 1)",
+      "residual": "x/(x**2 - 1)"
+    },
+    {
+      "i": "I06",
+      "j": "I18",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(8*x**9 - 8*x**7 + 2*x**3 + x**2 - x - 1)/(x**2 - 1)",
+      "residual": "x/(x**2 - 1)"
+    },
+    {
+      "i": "I06",
+      "j": "I18",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(8*x**9 - 8*x**7 + 2*x**3 + x**2 - 3*x - 1)/(x**2 - 1)",
+      "residual": "-x/(x**2 - 1)"
+    },
+    {
+      "i": "I06",
+      "j": "I19",
+      "sign": 1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "(32*x**9 - 64*x**8 + 32*x**7 + 8*x**3 - 11*x**2 - 2*x - 11)/(4*x**2 - 8*x + 4)",
+      "residual": "0"
+    },
+    {
+      "i": "I06",
+      "j": "I19",
+      "sign": -1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "(32*x**9 - 64*x**8 + 32*x**7 + 8*x**3 - 13*x**2 + 2*x + 19)/(4*x**2 - 8*x + 4)",
+      "residual": "0"
+    },
+    {
+      "i": "I06",
+      "j": "I20",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(8*x**9 + 128*x**7 + 2*x**3 + x**2 + 32*x + 17)/(x**2 + 16)",
+      "residual": "1/(x**2 + 16)"
+    },
+    {
+      "i": "I06",
+      "j": "I20",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(8*x**9 + 128*x**7 + 2*x**3 + x**2 + 32*x + 15)/(x**2 + 16)",
+      "residual": "-1/(x**2 + 16)"
+    },
+    {
+      "i": "I06",
+      "j": "I21",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(8*x**10 + 8*x**9 + 8*x**8 + 2*x**4 + 3*x**3 + 6*x**2 + 3*x + 1)/(x**3 + x**2 + x)",
+      "residual": "(3*x**2 + 2*x + 1)/(x**3 + x**2 + x)"
+    },
+    {
+      "i": "I06",
+      "j": "I21",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(8*x**10 + 8*x**9 + 8*x**8 + 2*x**4 + 3*x**3 - x - 1)/(x**3 + x**2 + x)",
+      "residual": "(-3*x**2 - 2*x - 1)/(x**3 + x**2 + x)"
+    },
+    {
+      "i": "I06",
+      "j": "I22",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(8*x**10 + 32*x**9 + 48*x**8 + 2*x**4 + 9*x**3 + 22*x**2 + 21*x + 12)/(x**3 + 4*x**2 + 6*x)",
+      "residual": "(6*x**2 + 15*x + 12)/(x**3 + 4*x**2 + 6*x)"
+    },
+    {
+      "i": "I06",
+      "j": "I22",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(8*x**10 + 32*x**9 + 48*x**8 + 2*x**4 + 9*x**3 + 10*x**2 - 9*x - 12)/(x**3 + 4*x**2 + 6*x)",
+      "residual": "(-6*x**2 - 15*x - 12)/(x**3 + 4*x**2 + 6*x)"
+    },
+    {
+      "i": "I07",
+      "j": "I08",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**3 + 2*x**2 + x + 1)/(x + 1)",
+      "residual": "1/(x + 1)"
+    },
+    {
+      "i": "I07",
+      "j": "I08",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**3 - 2*x**2 - x + 1)/(x + 1)",
+      "residual": "1/(x + 1)"
+    },
+    {
+      "i": "I07",
+      "j": "I09",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**2 + x + 2)/(x**3 + x**2 + x + 1)",
+      "residual": "(x**2 + x + 2)/(x**3 + x**2 + x + 1)"
+    },
+    {
+      "i": "I07",
+      "j": "I09",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**2 - x)/(x**3 + x**2 + x + 1)",
+      "residual": "(x**2 - x)/(x**3 + x**2 + x + 1)"
+    },
+    {
+      "i": "I07",
+      "j": "I10",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**4 - 3*x**3 + x**2 + 3*x + 34)/(x**5 - 2*x**4 - 2*x**3 + 4*x**2 + x - 2)",
+      "residual": "(x + 10)/(x**2 - x - 2)"
+    },
+    {
+      "i": "I07",
+      "j": "I10",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**4 - 3*x**3 + x**2 + 3*x - 38)/(x**5 - 2*x**4 - 2*x**3 + 4*x**2 + x - 2)",
+      "residual": "(x - 14)/(x**2 - x - 2)"
+    },
+    {
+      "i": "I07",
+      "j": "I11",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**6 + x**5 - 4*x**4 - 3*x**3 + 2*x**2 + 6*x + 10)/(x**7 + x**6 - 5*x**5 - 5*x**4 + 5*x**3 + 5*x**2 + 4*x + 4)",
+      "residual": "(x**6 + x**5 - 4*x**4 - 3*x**3 + 2*x**2 + 6*x + 10)/(x**7 + x**6 - 5*x**5 - 5*x**4 + 5*x**3 + 5*x**2 + 4*x + 4)"
+    },
+    {
+      "i": "I07",
+      "j": "I11",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**6 - x**5 - 6*x**4 + 3*x**3 + 8*x**2 - 6*x - 2)/(x**7 + x**6 - 5*x**5 - 5*x**4 + 5*x**3 + 5*x**2 + 4*x + 4)",
+      "residual": "(x**6 - x**5 - 6*x**4 + 3*x**3 + 8*x**2 - 6*x - 2)/(x**7 + x**6 - 5*x**5 - 5*x**4 + 5*x**3 + 5*x**2 + 4*x + 4)"
+    },
+    {
+      "i": "I07",
+      "j": "I12",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**8 + x**7 + 6*x**6 - 24*x**5 - 12*x**4 - 4*x**3 + 12*x**2 - 8)/(x**9 + x**8 + 6*x**7 + 6*x**6 + 12*x**5 + 12*x**4 + 8*x**3 + 8*x**2)",
+      "residual": "(2*x + 1)/(x**2 + x)"
+    },
+    {
+      "i": "I07",
+      "j": "I12",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**7 + 6*x**6 + 24*x**5 + 36*x**4 + 4*x**3 + 4*x**2 + 8)/(x**9 + x**8 + 6*x**7 + 6*x**6 + 12*x**5 + 12*x**4 + 8*x**3 + 8*x**2)",
+      "residual": "-1/(x**2 + x)"
+    },
+    {
+      "i": "I07",
+      "j": "I13",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**8 + x**7 + x**6 - 24*x**5 - 18*x**4 - 4*x**3 + 16*x**2)/(x**7 + x**6 + 6*x**5 + 6*x**4 + 12*x**3 + 12*x**2 + 8*x + 8)",
+      "residual": "(-5*x**2 - 16*x - 8)/(x**3 + x**2 + 2*x + 2)"
+    },
+    {
+      "i": "I07",
+      "j": "I13",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**8 - x**7 + x**6 + 24*x**5 + 30*x**4 + 4*x**3 + 8*x**2 + 16)/(x**7 + x**6 + 6*x**5 + 6*x**4 + 12*x**3 + 12*x**2 + 8*x + 8)",
+      "residual": "(7*x**2 + 16*x + 12)/(x**3 + x**2 + 2*x + 2)"
+    },
+    {
+      "i": "I07",
+      "j": "I14",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**6 + 4*x**4 + 3*x**3 + 5*x**2 + 9)/(x**5 - x**4 + 3*x**3 + x**2 + 4)",
+      "residual": "(14*x**2 + 3*x + 17)/(7*x**3 + 7*x + 14)"
+    },
+    {
+      "i": "I07",
+      "j": "I14",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**6 - 2*x**4 - 7*x**3 + 5*x**2 - 8*x - 1)/(x**5 - x**4 + 3*x**3 + x**2 + 4)",
+      "residual": "(11 - 17*x)/(7*x**3 + 7*x + 14)"
+    },
+    {
+      "i": "I07",
+      "j": "I15",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**2 + 2*x + 2)/(x**3 + 2*x**2 + 2*x + 1)",
+      "residual": "(x**2 + 2*x + 2)/(x**3 + 2*x**2 + 2*x + 1)"
+    },
+    {
+      "i": "I07",
+      "j": "I15",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "x**2/(x**3 + 2*x**2 + 2*x + 1)",
+      "residual": "x**2/(x**3 + 2*x**2 + 2*x + 1)"
+    },
+    {
+      "i": "I07",
+      "j": "I16",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**2 - x + 2)/(x**3 + 1)",
+      "residual": "(x**2 - x + 2)/(x**3 + 1)"
+    },
+    {
+      "i": "I07",
+      "j": "I16",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**2 - x)/(x**3 + 1)",
+      "residual": "(x**2 - x)/(x**3 + 1)"
+    },
+    {
+      "i": "I07",
+      "j": "I17",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "-1/(x**2 - 1)",
+      "residual": "-1/(x**2 - 1)"
+    },
+    {
+      "i": "I07",
+      "j": "I17",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x - 1)/(x**2 - 1)",
+      "residual": "(2*x - 1)/(x**2 - 1)"
+    },
+    {
+      "i": "I07",
+      "j": "I18",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x - 1)/(x**2 - 1)",
+      "residual": "(2*x - 1)/(x**2 - 1)"
+    },
+    {
+      "i": "I07",
+      "j": "I18",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "-1/(x**2 - 1)",
+      "residual": "-1/(x**2 - 1)"
+    },
+    {
+      "i": "I07",
+      "j": "I19",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**3 + 3*x**2 - 25*x - 11)/(4*x**3 - 4*x**2 - 4*x + 4)",
+      "residual": "1/(x + 1)"
+    },
+    {
+      "i": "I07",
+      "j": "I19",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**3 + 5*x**2 + 9*x + 19)/(4*x**3 - 4*x**2 - 4*x + 4)",
+      "residual": "1/(x + 1)"
+    },
+    {
+      "i": "I07",
+      "j": "I20",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**2 + x + 17)/(x**3 + x**2 + 16*x + 16)",
+      "residual": "(x**2 + x + 17)/(x**3 + x**2 + 16*x + 16)"
+    },
+    {
+      "i": "I07",
+      "j": "I20",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**2 - x + 15)/(x**3 + x**2 + 16*x + 16)",
+      "residual": "(x**2 - x + 15)/(x**3 + x**2 + 16*x + 16)"
+    },
+    {
+      "i": "I07",
+      "j": "I21",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(4*x**3 + 6*x**2 + 4*x + 1)/(x**4 + 2*x**3 + 2*x**2 + x)",
+      "residual": "(4*x**3 + 6*x**2 + 4*x + 1)/(x**4 + 2*x**3 + 2*x**2 + x)"
+    },
+    {
+      "i": "I07",
+      "j": "I21",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-2*x**3 - 4*x**2 - 2*x - 1)/(x**4 + 2*x**3 + 2*x**2 + x)",
+      "residual": "(-2*x**3 - 4*x**2 - 2*x - 1)/(x**4 + 2*x**3 + 2*x**2 + x)"
+    },
+    {
+      "i": "I07",
+      "j": "I22",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(7*x**3 + 25*x**2 + 33*x + 12)/(x**4 + 5*x**3 + 10*x**2 + 6*x)",
+      "residual": "(7*x**3 + 25*x**2 + 33*x + 12)/(x**4 + 5*x**3 + 10*x**2 + 6*x)"
+    },
+    {
+      "i": "I07",
+      "j": "I22",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-5*x**3 - 17*x**2 - 21*x - 12)/(x**4 + 5*x**3 + 10*x**2 + 6*x)",
+      "residual": "(-5*x**3 - 17*x**2 - 21*x - 12)/(x**4 + 5*x**3 + 10*x**2 + 6*x)"
+    },
+    {
+      "i": "I08",
+      "j": "I09",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**4 + x**3 + x**2 + x + 1)/(x**2 + 1)",
+      "residual": "1/(x**2 + 1)"
+    },
+    {
+      "i": "I08",
+      "j": "I09",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**4 + x**3 + x**2 + x - 1)/(x**2 + 1)",
+      "residual": "-1/(x**2 + 1)"
+    },
+    {
+      "i": "I08",
+      "j": "I10",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**7 - x**6 - 4*x**5 + 2*x**4 + 5*x**3 - x**2 - 2*x + 36)/(x**5 - 2*x**4 - 2*x**3 + 4*x**2 + x - 2)",
+      "residual": "12/(x**2 - x - 2)"
+    },
+    {
+      "i": "I08",
+      "j": "I10",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**7 - x**6 - 4*x**5 + 2*x**4 + 5*x**3 - x**2 - 2*x - 36)/(x**5 - 2*x**4 - 2*x**3 + 4*x**2 + x - 2)",
+      "residual": "-12/(x**2 - x - 2)"
+    },
+    {
+      "i": "I08",
+      "j": "I11",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**8 + x**7 - 5*x**6 - 5*x**5 + 6*x**4 + 5*x**3 + x**2 + 4*x + 6)/(x**6 - 5*x**4 + 5*x**2 + 4)",
+      "residual": "(x**4 - 3*x**2 + 6)/(x**6 - 5*x**4 + 5*x**2 + 4)"
+    },
+    {
+      "i": "I08",
+      "j": "I11",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**8 + x**7 - 5*x**6 - 5*x**5 + 4*x**4 + 5*x**3 + 7*x**2 + 4*x - 6)/(x**6 - 5*x**4 + 5*x**2 + 4)",
+      "residual": "(-x**4 + 3*x**2 - 6)/(x**6 - 5*x**4 + 5*x**2 + 4)"
+    },
+    {
+      "i": "I08",
+      "j": "I12",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**10 + x**9 + 6*x**8 + 7*x**7 + 12*x**6 + 12*x**5 - 16*x**4 + 8*x**3 - 4*x**2 + 8*x - 8)/(x**8 + 6*x**6 + 12*x**4 + 8*x**2)",
+      "residual": "1/x"
+    },
+    {
+      "i": "I08",
+      "j": "I12",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**10 + x**9 + 6*x**8 + 5*x**7 + 12*x**6 + 12*x**5 + 32*x**4 + 8*x**3 + 4*x**2 - 8*x + 8)/(x**8 + 6*x**6 + 12*x**4 + 8*x**2)",
+      "residual": "-1/x"
+    },
+    {
+      "i": "I08",
+      "j": "I13",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**8 + 2*x**7 + 6*x**6 + 6*x**5 - 12*x**4 + 12*x**3 + 4*x**2 + 16*x - 8)/(x**6 + 6*x**4 + 12*x**2 + 8)",
+      "residual": "(-6*x - 10)/(x**2 + 2)"
+    },
+    {
+      "i": "I08",
+      "j": "I13",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**8 + 6*x**6 + 6*x**5 + 36*x**4 + 12*x**3 + 12*x**2 + 8)/(x**6 + 6*x**4 + 12*x**2 + 8)",
+      "residual": "(6*x + 10)/(x**2 + 2)"
+    },
+    {
+      "i": "I08",
+      "j": "I14",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**6 + 2*x**4 + 5*x**3 + x**2 + 3*x + 5)/(x**4 - 2*x**3 + 5*x**2 - 4*x + 4)",
+      "residual": "(7*x + 3)/(7*x**2 - 7*x + 14)"
+    },
+    {
+      "i": "I08",
+      "j": "I14",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**6 - 2*x**5 + 4*x**4 - 3*x**3 - x**2 + 5*x - 5)/(x**4 - 2*x**3 + 5*x**2 - 4*x + 4)",
+      "residual": "(-7*x - 3)/(7*x**2 - 7*x + 14)"
+    },
+    {
+      "i": "I08",
+      "j": "I15",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**4 + 2*x**3 + 2*x**2 + x + 1)/(x**2 + x + 1)",
+      "residual": "1/(x**2 + x + 1)"
+    },
+    {
+      "i": "I08",
+      "j": "I15",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**4 + 2*x**3 + 2*x**2 + x - 1)/(x**2 + x + 1)",
+      "residual": "-1/(x**2 + x + 1)"
+    },
+    {
+      "i": "I08",
+      "j": "I16",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**5 + x**4 + x**2 + x + 1)/(x**3 + 1)",
+      "residual": "1/(x**3 + 1)"
+    },
+    {
+      "i": "I08",
+      "j": "I16",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**5 + x**4 + x**2 + x - 1)/(x**3 + 1)",
+      "residual": "-1/(x**3 + 1)"
+    },
+    {
+      "i": "I08",
+      "j": "I17",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**4 + x**3 - x**2 - 2*x)/(x**2 - 1)",
+      "residual": "-x/(x**2 - 1)"
+    },
+    {
+      "i": "I08",
+      "j": "I17",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**4 + x**3 - x**2)/(x**2 - 1)",
+      "residual": "x/(x**2 - 1)"
+    },
+    {
+      "i": "I08",
+      "j": "I18",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**4 + x**3 - x**2)/(x**2 - 1)",
+      "residual": "x/(x**2 - 1)"
+    },
+    {
+      "i": "I08",
+      "j": "I18",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**4 + x**3 - x**2 - 2*x)/(x**2 - 1)",
+      "residual": "-x/(x**2 - 1)"
+    },
+    {
+      "i": "I08",
+      "j": "I19",
+      "sign": 1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "(4*x**4 - 4*x**3 - 3*x**2 + 2*x - 15)/(4*x**2 - 8*x + 4)",
+      "residual": "0"
+    },
+    {
+      "i": "I08",
+      "j": "I19",
+      "sign": -1,
+      "local_nonrational": 0,
+      "rational_combined": true,
+      "combined_zero": false,
+      "combined": "(4*x**4 - 4*x**3 - 5*x**2 + 6*x + 15)/(4*x**2 - 8*x + 4)",
+      "residual": "0"
+    },
+    {
+      "i": "I08",
+      "j": "I20",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**4 + x**3 + 16*x**2 + 16*x + 1)/(x**2 + 16)",
+      "residual": "1/(x**2 + 16)"
+    },
+    {
+      "i": "I08",
+      "j": "I20",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**4 + x**3 + 16*x**2 + 16*x - 1)/(x**2 + 16)",
+      "residual": "-1/(x**2 + 16)"
+    },
+    {
+      "i": "I08",
+      "j": "I21",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**5 + 2*x**4 + 2*x**3 + 4*x**2 + 2*x + 1)/(x**3 + x**2 + x)",
+      "residual": "(3*x**2 + 2*x + 1)/(x**3 + x**2 + x)"
+    },
+    {
+      "i": "I08",
+      "j": "I21",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**5 + 2*x**4 + 2*x**3 - 2*x**2 - 2*x - 1)/(x**3 + x**2 + x)",
+      "residual": "(-3*x**2 - 2*x - 1)/(x**3 + x**2 + x)"
+    },
+    {
+      "i": "I08",
+      "j": "I22",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**5 + 5*x**4 + 10*x**3 + 12*x**2 + 15*x + 12)/(x**3 + 4*x**2 + 6*x)",
+      "residual": "(6*x**2 + 15*x + 12)/(x**3 + 4*x**2 + 6*x)"
+    },
+    {
+      "i": "I08",
+      "j": "I22",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**5 + 5*x**4 + 10*x**3 - 15*x - 12)/(x**3 + 4*x**2 + 6*x)",
+      "residual": "(-6*x**2 - 15*x - 12)/(x**3 + 4*x**2 + 6*x)"
+    },
+    {
+      "i": "I09",
+      "j": "I10",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**5 - 2*x**4 - 2*x**3 + 40*x**2 + x + 34)/(x**7 - 2*x**6 - x**5 + 2*x**4 - x**3 + 2*x**2 + x - 2)",
+      "residual": "(13*x**2 - x + 10)/(x**4 - x**3 - x**2 - x - 2)"
+    },
+    {
+      "i": "I09",
+      "j": "I10",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**5 - 2*x**4 - 2*x**3 - 32*x**2 + x - 38)/(x**7 - 2*x**6 - x**5 + 2*x**4 - x**3 + 2*x**2 + x - 2)",
+      "residual": "(-11*x**2 - x - 14)/(x**4 - x**3 - x**2 - x - 2)"
+    },
+    {
+      "i": "I09",
+      "j": "I11",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**6 - 7*x**4 + 8*x**2 + 10)/(x**8 - 4*x**6 + 9*x**2 + 4)",
+      "residual": "(2*x**6 - 7*x**4 + 8*x**2 + 10)/(x**8 - 4*x**6 + 9*x**2 + 4)"
+    },
+    {
+      "i": "I09",
+      "j": "I11",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-3*x**4 + 2*x**2 - 2)/(x**8 - 4*x**6 + 9*x**2 + 4)",
+      "residual": "(-3*x**4 + 2*x**2 - 2)/(x**8 - 4*x**6 + 9*x**2 + 4)"
+    },
+    {
+      "i": "I09",
+      "j": "I12",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**9 + x**8 + x**7 - 18*x**6 - 16*x**4 + 8*x**3 - 4*x**2 + 8*x - 8)/(x**10 + 7*x**8 + 18*x**6 + 20*x**4 + 8*x**2)",
+      "residual": "(x**2 + x + 1)/(x**3 + x)"
+    },
+    {
+      "i": "I09",
+      "j": "I12",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**9 + x**8 - x**7 + 30*x**6 + 40*x**4 - 8*x**3 + 20*x**2 - 8*x + 8)/(x**10 + 7*x**8 + 18*x**6 + 20*x**4 + 8*x**2)",
+      "residual": "(-x**2 + x - 1)/(x**3 + x)"
+    },
+    {
+      "i": "I09",
+      "j": "I13",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**9 + x**7 - 23*x**6 - 22*x**4 + 8*x**3 + 8*x)/(x**8 + 7*x**6 + 18*x**4 + 20*x**2 + 8)",
+      "residual": "(-6*x**3 - 9*x**2 - 6*x - 8)/(x**4 + 3*x**2 + 2)"
+    },
+    {
+      "i": "I09",
+      "j": "I13",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**9 - x**7 + 25*x**6 + 34*x**4 - 8*x**3 + 24*x**2 - 8*x + 16)/(x**8 + 7*x**6 + 18*x**4 + 20*x**2 + 8)",
+      "residual": "(6*x**3 + 11*x**2 + 6*x + 12)/(x**4 + 3*x**2 + 2)"
+    },
+    {
+      "i": "I09",
+      "j": "I14",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**7 - x**6 + 5*x**5 + x**4 + x**3 + 11*x**2 - 5*x + 9)/(x**6 - 2*x**5 + 6*x**4 - 6*x**3 + 9*x**2 - 4*x + 4)",
+      "residual": "(7*x**3 + 10*x**2 + 17)/(7*x**4 - 7*x**3 + 21*x**2 - 7*x + 14)"
+    },
+    {
+      "i": "I09",
+      "j": "I14",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**7 + x**6 - 5*x**5 + x**4 - 5*x**3 - x**2 - 3*x - 1)/(x**6 - 2*x**5 + 6*x**4 - 6*x**3 + 9*x**2 - 4*x + 4)",
+      "residual": "(-7*x**3 + 4*x**2 - 14*x + 11)/(7*x**4 - 7*x**3 + 21*x**2 - 7*x + 14)"
+    },
+    {
+      "i": "I09",
+      "j": "I15",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**2 + x + 2)/(x**4 + x**3 + 2*x**2 + x + 1)",
+      "residual": "(2*x**2 + x + 2)/(x**4 + x**3 + 2*x**2 + x + 1)"
+    },
+    {
+      "i": "I09",
+      "j": "I15",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "x/(x**4 + x**3 + 2*x**2 + x + 1)",
+      "residual": "x/(x**4 + x**3 + 2*x**2 + x + 1)"
+    },
+    {
+      "i": "I09",
+      "j": "I16",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**3 + x**2 + 2)/(x**5 + x**3 + x**2 + 1)",
+      "residual": "(x**3 + x**2 + 2)/(x**5 + x**3 + x**2 + 1)"
+    },
+    {
+      "i": "I09",
+      "j": "I16",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**3 - x**2)/(x**5 + x**3 + x**2 + 1)",
+      "residual": "(x**3 - x**2)/(x**5 + x**3 + x**2 + 1)"
+    },
+    {
+      "i": "I09",
+      "j": "I17",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**3 + x**2 - x - 1)/(x**4 - 1)",
+      "residual": "(-x**3 + x**2 - x - 1)/(x**4 - 1)"
+    },
+    {
+      "i": "I09",
+      "j": "I17",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**3 + x**2 + x - 1)/(x**4 - 1)",
+      "residual": "(x**3 + x**2 + x - 1)/(x**4 - 1)"
+    },
+    {
+      "i": "I09",
+      "j": "I18",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**3 + x**2 + x - 1)/(x**4 - 1)",
+      "residual": "(x**3 + x**2 + x - 1)/(x**4 - 1)"
+    },
+    {
+      "i": "I09",
+      "j": "I18",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**3 + x**2 - x - 1)/(x**4 - 1)",
+      "residual": "(-x**3 + x**2 - x - 1)/(x**4 - 1)"
+    },
+    {
+      "i": "I09",
+      "j": "I19",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**4 - 2*x**3 - 10*x**2 - 10*x - 11)/(4*x**4 - 8*x**3 + 8*x**2 - 8*x + 4)",
+      "residual": "1/(x**2 + 1)"
+    },
+    {
+      "i": "I09",
+      "j": "I19",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**4 + 2*x**3 + 18*x**2 - 6*x + 19)/(4*x**4 - 8*x**3 + 8*x**2 - 8*x + 4)",
+      "residual": "1/(x**2 + 1)"
+    },
+    {
+      "i": "I09",
+      "j": "I20",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**2 + 17)/(x**4 + 17*x**2 + 16)",
+      "residual": "(2*x**2 + 17)/(x**4 + 17*x**2 + 16)"
+    },
+    {
+      "i": "I09",
+      "j": "I20",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "15/(x**4 + 17*x**2 + 16)",
+      "residual": "15/(x**4 + 17*x**2 + 16)"
+    },
+    {
+      "i": "I09",
+      "j": "I21",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(3*x**4 + 3*x**3 + 5*x**2 + 3*x + 1)/(x**5 + x**4 + 2*x**3 + x**2 + x)",
+      "residual": "(3*x**4 + 3*x**3 + 5*x**2 + 3*x + 1)/(x**5 + x**4 + 2*x**3 + x**2 + x)"
+    },
+    {
+      "i": "I09",
+      "j": "I21",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-3*x**4 - x**3 - 3*x**2 - x - 1)/(x**5 + x**4 + 2*x**3 + x**2 + x)",
+      "residual": "(-3*x**4 - x**3 - 3*x**2 - x - 1)/(x**5 + x**4 + 2*x**3 + x**2 + x)"
+    },
+    {
+      "i": "I09",
+      "j": "I22",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(6*x**4 + 16*x**3 + 22*x**2 + 21*x + 12)/(x**5 + 4*x**4 + 7*x**3 + 4*x**2 + 6*x)",
+      "residual": "(6*x**4 + 16*x**3 + 22*x**2 + 21*x + 12)/(x**5 + 4*x**4 + 7*x**3 + 4*x**2 + 6*x)"
+    },
+    {
+      "i": "I09",
+      "j": "I22",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-6*x**4 - 14*x**3 - 14*x**2 - 9*x - 12)/(x**5 + 4*x**4 + 7*x**3 + 4*x**2 + 6*x)",
+      "residual": "(-6*x**4 - 14*x**3 - 14*x**2 - 9*x - 12)/(x**5 + 4*x**4 + 7*x**3 + 4*x**2 + 6*x)"
+    },
+    {
+      "i": "I10",
+      "j": "I11",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**9 - 2*x**8 - 5*x**7 + 46*x**6 + 13*x**5 - 206*x**4 - 15*x**3 + 210*x**2 + 6*x + 132)/(x**11 - 2*x**10 - 7*x**9 + 14*x**8 + 16*x**7 - 32*x**6 - 11*x**5 + 22*x**4 - 3*x**3 + 6*x**2 + 4*x - 8)",
+      "residual": "(13*x**6 - x**5 - 65*x**4 + 3*x**3 + 72*x**2 - 6*x + 36)/(x**8 - x**7 - 7*x**6 + 5*x**5 + 15*x**4 - 5*x**3 - 6*x**2 - 4*x - 8)"
+    },
+    {
+      "i": "I10",
+      "j": "I11",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**9 + 2*x**8 + 5*x**7 + 26*x**6 - 13*x**5 - 154*x**4 + 15*x**3 + 150*x**2 - 6*x + 156)/(x**11 - 2*x**10 - 7*x**9 + 14*x**8 + 16*x**7 - 32*x**6 - 11*x**5 + 22*x**4 - 3*x**3 + 6*x**2 + 4*x - 8)",
+      "residual": "(11*x**6 + x**5 - 55*x**4 - 3*x**3 + 48*x**2 + 6*x + 60)/(x**8 - x**7 - 7*x**6 + 5*x**5 + 15*x**4 - 5*x**3 - 6*x**2 - 4*x - 8)"
+    },
+    {
+      "i": "I10",
+      "j": "I12",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**12 - 2*x**11 - 2*x**10 - 20*x**9 + 85*x**8 + 42*x**7 + 136*x**6 - 40*x**5 + 464*x**4 + 44*x**3 + 272*x**2 - 24*x + 16)/(x**13 - 2*x**12 + 4*x**11 - 8*x**10 + x**9 - 2*x**8 - 10*x**7 + 20*x**6 - 4*x**5 + 8*x**4 + 8*x**3 - 16*x**2)",
+      "residual": "(x**2 + 11*x - 2)/(x**3 - x**2 - 2*x)"
+    },
+    {
+      "i": "I10",
+      "j": "I12",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**12 + 2*x**11 + 2*x**10 + 20*x**9 - 13*x**8 - 42*x**7 + 296*x**6 + 40*x**5 + 400*x**4 - 44*x**3 + 304*x**2 + 24*x - 16)/(x**13 - 2*x**12 + 4*x**11 - 8*x**10 + x**9 - 2*x**8 - 10*x**7 + 20*x**6 - 4*x**5 + 8*x**4 + 8*x**3 - 16*x**2)",
+      "residual": "(-x**2 + 13*x + 2)/(x**3 - x**2 - 2*x)"
+    },
+    {
+      "i": "I10",
+      "j": "I13",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**12 - 2*x**11 - 2*x**10 - 20*x**9 + 49*x**8 + 42*x**7 - 44*x**6 - 40*x**5 + 248*x**4 + 44*x**3 + 416*x**2 - 24*x + 304)/(x**11 - 2*x**10 + 4*x**9 - 8*x**8 + x**7 - 2*x**6 - 10*x**5 + 20*x**4 - 4*x**3 + 8*x**2 + 8*x - 16)",
+      "residual": "(-6*x**3 + 8*x**2 + 22*x + 44)/(x**4 - x**3 - 2*x - 4)"
+    },
+    {
+      "i": "I10",
+      "j": "I13",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**12 + 2*x**11 + 2*x**10 + 20*x**9 - 49*x**8 - 42*x**7 + 116*x**6 + 40*x**5 + 184*x**4 - 44*x**3 + 448*x**2 + 24*x + 272)/(x**11 - 2*x**10 + 4*x**9 - 8*x**8 + x**7 - 2*x**6 - 10*x**5 + 20*x**4 - 4*x**3 + 8*x**2 + 8*x - 16)",
+      "residual": "(6*x**3 + 16*x**2 - 22*x + 4)/(x**4 - x**3 - 2*x - 4)"
+    },
+    {
+      "i": "I10",
+      "j": "I14",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**10 - 3*x**9 + 4*x**8 - x**7 - 14*x**6 + 18*x**5 + 38*x**4 - 93*x**3 + 197*x**2 - 137*x + 134)/(x**9 - 4*x**8 + 7*x**7 - 6*x**6 - 5*x**5 + 16*x**4 - 15*x**3 + 2*x**2 + 12*x - 8)",
+      "residual": "(7*x**3 + 80*x**2 - 101*x + 162)/(7*x**4 - 14*x**3 + 7*x**2 - 28)"
+    },
+    {
+      "i": "I10",
+      "j": "I14",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**10 + 3*x**9 - 4*x**8 + x**7 + 14*x**6 - 18*x**5 + 34*x**4 - 51*x**3 + 163*x**2 - 151*x + 154)/(x**9 - 4*x**8 + 7*x**7 - 6*x**6 - 5*x**5 + 16*x**4 - 15*x**3 + 2*x**2 + 12*x - 8)",
+      "residual": "(-7*x**3 + 88*x**2 - 67*x + 174)/(7*x**4 - 14*x**3 + 7*x**2 - 28)"
+    },
+    {
+      "i": "I10",
+      "j": "I15",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**5 - 2*x**4 - 2*x**3 + 40*x**2 + 37*x + 34)/(x**7 - x**6 - 3*x**5 + 3*x**3 + 3*x**2 - x - 2)",
+      "residual": "(13*x**2 + 11*x + 10)/(x**4 - 2*x**2 - 3*x - 2)"
+    },
+    {
+      "i": "I10",
+      "j": "I15",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**5 + 2*x**4 + 2*x**3 + 32*x**2 + 35*x + 38)/(x**7 - x**6 - 3*x**5 + 3*x**3 + 3*x**2 - x - 2)",
+      "residual": "(11*x**2 + 13*x + 14)/(x**4 - 2*x**2 - 3*x - 2)"
+    },
+    {
+      "i": "I10",
+      "j": "I16",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**4 - 3*x**3 + 37*x**2 - 33*x + 34)/(x**7 - 3*x**6 + x**5 + 4*x**4 - 5*x**3 + x**2 + 3*x - 2)",
+      "residual": "(12*x**2 - 11*x + 10)/(x**4 - 2*x**3 + x - 2)"
+    },
+    {
+      "i": "I10",
+      "j": "I16",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**4 + 3*x**3 + 35*x**2 - 39*x + 38)/(x**7 - 3*x**6 + x**5 + 4*x**4 - 5*x**3 + x**2 + 3*x - 2)",
+      "residual": "(12*x**2 - 13*x + 14)/(x**4 - 2*x**3 + x - 2)"
+    },
+    {
+      "i": "I10",
+      "j": "I17",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**4 + 2*x**3 + x**2 - 2*x + 36)/(x**5 - 2*x**4 - 2*x**3 + 4*x**2 + x - 2)",
+      "residual": "(-x**2 + 14*x - 12)/(x**3 - 2*x**2 - x + 2)"
+    },
+    {
+      "i": "I10",
+      "j": "I17",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**4 - 2*x**3 - x**2 + 2*x + 36)/(x**5 - 2*x**4 - 2*x**3 + 4*x**2 + x - 2)",
+      "residual": "(x**2 + 10*x - 12)/(x**3 - 2*x**2 - x + 2)"
+    },
+    {
+      "i": "I10",
+      "j": "I18",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**4 - 2*x**3 - x**2 + 2*x + 36)/(x**5 - 2*x**4 - 2*x**3 + 4*x**2 + x - 2)",
+      "residual": "(x**2 + 10*x - 12)/(x**3 - 2*x**2 - x + 2)"
+    },
+    {
+      "i": "I10",
+      "j": "I18",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**4 + 2*x**3 + x**2 - 2*x + 36)/(x**5 - 2*x**4 - 2*x**3 + 4*x**2 + x - 2)",
+      "residual": "(-x**2 + 14*x - 12)/(x**3 - 2*x**2 - x + 2)"
+    },
+    {
+      "i": "I10",
+      "j": "I19",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**5 - 2*x**4 - 18*x**3 + 4*x**2 + 49*x + 174)/(4*x**5 - 8*x**4 - 8*x**3 + 16*x**2 + 4*x - 8)",
+      "residual": "12/(x**2 - x - 2)"
+    },
+    {
+      "i": "I10",
+      "j": "I19",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**5 + 2*x**4 + 18*x**3 - 4*x**2 - 49*x + 114)/(4*x**5 - 8*x**4 - 8*x**3 + 16*x**2 + 4*x - 8)",
+      "residual": "12/(x**2 - x - 2)"
+    },
+    {
+      "i": "I10",
+      "j": "I20",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**5 - 2*x**4 - 2*x**3 + 40*x**2 + x + 574)/(x**7 - 2*x**6 + 14*x**5 - 28*x**4 - 31*x**3 + 62*x**2 + 16*x - 32)",
+      "residual": "(13*x**2 - x + 190)/(x**4 - x**3 + 14*x**2 - 16*x - 32)"
+    },
+    {
+      "i": "I10",
+      "j": "I20",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**5 + 2*x**4 + 2*x**3 + 32*x**2 - x + 578)/(x**7 - 2*x**6 + 14*x**5 - 28*x**4 - 31*x**3 + 62*x**2 + 16*x - 32)",
+      "residual": "(11*x**2 + x + 194)/(x**4 - x**3 + 14*x**2 - 16*x - 32)"
+    },
+    {
+      "i": "I10",
+      "j": "I21",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(3*x**7 - 4*x**6 - 9*x**5 + 6*x**4 + 45*x**3 + 36*x**2 + 33*x - 2)/(x**8 - x**7 - 3*x**6 + 3*x**4 + 3*x**3 - x**2 - 2*x)",
+      "residual": "(3*x**4 + 11*x**3 + 5*x**2 + 7*x - 2)/(x**5 - 2*x**3 - 3*x**2 - 2*x)"
+    },
+    {
+      "i": "I10",
+      "j": "I21",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-3*x**7 + 4*x**6 + 9*x**5 - 6*x**4 + 27*x**3 + 36*x**2 + 39*x + 2)/(x**8 - x**7 - 3*x**6 + 3*x**4 + 3*x**3 - x**2 - 2*x)",
+      "residual": "(-3*x**4 + 13*x**3 + 19*x**2 + 17*x + 2)/(x**5 - 2*x**3 - 3*x**2 - 2*x)"
+    },
+    {
+      "i": "I10",
+      "j": "I22",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(6*x**7 + 3*x**6 - 30*x**5 - 30*x**4 + 78*x**3 + 195*x**2 + 198*x - 24)/(x**8 + 2*x**7 - 4*x**6 - 16*x**5 + 5*x**4 + 26*x**3 - 2*x**2 - 12*x)",
+      "residual": "(6*x**4 + 21*x**3 + 33*x**2 + 30*x - 24)/(x**5 + 3*x**4 - 14*x**2 - 12*x)"
+    },
+    {
+      "i": "I10",
+      "j": "I22",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-6*x**7 - 3*x**6 + 30*x**5 + 30*x**4 - 6*x**3 + 93*x**2 + 234*x + 24)/(x**8 + 2*x**7 - 4*x**6 - 16*x**5 + 5*x**4 + 26*x**3 - 2*x**2 - 12*x)",
+      "residual": "(-6*x**4 + 3*x**3 + 63*x**2 + 114*x + 24)/(x**5 + 3*x**4 - 14*x**2 - 12*x)"
+    },
+    {
+      "i": "I11",
+      "j": "I12",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**13 + x**12 - 5*x**11 - 21*x**10 + 5*x**9 + 116*x**8 + 12*x**7 - 100*x**6 - 40*x**5 - 28*x**4 + 40*x**3 - 8*x**2 + 32*x - 32)/(x**14 + x**12 - 13*x**10 - 18*x**8 + 44*x**6 + 88*x**4 + 32*x**2)",
+      "residual": "(x**6 + x**5 - 5*x**4 - 3*x**3 + 5*x**2 + 6*x + 4)/(x**7 - 5*x**5 + 5*x**3 + 4*x)"
+    },
+    {
+      "i": "I11",
+      "j": "I12",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**13 + x**12 + 5*x**11 + 27*x**10 - 5*x**9 - 116*x**8 - 12*x**7 + 116*x**6 + 40*x**5 + 124*x**4 - 40*x**3 + 104*x**2 - 32*x + 32)/(x**14 + x**12 - 13*x**10 - 18*x**8 + 44*x**6 + 88*x**4 + 32*x**2)",
+      "residual": "(-x**6 + x**5 + 5*x**4 - 3*x**3 - 5*x**2 + 6*x - 4)/(x**7 - 5*x**5 + 5*x**3 + 4*x)"
+    },
+    {
+      "i": "I11",
+      "j": "I13",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**13 - 5*x**11 - 23*x**10 + 5*x**9 + 119*x**8 + 12*x**7 - 108*x**6 - 40*x**5 - 68*x**4 + 40*x**3 - 8*x**2 + 32*x + 16)/(x**12 + x**10 - 13*x**8 - 18*x**6 + 44*x**4 + 88*x**2 + 32)",
+      "residual": "(-6*x**7 - 9*x**6 + 30*x**5 + 49*x**4 - 30*x**3 - 50*x**2 - 24*x - 28)/(x**8 - 3*x**6 - 5*x**4 + 14*x**2 + 8)"
+    },
+    {
+      "i": "I11",
+      "j": "I13",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**13 + 5*x**11 + 25*x**10 - 5*x**9 - 113*x**8 - 12*x**7 + 108*x**6 + 40*x**5 + 84*x**4 - 40*x**3 + 104*x**2 - 32*x + 80)/(x**12 + x**10 - 13*x**8 - 18*x**6 + 44*x**4 + 88*x**2 + 32)",
+      "residual": "(6*x**7 + 11*x**6 - 30*x**5 - 51*x**4 + 30*x**3 + 50*x**2 + 24*x + 52)/(x**8 - 3*x**6 - 5*x**4 + 14*x**2 + 8)"
+    },
+    {
+      "i": "I11",
+      "j": "I14",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**11 - x**10 - x**9 + 7*x**8 - 18*x**7 - 3*x**6 + 31*x**5 - 29*x**4 + 11*x**3 + 47*x**2 - 28*x + 44)/(x**10 - 2*x**9 + 6*x**7 - 16*x**6 + 10*x**5 + 9*x**4 - 28*x**3 + 40*x**2 - 16*x + 16)",
+      "residual": "(7*x**7 + 10*x**6 - 42*x**5 - 22*x**4 + 56*x**3 + 15*x**2 - 14*x + 96)/(7*x**8 - 7*x**7 - 21*x**6 + 35*x**5 - 35*x**4 - 35*x**3 + 98*x**2 - 28*x + 56)"
+    },
+    {
+      "i": "I11",
+      "j": "I14",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**11 + x**10 + x**9 - 5*x**8 + 14*x**7 + 7*x**6 - 27*x**5 + 19*x**4 - 11*x**3 - 11*x**2 - 20*x + 4)/(x**10 - 2*x**9 + 6*x**7 - 16*x**6 + 10*x**5 + 9*x**4 - 28*x**3 + 40*x**2 - 16*x + 16)",
+      "residual": "(-7*x**7 + 4*x**6 + 28*x**5 + 8*x**4 - 14*x**3 - 15*x**2 - 70*x + 72)/(7*x**8 - 7*x**7 - 21*x**6 + 35*x**5 - 35*x**4 - 35*x**3 + 98*x**2 - 28*x + 56)"
+    },
+    {
+      "i": "I11",
+      "j": "I15",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**6 + x**5 - 7*x**4 - 3*x**3 + 8*x**2 + 6*x + 10)/(x**8 + x**7 - 4*x**6 - 5*x**5 + 5*x**3 + 9*x**2 + 4*x + 4)",
+      "residual": "(2*x**6 + x**5 - 7*x**4 - 3*x**3 + 8*x**2 + 6*x + 10)/(x**8 + x**7 - 4*x**6 - 5*x**5 + 5*x**3 + 9*x**2 + 4*x + 4)"
+    },
+    {
+      "i": "I11",
+      "j": "I15",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**5 + 3*x**4 - 3*x**3 - 2*x**2 + 6*x + 2)/(x**8 + x**7 - 4*x**6 - 5*x**5 + 5*x**3 + 9*x**2 + 4*x + 4)",
+      "residual": "(x**5 + 3*x**4 - 3*x**3 - 2*x**2 + 6*x + 2)/(x**8 + x**7 - 4*x**6 - 5*x**5 + 5*x**3 + 9*x**2 + 4*x + 4)"
+    },
+    {
+      "i": "I11",
+      "j": "I16",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**7 + x**6 - 3*x**5 - 4*x**4 + 6*x**3 + 2*x**2 + 10)/(x**9 - 5*x**7 + x**6 + 5*x**5 - 5*x**4 + 4*x**3 + 5*x**2 + 4)",
+      "residual": "(x**7 + x**6 - 3*x**5 - 4*x**4 + 6*x**3 + 2*x**2 + 10)/(x**9 - 5*x**7 + x**6 + 5*x**5 - 5*x**4 + 4*x**3 + 5*x**2 + 4)"
+    },
+    {
+      "i": "I11",
+      "j": "I16",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**7 - x**6 - 3*x**5 + 6*x**4 + 6*x**3 - 8*x**2 + 2)/(x**9 - 5*x**7 + x**6 + 5*x**5 - 5*x**4 + 4*x**3 + 5*x**2 + 4)",
+      "residual": "(x**7 - x**6 - 3*x**5 + 6*x**4 + 6*x**3 - 8*x**2 + 2)/(x**9 - 5*x**7 + x**6 + 5*x**5 - 5*x**4 + 4*x**3 + 5*x**2 + 4)"
+    },
+    {
+      "i": "I11",
+      "j": "I17",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**7 + x**6 + 5*x**5 - 4*x**4 - 5*x**3 + 9*x**2 - 4*x - 6)/(x**8 - 6*x**6 + 10*x**4 - x**2 - 4)",
+      "residual": "(-x**7 + x**6 + 5*x**5 - 4*x**4 - 5*x**3 + 9*x**2 - 4*x - 6)/(x**8 - 6*x**6 + 10*x**4 - x**2 - 4)"
+    },
+    {
+      "i": "I11",
+      "j": "I17",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**7 + x**6 - 5*x**5 - 4*x**4 + 5*x**3 + 9*x**2 + 4*x - 6)/(x**8 - 6*x**6 + 10*x**4 - x**2 - 4)",
+      "residual": "(x**7 + x**6 - 5*x**5 - 4*x**4 + 5*x**3 + 9*x**2 + 4*x - 6)/(x**8 - 6*x**6 + 10*x**4 - x**2 - 4)"
+    },
+    {
+      "i": "I11",
+      "j": "I18",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**7 + x**6 - 5*x**5 - 4*x**4 + 5*x**3 + 9*x**2 + 4*x - 6)/(x**8 - 6*x**6 + 10*x**4 - x**2 - 4)",
+      "residual": "(x**7 + x**6 - 5*x**5 - 4*x**4 + 5*x**3 + 9*x**2 + 4*x - 6)/(x**8 - 6*x**6 + 10*x**4 - x**2 - 4)"
+    },
+    {
+      "i": "I11",
+      "j": "I18",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**7 + x**6 + 5*x**5 - 4*x**4 - 5*x**3 + 9*x**2 - 4*x - 6)/(x**8 - 6*x**6 + 10*x**4 - x**2 - 4)",
+      "residual": "(-x**7 + x**6 + 5*x**5 - 4*x**4 - 5*x**3 + 9*x**2 - 4*x - 6)/(x**8 - 6*x**6 + 10*x**4 - x**2 - 4)"
+    },
+    {
+      "i": "I11",
+      "j": "I19",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**8 - 2*x**7 - 16*x**6 + 2*x**5 + 72*x**4 + 14*x**3 - 59*x**2 - 56*x - 36)/(4*x**8 - 8*x**7 - 16*x**6 + 40*x**5 - 40*x**3 + 36*x**2 - 32*x + 16)",
+      "residual": "(x**4 - 3*x**2 + 6)/(x**6 - 5*x**4 + 5*x**2 + 4)"
+    },
+    {
+      "i": "I11",
+      "j": "I19",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**8 + 2*x**7 + 24*x**6 - 18*x**5 - 88*x**4 + 34*x**3 + 83*x**2 - 40*x + 84)/(4*x**8 - 8*x**7 - 16*x**6 + 40*x**5 - 40*x**3 + 36*x**2 - 32*x + 16)",
+      "residual": "(x**4 - 3*x**2 + 6)/(x**6 - 5*x**4 + 5*x**2 + 4)"
+    },
+    {
+      "i": "I11",
+      "j": "I20",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**6 + 8*x**4 - 37*x**2 + 100)/(x**8 + 11*x**6 - 75*x**4 + 84*x**2 + 64)",
+      "residual": "(2*x**6 + 8*x**4 - 37*x**2 + 100)/(x**8 + 11*x**6 - 75*x**4 + 84*x**2 + 64)"
+    },
+    {
+      "i": "I11",
+      "j": "I20",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(18*x**4 - 47*x**2 + 92)/(x**8 + 11*x**6 - 75*x**4 + 84*x**2 + 64)",
+      "residual": "(18*x**4 - 47*x**2 + 92)/(x**8 + 11*x**6 - 75*x**4 + 84*x**2 + 64)"
+    },
+    {
+      "i": "I11",
+      "j": "I21",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(3*x**8 + 3*x**7 - 13*x**6 - 12*x**5 + 7*x**4 + 13*x**3 + 23*x**2 + 14*x + 4)/(x**9 + x**8 - 4*x**7 - 5*x**6 + 5*x**4 + 9*x**3 + 4*x**2 + 4*x)",
+      "residual": "(3*x**8 + 3*x**7 - 13*x**6 - 12*x**5 + 7*x**4 + 13*x**3 + 23*x**2 + 14*x + 4)/(x**9 + x**8 - 4*x**7 - 5*x**6 + 5*x**4 + 9*x**3 + 4*x**2 + 4*x)"
+    },
+    {
+      "i": "I11",
+      "j": "I21",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-3*x**8 - x**7 + 15*x**6 + 8*x**5 - 13*x**4 - 7*x**3 - 11*x**2 - 2*x - 4)/(x**9 + x**8 - 4*x**7 - 5*x**6 + 5*x**4 + 9*x**3 + 4*x**2 + 4*x)",
+      "residual": "(-3*x**8 - x**7 + 15*x**6 + 8*x**5 - 13*x**4 - 7*x**3 - 11*x**2 - 2*x - 4)/(x**9 + x**8 - 4*x**7 - 5*x**6 + 5*x**4 + 9*x**3 + 4*x**2 + 4*x)"
+    },
+    {
+      "i": "I11",
+      "j": "I22",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(6*x**8 + 16*x**7 - 14*x**6 - 72*x**5 - 42*x**4 + 63*x**3 + 108*x**2 + 96*x + 48)/(x**9 + 4*x**8 + x**7 - 20*x**6 - 25*x**5 + 20*x**4 + 34*x**3 + 16*x**2 + 24*x)",
+      "residual": "(6*x**8 + 16*x**7 - 14*x**6 - 72*x**5 - 42*x**4 + 63*x**3 + 108*x**2 + 96*x + 48)/(x**9 + 4*x**8 + x**7 - 20*x**6 - 25*x**5 + 20*x**4 + 34*x**3 + 16*x**2 + 24*x)"
+    },
+    {
+      "i": "I11",
+      "j": "I22",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-6*x**8 - 14*x**7 + 22*x**6 + 78*x**5 + 18*x**4 - 87*x**3 - 60*x**2 - 24*x - 48)/(x**9 + 4*x**8 + x**7 - 20*x**6 - 25*x**5 + 20*x**4 + 34*x**3 + 16*x**2 + 24*x)",
+      "residual": "(-6*x**8 - 14*x**7 + 22*x**6 + 78*x**5 + 18*x**4 - 87*x**3 - 60*x**2 - 24*x - 48)/(x**9 + 4*x**8 + x**7 - 20*x**6 - 25*x**5 + 20*x**4 + 34*x**3 + 16*x**2 + 24*x)"
+    },
+    {
+      "i": "I12",
+      "j": "I13",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**9 + x**7 - 24*x**6 - 28*x**4 + 8*x**3 - 12*x**2 + 8*x - 8)/(x**8 + 6*x**6 + 12*x**4 + 8*x**2)",
+      "residual": "(-5*x**2 - 10*x + 2)/(x**3 + 2*x)"
+    },
+    {
+      "i": "I12",
+      "j": "I13",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**9 + x**7 + 24*x**6 - 20*x**4 - 8*x**3 + 4*x**2 + 8*x - 8)/(x**8 + 6*x**6 + 12*x**4 + 8*x**2)",
+      "residual": "(7*x**2 + 10*x + 2)/(x**3 + 2*x)"
+    },
+    {
+      "i": "I12",
+      "j": "I14",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**13 - x**12 + 11*x**11 - 7*x**10 + 40*x**9 - 29*x**8 + 102*x**7 - 90*x**6 + 132*x**5 - 72*x**4 + 64*x**3 - 48*x**2 + 64*x - 32)/(x**12 - 2*x**11 + 11*x**10 - 16*x**9 + 46*x**8 - 48*x**7 + 92*x**6 - 64*x**5 + 88*x**4 - 32*x**3 + 32*x**2)",
+      "residual": "(14*x**2 - 4*x + 14)/(7*x**3 - 7*x**2 + 14*x)"
+    },
+    {
+      "i": "I12",
+      "j": "I14",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**13 + x**12 - 9*x**11 + 3*x**10 - 30*x**9 - 27*x**8 + 2*x**7 - 158*x**6 + 92*x**5 - 208*x**4 + 80*x**3 - 128*x**2 + 64*x - 32)/(x**12 - 2*x**11 + 11*x**10 - 16*x**9 + 46*x**8 - 48*x**7 + 92*x**6 - 64*x**5 + 88*x**4 - 32*x**3 + 32*x**2)",
+      "residual": "(14 - 10*x)/(7*x**3 - 7*x**2 + 14*x)"
+    },
+    {
+      "i": "I12",
+      "j": "I15",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**9 + 2*x**8 + x**7 - 18*x**6 - 24*x**5 - 16*x**4 + 4*x**3 + 4*x**2 - 8)/(x**10 + x**9 + 7*x**8 + 6*x**7 + 18*x**6 + 12*x**5 + 20*x**4 + 8*x**3 + 8*x**2)",
+      "residual": "(x**2 + 2*x + 1)/(x**3 + x**2 + x)"
+    },
+    {
+      "i": "I12",
+      "j": "I15",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**9 + x**7 - 30*x**6 - 24*x**5 - 40*x**4 + 4*x**3 - 12*x**2 - 8)/(x**10 + x**9 + 7*x**8 + 6*x**7 + 18*x**6 + 12*x**5 + 20*x**4 + 8*x**3 + 8*x**2)",
+      "residual": "(x**2 + 1)/(x**3 + x**2 + x)"
+    },
+    {
+      "i": "I12",
+      "j": "I16",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**10 + x**8 - 23*x**7 + 6*x**6 - 4*x**5 - 4*x**4 - 8*x**3 + 4*x**2 + 8*x - 8)/(x**11 + 6*x**9 + x**8 + 12*x**7 + 6*x**6 + 8*x**5 + 12*x**4 + 8*x**2)",
+      "residual": "(x**3 + x + 1)/(x**4 + x)"
+    },
+    {
+      "i": "I12",
+      "j": "I16",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**10 - x**8 - 23*x**7 - 6*x**6 - 4*x**5 - 28*x**4 - 8*x**3 - 12*x**2 + 8*x - 8)/(x**11 + 6*x**9 + x**8 + 12*x**7 + 6*x**6 + 8*x**5 + 12*x**4 + 8*x**2)",
+      "residual": "(x**3 - x + 1)/(x**4 + x)"
+    },
+    {
+      "i": "I12",
+      "j": "I17",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-7*x**7 - 24*x**6 - 12*x**5 + 20*x**4 - 4*x**2 - 8*x + 8)/(x**10 + 5*x**8 + 6*x**6 - 4*x**4 - 8*x**2)",
+      "residual": "-1/(x**3 - x)"
+    },
+    {
+      "i": "I12",
+      "j": "I17",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**9 + 5*x**7 - 24*x**6 + 12*x**5 + 20*x**4 + 16*x**3 - 4*x**2 - 8*x + 8)/(x**10 + 5*x**8 + 6*x**6 - 4*x**4 - 8*x**2)",
+      "residual": "(2*x**2 - 1)/(x**3 - x)"
+    },
+    {
+      "i": "I12",
+      "j": "I18",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**9 + 5*x**7 - 24*x**6 + 12*x**5 + 20*x**4 + 16*x**3 - 4*x**2 - 8*x + 8)/(x**10 + 5*x**8 + 6*x**6 - 4*x**4 - 8*x**2)",
+      "residual": "(2*x**2 - 1)/(x**3 - x)"
+    },
+    {
+      "i": "I12",
+      "j": "I18",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-7*x**7 - 24*x**6 - 12*x**5 + 20*x**4 - 4*x**2 - 8*x + 8)/(x**10 + 5*x**8 + 6*x**6 - 4*x**4 - 8*x**2)",
+      "residual": "-1/(x**3 - x)"
+    },
+    {
+      "i": "I12",
+      "j": "I19",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**10 + 2*x**9 - 17*x**8 - 8*x**7 - 174*x**6 + 168*x**5 - 284*x**4 + 48*x**3 - 232*x**2 + 96*x - 32)/(4*x**10 - 8*x**9 + 28*x**8 - 48*x**7 + 72*x**6 - 96*x**5 + 80*x**4 - 64*x**3 + 32*x**2)",
+      "residual": "1/x"
+    },
+    {
+      "i": "I12",
+      "j": "I19",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**10 + 6*x**9 + x**8 + 16*x**7 - 18*x**6 + 216*x**5 + 60*x**4 + 80*x**3 + 8*x**2 + 96*x - 32)/(4*x**10 - 8*x**9 + 28*x**8 - 48*x**7 + 72*x**6 - 96*x**5 + 80*x**4 - 64*x**3 + 32*x**2)",
+      "residual": "1/x"
+    },
+    {
+      "i": "I12",
+      "j": "I20",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**9 + x**8 + 16*x**7 - 18*x**6 - 376*x**4 + 8*x**3 - 64*x**2 + 128*x - 128)/(x**10 + 22*x**8 + 108*x**6 + 200*x**4 + 128*x**2)",
+      "residual": "(x**2 + x + 16)/(x**3 + 16*x)"
+    },
+    {
+      "i": "I12",
+      "j": "I20",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**9 - x**8 + 16*x**7 - 30*x**6 - 400*x**4 + 8*x**3 - 80*x**2 + 128*x - 128)/(x**10 + 22*x**8 + 108*x**6 + 200*x**4 + 128*x**2)",
+      "residual": "(x**2 - x + 16)/(x**3 + 16*x)"
+    },
+    {
+      "i": "I12",
+      "j": "I21",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(4*x**9 + 3*x**8 + 20*x**7 - 12*x**6 + 18*x**5 - 4*x**4 + 40*x**3 + 12*x**2 + 8*x - 8)/(x**10 + x**9 + 7*x**8 + 6*x**7 + 18*x**6 + 12*x**5 + 20*x**4 + 8*x**3 + 8*x**2)",
+      "residual": "(4*x**2 + 3*x + 2)/(x**3 + x**2 + x)"
+    },
+    {
+      "i": "I12",
+      "j": "I21",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-2*x**9 - x**8 - 18*x**7 - 36*x**6 - 66*x**5 - 52*x**4 - 32*x**3 - 20*x**2 - 8*x - 8)/(x**10 + x**9 + 7*x**8 + 6*x**7 + 18*x**6 + 12*x**5 + 20*x**4 + 8*x**3 + 8*x**2)",
+      "residual": "(-2*x - 1)/(x**2 + x + 1)"
+    },
+    {
+      "i": "I12",
+      "j": "I22",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(7*x**9 + 19*x**8 + 54*x**7 + 66*x**6 + 48*x**5 + 32*x**4 + 184*x**3 + 120*x**2 + 112*x - 48)/(x**10 + 4*x**9 + 12*x**8 + 24*x**7 + 48*x**6 + 48*x**5 + 80*x**4 + 32*x**3 + 48*x**2)",
+      "residual": "(7*x**2 + 19*x + 18)/(x**3 + 4*x**2 + 6*x)"
+    },
+    {
+      "i": "I12",
+      "j": "I22",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-5*x**9 - 11*x**8 - 42*x**7 - 114*x**6 - 240*x**5 - 328*x**4 - 200*x**3 - 120*x**2 - 80*x - 48)/(x**10 + 4*x**9 + 12*x**8 + 24*x**7 + 48*x**6 + 48*x**5 + 80*x**4 + 32*x**3 + 48*x**2)",
+      "residual": "(-5*x**2 - 11*x - 6)/(x**3 + 4*x**2 + 6*x)"
+    },
+    {
+      "i": "I13",
+      "j": "I14",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**11 - 3*x**10 + 15*x**9 - 33*x**8 + 87*x**7 - 125*x**6 + 162*x**5 - 106*x**4 + 92*x**3 - 20*x**2 + 56*x + 8)/(x**10 - 2*x**9 + 11*x**8 - 16*x**7 + 46*x**6 - 48*x**5 + 92*x**4 - 64*x**3 + 88*x**2 - 32*x + 32)",
+      "residual": "(-35*x**3 - 25*x**2 - 134)/(7*x**4 - 7*x**3 + 28*x**2 - 14*x + 28)"
+    },
+    {
+      "i": "I13",
+      "j": "I14",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**10 - 5*x**9 - 23*x**8 + 17*x**7 - 123*x**6 + 62*x**5 - 174*x**4 + 52*x**3 - 156*x**2 + 72*x - 72)/(x**10 - 2*x**9 + 11*x**8 - 16*x**7 + 46*x**6 - 48*x**5 + 92*x**4 - 64*x**3 + 88*x**2 - 32*x + 32)",
+      "residual": "(-49*x**3 - 31*x**2 - 28*x - 146)/(7*x**4 - 7*x**3 + 28*x**2 - 14*x + 28)"
+    },
+    {
+      "i": "I13",
+      "j": "I15",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**9 + x**8 + x**7 - 23*x**6 - 24*x**5 - 22*x**4 + 4*x**3 + 8*x**2)/(x**8 + x**7 + 7*x**6 + 6*x**5 + 18*x**4 + 12*x**3 + 20*x**2 + 8*x + 8)",
+      "residual": "(-6*x**3 - 15*x**2 - 16*x - 8)/(x**4 + x**3 + 3*x**2 + 2*x + 2)"
+    },
+    {
+      "i": "I13",
+      "j": "I15",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**9 + x**8 + x**7 - 25*x**6 - 24*x**5 - 34*x**4 + 4*x**3 - 16*x**2 - 16)/(x**8 + x**7 + 7*x**6 + 6*x**5 + 18*x**4 + 12*x**3 + 20*x**2 + 8*x + 8)",
+      "residual": "(-6*x**3 - 17*x**2 - 16*x - 12)/(x**4 + x**3 + 3*x**2 + 2*x + 2)"
+    },
+    {
+      "i": "I13",
+      "j": "I16",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**10 - 23*x**7 + x**6 - 4*x**5 - 10*x**4 - 8*x**3 + 8*x**2 + 8*x)/(x**9 + 6*x**7 + x**6 + 12*x**5 + 6*x**4 + 8*x**3 + 12*x**2 + 8)",
+      "residual": "(-6*x**4 - 10*x**3 + x**2 - 6*x - 8)/(x**5 + 2*x**3 + x**2 + 2)"
+    },
+    {
+      "i": "I13",
+      "j": "I16",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**10 - 23*x**7 - x**6 - 4*x**5 - 22*x**4 - 8*x**3 - 16*x**2 + 8*x - 16)/(x**9 + 6*x**7 + x**6 + 12*x**5 + 6*x**4 + 8*x**3 + 12*x**2 + 8)",
+      "residual": "(-6*x**4 - 10*x**3 - x**2 - 6*x - 12)/(x**5 + 2*x**3 + x**2 + 2)"
+    },
+    {
+      "i": "I13",
+      "j": "I17",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**9 - 2*x**7 - 24*x**6 - 6*x**5 + 20*x**4 - 4*x**3 - 4*x**2 - 16*x + 8)/(x**8 + 5*x**6 + 6*x**4 - 4*x**2 - 8)",
+      "residual": "(-7*x**3 - 10*x**2 + 4*x + 10)/(x**4 + x**2 - 2)"
+    },
+    {
+      "i": "I13",
+      "j": "I17",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**9 - 24*x**6 + 6*x**5 + 20*x**4 + 20*x**3 - 4*x**2 + 8)/(x**8 + 5*x**6 + 6*x**4 - 4*x**2 - 8)",
+      "residual": "(-5*x**3 - 10*x**2 + 8*x + 10)/(x**4 + x**2 - 2)"
+    },
+    {
+      "i": "I13",
+      "j": "I18",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**9 - 24*x**6 + 6*x**5 + 20*x**4 + 20*x**3 - 4*x**2 + 8)/(x**8 + 5*x**6 + 6*x**4 - 4*x**2 - 8)",
+      "residual": "(-5*x**3 - 10*x**2 + 8*x + 10)/(x**4 + x**2 - 2)"
+    },
+    {
+      "i": "I13",
+      "j": "I18",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**9 - 2*x**7 - 24*x**6 - 6*x**5 + 20*x**4 - 4*x**3 - 4*x**2 - 16*x + 8)/(x**8 + 5*x**6 + 6*x**4 - 4*x**2 - 8)",
+      "residual": "(-7*x**3 - 10*x**2 + 4*x + 10)/(x**4 + x**2 - 2)"
+    },
+    {
+      "i": "I13",
+      "j": "I19",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(4*x**9 - 7*x**8 + 2*x**7 - 105*x**6 + 180*x**5 - 190*x**4 + 40*x**3 - 284*x**2 + 80*x - 152)/(4*x**8 - 8*x**7 + 28*x**6 - 48*x**5 + 72*x**4 - 96*x**3 + 80*x**2 - 64*x + 32)",
+      "residual": "(-6*x - 10)/(x**2 + 2)"
+    },
+    {
+      "i": "I13",
+      "j": "I19",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(4*x**9 - 9*x**8 + 6*x**7 - 87*x**6 + 204*x**5 - 34*x**4 + 88*x**3 + 60*x**2 + 112*x + 88)/(4*x**8 - 8*x**7 + 28*x**6 - 48*x**5 + 72*x**4 - 96*x**3 + 80*x**2 - 64*x + 32)",
+      "residual": "(-6*x - 10)/(x**2 + 2)"
+    },
+    {
+      "i": "I13",
+      "j": "I20",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**9 + 16*x**7 - 23*x**6 - 382*x**4 + 8*x**3 - 60*x**2 + 128*x - 120)/(x**8 + 22*x**6 + 108*x**4 + 200*x**2 + 128)",
+      "residual": "(-6*x**3 - 9*x**2 - 96*x - 158)/(x**4 + 18*x**2 + 32)"
+    },
+    {
+      "i": "I13",
+      "j": "I20",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**9 + 16*x**7 - 25*x**6 - 394*x**4 + 8*x**3 - 84*x**2 + 128*x - 136)/(x**8 + 22*x**6 + 108*x**4 + 200*x**2 + 128)",
+      "residual": "(-6*x**3 - 11*x**2 - 96*x - 162)/(x**4 + 18*x**2 + 32)"
+    },
+    {
+      "i": "I13",
+      "j": "I21",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**10 + x**9 + 4*x**8 - 22*x**7 - 5*x**6 - 16*x**5 + 46*x**4 + 20*x**3 + 36*x**2 + 8*x + 8)/(x**9 + x**8 + 7*x**7 + 6*x**6 + 18*x**5 + 12*x**4 + 20*x**3 + 8*x**2 + 8*x)",
+      "residual": "(-3*x**4 - 14*x**3 - 9*x**2 - 6*x + 2)/(x**5 + x**4 + 3*x**3 + 2*x**2 + 2*x)"
+    },
+    {
+      "i": "I13",
+      "j": "I21",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**10 + x**9 - 2*x**8 - 26*x**7 - 43*x**6 - 40*x**5 - 38*x**4 - 28*x**3 - 36*x**2 - 24*x - 8)/(x**9 + x**8 + 7*x**7 + 6*x**6 + 18*x**5 + 12*x**4 + 20*x**3 + 8*x**2 + 8*x)",
+      "residual": "(-9*x**4 - 18*x**3 - 23*x**2 - 14*x - 2)/(x**5 + x**4 + 3*x**3 + 2*x**2 + 2*x)"
+    },
+    {
+      "i": "I13",
+      "j": "I22",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**10 + 4*x**9 + 12*x**8 - 9*x**7 - 48*x**6 - 58*x**5 + 136*x**4 + 180*x**3 + 208*x**2 + 72*x + 96)/(x**9 + 4*x**8 + 12*x**7 + 24*x**6 + 48*x**5 + 48*x**4 + 80*x**3 + 32*x**2 + 48*x)",
+      "residual": "(-19*x**3 - 52*x**2 - 30*x + 24)/(x**5 + 4*x**4 + 8*x**3 + 8*x**2 + 12*x)"
+    },
+    {
+      "i": "I13",
+      "j": "I22",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**10 + 4*x**9 - 39*x**7 - 144*x**6 - 238*x**5 - 152*x**4 - 180*x**3 - 176*x**2 - 168*x - 96)/(x**9 + 4*x**8 + 12*x**7 + 24*x**6 + 48*x**5 + 48*x**4 + 80*x**3 + 32*x**2 + 48*x)",
+      "residual": "(-12*x**4 - 49*x**3 - 100*x**2 - 90*x - 24)/(x**5 + 4*x**4 + 8*x**3 + 8*x**2 + 12*x)"
+    },
+    {
+      "i": "I14",
+      "j": "I15",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**7 + 4*x**5 + 5*x**4 + 2*x**3 + 10*x**2 + 9)/(x**6 - x**5 + 4*x**4 - x**3 + 5*x**2 + 4)",
+      "residual": "(7*x**3 + 17*x**2 + 3*x + 17)/(7*x**4 + 14*x**2 + 7*x + 14)"
+    },
+    {
+      "i": "I14",
+      "j": "I15",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**7 + 4*x**5 + 3*x**4 + 6*x**3 + 8*x + 1)/(x**6 - x**5 + 4*x**4 - x**3 + 5*x**2 + 4)",
+      "residual": "(7*x**3 + 3*x**2 + 17*x - 11)/(7*x**4 + 14*x**2 + 7*x + 14)"
+    },
+    {
+      "i": "I14",
+      "j": "I16",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**8 - x**7 + 4*x**6 + 2*x**5 - x**4 + 7*x**3 + 6*x**2 - 5*x + 9)/(x**7 - 2*x**6 + 5*x**5 - 3*x**4 + 2*x**3 + 5*x**2 - 4*x + 4)",
+      "residual": "(7*x**4 + 3*x**3 + 7*x**2 + 17)/(7*x**5 - 7*x**4 + 14*x**3 + 7*x**2 - 7*x + 14)"
+    },
+    {
+      "i": "I14",
+      "j": "I16",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**8 - x**7 + 4*x**6 + 2*x**5 - 3*x**4 + 11*x**3 - 4*x**2 + 3*x + 1)/(x**7 - 2*x**6 + 5*x**5 - 3*x**4 + 2*x**3 + 5*x**2 - 4*x + 4)",
+      "residual": "(7*x**4 + 3*x**3 - 7*x**2 + 14*x - 11)/(7*x**5 - 7*x**4 + 14*x**3 + 7*x**2 - 7*x + 14)"
+    },
+    {
+      "i": "I14",
+      "j": "I17",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**7 - x**6 + 2*x**5 + 4*x**4 - 10*x**3 + 8*x**2 - 3*x - 5)/(x**6 - 2*x**5 + 4*x**4 - 2*x**3 - x**2 + 4*x - 4)",
+      "residual": "(10*x**2 - 21*x - 3)/(7*x**4 - 7*x**3 + 7*x**2 + 7*x - 14)"
+    },
+    {
+      "i": "I14",
+      "j": "I17",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**7 - x**6 + 4*x**5 + 5*x - 5)/(x**6 - 2*x**5 + 4*x**4 - 2*x**3 - x**2 + 4*x - 4)",
+      "residual": "(14*x**3 - 4*x**2 + 7*x - 3)/(7*x**4 - 7*x**3 + 7*x**2 + 7*x - 14)"
+    },
+    {
+      "i": "I14",
+      "j": "I18",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**7 - x**6 + 4*x**5 + 5*x - 5)/(x**6 - 2*x**5 + 4*x**4 - 2*x**3 - x**2 + 4*x - 4)",
+      "residual": "(14*x**3 - 4*x**2 + 7*x - 3)/(7*x**4 - 7*x**3 + 7*x**2 + 7*x - 14)"
+    },
+    {
+      "i": "I14",
+      "j": "I18",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**7 - x**6 + 2*x**5 + 4*x**4 - 10*x**3 + 8*x**2 - 3*x - 5)/(x**6 - 2*x**5 + 4*x**4 - 2*x**3 - x**2 + 4*x - 4)",
+      "residual": "(10*x**2 - 21*x - 3)/(7*x**4 - 7*x**3 + 7*x**2 + 7*x - 14)"
+    },
+    {
+      "i": "I14",
+      "j": "I19",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(4*x**7 - 11*x**6 + 24*x**5 - 38*x**4 + 20*x**3 - 31*x**2 + 8*x - 40)/(4*x**6 - 16*x**5 + 40*x**4 - 64*x**3 + 68*x**2 - 48*x + 16)",
+      "residual": "(7*x + 3)/(7*x**2 - 7*x + 14)"
+    },
+    {
+      "i": "I14",
+      "j": "I19",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(4*x**7 - 13*x**6 + 32*x**5 - 26*x**4 - 12*x**3 + 95*x**2 - 96*x + 80)/(4*x**6 - 16*x**5 + 40*x**4 - 64*x**3 + 68*x**2 - 48*x + 16)",
+      "residual": "(7*x + 3)/(7*x**2 - 7*x + 14)"
+    },
+    {
+      "i": "I14",
+      "j": "I20",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**7 - x**6 + 20*x**5 - 14*x**4 + 61*x**3 + 26*x**2 - 20*x + 84)/(x**6 - 2*x**5 + 21*x**4 - 36*x**3 + 84*x**2 - 64*x + 64)",
+      "residual": "(7*x**3 + 10*x**2 + 105*x + 62)/(7*x**4 - 7*x**3 + 126*x**2 - 112*x + 224)"
+    },
+    {
+      "i": "I14",
+      "j": "I20",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**7 - x**6 + 20*x**5 - 16*x**4 + 65*x**3 + 16*x**2 - 12*x + 76)/(x**6 - 2*x**5 + 21*x**4 - 36*x**3 + 84*x**2 - 64*x + 64)",
+      "residual": "(7*x**3 - 4*x**2 + 119*x + 34)/(7*x**4 - 7*x**3 + 126*x**2 - 112*x + 224)"
+    },
+    {
+      "i": "I14",
+      "j": "I21",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**8 + 7*x**6 + 16*x**4 + x**3 + 13*x**2 + 9*x + 4)/(x**7 - x**6 + 4*x**5 - x**4 + 5*x**3 + 4*x)",
+      "residual": "(28*x**4 + 3*x**3 + 45*x**2 + 24*x + 14)/(7*x**5 + 14*x**3 + 7*x**2 + 14*x)"
+    },
+    {
+      "i": "I14",
+      "j": "I21",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**8 + x**6 + 8*x**5 - 8*x**4 + 9*x**3 - 5*x**2 + x - 4)/(x**7 - x**6 + 4*x**5 - x**4 + 5*x**3 + 4*x)",
+      "residual": "(-14*x**4 + 17*x**3 - 25*x**2 - 18*x - 14)/(7*x**5 + 14*x**3 + 7*x**2 + 14*x)"
+    },
+    {
+      "i": "I14",
+      "j": "I22",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**8 + 3*x**7 + 12*x**6 + 14*x**5 + 39*x**4 + 34*x**3 + 38*x**2 + 42*x + 48)/(x**7 + 2*x**6 + 3*x**5 + 4*x**4 + 18*x**3 - 8*x**2 + 24*x)",
+      "residual": "(49*x**4 + 94*x**3 + 117*x**2 + 144*x + 168)/(7*x**5 + 21*x**4 + 28*x**3 + 14*x**2 + 84*x)"
+    },
+    {
+      "i": "I14",
+      "j": "I22",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**8 + 3*x**7 + 8*x**5 + 15*x**4 - 20*x**3 - 10*x**2 + 18*x - 48)/(x**7 + 2*x**6 + 3*x**5 + 4*x**4 + 18*x**3 - 8*x**2 + 24*x)",
+      "residual": "(-35*x**4 - 32*x**3 - 9*x**2 - 108*x - 168)/(7*x**5 + 21*x**4 + 28*x**3 + 14*x**2 + 84*x)"
+    },
+    {
+      "i": "I15",
+      "j": "I16",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**3 + x**2 + x + 2)/(x**5 + x**4 + x**3 + x**2 + x + 1)",
+      "residual": "(x**3 + x**2 + x + 2)/(x**5 + x**4 + x**3 + x**2 + x + 1)"
+    },
+    {
+      "i": "I15",
+      "j": "I16",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**3 - x**2 - x)/(x**5 + x**4 + x**3 + x**2 + x + 1)",
+      "residual": "(x**3 - x**2 - x)/(x**5 + x**4 + x**3 + x**2 + x + 1)"
+    },
+    {
+      "i": "I15",
+      "j": "I17",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**3 - x - 1)/(x**4 + x**3 - x - 1)",
+      "residual": "(-x**3 - x - 1)/(x**4 + x**3 - x - 1)"
+    },
+    {
+      "i": "I15",
+      "j": "I17",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**3 + 2*x**2 + x - 1)/(x**4 + x**3 - x - 1)",
+      "residual": "(x**3 + 2*x**2 + x - 1)/(x**4 + x**3 - x - 1)"
+    },
+    {
+      "i": "I15",
+      "j": "I18",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**3 + 2*x**2 + x - 1)/(x**4 + x**3 - x - 1)",
+      "residual": "(x**3 + 2*x**2 + x - 1)/(x**4 + x**3 - x - 1)"
+    },
+    {
+      "i": "I15",
+      "j": "I18",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**3 - x - 1)/(x**4 + x**3 - x - 1)",
+      "residual": "(-x**3 - x - 1)/(x**4 + x**3 - x - 1)"
+    },
+    {
+      "i": "I15",
+      "j": "I19",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**4 - x**3 - 12*x**2 - 25*x - 11)/(4*x**4 - 4*x**3 - 4*x + 4)",
+      "residual": "1/(x**2 + x + 1)"
+    },
+    {
+      "i": "I15",
+      "j": "I19",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**4 + x**3 + 20*x**2 + 9*x + 19)/(4*x**4 - 4*x**3 - 4*x + 4)",
+      "residual": "1/(x**2 + x + 1)"
+    },
+    {
+      "i": "I15",
+      "j": "I20",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**2 + x + 17)/(x**4 + x**3 + 17*x**2 + 16*x + 16)",
+      "residual": "(2*x**2 + x + 17)/(x**4 + x**3 + 17*x**2 + 16*x + 16)"
+    },
+    {
+      "i": "I15",
+      "j": "I20",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(15 - x)/(x**4 + x**3 + 17*x**2 + 16*x + 16)",
+      "residual": "(15 - x)/(x**4 + x**3 + 17*x**2 + 16*x + 16)"
+    },
+    {
+      "i": "I15",
+      "j": "I21",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(3*x**2 + 3*x + 1)/(x**3 + x**2 + x)",
+      "residual": "(3*x**2 + 3*x + 1)/(x**3 + x**2 + x)"
+    },
+    {
+      "i": "I15",
+      "j": "I21",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-3*x**2 - x - 1)/(x**3 + x**2 + x)",
+      "residual": "(-3*x**2 - x - 1)/(x**3 + x**2 + x)"
+    },
+    {
+      "i": "I15",
+      "j": "I22",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(6*x**4 + 22*x**3 + 37*x**2 + 33*x + 12)/(x**5 + 5*x**4 + 11*x**3 + 10*x**2 + 6*x)",
+      "residual": "(6*x**4 + 22*x**3 + 37*x**2 + 33*x + 12)/(x**5 + 5*x**4 + 11*x**3 + 10*x**2 + 6*x)"
+    },
+    {
+      "i": "I15",
+      "j": "I22",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-6*x**4 - 20*x**3 - 29*x**2 - 21*x - 12)/(x**5 + 5*x**4 + 11*x**3 + 10*x**2 + 6*x)",
+      "residual": "(-6*x**4 - 20*x**3 - 29*x**2 - 21*x - 12)/(x**5 + 5*x**4 + 11*x**3 + 10*x**2 + 6*x)"
+    },
+    {
+      "i": "I16",
+      "j": "I17",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**3 + x**2 - 1)/(x**4 - x**3 + x - 1)",
+      "residual": "(-x**3 + x**2 - 1)/(x**4 - x**3 + x - 1)"
+    },
+    {
+      "i": "I16",
+      "j": "I17",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**3 - x**2 + 2*x - 1)/(x**4 - x**3 + x - 1)",
+      "residual": "(x**3 - x**2 + 2*x - 1)/(x**4 - x**3 + x - 1)"
+    },
+    {
+      "i": "I16",
+      "j": "I18",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**3 - x**2 + 2*x - 1)/(x**4 - x**3 + x - 1)",
+      "residual": "(x**3 - x**2 + 2*x - 1)/(x**4 - x**3 + x - 1)"
+    },
+    {
+      "i": "I16",
+      "j": "I18",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**3 + x**2 - 1)/(x**4 - x**3 + x - 1)",
+      "residual": "(-x**3 + x**2 - 1)/(x**4 - x**3 + x - 1)"
+    },
+    {
+      "i": "I16",
+      "j": "I19",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**5 - 2*x**4 - 15*x**3 + 5*x**2 - 10*x - 11)/(4*x**5 - 8*x**4 + 4*x**3 + 4*x**2 - 8*x + 4)",
+      "residual": "1/(x**3 + 1)"
+    },
+    {
+      "i": "I16",
+      "j": "I19",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**5 + 2*x**4 + 15*x**3 + 3*x**2 - 6*x + 19)/(4*x**5 - 8*x**4 + 4*x**3 + 4*x**2 - 8*x + 4)",
+      "residual": "1/(x**3 + 1)"
+    },
+    {
+      "i": "I16",
+      "j": "I20",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**3 + x**2 + 17)/(x**5 + 16*x**3 + x**2 + 16)",
+      "residual": "(x**3 + x**2 + 17)/(x**5 + 16*x**3 + x**2 + 16)"
+    },
+    {
+      "i": "I16",
+      "j": "I20",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**3 + x**2 + 15)/(x**5 + 16*x**3 + x**2 + 16)",
+      "residual": "(-x**3 + x**2 + 15)/(x**5 + 16*x**3 + x**2 + 16)"
+    },
+    {
+      "i": "I16",
+      "j": "I21",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(3*x**5 + 2*x**4 + 2*x**3 + 4*x**2 + 3*x + 1)/(x**6 + x**5 + x**4 + x**3 + x**2 + x)",
+      "residual": "(3*x**5 + 2*x**4 + 2*x**3 + 4*x**2 + 3*x + 1)/(x**6 + x**5 + x**4 + x**3 + x**2 + x)"
+    },
+    {
+      "i": "I16",
+      "j": "I21",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-3*x**5 - 2*x**4 - 2*x**2 - x - 1)/(x**6 + x**5 + x**4 + x**3 + x**2 + x)",
+      "residual": "(-3*x**5 - 2*x**4 - 2*x**2 - x - 1)/(x**6 + x**5 + x**4 + x**3 + x**2 + x)"
+    },
+    {
+      "i": "I16",
+      "j": "I22",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(6*x**5 + 15*x**4 + 13*x**3 + 10*x**2 + 21*x + 12)/(x**6 + 4*x**5 + 6*x**4 + x**3 + 4*x**2 + 6*x)",
+      "residual": "(6*x**5 + 15*x**4 + 13*x**3 + 10*x**2 + 21*x + 12)/(x**6 + 4*x**5 + 6*x**4 + x**3 + 4*x**2 + 6*x)"
+    },
+    {
+      "i": "I16",
+      "j": "I22",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-6*x**5 - 15*x**4 - 11*x**3 - 2*x**2 - 9*x - 12)/(x**6 + 4*x**5 + 6*x**4 + x**3 + 4*x**2 + 6*x)",
+      "residual": "(-6*x**5 - 15*x**4 - 11*x**3 - 2*x**2 - 9*x - 12)/(x**6 + 4*x**5 + 6*x**4 + x**3 + 4*x**2 + 6*x)"
+    },
+    {
+      "i": "I17",
+      "j": "I18",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": true,
+      "combined_zero": true,
+      "combined": "0",
+      "residual": "0"
+    },
+    {
+      "i": "I17",
+      "j": "I18",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "-2*x/(x**2 - 1)",
+      "residual": "-2*x/(x**2 - 1)"
+    },
+    {
+      "i": "I17",
+      "j": "I19",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**3 - 5*x**2 - 13*x - 15)/(4*x**3 - 4*x**2 - 4*x + 4)",
+      "residual": "-x/(x**2 - 1)"
+    },
+    {
+      "i": "I17",
+      "j": "I19",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**3 - 3*x**2 + 21*x + 15)/(4*x**3 - 4*x**2 - 4*x + 4)",
+      "residual": "-x/(x**2 - 1)"
+    },
+    {
+      "i": "I17",
+      "j": "I20",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**3 + x**2 - 16*x - 1)/(x**4 + 15*x**2 - 16)",
+      "residual": "(-x**3 + x**2 - 16*x - 1)/(x**4 + 15*x**2 - 16)"
+    },
+    {
+      "i": "I17",
+      "j": "I20",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**3 - x**2 - 16*x + 1)/(x**4 + 15*x**2 - 16)",
+      "residual": "(-x**3 - x**2 - 16*x + 1)/(x**4 + 15*x**2 - 16)"
+    },
+    {
+      "i": "I17",
+      "j": "I21",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(2*x**4 + x**3 - 3*x**2 - 2*x - 1)/(x**5 + x**4 - x**2 - x)",
+      "residual": "(2*x**4 + x**3 - 3*x**2 - 2*x - 1)/(x**5 + x**4 - x**2 - x)"
+    },
+    {
+      "i": "I17",
+      "j": "I21",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-4*x**4 - 3*x**3 + x**2 + 2*x + 1)/(x**5 + x**4 - x**2 - x)",
+      "residual": "(-4*x**4 - 3*x**3 + x**2 + 2*x + 1)/(x**5 + x**4 - x**2 - x)"
+    },
+    {
+      "i": "I17",
+      "j": "I22",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(5*x**4 + 11*x**3 - 15*x - 12)/(x**5 + 4*x**4 + 5*x**3 - 4*x**2 - 6*x)",
+      "residual": "(5*x**4 + 11*x**3 - 15*x - 12)/(x**5 + 4*x**4 + 5*x**3 - 4*x**2 - 6*x)"
+    },
+    {
+      "i": "I17",
+      "j": "I22",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-7*x**4 - 19*x**3 - 12*x**2 + 15*x + 12)/(x**5 + 4*x**4 + 5*x**3 - 4*x**2 - 6*x)",
+      "residual": "(-7*x**4 - 19*x**3 - 12*x**2 + 15*x + 12)/(x**5 + 4*x**4 + 5*x**3 - 4*x**2 - 6*x)"
+    },
+    {
+      "i": "I18",
+      "j": "I19",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**3 + 3*x**2 - 21*x - 15)/(4*x**3 - 4*x**2 - 4*x + 4)",
+      "residual": "x/(x**2 - 1)"
+    },
+    {
+      "i": "I18",
+      "j": "I19",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-x**3 + 5*x**2 + 13*x + 15)/(4*x**3 - 4*x**2 - 4*x + 4)",
+      "residual": "x/(x**2 - 1)"
+    },
+    {
+      "i": "I18",
+      "j": "I20",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**3 + x**2 + 16*x - 1)/(x**4 + 15*x**2 - 16)",
+      "residual": "(x**3 + x**2 + 16*x - 1)/(x**4 + 15*x**2 - 16)"
+    },
+    {
+      "i": "I18",
+      "j": "I20",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**3 - x**2 + 16*x + 1)/(x**4 + 15*x**2 - 16)",
+      "residual": "(x**3 - x**2 + 16*x + 1)/(x**4 + 15*x**2 - 16)"
+    },
+    {
+      "i": "I18",
+      "j": "I21",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(4*x**4 + 3*x**3 - x**2 - 2*x - 1)/(x**5 + x**4 - x**2 - x)",
+      "residual": "(4*x**4 + 3*x**3 - x**2 - 2*x - 1)/(x**5 + x**4 - x**2 - x)"
+    },
+    {
+      "i": "I18",
+      "j": "I21",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-2*x**4 - x**3 + 3*x**2 + 2*x + 1)/(x**5 + x**4 - x**2 - x)",
+      "residual": "(-2*x**4 - x**3 + 3*x**2 + 2*x + 1)/(x**5 + x**4 - x**2 - x)"
+    },
+    {
+      "i": "I18",
+      "j": "I22",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(7*x**4 + 19*x**3 + 12*x**2 - 15*x - 12)/(x**5 + 4*x**4 + 5*x**3 - 4*x**2 - 6*x)",
+      "residual": "(7*x**4 + 19*x**3 + 12*x**2 - 15*x - 12)/(x**5 + 4*x**4 + 5*x**3 - 4*x**2 - 6*x)"
+    },
+    {
+      "i": "I18",
+      "j": "I22",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-5*x**4 - 11*x**3 + 15*x + 12)/(x**5 + 4*x**4 + 5*x**3 - 4*x**2 - 6*x)",
+      "residual": "(-5*x**4 - 11*x**3 + 15*x + 12)/(x**5 + 4*x**4 + 5*x**3 - 4*x**2 - 6*x)"
+    },
+    {
+      "i": "I19",
+      "j": "I20",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**4 - 2*x**3 + 5*x**2 - 40*x - 236)/(4*x**4 - 8*x**3 + 68*x**2 - 128*x + 64)",
+      "residual": "1/(x**2 + 16)"
+    },
+    {
+      "i": "I19",
+      "j": "I20",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**4 - 2*x**3 - 3*x**2 - 24*x - 244)/(4*x**4 - 8*x**3 + 68*x**2 - 128*x + 64)",
+      "residual": "-1/(x**2 + 16)"
+    },
+    {
+      "i": "I19",
+      "j": "I21",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**5 + 11*x**4 - 32*x**3 - 17*x**2 - 15*x + 4)/(4*x**5 - 4*x**4 - 4*x**2 + 4*x)",
+      "residual": "(3*x**2 + 2*x + 1)/(x**3 + x**2 + x)"
+    },
+    {
+      "i": "I19",
+      "j": "I21",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**5 - 13*x**4 - 17*x**2 - 15*x - 4)/(4*x**5 - 4*x**4 - 4*x**2 + 4*x)",
+      "residual": "(-3*x**2 - 2*x - 1)/(x**3 + x**2 + x)"
+    },
+    {
+      "i": "I19",
+      "j": "I22",
+      "sign": 1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**5 + 26*x**4 - 5*x**3 - 120*x**2 - 126*x + 48)/(4*x**5 + 8*x**4 - 4*x**3 - 32*x**2 + 24*x)",
+      "residual": "(6*x**2 + 15*x + 12)/(x**3 + 4*x**2 + 6*x)"
+    },
+    {
+      "i": "I19",
+      "j": "I22",
+      "sign": -1,
+      "local_nonrational": 1,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(x**5 - 22*x**4 - 29*x**3 - 24*x**2 - 54*x - 48)/(4*x**5 + 8*x**4 - 4*x**3 - 32*x**2 + 24*x)",
+      "residual": "(-6*x**2 - 15*x - 12)/(x**3 + 4*x**2 + 6*x)"
+    },
+    {
+      "i": "I20",
+      "j": "I21",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(3*x**4 + 3*x**3 + 50*x**2 + 33*x + 16)/(x**5 + x**4 + 17*x**3 + 16*x**2 + 16*x)",
+      "residual": "(3*x**4 + 3*x**3 + 50*x**2 + 33*x + 16)/(x**5 + x**4 + 17*x**3 + 16*x**2 + 16*x)"
+    },
+    {
+      "i": "I20",
+      "j": "I21",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-3*x**4 - x**3 - 48*x**2 - 31*x - 16)/(x**5 + x**4 + 17*x**3 + 16*x**2 + 16*x)",
+      "residual": "(-3*x**4 - x**3 - 48*x**2 - 31*x - 16)/(x**5 + x**4 + 17*x**3 + 16*x**2 + 16*x)"
+    },
+    {
+      "i": "I20",
+      "j": "I22",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(6*x**4 + 16*x**3 + 112*x**2 + 246*x + 192)/(x**5 + 4*x**4 + 22*x**3 + 64*x**2 + 96*x)",
+      "residual": "(6*x**4 + 16*x**3 + 112*x**2 + 246*x + 192)/(x**5 + 4*x**4 + 22*x**3 + 64*x**2 + 96*x)"
+    },
+    {
+      "i": "I20",
+      "j": "I22",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-6*x**4 - 14*x**3 - 104*x**2 - 234*x - 192)/(x**5 + 4*x**4 + 22*x**3 + 64*x**2 + 96*x)",
+      "residual": "(-6*x**4 - 14*x**3 - 104*x**2 - 234*x - 192)/(x**5 + 4*x**4 + 22*x**3 + 64*x**2 + 96*x)"
+    },
+    {
+      "i": "I21",
+      "j": "I22",
+      "sign": 1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(9*x**4 + 35*x**3 + 60*x**2 + 43*x + 18)/(x**5 + 5*x**4 + 11*x**3 + 10*x**2 + 6*x)",
+      "residual": "(9*x**4 + 35*x**3 + 60*x**2 + 43*x + 18)/(x**5 + 5*x**4 + 11*x**3 + 10*x**2 + 6*x)"
+    },
+    {
+      "i": "I21",
+      "j": "I22",
+      "sign": -1,
+      "local_nonrational": 2,
+      "rational_combined": false,
+      "combined_zero": false,
+      "combined": "(-3*x**4 - 7*x**3 - 6*x**2 - 11*x - 6)/(x**5 + 5*x**4 + 11*x**3 + 10*x**2 + 6*x)",
+      "residual": "(-3*x**4 - 7*x**3 - 6*x**2 - 11*x - 6)/(x**5 + 5*x**4 + 11*x**3 + 10*x**2 + 6*x)"
+    }
+  ]
+}

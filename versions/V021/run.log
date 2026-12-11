@@ -1,0 +1,56 @@
+rep 0 completed 135
+rep 1 completed 270
+rep 2 completed 405
+{
+  "integrals": {
+    "direct": {
+      "sum_case_medians_ms": 442.099293,
+      "first_run_paths": {
+        "full": 22
+      },
+      "first_run_prime_tests": 0
+    },
+    "preflight": {
+      "sum_case_medians_ms": 576.210527,
+      "first_run_paths": {
+        "rational": 8,
+        "restart": 14
+      },
+      "first_run_prime_tests": 0
+    },
+    "reuse": {
+      "sum_case_medians_ms": 539.372281,
+      "first_run_paths": {
+        "rational": 8,
+        "reuse": 14
+      },
+      "first_run_prime_tests": 0
+    }
+  },
+  "galois": {
+    "direct": {
+      "sum_case_medians_ms": 224.300231,
+      "first_run_paths": {
+        "full": 23
+      },
+      "first_run_prime_tests": 0
+    },
+    "modular": {
+      "sum_case_medians_ms": 334.346425,
+      "first_run_paths": {
+        "diagnostic": 7,
+        "fallback": 16
+      },
+      "first_run_prime_tests": 194
+    },
+    "modular_discriminant": {
+      "sum_case_medians_ms": 333.193806,
+      "first_run_paths": {
+        "diagnostic": 7,
+        "fallback": 16
+      },
+      "first_run_prime_tests": 194
+    }
+  }
+}
+catalogue [193.861861, 192.291612, 265.492776]

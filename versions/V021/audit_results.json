@@ -1,0 +1,603 @@
+{
+  "counts": {
+    "independent_rational_status": 22,
+    "primitive_derivatives": 198,
+    "hermite_certificates": 132,
+    "group_catalogue_entries": 21,
+    "group_elements": 1793,
+    "radical_decisions": 207,
+    "published_group_label_matches": 165,
+    "discriminant_checks": 69,
+    "prime_checks": 1164,
+    "irreducible_modular_factors": 2124,
+    "candidate_updates": 966,
+    "inconclusive_certificates": 96,
+    "diagnostic_certificates": 42,
+    "full_catalogue_minimum_checks": 42
+  },
+  "derived_series_sizes": {
+    "5:C5": [
+      5,
+      1
+    ],
+    "5:D5": [
+      10,
+      5,
+      1
+    ],
+    "5:M20": [
+      20,
+      5,
+      1
+    ],
+    "5:A5": [
+      60,
+      60
+    ],
+    "5:S5": [
+      120,
+      60,
+      60
+    ],
+    "6:C6": [
+      6,
+      1
+    ],
+    "6:S3": [
+      6,
+      3,
+      1
+    ],
+    "6:D6": [
+      12,
+      3,
+      1
+    ],
+    "6:A4": [
+      12,
+      4,
+      1
+    ],
+    "6:G18": [
+      18,
+      3,
+      1
+    ],
+    "6:A4xC2": [
+      24,
+      4,
+      1
+    ],
+    "6:S4m": [
+      24,
+      12,
+      4,
+      1
+    ],
+    "6:S4p": [
+      24,
+      12,
+      4,
+      1
+    ],
+    "6:G36m": [
+      36,
+      9,
+      1
+    ],
+    "6:G36p": [
+      36,
+      9,
+      1
+    ],
+    "6:S4xC2": [
+      48,
+      12,
+      4,
+      1
+    ],
+    "6:PSL2F5": [
+      60,
+      60
+    ],
+    "6:G72": [
+      72,
+      18,
+      9,
+      1
+    ],
+    "6:PGL2F5": [
+      120,
+      60,
+      60
+    ],
+    "6:A6": [
+      360,
+      360
+    ],
+    "6:S6": [
+      720,
+      360,
+      360
+    ]
+  },
+  "minimal_observed_certificates": [
+    {
+      "id": "G6_11",
+      "method": "modular_discriminant",
+      "tested_primes": 2,
+      "minimum_types": [
+        [
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "G6_11",
+      "method": "modular",
+      "tested_primes": 2,
+      "minimum_types": [
+        [
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "G6_12",
+      "method": "modular",
+      "tested_primes": 2,
+      "minimum_types": [
+        [
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "G6_12",
+      "method": "modular_discriminant",
+      "tested_primes": 2,
+      "minimum_types": [
+        [
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "G6_15",
+      "method": "modular",
+      "tested_primes": 4,
+      "minimum_types": [
+        [
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "G6_15",
+      "method": "modular_discriminant",
+      "tested_primes": 4,
+      "minimum_types": [
+        [
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "V20_N",
+      "method": "modular",
+      "tested_primes": 1,
+      "minimum_types": [
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "V20_N",
+      "method": "modular_discriminant",
+      "tested_primes": 1,
+      "minimum_types": [
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "G5_05",
+      "method": "modular_discriminant",
+      "tested_primes": 1,
+      "minimum_types": [
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "G5_05",
+      "method": "modular",
+      "tested_primes": 1,
+      "minimum_types": [
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "G6_16",
+      "method": "modular",
+      "tested_primes": 4,
+      "minimum_types": [
+        [
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "G6_16",
+      "method": "modular_discriminant",
+      "tested_primes": 4,
+      "minimum_types": [
+        [
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "G5_04",
+      "method": "modular",
+      "tested_primes": 4,
+      "minimum_types": [
+        [
+          1,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "G5_04",
+      "method": "modular_discriminant",
+      "tested_primes": 4,
+      "minimum_types": [
+        [
+          1,
+          1,
+          3
+        ]
+      ]
+    }
+  ],
+  "full_catalogue_minima": [
+    {
+      "degree": 5,
+      "group": "C5",
+      "even_filter": null,
+      "minimal_types": null
+    },
+    {
+      "degree": 5,
+      "group": "C5",
+      "even_filter": true,
+      "minimal_types": null
+    },
+    {
+      "degree": 5,
+      "group": "D5",
+      "even_filter": null,
+      "minimal_types": null
+    },
+    {
+      "degree": 5,
+      "group": "D5",
+      "even_filter": true,
+      "minimal_types": null
+    },
+    {
+      "degree": 5,
+      "group": "M20",
+      "even_filter": null,
+      "minimal_types": null
+    },
+    {
+      "degree": 5,
+      "group": "M20",
+      "even_filter": false,
+      "minimal_types": null
+    },
+    {
+      "degree": 5,
+      "group": "A5",
+      "even_filter": null,
+      "minimal_types": [
+        [
+          1,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "degree": 5,
+      "group": "A5",
+      "even_filter": true,
+      "minimal_types": [
+        [
+          1,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "degree": 5,
+      "group": "S5",
+      "even_filter": null,
+      "minimal_types": [
+        [
+          1,
+          1,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "degree": 5,
+      "group": "S5",
+      "even_filter": false,
+      "minimal_types": [
+        [
+          1,
+          1,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "degree": 6,
+      "group": "C6",
+      "even_filter": null,
+      "minimal_types": null
+    },
+    {
+      "degree": 6,
+      "group": "C6",
+      "even_filter": false,
+      "minimal_types": null
+    },
+    {
+      "degree": 6,
+      "group": "S3",
+      "even_filter": null,
+      "minimal_types": null
+    },
+    {
+      "degree": 6,
+      "group": "S3",
+      "even_filter": false,
+      "minimal_types": null
+    },
+    {
+      "degree": 6,
+      "group": "D6",
+      "even_filter": null,
+      "minimal_types": null
+    },
+    {
+      "degree": 6,
+      "group": "D6",
+      "even_filter": false,
+      "minimal_types": null
+    },
+    {
+      "degree": 6,
+      "group": "A4",
+      "even_filter": null,
+      "minimal_types": null
+    },
+    {
+      "degree": 6,
+      "group": "A4",
+      "even_filter": true,
+      "minimal_types": null
+    },
+    {
+      "degree": 6,
+      "group": "G18",
+      "even_filter": null,
+      "minimal_types": null
+    },
+    {
+      "degree": 6,
+      "group": "G18",
+      "even_filter": false,
+      "minimal_types": null
+    },
+    {
+      "degree": 6,
+      "group": "A4xC2",
+      "even_filter": null,
+      "minimal_types": null
+    },
+    {
+      "degree": 6,
+      "group": "A4xC2",
+      "even_filter": false,
+      "minimal_types": null
+    },
+    {
+      "degree": 6,
+      "group": "S4m",
+      "even_filter": null,
+      "minimal_types": null
+    },
+    {
+      "degree": 6,
+      "group": "S4m",
+      "even_filter": false,
+      "minimal_types": null
+    },
+    {
+      "degree": 6,
+      "group": "S4p",
+      "even_filter": null,
+      "minimal_types": null
+    },
+    {
+      "degree": 6,
+      "group": "S4p",
+      "even_filter": true,
+      "minimal_types": null
+    },
+    {
+      "degree": 6,
+      "group": "G36m",
+      "even_filter": null,
+      "minimal_types": null
+    },
+    {
+      "degree": 6,
+      "group": "G36m",
+      "even_filter": false,
+      "minimal_types": null
+    },
+    {
+      "degree": 6,
+      "group": "G36p",
+      "even_filter": null,
+      "minimal_types": null
+    },
+    {
+      "degree": 6,
+      "group": "G36p",
+      "even_filter": true,
+      "minimal_types": null
+    },
+    {
+      "degree": 6,
+      "group": "S4xC2",
+      "even_filter": null,
+      "minimal_types": null
+    },
+    {
+      "degree": 6,
+      "group": "S4xC2",
+      "even_filter": false,
+      "minimal_types": null
+    },
+    {
+      "degree": 6,
+      "group": "PSL2F5",
+      "even_filter": null,
+      "minimal_types": [
+        [
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "degree": 6,
+      "group": "PSL2F5",
+      "even_filter": true,
+      "minimal_types": [
+        [
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "degree": 6,
+      "group": "G72",
+      "even_filter": null,
+      "minimal_types": null
+    },
+    {
+      "degree": 6,
+      "group": "G72",
+      "even_filter": false,
+      "minimal_types": null
+    },
+    {
+      "degree": 6,
+      "group": "PGL2F5",
+      "even_filter": null,
+      "minimal_types": [
+        [
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "degree": 6,
+      "group": "PGL2F5",
+      "even_filter": false,
+      "minimal_types": [
+        [
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "degree": 6,
+      "group": "A6",
+      "even_filter": null,
+      "minimal_types": [
+        [
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "degree": 6,
+      "group": "A6",
+      "even_filter": true,
+      "minimal_types": [
+        [
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "degree": 6,
+      "group": "S6",
+      "even_filter": null,
+      "minimal_types": [
+        [
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "degree": 6,
+      "group": "S6",
+      "even_filter": false,
+      "minimal_types": [
+        [
+          1,
+          5
+        ]
+      ]
+    }
+  ],
+  "seconds": 3.133555303000321
+}
