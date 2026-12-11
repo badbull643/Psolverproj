@@ -1,0 +1,1 @@
+Transfer set: IMO 2019 Day 1, all three problems, selected before opening official paper. Familiarity/pretraining uncontrolled; search snippets may contain hints; not a blind trial. Record attempts before targeted solution lookup.

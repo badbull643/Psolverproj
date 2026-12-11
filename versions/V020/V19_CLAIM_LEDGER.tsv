@@ -1,0 +1,8 @@
+id	status	claim	limits
+V19-R1	proved-standard-synthesis	A finite linear feature dictionary admits <=N+1 witness constraints certifying inconsistency; rank-increasing guided verification terminates	Exact verification oracle required, not cost bound
+V19-R2	proved-standard-synthesis	All source-vanishing equalities exclude b iff Phi(b) outside source span; conjunction or real sum-of-squares compresses; fixed labels can be unnecessarily stronger	Fixed features, real sum-of-squares; explicit algebraic examples
+V19-R3	proved-standard	Disjoint integer cosets admit distinguishing finite cyclic character; full-rank cosets obstruct ordinary polynomial equalities	Integer subgroups, supplied representation; standard quotient/HNF construction
+V19-E1	audited-diagnostic	16/20 disjoint proved by both fixed-label methods; 6 exact language negatives; guided slower on all case medians	22 constructed cases, explicit parametrizations, no general speed benefit
+V19-E2	audited-exploratory	18/20 disjoint proved by weaker equality conjunction, 2 other lower degrees, 4 exact cap obstructions	Same cases, after primary, single timing, sign test incomplete generally
+V19-E3	audited-diagnostic	HNF 10 disjoint +4 overlap, bounded character search 8 disjoint +6 unknown	14 constructed integer cosets, supplied quotient language, unequal coverage
+V19-open	open	Automatic language selection, unfamiliar mathematics, general reasoning amplification, inherited conjectures	No Qwen or independent grading; N176 original missing
