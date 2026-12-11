@@ -1,0 +1,8 @@
+ID	Claim	Status	Scope
+R9	Real Qwen stable-cache run completed 15/15; summary and recorded decisions replay	Verified from logs	Not independently rerun GPU inference
+R10	Guided C,D,E solve 3/3 each; A,B 0/3 each	Observed	Three fixed sparse parity tasks; 48-query cap
+R11	247 exclusions sound; all 9 successful answers valid	Independently enumerated	Fixed coefficient grammar
+R12	Dead query proportions fall from B 139/144 to C 54/96, D 27/69, E 21/63	Observed post hoc	No claim about latent neural states
+R13	167/228 guided queries forced; 83 override raw argmax	Observed post hoc	Binary digit selection
+R14	Uniform model-free guided search solves all in 51 queries	Rerun offline	No evidence model contribution exceeds symbolic solver
+R15	General reasoning amplification and superior hybrid efficiency	Open	Need fresh composition tasks and resource-matched controls

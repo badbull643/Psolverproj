@@ -1,0 +1,83 @@
+{
+  "tests": {
+    "station_certificates": 800,
+    "pointwise_checks": 22600,
+    "witness_checks": 12662,
+    "corrupt_certificates_rejected": 400,
+    "random_complete_plans": 300,
+    "corrupt_proofs_rejected": 378,
+    "trace_replay": 27,
+    "mock_adapter": "passed"
+  },
+  "proof_state_graph": [
+    {
+      "task": "J1",
+      "states": 528,
+      "terminal_states": 88,
+      "dominance_checks": 2356,
+      "minimum_actions": 5,
+      "example_plan": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "task": "J2",
+      "states": 540,
+      "terminal_states": 8,
+      "dominance_checks": 2820,
+      "minimum_actions": 5,
+      "example_plan": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "task": "J3",
+      "states": 1232,
+      "terminal_states": 174,
+      "dominance_checks": 5322,
+      "minimum_actions": 5,
+      "example_plan": [
+        1,
+        3,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "task": "J4",
+      "states": 916,
+      "terminal_states": 8,
+      "dominance_checks": 4738,
+      "minimum_actions": 6,
+      "example_plan": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        6
+      ]
+    },
+    {
+      "task": "J5",
+      "states": 777,
+      "terminal_states": 269,
+      "dominance_checks": 2314,
+      "minimum_actions": 3,
+      "example_plan": [
+        0,
+        1,
+        6
+      ]
+    }
+  ]
+}

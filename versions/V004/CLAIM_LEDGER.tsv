@@ -1,0 +1,8 @@
+ID	Claim	Status	Scope
+R16	Local exact additive/XOR facts and equality propagation preserve feasible triples; empty domain or checked witness is decisive	Proof and implementation tests	Finite three-station chains; positive increments, 5-bit XOR
+R17	Dominance masks eliminate redundant actions, and all unbounded eligible plans terminate with a decisive answer	Proof and exhaustive state tests	Fixed finite proof language; no claim about natural-language continuations
+R18	Mixed Boolean/integer proof requires composition; shortest J3 plan uses one coarse parity, two exact residue facts and two link operations	Verified offline	Authored synthetic task; not a model trace
+R19	800 local certificate checks, 22600 pointwise checks, 12662 witnesses, 300 random complete plans, 3993 canonical states and 17550 dominance checks	Executed offline	Finite synthetic tests, not formal certification
+R20	Toy biased A/B/C/D success 1/1/74/76 of 100 each; neutral 9/9/80/80	Observed simulation	Toy does not understand receipt text
+R21	Matched stochastic and greedy model-free planners each solve 4/5; direct solver solves 5/5	Observed offline	Eight action budget for planners; direct solver stronger
+R22	V4 actual Qwen integration and benefit beyond symbolic solvers	Open	Local run pending; native adapter mock-tested only
