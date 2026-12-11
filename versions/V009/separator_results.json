@@ -1,0 +1,879 @@
+[
+  {
+    "id": "independent-4x5",
+    "status": "no-separator",
+    "boundary": null,
+    "groups": null,
+    "count": null,
+    "subcounts": [],
+    "work": {
+      "cap": 200000,
+      "graph_edge_insertions": 31,
+      "candidates": 1351,
+      "graph_vertex_visits": 23200,
+      "graph_neighbor_scans": 71920
+    },
+    "discovery_ms": 9.461718000011388,
+    "ms": 9.465312999964226
+  },
+  {
+    "id": "independent-6x6",
+    "status": "search-cap",
+    "boundary": null,
+    "groups": null,
+    "count": null,
+    "subcounts": [],
+    "work": {
+      "cap": 200000,
+      "graph_edge_insertions": 60,
+      "candidates": 4000,
+      "graph_vertex_visits": 132705,
+      "graph_neighbor_scans": 443937
+    },
+    "discovery_ms": 49.72232299996904,
+    "ms": 49.72780100001728
+  },
+  {
+    "id": "colour-4x4",
+    "status": "no-separator",
+    "boundary": null,
+    "groups": null,
+    "count": null,
+    "subcounts": [],
+    "work": {
+      "cap": 200000,
+      "graph_edge_insertions": 24,
+      "candidates": 697,
+      "graph_vertex_visits": 9216,
+      "graph_neighbor_scans": 27648
+    },
+    "discovery_ms": 4.530746999989788,
+    "ms": 4.533641000080024
+  },
+  {
+    "id": "colour-5x5",
+    "status": "no-separator",
+    "boundary": null,
+    "groups": null,
+    "count": null,
+    "subcounts": [],
+    "work": {
+      "cap": 200000,
+      "graph_edge_insertions": 40,
+      "candidates": 2626,
+      "graph_vertex_visits": 58125,
+      "graph_neighbor_scans": 186000
+    },
+    "discovery_ms": 23.468113000035373,
+    "ms": 23.472229000049083
+  },
+  {
+    "id": "domino-4x4",
+    "status": "no-separator",
+    "boundary": null,
+    "groups": null,
+    "count": null,
+    "subcounts": [],
+    "work": {
+      "cap": 200000,
+      "graph_edge_insertions": 52,
+      "candidates": 2325,
+      "graph_vertex_visits": 49152,
+      "graph_neighbor_scans": 212992
+    },
+    "discovery_ms": 20.68405799991524,
+    "ms": 20.68830399991839
+  },
+  {
+    "id": "domino-4x6",
+    "status": "search-cap",
+    "boundary": null,
+    "groups": null,
+    "count": null,
+    "subcounts": [],
+    "work": {
+      "cap": 200000,
+      "graph_edge_insertions": 88,
+      "candidates": 4000,
+      "graph_vertex_visits": 140782,
+      "graph_neighbor_scans": 652475
+    },
+    "discovery_ms": 55.72411099990404,
+    "ms": 55.73053999989952
+  },
+  {
+    "id": "domino-6x6",
+    "status": "search-cap",
+    "boundary": null,
+    "groups": null,
+    "count": null,
+    "subcounts": [],
+    "work": {
+      "cap": 200000,
+      "graph_edge_insertions": 148,
+      "candidates": 4000,
+      "graph_vertex_visits": 229893,
+      "graph_neighbor_scans": 1137234
+    },
+    "discovery_ms": 95.67396399995687,
+    "ms": 95.67960200001835
+  },
+  {
+    "id": "partition-16",
+    "status": "no-separator",
+    "boundary": null,
+    "groups": null,
+    "count": null,
+    "subcounts": [],
+    "work": {
+      "cap": 200000,
+      "graph_edge_insertions": 120
+    },
+    "discovery_ms": 0.022994999994807586,
+    "ms": 0.02360600001338753
+  },
+  {
+    "id": "partition-24",
+    "status": "no-separator",
+    "boundary": null,
+    "groups": null,
+    "count": null,
+    "subcounts": [],
+    "work": {
+      "cap": 200000,
+      "graph_edge_insertions": 276
+    },
+    "discovery_ms": 0.08972399996309832,
+    "ms": 0.09042500005307375
+  },
+  {
+    "id": "partition-36",
+    "status": "no-separator",
+    "boundary": null,
+    "groups": null,
+    "count": null,
+    "subcounts": [],
+    "work": {
+      "cap": 200000,
+      "graph_edge_insertions": 630
+    },
+    "discovery_ms": 0.07059500001105334,
+    "ms": 0.07115599998996913
+  },
+  {
+    "id": "random-91200",
+    "status": "exact",
+    "boundary": [
+      0,
+      12,
+      14
+    ],
+    "groups": [
+      [
+        1,
+        6,
+        7,
+        8,
+        9,
+        11,
+        13,
+        15,
+        17
+      ],
+      [
+        2,
+        3,
+        4,
+        5,
+        10,
+        16
+      ]
+    ],
+    "count": 768,
+    "subcounts": [
+      {
+        "assignment": [
+          0,
+          0,
+          0
+        ],
+        "local_counts": [
+          0,
+          4
+        ],
+        "product": 0
+      },
+      {
+        "assignment": [
+          0,
+          0,
+          1
+        ],
+        "local_counts": [
+          32,
+          4
+        ],
+        "product": 128
+      },
+      {
+        "assignment": [
+          0,
+          1,
+          0
+        ],
+        "local_counts": [
+          32,
+          4
+        ],
+        "product": 128
+      },
+      {
+        "assignment": [
+          0,
+          1,
+          1
+        ],
+        "local_counts": [
+          32,
+          4
+        ],
+        "product": 128
+      },
+      {
+        "assignment": [
+          1,
+          0,
+          0
+        ],
+        "local_counts": [
+          32,
+          4
+        ],
+        "product": 128
+      },
+      {
+        "assignment": [
+          1,
+          0,
+          1
+        ],
+        "local_counts": [
+          32,
+          4
+        ],
+        "product": 128
+      },
+      {
+        "assignment": [
+          1,
+          1,
+          0
+        ],
+        "local_counts": [
+          32,
+          4
+        ],
+        "product": 128
+      },
+      {
+        "assignment": [
+          1,
+          1,
+          1
+        ],
+        "local_counts": [
+          0,
+          4
+        ],
+        "product": 0
+      }
+    ],
+    "work": {
+      "cap": 200000,
+      "graph_edge_insertions": 75,
+      "candidates": 295,
+      "graph_vertex_visits": 4617,
+      "graph_neighbor_scans": 32208,
+      "boundary_assignments": 8,
+      "conditioned_factors": 40,
+      "cache_key_bytes": 3984,
+      "order_checks": 708,
+      "encoding_items": 300,
+      "memo_misses": 210,
+      "branches": 408,
+      "state_slots": 1056,
+      "factor_updates": 660,
+      "cache_hits": 8
+    },
+    "discovery_ms": 1.773661000015636,
+    "ms": 3.414854999959971
+  },
+  {
+    "id": "random-91201",
+    "status": "exact",
+    "boundary": [
+      1,
+      3,
+      8
+    ],
+    "groups": [
+      [
+        0,
+        2,
+        4,
+        6,
+        7,
+        9,
+        12,
+        15,
+        16
+      ],
+      [
+        5,
+        10,
+        11,
+        13,
+        14,
+        17
+      ]
+    ],
+    "count": 1536,
+    "subcounts": [
+      {
+        "assignment": [
+          0,
+          0,
+          0
+        ],
+        "local_counts": [
+          24,
+          8
+        ],
+        "product": 192
+      },
+      {
+        "assignment": [
+          0,
+          0,
+          1
+        ],
+        "local_counts": [
+          24,
+          8
+        ],
+        "product": 192
+      },
+      {
+        "assignment": [
+          0,
+          1,
+          0
+        ],
+        "local_counts": [
+          24,
+          8
+        ],
+        "product": 192
+      },
+      {
+        "assignment": [
+          0,
+          1,
+          1
+        ],
+        "local_counts": [
+          24,
+          8
+        ],
+        "product": 192
+      },
+      {
+        "assignment": [
+          1,
+          0,
+          0
+        ],
+        "local_counts": [
+          24,
+          8
+        ],
+        "product": 192
+      },
+      {
+        "assignment": [
+          1,
+          0,
+          1
+        ],
+        "local_counts": [
+          24,
+          8
+        ],
+        "product": 192
+      },
+      {
+        "assignment": [
+          1,
+          1,
+          0
+        ],
+        "local_counts": [
+          24,
+          8
+        ],
+        "product": 192
+      },
+      {
+        "assignment": [
+          1,
+          1,
+          1
+        ],
+        "local_counts": [
+          24,
+          8
+        ],
+        "product": 192
+      }
+    ],
+    "work": {
+      "cap": 200000,
+      "graph_edge_insertions": 75,
+      "candidates": 328,
+      "graph_vertex_visits": 5112,
+      "graph_neighbor_scans": 35982,
+      "boundary_assignments": 8,
+      "conditioned_factors": 40,
+      "cache_key_bytes": 3988,
+      "order_checks": 1062,
+      "encoding_items": 450,
+      "memo_misses": 276,
+      "branches": 528,
+      "state_slots": 1296,
+      "factor_updates": 832,
+      "cache_hits": 4
+    },
+    "discovery_ms": 1.9689920000018901,
+    "ms": 3.935049999995499
+  },
+  {
+    "id": "random-91202",
+    "status": "exact",
+    "boundary": [
+      3,
+      5,
+      13
+    ],
+    "groups": [
+      [
+        0,
+        1,
+        4,
+        10,
+        14,
+        17
+      ],
+      [
+        2,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        15,
+        16
+      ]
+    ],
+    "count": 768,
+    "subcounts": [
+      {
+        "assignment": [
+          0,
+          0,
+          0
+        ],
+        "local_counts": [
+          0,
+          16
+        ],
+        "product": 0
+      },
+      {
+        "assignment": [
+          0,
+          0,
+          1
+        ],
+        "local_counts": [
+          0,
+          16
+        ],
+        "product": 0
+      },
+      {
+        "assignment": [
+          0,
+          1,
+          0
+        ],
+        "local_counts": [
+          0,
+          16
+        ],
+        "product": 0
+      },
+      {
+        "assignment": [
+          0,
+          1,
+          1
+        ],
+        "local_counts": [
+          0,
+          16
+        ],
+        "product": 0
+      },
+      {
+        "assignment": [
+          1,
+          0,
+          0
+        ],
+        "local_counts": [
+          0,
+          16
+        ],
+        "product": 0
+      },
+      {
+        "assignment": [
+          1,
+          0,
+          1
+        ],
+        "local_counts": [
+          24,
+          16
+        ],
+        "product": 384
+      },
+      {
+        "assignment": [
+          1,
+          1,
+          0
+        ],
+        "local_counts": [
+          0,
+          16
+        ],
+        "product": 0
+      },
+      {
+        "assignment": [
+          1,
+          1,
+          1
+        ],
+        "local_counts": [
+          24,
+          16
+        ],
+        "product": 384
+      }
+    ],
+    "work": {
+      "cap": 200000,
+      "graph_edge_insertions": 75,
+      "candidates": 554,
+      "graph_vertex_visits": 8502,
+      "graph_neighbor_scans": 59241,
+      "boundary_assignments": 8,
+      "conditioned_factors": 40,
+      "cache_key_bytes": 3987,
+      "order_checks": 1197,
+      "encoding_items": 498,
+      "memo_misses": 250,
+      "branches": 482,
+      "state_slots": 1314,
+      "factor_updates": 745,
+      "cache_hits": 3
+    },
+    "discovery_ms": 3.4351049999941097,
+    "ms": 5.321253000033721
+  },
+  {
+    "id": "random-91203",
+    "status": "exact",
+    "boundary": [
+      0,
+      10,
+      14
+    ],
+    "groups": [
+      [
+        1,
+        2,
+        6,
+        8,
+        9,
+        13,
+        15,
+        16,
+        17
+      ],
+      [
+        3,
+        4,
+        5,
+        7,
+        11,
+        12
+      ]
+    ],
+    "count": 1680,
+    "subcounts": [
+      {
+        "assignment": [
+          0,
+          0,
+          0
+        ],
+        "local_counts": [
+          24,
+          21
+        ],
+        "product": 504
+      },
+      {
+        "assignment": [
+          0,
+          0,
+          1
+        ],
+        "local_counts": [
+          24,
+          0
+        ],
+        "product": 0
+      },
+      {
+        "assignment": [
+          0,
+          1,
+          0
+        ],
+        "local_counts": [
+          16,
+          21
+        ],
+        "product": 336
+      },
+      {
+        "assignment": [
+          0,
+          1,
+          1
+        ],
+        "local_counts": [
+          24,
+          0
+        ],
+        "product": 0
+      },
+      {
+        "assignment": [
+          1,
+          0,
+          0
+        ],
+        "local_counts": [
+          16,
+          0
+        ],
+        "product": 0
+      },
+      {
+        "assignment": [
+          1,
+          0,
+          1
+        ],
+        "local_counts": [
+          24,
+          21
+        ],
+        "product": 504
+      },
+      {
+        "assignment": [
+          1,
+          1,
+          0
+        ],
+        "local_counts": [
+          24,
+          0
+        ],
+        "product": 0
+      },
+      {
+        "assignment": [
+          1,
+          1,
+          1
+        ],
+        "local_counts": [
+          16,
+          21
+        ],
+        "product": 336
+      }
+    ],
+    "work": {
+      "cap": 200000,
+      "graph_edge_insertions": 75,
+      "candidates": 284,
+      "graph_vertex_visits": 4452,
+      "graph_neighbor_scans": 31074,
+      "boundary_assignments": 8,
+      "conditioned_factors": 40,
+      "cache_key_bytes": 3987,
+      "order_checks": 1104,
+      "encoding_items": 477,
+      "memo_misses": 306,
+      "branches": 594,
+      "state_slots": 1572,
+      "factor_updates": 924,
+      "cache_hits": 3
+    },
+    "discovery_ms": 1.8761039999617424,
+    "ms": 4.142638999951487
+  },
+  {
+    "id": "random-91204",
+    "status": "no-separator",
+    "boundary": null,
+    "groups": null,
+    "count": null,
+    "subcounts": [],
+    "work": {
+      "cap": 200000,
+      "graph_edge_insertions": 459
+    },
+    "discovery_ms": 0.06207300009464234,
+    "ms": 0.06286400002863957
+  },
+  {
+    "id": "random-91205",
+    "status": "no-separator",
+    "boundary": null,
+    "groups": null,
+    "count": null,
+    "subcounts": [],
+    "work": {
+      "cap": 200000,
+      "graph_edge_insertions": 459
+    },
+    "discovery_ms": 0.04616900002929469,
+    "ms": 0.04670999999234482
+  },
+  {
+    "id": "random-91206",
+    "status": "no-separator",
+    "boundary": null,
+    "groups": null,
+    "count": null,
+    "subcounts": [],
+    "work": {
+      "cap": 200000,
+      "graph_edge_insertions": 459
+    },
+    "discovery_ms": 0.04507699998157477,
+    "ms": 0.04554700001335732
+  },
+  {
+    "id": "random-91207",
+    "status": "no-separator",
+    "boundary": null,
+    "groups": null,
+    "count": null,
+    "subcounts": [],
+    "work": {
+      "cap": 200000,
+      "graph_edge_insertions": 459
+    },
+    "discovery_ms": 0.07589300003019162,
+    "ms": 0.07637400005933159
+  },
+  {
+    "id": "random-91208",
+    "status": "no-separator",
+    "boundary": null,
+    "groups": null,
+    "count": null,
+    "subcounts": [],
+    "work": {
+      "cap": 200000,
+      "graph_edge_insertions": 168,
+      "candidates": 988,
+      "graph_vertex_visits": 15012,
+      "graph_neighbor_scans": 190152
+    },
+    "discovery_ms": 5.778262999911021,
+    "ms": 5.780155999900671
+  },
+  {
+    "id": "random-91209",
+    "status": "no-separator",
+    "boundary": null,
+    "groups": null,
+    "count": null,
+    "subcounts": [],
+    "work": {
+      "cap": 200000,
+      "graph_edge_insertions": 168,
+      "candidates": 988,
+      "graph_vertex_visits": 15012,
+      "graph_neighbor_scans": 171804
+    },
+    "discovery_ms": 5.524845999957506,
+    "ms": 5.526689000021179
+  },
+  {
+    "id": "random-91210",
+    "status": "no-separator",
+    "boundary": null,
+    "groups": null,
+    "count": null,
+    "subcounts": [],
+    "work": {
+      "cap": 200000,
+      "graph_edge_insertions": 168,
+      "candidates": 988,
+      "graph_vertex_visits": 15012,
+      "graph_neighbor_scans": 175140
+    },
+    "discovery_ms": 6.072392000078253,
+    "ms": 6.0742040000150155
+  },
+  {
+    "id": "random-91211",
+    "status": "no-separator",
+    "boundary": null,
+    "groups": null,
+    "count": null,
+    "subcounts": [],
+    "work": {
+      "cap": 200000,
+      "graph_edge_insertions": 168,
+      "candidates": 988,
+      "graph_vertex_visits": 15012,
+      "graph_neighbor_scans": 176808
+    },
+    "discovery_ms": 5.249616000014612,
+    "ms": 5.251099000020076
+  }
+]

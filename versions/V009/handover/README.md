@@ -1,0 +1,2 @@
+# Complete available continuation bundle after V9
+Read CONTINUE_FROM_V9.md, unchanged RESEARCH_STRATEGY_GUIDE.md, and V9_RESEARCH_REPORT.md. Extract the V9 checkpoint for reproducible experiments. Previous V8 continuation bundle and standalone checkpoint retained byte-for-byte (filenames normalised only), including all historical archives and raw early runs supplied. The separate original N176 complete savepoint was not supplied to V9 and must be retained separately. No new model inference. Verify root SHA256SUMS.txt then individual checkpoint manifests.
