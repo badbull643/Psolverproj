@@ -1,0 +1,10 @@
+{
+  "status": "exploratory extension selected after primary run; frozen before execution",
+  "holes": [2,3,4,5,6],
+  "all_left_sizes": true,
+  "all_right_sizes_with_positive_excess": true,
+  "algorithm": "minimum cover of k-subsets by contained t-subsets (t=n-r+1), exact memoized uncovered-set recursion",
+  "state_cap_per_case": 100000,
+  "audit": "independent brute enumeration of candidate subfamilies of increasing size on n<=5, exhaustive witness checking all A,B for n<=6; exact optimality checked for n=6 by independent increasing-size search with uncovered-count lower bound",
+  "controls": "unique answer versus nonunique witness, pairwise compatible triples without common witness, maximal slack and minimal slack endpoints"
+}

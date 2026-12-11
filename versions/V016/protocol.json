@@ -1,0 +1,73 @@
+{
+  "version": "V16",
+  "seed": 16016,
+  "mask_proof": {
+    "extensional_holes": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "symbolic_profile_holes": [
+      2,
+      3,
+      4,
+      5,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "cap_assignments_per_proof": 20000000
+  },
+  "collision": {
+    "exhaustive_n": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "sample_n": [
+      16,
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024
+    ],
+    "samples_per_n": 200,
+    "k_rule": "all k from 1 to n for exhaustive; floor((n+1)/2) for samples",
+    "one_way": "fixed-length, Bob outputs common hole, exact",
+    "interactive": "counts of left half from Alice plus Bob's one-bit choice; both know output",
+    "compare": "send full Alice mask; direct intersection after centralizing; theoretical optimal one-way set-index length (no rank encoding timed)"
+  },
+  "weighted": {
+    "sizes": [
+      4,
+      16,
+      64,
+      256
+    ],
+    "samples_per_size": 200,
+    "capacity_max": 5,
+    "load_max": 8,
+    "control": "random vectors, reject unless total exceeds capacity; explicit no-overload control; common counts known bound"
+  },
+  "transport": {
+    "seed_cases": 150,
+    "n": 5,
+    "domain": 2,
+    "original_width": 3,
+    "extended_bags": "all subsets of 5 originals and 4 deterministic auxiliary functions whose declared original support union has size at most the original width; auxiliaries have 0 to width input variables",
+    "families": "75 projections of random nonempty global relations at width 3; 75 incompatible equality-chain endpoint systems with width-2 local obstructions"
+  },
+  "limitations": "chosen diagnostics, not holdout; no automatic recoding discovery; wall times single runs; proof checking cost not proof search; no model inference"
+}
