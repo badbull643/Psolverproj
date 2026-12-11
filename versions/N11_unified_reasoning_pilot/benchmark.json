@@ -1,0 +1,5281 @@
+[
+  {
+    "id": "coins-0000",
+    "family": "coins",
+    "input": [
+      [
+        1,
+        2,
+        5
+      ],
+      11
+    ],
+    "expected": true,
+    "group": "public_decision_projection",
+    "source": "https://leetcode.com/problems/coin-change/"
+  },
+  {
+    "id": "coins-0001",
+    "family": "coins",
+    "input": [
+      [
+        2
+      ],
+      3
+    ],
+    "expected": false,
+    "group": "public_decision_projection",
+    "source": "https://leetcode.com/problems/coin-change/"
+  },
+  {
+    "id": "coins-0002",
+    "family": "coins",
+    "input": [
+      [
+        1
+      ],
+      0
+    ],
+    "expected": true,
+    "group": "public_decision_projection",
+    "source": "https://leetcode.com/problems/coin-change/"
+  },
+  {
+    "id": "bits-0003",
+    "family": "bits",
+    "input": [
+      "1010",
+      "0110"
+    ],
+    "expected": true,
+    "group": "public",
+    "source": "https://leetcode.com/problems/apply-bitwise-operations-to-make-strings-equal/"
+  },
+  {
+    "id": "bits-0004",
+    "family": "bits",
+    "input": [
+      "11",
+      "00"
+    ],
+    "expected": false,
+    "group": "public",
+    "source": "https://leetcode.com/problems/apply-bitwise-operations-to-make-strings-equal/"
+  },
+  {
+    "id": "pieces-0005",
+    "family": "pieces",
+    "input": [
+      "_L__R__R_",
+      "L______RR"
+    ],
+    "expected": true,
+    "group": "public",
+    "source": "https://leetcode.com/problems/move-pieces-to-obtain-a-string/"
+  },
+  {
+    "id": "pieces-0006",
+    "family": "pieces",
+    "input": [
+      "R_L_",
+      "__LR"
+    ],
+    "expected": false,
+    "group": "public",
+    "source": "https://leetcode.com/problems/move-pieces-to-obtain-a-string/"
+  },
+  {
+    "id": "pieces-0007",
+    "family": "pieces",
+    "input": [
+      "_R",
+      "R_"
+    ],
+    "expected": false,
+    "group": "public",
+    "source": "https://leetcode.com/problems/move-pieces-to-obtain-a-string/"
+  },
+  {
+    "id": "counting-0008",
+    "family": "counting",
+    "input": [
+      2
+    ],
+    "expected": null,
+    "group": "public_unsupported",
+    "source": "https://leetcode.com/problems/climbing-stairs/"
+  },
+  {
+    "id": "counting-0009",
+    "family": "counting",
+    "input": [
+      3
+    ],
+    "expected": null,
+    "group": "public_unsupported",
+    "source": "https://leetcode.com/problems/climbing-stairs/"
+  },
+  {
+    "id": "bits-0010",
+    "family": "bits",
+    "input": [
+      "00",
+      "00"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0011",
+    "family": "bits",
+    "input": [
+      "00",
+      "01"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0012",
+    "family": "bits",
+    "input": [
+      "00",
+      "10"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0013",
+    "family": "bits",
+    "input": [
+      "00",
+      "11"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0014",
+    "family": "bits",
+    "input": [
+      "01",
+      "00"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0015",
+    "family": "bits",
+    "input": [
+      "01",
+      "01"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0016",
+    "family": "bits",
+    "input": [
+      "01",
+      "10"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0017",
+    "family": "bits",
+    "input": [
+      "01",
+      "11"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0018",
+    "family": "bits",
+    "input": [
+      "10",
+      "00"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0019",
+    "family": "bits",
+    "input": [
+      "10",
+      "01"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0020",
+    "family": "bits",
+    "input": [
+      "10",
+      "10"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0021",
+    "family": "bits",
+    "input": [
+      "10",
+      "11"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0022",
+    "family": "bits",
+    "input": [
+      "11",
+      "00"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0023",
+    "family": "bits",
+    "input": [
+      "11",
+      "01"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0024",
+    "family": "bits",
+    "input": [
+      "11",
+      "10"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0025",
+    "family": "bits",
+    "input": [
+      "11",
+      "11"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0026",
+    "family": "bits",
+    "input": [
+      "000",
+      "000"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0027",
+    "family": "bits",
+    "input": [
+      "000",
+      "001"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0028",
+    "family": "bits",
+    "input": [
+      "000",
+      "010"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0029",
+    "family": "bits",
+    "input": [
+      "000",
+      "011"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0030",
+    "family": "bits",
+    "input": [
+      "000",
+      "100"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0031",
+    "family": "bits",
+    "input": [
+      "000",
+      "101"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0032",
+    "family": "bits",
+    "input": [
+      "000",
+      "110"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0033",
+    "family": "bits",
+    "input": [
+      "000",
+      "111"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0034",
+    "family": "bits",
+    "input": [
+      "001",
+      "000"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0035",
+    "family": "bits",
+    "input": [
+      "001",
+      "001"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0036",
+    "family": "bits",
+    "input": [
+      "001",
+      "010"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0037",
+    "family": "bits",
+    "input": [
+      "001",
+      "011"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0038",
+    "family": "bits",
+    "input": [
+      "001",
+      "100"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0039",
+    "family": "bits",
+    "input": [
+      "001",
+      "101"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0040",
+    "family": "bits",
+    "input": [
+      "001",
+      "110"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0041",
+    "family": "bits",
+    "input": [
+      "001",
+      "111"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0042",
+    "family": "bits",
+    "input": [
+      "010",
+      "000"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0043",
+    "family": "bits",
+    "input": [
+      "010",
+      "001"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0044",
+    "family": "bits",
+    "input": [
+      "010",
+      "010"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0045",
+    "family": "bits",
+    "input": [
+      "010",
+      "011"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0046",
+    "family": "bits",
+    "input": [
+      "010",
+      "100"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0047",
+    "family": "bits",
+    "input": [
+      "010",
+      "101"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0048",
+    "family": "bits",
+    "input": [
+      "010",
+      "110"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0049",
+    "family": "bits",
+    "input": [
+      "010",
+      "111"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0050",
+    "family": "bits",
+    "input": [
+      "011",
+      "000"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0051",
+    "family": "bits",
+    "input": [
+      "011",
+      "001"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0052",
+    "family": "bits",
+    "input": [
+      "011",
+      "010"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0053",
+    "family": "bits",
+    "input": [
+      "011",
+      "011"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0054",
+    "family": "bits",
+    "input": [
+      "011",
+      "100"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0055",
+    "family": "bits",
+    "input": [
+      "011",
+      "101"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0056",
+    "family": "bits",
+    "input": [
+      "011",
+      "110"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0057",
+    "family": "bits",
+    "input": [
+      "011",
+      "111"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0058",
+    "family": "bits",
+    "input": [
+      "100",
+      "000"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0059",
+    "family": "bits",
+    "input": [
+      "100",
+      "001"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0060",
+    "family": "bits",
+    "input": [
+      "100",
+      "010"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0061",
+    "family": "bits",
+    "input": [
+      "100",
+      "011"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0062",
+    "family": "bits",
+    "input": [
+      "100",
+      "100"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0063",
+    "family": "bits",
+    "input": [
+      "100",
+      "101"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0064",
+    "family": "bits",
+    "input": [
+      "100",
+      "110"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0065",
+    "family": "bits",
+    "input": [
+      "100",
+      "111"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0066",
+    "family": "bits",
+    "input": [
+      "101",
+      "000"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0067",
+    "family": "bits",
+    "input": [
+      "101",
+      "001"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0068",
+    "family": "bits",
+    "input": [
+      "101",
+      "010"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0069",
+    "family": "bits",
+    "input": [
+      "101",
+      "011"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0070",
+    "family": "bits",
+    "input": [
+      "101",
+      "100"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0071",
+    "family": "bits",
+    "input": [
+      "101",
+      "101"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0072",
+    "family": "bits",
+    "input": [
+      "101",
+      "110"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0073",
+    "family": "bits",
+    "input": [
+      "101",
+      "111"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0074",
+    "family": "bits",
+    "input": [
+      "110",
+      "000"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0075",
+    "family": "bits",
+    "input": [
+      "110",
+      "001"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0076",
+    "family": "bits",
+    "input": [
+      "110",
+      "010"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0077",
+    "family": "bits",
+    "input": [
+      "110",
+      "011"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0078",
+    "family": "bits",
+    "input": [
+      "110",
+      "100"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0079",
+    "family": "bits",
+    "input": [
+      "110",
+      "101"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0080",
+    "family": "bits",
+    "input": [
+      "110",
+      "110"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0081",
+    "family": "bits",
+    "input": [
+      "110",
+      "111"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0082",
+    "family": "bits",
+    "input": [
+      "111",
+      "000"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0083",
+    "family": "bits",
+    "input": [
+      "111",
+      "001"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0084",
+    "family": "bits",
+    "input": [
+      "111",
+      "010"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0085",
+    "family": "bits",
+    "input": [
+      "111",
+      "011"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0086",
+    "family": "bits",
+    "input": [
+      "111",
+      "100"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0087",
+    "family": "bits",
+    "input": [
+      "111",
+      "101"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0088",
+    "family": "bits",
+    "input": [
+      "111",
+      "110"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "bits-0089",
+    "family": "bits",
+    "input": [
+      "111",
+      "111"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0090",
+    "family": "pieces",
+    "input": [
+      "R_",
+      "LL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0091",
+    "family": "pieces",
+    "input": [
+      "__",
+      "_R"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0092",
+    "family": "pieces",
+    "input": [
+      "RR",
+      "_L"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0093",
+    "family": "pieces",
+    "input": [
+      "LL",
+      "LL"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0094",
+    "family": "pieces",
+    "input": [
+      "LL",
+      "__"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0095",
+    "family": "pieces",
+    "input": [
+      "RR",
+      "RR"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0096",
+    "family": "pieces",
+    "input": [
+      "_R",
+      "_L"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0097",
+    "family": "pieces",
+    "input": [
+      "__",
+      "_L"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0098",
+    "family": "pieces",
+    "input": [
+      "LR",
+      "LL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0099",
+    "family": "pieces",
+    "input": [
+      "RR",
+      "LR"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0100",
+    "family": "pieces",
+    "input": [
+      "RL",
+      "L_"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0101",
+    "family": "pieces",
+    "input": [
+      "RR",
+      "R_"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0102",
+    "family": "pieces",
+    "input": [
+      "R_",
+      "_L"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0103",
+    "family": "pieces",
+    "input": [
+      "_L",
+      "R_"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0104",
+    "family": "pieces",
+    "input": [
+      "L_",
+      "R_"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0105",
+    "family": "pieces",
+    "input": [
+      "_R",
+      "_R"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0106",
+    "family": "pieces",
+    "input": [
+      "LR",
+      "RL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0107",
+    "family": "pieces",
+    "input": [
+      "L_",
+      "L_"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0108",
+    "family": "pieces",
+    "input": [
+      "_R",
+      "LR"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0109",
+    "family": "pieces",
+    "input": [
+      "_R",
+      "L_"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0110",
+    "family": "pieces",
+    "input": [
+      "__",
+      "RL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0111",
+    "family": "pieces",
+    "input": [
+      "R_",
+      "RR"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0112",
+    "family": "pieces",
+    "input": [
+      "_R",
+      "LL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0113",
+    "family": "pieces",
+    "input": [
+      "__",
+      "__"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0114",
+    "family": "pieces",
+    "input": [
+      "LL",
+      "_R"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0115",
+    "family": "pieces",
+    "input": [
+      "LL",
+      "_L"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0116",
+    "family": "pieces",
+    "input": [
+      "L_",
+      "RR"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0117",
+    "family": "pieces",
+    "input": [
+      "_L",
+      "LR"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0118",
+    "family": "pieces",
+    "input": [
+      "LR",
+      "LR"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0119",
+    "family": "pieces",
+    "input": [
+      "L_",
+      "__"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0120",
+    "family": "pieces",
+    "input": [
+      "LR",
+      "_R"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0121",
+    "family": "pieces",
+    "input": [
+      "__",
+      "LL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0122",
+    "family": "pieces",
+    "input": [
+      "RR",
+      "__"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0123",
+    "family": "pieces",
+    "input": [
+      "L_",
+      "_L"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0124",
+    "family": "pieces",
+    "input": [
+      "LR",
+      "R_"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0125",
+    "family": "pieces",
+    "input": [
+      "_L",
+      "_R"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0126",
+    "family": "pieces",
+    "input": [
+      "LL",
+      "RL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0127",
+    "family": "pieces",
+    "input": [
+      "_L",
+      "RR"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0128",
+    "family": "pieces",
+    "input": [
+      "R_",
+      "R_"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0129",
+    "family": "pieces",
+    "input": [
+      "RR",
+      "L_"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0130",
+    "family": "pieces",
+    "input": [
+      "RL",
+      "R_"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0131",
+    "family": "pieces",
+    "input": [
+      "LL",
+      "RR"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0132",
+    "family": "pieces",
+    "input": [
+      "RL",
+      "RL"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0133",
+    "family": "pieces",
+    "input": [
+      "__",
+      "LR"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0134",
+    "family": "pieces",
+    "input": [
+      "LL",
+      "R_"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0135",
+    "family": "pieces",
+    "input": [
+      "R_",
+      "_R"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0136",
+    "family": "pieces",
+    "input": [
+      "RR",
+      "LL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0137",
+    "family": "pieces",
+    "input": [
+      "LL",
+      "L_"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0138",
+    "family": "pieces",
+    "input": [
+      "R_",
+      "L_"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0139",
+    "family": "pieces",
+    "input": [
+      "L_",
+      "RL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0140",
+    "family": "pieces",
+    "input": [
+      "R_",
+      "RL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0141",
+    "family": "pieces",
+    "input": [
+      "RL",
+      "_L"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0142",
+    "family": "pieces",
+    "input": [
+      "_L",
+      "_L"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0143",
+    "family": "pieces",
+    "input": [
+      "LR",
+      "_L"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0144",
+    "family": "pieces",
+    "input": [
+      "__",
+      "R_"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0145",
+    "family": "pieces",
+    "input": [
+      "RL",
+      "__"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0146",
+    "family": "pieces",
+    "input": [
+      "_R",
+      "__"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0147",
+    "family": "pieces",
+    "input": [
+      "_R",
+      "RL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0148",
+    "family": "pieces",
+    "input": [
+      "RR",
+      "RL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0149",
+    "family": "pieces",
+    "input": [
+      "RL",
+      "_R"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0150",
+    "family": "pieces",
+    "input": [
+      "LR",
+      "L_"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0151",
+    "family": "pieces",
+    "input": [
+      "_R",
+      "RR"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0152",
+    "family": "pieces",
+    "input": [
+      "RR",
+      "_R"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0153",
+    "family": "pieces",
+    "input": [
+      "LR",
+      "__"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0154",
+    "family": "pieces",
+    "input": [
+      "LR",
+      "RR"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0155",
+    "family": "pieces",
+    "input": [
+      "RL",
+      "RR"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0156",
+    "family": "pieces",
+    "input": [
+      "_L",
+      "LL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0157",
+    "family": "pieces",
+    "input": [
+      "L_",
+      "LL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0158",
+    "family": "pieces",
+    "input": [
+      "L_",
+      "LR"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0159",
+    "family": "pieces",
+    "input": [
+      "LL",
+      "LR"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0160",
+    "family": "pieces",
+    "input": [
+      "__",
+      "L_"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0161",
+    "family": "pieces",
+    "input": [
+      "_L",
+      "RL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0162",
+    "family": "pieces",
+    "input": [
+      "RL",
+      "LL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0163",
+    "family": "pieces",
+    "input": [
+      "R_",
+      "__"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0164",
+    "family": "pieces",
+    "input": [
+      "_L",
+      "L_"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0165",
+    "family": "pieces",
+    "input": [
+      "L_",
+      "_R"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0166",
+    "family": "pieces",
+    "input": [
+      "RL",
+      "LR"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0167",
+    "family": "pieces",
+    "input": [
+      "_L",
+      "__"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0168",
+    "family": "pieces",
+    "input": [
+      "R_",
+      "LR"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0169",
+    "family": "pieces",
+    "input": [
+      "_R",
+      "R_"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0170",
+    "family": "pieces",
+    "input": [
+      "LR_",
+      "__L"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0171",
+    "family": "pieces",
+    "input": [
+      "_RR",
+      "_RL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0172",
+    "family": "pieces",
+    "input": [
+      "RLR",
+      "R_L"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0173",
+    "family": "pieces",
+    "input": [
+      "L_L",
+      "L__"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0174",
+    "family": "pieces",
+    "input": [
+      "_LL",
+      "_L_"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0175",
+    "family": "pieces",
+    "input": [
+      "_LL",
+      "L_R"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0176",
+    "family": "pieces",
+    "input": [
+      "L_R",
+      "L_L"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0177",
+    "family": "pieces",
+    "input": [
+      "_R_",
+      "L_R"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0178",
+    "family": "pieces",
+    "input": [
+      "RLR",
+      "LLR"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0179",
+    "family": "pieces",
+    "input": [
+      "R_L",
+      "RR_"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0180",
+    "family": "pieces",
+    "input": [
+      "LR_",
+      "LR_"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0181",
+    "family": "pieces",
+    "input": [
+      "___",
+      "__R"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0182",
+    "family": "pieces",
+    "input": [
+      "R_L",
+      "_LL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0183",
+    "family": "pieces",
+    "input": [
+      "___",
+      "L_L"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0184",
+    "family": "pieces",
+    "input": [
+      "RLR",
+      "RRR"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0185",
+    "family": "pieces",
+    "input": [
+      "RLR",
+      "_LL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0186",
+    "family": "pieces",
+    "input": [
+      "R_L",
+      "L_R"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0187",
+    "family": "pieces",
+    "input": [
+      "__R",
+      "__R"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0188",
+    "family": "pieces",
+    "input": [
+      "R_R",
+      "LR_"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0189",
+    "family": "pieces",
+    "input": [
+      "_RL",
+      "LLL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0190",
+    "family": "pieces",
+    "input": [
+      "R__",
+      "L__"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0191",
+    "family": "pieces",
+    "input": [
+      "RLL",
+      "LLL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0192",
+    "family": "pieces",
+    "input": [
+      "___",
+      "_L_"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0193",
+    "family": "pieces",
+    "input": [
+      "L__",
+      "_LR"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0194",
+    "family": "pieces",
+    "input": [
+      "___",
+      "_LL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0195",
+    "family": "pieces",
+    "input": [
+      "RR_",
+      "L_L"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0196",
+    "family": "pieces",
+    "input": [
+      "LL_",
+      "__R"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0197",
+    "family": "pieces",
+    "input": [
+      "__R",
+      "R_R"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0198",
+    "family": "pieces",
+    "input": [
+      "LL_",
+      "RRL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0199",
+    "family": "pieces",
+    "input": [
+      "__R",
+      "L_R"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0200",
+    "family": "pieces",
+    "input": [
+      "RL_",
+      "LLL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0201",
+    "family": "pieces",
+    "input": [
+      "_LR",
+      "RLR"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0202",
+    "family": "pieces",
+    "input": [
+      "RL_",
+      "RL_"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0203",
+    "family": "pieces",
+    "input": [
+      "RRR",
+      "RR_"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0204",
+    "family": "pieces",
+    "input": [
+      "RRR",
+      "RRL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0205",
+    "family": "pieces",
+    "input": [
+      "LR_",
+      "LLL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0206",
+    "family": "pieces",
+    "input": [
+      "R_L",
+      "LLL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0207",
+    "family": "pieces",
+    "input": [
+      "RL_",
+      "R_L"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0208",
+    "family": "pieces",
+    "input": [
+      "_LL",
+      "R__"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0209",
+    "family": "pieces",
+    "input": [
+      "RRR",
+      "__R"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0210",
+    "family": "pieces",
+    "input": [
+      "LRR",
+      "___"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0211",
+    "family": "pieces",
+    "input": [
+      "L_L",
+      "___"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0212",
+    "family": "pieces",
+    "input": [
+      "RL_",
+      "RLL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0213",
+    "family": "pieces",
+    "input": [
+      "_RR",
+      "_L_"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0214",
+    "family": "pieces",
+    "input": [
+      "__R",
+      "_RR"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0215",
+    "family": "pieces",
+    "input": [
+      "RLL",
+      "_RL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0216",
+    "family": "pieces",
+    "input": [
+      "L_R",
+      "R_L"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0217",
+    "family": "pieces",
+    "input": [
+      "___",
+      "R_R"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0218",
+    "family": "pieces",
+    "input": [
+      "RL_",
+      "__R"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0219",
+    "family": "pieces",
+    "input": [
+      "__R",
+      "L__"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0220",
+    "family": "pieces",
+    "input": [
+      "LRL",
+      "_RR"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0221",
+    "family": "pieces",
+    "input": [
+      "R__",
+      "R__"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0222",
+    "family": "pieces",
+    "input": [
+      "RRL",
+      "R_L"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0223",
+    "family": "pieces",
+    "input": [
+      "__L",
+      "RLL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0224",
+    "family": "pieces",
+    "input": [
+      "RR_",
+      "L__"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0225",
+    "family": "pieces",
+    "input": [
+      "__L",
+      "RLR"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0226",
+    "family": "pieces",
+    "input": [
+      "LR_",
+      "_R_"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0227",
+    "family": "pieces",
+    "input": [
+      "LL_",
+      "___"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0228",
+    "family": "pieces",
+    "input": [
+      "_L_",
+      "LLL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0229",
+    "family": "pieces",
+    "input": [
+      "RRR",
+      "RLL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0230",
+    "family": "pieces",
+    "input": [
+      "__R",
+      "LRR"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0231",
+    "family": "pieces",
+    "input": [
+      "RRL",
+      "R__"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0232",
+    "family": "pieces",
+    "input": [
+      "RLR",
+      "_RL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0233",
+    "family": "pieces",
+    "input": [
+      "_R_",
+      "_LR"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0234",
+    "family": "pieces",
+    "input": [
+      "RR_",
+      "__R"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0235",
+    "family": "pieces",
+    "input": [
+      "_RR",
+      "__R"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0236",
+    "family": "pieces",
+    "input": [
+      "L__",
+      "_L_"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0237",
+    "family": "pieces",
+    "input": [
+      "_RL",
+      "R_R"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0238",
+    "family": "pieces",
+    "input": [
+      "RRL",
+      "LRL"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0239",
+    "family": "pieces",
+    "input": [
+      "_LL",
+      "_LR"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0240",
+    "family": "pieces",
+    "input": [
+      "__L",
+      "___"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0241",
+    "family": "pieces",
+    "input": [
+      "___",
+      "__L"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0242",
+    "family": "pieces",
+    "input": [
+      "RLL",
+      "__R"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0243",
+    "family": "pieces",
+    "input": [
+      "RLL",
+      "L_R"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0244",
+    "family": "pieces",
+    "input": [
+      "LL_",
+      "L_L"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0245",
+    "family": "pieces",
+    "input": [
+      "RR_",
+      "LR_"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0246",
+    "family": "pieces",
+    "input": [
+      "L_L",
+      "LL_"
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0247",
+    "family": "pieces",
+    "input": [
+      "_RR",
+      "RL_"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0248",
+    "family": "pieces",
+    "input": [
+      "__R",
+      "R__"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "pieces-0249",
+    "family": "pieces",
+    "input": [
+      "RRL",
+      "_LR"
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0250",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      0
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0251",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      1
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0252",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      2
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0253",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      3
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0254",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      4
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0255",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      5
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0256",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      6
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0257",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      7
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0258",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      8
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0259",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      9
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0260",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      10
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0261",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      11
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0262",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      12
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0263",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      13
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0264",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      14
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0265",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      15
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0266",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      16
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0267",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      17
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0268",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      18
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0269",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      19
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0270",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      20
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0271",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      21
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0272",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      22
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0273",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      23
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0274",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      24
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0275",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      25
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0276",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      26
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0277",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      27
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0278",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      28
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0279",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      29
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0280",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      30
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0281",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      31
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0282",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      32
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0283",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      33
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0284",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      34
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0285",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      35
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0286",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      36
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0287",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      37
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0288",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      38
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0289",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      39
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0290",
+    "family": "coins",
+    "input": [
+      [
+        2,
+        3
+      ],
+      40
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0291",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      0
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0292",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      1
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0293",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      2
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0294",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      3
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0295",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      4
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0296",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      5
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0297",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      6
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0298",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      7
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0299",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      8
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0300",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      9
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0301",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      10
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0302",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      11
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0303",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      12
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0304",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      13
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0305",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      14
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0306",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      15
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0307",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      16
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0308",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      17
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0309",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      18
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0310",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      19
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0311",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      20
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0312",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      21
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0313",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      22
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0314",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      23
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0315",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      24
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0316",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      25
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0317",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      26
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0318",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      27
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0319",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      28
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0320",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      29
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0321",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      30
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0322",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      31
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0323",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      32
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0324",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      33
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0325",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      34
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0326",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      35
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0327",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      36
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0328",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      37
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0329",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      38
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0330",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      39
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0331",
+    "family": "coins",
+    "input": [
+      [
+        6,
+        9,
+        20
+      ],
+      40
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0332",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      0
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0333",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      1
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0334",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      2
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0335",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      3
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0336",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      4
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0337",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      5
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0338",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      6
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0339",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      7
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0340",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      8
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0341",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      9
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0342",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      10
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0343",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      11
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0344",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      12
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0345",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      13
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0346",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      14
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0347",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      15
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0348",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      16
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0349",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      17
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0350",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      18
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0351",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      19
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0352",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      20
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0353",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      21
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0354",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      22
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0355",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      23
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0356",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      24
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0357",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      25
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0358",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      26
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0359",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      27
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0360",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      28
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0361",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      29
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0362",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      30
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0363",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      31
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0364",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      32
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0365",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      33
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0366",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      34
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0367",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      35
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0368",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      36
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0369",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      37
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0370",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      38
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0371",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      39
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0372",
+    "family": "coins",
+    "input": [
+      [
+        4,
+        10
+      ],
+      40
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0373",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      0
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0374",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      1
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0375",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      2
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0376",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      3
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0377",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      4
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0378",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      5
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0379",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      6
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0380",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      7
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0381",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      8
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0382",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      9
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0383",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      10
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0384",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      11
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0385",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      12
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0386",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      13
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0387",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      14
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0388",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      15
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0389",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      16
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0390",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      17
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0391",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      18
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0392",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      19
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0393",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      20
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0394",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      21
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0395",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      22
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0396",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      23
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0397",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      24
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0398",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      25
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0399",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      26
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0400",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      27
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0401",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      28
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0402",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      29
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0403",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      30
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0404",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      31
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0405",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      32
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0406",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      33
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0407",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      34
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0408",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      35
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0409",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      36
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0410",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      37
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0411",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      38
+    ],
+    "expected": false,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0412",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      39
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "coins-0413",
+    "family": "coins",
+    "input": [
+      [
+        7,
+        11
+      ],
+      40
+    ],
+    "expected": true,
+    "group": "synthetic",
+    "source": null
+  },
+  {
+    "id": "integer-0414",
+    "family": "integer",
+    "input": [
+      [
+        [
+          2,
+          -2,
+          0
+        ],
+        [
+          -2,
+          2,
+          -1
+        ]
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        2,
+        0
+      ],
+      false,
+      true
+    ],
+    "expected": true,
+    "group": "regression",
+    "source": null
+  },
+  {
+    "id": "integer-0415",
+    "family": "integer",
+    "input": [
+      [
+        [
+          2,
+          -3
+        ],
+        [
+          -2,
+          3
+        ]
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      false,
+      true
+    ],
+    "expected": false,
+    "group": "regression",
+    "source": null
+  },
+  {
+    "id": "integer-0416",
+    "family": "integer",
+    "input": [
+      [
+        [
+          2,
+          -1
+        ],
+        [
+          -1,
+          2
+        ]
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      true,
+      true
+    ],
+    "expected": false,
+    "group": "regression",
+    "source": null
+  },
+  {
+    "id": "integer-0417",
+    "family": "integer",
+    "input": [
+      [
+        [
+          2,
+          -1
+        ],
+        [
+          -1,
+          2
+        ]
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        7,
+        7
+      ],
+      true,
+      true
+    ],
+    "expected": true,
+    "group": "regression",
+    "source": null
+  },
+  {
+    "id": "integer-0418",
+    "family": "integer",
+    "input": [
+      [
+        [
+          12
+        ]
+      ],
+      [
+        0
+      ],
+      [
+        6
+      ],
+      true,
+      false
+    ],
+    "expected": false,
+    "group": "regression",
+    "source": null
+  },
+  {
+    "id": "integer-0419",
+    "family": "integer",
+    "input": [
+      [
+        [
+          2
+        ]
+      ],
+      [
+        0
+      ],
+      [
+        1000000
+      ],
+      true,
+      false
+    ],
+    "expected": true,
+    "group": "regression",
+    "source": null
+  },
+  {
+    "id": "integer-0420",
+    "family": "integer",
+    "input": [
+      [
+        [
+          6,
+          9,
+          20
+        ]
+      ],
+      [
+        0
+      ],
+      [
+        1000000000000000000000000000007
+      ],
+      false,
+      false
+    ],
+    "expected": true,
+    "group": "regression",
+    "source": null
+  }
+]

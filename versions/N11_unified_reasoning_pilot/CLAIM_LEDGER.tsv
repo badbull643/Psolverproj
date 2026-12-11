@@ -1,0 +1,9 @@
+id	claim	status	scope
+U1	Typed portfolio with certificate gate	implemented; conditional soundness argument	structured Boolean/integer reachability, component verifiers
+U2	Frozen benchmark 419 decisive correct, 2 abstentions	observed	421 mostly tiny selected cases, 8 public decisions (3 projections), 2 unsupported, 404 synthetic, 7 regressions
+U3	Portfolio solves 3 cases where BFS caps	observed	state cap 1000, not equal wall-time budget
+U4	Portfolio faster than direct baseline but slower than BFS	observed	single-run timings, implementation-specific
+U5	Guarded prior unknown resolved by legal path	verified	one known regression, concrete fallback
+U6	Local Qwen pilot checkers and lock	self-tested; inference blocked	6 separate control-only tasks, not original N224
+U7	Weak-model amplification	unestablished	no inference
+U8	Automatic model-driven vocabulary growth	unestablished	Loop B remains open

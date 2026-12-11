@@ -1,0 +1,88 @@
+{
+  "contamination_note": "Synthetic control-only pilot, not original ISL protocol; novelty/training exclusion not proven.",
+  "digest_prefix": "845dbda0",
+  "digest_suffix": "697e",
+  "max_calls": 5,
+  "model": "qwen2.5:7b",
+  "seeds": [
+    22401,
+    22402,
+    22403,
+    22404,
+    22405
+  ],
+  "settings": {
+    "num_ctx": 4096,
+    "num_predict": 512,
+    "temperature": 0.7,
+    "top_p": 0.9
+  },
+  "tasks": [
+    {
+      "id": "M1",
+      "n": 4,
+      "prompt": "Four bits in a line; one move flips both bits of any adjacent equal pair (00 or 11). Initial integer encoding 5.\nReturn JSON only: {\"start\":integer,\"moves\":[{\"guard_mask\":integer,\"guard_value\":integer,\"xor_mask\":integer},...]}. An enabled rule satisfies (x & guard_mask)==guard_value, and its successor is x XOR xor_mask. Bit 0 is the least significant bit.",
+      "slot": "model",
+      "start": 5,
+      "type": "equal_pair"
+    },
+    {
+      "id": "M2",
+      "n": 5,
+      "prompt": "Five bits on a ring, indexed 0 through 4. A move sends a 1 at i to a 0 at (i+1) mod 5, exchanging them. Initial integer encoding 21.\nReturn JSON only: {\"start\":integer,\"moves\":[{\"guard_mask\":integer,\"guard_value\":integer,\"xor_mask\":integer},...]}. An enabled rule satisfies (x & guard_mask)==guard_value, and its successor is x XOR xor_mask. Bit 0 is the least significant bit.",
+      "slot": "model",
+      "start": 21,
+      "type": "ring_shift"
+    },
+    {
+      "id": "Q1",
+      "moves": [
+        7,
+        11,
+        13
+      ],
+      "prompt": "Start at 0, repeatedly add any of [7, 11, 13]. Discover a reusable exact reachability rule using residues. Return JSON only: {\"modulus\": positive integer at most 32, \"minimum\": [threshold or null for each residue]}. Use null for an unreachable residue. Predict t reachable iff its threshold is not null and t is at least that threshold. Training data 0..27: 1,0,0,0,0,0,0,1,0,0,0,1,0,1,1,0,0,0,1,0,1,1,1,0,1,1,1,1.",
+      "slot": "conjecture"
+    },
+    {
+      "id": "Q2",
+      "moves": [
+        8,
+        12,
+        18
+      ],
+      "prompt": "Start at 0, repeatedly add any of [8, 12, 18]. Discover a reusable exact reachability rule using residues. Return JSON only: {\"modulus\": positive integer at most 32, \"minimum\": [threshold or null for each residue]}. Use null for an unreachable residue. Predict t reachable iff its threshold is not null and t is at least that threshold. Training data 0..27: 1,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,1,0,1,0,1,0,0,0,1,0,1,0.",
+      "slot": "conjecture"
+    },
+    {
+      "id": "C1",
+      "moves": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "prompt": "In Z^2, start (0,0), target (1,0), permitted moves add or subtract (2,1),(1,2). Give a linear modular invariant proving impossibility. Return JSON only: {\"row\":[integer,integer],\"modulus\":integer at least 2}.",
+      "s": [
+        0,
+        0
+      ],
+      "slot": "certificate",
+      "t": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "C2",
+      "prompt": "Four Boolean bits x0,x1,x2,x3. A move chooses i in {0,1,2}, flips xi, and simultaneously flips x3 iff both other bits among x0,x1,x2 are 1 before the move. Start 0000, target has only x3=1. Find a conserved Boolean polynomial. Return JSON only: {\"poly\":[integer monomial bitmasks]}. Monomial mask m evaluates to 1 iff (state & m)==m; sum means XOR.",
+      "s": 0,
+      "slot": "certificate",
+      "t": 8
+    }
+  ]
+}

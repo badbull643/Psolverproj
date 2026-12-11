@@ -1,0 +1,8 @@
+id	statement	status	limitations
+O20	Exact rational cone separation gives monotone integer potential	Internal proof; exact certificates; numerical LP cross-check	Finite integer translation rules; exponential support enumeration
+O21	Constructible inverses iff negative move in cone; grading of remaining moves	Internal proof; arithmetic inverse certificates	Unrestricted directed translations; inverse may fail guard
+O22	Exact unrestricted directed reachability via graded quotient and cut certificates	Internal proof; reference tests	Uncapped algorithm; finite potentially enormous search; no optimal cost
+O23	Guarded path lifting, deadlocks and finite cuts under strict or positive-coordinate grading	Internal proof; exact bounded BFS and examples	Nonnegative-state guard only; other cases may return UNKNOWN
+O24	Reusable residue threshold representation for positive 1D moves	Internal proof; exact DP comparisons; known classical example	Standard Apery-style method; pseudo-polynomial table size
+E10	2411 dispatcher calls; 1500 exact BFS comparisons; 450 numerical MILP comparisons	Logged synthetic tests; 1 intentional UNKNOWN	Not general benchmark; no independent formal verification
+E11	12120 residue DP comparisons and 120 huge-target certificate checks	Logged tests; 0 disagreements	Synthetic except separate known Frobenius example

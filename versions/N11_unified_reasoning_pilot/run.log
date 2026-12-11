@@ -1,0 +1,309 @@
+{
+  "summary": {
+    "adaptive": {
+      "all": {
+        "n": 421,
+        "verdicts": {
+          "REACHABLE": 179,
+          "UNREACHABLE": 240,
+          "UNKNOWN": 2
+        },
+        "certificates": {
+          "counts": 98,
+          "residue_cut": 70,
+          "bool_path": 78,
+          "conservation": 154,
+          "bool_cut": 4,
+          "inductive": 9,
+          "unknown": 2,
+          "explicit": 1,
+          "guard_cut": 1,
+          "deadlock": 1,
+          "signed_buffered": 1,
+          "modular": 1,
+          "signed_counts": 1
+        },
+        "search_ms": 71.191235,
+        "verify_ms": 21.868364
+      },
+      "public_decision_projection": {
+        "n": 3,
+        "verdicts": {
+          "REACHABLE": 2,
+          "UNREACHABLE": 1
+        },
+        "certificates": {
+          "counts": 2,
+          "residue_cut": 1
+        },
+        "search_ms": 0.052301,
+        "verify_ms": 0.501772
+      },
+      "public": {
+        "n": 5,
+        "verdicts": {
+          "REACHABLE": 2,
+          "UNREACHABLE": 3
+        },
+        "certificates": {
+          "bool_path": 2,
+          "conservation": 1,
+          "bool_cut": 1,
+          "inductive": 1
+        },
+        "search_ms": 3.250091,
+        "verify_ms": 0.190769
+      },
+      "public_unsupported": {
+        "n": 2,
+        "verdicts": {
+          "UNKNOWN": 2
+        },
+        "certificates": {
+          "unknown": 2
+        },
+        "search_ms": 0.00105,
+        "verify_ms": 0.00041
+      },
+      "synthetic": {
+        "n": 404,
+        "verdicts": {
+          "REACHABLE": 171,
+          "UNREACHABLE": 233
+        },
+        "certificates": {
+          "bool_path": 76,
+          "conservation": 153,
+          "inductive": 8,
+          "bool_cut": 3,
+          "counts": 95,
+          "residue_cut": 69
+        },
+        "search_ms": 46.549758,
+        "verify_ms": 19.102703
+      },
+      "regression": {
+        "n": 7,
+        "verdicts": {
+          "REACHABLE": 4,
+          "UNREACHABLE": 3
+        },
+        "certificates": {
+          "explicit": 1,
+          "guard_cut": 1,
+          "deadlock": 1,
+          "signed_buffered": 1,
+          "modular": 1,
+          "signed_counts": 1,
+          "counts": 1
+        },
+        "search_ms": 21.338035,
+        "verify_ms": 2.07271
+      }
+    },
+    "direct": {
+      "all": {
+        "n": 421,
+        "verdicts": {
+          "REACHABLE": 178,
+          "UNREACHABLE": 240,
+          "UNKNOWN": 3
+        },
+        "certificates": {
+          "counts": 97,
+          "modular": 22,
+          "bool_path": 78,
+          "bool_cut": 49,
+          "unknown": 3,
+          "conservation": 118,
+          "hole": 49,
+          "explicit": 1,
+          "guard_cut": 1,
+          "deadlock": 1,
+          "signed_buffered": 1,
+          "signed_counts": 1
+        },
+        "search_ms": 287.745022,
+        "verify_ms": 38.29921
+      },
+      "public_decision_projection": {
+        "n": 3,
+        "verdicts": {
+          "REACHABLE": 2,
+          "UNREACHABLE": 1
+        },
+        "certificates": {
+          "counts": 2,
+          "modular": 1
+        },
+        "search_ms": 4.514807,
+        "verify_ms": 0.546818
+      },
+      "public": {
+        "n": 5,
+        "verdicts": {
+          "REACHABLE": 2,
+          "UNREACHABLE": 3
+        },
+        "certificates": {
+          "bool_path": 2,
+          "bool_cut": 3
+        },
+        "search_ms": 1.01775,
+        "verify_ms": 0.143823
+      },
+      "public_unsupported": {
+        "n": 2,
+        "verdicts": {
+          "UNKNOWN": 2
+        },
+        "certificates": {
+          "unknown": 2
+        },
+        "search_ms": 0.000434,
+        "verify_ms": 0.000358
+      },
+      "synthetic": {
+        "n": 404,
+        "verdicts": {
+          "REACHABLE": 171,
+          "UNREACHABLE": 233
+        },
+        "certificates": {
+          "bool_path": 76,
+          "bool_cut": 46,
+          "conservation": 118,
+          "counts": 95,
+          "hole": 49,
+          "modular": 20
+        },
+        "search_ms": 257.315394,
+        "verify_ms": 36.566673
+      },
+      "regression": {
+        "n": 7,
+        "verdicts": {
+          "REACHABLE": 3,
+          "UNREACHABLE": 3,
+          "UNKNOWN": 1
+        },
+        "certificates": {
+          "explicit": 1,
+          "guard_cut": 1,
+          "deadlock": 1,
+          "signed_buffered": 1,
+          "modular": 1,
+          "signed_counts": 1,
+          "unknown": 1
+        },
+        "search_ms": 24.896637,
+        "verify_ms": 1.041538
+      }
+    },
+    "bfs": {
+      "all": {
+        "n": 421,
+        "verdicts": {
+          "REACHABLE": 177,
+          "UNREACHABLE": 239,
+          "UNKNOWN": 5
+        },
+        "certificates": {
+          "explicit": 99,
+          "hole": 70,
+          "bool_path": 78,
+          "bool_cut": 167,
+          "unknown": 5,
+          "guard_cut": 2
+        },
+        "search_ms": 13.348572,
+        "verify_ms": 31.251684
+      },
+      "public_decision_projection": {
+        "n": 3,
+        "verdicts": {
+          "REACHABLE": 2,
+          "UNREACHABLE": 1
+        },
+        "certificates": {
+          "explicit": 2,
+          "hole": 1
+        },
+        "search_ms": 0.060937,
+        "verify_ms": 0.318087
+      },
+      "public": {
+        "n": 5,
+        "verdicts": {
+          "REACHABLE": 2,
+          "UNREACHABLE": 3
+        },
+        "certificates": {
+          "bool_path": 2,
+          "bool_cut": 3
+        },
+        "search_ms": 0.368491,
+        "verify_ms": 0.1275
+      },
+      "public_unsupported": {
+        "n": 2,
+        "verdicts": {
+          "UNKNOWN": 2
+        },
+        "certificates": {
+          "unknown": 2
+        },
+        "search_ms": 0.00038,
+        "verify_ms": 0.000218
+      },
+      "synthetic": {
+        "n": 404,
+        "verdicts": {
+          "REACHABLE": 171,
+          "UNREACHABLE": 233
+        },
+        "certificates": {
+          "bool_path": 76,
+          "bool_cut": 164,
+          "explicit": 95,
+          "hole": 69
+        },
+        "search_ms": 8.194414,
+        "verify_ms": 30.319973
+      },
+      "regression": {
+        "n": 7,
+        "verdicts": {
+          "REACHABLE": 2,
+          "UNREACHABLE": 2,
+          "UNKNOWN": 3
+        },
+        "certificates": {
+          "explicit": 2,
+          "guard_cut": 2,
+          "unknown": 3
+        },
+        "search_ms": 4.72435,
+        "verify_ms": 0.485906
+      }
+    }
+  },
+  "reuse": {
+    "cold": {
+      "queries": 167,
+      "search_ns": 1345695,
+      "verify_ns": 12473327,
+      "cached_representations": 0
+    },
+    "cached": {
+      "queries": 167,
+      "search_ns": 792490,
+      "verify_ns": 12642105,
+      "cached_representations": 7
+    }
+  },
+  "adapter_checks": 145,
+  "concrete_certificate_checks": 163,
+  "tamper_checks": 262,
+  "encoding_ms": 5.472553
+}
