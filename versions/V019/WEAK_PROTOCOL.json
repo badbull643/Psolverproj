@@ -1,0 +1,8 @@
+{
+  "purpose": "Exploratory follow-up after the primary run. Reuse all 22 primary cases and degree caps. Search for conjunction of vanishing polynomial identities on source, rather than a single polynomial taking fixed value one on all bad families.",
+  "method": "Direct exact coefficient matching and source nullspace. For each bad chart, look for one nullspace basis element whose pullback is a nonzero constant or a sum of even monomials of the same sign with a nonzero constant term. Conjoin the selected identities; optionally combine by sum of squares over real observations. A failed sign test is unknown, except a common explicit zero of all basis pullbacks gives an exact obstruction at that degree.",
+  "parameters": "integer; sign certificates hold also for real parameters",
+  "repetitions": 1,
+  "known_zero_probe": "all-zero parameter tuple",
+  "cost": "include basis computation, bad-chart verification, selection and recording; separate audit not timed in method"
+}

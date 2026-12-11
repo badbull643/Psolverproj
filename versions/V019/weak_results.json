@@ -1,0 +1,1200 @@
+[
+  {
+    "name": "affine_offset",
+    "status": "proved",
+    "degree": 1,
+    "attempts": [
+      {
+        "degree": 1,
+        "status": "proved",
+        "rank": 2,
+        "basis": [
+          [
+            "1",
+            "-1",
+            "1"
+          ]
+        ],
+        "chosen": [
+          0
+        ],
+        "bad_zero_chart": null,
+        "source_rows": 2
+      }
+    ],
+    "ms": 22.912637
+  },
+  {
+    "name": "quadratic_graph",
+    "status": "proved",
+    "degree": 2,
+    "attempts": [
+      {
+        "degree": 1,
+        "status": "obstructed",
+        "rank": 3,
+        "basis": [],
+        "chosen": [
+          null
+        ],
+        "bad_zero_chart": 0,
+        "source_rows": 3
+      },
+      {
+        "degree": 2,
+        "status": "proved",
+        "rank": 5,
+        "basis": [
+          [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "chosen": [
+          0
+        ],
+        "bad_zero_chart": null,
+        "source_rows": 5
+      }
+    ],
+    "ms": 3.225434
+  },
+  {
+    "name": "cubic_graph",
+    "status": "proved",
+    "degree": 3,
+    "attempts": [
+      {
+        "degree": 1,
+        "status": "obstructed",
+        "rank": 3,
+        "basis": [],
+        "chosen": [
+          null
+        ],
+        "bad_zero_chart": 0,
+        "source_rows": 3
+      },
+      {
+        "degree": 2,
+        "status": "obstructed",
+        "rank": 6,
+        "basis": [],
+        "chosen": [
+          null
+        ],
+        "bad_zero_chart": 0,
+        "source_rows": 6
+      },
+      {
+        "degree": 3,
+        "status": "proved",
+        "rank": 9,
+        "basis": [
+          [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "chosen": [
+          0
+        ],
+        "bad_zero_chart": null,
+        "source_rows": 9
+      }
+    ],
+    "ms": 4.495203
+  },
+  {
+    "name": "quartic_cap",
+    "status": "obstructed",
+    "degree": 3,
+    "attempts": [
+      {
+        "degree": 1,
+        "status": "obstructed",
+        "rank": 3,
+        "basis": [],
+        "chosen": [
+          null
+        ],
+        "bad_zero_chart": 0,
+        "source_rows": 3
+      },
+      {
+        "degree": 2,
+        "status": "obstructed",
+        "rank": 6,
+        "basis": [],
+        "chosen": [
+          null
+        ],
+        "bad_zero_chart": 0,
+        "source_rows": 6
+      },
+      {
+        "degree": 3,
+        "status": "obstructed",
+        "rank": 10,
+        "basis": [],
+        "chosen": [
+          null
+        ],
+        "bad_zero_chart": 0,
+        "source_rows": 10
+      }
+    ],
+    "ms": 4.479658
+  },
+  {
+    "name": "arithmetic_progression",
+    "status": "proved",
+    "degree": 1,
+    "attempts": [
+      {
+        "degree": 1,
+        "status": "proved",
+        "rank": 3,
+        "basis": [
+          [
+            "0",
+            "1",
+            "-2",
+            "1"
+          ]
+        ],
+        "chosen": [
+          0
+        ],
+        "bad_zero_chart": null,
+        "source_rows": 3
+      }
+    ],
+    "ms": 4.808188
+  },
+  {
+    "name": "rank_one_vs_unimodular",
+    "status": "proved",
+    "degree": 2,
+    "attempts": [
+      {
+        "degree": 1,
+        "status": "obstructed",
+        "rank": 5,
+        "basis": [],
+        "chosen": [
+          null
+        ],
+        "bad_zero_chart": 0,
+        "source_rows": 5
+      },
+      {
+        "degree": 2,
+        "status": "proved",
+        "rank": 14,
+        "basis": [
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "chosen": [
+          0
+        ],
+        "bad_zero_chart": null,
+        "source_rows": 14
+      }
+    ],
+    "ms": 6.44657
+  },
+  {
+    "name": "squared_norm",
+    "status": "proved",
+    "degree": 2,
+    "attempts": [
+      {
+        "degree": 1,
+        "status": "obstructed",
+        "rank": 4,
+        "basis": [],
+        "chosen": [
+          null
+        ],
+        "bad_zero_chart": 0,
+        "source_rows": 5
+      },
+      {
+        "degree": 2,
+        "status": "proved",
+        "rank": 9,
+        "basis": [
+          [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "chosen": [
+          0
+        ],
+        "bad_zero_chart": null,
+        "source_rows": 13
+      }
+    ],
+    "ms": 5.05565
+  },
+  {
+    "name": "oriented_area",
+    "status": "proved",
+    "degree": 2,
+    "attempts": [
+      {
+        "degree": 1,
+        "status": "obstructed",
+        "rank": 6,
+        "basis": [],
+        "chosen": [
+          null
+        ],
+        "bad_zero_chart": 0,
+        "source_rows": 7
+      },
+      {
+        "degree": 2,
+        "status": "proved",
+        "rank": 20,
+        "basis": [
+          [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "chosen": [
+          0
+        ],
+        "bad_zero_chart": null,
+        "source_rows": 26
+      }
+    ],
+    "ms": 8.379883
+  },
+  {
+    "name": "symmetric_product",
+    "status": "proved",
+    "degree": 2,
+    "attempts": [
+      {
+        "degree": 1,
+        "status": "obstructed",
+        "rank": 4,
+        "basis": [
+          [
+            "0",
+            "0",
+            "-1",
+            "1",
+            "1"
+          ]
+        ],
+        "chosen": [
+          null
+        ],
+        "bad_zero_chart": 0,
+        "source_rows": 4
+      },
+      {
+        "degree": 2,
+        "status": "proved",
+        "rank": 9,
+        "basis": [
+          [
+            "0",
+            "0",
+            "-1",
+            "1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "1",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "1",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "chosen": [
+          1
+        ],
+        "bad_zero_chart": null,
+        "source_rows": 9
+      }
+    ],
+    "ms": 9.639258
+  },
+  {
+    "name": "parallelogram_identity",
+    "status": "proved",
+    "degree": 2,
+    "attempts": [
+      {
+        "degree": 1,
+        "status": "obstructed",
+        "rank": 5,
+        "basis": [],
+        "chosen": [
+          null
+        ],
+        "bad_zero_chart": 0,
+        "source_rows": 6
+      },
+      {
+        "degree": 2,
+        "status": "proved",
+        "rank": 13,
+        "basis": [
+          [
+            "0",
+            "1/4",
+            "-1/4",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "-1/2",
+            "-1/2",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "chosen": [
+          0
+        ],
+        "bad_zero_chart": null,
+        "source_rows": 15
+      }
+    ],
+    "ms": 9.377948
+  },
+  {
+    "name": "pythagorean",
+    "status": "proved",
+    "degree": 2,
+    "attempts": [
+      {
+        "degree": 1,
+        "status": "obstructed",
+        "rank": 4,
+        "basis": [],
+        "chosen": [
+          null
+        ],
+        "bad_zero_chart": 0,
+        "source_rows": 4
+      },
+      {
+        "degree": 2,
+        "status": "proved",
+        "rank": 9,
+        "basis": [
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "chosen": [
+          0
+        ],
+        "bad_zero_chart": null,
+        "source_rows": 9
+      }
+    ],
+    "ms": 4.938093
+  },
+  {
+    "name": "sum_squares",
+    "status": "proved",
+    "degree": 3,
+    "attempts": [
+      {
+        "degree": 1,
+        "status": "obstructed",
+        "rank": 3,
+        "basis": [],
+        "chosen": [
+          null
+        ],
+        "bad_zero_chart": 0,
+        "source_rows": 4
+      },
+      {
+        "degree": 2,
+        "status": "obstructed",
+        "rank": 6,
+        "basis": [],
+        "chosen": [
+          null
+        ],
+        "bad_zero_chart": 0,
+        "source_rows": 7
+      },
+      {
+        "degree": 3,
+        "status": "proved",
+        "rank": 9,
+        "basis": [
+          [
+            "0",
+            "-3",
+            "1/2",
+            "0",
+            "0",
+            "3/2",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "chosen": [
+          0
+        ],
+        "bad_zero_chart": null,
+        "source_rows": 10
+      }
+    ],
+    "ms": 6.25999
+  },
+  {
+    "name": "triple_product",
+    "status": "proved",
+    "degree": 3,
+    "attempts": [
+      {
+        "degree": 1,
+        "status": "obstructed",
+        "rank": 5,
+        "basis": [],
+        "chosen": [
+          null
+        ],
+        "bad_zero_chart": 0,
+        "source_rows": 5
+      },
+      {
+        "degree": 2,
+        "status": "obstructed",
+        "rank": 15,
+        "basis": [],
+        "chosen": [
+          null
+        ],
+        "bad_zero_chart": 0,
+        "source_rows": 15
+      },
+      {
+        "degree": 3,
+        "status": "proved",
+        "rank": 34,
+        "basis": [
+          [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "chosen": [
+          0
+        ],
+        "bad_zero_chart": null,
+        "source_rows": 34
+      }
+    ],
+    "ms": 8.927704
+  },
+  {
+    "name": "integer_parity",
+    "status": "obstructed",
+    "degree": 3,
+    "attempts": [
+      {
+        "degree": 1,
+        "status": "obstructed",
+        "rank": 2,
+        "basis": [],
+        "chosen": [
+          null
+        ],
+        "bad_zero_chart": 0,
+        "source_rows": 2
+      },
+      {
+        "degree": 2,
+        "status": "obstructed",
+        "rank": 3,
+        "basis": [],
+        "chosen": [
+          null
+        ],
+        "bad_zero_chart": 0,
+        "source_rows": 3
+      },
+      {
+        "degree": 3,
+        "status": "obstructed",
+        "rank": 4,
+        "basis": [],
+        "chosen": [
+          null
+        ],
+        "bad_zero_chart": 0,
+        "source_rows": 4
+      }
+    ],
+    "ms": 2.043946
+  },
+  {
+    "name": "real_sign_gap",
+    "status": "proved",
+    "degree": 1,
+    "attempts": [
+      {
+        "degree": 1,
+        "status": "proved",
+        "rank": 2,
+        "basis": [
+          [
+            "0",
+            "1",
+            "0"
+          ]
+        ],
+        "chosen": [
+          0
+        ],
+        "bad_zero_chart": null,
+        "source_rows": 2
+      }
+    ],
+    "ms": 2.57486
+  },
+  {
+    "name": "crossing_false",
+    "status": "obstructed",
+    "degree": 3,
+    "attempts": [
+      {
+        "degree": 1,
+        "status": "obstructed",
+        "rank": 2,
+        "basis": [
+          [
+            "0",
+            "1",
+            "0"
+          ]
+        ],
+        "chosen": [
+          null
+        ],
+        "bad_zero_chart": 0,
+        "source_rows": 2
+      },
+      {
+        "degree": 2,
+        "status": "obstructed",
+        "rank": 3,
+        "basis": [
+          [
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ]
+        ],
+        "chosen": [
+          null
+        ],
+        "bad_zero_chart": 0,
+        "source_rows": 3
+      },
+      {
+        "degree": 3,
+        "status": "obstructed",
+        "rank": 4,
+        "basis": [
+          [
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ]
+        ],
+        "chosen": [
+          null
+        ],
+        "bad_zero_chart": 0,
+        "source_rows": 4
+      }
+    ],
+    "ms": 5.236832
+  },
+  {
+    "name": "same_family_false",
+    "status": "obstructed",
+    "degree": 3,
+    "attempts": [
+      {
+        "degree": 1,
+        "status": "obstructed",
+        "rank": 3,
+        "basis": [],
+        "chosen": [
+          null
+        ],
+        "bad_zero_chart": 0,
+        "source_rows": 3
+      },
+      {
+        "degree": 2,
+        "status": "obstructed",
+        "rank": 5,
+        "basis": [
+          [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "chosen": [
+          null
+        ],
+        "bad_zero_chart": 0,
+        "source_rows": 5
+      },
+      {
+        "degree": 3,
+        "status": "obstructed",
+        "rank": 7,
+        "basis": [
+          [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "chosen": [
+          null
+        ],
+        "bad_zero_chart": 0,
+        "source_rows": 7
+      }
+    ],
+    "ms": 5.778154
+  },
+  {
+    "name": "vanishing_seed_trap",
+    "status": "proved",
+    "degree": 3,
+    "attempts": [
+      {
+        "degree": 1,
+        "status": "obstructed",
+        "rank": 3,
+        "basis": [],
+        "chosen": [
+          null
+        ],
+        "bad_zero_chart": 0,
+        "source_rows": 4
+      },
+      {
+        "degree": 2,
+        "status": "obstructed",
+        "rank": 6,
+        "basis": [],
+        "chosen": [
+          null
+        ],
+        "bad_zero_chart": 0,
+        "source_rows": 7
+      },
+      {
+        "degree": 3,
+        "status": "proved",
+        "rank": 9,
+        "basis": [
+          [
+            "0",
+            "-1",
+            "2",
+            "0",
+            "0",
+            "-3",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "chosen": [
+          0
+        ],
+        "bad_zero_chart": null,
+        "source_rows": 10
+      }
+    ],
+    "ms": 8.562556
+  },
+  {
+    "name": "two_bad_signs",
+    "status": "proved",
+    "degree": 1,
+    "attempts": [
+      {
+        "degree": 1,
+        "status": "proved",
+        "rank": 2,
+        "basis": [
+          [
+            "0",
+            "-1",
+            "1"
+          ]
+        ],
+        "chosen": [
+          0,
+          0
+        ],
+        "bad_zero_chart": null,
+        "source_rows": 2
+      }
+    ],
+    "ms": 4.282934
+  },
+  {
+    "name": "four_bad_offsets",
+    "status": "proved",
+    "degree": 1,
+    "attempts": [
+      {
+        "degree": 1,
+        "status": "proved",
+        "rank": 2,
+        "basis": [
+          [
+            "0",
+            "-1",
+            "1"
+          ]
+        ],
+        "chosen": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "bad_zero_chart": null,
+        "source_rows": 2
+      }
+    ],
+    "ms": 5.866538
+  },
+  {
+    "name": "quadratic_two_signs",
+    "status": "proved",
+    "degree": 2,
+    "attempts": [
+      {
+        "degree": 1,
+        "status": "obstructed",
+        "rank": 3,
+        "basis": [],
+        "chosen": [
+          null,
+          null
+        ],
+        "bad_zero_chart": 1,
+        "source_rows": 3
+      },
+      {
+        "degree": 2,
+        "status": "proved",
+        "rank": 5,
+        "basis": [
+          [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "chosen": [
+          0,
+          0
+        ],
+        "bad_zero_chart": null,
+        "source_rows": 5
+      }
+    ],
+    "ms": 4.390217
+  },
+  {
+    "name": "two_source_families",
+    "status": "proved",
+    "degree": 2,
+    "attempts": [
+      {
+        "degree": 1,
+        "status": "obstructed",
+        "rank": 3,
+        "basis": [],
+        "chosen": [
+          null
+        ],
+        "bad_zero_chart": 0,
+        "source_rows": 4
+      },
+      {
+        "degree": 2,
+        "status": "proved",
+        "rank": 5,
+        "basis": [
+          [
+            "0",
+            "-1",
+            "0",
+            "1",
+            "0",
+            "0"
+          ]
+        ],
+        "chosen": [
+          0
+        ],
+        "bad_zero_chart": null,
+        "source_rows": 6
+      }
+    ],
+    "ms": 3.584998
+  }
+]
