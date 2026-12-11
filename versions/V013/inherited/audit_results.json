@@ -1,0 +1,448 @@
+{
+  "certificates": 78,
+  "identity_or_chamber_checks": 447,
+  "positive_equality_grid_checks": 1350,
+  "strictness_pair_queries": 38,
+  "strictness": {
+    "Motzkin": {
+      "rank": 2,
+      "strict": false,
+      "pairs": [
+        {
+          "pair": [
+            0,
+            1
+          ],
+          "disequality_implies_strict": true,
+          "log2_counterexample": null
+        },
+        {
+          "pair": [
+            0,
+            2
+          ],
+          "disequality_implies_strict": true,
+          "log2_counterexample": null
+        },
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "disequality_implies_strict": true,
+          "log2_counterexample": null
+        }
+      ]
+    },
+    "Choi-Lam": {
+      "rank": 3,
+      "strict": false,
+      "pairs": [
+        {
+          "pair": [
+            0,
+            1
+          ],
+          "disequality_implies_strict": true,
+          "log2_counterexample": null
+        },
+        {
+          "pair": [
+            0,
+            2
+          ],
+          "disequality_implies_strict": true,
+          "log2_counterexample": null
+        },
+        {
+          "pair": [
+            0,
+            3
+          ],
+          "disequality_implies_strict": true,
+          "log2_counterexample": null
+        },
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "disequality_implies_strict": true,
+          "log2_counterexample": null
+        },
+        {
+          "pair": [
+            1,
+            3
+          ],
+          "disequality_implies_strict": true,
+          "log2_counterexample": null
+        },
+        {
+          "pair": [
+            2,
+            3
+          ],
+          "disequality_implies_strict": true,
+          "log2_counterexample": null
+        }
+      ]
+    },
+    "AMGM-3": {
+      "rank": 2,
+      "strict": false,
+      "pairs": [
+        {
+          "pair": [
+            0,
+            1
+          ],
+          "disequality_implies_strict": true,
+          "log2_counterexample": null
+        },
+        {
+          "pair": [
+            0,
+            2
+          ],
+          "disequality_implies_strict": true,
+          "log2_counterexample": null
+        },
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "disequality_implies_strict": true,
+          "log2_counterexample": null
+        }
+      ]
+    },
+    "pair-square": {
+      "rank": 1,
+      "strict": false,
+      "pairs": [
+        {
+          "pair": [
+            0,
+            1
+          ],
+          "disequality_implies_strict": true,
+          "log2_counterexample": null
+        }
+      ]
+    },
+    "strict-offset": {
+      "rank": 1,
+      "strict": true,
+      "pairs": [
+        {
+          "pair": [
+            0,
+            1
+          ],
+          "disequality_implies_strict": true,
+          "log2_counterexample": null
+        }
+      ]
+    },
+    "Nesbitt-cleared": {
+      "rank": 2,
+      "strict": false,
+      "pairs": [
+        {
+          "pair": [
+            0,
+            1
+          ],
+          "disequality_implies_strict": true,
+          "log2_counterexample": null
+        },
+        {
+          "pair": [
+            0,
+            2
+          ],
+          "disequality_implies_strict": true,
+          "log2_counterexample": null
+        },
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "disequality_implies_strict": true,
+          "log2_counterexample": null
+        }
+      ]
+    },
+    "Cauchy-Lagrange": {
+      "rank": 1,
+      "strict": false,
+      "pairs": [
+        {
+          "pair": [
+            0,
+            1
+          ],
+          "disequality_implies_strict": false,
+          "log2_counterexample": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "pair": [
+            0,
+            2
+          ],
+          "disequality_implies_strict": false,
+          "log2_counterexample": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pair": [
+            0,
+            3
+          ],
+          "disequality_implies_strict": false,
+          "log2_counterexample": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "disequality_implies_strict": false,
+          "log2_counterexample": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pair": [
+            1,
+            3
+          ],
+          "disequality_implies_strict": false,
+          "log2_counterexample": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pair": [
+            2,
+            3
+          ],
+          "disequality_implies_strict": false,
+          "log2_counterexample": [
+            1,
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    "disjoint-pairs": {
+      "rank": 2,
+      "strict": false,
+      "pairs": [
+        {
+          "pair": [
+            0,
+            1
+          ],
+          "disequality_implies_strict": true,
+          "log2_counterexample": null
+        },
+        {
+          "pair": [
+            0,
+            2
+          ],
+          "disequality_implies_strict": false,
+          "log2_counterexample": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pair": [
+            0,
+            3
+          ],
+          "disequality_implies_strict": false,
+          "log2_counterexample": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "disequality_implies_strict": false,
+          "log2_counterexample": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pair": [
+            1,
+            3
+          ],
+          "disequality_implies_strict": false,
+          "log2_counterexample": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pair": [
+            2,
+            3
+          ],
+          "disequality_implies_strict": true,
+          "log2_counterexample": null
+        }
+      ]
+    },
+    "connected-pairs": {
+      "rank": 3,
+      "strict": false,
+      "pairs": [
+        {
+          "pair": [
+            0,
+            1
+          ],
+          "disequality_implies_strict": true,
+          "log2_counterexample": null
+        },
+        {
+          "pair": [
+            0,
+            2
+          ],
+          "disequality_implies_strict": true,
+          "log2_counterexample": null
+        },
+        {
+          "pair": [
+            0,
+            3
+          ],
+          "disequality_implies_strict": true,
+          "log2_counterexample": null
+        },
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "disequality_implies_strict": true,
+          "log2_counterexample": null
+        },
+        {
+          "pair": [
+            1,
+            3
+          ],
+          "disequality_implies_strict": true,
+          "log2_counterexample": null
+        },
+        {
+          "pair": [
+            2,
+            3
+          ],
+          "disequality_implies_strict": true,
+          "log2_counterexample": null
+        }
+      ]
+    },
+    "cyclic-square": {
+      "rank": 2,
+      "strict": false,
+      "pairs": [
+        {
+          "pair": [
+            0,
+            1
+          ],
+          "disequality_implies_strict": true,
+          "log2_counterexample": null
+        },
+        {
+          "pair": [
+            0,
+            2
+          ],
+          "disequality_implies_strict": true,
+          "log2_counterexample": null
+        },
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "disequality_implies_strict": true,
+          "log2_counterexample": null
+        }
+      ]
+    }
+  },
+  "witness_grid_evaluations": 8829,
+  "false_witnesses": {
+    "false-AMGM": {
+      "point": [
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "value": "-1/64"
+    },
+    "false-off-diagonal": {
+      "point": [
+        "1/4",
+        "1/4"
+      ],
+      "value": "-1/64"
+    },
+    "false-away-from-ones": {
+      "point": [
+        "1/2",
+        "1/4"
+      ],
+      "value": "-1/16"
+    }
+  },
+  "elapsed_ms": 4378.144146
+}

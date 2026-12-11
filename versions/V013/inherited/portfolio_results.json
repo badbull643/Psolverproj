@@ -1,0 +1,2264 @@
+[
+  {
+    "rep": 0,
+    "case": "Motzkin",
+    "ms": 32.740782,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "single-AMGM"
+  },
+  {
+    "rep": 0,
+    "case": "Robinson",
+    "ms": 37.477641,
+    "factor_calls": 1,
+    "gram_size": 4,
+    "chambers_tested": 1,
+    "coefficient_tests": 1,
+    "symmetries": 6,
+    "status": "proved",
+    "route": "symmetry-order",
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "symmetry": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "rep": 0,
+    "case": "Schmuedgen",
+    "ms": 110.185621,
+    "factor_calls": 2,
+    "gram_size": 0,
+    "chambers_tested": 2,
+    "coefficient_tests": 4,
+    "symmetries": 1,
+    "status": "not-certified",
+    "failed_perm": [
+      0,
+      2,
+      1
+    ]
+  },
+  {
+    "rep": 0,
+    "case": "Lax-Lax",
+    "ms": 69.018689,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 1,
+    "coefficient_tests": 1,
+    "symmetries": 24,
+    "status": "proved",
+    "route": "symmetry-order",
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "symmetry": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        3,
+        2
+      ],
+      [
+        0,
+        2,
+        1,
+        3
+      ],
+      [
+        0,
+        2,
+        3,
+        1
+      ],
+      [
+        0,
+        3,
+        1,
+        2
+      ],
+      [
+        0,
+        3,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        2,
+        3
+      ],
+      [
+        1,
+        0,
+        3,
+        2
+      ],
+      [
+        1,
+        2,
+        0,
+        3
+      ],
+      [
+        1,
+        2,
+        3,
+        0
+      ],
+      [
+        1,
+        3,
+        0,
+        2
+      ],
+      [
+        1,
+        3,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        1,
+        3
+      ],
+      [
+        2,
+        0,
+        3,
+        1
+      ],
+      [
+        2,
+        1,
+        0,
+        3
+      ],
+      [
+        2,
+        1,
+        3,
+        0
+      ],
+      [
+        2,
+        3,
+        0,
+        1
+      ],
+      [
+        2,
+        3,
+        1,
+        0
+      ],
+      [
+        3,
+        0,
+        1,
+        2
+      ],
+      [
+        3,
+        0,
+        2,
+        1
+      ],
+      [
+        3,
+        1,
+        0,
+        2
+      ],
+      [
+        3,
+        1,
+        2,
+        0
+      ],
+      [
+        3,
+        2,
+        0,
+        1
+      ],
+      [
+        3,
+        2,
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "rep": 0,
+    "case": "Choi-Lam",
+    "ms": 5.67354,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "single-AMGM"
+  },
+  {
+    "rep": 0,
+    "case": "Scheiderer",
+    "ms": 50.266325,
+    "factor_calls": 2,
+    "gram_size": 0,
+    "chambers_tested": 2,
+    "coefficient_tests": 4,
+    "symmetries": 1,
+    "status": "not-certified",
+    "failed_perm": [
+      0,
+      2,
+      1
+    ]
+  },
+  {
+    "rep": 0,
+    "case": "Harris",
+    "ms": 227.224487,
+    "factor_calls": 2,
+    "gram_size": 12,
+    "chambers_tested": 1,
+    "coefficient_tests": 3,
+    "symmetries": 6,
+    "status": "not-certified",
+    "failed_perm": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "rep": 0,
+    "case": "AMGM-3",
+    "ms": 5.276889,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "single-AMGM"
+  },
+  {
+    "rep": 0,
+    "case": "pair-square",
+    "ms": 1.852967,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "native-factor"
+  },
+  {
+    "rep": 0,
+    "case": "fourth-flat",
+    "ms": 3.086747,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "native-factor"
+  },
+  {
+    "rep": 0,
+    "case": "two-zero-ratios",
+    "ms": 4.267899,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "native-factor"
+  },
+  {
+    "rep": 0,
+    "case": "scaled-square",
+    "ms": 1.760157,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "native-factor"
+  },
+  {
+    "rep": 0,
+    "case": "strict-offset",
+    "ms": 1.609047,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "single-AMGM"
+  },
+  {
+    "rep": 0,
+    "case": "Schur-3",
+    "ms": 16.330137,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 1,
+    "coefficient_tests": 1,
+    "symmetries": 6,
+    "status": "proved",
+    "route": "symmetry-order",
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "symmetry": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "rep": 0,
+    "case": "Schur-4",
+    "ms": 24.085643,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 1,
+    "coefficient_tests": 1,
+    "symmetries": 6,
+    "status": "proved",
+    "route": "symmetry-order",
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "symmetry": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "rep": 0,
+    "case": "Nesbitt-cleared",
+    "ms": 13.424003,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 1,
+    "coefficient_tests": 1,
+    "symmetries": 6,
+    "status": "proved",
+    "route": "symmetry-order",
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "symmetry": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "rep": 0,
+    "case": "Cauchy-Lagrange",
+    "ms": 4.091909,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "native-factor"
+  },
+  {
+    "rep": 0,
+    "case": "disjoint-pairs",
+    "ms": 4.946442,
+    "factor_calls": 1,
+    "gram_size": 4,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "gram",
+    "basis": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "matrix": [
+      [
+        "1",
+        "-1",
+        "0",
+        "0"
+      ],
+      [
+        "-1",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "1",
+        "-1"
+      ],
+      [
+        "0",
+        "0",
+        "-1",
+        "1"
+      ]
+    ]
+  },
+  {
+    "rep": 0,
+    "case": "connected-pairs",
+    "ms": 4.759388,
+    "factor_calls": 1,
+    "gram_size": 4,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "gram",
+    "basis": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "matrix": [
+      [
+        "1",
+        "-1",
+        "0",
+        "0"
+      ],
+      [
+        "-1",
+        "2",
+        "-1",
+        "0"
+      ],
+      [
+        "0",
+        "-1",
+        "2",
+        "-1"
+      ],
+      [
+        "0",
+        "0",
+        "-1",
+        "1"
+      ]
+    ]
+  },
+  {
+    "rep": 0,
+    "case": "cyclic-square",
+    "ms": 6.673729,
+    "factor_calls": 1,
+    "gram_size": 3,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "gram",
+    "basis": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "matrix": [
+      [
+        "2",
+        "-1",
+        "-1"
+      ],
+      [
+        "-1",
+        "2",
+        "-1"
+      ],
+      [
+        "-1",
+        "-1",
+        "2"
+      ]
+    ]
+  },
+  {
+    "rep": 0,
+    "case": "false-AMGM",
+    "ms": 21.75822,
+    "factor_calls": 2,
+    "gram_size": 0,
+    "chambers_tested": 1,
+    "coefficient_tests": 3,
+    "symmetries": 6,
+    "status": "not-certified",
+    "failed_perm": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "rep": 0,
+    "case": "false-off-diagonal",
+    "ms": 13.117827,
+    "factor_calls": 2,
+    "gram_size": 2,
+    "chambers_tested": 1,
+    "coefficient_tests": 3,
+    "symmetries": 1,
+    "status": "not-certified",
+    "failed_perm": [
+      0,
+      1
+    ]
+  },
+  {
+    "rep": 0,
+    "case": "false-away-from-ones",
+    "ms": 9.794355,
+    "factor_calls": 2,
+    "gram_size": 2,
+    "chambers_tested": 2,
+    "coefficient_tests": 4,
+    "symmetries": 1,
+    "status": "not-certified",
+    "failed_perm": [
+      1,
+      0
+    ]
+  },
+  {
+    "rep": 1,
+    "case": "Motzkin",
+    "ms": 5.337289,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "single-AMGM"
+  },
+  {
+    "rep": 1,
+    "case": "Robinson",
+    "ms": 13.561063,
+    "factor_calls": 1,
+    "gram_size": 4,
+    "chambers_tested": 1,
+    "coefficient_tests": 1,
+    "symmetries": 6,
+    "status": "proved",
+    "route": "symmetry-order",
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "symmetry": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "rep": 1,
+    "case": "Schmuedgen",
+    "ms": 43.842549,
+    "factor_calls": 2,
+    "gram_size": 0,
+    "chambers_tested": 2,
+    "coefficient_tests": 4,
+    "symmetries": 1,
+    "status": "not-certified",
+    "failed_perm": [
+      0,
+      2,
+      1
+    ]
+  },
+  {
+    "rep": 1,
+    "case": "Lax-Lax",
+    "ms": 34.910175,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 1,
+    "coefficient_tests": 1,
+    "symmetries": 24,
+    "status": "proved",
+    "route": "symmetry-order",
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "symmetry": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        3,
+        2
+      ],
+      [
+        0,
+        2,
+        1,
+        3
+      ],
+      [
+        0,
+        2,
+        3,
+        1
+      ],
+      [
+        0,
+        3,
+        1,
+        2
+      ],
+      [
+        0,
+        3,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        2,
+        3
+      ],
+      [
+        1,
+        0,
+        3,
+        2
+      ],
+      [
+        1,
+        2,
+        0,
+        3
+      ],
+      [
+        1,
+        2,
+        3,
+        0
+      ],
+      [
+        1,
+        3,
+        0,
+        2
+      ],
+      [
+        1,
+        3,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        1,
+        3
+      ],
+      [
+        2,
+        0,
+        3,
+        1
+      ],
+      [
+        2,
+        1,
+        0,
+        3
+      ],
+      [
+        2,
+        1,
+        3,
+        0
+      ],
+      [
+        2,
+        3,
+        0,
+        1
+      ],
+      [
+        2,
+        3,
+        1,
+        0
+      ],
+      [
+        3,
+        0,
+        1,
+        2
+      ],
+      [
+        3,
+        0,
+        2,
+        1
+      ],
+      [
+        3,
+        1,
+        0,
+        2
+      ],
+      [
+        3,
+        1,
+        2,
+        0
+      ],
+      [
+        3,
+        2,
+        0,
+        1
+      ],
+      [
+        3,
+        2,
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "rep": 1,
+    "case": "Choi-Lam",
+    "ms": 4.799426,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "single-AMGM"
+  },
+  {
+    "rep": 1,
+    "case": "Scheiderer",
+    "ms": 26.272134,
+    "factor_calls": 2,
+    "gram_size": 0,
+    "chambers_tested": 2,
+    "coefficient_tests": 4,
+    "symmetries": 1,
+    "status": "not-certified",
+    "failed_perm": [
+      0,
+      2,
+      1
+    ]
+  },
+  {
+    "rep": 1,
+    "case": "Harris",
+    "ms": 68.381203,
+    "factor_calls": 2,
+    "gram_size": 12,
+    "chambers_tested": 1,
+    "coefficient_tests": 3,
+    "symmetries": 6,
+    "status": "not-certified",
+    "failed_perm": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "rep": 1,
+    "case": "AMGM-3",
+    "ms": 4.474845,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "single-AMGM"
+  },
+  {
+    "rep": 1,
+    "case": "pair-square",
+    "ms": 1.438172,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "native-factor"
+  },
+  {
+    "rep": 1,
+    "case": "fourth-flat",
+    "ms": 2.717125,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "native-factor"
+  },
+  {
+    "rep": 1,
+    "case": "two-zero-ratios",
+    "ms": 3.522416,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "native-factor"
+  },
+  {
+    "rep": 1,
+    "case": "scaled-square",
+    "ms": 1.780071,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "native-factor"
+  },
+  {
+    "rep": 1,
+    "case": "strict-offset",
+    "ms": 1.60796,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "single-AMGM"
+  },
+  {
+    "rep": 1,
+    "case": "Schur-3",
+    "ms": 10.383106,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 1,
+    "coefficient_tests": 1,
+    "symmetries": 6,
+    "status": "proved",
+    "route": "symmetry-order",
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "symmetry": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "rep": 1,
+    "case": "Schur-4",
+    "ms": 12.431833,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 1,
+    "coefficient_tests": 1,
+    "symmetries": 6,
+    "status": "proved",
+    "route": "symmetry-order",
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "symmetry": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "rep": 1,
+    "case": "Nesbitt-cleared",
+    "ms": 9.419516,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 1,
+    "coefficient_tests": 1,
+    "symmetries": 6,
+    "status": "proved",
+    "route": "symmetry-order",
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "symmetry": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "rep": 1,
+    "case": "Cauchy-Lagrange",
+    "ms": 3.959287,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "native-factor"
+  },
+  {
+    "rep": 1,
+    "case": "disjoint-pairs",
+    "ms": 3.456017,
+    "factor_calls": 1,
+    "gram_size": 4,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "gram",
+    "basis": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "matrix": [
+      [
+        "1",
+        "-1",
+        "0",
+        "0"
+      ],
+      [
+        "-1",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "1",
+        "-1"
+      ],
+      [
+        "0",
+        "0",
+        "-1",
+        "1"
+      ]
+    ]
+  },
+  {
+    "rep": 1,
+    "case": "connected-pairs",
+    "ms": 4.276619,
+    "factor_calls": 1,
+    "gram_size": 4,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "gram",
+    "basis": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "matrix": [
+      [
+        "1",
+        "-1",
+        "0",
+        "0"
+      ],
+      [
+        "-1",
+        "2",
+        "-1",
+        "0"
+      ],
+      [
+        "0",
+        "-1",
+        "2",
+        "-1"
+      ],
+      [
+        "0",
+        "0",
+        "-1",
+        "1"
+      ]
+    ]
+  },
+  {
+    "rep": 1,
+    "case": "cyclic-square",
+    "ms": 5.119715,
+    "factor_calls": 1,
+    "gram_size": 3,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "gram",
+    "basis": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "matrix": [
+      [
+        "2",
+        "-1",
+        "-1"
+      ],
+      [
+        "-1",
+        "2",
+        "-1"
+      ],
+      [
+        "-1",
+        "-1",
+        "2"
+      ]
+    ]
+  },
+  {
+    "rep": 1,
+    "case": "false-AMGM",
+    "ms": 10.680544,
+    "factor_calls": 2,
+    "gram_size": 0,
+    "chambers_tested": 1,
+    "coefficient_tests": 3,
+    "symmetries": 6,
+    "status": "not-certified",
+    "failed_perm": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "rep": 1,
+    "case": "false-off-diagonal",
+    "ms": 7.889073,
+    "factor_calls": 2,
+    "gram_size": 2,
+    "chambers_tested": 1,
+    "coefficient_tests": 3,
+    "symmetries": 1,
+    "status": "not-certified",
+    "failed_perm": [
+      0,
+      1
+    ]
+  },
+  {
+    "rep": 1,
+    "case": "false-away-from-ones",
+    "ms": 8.048999,
+    "factor_calls": 2,
+    "gram_size": 2,
+    "chambers_tested": 2,
+    "coefficient_tests": 4,
+    "symmetries": 1,
+    "status": "not-certified",
+    "failed_perm": [
+      1,
+      0
+    ]
+  },
+  {
+    "rep": 2,
+    "case": "Motzkin",
+    "ms": 4.547013,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "single-AMGM"
+  },
+  {
+    "rep": 2,
+    "case": "Robinson",
+    "ms": 15.342417,
+    "factor_calls": 1,
+    "gram_size": 4,
+    "chambers_tested": 1,
+    "coefficient_tests": 1,
+    "symmetries": 6,
+    "status": "proved",
+    "route": "symmetry-order",
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "symmetry": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "rep": 2,
+    "case": "Schmuedgen",
+    "ms": 43.538531,
+    "factor_calls": 2,
+    "gram_size": 0,
+    "chambers_tested": 2,
+    "coefficient_tests": 4,
+    "symmetries": 1,
+    "status": "not-certified",
+    "failed_perm": [
+      0,
+      2,
+      1
+    ]
+  },
+  {
+    "rep": 2,
+    "case": "Lax-Lax",
+    "ms": 30.328951,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 1,
+    "coefficient_tests": 1,
+    "symmetries": 24,
+    "status": "proved",
+    "route": "symmetry-order",
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "symmetry": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        3,
+        2
+      ],
+      [
+        0,
+        2,
+        1,
+        3
+      ],
+      [
+        0,
+        2,
+        3,
+        1
+      ],
+      [
+        0,
+        3,
+        1,
+        2
+      ],
+      [
+        0,
+        3,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        2,
+        3
+      ],
+      [
+        1,
+        0,
+        3,
+        2
+      ],
+      [
+        1,
+        2,
+        0,
+        3
+      ],
+      [
+        1,
+        2,
+        3,
+        0
+      ],
+      [
+        1,
+        3,
+        0,
+        2
+      ],
+      [
+        1,
+        3,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        1,
+        3
+      ],
+      [
+        2,
+        0,
+        3,
+        1
+      ],
+      [
+        2,
+        1,
+        0,
+        3
+      ],
+      [
+        2,
+        1,
+        3,
+        0
+      ],
+      [
+        2,
+        3,
+        0,
+        1
+      ],
+      [
+        2,
+        3,
+        1,
+        0
+      ],
+      [
+        3,
+        0,
+        1,
+        2
+      ],
+      [
+        3,
+        0,
+        2,
+        1
+      ],
+      [
+        3,
+        1,
+        0,
+        2
+      ],
+      [
+        3,
+        1,
+        2,
+        0
+      ],
+      [
+        3,
+        2,
+        0,
+        1
+      ],
+      [
+        3,
+        2,
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "rep": 2,
+    "case": "Choi-Lam",
+    "ms": 4.436681,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "single-AMGM"
+  },
+  {
+    "rep": 2,
+    "case": "Scheiderer",
+    "ms": 23.643901,
+    "factor_calls": 2,
+    "gram_size": 0,
+    "chambers_tested": 2,
+    "coefficient_tests": 4,
+    "symmetries": 1,
+    "status": "not-certified",
+    "failed_perm": [
+      0,
+      2,
+      1
+    ]
+  },
+  {
+    "rep": 2,
+    "case": "Harris",
+    "ms": 67.534182,
+    "factor_calls": 2,
+    "gram_size": 12,
+    "chambers_tested": 1,
+    "coefficient_tests": 3,
+    "symmetries": 6,
+    "status": "not-certified",
+    "failed_perm": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "rep": 2,
+    "case": "AMGM-3",
+    "ms": 4.555265,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "single-AMGM"
+  },
+  {
+    "rep": 2,
+    "case": "pair-square",
+    "ms": 1.825723,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "native-factor"
+  },
+  {
+    "rep": 2,
+    "case": "fourth-flat",
+    "ms": 2.094712,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "native-factor"
+  },
+  {
+    "rep": 2,
+    "case": "two-zero-ratios",
+    "ms": 3.517193,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "native-factor"
+  },
+  {
+    "rep": 2,
+    "case": "scaled-square",
+    "ms": 1.357776,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "native-factor"
+  },
+  {
+    "rep": 2,
+    "case": "strict-offset",
+    "ms": 1.844195,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "single-AMGM"
+  },
+  {
+    "rep": 2,
+    "case": "Schur-3",
+    "ms": 10.80761,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 1,
+    "coefficient_tests": 1,
+    "symmetries": 6,
+    "status": "proved",
+    "route": "symmetry-order",
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "symmetry": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "rep": 2,
+    "case": "Schur-4",
+    "ms": 14.617182,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 1,
+    "coefficient_tests": 1,
+    "symmetries": 6,
+    "status": "proved",
+    "route": "symmetry-order",
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "symmetry": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "rep": 2,
+    "case": "Nesbitt-cleared",
+    "ms": 10.693947,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 1,
+    "coefficient_tests": 1,
+    "symmetries": 6,
+    "status": "proved",
+    "route": "symmetry-order",
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "symmetry": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "rep": 2,
+    "case": "Cauchy-Lagrange",
+    "ms": 3.701524,
+    "factor_calls": 1,
+    "gram_size": 0,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "native-factor"
+  },
+  {
+    "rep": 2,
+    "case": "disjoint-pairs",
+    "ms": 3.425684,
+    "factor_calls": 1,
+    "gram_size": 4,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "gram",
+    "basis": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "matrix": [
+      [
+        "1",
+        "-1",
+        "0",
+        "0"
+      ],
+      [
+        "-1",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "1",
+        "-1"
+      ],
+      [
+        "0",
+        "0",
+        "-1",
+        "1"
+      ]
+    ]
+  },
+  {
+    "rep": 2,
+    "case": "connected-pairs",
+    "ms": 4.477125,
+    "factor_calls": 1,
+    "gram_size": 4,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "gram",
+    "basis": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "matrix": [
+      [
+        "1",
+        "-1",
+        "0",
+        "0"
+      ],
+      [
+        "-1",
+        "2",
+        "-1",
+        "0"
+      ],
+      [
+        "0",
+        "-1",
+        "2",
+        "-1"
+      ],
+      [
+        "0",
+        "0",
+        "-1",
+        "1"
+      ]
+    ]
+  },
+  {
+    "rep": 2,
+    "case": "cyclic-square",
+    "ms": 6.17976,
+    "factor_calls": 1,
+    "gram_size": 3,
+    "chambers_tested": 0,
+    "coefficient_tests": 0,
+    "status": "proved",
+    "route": "gram",
+    "basis": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "matrix": [
+      [
+        "2",
+        "-1",
+        "-1"
+      ],
+      [
+        "-1",
+        "2",
+        "-1"
+      ],
+      [
+        "-1",
+        "-1",
+        "2"
+      ]
+    ]
+  },
+  {
+    "rep": 2,
+    "case": "false-AMGM",
+    "ms": 10.598841,
+    "factor_calls": 2,
+    "gram_size": 0,
+    "chambers_tested": 1,
+    "coefficient_tests": 3,
+    "symmetries": 6,
+    "status": "not-certified",
+    "failed_perm": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "rep": 2,
+    "case": "false-off-diagonal",
+    "ms": 7.606994,
+    "factor_calls": 2,
+    "gram_size": 2,
+    "chambers_tested": 1,
+    "coefficient_tests": 3,
+    "symmetries": 1,
+    "status": "not-certified",
+    "failed_perm": [
+      0,
+      1
+    ]
+  },
+  {
+    "rep": 2,
+    "case": "false-away-from-ones",
+    "ms": 6.548376,
+    "factor_calls": 2,
+    "gram_size": 2,
+    "chambers_tested": 2,
+    "coefficient_tests": 4,
+    "symmetries": 1,
+    "status": "not-certified",
+    "failed_perm": [
+      1,
+      0
+    ]
+  }
+]

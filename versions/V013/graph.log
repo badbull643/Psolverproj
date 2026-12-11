@@ -1,0 +1,20 @@
+cycle5 [('all-cuts', 'proved', 1, 1, 1, None, 8.946), ('guided', 'proved', 1, 1, 2, None, 5.316), ('direct-branch', 'proved', None, None, 0, 2, 0.043)]
+cycle7 [('all-cuts', 'proved', 1, 1, 1, None, 3.743), ('guided', 'proved', 1, 1, 2, None, 7.015), ('direct-branch', 'proved', None, None, 0, 3, 0.043)]
+cycle9 [('all-cuts', 'proved', 1, 1, 1, None, 3.234), ('guided', 'proved', 1, 1, 2, None, 7.423), ('direct-branch', 'proved', None, None, 0, 4, 0.128)]
+complete5 [('all-cuts', 'proved', 1, 1, 1, None, 4.442), ('guided', 'proved', 1, 1, 2, None, 4.183), ('direct-branch', 'proved', None, None, 0, 1, 0.02)]
+bipartite3_4 [('all-cuts', 'proved', 0, 0, 1, None, 2.399), ('guided', 'proved', 0, 0, 1, None, 4.504), ('direct-branch', 'proved', None, None, 0, 4, 0.029)]
+grid3_3 [('all-cuts', 'proved', 0, 0, 1, None, 4.173), ('guided', 'proved', 0, 0, 1, None, 3.774), ('direct-branch', 'proved', None, None, 0, 5, 0.092)]
+wheel6 [('all-cuts', 'proved', 7, 7, 1, None, 4.0), ('guided', 'proved', 7, 1, 2, None, 5.761), ('direct-branch', 'proved', None, None, 0, 2, 0.025)]
+wheel8 [('all-cuts', 'proved', 9, 9, 1, None, 4.367), ('guided', 'proved', 9, 1, 2, None, 7.105), ('direct-branch', 'proved', None, None, 0, 3, 0.039)]
+Petersen [('all-cuts', 'proved', 12, 12, 1, None, 5.299), ('guided', 'proved', 12, 7, 8, None, 41.825), ('direct-branch', 'proved', None, None, 0, 4, 0.138)]
+icosahedral [('all-cuts', 'not-certified', 44, 44, 1, None, 11.18), ('guided', 'not-certified', 44, 16, 17, None, 120.258), ('direct-branch', 'proved', None, None, 0, 3, 0.141)]
+dodecahedral [('all-cuts', 'proved', 32, 32, 1, None, 11.537), ('guided', 'proved', 32, 21, 22, None, 206.911), ('direct-branch', 'proved', None, None, 0, 8, 2.294)]
+Chvatal [('all-cuts', 'not-certified', 44, 44, 1, None, 10.978), ('guided', 'not-certified', 44, 16, 17, None, 136.325), ('direct-branch', 'proved', None, None, 0, 4, 0.161)]
+house [('all-cuts', 'proved', 1, 1, 1, None, 3.906), ('guided', 'proved', 1, 1, 2, None, 5.742), ('direct-branch', 'proved', None, None, 0, 2, 0.027)]
+bull [('all-cuts', 'proved', 1, 1, 1, None, 1.896), ('guided', 'proved', 1, 0, 1, None, 3.0), ('direct-branch', 'proved', None, None, 0, 3, 0.021)]
+cycle7-false [('all-cuts', 'not-certified', 1, 1, 1, None, 2.95), ('guided', 'not-certified', 1, 1, 2, None, 5.605), ('direct-branch', 'refuted', None, None, 0, 3, 0.351)]
+Petersen-false [('all-cuts', 'not-certified', 12, 12, 1, None, 6.375), ('guided', 'not-certified', 12, 7, 8, None, 36.083), ('direct-branch', 'refuted', None, None, 0, 4, 0.079)]
+cycle9-loose [('all-cuts', 'proved', 1, 1, 1, None, 2.748), ('guided', 'proved', 1, 0, 1, None, 3.031), ('direct-branch', 'proved', None, None, 0, 4, 0.166)]
+all-cuts total ms 83.869275 LPs 17 selected 168 scans 0
+guided total ms 587.066119 LPs 92 selected 75 scans 1839
+direct-branch total ms 4.090223 LPs 0 selected 0 scans 0

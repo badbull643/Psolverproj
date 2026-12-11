@@ -1,0 +1,1 @@
+Read CONTINUE_FROM_V13.md and RESEARCH_STRATEGY_GUIDE.md. Unzip the standalone V13 checkpoint for executable experiments. Full V12 bundle retained byte-for-byte; original complete N176 archive still separate.
