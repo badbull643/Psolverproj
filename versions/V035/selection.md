@@ -1,0 +1,1 @@
+V35 transfer preselection before consulting statements or solutions. Entire IMO 2014 Day 1, P1 to P3. Manual reasoning with possible prior exposure. Freeze initial arguments and gaps before consulting official solutions. No grading or human experiment.

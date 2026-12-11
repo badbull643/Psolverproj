@@ -1,0 +1,2 @@
+# Follow-up after primary
+Test independent odd-violation blocks (3,5). The singleton lower bound is four binary questions while the separate optimum sums to five. Use the existing solver and a state-table decision check. Test growing conflict between locally shortest and joint rank using k private contradictory pairs plus a common three-row contradiction, k=3 to 10. Validate the fixed solver counts. Verify frozen Olympiad algebra and rook constructions. No new blind data.

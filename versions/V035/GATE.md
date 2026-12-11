@@ -1,0 +1,2 @@
+# Follow-up, constructive large case
+After the two large extremes, challenge the algorithm with distinct tasks designed to have one forced next question at the depth budget. Construct two odd systems of size 2^d+1 with one opposite-charge common row and independent remaining directions. Invertibly recode, shuffle, withhold the shared query. Test d=2,3,4 in 128 dimensions at d+1 queries. Include same-charge controls. Input is designed to fit the theorem. Measure search and audit every successful leaf. No claim of blind inference.
