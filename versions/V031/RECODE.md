@@ -1,0 +1,1 @@
+After grid matched the continuous test, transport every pair by x=Tz where T has rows (2,3),(3,5) and determinant 1. Compare the same four fixed small directions in z. Continuous minima transport exactly. Check original existence by enumerating sign cells of all principal minors of the full pair test, independently of the pseudoinverse rule.
