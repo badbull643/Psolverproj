@@ -1,0 +1,2 @@
+# Exploratory matched factor-extraction comparator and diagnostic refinement
+After primary experiment: compare rank-minor enumeration to conventional coefficient-pivot factorization, same 18 cases and same strict-monotonicity test. Three repetitions for pivot, primary medians as historical measurements (not interleaved). Test extra mixed-coefficient monotone polynomial h=x^3+x^2+x: coefficient sign test inconclusive, completing square provides exact proof of monotonicity. Retain cap and failure of primary method. No comparison of proof search or general solver performance.
