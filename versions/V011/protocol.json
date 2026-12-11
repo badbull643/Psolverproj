@@ -1,0 +1,173 @@
+{
+  "description": "Same observable-only exact recurrence endpoint, polynomial maps Q^2, all real states. No claim of blind selection. V10 transfer plus diagnostics.",
+  "caps": {
+    "max_delay": 4,
+    "max_iterate_degree": 18,
+    "max_iterate_terms": 120,
+    "max_candidate_degree": 2,
+    "max_candidates_per_delay": 12,
+    "wall_seconds_per_method_case": 5
+  },
+  "cases": [
+    {
+      "id": "translation",
+      "T": [
+        "x+1",
+        "y"
+      ],
+      "q": "x**4"
+    },
+    {
+      "id": "shear",
+      "T": [
+        "x+y",
+        "y"
+      ],
+      "q": "x**2"
+    },
+    {
+      "id": "triangular",
+      "T": [
+        "x+y**2",
+        "y+1"
+      ],
+      "q": "x"
+    },
+    {
+      "id": "swap",
+      "T": [
+        "y",
+        "x"
+      ],
+      "q": "x+y"
+    },
+    {
+      "id": "squaring",
+      "T": [
+        "x**2",
+        "y"
+      ],
+      "q": "x"
+    },
+    {
+      "id": "coupled_shears",
+      "T": [
+        "x+y**2",
+        "y+(x+y**2)**2"
+      ],
+      "q": "x"
+    },
+    {
+      "id": "multiplicative",
+      "T": [
+        "x*y",
+        "y"
+      ],
+      "q": "x"
+    },
+    {
+      "id": "singular_affine",
+      "T": [
+        "x*y+1",
+        "y"
+      ],
+      "q": "x"
+    },
+    {
+      "id": "multiplicative_shift",
+      "T": [
+        "x*y",
+        "y+1"
+      ],
+      "q": "x"
+    },
+    {
+      "id": "fibonacci",
+      "T": [
+        "y",
+        "x+y"
+      ],
+      "q": "x"
+    },
+    {
+      "id": "henon",
+      "T": [
+        "1-x**2+y",
+        "x"
+      ],
+      "q": "x"
+    },
+    {
+      "id": "logistic",
+      "T": [
+        "4*x*(1-x)",
+        "y"
+      ],
+      "q": "x"
+    },
+    {
+      "id": "rotation",
+      "T": [
+        "-y",
+        "x"
+      ],
+      "q": "x"
+    },
+    {
+      "id": "sign_loss",
+      "T": [
+        "x+1",
+        "y"
+      ],
+      "q": "x**2"
+    },
+    {
+      "id": "hidden_square",
+      "T": [
+        "y**2",
+        "y+1"
+      ],
+      "q": "x"
+    },
+    {
+      "id": "product_observation",
+      "T": [
+        "x+1",
+        "y+1"
+      ],
+      "q": "x*y"
+    },
+    {
+      "id": "sum_observation",
+      "T": [
+        "x**2",
+        "y**2"
+      ],
+      "q": "x+y"
+    },
+    {
+      "id": "hidden_growth",
+      "T": [
+        "x+y",
+        "y**2"
+      ],
+      "q": "x"
+    },
+    {
+      "id": "symmetric_cubic",
+      "T": [
+        "x**3",
+        "y**3"
+      ],
+      "q": "x+y"
+    },
+    {
+      "id": "degree_cap",
+      "T": [
+        "x**5+y**5",
+        "x*y+1"
+      ],
+      "q": "x+y"
+    }
+  ]
+}

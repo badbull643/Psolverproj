@@ -1,0 +1,7139 @@
+[
+  {
+    "id": "translation",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.21375055899989093,
+    "stats": {
+      "matrix_cells": 824,
+      "max_rows": 13,
+      "max_columns": 20,
+      "max_coeff_bits": 19,
+      "linear_systems": 7,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 9,
+      "cover_checks": 7,
+      "pullbacks": 4,
+      "max_iterate_degree": 4,
+      "max_iterate_terms": 5,
+      "max_iterate_coeff_bits": 9
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 4,
+        "terms": 5,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 4,
+        "terms": 5,
+        "accepted_relations": [
+          {
+            "A": "-3*z0 - z1 - 1",
+            "B": "z0*z1 + z0 - 5*z1**2 - 22*z1 - 5",
+            "fallback": null,
+            "global_": false
+          }
+        ]
+      },
+      {
+        "k": 3,
+        "degree": 4,
+        "terms": 5,
+        "accepted_relations": [
+          {
+            "A": "-3*z1 - z2 - 1",
+            "B": "z1*z2 + z1 - 5*z2**2 - 22*z2 - 5",
+            "fallback": null,
+            "global_": false
+          },
+          {
+            "A": "-z0/4 - 3*z1/2 - z2/2 - 3/2",
+            "B": "z0 + z1**2/8 - 19*z1/4 - 19*z2**2/8 - 65*z2/4 - 147/8",
+            "fallback": null,
+            "global_": false
+          },
+          {
+            "A": "-z0/4 - 11*z1/2 - 3*z2/2 - 3/2",
+            "B": "z0*z2 - 3*z1**2/8 + 17*z1/4 - 63*z2**2/8 - 121*z2/4 - 119/8",
+            "fallback": null,
+            "global_": false
+          },
+          {
+            "A": "z0 + 21*z1 + 6*z2 + 7",
+            "B": "z0*z1 - 4*z1**2 - 31*z1 + 31*z2**2 + 130*z2 + 63",
+            "fallback": null,
+            "global_": false
+          },
+          {
+            "A": "7*z0/2 + 77*z1 + 21*z2 + 21",
+            "B": "z0**2 - 43*z1**2/4 - 567*z1/2 + 445*z2**2/4 + 847*z2/2 + 769/4",
+            "fallback": null,
+            "global_": false
+          }
+        ]
+      },
+      {
+        "k": 4,
+        "degree": 4,
+        "terms": 5,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z0 + 4*z1 - 6*z2 + 4*z3 + 24",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 4,
+      "h": [
+        "x**4",
+        "x**4 + 4*x**3 + 6*x**2 + 4*x + 1",
+        "x**4 + 8*x**3 + 24*x**2 + 32*x + 16",
+        "x**4 + 12*x**3 + 54*x**2 + 108*x + 81"
+      ],
+      "target": "x**4 + 16*x**3 + 96*x**2 + 256*x + 256",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z0 + 4*z1 - 6*z2 + 4*z3 + 24",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "translation",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.16275811800005613,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 4,
+      "basis_terms": 321,
+      "candidates": 6,
+      "cover_checks": 6,
+      "pullbacks": 4,
+      "max_iterate_degree": 4,
+      "max_iterate_terms": 5,
+      "max_iterate_coeff_bits": 9
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 4,
+        "terms": 5,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 4,
+        "terms": 5,
+        "accepted_relations": [
+          {
+            "A": "z0 + z1/3 + 1/3",
+            "B": "-z0*z1/3 - z0/3 + 5*z1**2/3 + 22*z1/3 + 5/3",
+            "fallback": null,
+            "global_": false
+          },
+          {
+            "A": "z1**2 + 17*z1/4 + 1",
+            "B": "-9*z0**3/16 + 39*z0**2*z1/16 + 39*z0**2/16 - 67*z0*z1**2/16 + 545*z0*z1/8 - 67*z0/16 + 53*z1**3/16 + 747*z1**2/16 + 747*z1/16 + 53/16",
+            "fallback": null,
+            "global_": false
+          }
+        ]
+      },
+      {
+        "k": 3,
+        "degree": 4,
+        "terms": 5,
+        "accepted_relations": [
+          {
+            "A": "z0 + 4",
+            "B": "-4*z0 - z1**2/2 + 2*z1*z2 + 21*z1 - z2**2/2 + 21*z2 + 127/2",
+            "fallback": null,
+            "global_": false
+          },
+          {
+            "A": "z1 - 1",
+            "B": "-z0*z2 + z0 + z1**2/2 + z1*z2 - 8*z1 + z2**2/2 - 8*z2 - 17/2",
+            "fallback": null,
+            "global_": false
+          },
+          {
+            "A": "z2 + 4",
+            "B": "3*z0*z2 - 3*z0 - 3*z1**2/2 - 4*z1*z2 + 23*z1 + 7*z2**2/2 + 46*z2 + 61/2",
+            "fallback": null,
+            "global_": false
+          }
+        ]
+      },
+      {
+        "k": 4,
+        "degree": 4,
+        "terms": 5,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z0 + 4*z1 - 6*z2 + 4*z3 + 24",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 4,
+      "h": [
+        "x**4",
+        "x**4 + 4*x**3 + 6*x**2 + 4*x + 1",
+        "x**4 + 8*x**3 + 24*x**2 + 32*x + 16",
+        "x**4 + 12*x**3 + 54*x**2 + 108*x + 81"
+      ],
+      "target": "x**4 + 16*x**3 + 96*x**2 + 256*x + 256",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z0 + 4*z1 - 6*z2 + 4*z3 + 24",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "shear",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.019730552000055468,
+    "stats": {
+      "matrix_cells": 434,
+      "max_rows": 16,
+      "max_columns": 12,
+      "max_coeff_bits": 6,
+      "linear_systems": 5,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 3,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 3,
+      "max_iterate_coeff_bits": 4
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": []
+      },
+      {
+        "k": 3,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0 - 3*z1 + 3*z2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 3,
+      "h": [
+        "x**2",
+        "x**2 + 2*x*y + y**2",
+        "x**2 + 4*x*y + 4*y**2"
+      ],
+      "target": "x**2 + 6*x*y + 9*y**2",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0 - 3*z1 + 3*z2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "shear",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.013058748000275955,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 3,
+      "basis_terms": 73,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 3,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 3,
+      "max_iterate_coeff_bits": 4
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": []
+      },
+      {
+        "k": 3,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0 - 3*z1 + 3*z2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 3,
+      "h": [
+        "x**2",
+        "x**2 + 2*x*y + y**2",
+        "x**2 + 4*x*y + 4*y**2"
+      ],
+      "target": "x**2 + 6*x*y + 9*y**2",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0 - 3*z1 + 3*z2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "triangular",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.017783131999749457,
+    "stats": {
+      "matrix_cells": 398,
+      "max_rows": 16,
+      "max_columns": 12,
+      "max_coeff_bits": 4,
+      "linear_systems": 5,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 3,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 4,
+      "max_iterate_coeff_bits": 3
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 4,
+        "accepted_relations": []
+      },
+      {
+        "k": 3,
+        "degree": 2,
+        "terms": 4,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0 - 3*z1 + 3*z2 + 2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 3,
+      "h": [
+        "x",
+        "x + y**2",
+        "x + 2*y**2 + 2*y + 1"
+      ],
+      "target": "x + 3*y**2 + 6*y + 5",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0 - 3*z1 + 3*z2 + 2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "triangular",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.009964658999706444,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 3,
+      "basis_terms": 42,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 3,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 4,
+      "max_iterate_coeff_bits": 3
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 4,
+        "accepted_relations": []
+      },
+      {
+        "k": 3,
+        "degree": 2,
+        "terms": 4,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0 - 3*z1 + 3*z2 + 2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 3,
+      "h": [
+        "x",
+        "x + y**2",
+        "x + 2*y**2 + 2*y + 1"
+      ],
+      "target": "x + 3*y**2 + 6*y + 5",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0 - 3*z1 + 3*z2 + 2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "swap",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.0028713860001516878,
+    "stats": {
+      "matrix_cells": 24,
+      "max_rows": 6,
+      "max_columns": 4,
+      "max_coeff_bits": 2,
+      "linear_systems": 1,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 1,
+      "max_iterate_degree": 1,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 1,
+        "terms": 2,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 1,
+      "h": [
+        "x + y"
+      ],
+      "target": "x + y",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "swap",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.0024778100000730774,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 1,
+      "basis_terms": 5,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 1,
+      "max_iterate_degree": 1,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 1,
+        "terms": 2,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 1,
+      "h": [
+        "x + y"
+      ],
+      "target": "x + y",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "squaring",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.002239433999875473,
+    "stats": {
+      "matrix_cells": 12,
+      "max_rows": 3,
+      "max_columns": 4,
+      "max_coeff_bits": 1,
+      "linear_systems": 1,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 1,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 1,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 1,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0**2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 1,
+      "h": [
+        "x"
+      ],
+      "target": "x**2",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0**2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "squaring",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.002005135999752383,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 1,
+      "basis_terms": 4,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 1,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 1,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 1,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0**2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 1,
+      "h": [
+        "x"
+      ],
+      "target": "x**2",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0**2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "coupled_shears",
+    "method": "selective",
+    "status": "iterate_cap",
+    "seconds": 0.0659845749996748,
+    "stats": {
+      "matrix_cells": 636,
+      "max_rows": 40,
+      "max_columns": 12,
+      "max_coeff_bits": 5,
+      "linear_systems": 4,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 0,
+      "cover_checks": 0,
+      "pullbacks": 3,
+      "max_iterate_degree": 32,
+      "max_iterate_terms": 102,
+      "max_iterate_coeff_bits": 15
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 8,
+        "terms": 10,
+        "accepted_relations": []
+      }
+    ],
+    "result": null,
+    "repeat": 0
+  },
+  {
+    "id": "coupled_shears",
+    "method": "elimination",
+    "status": "iterate_cap",
+    "seconds": 0.013810435999857873,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 31,
+      "candidates": 0,
+      "cover_checks": 0,
+      "pullbacks": 3,
+      "max_iterate_degree": 32,
+      "max_iterate_terms": 102,
+      "max_iterate_coeff_bits": 15
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 8,
+        "terms": 10,
+        "accepted_relations": []
+      }
+    ],
+    "result": null,
+    "repeat": 0
+  },
+  {
+    "id": "multiplicative",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.006443225000111852,
+    "stats": {
+      "matrix_cells": 233,
+      "max_rows": 11,
+      "max_columns": 12,
+      "max_coeff_bits": 1,
+      "linear_systems": 4,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 3,
+      "max_iterate_terms": 1,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 1,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 3,
+        "terms": 1,
+        "accepted_relations": [
+          {
+            "A": "z0",
+            "B": "z1**2",
+            "fallback": "0",
+            "power": 1,
+            "quotient": "y**2",
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "x*y"
+      ],
+      "target": "x*y**2",
+      "branches": [
+        {
+          "A": "z0",
+          "B": "z1**2",
+          "fallback": "0",
+          "power": 1,
+          "quotient": "y**2",
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "multiplicative",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.004854889999933221,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 12,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 3,
+      "max_iterate_terms": 1,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 1,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 3,
+        "terms": 1,
+        "accepted_relations": [
+          {
+            "A": "z0",
+            "B": "z1**2",
+            "fallback": "0",
+            "power": 1,
+            "quotient": "y**2",
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "x*y"
+      ],
+      "target": "x*y**2",
+      "branches": [
+        {
+          "A": "z0",
+          "B": "z1**2",
+          "fallback": "0",
+          "power": 1,
+          "quotient": "y**2",
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "singular_affine",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.049673182999868004,
+    "stats": {
+      "matrix_cells": 844,
+      "max_rows": 23,
+      "max_columns": 20,
+      "max_coeff_bits": 3,
+      "linear_systems": 6,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 4,
+      "cover_checks": 3,
+      "pullbacks": 3,
+      "max_iterate_degree": 4,
+      "max_iterate_terms": 4,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 3,
+        "terms": 3,
+        "accepted_relations": [
+          {
+            "A": "z0",
+            "B": "z0 + z1**2 - z1",
+            "fallback": null,
+            "global_": false
+          }
+        ]
+      },
+      {
+        "k": 3,
+        "degree": 4,
+        "terms": 4,
+        "accepted_relations": [
+          {
+            "A": "z1",
+            "B": "z1 + z2**2 - z2",
+            "fallback": null,
+            "global_": false
+          },
+          {
+            "A": "z0",
+            "B": "z0 + z1*z2 - z2",
+            "fallback": null,
+            "global_": false
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 3,
+      "h": [
+        "x",
+        "x*y + 1",
+        "x*y**2 + y + 1"
+      ],
+      "target": "x*y**3 + y**2 + y + 1",
+      "branches": [
+        {
+          "A": "z1",
+          "B": "z1 + z2**2 - z2",
+          "fallback": null,
+          "global_": false
+        },
+        {
+          "A": "z0",
+          "B": "z0 + z1*z2 - z2",
+          "fallback": null,
+          "global_": false
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "singular_affine",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.021061784999801603,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 3,
+      "basis_terms": 40,
+      "candidates": 3,
+      "cover_checks": 3,
+      "pullbacks": 3,
+      "max_iterate_degree": 4,
+      "max_iterate_terms": 4,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 3,
+        "terms": 3,
+        "accepted_relations": [
+          {
+            "A": "z0",
+            "B": "z0 + z1**2 - z1",
+            "fallback": null,
+            "global_": false
+          }
+        ]
+      },
+      {
+        "k": 3,
+        "degree": 4,
+        "terms": 4,
+        "accepted_relations": [
+          {
+            "A": "z0",
+            "B": "z0 + z1*z2 - z2",
+            "fallback": null,
+            "global_": false
+          },
+          {
+            "A": "z1",
+            "B": "z1 + z2**2 - z2",
+            "fallback": null,
+            "global_": false
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 3,
+      "h": [
+        "x",
+        "x*y + 1",
+        "x*y**2 + y + 1"
+      ],
+      "target": "x*y**3 + y**2 + y + 1",
+      "branches": [
+        {
+          "A": "z0",
+          "B": "z0 + z1*z2 - z2",
+          "fallback": null,
+          "global_": false
+        },
+        {
+          "A": "z1",
+          "B": "z1 + z2**2 - z2",
+          "fallback": null,
+          "global_": false
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "multiplicative_shift",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.0108420470000965,
+    "stats": {
+      "matrix_cells": 245,
+      "max_rows": 12,
+      "max_columns": 12,
+      "max_coeff_bits": 1,
+      "linear_systems": 4,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 3,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 1,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 3,
+        "terms": 2,
+        "accepted_relations": [
+          {
+            "A": "z0",
+            "B": "z0*z1 + z1**2",
+            "fallback": "0",
+            "power": 1,
+            "quotient": "y**2 + y",
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "x*y"
+      ],
+      "target": "x*y**2 + x*y",
+      "branches": [
+        {
+          "A": "z0",
+          "B": "z0*z1 + z1**2",
+          "fallback": "0",
+          "power": 1,
+          "quotient": "y**2 + y",
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "multiplicative_shift",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.009361530999740353,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 14,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 3,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 1,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 3,
+        "terms": 2,
+        "accepted_relations": [
+          {
+            "A": "z0",
+            "B": "z0*z1 + z1**2",
+            "fallback": "0",
+            "power": 1,
+            "quotient": "y**2 + y",
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "x*y"
+      ],
+      "target": "x*y**2 + x*y",
+      "branches": [
+        {
+          "A": "z0",
+          "B": "z0*z1 + z1**2",
+          "fallback": "0",
+          "power": 1,
+          "quotient": "y**2 + y",
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "fibonacci",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.009530733000246983,
+    "stats": {
+      "matrix_cells": 94,
+      "max_rows": 6,
+      "max_columns": 7,
+      "max_coeff_bits": 1,
+      "linear_systems": 3,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 1,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 1,
+        "terms": 1,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 1,
+        "terms": 2,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0 + z1",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "y"
+      ],
+      "target": "x + y",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0 + z1",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "fibonacci",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.005075929000213364,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 11,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 1,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 1,
+        "terms": 1,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 1,
+        "terms": 2,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0 + z1",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "y"
+      ],
+      "target": "x + y",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0 + z1",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "henon",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.016662729000017862,
+    "stats": {
+      "matrix_cells": 127,
+      "max_rows": 9,
+      "max_columns": 7,
+      "max_coeff_bits": 2,
+      "linear_systems": 3,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 4,
+      "max_iterate_terms": 6,
+      "max_iterate_coeff_bits": 2
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 4,
+        "terms": 6,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0 - z1**2 + 1",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "-x**2 + y + 1"
+      ],
+      "target": "-x**4 + 2*x**2*y + 2*x**2 + x - y**2 - 2*y",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0 - z1**2 + 1",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "henon",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.0073137720000886475,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 16,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 4,
+      "max_iterate_terms": 6,
+      "max_iterate_coeff_bits": 2
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 4,
+        "terms": 6,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0 - z1**2 + 1",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "-x**2 + y + 1"
+      ],
+      "target": "-x**4 + 2*x**2*y + 2*x**2 + x - y**2 - 2*y",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0 - z1**2 + 1",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "logistic",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.004913677000331518,
+    "stats": {
+      "matrix_cells": 12,
+      "max_rows": 3,
+      "max_columns": 4,
+      "max_coeff_bits": 3,
+      "linear_systems": 1,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 1,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 3
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 2,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-4*z0**2 + 4*z0",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 1,
+      "h": [
+        "x"
+      ],
+      "target": "-4*x**2 + 4*x",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-4*z0**2 + 4*z0",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "logistic",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.0037497640000765387,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 1,
+      "basis_terms": 5,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 1,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 3
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 2,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-4*z0**2 + 4*z0",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 1,
+      "h": [
+        "x"
+      ],
+      "target": "-4*x**2 + 4*x",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-4*z0**2 + 4*z0",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "rotation",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.006882098999994923,
+    "stats": {
+      "matrix_cells": 94,
+      "max_rows": 6,
+      "max_columns": 7,
+      "max_coeff_bits": 1,
+      "linear_systems": 3,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 1,
+      "max_iterate_terms": 1,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 1,
+        "terms": 1,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 1,
+        "terms": 1,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z0",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "-y"
+      ],
+      "target": "-x",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z0",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "rotation",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.0040755790000730485,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 10,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 1,
+      "max_iterate_terms": 1,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 1,
+        "terms": 1,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 1,
+        "terms": 1,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z0",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "-y"
+      ],
+      "target": "-x",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z0",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "sign_loss",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.009895947000131855,
+    "stats": {
+      "matrix_cells": 93,
+      "max_rows": 7,
+      "max_columns": 7,
+      "max_coeff_bits": 3,
+      "linear_systems": 3,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 3,
+      "max_iterate_coeff_bits": 3
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z0 + 2*z1 + 2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x**2",
+        "x**2 + 2*x + 1"
+      ],
+      "target": "x**2 + 4*x + 4",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z0 + 2*z1 + 2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "sign_loss",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.007836740000129794,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 24,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 3,
+      "max_iterate_coeff_bits": 3
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z0 + 2*z1 + 2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x**2",
+        "x**2 + 2*x + 1"
+      ],
+      "target": "x**2 + 4*x + 4",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z0 + 2*z1 + 2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "hidden_square",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.016740851000122348,
+    "stats": {
+      "matrix_cells": 380,
+      "max_rows": 15,
+      "max_columns": 12,
+      "max_coeff_bits": 3,
+      "linear_systems": 5,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 3,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 3,
+      "max_iterate_coeff_bits": 3
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 1,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": []
+      },
+      {
+        "k": 3,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z1 + 2*z2 + 2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 3,
+      "h": [
+        "x",
+        "y**2",
+        "y**2 + 2*y + 1"
+      ],
+      "target": "y**2 + 4*y + 4",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z1 + 2*z2 + 2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "hidden_square",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.010159119000036299,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 3,
+      "basis_terms": 32,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 3,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 3,
+      "max_iterate_coeff_bits": 3
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 1,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": []
+      },
+      {
+        "k": 3,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z1 + 2*z2 + 2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 3,
+      "h": [
+        "x",
+        "y**2",
+        "y**2 + 2*y + 1"
+      ],
+      "target": "y**2 + 4*y + 4",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z1 + 2*z2 + 2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "product_observation",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.011297644000023865,
+    "stats": {
+      "matrix_cells": 143,
+      "max_rows": 10,
+      "max_columns": 7,
+      "max_coeff_bits": 3,
+      "linear_systems": 3,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 4,
+      "max_iterate_coeff_bits": 3
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 4,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 4,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z0 + 2*z1 + 2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x*y",
+        "x*y + x + y + 1"
+      ],
+      "target": "x*y + 2*x + 2*y + 4",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z0 + 2*z1 + 2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "product_observation",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.007505145999857632,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 24,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 4,
+      "max_iterate_coeff_bits": 3
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 4,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 4,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z0 + 2*z1 + 2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x*y",
+        "x*y + x + y + 1"
+      ],
+      "target": "x*y + 2*x + 2*y + 4",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z0 + 2*z1 + 2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "sum_observation",
+    "method": "selective",
+    "status": "delay_cap",
+    "seconds": 0.060769437000089965,
+    "stats": {
+      "matrix_cells": 6325,
+      "max_rows": 114,
+      "max_columns": 30,
+      "max_coeff_bits": 2,
+      "linear_systems": 8,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 0,
+      "cover_checks": 0,
+      "pullbacks": 4,
+      "max_iterate_degree": 16,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 4,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 3,
+        "degree": 8,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 4,
+        "degree": 16,
+        "terms": 2,
+        "accepted_relations": []
+      }
+    ],
+    "result": null,
+    "repeat": 0
+  },
+  {
+    "id": "sum_observation",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.010702218999995239,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 18,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 4,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 4,
+        "terms": 2,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z0**4/2 + z0**2*z1 + z1**2/2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x + y",
+        "x**2 + y**2"
+      ],
+      "target": "x**4 + y**4",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z0**4/2 + z0**2*z1 + z1**2/2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "hidden_growth",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.009249803999864525,
+    "stats": {
+      "matrix_cells": 100,
+      "max_rows": 7,
+      "max_columns": 7,
+      "max_coeff_bits": 2,
+      "linear_systems": 3,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 3,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 1,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0**2 - 2*z0*z1 + z1**2 + z1",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "x + y"
+      ],
+      "target": "x + y**2 + y",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0**2 - 2*z0*z1 + z1**2 + z1",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "hidden_growth",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.00604001400006382,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 15,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 3,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 1,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0**2 - 2*z0*z1 + z1**2 + z1",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "x + y"
+      ],
+      "target": "x + y**2 + y",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0**2 - 2*z0*z1 + z1**2 + z1",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 0
+  },
+  {
+    "id": "symmetric_cubic",
+    "method": "selective",
+    "status": "iterate_cap",
+    "seconds": 0.012970184999630874,
+    "stats": {
+      "matrix_cells": 799,
+      "max_rows": 45,
+      "max_columns": 12,
+      "max_coeff_bits": 2,
+      "linear_systems": 4,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 0,
+      "cover_checks": 0,
+      "pullbacks": 3,
+      "max_iterate_degree": 27,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 3,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 9,
+        "terms": 2,
+        "accepted_relations": []
+      }
+    ],
+    "result": null,
+    "repeat": 0
+  },
+  {
+    "id": "symmetric_cubic",
+    "method": "elimination",
+    "status": "iterate_cap",
+    "seconds": 0.04038424100008342,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 36,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 3,
+      "max_iterate_degree": 27,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 3,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 9,
+        "terms": 2,
+        "accepted_relations": [
+          {
+            "A": "z0**3",
+            "B": "-z0**9*z1/9 + z0**6*z1**2/3 + 2*z0**3*z1**3/3 + z1**4/9",
+            "fallback": null,
+            "global_": false
+          }
+        ]
+      }
+    ],
+    "result": null,
+    "repeat": 0
+  },
+  {
+    "id": "degree_cap",
+    "method": "selective",
+    "status": "iterate_cap",
+    "seconds": 0.00964846899978511,
+    "stats": {
+      "matrix_cells": 170,
+      "max_rows": 23,
+      "max_columns": 6,
+      "max_coeff_bits": 2,
+      "linear_systems": 2,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 0,
+      "cover_checks": 0,
+      "pullbacks": 2,
+      "max_iterate_degree": 25,
+      "max_iterate_terms": 16,
+      "max_iterate_coeff_bits": 4
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 5,
+        "terms": 4,
+        "accepted_relations": []
+      }
+    ],
+    "result": null,
+    "repeat": 0
+  },
+  {
+    "id": "degree_cap",
+    "method": "elimination",
+    "status": "iterate_cap",
+    "seconds": 0.005087185999855137,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 1,
+      "basis_terms": 12,
+      "candidates": 0,
+      "cover_checks": 0,
+      "pullbacks": 2,
+      "max_iterate_degree": 25,
+      "max_iterate_terms": 16,
+      "max_iterate_coeff_bits": 4
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 5,
+        "terms": 4,
+        "accepted_relations": []
+      }
+    ],
+    "result": null,
+    "repeat": 0
+  },
+  {
+    "id": "translation",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.11508259000038379,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 4,
+      "basis_terms": 321,
+      "candidates": 6,
+      "cover_checks": 6,
+      "pullbacks": 4,
+      "max_iterate_degree": 4,
+      "max_iterate_terms": 5,
+      "max_iterate_coeff_bits": 9
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 4,
+        "terms": 5,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 4,
+        "terms": 5,
+        "accepted_relations": [
+          {
+            "A": "z0 + z1/3 + 1/3",
+            "B": "-z0*z1/3 - z0/3 + 5*z1**2/3 + 22*z1/3 + 5/3",
+            "fallback": null,
+            "global_": false
+          },
+          {
+            "A": "z1**2 + 17*z1/4 + 1",
+            "B": "-9*z0**3/16 + 39*z0**2*z1/16 + 39*z0**2/16 - 67*z0*z1**2/16 + 545*z0*z1/8 - 67*z0/16 + 53*z1**3/16 + 747*z1**2/16 + 747*z1/16 + 53/16",
+            "fallback": null,
+            "global_": false
+          }
+        ]
+      },
+      {
+        "k": 3,
+        "degree": 4,
+        "terms": 5,
+        "accepted_relations": [
+          {
+            "A": "z0 + 4",
+            "B": "-4*z0 - z1**2/2 + 2*z1*z2 + 21*z1 - z2**2/2 + 21*z2 + 127/2",
+            "fallback": null,
+            "global_": false
+          },
+          {
+            "A": "z1 - 1",
+            "B": "-z0*z2 + z0 + z1**2/2 + z1*z2 - 8*z1 + z2**2/2 - 8*z2 - 17/2",
+            "fallback": null,
+            "global_": false
+          },
+          {
+            "A": "z2 + 4",
+            "B": "3*z0*z2 - 3*z0 - 3*z1**2/2 - 4*z1*z2 + 23*z1 + 7*z2**2/2 + 46*z2 + 61/2",
+            "fallback": null,
+            "global_": false
+          }
+        ]
+      },
+      {
+        "k": 4,
+        "degree": 4,
+        "terms": 5,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z0 + 4*z1 - 6*z2 + 4*z3 + 24",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 4,
+      "h": [
+        "x**4",
+        "x**4 + 4*x**3 + 6*x**2 + 4*x + 1",
+        "x**4 + 8*x**3 + 24*x**2 + 32*x + 16",
+        "x**4 + 12*x**3 + 54*x**2 + 108*x + 81"
+      ],
+      "target": "x**4 + 16*x**3 + 96*x**2 + 256*x + 256",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z0 + 4*z1 - 6*z2 + 4*z3 + 24",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "translation",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.09360916199966596,
+    "stats": {
+      "matrix_cells": 824,
+      "max_rows": 13,
+      "max_columns": 20,
+      "max_coeff_bits": 19,
+      "linear_systems": 7,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 9,
+      "cover_checks": 7,
+      "pullbacks": 4,
+      "max_iterate_degree": 4,
+      "max_iterate_terms": 5,
+      "max_iterate_coeff_bits": 9
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 4,
+        "terms": 5,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 4,
+        "terms": 5,
+        "accepted_relations": [
+          {
+            "A": "-3*z0 - z1 - 1",
+            "B": "z0*z1 + z0 - 5*z1**2 - 22*z1 - 5",
+            "fallback": null,
+            "global_": false
+          }
+        ]
+      },
+      {
+        "k": 3,
+        "degree": 4,
+        "terms": 5,
+        "accepted_relations": [
+          {
+            "A": "-3*z1 - z2 - 1",
+            "B": "z1*z2 + z1 - 5*z2**2 - 22*z2 - 5",
+            "fallback": null,
+            "global_": false
+          },
+          {
+            "A": "-z0/4 - 3*z1/2 - z2/2 - 3/2",
+            "B": "z0 + z1**2/8 - 19*z1/4 - 19*z2**2/8 - 65*z2/4 - 147/8",
+            "fallback": null,
+            "global_": false
+          },
+          {
+            "A": "-z0/4 - 11*z1/2 - 3*z2/2 - 3/2",
+            "B": "z0*z2 - 3*z1**2/8 + 17*z1/4 - 63*z2**2/8 - 121*z2/4 - 119/8",
+            "fallback": null,
+            "global_": false
+          },
+          {
+            "A": "z0 + 21*z1 + 6*z2 + 7",
+            "B": "z0*z1 - 4*z1**2 - 31*z1 + 31*z2**2 + 130*z2 + 63",
+            "fallback": null,
+            "global_": false
+          },
+          {
+            "A": "7*z0/2 + 77*z1 + 21*z2 + 21",
+            "B": "z0**2 - 43*z1**2/4 - 567*z1/2 + 445*z2**2/4 + 847*z2/2 + 769/4",
+            "fallback": null,
+            "global_": false
+          }
+        ]
+      },
+      {
+        "k": 4,
+        "degree": 4,
+        "terms": 5,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z0 + 4*z1 - 6*z2 + 4*z3 + 24",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 4,
+      "h": [
+        "x**4",
+        "x**4 + 4*x**3 + 6*x**2 + 4*x + 1",
+        "x**4 + 8*x**3 + 24*x**2 + 32*x + 16",
+        "x**4 + 12*x**3 + 54*x**2 + 108*x + 81"
+      ],
+      "target": "x**4 + 16*x**3 + 96*x**2 + 256*x + 256",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z0 + 4*z1 - 6*z2 + 4*z3 + 24",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "shear",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.0123354899997139,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 3,
+      "basis_terms": 73,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 3,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 3,
+      "max_iterate_coeff_bits": 4
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": []
+      },
+      {
+        "k": 3,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0 - 3*z1 + 3*z2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 3,
+      "h": [
+        "x**2",
+        "x**2 + 2*x*y + y**2",
+        "x**2 + 4*x*y + 4*y**2"
+      ],
+      "target": "x**2 + 6*x*y + 9*y**2",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0 - 3*z1 + 3*z2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "shear",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.013197613999636815,
+    "stats": {
+      "matrix_cells": 434,
+      "max_rows": 16,
+      "max_columns": 12,
+      "max_coeff_bits": 6,
+      "linear_systems": 5,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 3,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 3,
+      "max_iterate_coeff_bits": 4
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": []
+      },
+      {
+        "k": 3,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0 - 3*z1 + 3*z2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 3,
+      "h": [
+        "x**2",
+        "x**2 + 2*x*y + y**2",
+        "x**2 + 4*x*y + 4*y**2"
+      ],
+      "target": "x**2 + 6*x*y + 9*y**2",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0 - 3*z1 + 3*z2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "triangular",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.009107052000217664,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 3,
+      "basis_terms": 42,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 3,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 4,
+      "max_iterate_coeff_bits": 3
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 4,
+        "accepted_relations": []
+      },
+      {
+        "k": 3,
+        "degree": 2,
+        "terms": 4,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0 - 3*z1 + 3*z2 + 2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 3,
+      "h": [
+        "x",
+        "x + y**2",
+        "x + 2*y**2 + 2*y + 1"
+      ],
+      "target": "x + 3*y**2 + 6*y + 5",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0 - 3*z1 + 3*z2 + 2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "triangular",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.013711448999856657,
+    "stats": {
+      "matrix_cells": 398,
+      "max_rows": 16,
+      "max_columns": 12,
+      "max_coeff_bits": 4,
+      "linear_systems": 5,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 3,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 4,
+      "max_iterate_coeff_bits": 3
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 4,
+        "accepted_relations": []
+      },
+      {
+        "k": 3,
+        "degree": 2,
+        "terms": 4,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0 - 3*z1 + 3*z2 + 2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 3,
+      "h": [
+        "x",
+        "x + y**2",
+        "x + 2*y**2 + 2*y + 1"
+      ],
+      "target": "x + 3*y**2 + 6*y + 5",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0 - 3*z1 + 3*z2 + 2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "swap",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.0034147850001318147,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 1,
+      "basis_terms": 5,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 1,
+      "max_iterate_degree": 1,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 1,
+        "terms": 2,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 1,
+      "h": [
+        "x + y"
+      ],
+      "target": "x + y",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "swap",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.003476947999843105,
+    "stats": {
+      "matrix_cells": 24,
+      "max_rows": 6,
+      "max_columns": 4,
+      "max_coeff_bits": 2,
+      "linear_systems": 1,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 1,
+      "max_iterate_degree": 1,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 1,
+        "terms": 2,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 1,
+      "h": [
+        "x + y"
+      ],
+      "target": "x + y",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "squaring",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.0028821820001212473,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 1,
+      "basis_terms": 4,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 1,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 1,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 1,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0**2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 1,
+      "h": [
+        "x"
+      ],
+      "target": "x**2",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0**2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "squaring",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.00476019500001712,
+    "stats": {
+      "matrix_cells": 12,
+      "max_rows": 3,
+      "max_columns": 4,
+      "max_coeff_bits": 1,
+      "linear_systems": 1,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 1,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 1,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 1,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0**2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 1,
+      "h": [
+        "x"
+      ],
+      "target": "x**2",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0**2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "coupled_shears",
+    "method": "elimination",
+    "status": "iterate_cap",
+    "seconds": 0.017660543999681977,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 31,
+      "candidates": 0,
+      "cover_checks": 0,
+      "pullbacks": 3,
+      "max_iterate_degree": 32,
+      "max_iterate_terms": 102,
+      "max_iterate_coeff_bits": 15
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 8,
+        "terms": 10,
+        "accepted_relations": []
+      }
+    ],
+    "result": null,
+    "repeat": 1
+  },
+  {
+    "id": "coupled_shears",
+    "method": "selective",
+    "status": "iterate_cap",
+    "seconds": 0.01429911400009587,
+    "stats": {
+      "matrix_cells": 636,
+      "max_rows": 40,
+      "max_columns": 12,
+      "max_coeff_bits": 5,
+      "linear_systems": 4,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 0,
+      "cover_checks": 0,
+      "pullbacks": 3,
+      "max_iterate_degree": 32,
+      "max_iterate_terms": 102,
+      "max_iterate_coeff_bits": 15
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 8,
+        "terms": 10,
+        "accepted_relations": []
+      }
+    ],
+    "result": null,
+    "repeat": 1
+  },
+  {
+    "id": "multiplicative",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.004978635000043141,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 12,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 3,
+      "max_iterate_terms": 1,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 1,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 3,
+        "terms": 1,
+        "accepted_relations": [
+          {
+            "A": "z0",
+            "B": "z1**2",
+            "fallback": "0",
+            "power": 1,
+            "quotient": "y**2",
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "x*y"
+      ],
+      "target": "x*y**2",
+      "branches": [
+        {
+          "A": "z0",
+          "B": "z1**2",
+          "fallback": "0",
+          "power": 1,
+          "quotient": "y**2",
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "multiplicative",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.009041414999956032,
+    "stats": {
+      "matrix_cells": 233,
+      "max_rows": 11,
+      "max_columns": 12,
+      "max_coeff_bits": 1,
+      "linear_systems": 4,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 3,
+      "max_iterate_terms": 1,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 1,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 3,
+        "terms": 1,
+        "accepted_relations": [
+          {
+            "A": "z0",
+            "B": "z1**2",
+            "fallback": "0",
+            "power": 1,
+            "quotient": "y**2",
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "x*y"
+      ],
+      "target": "x*y**2",
+      "branches": [
+        {
+          "A": "z0",
+          "B": "z1**2",
+          "fallback": "0",
+          "power": 1,
+          "quotient": "y**2",
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "singular_affine",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.024871747999895888,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 3,
+      "basis_terms": 40,
+      "candidates": 3,
+      "cover_checks": 3,
+      "pullbacks": 3,
+      "max_iterate_degree": 4,
+      "max_iterate_terms": 4,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 3,
+        "terms": 3,
+        "accepted_relations": [
+          {
+            "A": "z0",
+            "B": "z0 + z1**2 - z1",
+            "fallback": null,
+            "global_": false
+          }
+        ]
+      },
+      {
+        "k": 3,
+        "degree": 4,
+        "terms": 4,
+        "accepted_relations": [
+          {
+            "A": "z0",
+            "B": "z0 + z1*z2 - z2",
+            "fallback": null,
+            "global_": false
+          },
+          {
+            "A": "z1",
+            "B": "z1 + z2**2 - z2",
+            "fallback": null,
+            "global_": false
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 3,
+      "h": [
+        "x",
+        "x*y + 1",
+        "x*y**2 + y + 1"
+      ],
+      "target": "x*y**3 + y**2 + y + 1",
+      "branches": [
+        {
+          "A": "z0",
+          "B": "z0 + z1*z2 - z2",
+          "fallback": null,
+          "global_": false
+        },
+        {
+          "A": "z1",
+          "B": "z1 + z2**2 - z2",
+          "fallback": null,
+          "global_": false
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "singular_affine",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.026960400000007212,
+    "stats": {
+      "matrix_cells": 844,
+      "max_rows": 23,
+      "max_columns": 20,
+      "max_coeff_bits": 3,
+      "linear_systems": 6,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 4,
+      "cover_checks": 3,
+      "pullbacks": 3,
+      "max_iterate_degree": 4,
+      "max_iterate_terms": 4,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 3,
+        "terms": 3,
+        "accepted_relations": [
+          {
+            "A": "z0",
+            "B": "z0 + z1**2 - z1",
+            "fallback": null,
+            "global_": false
+          }
+        ]
+      },
+      {
+        "k": 3,
+        "degree": 4,
+        "terms": 4,
+        "accepted_relations": [
+          {
+            "A": "z1",
+            "B": "z1 + z2**2 - z2",
+            "fallback": null,
+            "global_": false
+          },
+          {
+            "A": "z0",
+            "B": "z0 + z1*z2 - z2",
+            "fallback": null,
+            "global_": false
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 3,
+      "h": [
+        "x",
+        "x*y + 1",
+        "x*y**2 + y + 1"
+      ],
+      "target": "x*y**3 + y**2 + y + 1",
+      "branches": [
+        {
+          "A": "z1",
+          "B": "z1 + z2**2 - z2",
+          "fallback": null,
+          "global_": false
+        },
+        {
+          "A": "z0",
+          "B": "z0 + z1*z2 - z2",
+          "fallback": null,
+          "global_": false
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "multiplicative_shift",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.005553760999646329,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 14,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 3,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 1,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 3,
+        "terms": 2,
+        "accepted_relations": [
+          {
+            "A": "z0",
+            "B": "z0*z1 + z1**2",
+            "fallback": "0",
+            "power": 1,
+            "quotient": "y**2 + y",
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "x*y"
+      ],
+      "target": "x*y**2 + x*y",
+      "branches": [
+        {
+          "A": "z0",
+          "B": "z0*z1 + z1**2",
+          "fallback": "0",
+          "power": 1,
+          "quotient": "y**2 + y",
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "multiplicative_shift",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.007490174999929877,
+    "stats": {
+      "matrix_cells": 245,
+      "max_rows": 12,
+      "max_columns": 12,
+      "max_coeff_bits": 1,
+      "linear_systems": 4,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 3,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 1,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 3,
+        "terms": 2,
+        "accepted_relations": [
+          {
+            "A": "z0",
+            "B": "z0*z1 + z1**2",
+            "fallback": "0",
+            "power": 1,
+            "quotient": "y**2 + y",
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "x*y"
+      ],
+      "target": "x*y**2 + x*y",
+      "branches": [
+        {
+          "A": "z0",
+          "B": "z0*z1 + z1**2",
+          "fallback": "0",
+          "power": 1,
+          "quotient": "y**2 + y",
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "fibonacci",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.0034348249996583036,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 11,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 1,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 1,
+        "terms": 1,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 1,
+        "terms": 2,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0 + z1",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "y"
+      ],
+      "target": "x + y",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0 + z1",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "fibonacci",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.004951113000061014,
+    "stats": {
+      "matrix_cells": 94,
+      "max_rows": 6,
+      "max_columns": 7,
+      "max_coeff_bits": 1,
+      "linear_systems": 3,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 1,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 1,
+        "terms": 1,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 1,
+        "terms": 2,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0 + z1",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "y"
+      ],
+      "target": "x + y",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0 + z1",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "henon",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.005769542000052752,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 16,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 4,
+      "max_iterate_terms": 6,
+      "max_iterate_coeff_bits": 2
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 4,
+        "terms": 6,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0 - z1**2 + 1",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "-x**2 + y + 1"
+      ],
+      "target": "-x**4 + 2*x**2*y + 2*x**2 + x - y**2 - 2*y",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0 - z1**2 + 1",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "henon",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.007241423999857943,
+    "stats": {
+      "matrix_cells": 127,
+      "max_rows": 9,
+      "max_columns": 7,
+      "max_coeff_bits": 2,
+      "linear_systems": 3,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 4,
+      "max_iterate_terms": 6,
+      "max_iterate_coeff_bits": 2
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 4,
+        "terms": 6,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0 - z1**2 + 1",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "-x**2 + y + 1"
+      ],
+      "target": "-x**4 + 2*x**2*y + 2*x**2 + x - y**2 - 2*y",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0 - z1**2 + 1",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "logistic",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.002815071999975771,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 1,
+      "basis_terms": 5,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 1,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 3
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 2,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-4*z0**2 + 4*z0",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 1,
+      "h": [
+        "x"
+      ],
+      "target": "-4*x**2 + 4*x",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-4*z0**2 + 4*z0",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "logistic",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.0027496050001900585,
+    "stats": {
+      "matrix_cells": 12,
+      "max_rows": 3,
+      "max_columns": 4,
+      "max_coeff_bits": 3,
+      "linear_systems": 1,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 1,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 3
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 2,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-4*z0**2 + 4*z0",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 1,
+      "h": [
+        "x"
+      ],
+      "target": "-4*x**2 + 4*x",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-4*z0**2 + 4*z0",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "rotation",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.003075880999858782,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 10,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 1,
+      "max_iterate_terms": 1,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 1,
+        "terms": 1,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 1,
+        "terms": 1,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z0",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "-y"
+      ],
+      "target": "-x",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z0",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "rotation",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.00494694700000764,
+    "stats": {
+      "matrix_cells": 94,
+      "max_rows": 6,
+      "max_columns": 7,
+      "max_coeff_bits": 1,
+      "linear_systems": 3,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 1,
+      "max_iterate_terms": 1,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 1,
+        "terms": 1,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 1,
+        "terms": 1,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z0",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "-y"
+      ],
+      "target": "-x",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z0",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "sign_loss",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.011378414999853703,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 24,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 3,
+      "max_iterate_coeff_bits": 3
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z0 + 2*z1 + 2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x**2",
+        "x**2 + 2*x + 1"
+      ],
+      "target": "x**2 + 4*x + 4",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z0 + 2*z1 + 2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "sign_loss",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.005752757000209385,
+    "stats": {
+      "matrix_cells": 93,
+      "max_rows": 7,
+      "max_columns": 7,
+      "max_coeff_bits": 3,
+      "linear_systems": 3,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 3,
+      "max_iterate_coeff_bits": 3
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z0 + 2*z1 + 2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x**2",
+        "x**2 + 2*x + 1"
+      ],
+      "target": "x**2 + 4*x + 4",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z0 + 2*z1 + 2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "hidden_square",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.007250597999700403,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 3,
+      "basis_terms": 32,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 3,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 3,
+      "max_iterate_coeff_bits": 3
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 1,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": []
+      },
+      {
+        "k": 3,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z1 + 2*z2 + 2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 3,
+      "h": [
+        "x",
+        "y**2",
+        "y**2 + 2*y + 1"
+      ],
+      "target": "y**2 + 4*y + 4",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z1 + 2*z2 + 2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "hidden_square",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.010795787000006385,
+    "stats": {
+      "matrix_cells": 380,
+      "max_rows": 15,
+      "max_columns": 12,
+      "max_coeff_bits": 3,
+      "linear_systems": 5,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 3,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 3,
+      "max_iterate_coeff_bits": 3
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 1,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": []
+      },
+      {
+        "k": 3,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z1 + 2*z2 + 2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 3,
+      "h": [
+        "x",
+        "y**2",
+        "y**2 + 2*y + 1"
+      ],
+      "target": "y**2 + 4*y + 4",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z1 + 2*z2 + 2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "product_observation",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.007074675999774627,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 24,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 4,
+      "max_iterate_coeff_bits": 3
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 4,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 4,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z0 + 2*z1 + 2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x*y",
+        "x*y + x + y + 1"
+      ],
+      "target": "x*y + 2*x + 2*y + 4",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z0 + 2*z1 + 2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "product_observation",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.011543480999989697,
+    "stats": {
+      "matrix_cells": 143,
+      "max_rows": 10,
+      "max_columns": 7,
+      "max_coeff_bits": 3,
+      "linear_systems": 3,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 4,
+      "max_iterate_coeff_bits": 3
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 4,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 4,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z0 + 2*z1 + 2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x*y",
+        "x*y + x + y + 1"
+      ],
+      "target": "x*y + 2*x + 2*y + 4",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z0 + 2*z1 + 2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "sum_observation",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.008414649999849644,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 18,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 4,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 4,
+        "terms": 2,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z0**4/2 + z0**2*z1 + z1**2/2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x + y",
+        "x**2 + y**2"
+      ],
+      "target": "x**4 + y**4",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z0**4/2 + z0**2*z1 + z1**2/2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "sum_observation",
+    "method": "selective",
+    "status": "delay_cap",
+    "seconds": 0.04040041400003247,
+    "stats": {
+      "matrix_cells": 6325,
+      "max_rows": 114,
+      "max_columns": 30,
+      "max_coeff_bits": 2,
+      "linear_systems": 8,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 0,
+      "cover_checks": 0,
+      "pullbacks": 4,
+      "max_iterate_degree": 16,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 4,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 3,
+        "degree": 8,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 4,
+        "degree": 16,
+        "terms": 2,
+        "accepted_relations": []
+      }
+    ],
+    "result": null,
+    "repeat": 1
+  },
+  {
+    "id": "hidden_growth",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.004652317999898514,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 15,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 3,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 1,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0**2 - 2*z0*z1 + z1**2 + z1",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "x + y"
+      ],
+      "target": "x + y**2 + y",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0**2 - 2*z0*z1 + z1**2 + z1",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "hidden_growth",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.00647576300025321,
+    "stats": {
+      "matrix_cells": 100,
+      "max_rows": 7,
+      "max_columns": 7,
+      "max_coeff_bits": 2,
+      "linear_systems": 3,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 3,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 1,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0**2 - 2*z0*z1 + z1**2 + z1",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "x + y"
+      ],
+      "target": "x + y**2 + y",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0**2 - 2*z0*z1 + z1**2 + z1",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 1
+  },
+  {
+    "id": "symmetric_cubic",
+    "method": "elimination",
+    "status": "iterate_cap",
+    "seconds": 0.022536971000135964,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 36,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 3,
+      "max_iterate_degree": 27,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 3,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 9,
+        "terms": 2,
+        "accepted_relations": [
+          {
+            "A": "z0**3",
+            "B": "-z0**9*z1/9 + z0**6*z1**2/3 + 2*z0**3*z1**3/3 + z1**4/9",
+            "fallback": null,
+            "global_": false
+          }
+        ]
+      }
+    ],
+    "result": null,
+    "repeat": 1
+  },
+  {
+    "id": "symmetric_cubic",
+    "method": "selective",
+    "status": "iterate_cap",
+    "seconds": 0.008631973999854381,
+    "stats": {
+      "matrix_cells": 799,
+      "max_rows": 45,
+      "max_columns": 12,
+      "max_coeff_bits": 2,
+      "linear_systems": 4,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 0,
+      "cover_checks": 0,
+      "pullbacks": 3,
+      "max_iterate_degree": 27,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 3,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 9,
+        "terms": 2,
+        "accepted_relations": []
+      }
+    ],
+    "result": null,
+    "repeat": 1
+  },
+  {
+    "id": "degree_cap",
+    "method": "elimination",
+    "status": "iterate_cap",
+    "seconds": 0.004211401999782538,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 1,
+      "basis_terms": 12,
+      "candidates": 0,
+      "cover_checks": 0,
+      "pullbacks": 2,
+      "max_iterate_degree": 25,
+      "max_iterate_terms": 16,
+      "max_iterate_coeff_bits": 4
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 5,
+        "terms": 4,
+        "accepted_relations": []
+      }
+    ],
+    "result": null,
+    "repeat": 1
+  },
+  {
+    "id": "degree_cap",
+    "method": "selective",
+    "status": "iterate_cap",
+    "seconds": 0.004507052000008116,
+    "stats": {
+      "matrix_cells": 170,
+      "max_rows": 23,
+      "max_columns": 6,
+      "max_coeff_bits": 2,
+      "linear_systems": 2,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 0,
+      "cover_checks": 0,
+      "pullbacks": 2,
+      "max_iterate_degree": 25,
+      "max_iterate_terms": 16,
+      "max_iterate_coeff_bits": 4
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 5,
+        "terms": 4,
+        "accepted_relations": []
+      }
+    ],
+    "result": null,
+    "repeat": 1
+  },
+  {
+    "id": "translation",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.10831657400012773,
+    "stats": {
+      "matrix_cells": 824,
+      "max_rows": 13,
+      "max_columns": 20,
+      "max_coeff_bits": 19,
+      "linear_systems": 7,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 9,
+      "cover_checks": 7,
+      "pullbacks": 4,
+      "max_iterate_degree": 4,
+      "max_iterate_terms": 5,
+      "max_iterate_coeff_bits": 9
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 4,
+        "terms": 5,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 4,
+        "terms": 5,
+        "accepted_relations": [
+          {
+            "A": "-3*z0 - z1 - 1",
+            "B": "z0*z1 + z0 - 5*z1**2 - 22*z1 - 5",
+            "fallback": null,
+            "global_": false
+          }
+        ]
+      },
+      {
+        "k": 3,
+        "degree": 4,
+        "terms": 5,
+        "accepted_relations": [
+          {
+            "A": "-3*z1 - z2 - 1",
+            "B": "z1*z2 + z1 - 5*z2**2 - 22*z2 - 5",
+            "fallback": null,
+            "global_": false
+          },
+          {
+            "A": "-z0/4 - 3*z1/2 - z2/2 - 3/2",
+            "B": "z0 + z1**2/8 - 19*z1/4 - 19*z2**2/8 - 65*z2/4 - 147/8",
+            "fallback": null,
+            "global_": false
+          },
+          {
+            "A": "-z0/4 - 11*z1/2 - 3*z2/2 - 3/2",
+            "B": "z0*z2 - 3*z1**2/8 + 17*z1/4 - 63*z2**2/8 - 121*z2/4 - 119/8",
+            "fallback": null,
+            "global_": false
+          },
+          {
+            "A": "z0 + 21*z1 + 6*z2 + 7",
+            "B": "z0*z1 - 4*z1**2 - 31*z1 + 31*z2**2 + 130*z2 + 63",
+            "fallback": null,
+            "global_": false
+          },
+          {
+            "A": "7*z0/2 + 77*z1 + 21*z2 + 21",
+            "B": "z0**2 - 43*z1**2/4 - 567*z1/2 + 445*z2**2/4 + 847*z2/2 + 769/4",
+            "fallback": null,
+            "global_": false
+          }
+        ]
+      },
+      {
+        "k": 4,
+        "degree": 4,
+        "terms": 5,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z0 + 4*z1 - 6*z2 + 4*z3 + 24",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 4,
+      "h": [
+        "x**4",
+        "x**4 + 4*x**3 + 6*x**2 + 4*x + 1",
+        "x**4 + 8*x**3 + 24*x**2 + 32*x + 16",
+        "x**4 + 12*x**3 + 54*x**2 + 108*x + 81"
+      ],
+      "target": "x**4 + 16*x**3 + 96*x**2 + 256*x + 256",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z0 + 4*z1 - 6*z2 + 4*z3 + 24",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "translation",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.12893633100020452,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 4,
+      "basis_terms": 321,
+      "candidates": 6,
+      "cover_checks": 6,
+      "pullbacks": 4,
+      "max_iterate_degree": 4,
+      "max_iterate_terms": 5,
+      "max_iterate_coeff_bits": 9
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 4,
+        "terms": 5,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 4,
+        "terms": 5,
+        "accepted_relations": [
+          {
+            "A": "z0 + z1/3 + 1/3",
+            "B": "-z0*z1/3 - z0/3 + 5*z1**2/3 + 22*z1/3 + 5/3",
+            "fallback": null,
+            "global_": false
+          },
+          {
+            "A": "z1**2 + 17*z1/4 + 1",
+            "B": "-9*z0**3/16 + 39*z0**2*z1/16 + 39*z0**2/16 - 67*z0*z1**2/16 + 545*z0*z1/8 - 67*z0/16 + 53*z1**3/16 + 747*z1**2/16 + 747*z1/16 + 53/16",
+            "fallback": null,
+            "global_": false
+          }
+        ]
+      },
+      {
+        "k": 3,
+        "degree": 4,
+        "terms": 5,
+        "accepted_relations": [
+          {
+            "A": "z0 + 4",
+            "B": "-4*z0 - z1**2/2 + 2*z1*z2 + 21*z1 - z2**2/2 + 21*z2 + 127/2",
+            "fallback": null,
+            "global_": false
+          },
+          {
+            "A": "z1 - 1",
+            "B": "-z0*z2 + z0 + z1**2/2 + z1*z2 - 8*z1 + z2**2/2 - 8*z2 - 17/2",
+            "fallback": null,
+            "global_": false
+          },
+          {
+            "A": "z2 + 4",
+            "B": "3*z0*z2 - 3*z0 - 3*z1**2/2 - 4*z1*z2 + 23*z1 + 7*z2**2/2 + 46*z2 + 61/2",
+            "fallback": null,
+            "global_": false
+          }
+        ]
+      },
+      {
+        "k": 4,
+        "degree": 4,
+        "terms": 5,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z0 + 4*z1 - 6*z2 + 4*z3 + 24",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 4,
+      "h": [
+        "x**4",
+        "x**4 + 4*x**3 + 6*x**2 + 4*x + 1",
+        "x**4 + 8*x**3 + 24*x**2 + 32*x + 16",
+        "x**4 + 12*x**3 + 54*x**2 + 108*x + 81"
+      ],
+      "target": "x**4 + 16*x**3 + 96*x**2 + 256*x + 256",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z0 + 4*z1 - 6*z2 + 4*z3 + 24",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "shear",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.013492492000295897,
+    "stats": {
+      "matrix_cells": 434,
+      "max_rows": 16,
+      "max_columns": 12,
+      "max_coeff_bits": 6,
+      "linear_systems": 5,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 3,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 3,
+      "max_iterate_coeff_bits": 4
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": []
+      },
+      {
+        "k": 3,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0 - 3*z1 + 3*z2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 3,
+      "h": [
+        "x**2",
+        "x**2 + 2*x*y + y**2",
+        "x**2 + 4*x*y + 4*y**2"
+      ],
+      "target": "x**2 + 6*x*y + 9*y**2",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0 - 3*z1 + 3*z2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "shear",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.011220760000014707,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 3,
+      "basis_terms": 73,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 3,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 3,
+      "max_iterate_coeff_bits": 4
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": []
+      },
+      {
+        "k": 3,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0 - 3*z1 + 3*z2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 3,
+      "h": [
+        "x**2",
+        "x**2 + 2*x*y + y**2",
+        "x**2 + 4*x*y + 4*y**2"
+      ],
+      "target": "x**2 + 6*x*y + 9*y**2",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0 - 3*z1 + 3*z2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "triangular",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.014204393999989406,
+    "stats": {
+      "matrix_cells": 398,
+      "max_rows": 16,
+      "max_columns": 12,
+      "max_coeff_bits": 4,
+      "linear_systems": 5,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 3,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 4,
+      "max_iterate_coeff_bits": 3
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 4,
+        "accepted_relations": []
+      },
+      {
+        "k": 3,
+        "degree": 2,
+        "terms": 4,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0 - 3*z1 + 3*z2 + 2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 3,
+      "h": [
+        "x",
+        "x + y**2",
+        "x + 2*y**2 + 2*y + 1"
+      ],
+      "target": "x + 3*y**2 + 6*y + 5",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0 - 3*z1 + 3*z2 + 2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "triangular",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.00958792799974617,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 3,
+      "basis_terms": 42,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 3,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 4,
+      "max_iterate_coeff_bits": 3
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 4,
+        "accepted_relations": []
+      },
+      {
+        "k": 3,
+        "degree": 2,
+        "terms": 4,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0 - 3*z1 + 3*z2 + 2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 3,
+      "h": [
+        "x",
+        "x + y**2",
+        "x + 2*y**2 + 2*y + 1"
+      ],
+      "target": "x + 3*y**2 + 6*y + 5",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0 - 3*z1 + 3*z2 + 2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "swap",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.0032916410000325413,
+    "stats": {
+      "matrix_cells": 24,
+      "max_rows": 6,
+      "max_columns": 4,
+      "max_coeff_bits": 2,
+      "linear_systems": 1,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 1,
+      "max_iterate_degree": 1,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 1,
+        "terms": 2,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 1,
+      "h": [
+        "x + y"
+      ],
+      "target": "x + y",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "swap",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.0025007439999171766,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 1,
+      "basis_terms": 5,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 1,
+      "max_iterate_degree": 1,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 1,
+        "terms": 2,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 1,
+      "h": [
+        "x + y"
+      ],
+      "target": "x + y",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "squaring",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.005748084000060771,
+    "stats": {
+      "matrix_cells": 12,
+      "max_rows": 3,
+      "max_columns": 4,
+      "max_coeff_bits": 1,
+      "linear_systems": 1,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 1,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 1,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 1,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0**2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 1,
+      "h": [
+        "x"
+      ],
+      "target": "x**2",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0**2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "squaring",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.0027921179998884327,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 1,
+      "basis_terms": 4,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 1,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 1,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 1,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0**2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 1,
+      "h": [
+        "x"
+      ],
+      "target": "x**2",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0**2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "coupled_shears",
+    "method": "selective",
+    "status": "iterate_cap",
+    "seconds": 0.015069501999732893,
+    "stats": {
+      "matrix_cells": 636,
+      "max_rows": 40,
+      "max_columns": 12,
+      "max_coeff_bits": 5,
+      "linear_systems": 4,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 0,
+      "cover_checks": 0,
+      "pullbacks": 3,
+      "max_iterate_degree": 32,
+      "max_iterate_terms": 102,
+      "max_iterate_coeff_bits": 15
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 8,
+        "terms": 10,
+        "accepted_relations": []
+      }
+    ],
+    "result": null,
+    "repeat": 2
+  },
+  {
+    "id": "coupled_shears",
+    "method": "elimination",
+    "status": "iterate_cap",
+    "seconds": 0.011205046999748447,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 31,
+      "candidates": 0,
+      "cover_checks": 0,
+      "pullbacks": 3,
+      "max_iterate_degree": 32,
+      "max_iterate_terms": 102,
+      "max_iterate_coeff_bits": 15
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 8,
+        "terms": 10,
+        "accepted_relations": []
+      }
+    ],
+    "result": null,
+    "repeat": 2
+  },
+  {
+    "id": "multiplicative",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.006962708000173734,
+    "stats": {
+      "matrix_cells": 233,
+      "max_rows": 11,
+      "max_columns": 12,
+      "max_coeff_bits": 1,
+      "linear_systems": 4,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 3,
+      "max_iterate_terms": 1,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 1,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 3,
+        "terms": 1,
+        "accepted_relations": [
+          {
+            "A": "z0",
+            "B": "z1**2",
+            "fallback": "0",
+            "power": 1,
+            "quotient": "y**2",
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "x*y"
+      ],
+      "target": "x*y**2",
+      "branches": [
+        {
+          "A": "z0",
+          "B": "z1**2",
+          "fallback": "0",
+          "power": 1,
+          "quotient": "y**2",
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "multiplicative",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.004234986000028584,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 12,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 3,
+      "max_iterate_terms": 1,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 1,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 3,
+        "terms": 1,
+        "accepted_relations": [
+          {
+            "A": "z0",
+            "B": "z1**2",
+            "fallback": "0",
+            "power": 1,
+            "quotient": "y**2",
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "x*y"
+      ],
+      "target": "x*y**2",
+      "branches": [
+        {
+          "A": "z0",
+          "B": "z1**2",
+          "fallback": "0",
+          "power": 1,
+          "quotient": "y**2",
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "singular_affine",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.028006867000385682,
+    "stats": {
+      "matrix_cells": 844,
+      "max_rows": 23,
+      "max_columns": 20,
+      "max_coeff_bits": 3,
+      "linear_systems": 6,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 4,
+      "cover_checks": 3,
+      "pullbacks": 3,
+      "max_iterate_degree": 4,
+      "max_iterate_terms": 4,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 3,
+        "terms": 3,
+        "accepted_relations": [
+          {
+            "A": "z0",
+            "B": "z0 + z1**2 - z1",
+            "fallback": null,
+            "global_": false
+          }
+        ]
+      },
+      {
+        "k": 3,
+        "degree": 4,
+        "terms": 4,
+        "accepted_relations": [
+          {
+            "A": "z1",
+            "B": "z1 + z2**2 - z2",
+            "fallback": null,
+            "global_": false
+          },
+          {
+            "A": "z0",
+            "B": "z0 + z1*z2 - z2",
+            "fallback": null,
+            "global_": false
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 3,
+      "h": [
+        "x",
+        "x*y + 1",
+        "x*y**2 + y + 1"
+      ],
+      "target": "x*y**3 + y**2 + y + 1",
+      "branches": [
+        {
+          "A": "z1",
+          "B": "z1 + z2**2 - z2",
+          "fallback": null,
+          "global_": false
+        },
+        {
+          "A": "z0",
+          "B": "z0 + z1*z2 - z2",
+          "fallback": null,
+          "global_": false
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "singular_affine",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.02621914499968625,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 3,
+      "basis_terms": 40,
+      "candidates": 3,
+      "cover_checks": 3,
+      "pullbacks": 3,
+      "max_iterate_degree": 4,
+      "max_iterate_terms": 4,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 3,
+        "terms": 3,
+        "accepted_relations": [
+          {
+            "A": "z0",
+            "B": "z0 + z1**2 - z1",
+            "fallback": null,
+            "global_": false
+          }
+        ]
+      },
+      {
+        "k": 3,
+        "degree": 4,
+        "terms": 4,
+        "accepted_relations": [
+          {
+            "A": "z0",
+            "B": "z0 + z1*z2 - z2",
+            "fallback": null,
+            "global_": false
+          },
+          {
+            "A": "z1",
+            "B": "z1 + z2**2 - z2",
+            "fallback": null,
+            "global_": false
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 3,
+      "h": [
+        "x",
+        "x*y + 1",
+        "x*y**2 + y + 1"
+      ],
+      "target": "x*y**3 + y**2 + y + 1",
+      "branches": [
+        {
+          "A": "z0",
+          "B": "z0 + z1*z2 - z2",
+          "fallback": null,
+          "global_": false
+        },
+        {
+          "A": "z1",
+          "B": "z1 + z2**2 - z2",
+          "fallback": null,
+          "global_": false
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "multiplicative_shift",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.010804209000070841,
+    "stats": {
+      "matrix_cells": 245,
+      "max_rows": 12,
+      "max_columns": 12,
+      "max_coeff_bits": 1,
+      "linear_systems": 4,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 3,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 1,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 3,
+        "terms": 2,
+        "accepted_relations": [
+          {
+            "A": "z0",
+            "B": "z0*z1 + z1**2",
+            "fallback": "0",
+            "power": 1,
+            "quotient": "y**2 + y",
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "x*y"
+      ],
+      "target": "x*y**2 + x*y",
+      "branches": [
+        {
+          "A": "z0",
+          "B": "z0*z1 + z1**2",
+          "fallback": "0",
+          "power": 1,
+          "quotient": "y**2 + y",
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "multiplicative_shift",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.007185490000210848,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 14,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 3,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 1,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 3,
+        "terms": 2,
+        "accepted_relations": [
+          {
+            "A": "z0",
+            "B": "z0*z1 + z1**2",
+            "fallback": "0",
+            "power": 1,
+            "quotient": "y**2 + y",
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "x*y"
+      ],
+      "target": "x*y**2 + x*y",
+      "branches": [
+        {
+          "A": "z0",
+          "B": "z0*z1 + z1**2",
+          "fallback": "0",
+          "power": 1,
+          "quotient": "y**2 + y",
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "fibonacci",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.007902198000010685,
+    "stats": {
+      "matrix_cells": 94,
+      "max_rows": 6,
+      "max_columns": 7,
+      "max_coeff_bits": 1,
+      "linear_systems": 3,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 1,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 1,
+        "terms": 1,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 1,
+        "terms": 2,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0 + z1",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "y"
+      ],
+      "target": "x + y",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0 + z1",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "fibonacci",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.004756683999858069,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 11,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 1,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 1,
+        "terms": 1,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 1,
+        "terms": 2,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0 + z1",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "y"
+      ],
+      "target": "x + y",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0 + z1",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "henon",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.014381485999820143,
+    "stats": {
+      "matrix_cells": 127,
+      "max_rows": 9,
+      "max_columns": 7,
+      "max_coeff_bits": 2,
+      "linear_systems": 3,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 4,
+      "max_iterate_terms": 6,
+      "max_iterate_coeff_bits": 2
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 4,
+        "terms": 6,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0 - z1**2 + 1",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "-x**2 + y + 1"
+      ],
+      "target": "-x**4 + 2*x**2*y + 2*x**2 + x - y**2 - 2*y",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0 - z1**2 + 1",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "henon",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.007524726000156079,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 16,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 4,
+      "max_iterate_terms": 6,
+      "max_iterate_coeff_bits": 2
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 4,
+        "terms": 6,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0 - z1**2 + 1",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "-x**2 + y + 1"
+      ],
+      "target": "-x**4 + 2*x**2*y + 2*x**2 + x - y**2 - 2*y",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0 - z1**2 + 1",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "logistic",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.0047794880001674755,
+    "stats": {
+      "matrix_cells": 12,
+      "max_rows": 3,
+      "max_columns": 4,
+      "max_coeff_bits": 3,
+      "linear_systems": 1,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 1,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 3
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 2,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-4*z0**2 + 4*z0",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 1,
+      "h": [
+        "x"
+      ],
+      "target": "-4*x**2 + 4*x",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-4*z0**2 + 4*z0",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "logistic",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.003886657999828458,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 1,
+      "basis_terms": 5,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 1,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 3
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 2,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-4*z0**2 + 4*z0",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 1,
+      "h": [
+        "x"
+      ],
+      "target": "-4*x**2 + 4*x",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-4*z0**2 + 4*z0",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "rotation",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.007694098000229133,
+    "stats": {
+      "matrix_cells": 94,
+      "max_rows": 6,
+      "max_columns": 7,
+      "max_coeff_bits": 1,
+      "linear_systems": 3,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 1,
+      "max_iterate_terms": 1,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 1,
+        "terms": 1,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 1,
+        "terms": 1,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z0",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "-y"
+      ],
+      "target": "-x",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z0",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "rotation",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.004694351000125607,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 10,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 1,
+      "max_iterate_terms": 1,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 1,
+        "terms": 1,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 1,
+        "terms": 1,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z0",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "-y"
+      ],
+      "target": "-x",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z0",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "sign_loss",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.009127364000050875,
+    "stats": {
+      "matrix_cells": 93,
+      "max_rows": 7,
+      "max_columns": 7,
+      "max_coeff_bits": 3,
+      "linear_systems": 3,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 3,
+      "max_iterate_coeff_bits": 3
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z0 + 2*z1 + 2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x**2",
+        "x**2 + 2*x + 1"
+      ],
+      "target": "x**2 + 4*x + 4",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z0 + 2*z1 + 2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "sign_loss",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.008925711999836494,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 24,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 3,
+      "max_iterate_coeff_bits": 3
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z0 + 2*z1 + 2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x**2",
+        "x**2 + 2*x + 1"
+      ],
+      "target": "x**2 + 4*x + 4",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z0 + 2*z1 + 2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "hidden_square",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.01795976499988683,
+    "stats": {
+      "matrix_cells": 380,
+      "max_rows": 15,
+      "max_columns": 12,
+      "max_coeff_bits": 3,
+      "linear_systems": 5,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 3,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 3,
+      "max_iterate_coeff_bits": 3
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 1,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": []
+      },
+      {
+        "k": 3,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z1 + 2*z2 + 2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 3,
+      "h": [
+        "x",
+        "y**2",
+        "y**2 + 2*y + 1"
+      ],
+      "target": "y**2 + 4*y + 4",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z1 + 2*z2 + 2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "hidden_square",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.0104330359999949,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 3,
+      "basis_terms": 32,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 3,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 3,
+      "max_iterate_coeff_bits": 3
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 1,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": []
+      },
+      {
+        "k": 3,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z1 + 2*z2 + 2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 3,
+      "h": [
+        "x",
+        "y**2",
+        "y**2 + 2*y + 1"
+      ],
+      "target": "y**2 + 4*y + 4",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z1 + 2*z2 + 2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "product_observation",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.01094667200004551,
+    "stats": {
+      "matrix_cells": 143,
+      "max_rows": 10,
+      "max_columns": 7,
+      "max_coeff_bits": 3,
+      "linear_systems": 3,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 4,
+      "max_iterate_coeff_bits": 3
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 4,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 4,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z0 + 2*z1 + 2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x*y",
+        "x*y + x + y + 1"
+      ],
+      "target": "x*y + 2*x + 2*y + 4",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z0 + 2*z1 + 2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "product_observation",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.007955285999742046,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 24,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 4,
+      "max_iterate_coeff_bits": 3
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 4,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 4,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z0 + 2*z1 + 2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x*y",
+        "x*y + x + y + 1"
+      ],
+      "target": "x*y + 2*x + 2*y + 4",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z0 + 2*z1 + 2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "sum_observation",
+    "method": "selective",
+    "status": "delay_cap",
+    "seconds": 0.06518118699978004,
+    "stats": {
+      "matrix_cells": 6325,
+      "max_rows": 114,
+      "max_columns": 30,
+      "max_coeff_bits": 2,
+      "linear_systems": 8,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 0,
+      "cover_checks": 0,
+      "pullbacks": 4,
+      "max_iterate_degree": 16,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 4,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 3,
+        "degree": 8,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 4,
+        "degree": 16,
+        "terms": 2,
+        "accepted_relations": []
+      }
+    ],
+    "result": null,
+    "repeat": 2
+  },
+  {
+    "id": "sum_observation",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.009781916999600071,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 18,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 4,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 2,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 4,
+        "terms": 2,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "-z0**4/2 + z0**2*z1 + z1**2/2",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x + y",
+        "x**2 + y**2"
+      ],
+      "target": "x**4 + y**4",
+      "branches": [
+        {
+          "A": "1",
+          "B": "-z0**4/2 + z0**2*z1 + z1**2/2",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "hidden_growth",
+    "method": "selective",
+    "status": "global",
+    "seconds": 0.009229385000253387,
+    "stats": {
+      "matrix_cells": 100,
+      "max_rows": 7,
+      "max_columns": 7,
+      "max_coeff_bits": 2,
+      "linear_systems": 3,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 3,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 1,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0**2 - 2*z0*z1 + z1**2 + z1",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "x + y"
+      ],
+      "target": "x + y**2 + y",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0**2 - 2*z0*z1 + z1**2 + z1",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "hidden_growth",
+    "method": "elimination",
+    "status": "global",
+    "seconds": 0.006593320000320091,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 15,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 2,
+      "max_iterate_degree": 2,
+      "max_iterate_terms": 3,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 1,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 2,
+        "terms": 3,
+        "accepted_relations": [
+          {
+            "A": "1",
+            "B": "z0**2 - 2*z0*z1 + z1**2 + z1",
+            "fallback": null,
+            "global_": true
+          }
+        ]
+      }
+    ],
+    "result": {
+      "k": 2,
+      "h": [
+        "x",
+        "x + y"
+      ],
+      "target": "x + y**2 + y",
+      "branches": [
+        {
+          "A": "1",
+          "B": "z0**2 - 2*z0*z1 + z1**2 + z1",
+          "fallback": null,
+          "global_": true
+        }
+      ]
+    },
+    "repeat": 2
+  },
+  {
+    "id": "symmetric_cubic",
+    "method": "selective",
+    "status": "iterate_cap",
+    "seconds": 0.014019086999724095,
+    "stats": {
+      "matrix_cells": 799,
+      "max_rows": 45,
+      "max_columns": 12,
+      "max_coeff_bits": 2,
+      "linear_systems": 4,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 0,
+      "cover_checks": 0,
+      "pullbacks": 3,
+      "max_iterate_degree": 27,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 3,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 9,
+        "terms": 2,
+        "accepted_relations": []
+      }
+    ],
+    "result": null,
+    "repeat": 2
+  },
+  {
+    "id": "symmetric_cubic",
+    "method": "elimination",
+    "status": "iterate_cap",
+    "seconds": 0.032446378000258846,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 2,
+      "basis_terms": 36,
+      "candidates": 1,
+      "cover_checks": 1,
+      "pullbacks": 3,
+      "max_iterate_degree": 27,
+      "max_iterate_terms": 2,
+      "max_iterate_coeff_bits": 1
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 3,
+        "terms": 2,
+        "accepted_relations": []
+      },
+      {
+        "k": 2,
+        "degree": 9,
+        "terms": 2,
+        "accepted_relations": [
+          {
+            "A": "z0**3",
+            "B": "-z0**9*z1/9 + z0**6*z1**2/3 + 2*z0**3*z1**3/3 + z1**4/9",
+            "fallback": null,
+            "global_": false
+          }
+        ]
+      }
+    ],
+    "result": null,
+    "repeat": 2
+  },
+  {
+    "id": "degree_cap",
+    "method": "selective",
+    "status": "iterate_cap",
+    "seconds": 0.006767307999780314,
+    "stats": {
+      "matrix_cells": 170,
+      "max_rows": 23,
+      "max_columns": 6,
+      "max_coeff_bits": 2,
+      "linear_systems": 2,
+      "groebner_calls": 0,
+      "basis_terms": 0,
+      "candidates": 0,
+      "cover_checks": 0,
+      "pullbacks": 2,
+      "max_iterate_degree": 25,
+      "max_iterate_terms": 16,
+      "max_iterate_coeff_bits": 4
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 5,
+        "terms": 4,
+        "accepted_relations": []
+      }
+    ],
+    "result": null,
+    "repeat": 2
+  },
+  {
+    "id": "degree_cap",
+    "method": "elimination",
+    "status": "iterate_cap",
+    "seconds": 0.005194566000227496,
+    "stats": {
+      "matrix_cells": 0,
+      "max_rows": 0,
+      "max_columns": 0,
+      "max_coeff_bits": 0,
+      "linear_systems": 0,
+      "groebner_calls": 1,
+      "basis_terms": 12,
+      "candidates": 0,
+      "cover_checks": 0,
+      "pullbacks": 2,
+      "max_iterate_degree": 25,
+      "max_iterate_terms": 16,
+      "max_iterate_coeff_bits": 4
+    },
+    "history": [
+      {
+        "k": 1,
+        "degree": 5,
+        "terms": 4,
+        "accepted_relations": []
+      }
+    ],
+    "result": null,
+    "repeat": 2
+  }
+]

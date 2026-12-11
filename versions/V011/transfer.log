@@ -1,0 +1,11 @@
+1 1 1 0.0 0.0
+2 2 2 0.0 0.0
+3 6 2 0.0 0.0
+4 24 3 0.0 0.0
+5 120 3 0.0002 0.0002
+6 720 3 0.0018 0.0017
+7 5040 3 0.0174 0.0158
+8 40320 4 0.1479 0.1536
+p4 {'residual': 'a*(r - u)**2/(r*u)', 'equality_ratio_identity': 'S1-r^2*H1=0 if u=r', 'automaton_steps': 2022, 'min_total': 3034, 'seconds': 0.03119424899978185, 'note': 'manually supplied recoding, signs and no-consecutive-ones argument; symbolic identities exact, DP finite implementation check; proof general by pairing increments'}
+p5 configs 46233
+all checks passed

@@ -1,0 +1,13 @@
+claim	status	scope and limitation
+Finite delay recurrence	proved (standard)	Deterministic T:D→D; equality on fibers iff arbitrary decoder; verified recurrence gives exact all-time observations
+Finite polynomial delay iff orbit algebra finitely generated	proved	Polynomial T,q; orbit-generated algebra, not arbitrary feature algebra; not complexity bound
+Multiplicative obstruction	proved	Infinite linear span and non-finitely-generated orbit algebra; global guarded two-delay rule; k=1 collision
+Singular affine obstruction	proved	Two-delay fiber collision; three-delay guard identities and explicit unit cover; exact minimal delay for this example
+Guard certificate	proved (standard synthesis)	Exact field identity, fallback divisibility and unit cover sufficient; incomplete over real or restricted domains
+Discovery diagnostic	observed	16/20 selective, 17/20 elimination; 99 certificates, 123 identity checks, 16875 point predictions; exact arithmetic; supplied maps
+Selective timing negative	observed	Three-run medians slower overall than elimination; no aggregate finite-horizon benefit, zero selective wins on 16 common successes at each batch
+One-sided abstraction	proved (standard)	Simulation with lower edge costs gives lower path-cost bound, no lifting; unsuitable alone for exact counts or witnesses
+IMO 2023 transfer	retrospective proof analysis	All six triaged; P3 solution read; P4/P5 manual proof plans + executable checks; P1/P2/P6 not attempted; nonblind, not model benchmark
+Antichain packing lemma	proved	One point per grade; nondecreasing capacity f(g) controls group growth; P5 f(g)=g+1; explicit matching witness
+General reasoning amplification	open	No new weaker-model inference, independent grading or automatic formalization; prior negatives intact
+N176 original	missing	Retain/acquire separately; original proofs not reaudited; conjectures open

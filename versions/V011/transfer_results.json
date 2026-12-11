@@ -1,0 +1,144 @@
+{
+  "p4": {
+    "residual": "a*(r - u)**2/(r*u)",
+    "equality_ratio_identity": "S1-r^2*H1=0 if u=r",
+    "automaton_steps": 2022,
+    "min_total": 3034,
+    "seconds": 0.03119424899978185,
+    "note": "manually supplied recoding, signs and no-consecutive-ones argument; symbolic identities exact, DP finite implementation check; proof general by pairing increments"
+  },
+  "p5": [
+    {
+      "n": 1,
+      "configs": 1,
+      "minimum": 1,
+      "construct": [
+        0
+      ],
+      "chain_pairs": 0,
+      "grid_cells": 1,
+      "generation_seconds": 5.268000222713454e-06,
+      "chain_seconds": 2.352999672439182e-06,
+      "grid_seconds": 1.6220001270994544e-06
+    },
+    {
+      "n": 2,
+      "configs": 2,
+      "minimum": 2,
+      "construct": [
+        0,
+        1
+      ],
+      "chain_pairs": 2,
+      "grid_cells": 6,
+      "generation_seconds": 3.644999651442049e-06,
+      "chain_seconds": 4.816999989998294e-06,
+      "grid_seconds": 4.876999810221605e-06
+    },
+    {
+      "n": 3,
+      "configs": 6,
+      "minimum": 2,
+      "construct": [
+        0,
+        1,
+        0
+      ],
+      "chain_pairs": 18,
+      "grid_cells": 36,
+      "generation_seconds": 2.1830001060152426e-06,
+      "chain_seconds": 6.2699996306037065e-06,
+      "grid_seconds": 7.4209997364960145e-06
+    },
+    {
+      "n": 4,
+      "configs": 24,
+      "minimum": 3,
+      "construct": [
+        0,
+        1,
+        0,
+        3
+      ],
+      "chain_pairs": 144,
+      "grid_cells": 240,
+      "generation_seconds": 2.524000137782423e-06,
+      "chain_seconds": 4.5647999741049716e-05,
+      "grid_seconds": 3.2327999633707805e-05
+    },
+    {
+      "n": 5,
+      "configs": 120,
+      "minimum": 3,
+      "construct": [
+        0,
+        1,
+        0,
+        3,
+        2
+      ],
+      "chain_pairs": 1200,
+      "grid_cells": 1800,
+      "generation_seconds": 3.064599968638504e-05,
+      "chain_seconds": 0.00023709300012342283,
+      "grid_seconds": 0.00023165499987953808
+    },
+    {
+      "n": 6,
+      "configs": 720,
+      "minimum": 3,
+      "construct": [
+        0,
+        1,
+        0,
+        3,
+        2,
+        1
+      ],
+      "chain_pairs": 10800,
+      "grid_cells": 15120,
+      "generation_seconds": 0.00022180999985721428,
+      "chain_seconds": 0.00184029100000771,
+      "grid_seconds": 0.0017464010002186114
+    },
+    {
+      "n": 7,
+      "configs": 5040,
+      "minimum": 3,
+      "construct": [
+        0,
+        1,
+        0,
+        3,
+        2,
+        1,
+        0
+      ],
+      "chain_pairs": 105840,
+      "grid_cells": 141120,
+      "generation_seconds": 0.0016858509998201043,
+      "chain_seconds": 0.017383550999966246,
+      "grid_seconds": 0.015837367000131053
+    },
+    {
+      "n": 8,
+      "configs": 40320,
+      "minimum": 4,
+      "construct": [
+        0,
+        1,
+        0,
+        3,
+        2,
+        1,
+        0,
+        7
+      ],
+      "chain_pairs": 1128960,
+      "grid_cells": 1451520,
+      "generation_seconds": 0.015543068000170024,
+      "chain_seconds": 0.14786188600010064,
+      "grid_seconds": 0.15364493100014442
+    }
+  ]
+}
