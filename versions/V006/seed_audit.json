@@ -1,0 +1,259 @@
+{
+  "unique": {
+    "excluded-within-bound": 4,
+    "separated": 1
+  },
+  "weighted": {
+    "excluded-within-bound": 20,
+    "separated": 5
+  },
+  "results": [
+    {
+      "task": "K1",
+      "arms": [
+        "B",
+        "E",
+        "D",
+        "A",
+        "C"
+      ],
+      "feature": 1,
+      "reference_member": false,
+      "verified": true,
+      "proof_nodes": 1,
+      "result": {
+        "status": "excluded-within-bound",
+        "certificate": null,
+        "seed": [
+          1
+        ],
+        "bound": 16,
+        "nodes": 1,
+        "work": {
+          "column_product_pairs": 16,
+          "columns": 1,
+          "column_entries": 1,
+          "reverse_candidates": 1,
+          "reverse_product_pairs": 1,
+          "rows": 1,
+          "row_entries": 1,
+          "row_scan_entries": 1,
+          "branch_candidates": 0
+        },
+        "wall_ns": 176984,
+        "limit": null,
+        "dead": [
+          {
+            "support": [
+              1
+            ],
+            "kind": "row",
+            "row": [
+              3,
+              0
+            ],
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "task": "K2",
+      "arms": [
+        "C",
+        "E",
+        "A",
+        "D",
+        "B"
+      ],
+      "feature": 4,
+      "reference_member": false,
+      "verified": true,
+      "proof_nodes": 1,
+      "result": {
+        "status": "excluded-within-bound",
+        "certificate": null,
+        "seed": [
+          4
+        ],
+        "bound": 16,
+        "nodes": 1,
+        "work": {
+          "column_product_pairs": 18,
+          "columns": 1,
+          "column_entries": 2,
+          "reverse_candidates": 1,
+          "reverse_product_pairs": 1,
+          "rows": 1,
+          "row_entries": 1,
+          "row_scan_entries": 1,
+          "branch_candidates": 0
+        },
+        "wall_ns": 215858,
+        "limit": null,
+        "dead": [
+          {
+            "support": [
+              4
+            ],
+            "kind": "row",
+            "row": [
+              4,
+              0
+            ],
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "task": "K3",
+      "arms": [
+        "C",
+        "E",
+        "B",
+        "A",
+        "D"
+      ],
+      "feature": 1,
+      "reference_member": false,
+      "verified": true,
+      "proof_nodes": 1,
+      "result": {
+        "status": "excluded-within-bound",
+        "certificate": null,
+        "seed": [
+          1
+        ],
+        "bound": 16,
+        "nodes": 1,
+        "work": {
+          "column_product_pairs": 20,
+          "columns": 1,
+          "column_entries": 1,
+          "reverse_candidates": 1,
+          "reverse_product_pairs": 1,
+          "rows": 1,
+          "row_entries": 1,
+          "row_scan_entries": 1,
+          "branch_candidates": 0
+        },
+        "wall_ns": 146278,
+        "limit": null,
+        "dead": [
+          {
+            "support": [
+              1
+            ],
+            "kind": "row",
+            "row": [
+              3,
+              0
+            ],
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "task": "K4",
+      "arms": [
+        "D",
+        "E",
+        "C",
+        "B",
+        "A"
+      ],
+      "feature": 1,
+      "reference_member": true,
+      "verified": true,
+      "proof_nodes": 0,
+      "result": {
+        "status": "separated",
+        "certificate": [
+          1,
+          144,
+          148,
+          512,
+          2048,
+          4096,
+          8192,
+          8196,
+          16386,
+          263296,
+          263300
+        ],
+        "seed": [
+          1
+        ],
+        "bound": 16,
+        "nodes": 26,
+        "work": {
+          "column_product_pairs": 1528,
+          "columns": 20,
+          "column_entries": 288,
+          "reverse_candidates": 6001,
+          "reverse_product_pairs": 8168,
+          "rows": 133,
+          "row_entries": 2386,
+          "row_scan_entries": 11010,
+          "endpoint_candidates": 640,
+          "branch_candidates": 39,
+          "residual_update_entries": 1090
+        },
+        "wall_ns": 13285313,
+        "limit": null,
+        "dead": []
+      }
+    },
+    {
+      "task": "K5",
+      "arms": [
+        "B",
+        "A",
+        "D",
+        "E",
+        "C"
+      ],
+      "feature": 1,
+      "reference_member": false,
+      "verified": true,
+      "proof_nodes": 1,
+      "result": {
+        "status": "excluded-within-bound",
+        "certificate": null,
+        "seed": [
+          1
+        ],
+        "bound": 16,
+        "nodes": 1,
+        "work": {
+          "column_product_pairs": 24,
+          "columns": 1,
+          "column_entries": 2,
+          "reverse_candidates": 1,
+          "reverse_product_pairs": 1,
+          "rows": 1,
+          "row_entries": 1,
+          "row_scan_entries": 1,
+          "branch_candidates": 0
+        },
+        "wall_ns": 141875,
+        "limit": null,
+        "dead": [
+          {
+            "support": [
+              1
+            ],
+            "kind": "row",
+            "row": [
+              3,
+              0
+            ],
+            "children": []
+          }
+        ]
+      }
+    }
+  ]
+}

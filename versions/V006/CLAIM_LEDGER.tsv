@@ -1,0 +1,10 @@
+claim	status	scope	evidence
+Exact obligation branching	proved internally	finite GF2 dictionary exact row access bounded support	RESEARCH_REPORT.md; lazy.py
+Lazy reverse row access	proved and tested	bounded square-free Boolean monomials	engine.py; verify_v6.py
+Global singleton exclusion	proved and tested	one residual coefficient with exactly one dictionary term	proposal_audit.json
+V5 retrospective exclusion	verified	420 of 560 recorded proposal occurrences; no counterfactual	proposal_audit.json
+Scaling separator recovery	observed	6/6 new same-generator negative tasks; caps unequal	results.json
+Deferred goal improvement	post-hoc observed	11/11 separators retained; original suite not independent	deferred_results.json
+Bounded failure replay	verified internally	90 tiny random cases and V5 control DAGs	verification.json
+General reasoning amplification	open	no new model inference	RESEARCH_REPORT.md
+General structural invariance and transport	open	inherited conjectures unchanged	archive_provenance.json
