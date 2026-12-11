@@ -1,0 +1,8 @@
+id	statement	status	limitations
+O12	Span obstruction with nonempty odd signature support yields a product of degree at most floor(log2 h)	Internally derived proof and tested	Products of fixed primitive map; not minimum cost; may only break one obstruction
+O13	Exact finite compositional saturation with full-function negative certificate	Internally derived proof and tested	Exact verifier; exponential worst case; capped query may be OPEN
+O14	Missing algebra versus missing primitive information versus missing proof schema	Internally derived proof and counterexamples tested	Conservation and directional grammars specified; no general failure diagnosis
+O15	Pullback of conservation and inductiveness through learned representations	Internally derived proof and tested on modular examples	No generic path lifting or transfer guarantee
+E5	168 held-out queries agree with direct raw/composed synthesis and concrete BFS	Logged exploratory tests	Synthetic modular rule families; favourable latent structure; no independent problem selection
+E6	800 isolation checks; 500 random oracle comparisons; 168 certificate and 15 cut replays	Logged cross-checks	Shared polynomial primitives; no formal certification
+E7	18 scale queries up to 72 bits; 9 cut replays; 27 versus 300 features in largest case	Logged exploratory tests	Sparse pair tasks; single-run timings; no broad speedup claim

@@ -1,0 +1,2 @@
+# Integer discovery and constructive certificates checkpoint
+Read RESEARCH_REPORT.md for O16–O19 and limitations. Run `python test_lattice.py` and `python test_reuse.py` using Python 3 and SymPy 1.14. Both regenerate JSON and print logs. This is an additive checkpoint; earlier archives and N224 remain unchanged. The archive contains a copy of the immediately preceding claim ledger for continuity, not the full prior archives.

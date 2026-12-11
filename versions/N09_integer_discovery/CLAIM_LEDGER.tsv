@@ -1,0 +1,7 @@
+id	statement	status	limitations
+O16	Exact lattice obstruction or signed-count construction	Internal proof; direct certificates and reference tests	Unrestricted reversible integer translations
+O17	Minimum separating linear modulus from prime powers	Internal proof; exhaustive finite modular comparisons	Torsion-only case; no coefficient or total-cost optimum
+O18	Buffered orthant path lifting by midpoint event schedule	Internal proof; concrete path checks	Reversible translations guarded only by nonnegative result; sufficient endpoints; no optimality
+O19	Exact quotient reuse under rule addition	Internal proof; reference tests	Reversible translations; storage and transform overhead not benchmarked
+E8	1500 lattice queries; 431 modulus cases; 400 schedules	Logged tests	Synthetic; no external certification
+E9	800 extension queries; 1044 vs 493 columns	Logged tests	Column count only; no timing advantage claim

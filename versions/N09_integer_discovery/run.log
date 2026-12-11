@@ -1,0 +1,207 @@
+{
+  "seed": 20261211,
+  "counts": {
+    "matrices": 250,
+    "random_queries": 1500,
+    "path": 1062,
+    "integer": 260,
+    "modular": 178,
+    "minimum_modulus_cases": 431,
+    "smaller_moduli_checked": 744,
+    "scheduled_moves": 18000,
+    "buffered_paths": 400
+  },
+  "examples": [
+    {
+      "name": "parity blind",
+      "A": [
+        [
+          4
+        ]
+      ],
+      "s": [
+        0
+      ],
+      "t": [
+        2
+      ],
+      "certificate": {
+        "kind": "modular",
+        "row": [
+          1
+        ],
+        "modulus": 4
+      },
+      "buffer": null
+    },
+    {
+      "name": "prime-power required",
+      "A": [
+        [
+          12
+        ]
+      ],
+      "s": [
+        0
+      ],
+      "t": [
+        6
+      ],
+      "certificate": {
+        "kind": "modular",
+        "row": [
+          1
+        ],
+        "modulus": 4
+      },
+      "buffer": null
+    },
+    {
+      "name": "mixed coordinates",
+      "A": [
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "s": [
+        0,
+        0
+      ],
+      "t": [
+        1,
+        0
+      ],
+      "certificate": {
+        "kind": "modular",
+        "row": [
+          3,
+          -1
+        ],
+        "modulus": 2
+      },
+      "buffer": null
+    },
+    {
+      "name": "integer conservation",
+      "A": [
+        [
+          2
+        ],
+        [
+          -2
+        ]
+      ],
+      "s": [
+        0,
+        0
+      ],
+      "t": [
+        1,
+        2
+      ],
+      "certificate": {
+        "kind": "integer",
+        "row": [
+          1,
+          1
+        ]
+      },
+      "buffer": null
+    },
+    {
+      "name": "Bezout construction",
+      "A": [
+        [
+          6,
+          10
+        ]
+      ],
+      "s": [
+        0
+      ],
+      "t": [
+        2
+      ],
+      "certificate": {
+        "kind": "path",
+        "counts": [
+          2,
+          -1
+        ]
+      },
+      "buffer": [
+        8
+      ]
+    },
+    {
+      "name": "guard deadlock",
+      "A": [
+        [
+          2,
+          -1
+        ],
+        [
+          -1,
+          2
+        ]
+      ],
+      "s": [
+        0,
+        0
+      ],
+      "t": [
+        1,
+        1
+      ],
+      "certificate": {
+        "kind": "path",
+        "counts": [
+          1,
+          1
+        ]
+      },
+      "buffer": [
+        1,
+        1
+      ]
+    }
+  ],
+  "large": {
+    "A": [
+      [
+        2,
+        -1
+      ],
+      [
+        -1,
+        2
+      ]
+    ],
+    "s": [
+      2,
+      2
+    ],
+    "t": [
+      1000000000000000000000000000002,
+      1000000000000000000000000000002
+    ],
+    "certificate": {
+      "kind": "path",
+      "counts": [
+        1000000000000000000000000000000,
+        1000000000000000000000000000000
+      ]
+    },
+    "buffer": [
+      1,
+      1
+    ],
+    "moves": 2000000000000000000000000000000
+  },
+  "seconds": 16.153338889000224
+}
