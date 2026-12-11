@@ -1,0 +1,55 @@
+[
+  {
+    "name": "translation",
+    "status": "proved_by_induction",
+    "differences": [
+      "x**4",
+      "4*x**3 + 6*x**2 + 4*x + 1",
+      "12*x**2 + 24*x + 14",
+      "24*x + 36",
+      "24"
+    ],
+    "formula": "t**4 + 4*t**3*x + 6*t**2*x**2 + 4*t*x**3 + x**4",
+    "base_identity": true,
+    "step_identity": true,
+    "elapsed_ns": 39972977
+  },
+  {
+    "name": "linear_shear",
+    "status": "proved_by_induction",
+    "differences": [
+      "x**2",
+      "2*x*y + y**2",
+      "2*y**2"
+    ],
+    "formula": "t**2*y**2 + 2*t*x*y + x**2",
+    "base_identity": true,
+    "step_identity": true,
+    "elapsed_ns": 7110065
+  },
+  {
+    "name": "triangular_nonlinear",
+    "status": "proved_by_induction",
+    "differences": [
+      "x",
+      "y**2",
+      "2*y + 1",
+      "2"
+    ],
+    "formula": "t**3/3 + t**2*y - t**2/2 + t*y**2 - t*y + t/6 + x",
+    "base_identity": true,
+    "step_identity": true,
+    "elapsed_ns": 9408907
+  },
+  {
+    "name": "invariant_sum",
+    "status": "proved_by_induction",
+    "differences": [
+      "x + y"
+    ],
+    "formula": "x + y",
+    "base_identity": true,
+    "step_identity": true,
+    "elapsed_ns": 1633762
+  }
+]

@@ -1,0 +1,2 @@
+# V10 complete continuation bundle
+Read `RESEARCH_STRATEGY_GUIDE.md`, `CONTINUE_FROM_V10.md`, `RESEARCH_REPORT.md`, `CLAIM_LEDGER.tsv`. Extract the V10 checkpoint in `checkpoints/` for executable code, protocol, raw data and proofs. The unchanged full V9 continuation bundle preserves the earlier V9/V8 checkpoint hierarchy. The complete original N176 archive was not supplied and must be retained separately. Check SHA256SUMS.txt before use.
