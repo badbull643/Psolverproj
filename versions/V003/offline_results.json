@@ -1,0 +1,234 @@
+{
+  "prefix_checks": 180697,
+  "replayed_certificates": 179621,
+  "kinds": {
+    "parity": 16542,
+    "disjoint": 300,
+    "weight": 162779
+  },
+  "unpruned_dead_prefixes": 129,
+  "solutions": {
+    "S1": 1,
+    "S2": 1,
+    "S3": 3
+  },
+  "toy_runs": 720,
+  "summaries": {
+    "neutral": {
+      "A": {
+        "runs": 60,
+        "solved": 0,
+        "decisions": 2880,
+        "duplicates": 0,
+        "pruned": 0,
+        "wall_ns": 11115706,
+        "engine_ns": 927407,
+        "model_ns": 399534,
+        "backend_eval_tokens": 2880,
+        "prompt_eval_tokens": 0
+      },
+      "B": {
+        "runs": 60,
+        "solved": 0,
+        "decisions": 2880,
+        "duplicates": 0,
+        "pruned": 0,
+        "wall_ns": 53529873,
+        "engine_ns": 36685740,
+        "model_ns": 475828,
+        "backend_eval_tokens": 2880,
+        "prompt_eval_tokens": 0
+      },
+      "C": {
+        "runs": 60,
+        "solved": 60,
+        "decisions": 1307,
+        "duplicates": 0,
+        "pruned": 1387,
+        "wall_ns": 30817387,
+        "engine_ns": 25559779,
+        "model_ns": 276215,
+        "backend_eval_tokens": 1307,
+        "prompt_eval_tokens": 0
+      },
+      "D": {
+        "runs": 60,
+        "solved": 60,
+        "decisions": 1125,
+        "duplicates": 0,
+        "pruned": 1051,
+        "wall_ns": 28410260,
+        "engine_ns": 22724184,
+        "model_ns": 201849,
+        "backend_eval_tokens": 1125,
+        "prompt_eval_tokens": 0
+      },
+      "E": {
+        "runs": 60,
+        "solved": 60,
+        "decisions": 1040,
+        "duplicates": 0,
+        "pruned": 900,
+        "wall_ns": 24562415,
+        "engine_ns": 17871716,
+        "model_ns": 211281,
+        "backend_eval_tokens": 1040,
+        "prompt_eval_tokens": 0
+      },
+      "S": {
+        "runs": 60,
+        "solved": 60,
+        "decisions": 1125,
+        "duplicates": 0,
+        "pruned": 1051,
+        "wall_ns": 27001016,
+        "engine_ns": 21924615,
+        "model_ns": 202425,
+        "backend_eval_tokens": 1125,
+        "prompt_eval_tokens": 0
+      }
+    },
+    "attractor": {
+      "A": {
+        "runs": 60,
+        "solved": 0,
+        "decisions": 2880,
+        "duplicates": 9,
+        "pruned": 0,
+        "wall_ns": 8546188,
+        "engine_ns": 2794826,
+        "model_ns": 504381,
+        "backend_eval_tokens": 2880,
+        "prompt_eval_tokens": 0
+      },
+      "B": {
+        "runs": 60,
+        "solved": 0,
+        "decisions": 2880,
+        "duplicates": 0,
+        "pruned": 0,
+        "wall_ns": 11176086,
+        "engine_ns": 3761625,
+        "model_ns": 597830,
+        "backend_eval_tokens": 2880,
+        "prompt_eval_tokens": 0
+      },
+      "C": {
+        "runs": 60,
+        "solved": 60,
+        "decisions": 1281,
+        "duplicates": 0,
+        "pruned": 1355,
+        "wall_ns": 29882388,
+        "engine_ns": 26403935,
+        "model_ns": 291696,
+        "backend_eval_tokens": 1281,
+        "prompt_eval_tokens": 0
+      },
+      "D": {
+        "runs": 60,
+        "solved": 60,
+        "decisions": 1143,
+        "duplicates": 0,
+        "pruned": 1113,
+        "wall_ns": 25011115,
+        "engine_ns": 22037150,
+        "model_ns": 308033,
+        "backend_eval_tokens": 1143,
+        "prompt_eval_tokens": 0
+      },
+      "E": {
+        "runs": 60,
+        "solved": 60,
+        "decisions": 1220,
+        "duplicates": 0,
+        "pruned": 1200,
+        "wall_ns": 28048075,
+        "engine_ns": 22861611,
+        "model_ns": 303306,
+        "backend_eval_tokens": 1220,
+        "prompt_eval_tokens": 0
+      },
+      "S": {
+        "runs": 60,
+        "solved": 60,
+        "decisions": 1125,
+        "duplicates": 0,
+        "pruned": 1051,
+        "wall_ns": 21238508,
+        "engine_ns": 18196777,
+        "model_ns": 195715,
+        "backend_eval_tokens": 1125,
+        "prompt_eval_tokens": 0
+      }
+    }
+  },
+  "exact_solver": [
+    {
+      "task": "S1",
+      "solutions": 1,
+      "first": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "wall_ns": 1070445,
+      "candidate_supports": 299
+    },
+    {
+      "task": "S2",
+      "solutions": 1,
+      "first": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "wall_ns": 1467972,
+      "candidate_supports": 470
+    },
+    {
+      "task": "S3",
+      "solutions": 3,
+      "first": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "wall_ns": 8817184,
+      "candidate_supports": 2517
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+ID	Claim	Status	Scope
+R1	GF(2) inconsistency, prefix weight and disjoint odd rows certify no sparse completion	Proved and tested	Fixed finite typed coefficient grammar
+R2	Unique-parent frontier prevents repeated prefix expansion	Proved and tested	Within one run, not semantic equivalence in natural language
+R3	Soft lower bound and model-score best-first implemented	Offline tested	Not admissible A*, no general performance guarantee
+R4	180697 prefix checks; 179621 certificates replayed, no false exclusions	Observed	3 synthetic tasks and 100 random small fixtures
+R5	All 60 simulated guided runs per mode solve; terminal arms solve none	Observed	Toy distributions only, capped logit-query budget
+R6	Model-free symbolic comparator achieves comparable coverage and cost in toy query counts	Observed	No evidence of model amplification
+R7	Direct raw-logit Qwen backend wired, model not available here	Implementation, untested real runtime	Local preflight required
+R8	Reasoning amplification via inference-level mathematical guidance	Open	Needs real model and larger composition tasks

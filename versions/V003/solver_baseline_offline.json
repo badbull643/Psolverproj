@@ -1,0 +1,1580 @@
+[
+  {
+    "task": "S1",
+    "exact_solutions": 1,
+    "exact_wall_ns": 1145061,
+    "exact_answer": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "uniform_guided": {
+      "task": "S1",
+      "arm": "S",
+      "seed": 22602,
+      "decision_budget": 48,
+      "success": true,
+      "answer": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "decisions": 12,
+      "backend_eval_tokens": 12,
+      "prompt_eval_tokens": 0,
+      "full_candidates": 1,
+      "duplicate_candidates": 0,
+      "pruned_children": 9,
+      "dead_ends": 0,
+      "engine_ns": 190661,
+      "model_ns": 3985,
+      "wall_ns": 241606,
+      "trace": [
+        {
+          "prefix": [],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -1.5,
+            -3.0
+          ],
+          "excluded": {},
+          "chosen": 0,
+          "remaining_frontier": 0
+        },
+        {
+          "prefix": [
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -1.5,
+            -3.0
+          ],
+          "excluded": {},
+          "chosen": 0,
+          "remaining_frontier": 1
+        },
+        {
+          "prefix": [
+            0,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -1.5,
+            0.0
+          ],
+          "excluded": {
+            "1": {
+              "kind": "parity",
+              "rows": 84
+            }
+          },
+          "chosen": 0,
+          "remaining_frontier": 2
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -1.5,
+            -3.0
+          ],
+          "excluded": {},
+          "chosen": 0,
+          "remaining_frontier": 2
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            0.0,
+            -4.5
+          ],
+          "excluded": {
+            "0": {
+              "kind": "parity",
+              "rows": 270
+            }
+          },
+          "chosen": 1,
+          "remaining_frontier": 3
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -4.5,
+            0.0
+          ],
+          "excluded": {
+            "1": {
+              "kind": "parity",
+              "rows": 3
+            }
+          },
+          "chosen": 0,
+          "remaining_frontier": 3
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -4.5,
+            0.0
+          ],
+          "excluded": {
+            "1": {
+              "kind": "parity",
+              "rows": 176
+            }
+          },
+          "chosen": 0,
+          "remaining_frontier": 3
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -4.5,
+            0.0
+          ],
+          "excluded": {
+            "1": {
+              "kind": "parity",
+              "rows": 41
+            }
+          },
+          "chosen": 0,
+          "remaining_frontier": 3
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -4.5,
+            0.0
+          ],
+          "excluded": {
+            "1": {
+              "kind": "parity",
+              "rows": 28
+            }
+          },
+          "chosen": 0,
+          "remaining_frontier": 3
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            0.0,
+            -4.5
+          ],
+          "excluded": {
+            "0": {
+              "kind": "parity",
+              "rows": 4
+            }
+          },
+          "chosen": 1,
+          "remaining_frontier": 3
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            0.0,
+            -4.5
+          ],
+          "excluded": {
+            "0": {
+              "kind": "parity",
+              "rows": 8
+            }
+          },
+          "chosen": 1,
+          "remaining_frontier": 3
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -4.5,
+            0.0
+          ],
+          "excluded": {
+            "1": {
+              "kind": "weight"
+            }
+          },
+          "chosen": 0,
+          "remaining_frontier": 3
+        },
+        {
+          "leaf": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "valid": true
+        }
+      ]
+    }
+  },
+  {
+    "task": "S2",
+    "exact_solutions": 1,
+    "exact_wall_ns": 1397559,
+    "exact_answer": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "uniform_guided": {
+      "task": "S2",
+      "arm": "S",
+      "seed": 22603,
+      "decision_budget": 48,
+      "success": true,
+      "answer": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "decisions": 23,
+      "backend_eval_tokens": 23,
+      "prompt_eval_tokens": 0,
+      "full_candidates": 1,
+      "duplicate_candidates": 0,
+      "pruned_children": 24,
+      "dead_ends": 3,
+      "engine_ns": 400861,
+      "model_ns": 4167,
+      "wall_ns": 461393,
+      "trace": [
+        {
+          "prefix": [],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -1.5,
+            -3.0
+          ],
+          "excluded": {},
+          "chosen": 0,
+          "remaining_frontier": 0
+        },
+        {
+          "prefix": [
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -1.5,
+            -3.0
+          ],
+          "excluded": {},
+          "chosen": 0,
+          "remaining_frontier": 1
+        },
+        {
+          "prefix": [
+            0,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -1.5,
+            -3.0
+          ],
+          "excluded": {},
+          "chosen": 1,
+          "remaining_frontier": 2
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            1
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -3.0,
+            0.0
+          ],
+          "excluded": {
+            "1": {
+              "kind": "disjoint",
+              "rows": [
+                6,
+                7,
+                5
+              ]
+            }
+          },
+          "chosen": 0,
+          "remaining_frontier": 3
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            0.0,
+            -4.5
+          ],
+          "excluded": {
+            "0": {
+              "kind": "parity",
+              "rows": 47
+            }
+          },
+          "chosen": 1,
+          "remaining_frontier": 3
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "excluded": {
+            "0": {
+              "kind": "disjoint",
+              "rows": [
+                5,
+                0
+              ]
+            },
+            "1": {
+              "kind": "disjoint",
+              "rows": [
+                9
+              ]
+            }
+          },
+          "chosen": null
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -1.5,
+            0.0
+          ],
+          "excluded": {
+            "1": {
+              "kind": "disjoint",
+              "rows": [
+                6,
+                7,
+                5
+              ]
+            }
+          },
+          "chosen": 0,
+          "remaining_frontier": 2
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -1.5,
+            0.0
+          ],
+          "excluded": {
+            "1": {
+              "kind": "parity",
+              "rows": 47
+            }
+          },
+          "chosen": 0,
+          "remaining_frontier": 2
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -1.5,
+            -4.5
+          ],
+          "excluded": {},
+          "chosen": 0,
+          "remaining_frontier": 2
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            0.0,
+            -4.5
+          ],
+          "excluded": {
+            "0": {
+              "kind": "parity",
+              "rows": 842
+            }
+          },
+          "chosen": 1,
+          "remaining_frontier": 3
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -4.5,
+            0.0
+          ],
+          "excluded": {
+            "1": {
+              "kind": "parity",
+              "rows": 450
+            }
+          },
+          "chosen": 0,
+          "remaining_frontier": 3
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "excluded": {
+            "0": {
+              "kind": "parity",
+              "rows": 69
+            },
+            "1": {
+              "kind": "disjoint",
+              "rows": [
+                4,
+                6
+              ]
+            }
+          },
+          "chosen": null
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -4.5,
+            0.0
+          ],
+          "excluded": {
+            "1": {
+              "kind": "parity",
+              "rows": 842
+            }
+          },
+          "chosen": 0,
+          "remaining_frontier": 2
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "excluded": {
+            "0": {
+              "kind": "parity",
+              "rows": 450
+            },
+            "1": {
+              "kind": "disjoint",
+              "rows": [
+                4,
+                5,
+                7
+              ]
+            }
+          },
+          "chosen": null
+        },
+        {
+          "prefix": [
+            0,
+            1
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -3.0,
+            -4.5
+          ],
+          "excluded": {},
+          "chosen": 0,
+          "remaining_frontier": 1
+        },
+        {
+          "prefix": [
+            0,
+            1,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -4.5,
+            0.0
+          ],
+          "excluded": {
+            "1": {
+              "kind": "disjoint",
+              "rows": [
+                6,
+                7,
+                5
+              ]
+            }
+          },
+          "chosen": 0,
+          "remaining_frontier": 2
+        },
+        {
+          "prefix": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -4.5,
+            0.0
+          ],
+          "excluded": {
+            "1": {
+              "kind": "parity",
+              "rows": 47
+            }
+          },
+          "chosen": 0,
+          "remaining_frontier": 2
+        },
+        {
+          "prefix": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -4.5,
+            0.0
+          ],
+          "excluded": {
+            "1": {
+              "kind": "disjoint",
+              "rows": [
+                5,
+                0
+              ]
+            }
+          },
+          "chosen": 0,
+          "remaining_frontier": 2
+        },
+        {
+          "prefix": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            0.0,
+            -4.5
+          ],
+          "excluded": {
+            "0": {
+              "kind": "parity",
+              "rows": 842
+            }
+          },
+          "chosen": 1,
+          "remaining_frontier": 2
+        },
+        {
+          "prefix": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -4.5,
+            0.0
+          ],
+          "excluded": {
+            "1": {
+              "kind": "parity",
+              "rows": 450
+            }
+          },
+          "chosen": 0,
+          "remaining_frontier": 2
+        },
+        {
+          "prefix": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -4.5,
+            0.0
+          ],
+          "excluded": {
+            "1": {
+              "kind": "parity",
+              "rows": 69
+            }
+          },
+          "chosen": 0,
+          "remaining_frontier": 2
+        },
+        {
+          "prefix": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -4.5,
+            0.0
+          ],
+          "excluded": {
+            "1": {
+              "kind": "parity",
+              "rows": 1
+            }
+          },
+          "chosen": 0,
+          "remaining_frontier": 2
+        },
+        {
+          "prefix": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            0.0,
+            -4.5
+          ],
+          "excluded": {
+            "0": {
+              "kind": "parity",
+              "rows": 4
+            }
+          },
+          "chosen": 1,
+          "remaining_frontier": 2
+        },
+        {
+          "prefix": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -4.5,
+            0.0
+          ],
+          "excluded": {
+            "1": {
+              "kind": "weight"
+            }
+          },
+          "chosen": 0,
+          "remaining_frontier": 2
+        },
+        {
+          "prefix": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -4.5,
+            0.0
+          ],
+          "excluded": {
+            "1": {
+              "kind": "weight"
+            }
+          },
+          "chosen": 0,
+          "remaining_frontier": 2
+        },
+        {
+          "prefix": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -4.5,
+            0.0
+          ],
+          "excluded": {
+            "1": {
+              "kind": "weight"
+            }
+          },
+          "chosen": 0,
+          "remaining_frontier": 2
+        },
+        {
+          "leaf": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "valid": true
+        }
+      ]
+    }
+  },
+  {
+    "task": "S3",
+    "exact_solutions": 3,
+    "exact_wall_ns": 9822501,
+    "exact_answer": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "uniform_guided": {
+      "task": "S3",
+      "arm": "S",
+      "seed": 22604,
+      "decision_budget": 48,
+      "success": true,
+      "answer": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "decisions": 16,
+      "backend_eval_tokens": 16,
+      "prompt_eval_tokens": 0,
+      "full_candidates": 1,
+      "duplicate_candidates": 0,
+      "pruned_children": 11,
+      "dead_ends": 0,
+      "engine_ns": 293608,
+      "model_ns": 3077,
+      "wall_ns": 345487,
+      "trace": [
+        {
+          "prefix": [],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -1.5,
+            -3.0
+          ],
+          "excluded": {},
+          "chosen": 0,
+          "remaining_frontier": 0
+        },
+        {
+          "prefix": [
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -1.5,
+            -3.0
+          ],
+          "excluded": {},
+          "chosen": 0,
+          "remaining_frontier": 1
+        },
+        {
+          "prefix": [
+            0,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -1.5,
+            -3.0
+          ],
+          "excluded": {},
+          "chosen": 0,
+          "remaining_frontier": 2
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -1.5,
+            -3.0
+          ],
+          "excluded": {},
+          "chosen": 0,
+          "remaining_frontier": 3
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -1.5,
+            -3.0
+          ],
+          "excluded": {},
+          "chosen": 0,
+          "remaining_frontier": 4
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -1.5,
+            0.0
+          ],
+          "excluded": {
+            "1": {
+              "kind": "parity",
+              "rows": 170
+            }
+          },
+          "chosen": 0,
+          "remaining_frontier": 5
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            0.0,
+            -3.0
+          ],
+          "excluded": {
+            "0": {
+              "kind": "parity",
+              "rows": 1376
+            }
+          },
+          "chosen": 1,
+          "remaining_frontier": 5
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -3.0,
+            0.0
+          ],
+          "excluded": {
+            "1": {
+              "kind": "parity",
+              "rows": 533
+            }
+          },
+          "chosen": 0,
+          "remaining_frontier": 5
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -3.0,
+            0.0
+          ],
+          "excluded": {
+            "1": {
+              "kind": "parity",
+              "rows": 35
+            }
+          },
+          "chosen": 0,
+          "remaining_frontier": 5
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            0.0,
+            -4.5
+          ],
+          "excluded": {
+            "0": {
+              "kind": "parity",
+              "rows": 70
+            }
+          },
+          "chosen": 1,
+          "remaining_frontier": 5
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            0.0,
+            -6.0
+          ],
+          "excluded": {
+            "0": {
+              "kind": "parity",
+              "rows": 272
+            }
+          },
+          "chosen": 1,
+          "remaining_frontier": 5
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            0.0,
+            -6.0
+          ],
+          "excluded": {
+            "0": {
+              "kind": "parity",
+              "rows": 6
+            }
+          },
+          "chosen": 1,
+          "remaining_frontier": 5
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -6.0,
+            0.0
+          ],
+          "excluded": {
+            "1": {
+              "kind": "weight"
+            }
+          },
+          "chosen": 0,
+          "remaining_frontier": 5
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -6.0,
+            0.0
+          ],
+          "excluded": {
+            "1": {
+              "kind": "weight"
+            }
+          },
+          "chosen": 0,
+          "remaining_frontier": 5
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -6.0,
+            0.0
+          ],
+          "excluded": {
+            "1": {
+              "kind": "weight"
+            }
+          },
+          "chosen": 0,
+          "remaining_frontier": 5
+        },
+        {
+          "prefix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "logits": [
+            0.0,
+            0.0
+          ],
+          "scores": [
+            -6.0,
+            0.0
+          ],
+          "excluded": {
+            "1": {
+              "kind": "weight"
+            }
+          },
+          "chosen": 0,
+          "remaining_frontier": 5
+        },
+        {
+          "leaf": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "valid": true
+        }
+      ]
+    }
+  }
+]
