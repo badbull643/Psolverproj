@@ -1,0 +1,465 @@
+{
+  "cases": [
+    {
+      "id": "product",
+      "T": [
+        "y",
+        "x*y + 1"
+      ],
+      "q": "x",
+      "lag": 3,
+      "task": "periodic_equality",
+      "group": "V23 family plus mixed-positive"
+    },
+    {
+      "id": "negative_scale",
+      "T": [
+        "y",
+        "-2*x*y + 3"
+      ],
+      "q": "x",
+      "lag": 3,
+      "task": "periodic_equality",
+      "group": "V23 family plus mixed-positive"
+    },
+    {
+      "id": "zero_shift",
+      "T": [
+        "y",
+        "x*y"
+      ],
+      "q": "x",
+      "lag": 3,
+      "task": "periodic_equality",
+      "group": "V23 family plus mixed-positive"
+    },
+    {
+      "id": "shifted_anchor",
+      "T": [
+        "y",
+        "2*x*y + 4*x + 4*y + 5"
+      ],
+      "q": "x",
+      "lag": 3,
+      "task": "periodic_equality",
+      "group": "V23 family plus mixed-positive"
+    },
+    {
+      "id": "cubic",
+      "T": [
+        "y",
+        "x**3*y**3 + x**3*y + x*y**3 + x*y + 2"
+      ],
+      "q": "x",
+      "lag": 3,
+      "task": "periodic_equality",
+      "group": "V23 family plus mixed-positive"
+    },
+    {
+      "id": "decreasing",
+      "T": [
+        "y",
+        "x**3*y**3 + 2*x**3*y + 2*x*y**3 + 4*x*y"
+      ],
+      "q": "x",
+      "lag": 3,
+      "task": "periodic_equality",
+      "group": "V23 family plus mixed-positive"
+    },
+    {
+      "id": "flat_derivative",
+      "T": [
+        "y",
+        "x**3*y**3 + 1"
+      ],
+      "q": "x",
+      "lag": 3,
+      "task": "periodic_equality",
+      "group": "V23 family plus mixed-positive"
+    },
+    {
+      "id": "monotone_shift",
+      "T": [
+        "y",
+        "3*x**3*y**3 + 6*x**3*y + 12*x**3 + 6*x*y**3 + 12*x*y + 24*x + 12*y**3 + 24*y + 53"
+      ],
+      "q": "x",
+      "lag": 3,
+      "task": "periodic_equality",
+      "group": "V23 family plus mixed-positive"
+    },
+    {
+      "id": "mixed_positive",
+      "T": [
+        "y",
+        "x**3*y**3 + x**3*y**2 + x**3*y + x**2*y**3 + x**2*y**2 + x**2*y + x*y**3 + x*y**2 + x*y + 2"
+      ],
+      "q": "x",
+      "lag": 3,
+      "task": "periodic_equality",
+      "group": "V23 family plus mixed-positive"
+    },
+    {
+      "id": "square",
+      "T": [
+        "y",
+        "x**2*y**2"
+      ],
+      "q": "x",
+      "lag": 3,
+      "task": "periodic_equality",
+      "group": "V23 family plus mixed-positive"
+    },
+    {
+      "id": "interpolated_four_cycle",
+      "T": [
+        "y",
+        "1849*x**3*y**3/1600 - 9417*x**3*y**2/800 + 52159*x**3*y/1600 - 16727*x**3/800 - 9417*x**2*y**3/800 + 47961*x**2*y**2/400 - 265647*x**2*y/800 + 85191*x**2/400 + 52159*x*y**3/1600 - 265647*x*y**2/800 + 1471369*x*y/1600 - 471857*x/800 - 16727*y**3/800 + 85191*y**2/400 - 471857*y/800 + 151321/400"
+      ],
+      "q": "x",
+      "lag": 3,
+      "task": "periodic_equality",
+      "group": "V23 family plus mixed-positive"
+    },
+    {
+      "id": "mixed_derivative",
+      "T": [
+        "y",
+        "x**3*y**3 - 3*x**3*y - 3*x*y**3 + 9*x*y + 1"
+      ],
+      "q": "x",
+      "lag": 3,
+      "task": "periodic_equality",
+      "group": "V23 family plus mixed-positive"
+    },
+    {
+      "id": "nonseparable",
+      "T": [
+        "y",
+        "x**2 + x*y + y**2 + 1"
+      ],
+      "q": "x",
+      "lag": 3,
+      "task": "periodic_equality",
+      "group": "V23 family plus mixed-positive"
+    },
+    {
+      "id": "nonsymmetric",
+      "T": [
+        "y",
+        "x*y + x + 1"
+      ],
+      "q": "x",
+      "lag": 3,
+      "task": "periodic_equality",
+      "group": "V23 family plus mixed-positive"
+    },
+    {
+      "id": "linear_rotation",
+      "T": [
+        "y",
+        "-x - y"
+      ],
+      "q": "x",
+      "lag": 3,
+      "task": "periodic_equality",
+      "group": "V23 family plus mixed-positive"
+    },
+    {
+      "id": "period_four",
+      "T": [
+        "y",
+        "-x"
+      ],
+      "q": "x",
+      "lag": 3,
+      "task": "periodic_equality",
+      "group": "V23 family plus mixed-positive"
+    },
+    {
+      "id": "constant",
+      "T": [
+        "y",
+        "2"
+      ],
+      "q": "x",
+      "lag": 3,
+      "task": "periodic_equality",
+      "group": "V23 family plus mixed-positive"
+    },
+    {
+      "id": "shift",
+      "T": [
+        "y",
+        "x + 1"
+      ],
+      "q": "x",
+      "lag": 3,
+      "task": "periodic_equality",
+      "group": "V23 family plus mixed-positive"
+    },
+    {
+      "id": "square_second",
+      "T": [
+        "y",
+        "y**2"
+      ],
+      "q": "x",
+      "lag": 3,
+      "task": "periodic_equality",
+      "group": "V23 family plus mixed-positive"
+    },
+    {
+      "id": "shear",
+      "T": [
+        "x + y",
+        "y"
+      ],
+      "q": "x",
+      "lag": 1,
+      "task": "periodic_equality",
+      "group": "new maps"
+    },
+    {
+      "id": "nonlinear_shear",
+      "T": [
+        "x + y**2",
+        "y"
+      ],
+      "q": "x",
+      "lag": 1,
+      "task": "periodic_equality",
+      "group": "new maps"
+    },
+    {
+      "id": "rotation",
+      "T": [
+        "-y",
+        "x"
+      ],
+      "q": "x",
+      "lag": 4,
+      "task": "periodic_equality",
+      "group": "new maps"
+    },
+    {
+      "id": "rotation_wrong",
+      "T": [
+        "-y",
+        "x"
+      ],
+      "q": "x",
+      "lag": 1,
+      "task": "periodic_equality",
+      "group": "new maps"
+    },
+    {
+      "id": "anisotropic",
+      "T": [
+        "2*x",
+        "y/2"
+      ],
+      "q": "x",
+      "lag": 1,
+      "task": "periodic_equality",
+      "group": "new maps"
+    },
+    {
+      "id": "affine_drift",
+      "T": [
+        "x + y",
+        "y + 1"
+      ],
+      "q": "x",
+      "lag": 0,
+      "task": "no_cycle",
+      "group": "new maps"
+    },
+    {
+      "id": "hidden_linear_drift",
+      "T": [
+        "x + y + 1",
+        "-y"
+      ],
+      "q": "x",
+      "lag": 0,
+      "task": "no_cycle",
+      "group": "new maps"
+    },
+    {
+      "id": "hidden_nonlinear_drift",
+      "T": [
+        "x**4 - 4*x**3*y**2 + 6*x**2*y**4 + 2*x**2*y - 4*x*y**6 - 4*x*y**3 + x + y**8 + 2*y**5 + 1",
+        "x**2 - 2*x*y**2 + y**4 + y"
+      ],
+      "q": "x",
+      "lag": 0,
+      "task": "no_cycle",
+      "group": "new maps"
+    },
+    {
+      "id": "parabolic_drift",
+      "T": [
+        "x + 1",
+        "2*x + y + 1"
+      ],
+      "q": "-x**2 + y",
+      "lag": 1,
+      "task": "periodic_equality",
+      "group": "new maps"
+    },
+    {
+      "id": "square_map",
+      "T": [
+        "x**2",
+        "y"
+      ],
+      "q": "x",
+      "lag": 1,
+      "task": "periodic_equality",
+      "group": "new maps"
+    },
+    {
+      "id": "positive_drift",
+      "T": [
+        "x**2 + x",
+        "y"
+      ],
+      "q": "x",
+      "lag": 1,
+      "task": "periodic_equality",
+      "group": "new maps"
+    },
+    {
+      "id": "flip_cubic",
+      "T": [
+        "-2*x**3 + x",
+        "y"
+      ],
+      "q": "x",
+      "lag": 1,
+      "task": "periodic_equality",
+      "group": "new maps"
+    },
+    {
+      "id": "swap_sum",
+      "T": [
+        "y",
+        "x"
+      ],
+      "q": "x + y",
+      "lag": 1,
+      "task": "periodic_equality",
+      "group": "new maps"
+    },
+    {
+      "id": "swap_wrong",
+      "T": [
+        "y",
+        "x"
+      ],
+      "q": "x",
+      "lag": 1,
+      "task": "periodic_equality",
+      "group": "new maps"
+    },
+    {
+      "id": "contraction_energy",
+      "T": [
+        "x/2",
+        "y/2"
+      ],
+      "q": "x**2 + y**2",
+      "lag": 1,
+      "task": "periodic_equality",
+      "group": "new maps"
+    },
+    {
+      "id": "multiplicative_lag2",
+      "T": [
+        "x*y",
+        "y"
+      ],
+      "q": "x",
+      "lag": 2,
+      "task": "periodic_equality",
+      "group": "new maps"
+    },
+    {
+      "id": "multiplicative_wrong",
+      "T": [
+        "x*y",
+        "y"
+      ],
+      "q": "x",
+      "lag": 1,
+      "task": "periodic_equality",
+      "group": "new maps"
+    },
+    {
+      "id": "multiplicative_lag4",
+      "T": [
+        "x*y",
+        "y"
+      ],
+      "q": "x",
+      "lag": 4,
+      "task": "periodic_equality",
+      "group": "new maps"
+    },
+    {
+      "id": "cubic_increasing",
+      "T": [
+        "x**3 + x",
+        "y"
+      ],
+      "q": "x",
+      "lag": 1,
+      "task": "periodic_equality",
+      "group": "new maps"
+    },
+    {
+      "id": "decreasing_scalar",
+      "T": [
+        "-x**3",
+        "y"
+      ],
+      "q": "x",
+      "lag": 2,
+      "task": "periodic_equality",
+      "group": "new maps"
+    },
+    {
+      "id": "coupled_nonnegative",
+      "T": [
+        "x**2 + x + y**2",
+        "y"
+      ],
+      "q": "x",
+      "lag": 1,
+      "task": "periodic_equality",
+      "group": "new maps"
+    },
+    {
+      "id": "conjugate_shear",
+      "T": [
+        "x + 2*y + 1",
+        "y + 1"
+      ],
+      "q": "x - y**2",
+      "lag": 1,
+      "task": "periodic_equality",
+      "group": "new maps"
+    }
+  ],
+  "parameters": {
+    "potential_total_degree": 4,
+    "anchor_degree": 3,
+    "composition_total_degree_cap": 60,
+    "composition_terms_cap": 4000,
+    "repetitions": 3,
+    "graph_states": 3,
+    "graph_edges": "six directed nonloop arcs, absent/good/bad; all 3^6",
+    "graph_partitions": "all five partitions"
+  }
+}

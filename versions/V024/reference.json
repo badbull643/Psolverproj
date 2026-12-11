@@ -1,0 +1,285 @@
+{
+  "product": {
+    "truth": "true",
+    "reason": "V23 monotone product theorem",
+    "witness": null
+  },
+  "negative_scale": {
+    "truth": "true",
+    "reason": "V23 monotone product theorem",
+    "witness": null
+  },
+  "zero_shift": {
+    "truth": "true",
+    "reason": "V23 monotone product theorem",
+    "witness": null
+  },
+  "shifted_anchor": {
+    "truth": "true",
+    "reason": "V23 monotone product theorem",
+    "witness": null
+  },
+  "cubic": {
+    "truth": "true",
+    "reason": "V23 monotone product theorem",
+    "witness": null
+  },
+  "decreasing": {
+    "truth": "true",
+    "reason": "V23 monotone product theorem",
+    "witness": null
+  },
+  "flat_derivative": {
+    "truth": "true",
+    "reason": "V23 monotone product theorem",
+    "witness": null
+  },
+  "monotone_shift": {
+    "truth": "true",
+    "reason": "V23 monotone product theorem",
+    "witness": null
+  },
+  "mixed_positive": {
+    "truth": "true",
+    "reason": "V23 monotone product theorem",
+    "witness": null
+  },
+  "square": {
+    "truth": "unknown",
+    "reason": "not classified independently",
+    "witness": null
+  },
+  "interpolated_four_cycle": {
+    "truth": "false",
+    "reason": "exact cycle",
+    "witness": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        3,
+        1
+      ]
+    ]
+  },
+  "mixed_derivative": {
+    "truth": "unknown",
+    "reason": "not classified independently",
+    "witness": null
+  },
+  "nonseparable": {
+    "truth": "unknown",
+    "reason": "not classified independently",
+    "witness": null
+  },
+  "nonsymmetric": {
+    "truth": "unknown",
+    "reason": "not classified independently",
+    "witness": null
+  },
+  "linear_rotation": {
+    "truth": "true",
+    "reason": "T^3 identity",
+    "witness": null
+  },
+  "period_four": {
+    "truth": "false",
+    "reason": "explicit four-cycle",
+    "witness": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  "constant": {
+    "truth": "true",
+    "reason": "only constant cycle",
+    "witness": null
+  },
+  "shift": {
+    "truth": "true",
+    "reason": "no cycles as T^2 increments x",
+    "witness": null
+  },
+  "square_second": {
+    "truth": "true",
+    "reason": "all y on a cycle nonnegative; square monotone on nonnegative domain; hence fixed",
+    "witness": null
+  },
+  "shear": {
+    "truth": "true",
+    "reason": "T^n adds n*y to x",
+    "witness": null
+  },
+  "nonlinear_shear": {
+    "truth": "true",
+    "reason": "nonnegative drift y^2",
+    "witness": null
+  },
+  "rotation": {
+    "truth": "true",
+    "reason": "T^4 identity",
+    "witness": null
+  },
+  "rotation_wrong": {
+    "truth": "false",
+    "reason": "explicit cycle",
+    "witness": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        0,
+        -1
+      ]
+    ]
+  },
+  "anisotropic": {
+    "truth": "true",
+    "reason": "2^n x=x",
+    "witness": null
+  },
+  "affine_drift": {
+    "truth": "true",
+    "reason": "y increases by 1",
+    "witness": null
+  },
+  "hidden_linear_drift": {
+    "truth": "true",
+    "reason": "x+y/2 increases by 1",
+    "witness": null
+  },
+  "hidden_nonlinear_drift": {
+    "truth": "true",
+    "reason": "x-y^2 increases by 1",
+    "witness": null
+  },
+  "parabolic_drift": {
+    "truth": "true",
+    "reason": "observable invariant",
+    "witness": null
+  },
+  "square_map": {
+    "truth": "true",
+    "reason": "x nonnegative on cycle and square monotone there",
+    "witness": null
+  },
+  "positive_drift": {
+    "truth": "true",
+    "reason": "x nondecreasing, equality on cycle",
+    "witness": null
+  },
+  "flip_cubic": {
+    "truth": "false",
+    "reason": "explicit two-cycle",
+    "witness": [
+      [
+        1,
+        0
+      ],
+      [
+        -1,
+        0
+      ]
+    ]
+  },
+  "swap_sum": {
+    "truth": "true",
+    "reason": "observable invariant",
+    "witness": null
+  },
+  "swap_wrong": {
+    "truth": "false",
+    "reason": "explicit two-cycle",
+    "witness": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  "contraction_energy": {
+    "truth": "true",
+    "reason": "only origin periodic",
+    "witness": null
+  },
+  "multiplicative_lag2": {
+    "truth": "true",
+    "reason": "periodicity implies x=0 or y=\u00b11",
+    "witness": null
+  },
+  "multiplicative_wrong": {
+    "truth": "false",
+    "reason": "explicit two-cycle",
+    "witness": [
+      [
+        1,
+        -1
+      ],
+      [
+        -1,
+        -1
+      ]
+    ]
+  },
+  "multiplicative_lag4": {
+    "truth": "true",
+    "reason": "periodicity implies x=0 or y=\u00b11",
+    "witness": null
+  },
+  "cubic_increasing": {
+    "truth": "true",
+    "reason": "strictly increasing scalar map has only fixed cycles",
+    "witness": null
+  },
+  "decreasing_scalar": {
+    "truth": "true",
+    "reason": "decreasing scalar map has cycles of length at most two",
+    "witness": null
+  },
+  "coupled_nonnegative": {
+    "truth": "true",
+    "reason": "nonnegative drift",
+    "witness": null
+  },
+  "conjugate_shear": {
+    "truth": "true",
+    "reason": "observable invariant",
+    "witness": null
+  }
+}

@@ -1,0 +1,191 @@
+[
+  {
+    "id": "monotone_shift",
+    "result": {
+      "status": "proved",
+      "law": "ordered_pairing_extended",
+      "kernel": [
+        "x**3 + 2*x + 4"
+      ],
+      "quotient_rank": 3,
+      "range": null,
+      "h": "x**3 + 2*x + 4",
+      "sign": 1,
+      "potential": "x**4 - 5*x**3 + 2*x**2 - 6*x + y**4 - 5*y**3 + 2*y**2 - 6*y"
+    },
+    "ms": 12.732928998957505
+  },
+  {
+    "id": "square",
+    "result": {
+      "status": "proved",
+      "law": "ordered_pairing_extended",
+      "kernel": [
+        "1",
+        "x**2"
+      ],
+      "quotient_rank": 2,
+      "range": {
+        "steps": 2,
+        "polynomial": "x**2*y**2",
+        "sign": 1
+      },
+      "h": "x**2",
+      "sign": 1,
+      "potential": "x**3 + y**3"
+    },
+    "ms": 1.4400119998754235
+  },
+  {
+    "id": "interpolated_four_cycle",
+    "result": {
+      "status": "unresolved",
+      "law": "ordered_pairing_extended",
+      "kernel": [
+        "x**3 - 438/43*x**2 + 1213/43*x - 778/43"
+      ],
+      "quotient_rank": 3,
+      "range": null
+    },
+    "ms": 33.56957600044552
+  },
+  {
+    "id": "mixed_derivative",
+    "result": {
+      "status": "unresolved",
+      "law": "ordered_pairing_extended",
+      "kernel": [
+        "x**3 - 3*x"
+      ],
+      "quotient_rank": 3,
+      "range": null
+    },
+    "ms": 3.725181000845623
+  },
+  {
+    "id": "nonseparable",
+    "result": {
+      "status": "unresolved",
+      "law": "ordered_pairing_extended",
+      "kernel": [
+        "1"
+      ],
+      "quotient_rank": 3,
+      "range": null
+    },
+    "ms": 2.334172999326256
+  },
+  {
+    "id": "nonsymmetric",
+    "result": {
+      "status": "unresolved",
+      "law": "ordered_pairing_extended",
+      "kernel": [
+        "1"
+      ],
+      "quotient_rank": 3,
+      "range": null
+    },
+    "ms": 1.9632010007626377
+  },
+  {
+    "id": "period_four",
+    "result": {
+      "status": "unresolved",
+      "law": "ordered_pairing_extended",
+      "kernel": [
+        "1",
+        "x**2"
+      ],
+      "quotient_rank": 2,
+      "range": null
+    },
+    "ms": 1.756891999320942
+  },
+  {
+    "id": "square_second",
+    "result": {
+      "status": "proved",
+      "law": "scalar_order_on_image",
+      "steps": 1,
+      "h": "x**2",
+      "sign": 1,
+      "range": {
+        "steps": 2,
+        "polynomial": "y**2",
+        "sign": 1
+      }
+    },
+    "ms": 0.3209980004612589
+  },
+  {
+    "id": "rotation_wrong",
+    "result": {
+      "status": "unresolved",
+      "law": "ordered_pairing_extended",
+      "kernel": [
+        "1",
+        "x**2"
+      ],
+      "quotient_rank": 2,
+      "range": null
+    },
+    "ms": 1.3143269989086548
+  },
+  {
+    "id": "square_map",
+    "result": {
+      "status": "proved",
+      "law": "scalar_order_on_image",
+      "steps": 0,
+      "h": "x**2",
+      "sign": 1,
+      "range": {
+        "steps": 1,
+        "polynomial": "x**2",
+        "sign": 1
+      }
+    },
+    "ms": 0.22828900000604335
+  },
+  {
+    "id": "flip_cubic",
+    "result": {
+      "status": "unresolved",
+      "law": "ordered_pairing_extended",
+      "kernel": [
+        "1",
+        "x**3 - x"
+      ],
+      "quotient_rank": 2,
+      "range": null
+    },
+    "ms": 4.21753900081967
+  },
+  {
+    "id": "swap_wrong",
+    "result": {
+      "status": "unresolved",
+      "law": "ordered_pairing_extended",
+      "kernel": [
+        "1"
+      ],
+      "quotient_rank": 3,
+      "range": null
+    },
+    "ms": 0.891535999471671
+  },
+  {
+    "id": "multiplicative_wrong",
+    "result": {
+      "status": "unresolved",
+      "law": "ordered_pairing_extended",
+      "kernel": [
+        "1"
+      ],
+      "quotient_rank": 3,
+      "range": null
+    },
+    "ms": 0.6215069988684263
+  }
+]

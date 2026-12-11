@@ -1,0 +1,636 @@
+[
+  {
+    "id": "product",
+    "result": {
+      "status": "proved",
+      "law": "product_on_range",
+      "h": "x",
+      "c": "1",
+      "scale": "1",
+      "sign": 1,
+      "range": null
+    },
+    "ms": [
+      0.8878059998096433,
+      0.439176001236774,
+      0.34424799923726823
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "negative_scale",
+    "result": {
+      "status": "proved",
+      "law": "product_on_range",
+      "h": "x",
+      "c": "3",
+      "scale": "-2",
+      "sign": 1,
+      "range": null
+    },
+    "ms": [
+      0.6086649991630111,
+      0.49928000044019427,
+      0.3688930009957403
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "zero_shift",
+    "result": {
+      "status": "proved",
+      "law": "product_on_range",
+      "h": "x",
+      "c": "0",
+      "scale": "1",
+      "sign": 1,
+      "range": null
+    },
+    "ms": [
+      0.33938199885596987,
+      0.2702980000321986,
+      0.2693639999051811
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "shifted_anchor",
+    "result": {
+      "status": "proved",
+      "law": "product_on_range",
+      "h": "x + 2",
+      "c": "-3",
+      "scale": "2",
+      "sign": 1,
+      "range": null
+    },
+    "ms": [
+      0.6077380003262078,
+      0.48455599971930496,
+      0.4899790001218207
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "cubic",
+    "result": {
+      "status": "proved",
+      "law": "product_on_range",
+      "h": "x**3 + x",
+      "c": "2",
+      "scale": "1",
+      "sign": 1,
+      "range": null
+    },
+    "ms": [
+      0.8367430000362219,
+      0.7953010008350248,
+      0.7842329996492481
+    ],
+    "increment_preflight_exceeds_cap": true
+  },
+  {
+    "id": "decreasing",
+    "result": {
+      "status": "proved",
+      "law": "product_on_range",
+      "h": "1/2*x**3 + x",
+      "c": "0",
+      "scale": "4",
+      "sign": 1,
+      "range": null
+    },
+    "ms": [
+      0.6268479992286302,
+      0.5720869994547684,
+      0.6712829999742098
+    ],
+    "increment_preflight_exceeds_cap": true
+  },
+  {
+    "id": "flat_derivative",
+    "result": {
+      "status": "proved",
+      "law": "product_on_range",
+      "h": "x**3",
+      "c": "1",
+      "scale": "1",
+      "sign": 1,
+      "range": null
+    },
+    "ms": [
+      0.4892840006505139,
+      0.45137199958844576,
+      0.3187409984093392
+    ],
+    "increment_preflight_exceeds_cap": true
+  },
+  {
+    "id": "monotone_shift",
+    "result": {
+      "status": "proved",
+      "law": "product_on_range",
+      "h": "1/2*x**3 + x + 2",
+      "c": "5",
+      "scale": "12",
+      "sign": 1,
+      "range": null
+    },
+    "ms": [
+      2.8004160012642387,
+      2.292324999871198,
+      2.2127629999886267
+    ],
+    "increment_preflight_exceeds_cap": true
+  },
+  {
+    "id": "mixed_positive",
+    "result": {
+      "status": "proved",
+      "law": "product_on_range",
+      "h": "x**3 + x**2 + x",
+      "c": "2",
+      "scale": "1",
+      "sign": 1,
+      "range": null
+    },
+    "ms": [
+      3.5384109996812185,
+      3.006326000104309,
+      2.817517999574193
+    ],
+    "increment_preflight_exceeds_cap": true
+  },
+  {
+    "id": "square",
+    "result": {
+      "status": "proved",
+      "law": "product_on_range",
+      "h": "x**2",
+      "c": "0",
+      "scale": "1",
+      "sign": 1,
+      "range": {
+        "steps": 2,
+        "polynomial": "x**2*y**2",
+        "sign": 1
+      }
+    },
+    "ms": [
+      0.5684540010406636,
+      0.5134470011398662,
+      0.37583999983326066
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "interpolated_four_cycle",
+    "result": {
+      "status": "unresolved"
+    },
+    "ms": [
+      139.90381999974488,
+      145.8396170000924,
+      143.9015970008768
+    ],
+    "increment_preflight_exceeds_cap": true
+  },
+  {
+    "id": "mixed_derivative",
+    "result": {
+      "status": "unresolved"
+    },
+    "ms": [
+      15.178843001194764,
+      13.26132900067023,
+      13.305177999427542
+    ],
+    "increment_preflight_exceeds_cap": true
+  },
+  {
+    "id": "nonseparable",
+    "result": {
+      "status": "unresolved"
+    },
+    "ms": [
+      6.294760998571292,
+      5.081770001197583,
+      4.990581999663846
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "nonsymmetric",
+    "result": {
+      "status": "unresolved"
+    },
+    "ms": [
+      2.54955600030371,
+      2.67116700160841,
+      2.4800070004857844
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "linear_rotation",
+    "result": {
+      "status": "proved",
+      "law": "identity"
+    },
+    "ms": [
+      0.24366499928873964,
+      0.1549139997223392,
+      0.13867699999536853
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "period_four",
+    "result": {
+      "status": "unresolved"
+    },
+    "ms": [
+      1.5268269999069162,
+      1.5482380003959406,
+      1.3542830001824768
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "constant",
+    "result": {
+      "status": "proved",
+      "law": "scalar_order_on_image",
+      "steps": 1,
+      "h": "2",
+      "sign": null,
+      "range": {
+        "steps": 2,
+        "polynomial": "2",
+        "sign": 1
+      }
+    },
+    "ms": [
+      0.4871199998888187,
+      0.2939080004580319,
+      0.31795300128578674
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "shift",
+    "result": {
+      "law": "constant_drift",
+      "rank": 12,
+      "target": "1",
+      "degree": 4,
+      "status": "proved",
+      "potential": "x + y"
+    },
+    "ms": [
+      1.445314999727998,
+      1.3037070002610562,
+      1.2899659996037371
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "square_second",
+    "result": {
+      "status": "proved",
+      "law": "scalar_order_on_image",
+      "steps": 1,
+      "h": "x**2",
+      "sign": 1,
+      "range": {
+        "steps": 2,
+        "polynomial": "y**2",
+        "sign": 1
+      }
+    },
+    "ms": [
+      0.5086669989395887,
+      0.37523799983318895,
+      0.31790100001671817
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "shear",
+    "result": {
+      "status": "proved",
+      "law": "invariant_increment",
+      "g": "y"
+    },
+    "ms": [
+      0.25827600074990187,
+      0.16116099868668243,
+      0.15249500029312912
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "nonlinear_shear",
+    "result": {
+      "status": "proved",
+      "law": "signed_gap",
+      "sign": 1
+    },
+    "ms": [
+      0.09035699986270629,
+      0.06582599962712266,
+      0.10152299910259899
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "rotation",
+    "result": {
+      "status": "proved",
+      "law": "identity"
+    },
+    "ms": [
+      0.4267959993740078,
+      0.18825699953595176,
+      0.18032200023299083
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "rotation_wrong",
+    "result": {
+      "status": "unresolved"
+    },
+    "ms": [
+      1.251270001375815,
+      1.21679500080063,
+      1.1870670005009742
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "anisotropic",
+    "result": {
+      "status": "proved",
+      "law": "invariant_ratio",
+      "r": "2"
+    },
+    "ms": [
+      0.526443998751347,
+      0.3553810001903912,
+      0.27180800134374294
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "affine_drift",
+    "result": {
+      "law": "constant_drift",
+      "rank": 12,
+      "target": "1",
+      "degree": 4,
+      "status": "proved",
+      "potential": "y"
+    },
+    "ms": [
+      1.316525000220281,
+      1.1333939983160235,
+      1.178847998744459
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "hidden_linear_drift",
+    "result": {
+      "law": "constant_drift",
+      "rank": 12,
+      "target": "1",
+      "degree": 4,
+      "status": "proved",
+      "potential": "x + 1/2*y"
+    },
+    "ms": [
+      1.3242160002846504,
+      1.235364001331618,
+      1.61986899911426
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "hidden_nonlinear_drift",
+    "result": {
+      "law": "constant_drift",
+      "rank": 14,
+      "target": "1",
+      "degree": 4,
+      "status": "proved",
+      "potential": "x - y**2"
+    },
+    "ms": [
+      7.724882998445537,
+      7.3338929996680235,
+      7.304320999537595
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "parabolic_drift",
+    "result": {
+      "status": "proved",
+      "law": "identity"
+    },
+    "ms": [
+      0.1983660004043486,
+      0.14094499965722207,
+      0.1382669997838093
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "square_map",
+    "result": {
+      "status": "proved",
+      "law": "scalar_order_on_image",
+      "steps": 0,
+      "h": "x**2",
+      "sign": 1,
+      "range": {
+        "steps": 1,
+        "polynomial": "x**2",
+        "sign": 1
+      }
+    },
+    "ms": [
+      0.7479470004909672,
+      0.4124220013181912,
+      0.36825399911322165
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "positive_drift",
+    "result": {
+      "status": "proved",
+      "law": "signed_gap",
+      "sign": 1
+    },
+    "ms": [
+      1.0082759999932023,
+      0.4376420001790393,
+      0.4247209999448387
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "flip_cubic",
+    "result": {
+      "status": "unresolved"
+    },
+    "ms": [
+      3.9535609994345577,
+      3.217109000615892,
+      2.8626369985431666
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "swap_sum",
+    "result": {
+      "status": "proved",
+      "law": "identity"
+    },
+    "ms": [
+      0.0993370013020467,
+      0.07523400017817039,
+      0.1135400016210042
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "swap_wrong",
+    "result": {
+      "status": "unresolved"
+    },
+    "ms": [
+      1.4005829998495756,
+      1.1164540010213386,
+      1.0653179997461848
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "contraction_energy",
+    "result": {
+      "status": "proved",
+      "law": "signed_gap",
+      "sign": -1
+    },
+    "ms": [
+      0.14204499893821776,
+      0.15349900058936328,
+      0.10773700159916189
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "multiplicative_lag2",
+    "result": {
+      "status": "proved",
+      "law": "invariant_ratio",
+      "r": "y"
+    },
+    "ms": [
+      0.2208639998571016,
+      0.18494200048735365,
+      0.17776899949240033
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "multiplicative_wrong",
+    "result": {
+      "status": "unresolved"
+    },
+    "ms": [
+      1.1663589993986534,
+      1.0967159996653209,
+      1.095812000130536
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "multiplicative_lag4",
+    "result": {
+      "status": "proved",
+      "law": "invariant_ratio",
+      "r": "y"
+    },
+    "ms": [
+      0.21774700144305825,
+      0.22050899860914797,
+      0.1764780008670641
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "cubic_increasing",
+    "result": {
+      "status": "proved",
+      "law": "scalar_order_on_image",
+      "steps": 0,
+      "h": "x**3 + x",
+      "sign": 1,
+      "range": null
+    },
+    "ms": [
+      1.1840440001833485,
+      0.552235000213841,
+      0.5104239990032511
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "decreasing_scalar",
+    "result": {
+      "status": "proved",
+      "law": "scalar_order_on_image",
+      "steps": 0,
+      "h": "-x**3",
+      "sign": -1,
+      "range": null
+    },
+    "ms": [
+      1.1107599984825356,
+      0.3707590003614314,
+      0.3879969990521204
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "coupled_nonnegative",
+    "result": {
+      "status": "proved",
+      "law": "signed_gap",
+      "sign": 1
+    },
+    "ms": [
+      0.15163900025072508,
+      0.1956590003828751,
+      0.10842799929378089
+    ],
+    "increment_preflight_exceeds_cap": false
+  },
+  {
+    "id": "conjugate_shear",
+    "result": {
+      "status": "proved",
+      "law": "identity"
+    },
+    "ms": [
+      0.28111200117564294,
+      0.32752500010246877,
+      0.19126100050925743
+    ],
+    "increment_preflight_exceeds_cap": false
+  }
+]
