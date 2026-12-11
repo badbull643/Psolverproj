@@ -1,0 +1,9 @@
+ID	Claim	Status	Scope
+R27	V5 generates new monomials compositionally and synthesizes verified XOR invariants from their residual columns	Implemented and tested	Fixed Boolean grammar, degree <=4; no autonomous grammar invention
+R28	Reverse-row support identifies exactly the monomials capable of canceling a chosen residual coordinate	Proved restricted and tested	4920 small-system and 39 frozen-task exact comparisons; heuristic across rows, no global necessity claim
+R29	Exact duplicate mask preserves all previously unseen canonical features	Proved restricted and tested	1225 prefix checks; no proof of success at fixed budget
+R30	V4 goal-aware witness recognition and automatic closure pass the five V4 regressions	Implemented and tested	Original V4 results unchanged; no new Qwen inference
+R31	Exact full symbolic solver separates all five negative tasks; two reachable controls have no separator in dictionary	Observed offline	Two full orders, 10 checked certificates, 2 checked paths; all full runs under 0.57 s in final logged run
+R32	16-feature structural greedy separates 2/5; stochastic U/H/R 0/100 negatives each	Observed offline	Same synthetic tasks; 20 seeds per negative task; zero false separators
+R33	700 artificial-logit trials produce no separators; guided arms eliminate duplicate proposals	Observed offline	Repeating/neutral synthetic distributions, not Qwen evidence
+R34	V5 Qwen can improve feature proposal selection or total reasoning capability	Open	35 scheduled local runs pending; exact full solver already strong; no demonstrated complementarity

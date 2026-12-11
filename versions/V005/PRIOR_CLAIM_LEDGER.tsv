@@ -1,0 +1,6 @@
+ID	Claim	Status	Scope
+R22a	V4 real-model integration completed with matching archived runner/protocol and replayed decisions	Observed	20 local runs; raw logits not independently regenerated
+R23	B 2/5, C/D/A 4/5; all decisive verdicts agree with direct reference	Observed	Five synthetic tasks, single seed per model arm; no generalization
+R24	C/D eliminate redundant operations; D reduces C action count 38 to 36	Observed	Masks by construction; no success benefit over A
+R25	No demonstrated model contribution over symbolic planners; S/H 4/5, direct 5/5	Observed	Same action cap for planners; different time cost
+R26	Existential linked witness suffices without complete domain consistency; retrospective witness-stop rescues J4 in all model arms and S	Proved restricted and replay-tested	Post hoc diagnostic, not prospective experiment; primary results unchanged
