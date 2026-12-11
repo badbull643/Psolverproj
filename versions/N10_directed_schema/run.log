@@ -1,0 +1,474 @@
+cap example {'kind': 'unknown', 'reason': 'quotient state cap'}
+{
+  "seed": 20261211,
+  "counts": {
+    "hole": 207,
+    "strict_reference": 1200,
+    "potential": 555,
+    "counts": 716,
+    "buffered": 224,
+    "explicit": 81,
+    "modular": 535,
+    "integer": 81,
+    "bounded_guard_reference": 300,
+    "deadlock": 10,
+    "cone_reference": 313,
+    "milp_reference": 450,
+    "planted_counts": 450,
+    "residue_reference": 12120,
+    "huge_residue": 120,
+    "guard_cut": 1,
+    "unknown": 1
+  },
+  "examples": [
+    {
+      "name": "integer",
+      "A": [
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "s": [
+        0,
+        0
+      ],
+      "t": [
+        0,
+        1
+      ],
+      "guarded": false,
+      "reversible": [],
+      "grade": [
+        1,
+        0
+      ],
+      "cert": {
+        "kind": "integer",
+        "row": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "modular",
+      "A": [
+        [
+          4
+        ]
+      ],
+      "s": [
+        0
+      ],
+      "t": [
+        2
+      ],
+      "guarded": false,
+      "reversible": [],
+      "grade": [
+        1
+      ],
+      "cert": {
+        "kind": "modular",
+        "row": [
+          1
+        ],
+        "modulus": 4
+      }
+    },
+    {
+      "name": "potential",
+      "A": [
+        [
+          2,
+          3
+        ]
+      ],
+      "s": [
+        0
+      ],
+      "t": [
+        -1
+      ],
+      "guarded": false,
+      "reversible": [],
+      "grade": [
+        1
+      ],
+      "cert": {
+        "kind": "potential",
+        "row": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "hole",
+      "A": [
+        [
+          2,
+          3
+        ]
+      ],
+      "s": [
+        0
+      ],
+      "t": [
+        1
+      ],
+      "guarded": false,
+      "reversible": [],
+      "grade": [
+        1
+      ],
+      "cert": {
+        "kind": "hole",
+        "row": [
+          1
+        ],
+        "U": [
+          [
+            1
+          ]
+        ],
+        "moduli": [
+          0
+        ],
+        "states": [
+          [
+            [
+              0
+            ],
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "mixed quotient hole",
+      "A": [
+        [
+          2,
+          -2,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "s": [
+        0,
+        0
+      ],
+      "t": [
+        1,
+        1
+      ],
+      "guarded": false,
+      "reversible": [
+        0,
+        1
+      ],
+      "grade": [
+        0,
+        1
+      ],
+      "cert": {
+        "kind": "hole",
+        "row": [
+          0,
+          1
+        ],
+        "U": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "moduli": [
+          2,
+          0
+        ],
+        "states": [
+          [
+            [
+              0,
+              0
+            ],
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "inverse",
+      "A": [
+        [
+          2,
+          -4,
+          3
+        ]
+      ],
+      "s": [
+        0
+      ],
+      "t": [
+        1
+      ],
+      "guarded": false,
+      "reversible": [
+        0,
+        1,
+        2
+      ],
+      "grade": [
+        0
+      ],
+      "cert": {
+        "kind": "counts",
+        "counts": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "deadlock",
+      "A": [
+        [
+          2,
+          -1
+        ],
+        [
+          -1,
+          2
+        ]
+      ],
+      "s": [
+        0,
+        0
+      ],
+      "t": [
+        1,
+        1
+      ],
+      "guarded": true,
+      "reversible": [],
+      "grade": [
+        1,
+        1
+      ],
+      "cert": {
+        "kind": "deadlock"
+      }
+    },
+    {
+      "name": "guarded ordering",
+      "A": [
+        [
+          2,
+          -1
+        ],
+        [
+          -1,
+          2
+        ]
+      ],
+      "s": [
+        0,
+        1
+      ],
+      "t": [
+        1,
+        2
+      ],
+      "guarded": true,
+      "reversible": [],
+      "grade": [
+        1,
+        1
+      ],
+      "cert": {
+        "kind": "explicit",
+        "moves": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "guard cut",
+      "A": [
+        [
+          2,
+          -3
+        ],
+        [
+          -2,
+          3
+        ]
+      ],
+      "s": [
+        0,
+        2
+      ],
+      "t": [
+        1,
+        1
+      ],
+      "guarded": true,
+      "reversible": [
+        0,
+        1
+      ],
+      "grade": [
+        0,
+        0
+      ],
+      "cert": {
+        "kind": "guard_cut",
+        "row": [
+          1,
+          1
+        ],
+        "states": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "guard unresolved",
+      "A": [
+        [
+          2,
+          -2,
+          0
+        ],
+        [
+          -2,
+          2,
+          -1
+        ]
+      ],
+      "s": [
+        0,
+        3
+      ],
+      "t": [
+        2,
+        0
+      ],
+      "guarded": true,
+      "reversible": [
+        0,
+        1
+      ],
+      "grade": [
+        -1,
+        -1
+      ],
+      "cert": {
+        "kind": "unknown",
+        "reason": "zero-grade nonzero moves; no guarded finite bound"
+      }
+    },
+    {
+      "name": "buffer",
+      "A": [
+        [
+          2,
+          -1
+        ],
+        [
+          -1,
+          2
+        ]
+      ],
+      "s": [
+        2,
+        2
+      ],
+      "t": [
+        7,
+        7
+      ],
+      "guarded": true,
+      "reversible": [],
+      "grade": [
+        1,
+        1
+      ],
+      "cert": {
+        "kind": "buffered",
+        "counts": [
+          5,
+          5
+        ]
+      }
+    }
+  ],
+  "published_example": {
+    "moves": [
+      6,
+      9,
+      20
+    ],
+    "residue_thresholds": [
+      0,
+      49,
+      20,
+      9,
+      40,
+      29
+    ],
+    "frobenius": 43,
+    "queries": {
+      "43": {
+        "kind": "residue_cut",
+        "dist": [
+          0,
+          49,
+          20,
+          9,
+          40,
+          29
+        ]
+      },
+      "44": {
+        "kind": "counts",
+        "counts": [
+          4,
+          0,
+          1
+        ]
+      },
+      "1000000000000000000000000000007": {
+        "kind": "counts",
+        "counts": [
+          166666666666666666666666666663,
+          1,
+          1
+        ]
+      }
+    }
+  }
+}
