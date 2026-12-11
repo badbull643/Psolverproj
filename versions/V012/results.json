@@ -1,0 +1,7211 @@
+[
+  {
+    "rep": 0,
+    "case": "Motzkin",
+    "method": "balanced-AMGM",
+    "ms": 48.706854,
+    "variables": 3,
+    "rows": 7,
+    "lp_ms": 12.694779,
+    "lp_status": 0,
+    "lp_iterations": 0,
+    "status": "proved",
+    "alloc": [
+      [
+        "1",
+        "1",
+        "1"
+      ]
+    ],
+    "leftovers": [
+      "0",
+      "0",
+      "0"
+    ],
+    "strict": false,
+    "rank": 2,
+    "equality_rows": [
+      [
+        2,
+        0,
+        -2
+      ],
+      [
+        0,
+        2,
+        -2
+      ],
+      [
+        -2,
+        -2,
+        4
+      ]
+    ],
+    "positive_allocations": 3
+  },
+  {
+    "rep": 0,
+    "case": "Motzkin",
+    "method": "direct-factor-order",
+    "ms": 105.492844,
+    "status": "not-certified",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "failed_perm": [
+      0,
+      2,
+      1
+    ],
+    "factor_calls": 2,
+    "expansions": 6,
+    "attempts": 4
+  },
+  {
+    "rep": 0,
+    "case": "Robinson",
+    "method": "balanced-AMGM",
+    "ms": 4.12271,
+    "variables": 24,
+    "rows": 28,
+    "lp_ms": 3.862051,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 0,
+    "case": "Robinson",
+    "method": "direct-factor-order",
+    "ms": 84.983729,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 12,
+    "attempts": 6
+  },
+  {
+    "rep": 0,
+    "case": "Schmuedgen",
+    "method": "balanced-AMGM",
+    "ms": 2.712757,
+    "variables": 42,
+    "rows": 31,
+    "lp_ms": 2.421354,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 0,
+    "case": "Schmuedgen",
+    "method": "direct-factor-order",
+    "ms": 192.874891,
+    "status": "not-certified",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "failed_perm": [
+      0,
+      2,
+      1
+    ],
+    "factor_calls": 2,
+    "expansions": 6,
+    "attempts": 4
+  },
+  {
+    "rep": 0,
+    "case": "Lax-Lax",
+    "method": "balanced-AMGM",
+    "ms": 6.109927,
+    "variables": 208,
+    "rows": 81,
+    "lp_ms": 5.164069,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 0,
+    "case": "Lax-Lax",
+    "method": "direct-factor-order",
+    "ms": 606.025466,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          3,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          3,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          0,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          1,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          1,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          2,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 48,
+    "attempts": 24
+  },
+  {
+    "rep": 0,
+    "case": "Choi-Lam",
+    "method": "balanced-AMGM",
+    "ms": 5.852812,
+    "variables": 4,
+    "rows": 9,
+    "lp_ms": 3.936472,
+    "lp_status": 0,
+    "lp_iterations": 0,
+    "status": "proved",
+    "alloc": [
+      [
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    ],
+    "leftovers": [
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "strict": false,
+    "rank": 3,
+    "equality_rows": [
+      [
+        1,
+        1,
+        -1,
+        -1
+      ],
+      [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      [
+        -1,
+        1,
+        1,
+        -1
+      ],
+      [
+        -1,
+        -1,
+        -1,
+        3
+      ]
+    ],
+    "positive_allocations": 4
+  },
+  {
+    "rep": 0,
+    "case": "Choi-Lam",
+    "method": "direct-factor-order",
+    "ms": 251.339821,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          3,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          3,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          0,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          1,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          1,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          2,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 48,
+    "attempts": 24
+  },
+  {
+    "rep": 0,
+    "case": "Scheiderer",
+    "method": "balanced-AMGM",
+    "ms": 5.153749,
+    "variables": 14,
+    "rows": 15,
+    "lp_ms": 4.876736,
+    "lp_status": 2,
+    "lp_iterations": 9,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 0,
+    "case": "Scheiderer",
+    "method": "direct-factor-order",
+    "ms": 78.978121,
+    "status": "not-certified",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "failed_perm": [
+      0,
+      2,
+      1
+    ],
+    "factor_calls": 2,
+    "expansions": 6,
+    "attempts": 4
+  },
+  {
+    "rep": 0,
+    "case": "Harris",
+    "method": "balanced-AMGM",
+    "ms": 4.783895,
+    "variables": 108,
+    "rows": 48,
+    "lp_ms": 4.205107,
+    "lp_status": 2,
+    "lp_iterations": 28,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 0,
+    "case": "Harris",
+    "method": "direct-factor-order",
+    "ms": 382.148159,
+    "status": "not-certified",
+    "native": false,
+    "chambers": [],
+    "failed_perm": [
+      0,
+      1,
+      2
+    ],
+    "factor_calls": 2,
+    "expansions": 4,
+    "attempts": 3
+  },
+  {
+    "rep": 0,
+    "case": "AMGM-3",
+    "method": "balanced-AMGM",
+    "ms": 6.196197,
+    "variables": 3,
+    "rows": 7,
+    "lp_ms": 3.727432,
+    "lp_status": 0,
+    "lp_iterations": 0,
+    "status": "proved",
+    "alloc": [
+      [
+        "1",
+        "1",
+        "1"
+      ]
+    ],
+    "leftovers": [
+      "0",
+      "0",
+      "0"
+    ],
+    "strict": false,
+    "rank": 2,
+    "equality_rows": [
+      [
+        2,
+        -1,
+        -1
+      ],
+      [
+        -1,
+        2,
+        -1
+      ],
+      [
+        -1,
+        -1,
+        2
+      ]
+    ],
+    "positive_allocations": 3
+  },
+  {
+    "rep": 0,
+    "case": "AMGM-3",
+    "method": "direct-factor-order",
+    "ms": 37.681243,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 12,
+    "attempts": 6
+  },
+  {
+    "rep": 0,
+    "case": "pair-square",
+    "method": "balanced-AMGM",
+    "ms": 4.728814,
+    "variables": 2,
+    "rows": 5,
+    "lp_ms": 4.341262,
+    "lp_status": 0,
+    "lp_iterations": 0,
+    "status": "proved",
+    "alloc": [
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "leftovers": [
+      "0",
+      "0"
+    ],
+    "strict": false,
+    "rank": 1,
+    "equality_rows": [
+      [
+        1,
+        -1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "positive_allocations": 2
+  },
+  {
+    "rep": 0,
+    "case": "pair-square",
+    "method": "direct-factor-order",
+    "ms": 4.846846,
+    "status": "proved",
+    "native": true,
+    "chambers": [],
+    "factor_calls": 1,
+    "expansions": 0,
+    "attempts": 1
+  },
+  {
+    "rep": 0,
+    "case": "fourth-flat",
+    "method": "balanced-AMGM",
+    "ms": 3.178969,
+    "variables": 6,
+    "rows": 9,
+    "lp_ms": 3.030175,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 0,
+    "case": "fourth-flat",
+    "method": "direct-factor-order",
+    "ms": 8.584655,
+    "status": "proved",
+    "native": true,
+    "chambers": [],
+    "factor_calls": 1,
+    "expansions": 0,
+    "attempts": 1
+  },
+  {
+    "rep": 0,
+    "case": "two-zero-ratios",
+    "method": "balanced-AMGM",
+    "ms": 4.851193,
+    "variables": 6,
+    "rows": 9,
+    "lp_ms": 4.743243,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 0,
+    "case": "two-zero-ratios",
+    "method": "direct-factor-order",
+    "ms": 8.484053,
+    "status": "proved",
+    "native": true,
+    "chambers": [],
+    "factor_calls": 1,
+    "expansions": 0,
+    "attempts": 1
+  },
+  {
+    "rep": 0,
+    "case": "scaled-square",
+    "method": "balanced-AMGM",
+    "ms": 3.199347,
+    "variables": 2,
+    "rows": 5,
+    "lp_ms": 3.119831,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 0,
+    "case": "scaled-square",
+    "method": "direct-factor-order",
+    "ms": 4.70406,
+    "status": "proved",
+    "native": true,
+    "chambers": [],
+    "factor_calls": 1,
+    "expansions": 0,
+    "attempts": 1
+  },
+  {
+    "rep": 0,
+    "case": "strict-offset",
+    "method": "balanced-AMGM",
+    "ms": 5.011771,
+    "variables": 2,
+    "rows": 5,
+    "lp_ms": 3.807729,
+    "lp_status": 0,
+    "lp_iterations": 0,
+    "status": "proved",
+    "alloc": [
+      [
+        "1/2",
+        "1/2"
+      ]
+    ],
+    "leftovers": [
+      "1/2",
+      "1/2"
+    ],
+    "strict": true,
+    "rank": 1,
+    "equality_rows": [
+      [
+        1,
+        -1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "positive_allocations": 2
+  },
+  {
+    "rep": 0,
+    "case": "strict-offset",
+    "method": "direct-factor-order",
+    "ms": 11.118425,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 4,
+    "attempts": 2
+  },
+  {
+    "rep": 0,
+    "case": "Schur-3",
+    "method": "balanced-AMGM",
+    "ms": 4.379028,
+    "variables": 24,
+    "rows": 28,
+    "lp_ms": 4.123291,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 0,
+    "case": "Schur-3",
+    "method": "direct-factor-order",
+    "ms": 82.953114,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 12,
+    "attempts": 6
+  },
+  {
+    "rep": 0,
+    "case": "Schur-4",
+    "method": "balanced-AMGM",
+    "ms": 5.422391,
+    "variables": 36,
+    "rows": 30,
+    "lp_ms": 3.517236,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 0,
+    "case": "Schur-4",
+    "method": "direct-factor-order",
+    "ms": 117.485935,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 12,
+    "attempts": 6
+  },
+  {
+    "rep": 0,
+    "case": "Nesbitt-cleared",
+    "method": "balanced-AMGM",
+    "ms": 8.912041,
+    "variables": 18,
+    "rows": 27,
+    "lp_ms": 6.300412,
+    "lp_status": 0,
+    "lp_iterations": 0,
+    "status": "proved",
+    "alloc": [
+      [
+        "2/3",
+        "1/3",
+        "0"
+      ],
+      [
+        "2/3",
+        "0",
+        "1/3"
+      ],
+      [
+        "1/3",
+        "2/3",
+        "0"
+      ],
+      [
+        "1/3",
+        "0",
+        "2/3"
+      ],
+      [
+        "0",
+        "2/3",
+        "1/3"
+      ],
+      [
+        "0",
+        "1/3",
+        "2/3"
+      ]
+    ],
+    "leftovers": [
+      "0",
+      "0",
+      "0"
+    ],
+    "strict": false,
+    "rank": 2,
+    "equality_rows": [
+      [
+        1,
+        -1,
+        0
+      ],
+      [
+        -2,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        -1
+      ],
+      [
+        -2,
+        0,
+        2
+      ],
+      [
+        2,
+        -2,
+        0
+      ],
+      [
+        -1,
+        1,
+        0
+      ],
+      [
+        2,
+        0,
+        -2
+      ],
+      [
+        -1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        -1
+      ],
+      [
+        0,
+        -2,
+        2
+      ],
+      [
+        0,
+        2,
+        -2
+      ],
+      [
+        0,
+        -1,
+        1
+      ]
+    ],
+    "positive_allocations": 12
+  },
+  {
+    "rep": 0,
+    "case": "Nesbitt-cleared",
+    "method": "direct-factor-order",
+    "ms": 78.340322,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 12,
+    "attempts": 6
+  },
+  {
+    "rep": 0,
+    "case": "Cauchy-Lagrange",
+    "method": "balanced-AMGM",
+    "ms": 5.952432,
+    "variables": 2,
+    "rows": 7,
+    "lp_ms": 4.559056,
+    "lp_status": 0,
+    "lp_iterations": 0,
+    "status": "proved",
+    "alloc": [
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "leftovers": [
+      "0",
+      "0"
+    ],
+    "strict": false,
+    "rank": 1,
+    "equality_rows": [
+      [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      [
+        -1,
+        1,
+        1,
+        -1
+      ]
+    ],
+    "positive_allocations": 2
+  },
+  {
+    "rep": 0,
+    "case": "Cauchy-Lagrange",
+    "method": "direct-factor-order",
+    "ms": 10.660497,
+    "status": "proved",
+    "native": true,
+    "chambers": [],
+    "factor_calls": 1,
+    "expansions": 0,
+    "attempts": 1
+  },
+  {
+    "rep": 0,
+    "case": "disjoint-pairs",
+    "method": "balanced-AMGM",
+    "ms": 4.476228,
+    "variables": 8,
+    "rows": 14,
+    "lp_ms": 2.064872,
+    "lp_status": 0,
+    "lp_iterations": 0,
+    "status": "proved",
+    "alloc": [
+      [
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "1",
+        "1"
+      ]
+    ],
+    "leftovers": [
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "strict": false,
+    "rank": 2,
+    "equality_rows": [
+      [
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        -1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        -1
+      ],
+      [
+        0,
+        0,
+        -1,
+        1
+      ]
+    ],
+    "positive_allocations": 4
+  },
+  {
+    "rep": 0,
+    "case": "disjoint-pairs",
+    "method": "direct-factor-order",
+    "ms": 166.313291,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          3,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          3,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          0,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          1,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          1,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          2,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 48,
+    "attempts": 24
+  },
+  {
+    "rep": 0,
+    "case": "connected-pairs",
+    "method": "balanced-AMGM",
+    "ms": 7.079149,
+    "variables": 12,
+    "rows": 19,
+    "lp_ms": 4.446113,
+    "lp_status": 0,
+    "lp_iterations": 0,
+    "status": "proved",
+    "alloc": [
+      [
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "1",
+        "1"
+      ]
+    ],
+    "leftovers": [
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "strict": false,
+    "rank": 3,
+    "equality_rows": [
+      [
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        -1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0
+      ],
+      [
+        0,
+        -1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        -1
+      ],
+      [
+        0,
+        0,
+        -1,
+        1
+      ]
+    ],
+    "positive_allocations": 6
+  },
+  {
+    "rep": 0,
+    "case": "connected-pairs",
+    "method": "direct-factor-order",
+    "ms": 235.205313,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          3,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          3,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          0,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          1,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          1,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          2,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 48,
+    "attempts": 24
+  },
+  {
+    "rep": 0,
+    "case": "cyclic-square",
+    "method": "balanced-AMGM",
+    "ms": 9.255488,
+    "variables": 9,
+    "rows": 15,
+    "lp_ms": 6.586424,
+    "lp_status": 0,
+    "lp_iterations": 0,
+    "status": "proved",
+    "alloc": [
+      [
+        "1",
+        "1",
+        "0"
+      ],
+      [
+        "1",
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "1",
+        "1"
+      ]
+    ],
+    "leftovers": [
+      "0",
+      "0",
+      "0"
+    ],
+    "strict": false,
+    "rank": 2,
+    "equality_rows": [
+      [
+        0,
+        1,
+        -1
+      ],
+      [
+        0,
+        -1,
+        1
+      ],
+      [
+        1,
+        0,
+        -1
+      ],
+      [
+        -1,
+        0,
+        1
+      ],
+      [
+        1,
+        -1,
+        0
+      ],
+      [
+        -1,
+        1,
+        0
+      ]
+    ],
+    "positive_allocations": 6
+  },
+  {
+    "rep": 0,
+    "case": "cyclic-square",
+    "method": "direct-factor-order",
+    "ms": 65.255221,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 12,
+    "attempts": 6
+  },
+  {
+    "rep": 0,
+    "case": "false-AMGM",
+    "method": "balanced-AMGM",
+    "ms": 4.264231,
+    "variables": 3,
+    "rows": 7,
+    "lp_ms": 1.708855,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 0,
+    "case": "false-AMGM",
+    "method": "direct-factor-order",
+    "ms": 46.733349,
+    "status": "not-certified",
+    "native": false,
+    "chambers": [],
+    "failed_perm": [
+      0,
+      1,
+      2
+    ],
+    "factor_calls": 2,
+    "expansions": 4,
+    "attempts": 3
+  },
+  {
+    "rep": 0,
+    "case": "false-off-diagonal",
+    "method": "balanced-AMGM",
+    "ms": 4.003651,
+    "variables": 2,
+    "rows": 5,
+    "lp_ms": 3.528596,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 0,
+    "case": "false-off-diagonal",
+    "method": "direct-factor-order",
+    "ms": 21.817678,
+    "status": "not-certified",
+    "native": false,
+    "chambers": [],
+    "failed_perm": [
+      0,
+      1
+    ],
+    "factor_calls": 2,
+    "expansions": 4,
+    "attempts": 3
+  },
+  {
+    "rep": 0,
+    "case": "false-away-from-ones",
+    "method": "balanced-AMGM",
+    "ms": 2.079544,
+    "variables": 2,
+    "rows": 5,
+    "lp_ms": 1.946042,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 0,
+    "case": "false-away-from-ones",
+    "method": "direct-factor-order",
+    "ms": 19.55406,
+    "status": "not-certified",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "failed_perm": [
+      1,
+      0
+    ],
+    "factor_calls": 2,
+    "expansions": 6,
+    "attempts": 4
+  },
+  {
+    "rep": 1,
+    "case": "Motzkin",
+    "method": "direct-factor-order",
+    "ms": 44.101535,
+    "status": "not-certified",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "failed_perm": [
+      0,
+      2,
+      1
+    ],
+    "factor_calls": 2,
+    "expansions": 6,
+    "attempts": 4
+  },
+  {
+    "rep": 1,
+    "case": "Motzkin",
+    "method": "balanced-AMGM",
+    "ms": 5.235563,
+    "variables": 3,
+    "rows": 7,
+    "lp_ms": 4.456122,
+    "lp_status": 0,
+    "lp_iterations": 0,
+    "status": "proved",
+    "alloc": [
+      [
+        "1",
+        "1",
+        "1"
+      ]
+    ],
+    "leftovers": [
+      "0",
+      "0",
+      "0"
+    ],
+    "strict": false,
+    "rank": 2,
+    "equality_rows": [
+      [
+        2,
+        0,
+        -2
+      ],
+      [
+        0,
+        2,
+        -2
+      ],
+      [
+        -2,
+        -2,
+        4
+      ]
+    ],
+    "positive_allocations": 3
+  },
+  {
+    "rep": 1,
+    "case": "Robinson",
+    "method": "direct-factor-order",
+    "ms": 83.656956,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 12,
+    "attempts": 6
+  },
+  {
+    "rep": 1,
+    "case": "Robinson",
+    "method": "balanced-AMGM",
+    "ms": 5.221109,
+    "variables": 24,
+    "rows": 28,
+    "lp_ms": 4.743349,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 1,
+    "case": "Schmuedgen",
+    "method": "direct-factor-order",
+    "ms": 102.550092,
+    "status": "not-certified",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "failed_perm": [
+      0,
+      2,
+      1
+    ],
+    "factor_calls": 2,
+    "expansions": 6,
+    "attempts": 4
+  },
+  {
+    "rep": 1,
+    "case": "Schmuedgen",
+    "method": "balanced-AMGM",
+    "ms": 2.641745,
+    "variables": 42,
+    "rows": 31,
+    "lp_ms": 2.264982,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 1,
+    "case": "Lax-Lax",
+    "method": "direct-factor-order",
+    "ms": 660.422925,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          3,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          3,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          0,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          1,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          1,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          2,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 48,
+    "attempts": 24
+  },
+  {
+    "rep": 1,
+    "case": "Lax-Lax",
+    "method": "balanced-AMGM",
+    "ms": 4.505243,
+    "variables": 208,
+    "rows": 81,
+    "lp_ms": 3.740105,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 1,
+    "case": "Choi-Lam",
+    "method": "direct-factor-order",
+    "ms": 182.866182,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          3,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          3,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          0,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          1,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          1,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          2,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 48,
+    "attempts": 24
+  },
+  {
+    "rep": 1,
+    "case": "Choi-Lam",
+    "method": "balanced-AMGM",
+    "ms": 4.59325,
+    "variables": 4,
+    "rows": 9,
+    "lp_ms": 3.628704,
+    "lp_status": 0,
+    "lp_iterations": 0,
+    "status": "proved",
+    "alloc": [
+      [
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    ],
+    "leftovers": [
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "strict": false,
+    "rank": 3,
+    "equality_rows": [
+      [
+        1,
+        1,
+        -1,
+        -1
+      ],
+      [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      [
+        -1,
+        1,
+        1,
+        -1
+      ],
+      [
+        -1,
+        -1,
+        -1,
+        3
+      ]
+    ],
+    "positive_allocations": 4
+  },
+  {
+    "rep": 1,
+    "case": "Scheiderer",
+    "method": "direct-factor-order",
+    "ms": 44.068849,
+    "status": "not-certified",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "failed_perm": [
+      0,
+      2,
+      1
+    ],
+    "factor_calls": 2,
+    "expansions": 6,
+    "attempts": 4
+  },
+  {
+    "rep": 1,
+    "case": "Scheiderer",
+    "method": "balanced-AMGM",
+    "ms": 4.550444,
+    "variables": 14,
+    "rows": 15,
+    "lp_ms": 4.339159,
+    "lp_status": 2,
+    "lp_iterations": 9,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 1,
+    "case": "Harris",
+    "method": "direct-factor-order",
+    "ms": 116.690675,
+    "status": "not-certified",
+    "native": false,
+    "chambers": [],
+    "failed_perm": [
+      0,
+      1,
+      2
+    ],
+    "factor_calls": 2,
+    "expansions": 4,
+    "attempts": 3
+  },
+  {
+    "rep": 1,
+    "case": "Harris",
+    "method": "balanced-AMGM",
+    "ms": 6.073614,
+    "variables": 108,
+    "rows": 48,
+    "lp_ms": 5.081706,
+    "lp_status": 2,
+    "lp_iterations": 28,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 1,
+    "case": "AMGM-3",
+    "method": "direct-factor-order",
+    "ms": 32.012592,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 12,
+    "attempts": 6
+  },
+  {
+    "rep": 1,
+    "case": "AMGM-3",
+    "method": "balanced-AMGM",
+    "ms": 6.876628,
+    "variables": 3,
+    "rows": 7,
+    "lp_ms": 5.146802,
+    "lp_status": 0,
+    "lp_iterations": 0,
+    "status": "proved",
+    "alloc": [
+      [
+        "1",
+        "1",
+        "1"
+      ]
+    ],
+    "leftovers": [
+      "0",
+      "0",
+      "0"
+    ],
+    "strict": false,
+    "rank": 2,
+    "equality_rows": [
+      [
+        2,
+        -1,
+        -1
+      ],
+      [
+        -1,
+        2,
+        -1
+      ],
+      [
+        -1,
+        -1,
+        2
+      ]
+    ],
+    "positive_allocations": 3
+  },
+  {
+    "rep": 1,
+    "case": "pair-square",
+    "method": "direct-factor-order",
+    "ms": 3.05164,
+    "status": "proved",
+    "native": true,
+    "chambers": [],
+    "factor_calls": 1,
+    "expansions": 0,
+    "attempts": 1
+  },
+  {
+    "rep": 1,
+    "case": "pair-square",
+    "method": "balanced-AMGM",
+    "ms": 3.598936,
+    "variables": 2,
+    "rows": 5,
+    "lp_ms": 3.068493,
+    "lp_status": 0,
+    "lp_iterations": 0,
+    "status": "proved",
+    "alloc": [
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "leftovers": [
+      "0",
+      "0"
+    ],
+    "strict": false,
+    "rank": 1,
+    "equality_rows": [
+      [
+        1,
+        -1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "positive_allocations": 2
+  },
+  {
+    "rep": 1,
+    "case": "fourth-flat",
+    "method": "direct-factor-order",
+    "ms": 2.913737,
+    "status": "proved",
+    "native": true,
+    "chambers": [],
+    "factor_calls": 1,
+    "expansions": 0,
+    "attempts": 1
+  },
+  {
+    "rep": 1,
+    "case": "fourth-flat",
+    "method": "balanced-AMGM",
+    "ms": 3.411381,
+    "variables": 6,
+    "rows": 9,
+    "lp_ms": 1.503425,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 1,
+    "case": "two-zero-ratios",
+    "method": "direct-factor-order",
+    "ms": 4.735256,
+    "status": "proved",
+    "native": true,
+    "chambers": [],
+    "factor_calls": 1,
+    "expansions": 0,
+    "attempts": 1
+  },
+  {
+    "rep": 1,
+    "case": "two-zero-ratios",
+    "method": "balanced-AMGM",
+    "ms": 2.466303,
+    "variables": 6,
+    "rows": 9,
+    "lp_ms": 2.247863,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 1,
+    "case": "scaled-square",
+    "method": "direct-factor-order",
+    "ms": 2.415071,
+    "status": "proved",
+    "native": true,
+    "chambers": [],
+    "factor_calls": 1,
+    "expansions": 0,
+    "attempts": 1
+  },
+  {
+    "rep": 1,
+    "case": "scaled-square",
+    "method": "balanced-AMGM",
+    "ms": 1.895318,
+    "variables": 2,
+    "rows": 5,
+    "lp_ms": 1.720404,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 1,
+    "case": "strict-offset",
+    "method": "direct-factor-order",
+    "ms": 7.949203,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 4,
+    "attempts": 2
+  },
+  {
+    "rep": 1,
+    "case": "strict-offset",
+    "method": "balanced-AMGM",
+    "ms": 3.865663,
+    "variables": 2,
+    "rows": 5,
+    "lp_ms": 3.37287,
+    "lp_status": 0,
+    "lp_iterations": 0,
+    "status": "proved",
+    "alloc": [
+      [
+        "1/2",
+        "1/2"
+      ]
+    ],
+    "leftovers": [
+      "1/2",
+      "1/2"
+    ],
+    "strict": true,
+    "rank": 1,
+    "equality_rows": [
+      [
+        1,
+        -1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "positive_allocations": 2
+  },
+  {
+    "rep": 1,
+    "case": "Schur-3",
+    "method": "direct-factor-order",
+    "ms": 61.437639,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 12,
+    "attempts": 6
+  },
+  {
+    "rep": 1,
+    "case": "Schur-3",
+    "method": "balanced-AMGM",
+    "ms": 3.161456,
+    "variables": 24,
+    "rows": 28,
+    "lp_ms": 2.66305,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 1,
+    "case": "Schur-4",
+    "method": "direct-factor-order",
+    "ms": 74.486899,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 12,
+    "attempts": 6
+  },
+  {
+    "rep": 1,
+    "case": "Schur-4",
+    "method": "balanced-AMGM",
+    "ms": 2.301252,
+    "variables": 36,
+    "rows": 30,
+    "lp_ms": 2.072669,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 1,
+    "case": "Nesbitt-cleared",
+    "method": "direct-factor-order",
+    "ms": 60.582026,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 12,
+    "attempts": 6
+  },
+  {
+    "rep": 1,
+    "case": "Nesbitt-cleared",
+    "method": "balanced-AMGM",
+    "ms": 8.574105,
+    "variables": 18,
+    "rows": 27,
+    "lp_ms": 5.555754,
+    "lp_status": 0,
+    "lp_iterations": 0,
+    "status": "proved",
+    "alloc": [
+      [
+        "2/3",
+        "1/3",
+        "0"
+      ],
+      [
+        "2/3",
+        "0",
+        "1/3"
+      ],
+      [
+        "1/3",
+        "2/3",
+        "0"
+      ],
+      [
+        "1/3",
+        "0",
+        "2/3"
+      ],
+      [
+        "0",
+        "2/3",
+        "1/3"
+      ],
+      [
+        "0",
+        "1/3",
+        "2/3"
+      ]
+    ],
+    "leftovers": [
+      "0",
+      "0",
+      "0"
+    ],
+    "strict": false,
+    "rank": 2,
+    "equality_rows": [
+      [
+        1,
+        -1,
+        0
+      ],
+      [
+        -2,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        -1
+      ],
+      [
+        -2,
+        0,
+        2
+      ],
+      [
+        2,
+        -2,
+        0
+      ],
+      [
+        -1,
+        1,
+        0
+      ],
+      [
+        2,
+        0,
+        -2
+      ],
+      [
+        -1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        -1
+      ],
+      [
+        0,
+        -2,
+        2
+      ],
+      [
+        0,
+        2,
+        -2
+      ],
+      [
+        0,
+        -1,
+        1
+      ]
+    ],
+    "positive_allocations": 12
+  },
+  {
+    "rep": 1,
+    "case": "Cauchy-Lagrange",
+    "method": "direct-factor-order",
+    "ms": 6.045078,
+    "status": "proved",
+    "native": true,
+    "chambers": [],
+    "factor_calls": 1,
+    "expansions": 0,
+    "attempts": 1
+  },
+  {
+    "rep": 1,
+    "case": "Cauchy-Lagrange",
+    "method": "balanced-AMGM",
+    "ms": 3.870311,
+    "variables": 2,
+    "rows": 7,
+    "lp_ms": 2.273451,
+    "lp_status": 0,
+    "lp_iterations": 0,
+    "status": "proved",
+    "alloc": [
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "leftovers": [
+      "0",
+      "0"
+    ],
+    "strict": false,
+    "rank": 1,
+    "equality_rows": [
+      [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      [
+        -1,
+        1,
+        1,
+        -1
+      ]
+    ],
+    "positive_allocations": 2
+  },
+  {
+    "rep": 1,
+    "case": "disjoint-pairs",
+    "method": "direct-factor-order",
+    "ms": 160.285734,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          3,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          3,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          0,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          1,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          1,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          2,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 48,
+    "attempts": 24
+  },
+  {
+    "rep": 1,
+    "case": "disjoint-pairs",
+    "method": "balanced-AMGM",
+    "ms": 3.365801,
+    "variables": 8,
+    "rows": 14,
+    "lp_ms": 2.414036,
+    "lp_status": 0,
+    "lp_iterations": 0,
+    "status": "proved",
+    "alloc": [
+      [
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "1",
+        "1"
+      ]
+    ],
+    "leftovers": [
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "strict": false,
+    "rank": 2,
+    "equality_rows": [
+      [
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        -1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        -1
+      ],
+      [
+        0,
+        0,
+        -1,
+        1
+      ]
+    ],
+    "positive_allocations": 4
+  },
+  {
+    "rep": 1,
+    "case": "connected-pairs",
+    "method": "direct-factor-order",
+    "ms": 158.41379,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          3,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          3,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          0,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          1,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          1,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          2,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 48,
+    "attempts": 24
+  },
+  {
+    "rep": 1,
+    "case": "connected-pairs",
+    "method": "balanced-AMGM",
+    "ms": 10.04922,
+    "variables": 12,
+    "rows": 19,
+    "lp_ms": 7.359538,
+    "lp_status": 0,
+    "lp_iterations": 0,
+    "status": "proved",
+    "alloc": [
+      [
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "1",
+        "1"
+      ]
+    ],
+    "leftovers": [
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "strict": false,
+    "rank": 3,
+    "equality_rows": [
+      [
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        -1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0
+      ],
+      [
+        0,
+        -1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        -1
+      ],
+      [
+        0,
+        0,
+        -1,
+        1
+      ]
+    ],
+    "positive_allocations": 6
+  },
+  {
+    "rep": 1,
+    "case": "cyclic-square",
+    "method": "direct-factor-order",
+    "ms": 59.651182,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 12,
+    "attempts": 6
+  },
+  {
+    "rep": 1,
+    "case": "cyclic-square",
+    "method": "balanced-AMGM",
+    "ms": 3.406211,
+    "variables": 9,
+    "rows": 15,
+    "lp_ms": 2.022082,
+    "lp_status": 0,
+    "lp_iterations": 0,
+    "status": "proved",
+    "alloc": [
+      [
+        "1",
+        "1",
+        "0"
+      ],
+      [
+        "1",
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "1",
+        "1"
+      ]
+    ],
+    "leftovers": [
+      "0",
+      "0",
+      "0"
+    ],
+    "strict": false,
+    "rank": 2,
+    "equality_rows": [
+      [
+        0,
+        1,
+        -1
+      ],
+      [
+        0,
+        -1,
+        1
+      ],
+      [
+        1,
+        0,
+        -1
+      ],
+      [
+        -1,
+        0,
+        1
+      ],
+      [
+        1,
+        -1,
+        0
+      ],
+      [
+        -1,
+        1,
+        0
+      ]
+    ],
+    "positive_allocations": 6
+  },
+  {
+    "rep": 1,
+    "case": "false-AMGM",
+    "method": "direct-factor-order",
+    "ms": 33.065686,
+    "status": "not-certified",
+    "native": false,
+    "chambers": [],
+    "failed_perm": [
+      0,
+      1,
+      2
+    ],
+    "factor_calls": 2,
+    "expansions": 4,
+    "attempts": 3
+  },
+  {
+    "rep": 1,
+    "case": "false-AMGM",
+    "method": "balanced-AMGM",
+    "ms": 11.026759,
+    "variables": 3,
+    "rows": 7,
+    "lp_ms": 9.020918,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 1,
+    "case": "false-off-diagonal",
+    "method": "direct-factor-order",
+    "ms": 16.503718,
+    "status": "not-certified",
+    "native": false,
+    "chambers": [],
+    "failed_perm": [
+      0,
+      1
+    ],
+    "factor_calls": 2,
+    "expansions": 4,
+    "attempts": 3
+  },
+  {
+    "rep": 1,
+    "case": "false-off-diagonal",
+    "method": "balanced-AMGM",
+    "ms": 4.086699,
+    "variables": 2,
+    "rows": 5,
+    "lp_ms": 3.663237,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 1,
+    "case": "false-away-from-ones",
+    "method": "direct-factor-order",
+    "ms": 9.524435,
+    "status": "not-certified",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "failed_perm": [
+      1,
+      0
+    ],
+    "factor_calls": 2,
+    "expansions": 6,
+    "attempts": 4
+  },
+  {
+    "rep": 1,
+    "case": "false-away-from-ones",
+    "method": "balanced-AMGM",
+    "ms": 2.38999,
+    "variables": 2,
+    "rows": 5,
+    "lp_ms": 2.129821,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 2,
+    "case": "Motzkin",
+    "method": "balanced-AMGM",
+    "ms": 2.760928,
+    "variables": 3,
+    "rows": 7,
+    "lp_ms": 1.760696,
+    "lp_status": 0,
+    "lp_iterations": 0,
+    "status": "proved",
+    "alloc": [
+      [
+        "1",
+        "1",
+        "1"
+      ]
+    ],
+    "leftovers": [
+      "0",
+      "0",
+      "0"
+    ],
+    "strict": false,
+    "rank": 2,
+    "equality_rows": [
+      [
+        2,
+        0,
+        -2
+      ],
+      [
+        0,
+        2,
+        -2
+      ],
+      [
+        -2,
+        -2,
+        4
+      ]
+    ],
+    "positive_allocations": 3
+  },
+  {
+    "rep": 2,
+    "case": "Motzkin",
+    "method": "direct-factor-order",
+    "ms": 39.692488,
+    "status": "not-certified",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "failed_perm": [
+      0,
+      2,
+      1
+    ],
+    "factor_calls": 2,
+    "expansions": 6,
+    "attempts": 4
+  },
+  {
+    "rep": 2,
+    "case": "Robinson",
+    "method": "balanced-AMGM",
+    "ms": 2.467191,
+    "variables": 24,
+    "rows": 28,
+    "lp_ms": 2.26135,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 2,
+    "case": "Robinson",
+    "method": "direct-factor-order",
+    "ms": 59.236116,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 12,
+    "attempts": 6
+  },
+  {
+    "rep": 2,
+    "case": "Schmuedgen",
+    "method": "balanced-AMGM",
+    "ms": 3.729333,
+    "variables": 42,
+    "rows": 31,
+    "lp_ms": 3.441436,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 2,
+    "case": "Schmuedgen",
+    "method": "direct-factor-order",
+    "ms": 62.582567,
+    "status": "not-certified",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "failed_perm": [
+      0,
+      2,
+      1
+    ],
+    "factor_calls": 2,
+    "expansions": 6,
+    "attempts": 4
+  },
+  {
+    "rep": 2,
+    "case": "Lax-Lax",
+    "method": "balanced-AMGM",
+    "ms": 5.996064,
+    "variables": 208,
+    "rows": 81,
+    "lp_ms": 4.577754,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 2,
+    "case": "Lax-Lax",
+    "method": "direct-factor-order",
+    "ms": 533.20581,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          3,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          3,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          0,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          1,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          1,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          2,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 48,
+    "attempts": 24
+  },
+  {
+    "rep": 2,
+    "case": "Choi-Lam",
+    "method": "balanced-AMGM",
+    "ms": 5.374364,
+    "variables": 4,
+    "rows": 9,
+    "lp_ms": 4.158164,
+    "lp_status": 0,
+    "lp_iterations": 0,
+    "status": "proved",
+    "alloc": [
+      [
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    ],
+    "leftovers": [
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "strict": false,
+    "rank": 3,
+    "equality_rows": [
+      [
+        1,
+        1,
+        -1,
+        -1
+      ],
+      [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      [
+        -1,
+        1,
+        1,
+        -1
+      ],
+      [
+        -1,
+        -1,
+        -1,
+        3
+      ]
+    ],
+    "positive_allocations": 4
+  },
+  {
+    "rep": 2,
+    "case": "Choi-Lam",
+    "method": "direct-factor-order",
+    "ms": 149.390377,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          3,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          3,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          0,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          1,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          1,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          2,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 48,
+    "attempts": 24
+  },
+  {
+    "rep": 2,
+    "case": "Scheiderer",
+    "method": "balanced-AMGM",
+    "ms": 3.276568,
+    "variables": 14,
+    "rows": 15,
+    "lp_ms": 3.057482,
+    "lp_status": 2,
+    "lp_iterations": 9,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 2,
+    "case": "Scheiderer",
+    "method": "direct-factor-order",
+    "ms": 32.569108,
+    "status": "not-certified",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "failed_perm": [
+      0,
+      2,
+      1
+    ],
+    "factor_calls": 2,
+    "expansions": 6,
+    "attempts": 4
+  },
+  {
+    "rep": 2,
+    "case": "Harris",
+    "method": "balanced-AMGM",
+    "ms": 3.605705,
+    "variables": 108,
+    "rows": 48,
+    "lp_ms": 2.983125,
+    "lp_status": 2,
+    "lp_iterations": 28,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 2,
+    "case": "Harris",
+    "method": "direct-factor-order",
+    "ms": 86.71009,
+    "status": "not-certified",
+    "native": false,
+    "chambers": [],
+    "failed_perm": [
+      0,
+      1,
+      2
+    ],
+    "factor_calls": 2,
+    "expansions": 4,
+    "attempts": 3
+  },
+  {
+    "rep": 2,
+    "case": "AMGM-3",
+    "method": "balanced-AMGM",
+    "ms": 3.40333,
+    "variables": 3,
+    "rows": 7,
+    "lp_ms": 2.313346,
+    "lp_status": 0,
+    "lp_iterations": 0,
+    "status": "proved",
+    "alloc": [
+      [
+        "1",
+        "1",
+        "1"
+      ]
+    ],
+    "leftovers": [
+      "0",
+      "0",
+      "0"
+    ],
+    "strict": false,
+    "rank": 2,
+    "equality_rows": [
+      [
+        2,
+        -1,
+        -1
+      ],
+      [
+        -1,
+        2,
+        -1
+      ],
+      [
+        -1,
+        -1,
+        2
+      ]
+    ],
+    "positive_allocations": 3
+  },
+  {
+    "rep": 2,
+    "case": "AMGM-3",
+    "method": "direct-factor-order",
+    "ms": 22.752361,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 12,
+    "attempts": 6
+  },
+  {
+    "rep": 2,
+    "case": "pair-square",
+    "method": "balanced-AMGM",
+    "ms": 3.519397,
+    "variables": 2,
+    "rows": 5,
+    "lp_ms": 2.684079,
+    "lp_status": 0,
+    "lp_iterations": 0,
+    "status": "proved",
+    "alloc": [
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "leftovers": [
+      "0",
+      "0"
+    ],
+    "strict": false,
+    "rank": 1,
+    "equality_rows": [
+      [
+        1,
+        -1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "positive_allocations": 2
+  },
+  {
+    "rep": 2,
+    "case": "pair-square",
+    "method": "direct-factor-order",
+    "ms": 2.361246,
+    "status": "proved",
+    "native": true,
+    "chambers": [],
+    "factor_calls": 1,
+    "expansions": 0,
+    "attempts": 1
+  },
+  {
+    "rep": 2,
+    "case": "fourth-flat",
+    "method": "balanced-AMGM",
+    "ms": 2.05243,
+    "variables": 6,
+    "rows": 9,
+    "lp_ms": 1.958663,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 2,
+    "case": "fourth-flat",
+    "method": "direct-factor-order",
+    "ms": 3.182141,
+    "status": "proved",
+    "native": true,
+    "chambers": [],
+    "factor_calls": 1,
+    "expansions": 0,
+    "attempts": 1
+  },
+  {
+    "rep": 2,
+    "case": "two-zero-ratios",
+    "method": "balanced-AMGM",
+    "ms": 2.382058,
+    "variables": 6,
+    "rows": 9,
+    "lp_ms": 2.043975,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 2,
+    "case": "two-zero-ratios",
+    "method": "direct-factor-order",
+    "ms": 4.704284,
+    "status": "proved",
+    "native": true,
+    "chambers": [],
+    "factor_calls": 1,
+    "expansions": 0,
+    "attempts": 1
+  },
+  {
+    "rep": 2,
+    "case": "scaled-square",
+    "method": "balanced-AMGM",
+    "ms": 1.808456,
+    "variables": 2,
+    "rows": 5,
+    "lp_ms": 1.638231,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 2,
+    "case": "scaled-square",
+    "method": "direct-factor-order",
+    "ms": 2.215357,
+    "status": "proved",
+    "native": true,
+    "chambers": [],
+    "factor_calls": 1,
+    "expansions": 0,
+    "attempts": 1
+  },
+  {
+    "rep": 2,
+    "case": "strict-offset",
+    "method": "balanced-AMGM",
+    "ms": 3.072289,
+    "variables": 2,
+    "rows": 5,
+    "lp_ms": 2.368884,
+    "lp_status": 0,
+    "lp_iterations": 0,
+    "status": "proved",
+    "alloc": [
+      [
+        "1/2",
+        "1/2"
+      ]
+    ],
+    "leftovers": [
+      "1/2",
+      "1/2"
+    ],
+    "strict": true,
+    "rank": 1,
+    "equality_rows": [
+      [
+        1,
+        -1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "positive_allocations": 2
+  },
+  {
+    "rep": 2,
+    "case": "strict-offset",
+    "method": "direct-factor-order",
+    "ms": 9.410475,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 4,
+    "attempts": 2
+  },
+  {
+    "rep": 2,
+    "case": "Schur-3",
+    "method": "balanced-AMGM",
+    "ms": 1.816224,
+    "variables": 24,
+    "rows": 28,
+    "lp_ms": 1.559239,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 2,
+    "case": "Schur-3",
+    "method": "direct-factor-order",
+    "ms": 41.901882,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 12,
+    "attempts": 6
+  },
+  {
+    "rep": 2,
+    "case": "Schur-4",
+    "method": "balanced-AMGM",
+    "ms": 1.829493,
+    "variables": 36,
+    "rows": 30,
+    "lp_ms": 1.457692,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 2,
+    "case": "Schur-4",
+    "method": "direct-factor-order",
+    "ms": 56.078796,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 12,
+    "attempts": 6
+  },
+  {
+    "rep": 2,
+    "case": "Nesbitt-cleared",
+    "method": "balanced-AMGM",
+    "ms": 3.698458,
+    "variables": 18,
+    "rows": 27,
+    "lp_ms": 2.323269,
+    "lp_status": 0,
+    "lp_iterations": 0,
+    "status": "proved",
+    "alloc": [
+      [
+        "2/3",
+        "1/3",
+        "0"
+      ],
+      [
+        "2/3",
+        "0",
+        "1/3"
+      ],
+      [
+        "1/3",
+        "2/3",
+        "0"
+      ],
+      [
+        "1/3",
+        "0",
+        "2/3"
+      ],
+      [
+        "0",
+        "2/3",
+        "1/3"
+      ],
+      [
+        "0",
+        "1/3",
+        "2/3"
+      ]
+    ],
+    "leftovers": [
+      "0",
+      "0",
+      "0"
+    ],
+    "strict": false,
+    "rank": 2,
+    "equality_rows": [
+      [
+        1,
+        -1,
+        0
+      ],
+      [
+        -2,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        -1
+      ],
+      [
+        -2,
+        0,
+        2
+      ],
+      [
+        2,
+        -2,
+        0
+      ],
+      [
+        -1,
+        1,
+        0
+      ],
+      [
+        2,
+        0,
+        -2
+      ],
+      [
+        -1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        -1
+      ],
+      [
+        0,
+        -2,
+        2
+      ],
+      [
+        0,
+        2,
+        -2
+      ],
+      [
+        0,
+        -1,
+        1
+      ]
+    ],
+    "positive_allocations": 12
+  },
+  {
+    "rep": 2,
+    "case": "Nesbitt-cleared",
+    "method": "direct-factor-order",
+    "ms": 44.96566,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 12,
+    "attempts": 6
+  },
+  {
+    "rep": 2,
+    "case": "Cauchy-Lagrange",
+    "method": "balanced-AMGM",
+    "ms": 4.392356,
+    "variables": 2,
+    "rows": 7,
+    "lp_ms": 3.261515,
+    "lp_status": 0,
+    "lp_iterations": 0,
+    "status": "proved",
+    "alloc": [
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "leftovers": [
+      "0",
+      "0"
+    ],
+    "strict": false,
+    "rank": 1,
+    "equality_rows": [
+      [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      [
+        -1,
+        1,
+        1,
+        -1
+      ]
+    ],
+    "positive_allocations": 2
+  },
+  {
+    "rep": 2,
+    "case": "Cauchy-Lagrange",
+    "method": "direct-factor-order",
+    "ms": 7.192396,
+    "status": "proved",
+    "native": true,
+    "chambers": [],
+    "factor_calls": 1,
+    "expansions": 0,
+    "attempts": 1
+  },
+  {
+    "rep": 2,
+    "case": "disjoint-pairs",
+    "method": "balanced-AMGM",
+    "ms": 2.924549,
+    "variables": 8,
+    "rows": 14,
+    "lp_ms": 1.777394,
+    "lp_status": 0,
+    "lp_iterations": 0,
+    "status": "proved",
+    "alloc": [
+      [
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "1",
+        "1"
+      ]
+    ],
+    "leftovers": [
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "strict": false,
+    "rank": 2,
+    "equality_rows": [
+      [
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        -1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        -1
+      ],
+      [
+        0,
+        0,
+        -1,
+        1
+      ]
+    ],
+    "positive_allocations": 4
+  },
+  {
+    "rep": 2,
+    "case": "disjoint-pairs",
+    "method": "direct-factor-order",
+    "ms": 105.689435,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          3,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          3,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          0,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          1,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          1,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          2,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 48,
+    "attempts": 24
+  },
+  {
+    "rep": 2,
+    "case": "connected-pairs",
+    "method": "balanced-AMGM",
+    "ms": 3.502151,
+    "variables": 12,
+    "rows": 19,
+    "lp_ms": 2.398808,
+    "lp_status": 0,
+    "lp_iterations": 0,
+    "status": "proved",
+    "alloc": [
+      [
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "1",
+        "1"
+      ]
+    ],
+    "leftovers": [
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "strict": false,
+    "rank": 3,
+    "equality_rows": [
+      [
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        -1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0
+      ],
+      [
+        0,
+        -1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        -1
+      ],
+      [
+        0,
+        0,
+        -1,
+        1
+      ]
+    ],
+    "positive_allocations": 6
+  },
+  {
+    "rep": 2,
+    "case": "connected-pairs",
+    "method": "direct-factor-order",
+    "ms": 121.837532,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          3,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0,
+          3
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          3,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          0,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          1,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          1,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          2,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 48,
+    "attempts": 24
+  },
+  {
+    "rep": 2,
+    "case": "cyclic-square",
+    "method": "balanced-AMGM",
+    "ms": 7.343594,
+    "variables": 9,
+    "rows": 15,
+    "lp_ms": 5.367546,
+    "lp_status": 0,
+    "lp_iterations": 0,
+    "status": "proved",
+    "alloc": [
+      [
+        "1",
+        "1",
+        "0"
+      ],
+      [
+        "1",
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "1",
+        "1"
+      ]
+    ],
+    "leftovers": [
+      "0",
+      "0",
+      "0"
+    ],
+    "strict": false,
+    "rank": 2,
+    "equality_rows": [
+      [
+        0,
+        1,
+        -1
+      ],
+      [
+        0,
+        -1,
+        1
+      ],
+      [
+        1,
+        0,
+        -1
+      ],
+      [
+        -1,
+        0,
+        1
+      ],
+      [
+        1,
+        -1,
+        0
+      ],
+      [
+        -1,
+        1,
+        0
+      ]
+    ],
+    "positive_allocations": 6
+  },
+  {
+    "rep": 2,
+    "case": "cyclic-square",
+    "method": "direct-factor-order",
+    "ms": 39.979723,
+    "status": "proved",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "factor_calls": 1,
+    "expansions": 12,
+    "attempts": 6
+  },
+  {
+    "rep": 2,
+    "case": "false-AMGM",
+    "method": "balanced-AMGM",
+    "ms": 3.979243,
+    "variables": 3,
+    "rows": 7,
+    "lp_ms": 3.6215,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 2,
+    "case": "false-AMGM",
+    "method": "direct-factor-order",
+    "ms": 14.714766,
+    "status": "not-certified",
+    "native": false,
+    "chambers": [],
+    "failed_perm": [
+      0,
+      1,
+      2
+    ],
+    "factor_calls": 2,
+    "expansions": 4,
+    "attempts": 3
+  },
+  {
+    "rep": 2,
+    "case": "false-off-diagonal",
+    "method": "balanced-AMGM",
+    "ms": 2.837682,
+    "variables": 2,
+    "rows": 5,
+    "lp_ms": 2.232369,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 2,
+    "case": "false-off-diagonal",
+    "method": "direct-factor-order",
+    "ms": 9.648367,
+    "status": "not-certified",
+    "native": false,
+    "chambers": [],
+    "failed_perm": [
+      0,
+      1
+    ],
+    "factor_calls": 2,
+    "expansions": 4,
+    "attempts": 3
+  },
+  {
+    "rep": 2,
+    "case": "false-away-from-ones",
+    "method": "balanced-AMGM",
+    "ms": 1.845842,
+    "variables": 2,
+    "rows": 5,
+    "lp_ms": 1.593008,
+    "lp_status": 2,
+    "lp_iterations": 0,
+    "status": "not-certified",
+    "reason": "numerical-LP-no-solution"
+  },
+  {
+    "rep": 2,
+    "case": "false-away-from-ones",
+    "method": "direct-factor-order",
+    "ms": 8.175793,
+    "status": "not-certified",
+    "native": false,
+    "chambers": [
+      {
+        "perm": [
+          0,
+          1
+        ],
+        "kind": "coefficients",
+        "degree": 0
+      }
+    ],
+    "failed_perm": [
+      1,
+      0
+    ],
+    "factor_calls": 2,
+    "expansions": 6,
+    "attempts": 4
+  }
+]

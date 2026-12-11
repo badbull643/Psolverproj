@@ -1,0 +1,12 @@
+claim	status	scope and limitation
+Balanced AMGM allocation	proved (standard)	Positive orthant, rational finite support; exact row/moment/budget check sufficient; restricted SAGE-like cone not complete
+Equality rank/Hessian	proved (scoped)	No leftover positive mass; ker H=ker D and positive equality set exp(ker D); does not extend to boundary or arbitrary nonnegative polynomial
+Convex separator duality	proved (standard duality synthesis)	Balanced allocation iff all nonnegative convex exponent tests pass; exact piecewise-linear separator via Farkas; not a counterexample to polynomial positivity
+Fourth-power obstruction	proved	(x-y)^4 positive semidefinite, no balanced allocation via convex hinge and Hessian; scaled and multi-zero controls also outside cone
+Conditional strictness	proved	Pairwise disequality or affine log conditions; exact rank/witness; 38 pair queries, 28 positive 10 counterexamples
+Equality path composition	proved (theoretical)	Affine log dynamics on admissible branches plus stacked constraints; integer lower bound if equality impossible; no automatic dynamic proof experiment
+Primary diagnostic	observed	10/20 balanced, 16/20 direct, union17; public2/7 vs3/7; all 3 false rejected; 78 audited primary certs
+Dual diagnostic	observed exploratory	13/13 failed cases exact obstruction including 10 true; all 39 audited across reps, one hinge each after pruning
+Stronger portfolio	observed exploratory	17/20 valid, 4/7 public; matches union; common10 aggregate median 46.893ms vs55.026ms; no new coverage gain from LP
+General reasoning amplification	open	No raw statement encoding, held-out olympiad or weaker model experiment; public library not blind; prior negatives remain
+N176 original	missing	Preserve separately, original proofs not reaudited; conjectures remain open
