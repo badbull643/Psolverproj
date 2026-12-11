@@ -1,0 +1,1 @@
+Transfer preselection before statement lookup: entire IMO 2017 Day 1 in contest order. Public, potential prior familiarity. One written mathematical pass per problem before consulting solutions. Record unsupported automatic steps separately.

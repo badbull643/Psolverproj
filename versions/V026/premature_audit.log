@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/26ec5480797e/v26/audit.py", line 5, in <module>
+    raw=json.load(open('raw.json'));C=json.load(open('inputs.json'));assert len(C)==len(raw)==37
+                                                                            ^^^^^^^^^^^^^^^^^^^^
+AssertionError
