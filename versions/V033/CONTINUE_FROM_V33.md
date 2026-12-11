@@ -1,0 +1,7 @@
+# Continue the Shape of a Problem from V33
+
+Read the unchanged RESEARCH_STRATEGY_GUIDE.md first, then V33_RESEARCH_REPORT.md, CLAIM_LEDGER.tsv and README.md inside the checkpoint. The full continuation includes V32 byte for byte and nested earlier history.
+
+V33 recovered optimal hidden directions directly from the original 199 quadratic inputs, then decoded. For arbitrary binary tables use recursive intersections. For positive tie-free weighted votes, common-index safety is exactly vanishing second derivatives on the hidden subspace. Ordinary fixed optimum n−2. Hierarchical paired weights give k for 2k+1 voters. Connected odd-charge graph search has fixed m−1 versus adaptive ceiling(log₂ m). All finite solvers were given tables. Greedy matched the initial tests, then lost on 28/1000 random ones. No universal advantage established.
+
+V34 should attempt conditional discovery from compact local obligations without an explicit table or a supplied winning representation. Measure formalisation and search costs, compare strong direct methods and keep counterexamples. Preserve the original positive-upper-slack conjecture, transport, N163E/N177, N181, N155/N224, missing complete N176, cone interfaces, approximation and general amplification as unresolved. Last public transfer was V32 IMO 2015 Day 1 with P2 repaired from the official solution. Consider the next full day around V35–V37. Human pilot remains with the user. No new model trial.

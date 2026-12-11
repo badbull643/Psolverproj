@@ -1,0 +1,2 @@
+# Adaptive extension after bridge
+A decoder may measure different parities depending on earlier answers. Test exact worst-depth recursion on all 22 initial tables with all nonzero parity candidates and with single or pair queries separately. Compare fixed ranks, ordinary vote known bounds and cycle binary search. Also test paired families through seven voters. Cache subsets, deduplicate splits, iterative deepening. Cap 20 seconds per table and arm. No representation or class tags supplied. Save trees and failures.
