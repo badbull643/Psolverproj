@@ -1,0 +1,2049 @@
+{
+  "arms": {
+    "A": "plain independent",
+    "B": "plain ordinary feedback",
+    "C": "improved independent",
+    "D": "improved constructive feedback",
+    "E": "symbolic solver only",
+    "F": "improved ordinary feedback"
+  },
+  "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "model": "qwen2.5:7b",
+  "primary": "D vs F paired task pass@5; secondary C vs A, B vs A, F vs C, D vs C; solver E contextual only",
+  "schedule": [
+    {
+      "arm": "A",
+      "round": 1,
+      "seed": 22501,
+      "task": "M5"
+    },
+    {
+      "arm": "B",
+      "round": 1,
+      "seed": 22501,
+      "task": "M5"
+    },
+    {
+      "arm": "D",
+      "round": 1,
+      "seed": 22501,
+      "task": "M5"
+    },
+    {
+      "arm": "F",
+      "round": 1,
+      "seed": 22501,
+      "task": "M5"
+    },
+    {
+      "arm": "C",
+      "round": 1,
+      "seed": 22501,
+      "task": "M5"
+    },
+    {
+      "arm": "A",
+      "round": 2,
+      "seed": 22502,
+      "task": "M5"
+    },
+    {
+      "arm": "B",
+      "round": 2,
+      "seed": 22502,
+      "task": "M5"
+    },
+    {
+      "arm": "D",
+      "round": 2,
+      "seed": 22502,
+      "task": "M5"
+    },
+    {
+      "arm": "C",
+      "round": 2,
+      "seed": 22502,
+      "task": "M5"
+    },
+    {
+      "arm": "F",
+      "round": 2,
+      "seed": 22502,
+      "task": "M5"
+    },
+    {
+      "arm": "A",
+      "round": 3,
+      "seed": 22503,
+      "task": "M5"
+    },
+    {
+      "arm": "B",
+      "round": 3,
+      "seed": 22503,
+      "task": "M5"
+    },
+    {
+      "arm": "D",
+      "round": 3,
+      "seed": 22503,
+      "task": "M5"
+    },
+    {
+      "arm": "C",
+      "round": 3,
+      "seed": 22503,
+      "task": "M5"
+    },
+    {
+      "arm": "F",
+      "round": 3,
+      "seed": 22503,
+      "task": "M5"
+    },
+    {
+      "arm": "C",
+      "round": 4,
+      "seed": 22504,
+      "task": "M5"
+    },
+    {
+      "arm": "D",
+      "round": 4,
+      "seed": 22504,
+      "task": "M5"
+    },
+    {
+      "arm": "F",
+      "round": 4,
+      "seed": 22504,
+      "task": "M5"
+    },
+    {
+      "arm": "B",
+      "round": 4,
+      "seed": 22504,
+      "task": "M5"
+    },
+    {
+      "arm": "A",
+      "round": 4,
+      "seed": 22504,
+      "task": "M5"
+    },
+    {
+      "arm": "C",
+      "round": 5,
+      "seed": 22505,
+      "task": "M5"
+    },
+    {
+      "arm": "B",
+      "round": 5,
+      "seed": 22505,
+      "task": "M5"
+    },
+    {
+      "arm": "F",
+      "round": 5,
+      "seed": 22505,
+      "task": "M5"
+    },
+    {
+      "arm": "D",
+      "round": 5,
+      "seed": 22505,
+      "task": "M5"
+    },
+    {
+      "arm": "A",
+      "round": 5,
+      "seed": 22505,
+      "task": "M5"
+    },
+    {
+      "arm": "D",
+      "round": 1,
+      "seed": 22501,
+      "task": "Q4"
+    },
+    {
+      "arm": "C",
+      "round": 1,
+      "seed": 22501,
+      "task": "Q4"
+    },
+    {
+      "arm": "B",
+      "round": 1,
+      "seed": 22501,
+      "task": "Q4"
+    },
+    {
+      "arm": "A",
+      "round": 1,
+      "seed": 22501,
+      "task": "Q4"
+    },
+    {
+      "arm": "F",
+      "round": 1,
+      "seed": 22501,
+      "task": "Q4"
+    },
+    {
+      "arm": "A",
+      "round": 2,
+      "seed": 22502,
+      "task": "Q4"
+    },
+    {
+      "arm": "B",
+      "round": 2,
+      "seed": 22502,
+      "task": "Q4"
+    },
+    {
+      "arm": "D",
+      "round": 2,
+      "seed": 22502,
+      "task": "Q4"
+    },
+    {
+      "arm": "F",
+      "round": 2,
+      "seed": 22502,
+      "task": "Q4"
+    },
+    {
+      "arm": "C",
+      "round": 2,
+      "seed": 22502,
+      "task": "Q4"
+    },
+    {
+      "arm": "D",
+      "round": 3,
+      "seed": 22503,
+      "task": "Q4"
+    },
+    {
+      "arm": "C",
+      "round": 3,
+      "seed": 22503,
+      "task": "Q4"
+    },
+    {
+      "arm": "A",
+      "round": 3,
+      "seed": 22503,
+      "task": "Q4"
+    },
+    {
+      "arm": "F",
+      "round": 3,
+      "seed": 22503,
+      "task": "Q4"
+    },
+    {
+      "arm": "B",
+      "round": 3,
+      "seed": 22503,
+      "task": "Q4"
+    },
+    {
+      "arm": "D",
+      "round": 4,
+      "seed": 22504,
+      "task": "Q4"
+    },
+    {
+      "arm": "B",
+      "round": 4,
+      "seed": 22504,
+      "task": "Q4"
+    },
+    {
+      "arm": "F",
+      "round": 4,
+      "seed": 22504,
+      "task": "Q4"
+    },
+    {
+      "arm": "C",
+      "round": 4,
+      "seed": 22504,
+      "task": "Q4"
+    },
+    {
+      "arm": "A",
+      "round": 4,
+      "seed": 22504,
+      "task": "Q4"
+    },
+    {
+      "arm": "D",
+      "round": 5,
+      "seed": 22505,
+      "task": "Q4"
+    },
+    {
+      "arm": "A",
+      "round": 5,
+      "seed": 22505,
+      "task": "Q4"
+    },
+    {
+      "arm": "B",
+      "round": 5,
+      "seed": 22505,
+      "task": "Q4"
+    },
+    {
+      "arm": "F",
+      "round": 5,
+      "seed": 22505,
+      "task": "Q4"
+    },
+    {
+      "arm": "C",
+      "round": 5,
+      "seed": 22505,
+      "task": "Q4"
+    },
+    {
+      "arm": "B",
+      "round": 1,
+      "seed": 22501,
+      "task": "M3"
+    },
+    {
+      "arm": "D",
+      "round": 1,
+      "seed": 22501,
+      "task": "M3"
+    },
+    {
+      "arm": "F",
+      "round": 1,
+      "seed": 22501,
+      "task": "M3"
+    },
+    {
+      "arm": "C",
+      "round": 1,
+      "seed": 22501,
+      "task": "M3"
+    },
+    {
+      "arm": "A",
+      "round": 1,
+      "seed": 22501,
+      "task": "M3"
+    },
+    {
+      "arm": "B",
+      "round": 2,
+      "seed": 22502,
+      "task": "M3"
+    },
+    {
+      "arm": "C",
+      "round": 2,
+      "seed": 22502,
+      "task": "M3"
+    },
+    {
+      "arm": "A",
+      "round": 2,
+      "seed": 22502,
+      "task": "M3"
+    },
+    {
+      "arm": "F",
+      "round": 2,
+      "seed": 22502,
+      "task": "M3"
+    },
+    {
+      "arm": "D",
+      "round": 2,
+      "seed": 22502,
+      "task": "M3"
+    },
+    {
+      "arm": "C",
+      "round": 3,
+      "seed": 22503,
+      "task": "M3"
+    },
+    {
+      "arm": "F",
+      "round": 3,
+      "seed": 22503,
+      "task": "M3"
+    },
+    {
+      "arm": "D",
+      "round": 3,
+      "seed": 22503,
+      "task": "M3"
+    },
+    {
+      "arm": "B",
+      "round": 3,
+      "seed": 22503,
+      "task": "M3"
+    },
+    {
+      "arm": "A",
+      "round": 3,
+      "seed": 22503,
+      "task": "M3"
+    },
+    {
+      "arm": "D",
+      "round": 4,
+      "seed": 22504,
+      "task": "M3"
+    },
+    {
+      "arm": "F",
+      "round": 4,
+      "seed": 22504,
+      "task": "M3"
+    },
+    {
+      "arm": "A",
+      "round": 4,
+      "seed": 22504,
+      "task": "M3"
+    },
+    {
+      "arm": "C",
+      "round": 4,
+      "seed": 22504,
+      "task": "M3"
+    },
+    {
+      "arm": "B",
+      "round": 4,
+      "seed": 22504,
+      "task": "M3"
+    },
+    {
+      "arm": "A",
+      "round": 5,
+      "seed": 22505,
+      "task": "M3"
+    },
+    {
+      "arm": "C",
+      "round": 5,
+      "seed": 22505,
+      "task": "M3"
+    },
+    {
+      "arm": "B",
+      "round": 5,
+      "seed": 22505,
+      "task": "M3"
+    },
+    {
+      "arm": "F",
+      "round": 5,
+      "seed": 22505,
+      "task": "M3"
+    },
+    {
+      "arm": "D",
+      "round": 5,
+      "seed": 22505,
+      "task": "M3"
+    },
+    {
+      "arm": "A",
+      "round": 1,
+      "seed": 22501,
+      "task": "Q5"
+    },
+    {
+      "arm": "F",
+      "round": 1,
+      "seed": 22501,
+      "task": "Q5"
+    },
+    {
+      "arm": "D",
+      "round": 1,
+      "seed": 22501,
+      "task": "Q5"
+    },
+    {
+      "arm": "B",
+      "round": 1,
+      "seed": 22501,
+      "task": "Q5"
+    },
+    {
+      "arm": "C",
+      "round": 1,
+      "seed": 22501,
+      "task": "Q5"
+    },
+    {
+      "arm": "A",
+      "round": 2,
+      "seed": 22502,
+      "task": "Q5"
+    },
+    {
+      "arm": "B",
+      "round": 2,
+      "seed": 22502,
+      "task": "Q5"
+    },
+    {
+      "arm": "F",
+      "round": 2,
+      "seed": 22502,
+      "task": "Q5"
+    },
+    {
+      "arm": "C",
+      "round": 2,
+      "seed": 22502,
+      "task": "Q5"
+    },
+    {
+      "arm": "D",
+      "round": 2,
+      "seed": 22502,
+      "task": "Q5"
+    },
+    {
+      "arm": "B",
+      "round": 3,
+      "seed": 22503,
+      "task": "Q5"
+    },
+    {
+      "arm": "F",
+      "round": 3,
+      "seed": 22503,
+      "task": "Q5"
+    },
+    {
+      "arm": "C",
+      "round": 3,
+      "seed": 22503,
+      "task": "Q5"
+    },
+    {
+      "arm": "A",
+      "round": 3,
+      "seed": 22503,
+      "task": "Q5"
+    },
+    {
+      "arm": "D",
+      "round": 3,
+      "seed": 22503,
+      "task": "Q5"
+    },
+    {
+      "arm": "A",
+      "round": 4,
+      "seed": 22504,
+      "task": "Q5"
+    },
+    {
+      "arm": "F",
+      "round": 4,
+      "seed": 22504,
+      "task": "Q5"
+    },
+    {
+      "arm": "D",
+      "round": 4,
+      "seed": 22504,
+      "task": "Q5"
+    },
+    {
+      "arm": "C",
+      "round": 4,
+      "seed": 22504,
+      "task": "Q5"
+    },
+    {
+      "arm": "B",
+      "round": 4,
+      "seed": 22504,
+      "task": "Q5"
+    },
+    {
+      "arm": "A",
+      "round": 5,
+      "seed": 22505,
+      "task": "Q5"
+    },
+    {
+      "arm": "B",
+      "round": 5,
+      "seed": 22505,
+      "task": "Q5"
+    },
+    {
+      "arm": "F",
+      "round": 5,
+      "seed": 22505,
+      "task": "Q5"
+    },
+    {
+      "arm": "D",
+      "round": 5,
+      "seed": 22505,
+      "task": "Q5"
+    },
+    {
+      "arm": "C",
+      "round": 5,
+      "seed": 22505,
+      "task": "Q5"
+    },
+    {
+      "arm": "D",
+      "round": 1,
+      "seed": 22501,
+      "task": "C3"
+    },
+    {
+      "arm": "A",
+      "round": 1,
+      "seed": 22501,
+      "task": "C3"
+    },
+    {
+      "arm": "F",
+      "round": 1,
+      "seed": 22501,
+      "task": "C3"
+    },
+    {
+      "arm": "C",
+      "round": 1,
+      "seed": 22501,
+      "task": "C3"
+    },
+    {
+      "arm": "B",
+      "round": 1,
+      "seed": 22501,
+      "task": "C3"
+    },
+    {
+      "arm": "D",
+      "round": 2,
+      "seed": 22502,
+      "task": "C3"
+    },
+    {
+      "arm": "B",
+      "round": 2,
+      "seed": 22502,
+      "task": "C3"
+    },
+    {
+      "arm": "F",
+      "round": 2,
+      "seed": 22502,
+      "task": "C3"
+    },
+    {
+      "arm": "A",
+      "round": 2,
+      "seed": 22502,
+      "task": "C3"
+    },
+    {
+      "arm": "C",
+      "round": 2,
+      "seed": 22502,
+      "task": "C3"
+    },
+    {
+      "arm": "C",
+      "round": 3,
+      "seed": 22503,
+      "task": "C3"
+    },
+    {
+      "arm": "B",
+      "round": 3,
+      "seed": 22503,
+      "task": "C3"
+    },
+    {
+      "arm": "A",
+      "round": 3,
+      "seed": 22503,
+      "task": "C3"
+    },
+    {
+      "arm": "D",
+      "round": 3,
+      "seed": 22503,
+      "task": "C3"
+    },
+    {
+      "arm": "F",
+      "round": 3,
+      "seed": 22503,
+      "task": "C3"
+    },
+    {
+      "arm": "F",
+      "round": 4,
+      "seed": 22504,
+      "task": "C3"
+    },
+    {
+      "arm": "D",
+      "round": 4,
+      "seed": 22504,
+      "task": "C3"
+    },
+    {
+      "arm": "B",
+      "round": 4,
+      "seed": 22504,
+      "task": "C3"
+    },
+    {
+      "arm": "A",
+      "round": 4,
+      "seed": 22504,
+      "task": "C3"
+    },
+    {
+      "arm": "C",
+      "round": 4,
+      "seed": 22504,
+      "task": "C3"
+    },
+    {
+      "arm": "A",
+      "round": 5,
+      "seed": 22505,
+      "task": "C3"
+    },
+    {
+      "arm": "B",
+      "round": 5,
+      "seed": 22505,
+      "task": "C3"
+    },
+    {
+      "arm": "F",
+      "round": 5,
+      "seed": 22505,
+      "task": "C3"
+    },
+    {
+      "arm": "D",
+      "round": 5,
+      "seed": 22505,
+      "task": "C3"
+    },
+    {
+      "arm": "C",
+      "round": 5,
+      "seed": 22505,
+      "task": "C3"
+    },
+    {
+      "arm": "B",
+      "round": 1,
+      "seed": 22501,
+      "task": "Q6"
+    },
+    {
+      "arm": "C",
+      "round": 1,
+      "seed": 22501,
+      "task": "Q6"
+    },
+    {
+      "arm": "F",
+      "round": 1,
+      "seed": 22501,
+      "task": "Q6"
+    },
+    {
+      "arm": "D",
+      "round": 1,
+      "seed": 22501,
+      "task": "Q6"
+    },
+    {
+      "arm": "A",
+      "round": 1,
+      "seed": 22501,
+      "task": "Q6"
+    },
+    {
+      "arm": "A",
+      "round": 2,
+      "seed": 22502,
+      "task": "Q6"
+    },
+    {
+      "arm": "D",
+      "round": 2,
+      "seed": 22502,
+      "task": "Q6"
+    },
+    {
+      "arm": "C",
+      "round": 2,
+      "seed": 22502,
+      "task": "Q6"
+    },
+    {
+      "arm": "B",
+      "round": 2,
+      "seed": 22502,
+      "task": "Q6"
+    },
+    {
+      "arm": "F",
+      "round": 2,
+      "seed": 22502,
+      "task": "Q6"
+    },
+    {
+      "arm": "A",
+      "round": 3,
+      "seed": 22503,
+      "task": "Q6"
+    },
+    {
+      "arm": "C",
+      "round": 3,
+      "seed": 22503,
+      "task": "Q6"
+    },
+    {
+      "arm": "F",
+      "round": 3,
+      "seed": 22503,
+      "task": "Q6"
+    },
+    {
+      "arm": "B",
+      "round": 3,
+      "seed": 22503,
+      "task": "Q6"
+    },
+    {
+      "arm": "D",
+      "round": 3,
+      "seed": 22503,
+      "task": "Q6"
+    },
+    {
+      "arm": "D",
+      "round": 4,
+      "seed": 22504,
+      "task": "Q6"
+    },
+    {
+      "arm": "B",
+      "round": 4,
+      "seed": 22504,
+      "task": "Q6"
+    },
+    {
+      "arm": "C",
+      "round": 4,
+      "seed": 22504,
+      "task": "Q6"
+    },
+    {
+      "arm": "F",
+      "round": 4,
+      "seed": 22504,
+      "task": "Q6"
+    },
+    {
+      "arm": "A",
+      "round": 4,
+      "seed": 22504,
+      "task": "Q6"
+    },
+    {
+      "arm": "F",
+      "round": 5,
+      "seed": 22505,
+      "task": "Q6"
+    },
+    {
+      "arm": "D",
+      "round": 5,
+      "seed": 22505,
+      "task": "Q6"
+    },
+    {
+      "arm": "C",
+      "round": 5,
+      "seed": 22505,
+      "task": "Q6"
+    },
+    {
+      "arm": "B",
+      "round": 5,
+      "seed": 22505,
+      "task": "Q6"
+    },
+    {
+      "arm": "A",
+      "round": 5,
+      "seed": 22505,
+      "task": "Q6"
+    },
+    {
+      "arm": "B",
+      "round": 1,
+      "seed": 22501,
+      "task": "C5"
+    },
+    {
+      "arm": "D",
+      "round": 1,
+      "seed": 22501,
+      "task": "C5"
+    },
+    {
+      "arm": "A",
+      "round": 1,
+      "seed": 22501,
+      "task": "C5"
+    },
+    {
+      "arm": "F",
+      "round": 1,
+      "seed": 22501,
+      "task": "C5"
+    },
+    {
+      "arm": "C",
+      "round": 1,
+      "seed": 22501,
+      "task": "C5"
+    },
+    {
+      "arm": "F",
+      "round": 2,
+      "seed": 22502,
+      "task": "C5"
+    },
+    {
+      "arm": "C",
+      "round": 2,
+      "seed": 22502,
+      "task": "C5"
+    },
+    {
+      "arm": "A",
+      "round": 2,
+      "seed": 22502,
+      "task": "C5"
+    },
+    {
+      "arm": "D",
+      "round": 2,
+      "seed": 22502,
+      "task": "C5"
+    },
+    {
+      "arm": "B",
+      "round": 2,
+      "seed": 22502,
+      "task": "C5"
+    },
+    {
+      "arm": "A",
+      "round": 3,
+      "seed": 22503,
+      "task": "C5"
+    },
+    {
+      "arm": "B",
+      "round": 3,
+      "seed": 22503,
+      "task": "C5"
+    },
+    {
+      "arm": "C",
+      "round": 3,
+      "seed": 22503,
+      "task": "C5"
+    },
+    {
+      "arm": "D",
+      "round": 3,
+      "seed": 22503,
+      "task": "C5"
+    },
+    {
+      "arm": "F",
+      "round": 3,
+      "seed": 22503,
+      "task": "C5"
+    },
+    {
+      "arm": "C",
+      "round": 4,
+      "seed": 22504,
+      "task": "C5"
+    },
+    {
+      "arm": "F",
+      "round": 4,
+      "seed": 22504,
+      "task": "C5"
+    },
+    {
+      "arm": "D",
+      "round": 4,
+      "seed": 22504,
+      "task": "C5"
+    },
+    {
+      "arm": "A",
+      "round": 4,
+      "seed": 22504,
+      "task": "C5"
+    },
+    {
+      "arm": "B",
+      "round": 4,
+      "seed": 22504,
+      "task": "C5"
+    },
+    {
+      "arm": "D",
+      "round": 5,
+      "seed": 22505,
+      "task": "C5"
+    },
+    {
+      "arm": "C",
+      "round": 5,
+      "seed": 22505,
+      "task": "C5"
+    },
+    {
+      "arm": "A",
+      "round": 5,
+      "seed": 22505,
+      "task": "C5"
+    },
+    {
+      "arm": "B",
+      "round": 5,
+      "seed": 22505,
+      "task": "C5"
+    },
+    {
+      "arm": "F",
+      "round": 5,
+      "seed": 22505,
+      "task": "C5"
+    },
+    {
+      "arm": "F",
+      "round": 1,
+      "seed": 22501,
+      "task": "M6"
+    },
+    {
+      "arm": "B",
+      "round": 1,
+      "seed": 22501,
+      "task": "M6"
+    },
+    {
+      "arm": "C",
+      "round": 1,
+      "seed": 22501,
+      "task": "M6"
+    },
+    {
+      "arm": "A",
+      "round": 1,
+      "seed": 22501,
+      "task": "M6"
+    },
+    {
+      "arm": "D",
+      "round": 1,
+      "seed": 22501,
+      "task": "M6"
+    },
+    {
+      "arm": "B",
+      "round": 2,
+      "seed": 22502,
+      "task": "M6"
+    },
+    {
+      "arm": "F",
+      "round": 2,
+      "seed": 22502,
+      "task": "M6"
+    },
+    {
+      "arm": "A",
+      "round": 2,
+      "seed": 22502,
+      "task": "M6"
+    },
+    {
+      "arm": "C",
+      "round": 2,
+      "seed": 22502,
+      "task": "M6"
+    },
+    {
+      "arm": "D",
+      "round": 2,
+      "seed": 22502,
+      "task": "M6"
+    },
+    {
+      "arm": "A",
+      "round": 3,
+      "seed": 22503,
+      "task": "M6"
+    },
+    {
+      "arm": "C",
+      "round": 3,
+      "seed": 22503,
+      "task": "M6"
+    },
+    {
+      "arm": "D",
+      "round": 3,
+      "seed": 22503,
+      "task": "M6"
+    },
+    {
+      "arm": "F",
+      "round": 3,
+      "seed": 22503,
+      "task": "M6"
+    },
+    {
+      "arm": "B",
+      "round": 3,
+      "seed": 22503,
+      "task": "M6"
+    },
+    {
+      "arm": "C",
+      "round": 4,
+      "seed": 22504,
+      "task": "M6"
+    },
+    {
+      "arm": "D",
+      "round": 4,
+      "seed": 22504,
+      "task": "M6"
+    },
+    {
+      "arm": "F",
+      "round": 4,
+      "seed": 22504,
+      "task": "M6"
+    },
+    {
+      "arm": "B",
+      "round": 4,
+      "seed": 22504,
+      "task": "M6"
+    },
+    {
+      "arm": "A",
+      "round": 4,
+      "seed": 22504,
+      "task": "M6"
+    },
+    {
+      "arm": "F",
+      "round": 5,
+      "seed": 22505,
+      "task": "M6"
+    },
+    {
+      "arm": "A",
+      "round": 5,
+      "seed": 22505,
+      "task": "M6"
+    },
+    {
+      "arm": "D",
+      "round": 5,
+      "seed": 22505,
+      "task": "M6"
+    },
+    {
+      "arm": "C",
+      "round": 5,
+      "seed": 22505,
+      "task": "M6"
+    },
+    {
+      "arm": "B",
+      "round": 5,
+      "seed": 22505,
+      "task": "M6"
+    },
+    {
+      "arm": "A",
+      "round": 1,
+      "seed": 22501,
+      "task": "Q3"
+    },
+    {
+      "arm": "D",
+      "round": 1,
+      "seed": 22501,
+      "task": "Q3"
+    },
+    {
+      "arm": "C",
+      "round": 1,
+      "seed": 22501,
+      "task": "Q3"
+    },
+    {
+      "arm": "B",
+      "round": 1,
+      "seed": 22501,
+      "task": "Q3"
+    },
+    {
+      "arm": "F",
+      "round": 1,
+      "seed": 22501,
+      "task": "Q3"
+    },
+    {
+      "arm": "D",
+      "round": 2,
+      "seed": 22502,
+      "task": "Q3"
+    },
+    {
+      "arm": "F",
+      "round": 2,
+      "seed": 22502,
+      "task": "Q3"
+    },
+    {
+      "arm": "B",
+      "round": 2,
+      "seed": 22502,
+      "task": "Q3"
+    },
+    {
+      "arm": "A",
+      "round": 2,
+      "seed": 22502,
+      "task": "Q3"
+    },
+    {
+      "arm": "C",
+      "round": 2,
+      "seed": 22502,
+      "task": "Q3"
+    },
+    {
+      "arm": "D",
+      "round": 3,
+      "seed": 22503,
+      "task": "Q3"
+    },
+    {
+      "arm": "B",
+      "round": 3,
+      "seed": 22503,
+      "task": "Q3"
+    },
+    {
+      "arm": "C",
+      "round": 3,
+      "seed": 22503,
+      "task": "Q3"
+    },
+    {
+      "arm": "A",
+      "round": 3,
+      "seed": 22503,
+      "task": "Q3"
+    },
+    {
+      "arm": "F",
+      "round": 3,
+      "seed": 22503,
+      "task": "Q3"
+    },
+    {
+      "arm": "F",
+      "round": 4,
+      "seed": 22504,
+      "task": "Q3"
+    },
+    {
+      "arm": "B",
+      "round": 4,
+      "seed": 22504,
+      "task": "Q3"
+    },
+    {
+      "arm": "A",
+      "round": 4,
+      "seed": 22504,
+      "task": "Q3"
+    },
+    {
+      "arm": "D",
+      "round": 4,
+      "seed": 22504,
+      "task": "Q3"
+    },
+    {
+      "arm": "C",
+      "round": 4,
+      "seed": 22504,
+      "task": "Q3"
+    },
+    {
+      "arm": "A",
+      "round": 5,
+      "seed": 22505,
+      "task": "Q3"
+    },
+    {
+      "arm": "C",
+      "round": 5,
+      "seed": 22505,
+      "task": "Q3"
+    },
+    {
+      "arm": "B",
+      "round": 5,
+      "seed": 22505,
+      "task": "Q3"
+    },
+    {
+      "arm": "F",
+      "round": 5,
+      "seed": 22505,
+      "task": "Q3"
+    },
+    {
+      "arm": "D",
+      "round": 5,
+      "seed": 22505,
+      "task": "Q3"
+    },
+    {
+      "arm": "A",
+      "round": 1,
+      "seed": 22501,
+      "task": "C6"
+    },
+    {
+      "arm": "C",
+      "round": 1,
+      "seed": 22501,
+      "task": "C6"
+    },
+    {
+      "arm": "F",
+      "round": 1,
+      "seed": 22501,
+      "task": "C6"
+    },
+    {
+      "arm": "B",
+      "round": 1,
+      "seed": 22501,
+      "task": "C6"
+    },
+    {
+      "arm": "D",
+      "round": 1,
+      "seed": 22501,
+      "task": "C6"
+    },
+    {
+      "arm": "D",
+      "round": 2,
+      "seed": 22502,
+      "task": "C6"
+    },
+    {
+      "arm": "A",
+      "round": 2,
+      "seed": 22502,
+      "task": "C6"
+    },
+    {
+      "arm": "B",
+      "round": 2,
+      "seed": 22502,
+      "task": "C6"
+    },
+    {
+      "arm": "C",
+      "round": 2,
+      "seed": 22502,
+      "task": "C6"
+    },
+    {
+      "arm": "F",
+      "round": 2,
+      "seed": 22502,
+      "task": "C6"
+    },
+    {
+      "arm": "F",
+      "round": 3,
+      "seed": 22503,
+      "task": "C6"
+    },
+    {
+      "arm": "A",
+      "round": 3,
+      "seed": 22503,
+      "task": "C6"
+    },
+    {
+      "arm": "B",
+      "round": 3,
+      "seed": 22503,
+      "task": "C6"
+    },
+    {
+      "arm": "C",
+      "round": 3,
+      "seed": 22503,
+      "task": "C6"
+    },
+    {
+      "arm": "D",
+      "round": 3,
+      "seed": 22503,
+      "task": "C6"
+    },
+    {
+      "arm": "C",
+      "round": 4,
+      "seed": 22504,
+      "task": "C6"
+    },
+    {
+      "arm": "D",
+      "round": 4,
+      "seed": 22504,
+      "task": "C6"
+    },
+    {
+      "arm": "A",
+      "round": 4,
+      "seed": 22504,
+      "task": "C6"
+    },
+    {
+      "arm": "F",
+      "round": 4,
+      "seed": 22504,
+      "task": "C6"
+    },
+    {
+      "arm": "B",
+      "round": 4,
+      "seed": 22504,
+      "task": "C6"
+    },
+    {
+      "arm": "F",
+      "round": 5,
+      "seed": 22505,
+      "task": "C6"
+    },
+    {
+      "arm": "A",
+      "round": 5,
+      "seed": 22505,
+      "task": "C6"
+    },
+    {
+      "arm": "D",
+      "round": 5,
+      "seed": 22505,
+      "task": "C6"
+    },
+    {
+      "arm": "B",
+      "round": 5,
+      "seed": 22505,
+      "task": "C6"
+    },
+    {
+      "arm": "C",
+      "round": 5,
+      "seed": 22505,
+      "task": "C6"
+    },
+    {
+      "arm": "B",
+      "round": 1,
+      "seed": 22501,
+      "task": "M4"
+    },
+    {
+      "arm": "A",
+      "round": 1,
+      "seed": 22501,
+      "task": "M4"
+    },
+    {
+      "arm": "D",
+      "round": 1,
+      "seed": 22501,
+      "task": "M4"
+    },
+    {
+      "arm": "C",
+      "round": 1,
+      "seed": 22501,
+      "task": "M4"
+    },
+    {
+      "arm": "F",
+      "round": 1,
+      "seed": 22501,
+      "task": "M4"
+    },
+    {
+      "arm": "C",
+      "round": 2,
+      "seed": 22502,
+      "task": "M4"
+    },
+    {
+      "arm": "A",
+      "round": 2,
+      "seed": 22502,
+      "task": "M4"
+    },
+    {
+      "arm": "B",
+      "round": 2,
+      "seed": 22502,
+      "task": "M4"
+    },
+    {
+      "arm": "D",
+      "round": 2,
+      "seed": 22502,
+      "task": "M4"
+    },
+    {
+      "arm": "F",
+      "round": 2,
+      "seed": 22502,
+      "task": "M4"
+    },
+    {
+      "arm": "D",
+      "round": 3,
+      "seed": 22503,
+      "task": "M4"
+    },
+    {
+      "arm": "A",
+      "round": 3,
+      "seed": 22503,
+      "task": "M4"
+    },
+    {
+      "arm": "B",
+      "round": 3,
+      "seed": 22503,
+      "task": "M4"
+    },
+    {
+      "arm": "F",
+      "round": 3,
+      "seed": 22503,
+      "task": "M4"
+    },
+    {
+      "arm": "C",
+      "round": 3,
+      "seed": 22503,
+      "task": "M4"
+    },
+    {
+      "arm": "B",
+      "round": 4,
+      "seed": 22504,
+      "task": "M4"
+    },
+    {
+      "arm": "A",
+      "round": 4,
+      "seed": 22504,
+      "task": "M4"
+    },
+    {
+      "arm": "F",
+      "round": 4,
+      "seed": 22504,
+      "task": "M4"
+    },
+    {
+      "arm": "C",
+      "round": 4,
+      "seed": 22504,
+      "task": "M4"
+    },
+    {
+      "arm": "D",
+      "round": 4,
+      "seed": 22504,
+      "task": "M4"
+    },
+    {
+      "arm": "D",
+      "round": 5,
+      "seed": 22505,
+      "task": "M4"
+    },
+    {
+      "arm": "C",
+      "round": 5,
+      "seed": 22505,
+      "task": "M4"
+    },
+    {
+      "arm": "F",
+      "round": 5,
+      "seed": 22505,
+      "task": "M4"
+    },
+    {
+      "arm": "B",
+      "round": 5,
+      "seed": 22505,
+      "task": "M4"
+    },
+    {
+      "arm": "A",
+      "round": 5,
+      "seed": 22505,
+      "task": "M4"
+    },
+    {
+      "arm": "D",
+      "round": 1,
+      "seed": 22501,
+      "task": "C4"
+    },
+    {
+      "arm": "B",
+      "round": 1,
+      "seed": 22501,
+      "task": "C4"
+    },
+    {
+      "arm": "C",
+      "round": 1,
+      "seed": 22501,
+      "task": "C4"
+    },
+    {
+      "arm": "A",
+      "round": 1,
+      "seed": 22501,
+      "task": "C4"
+    },
+    {
+      "arm": "F",
+      "round": 1,
+      "seed": 22501,
+      "task": "C4"
+    },
+    {
+      "arm": "B",
+      "round": 2,
+      "seed": 22502,
+      "task": "C4"
+    },
+    {
+      "arm": "D",
+      "round": 2,
+      "seed": 22502,
+      "task": "C4"
+    },
+    {
+      "arm": "C",
+      "round": 2,
+      "seed": 22502,
+      "task": "C4"
+    },
+    {
+      "arm": "F",
+      "round": 2,
+      "seed": 22502,
+      "task": "C4"
+    },
+    {
+      "arm": "A",
+      "round": 2,
+      "seed": 22502,
+      "task": "C4"
+    },
+    {
+      "arm": "A",
+      "round": 3,
+      "seed": 22503,
+      "task": "C4"
+    },
+    {
+      "arm": "D",
+      "round": 3,
+      "seed": 22503,
+      "task": "C4"
+    },
+    {
+      "arm": "B",
+      "round": 3,
+      "seed": 22503,
+      "task": "C4"
+    },
+    {
+      "arm": "C",
+      "round": 3,
+      "seed": 22503,
+      "task": "C4"
+    },
+    {
+      "arm": "F",
+      "round": 3,
+      "seed": 22503,
+      "task": "C4"
+    },
+    {
+      "arm": "A",
+      "round": 4,
+      "seed": 22504,
+      "task": "C4"
+    },
+    {
+      "arm": "C",
+      "round": 4,
+      "seed": 22504,
+      "task": "C4"
+    },
+    {
+      "arm": "D",
+      "round": 4,
+      "seed": 22504,
+      "task": "C4"
+    },
+    {
+      "arm": "B",
+      "round": 4,
+      "seed": 22504,
+      "task": "C4"
+    },
+    {
+      "arm": "F",
+      "round": 4,
+      "seed": 22504,
+      "task": "C4"
+    },
+    {
+      "arm": "A",
+      "round": 5,
+      "seed": 22505,
+      "task": "C4"
+    },
+    {
+      "arm": "D",
+      "round": 5,
+      "seed": 22505,
+      "task": "C4"
+    },
+    {
+      "arm": "C",
+      "round": 5,
+      "seed": 22505,
+      "task": "C4"
+    },
+    {
+      "arm": "B",
+      "round": 5,
+      "seed": 22505,
+      "task": "C4"
+    },
+    {
+      "arm": "F",
+      "round": 5,
+      "seed": 22505,
+      "task": "C4"
+    }
+  ],
+  "seeds": [
+    22501,
+    22502,
+    22503,
+    22504,
+    22505
+  ],
+  "settings": {
+    "num_ctx": 8192,
+    "num_predict": 768,
+    "temperature": 0.7,
+    "top_p": 0.9
+  },
+  "stopping": "All model arms stop at first verified success, max five calls per task; locked interleaving; no outcome-dependent settings changes.",
+  "tasks": [
+    {
+      "description": "Three bits in a line. Swap any adjacent unequal bits (01 or 10).",
+      "id": "M3",
+      "kind": "model",
+      "n": 3,
+      "patterns": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "placements": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "start": 1
+    },
+    {
+      "description": "Five bits in a line. Flip both bits at positions i and i+2 when they are equal.",
+      "id": "M4",
+      "kind": "model",
+      "n": 5,
+      "patterns": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "placements": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "start": 9
+    },
+    {
+      "description": "Four bits on a ring. Move a 1 at i to a 0 at (i-1) modulo 4, exchanging those two bits.",
+      "id": "M5",
+      "kind": "model",
+      "n": 4,
+      "patterns": [
+        [
+          1,
+          3
+        ]
+      ],
+      "placements": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "start": 5
+    },
+    {
+      "description": "Four bits in a line. For any consecutive triple (i,i+1,i+2), if its first two bits are 1 and its last bit is 0, flip only its last bit.",
+      "id": "M6",
+      "kind": "model",
+      "n": 4,
+      "patterns": [
+        [
+          3,
+          4
+        ]
+      ],
+      "placements": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "start": 3
+    },
+    {
+      "id": "Q3",
+      "kind": "residue",
+      "moves": [
+        3,
+        5
+      ]
+    },
+    {
+      "id": "Q4",
+      "kind": "residue",
+      "moves": [
+        6,
+        10,
+        15
+      ]
+    },
+    {
+      "id": "Q5",
+      "kind": "residue",
+      "moves": [
+        6,
+        14,
+        22
+      ]
+    },
+    {
+      "id": "Q6",
+      "kind": "residue",
+      "moves": [
+        9,
+        12,
+        15
+      ]
+    },
+    {
+      "id": "C3",
+      "kind": "modular",
+      "moves": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "s": [
+        0,
+        0
+      ],
+      "t": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "C4",
+      "kind": "modular",
+      "moves": [
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "s": [
+        0,
+        0
+      ],
+      "t": [
+        2,
+        0
+      ]
+    },
+    {
+      "id": "C5",
+      "kind": "boolean",
+      "n": 3,
+      "s": 0,
+      "t": 4,
+      "terms": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "C6",
+      "kind": "boolean",
+      "n": 5,
+      "s": 0,
+      "t": 16,
+      "terms": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "version": "constructive-feedback-v2"
+}

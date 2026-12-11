@@ -1,0 +1,244 @@
+[
+  {
+    "task": "M3",
+    "answer": {
+      "start": 1,
+      "moves": [
+        {
+          "guard_mask": 3,
+          "guard_value": 1,
+          "xor_mask": 3
+        },
+        {
+          "guard_mask": 3,
+          "guard_value": 2,
+          "xor_mask": 3
+        },
+        {
+          "guard_mask": 6,
+          "guard_value": 2,
+          "xor_mask": 6
+        },
+        {
+          "guard_mask": 6,
+          "guard_value": 4,
+          "xor_mask": 6
+        }
+      ]
+    },
+    "ok": true,
+    "synthesis_ns": 16108,
+    "verify_ns": 35808
+  },
+  {
+    "task": "M4",
+    "answer": {
+      "start": 9,
+      "moves": [
+        {
+          "guard_mask": 5,
+          "guard_value": 0,
+          "xor_mask": 5
+        },
+        {
+          "guard_mask": 5,
+          "guard_value": 5,
+          "xor_mask": 5
+        },
+        {
+          "guard_mask": 10,
+          "guard_value": 0,
+          "xor_mask": 10
+        },
+        {
+          "guard_mask": 10,
+          "guard_value": 10,
+          "xor_mask": 10
+        },
+        {
+          "guard_mask": 20,
+          "guard_value": 0,
+          "xor_mask": 20
+        },
+        {
+          "guard_mask": 20,
+          "guard_value": 20,
+          "xor_mask": 20
+        }
+      ]
+    },
+    "ok": true,
+    "synthesis_ns": 8855,
+    "verify_ns": 89072
+  },
+  {
+    "task": "M5",
+    "answer": {
+      "start": 5,
+      "moves": [
+        {
+          "guard_mask": 9,
+          "guard_value": 1,
+          "xor_mask": 9
+        },
+        {
+          "guard_mask": 3,
+          "guard_value": 2,
+          "xor_mask": 3
+        },
+        {
+          "guard_mask": 6,
+          "guard_value": 4,
+          "xor_mask": 6
+        },
+        {
+          "guard_mask": 12,
+          "guard_value": 8,
+          "xor_mask": 12
+        }
+      ]
+    },
+    "ok": true,
+    "synthesis_ns": 5988,
+    "verify_ns": 42842
+  },
+  {
+    "task": "M6",
+    "answer": {
+      "start": 3,
+      "moves": [
+        {
+          "guard_mask": 7,
+          "guard_value": 3,
+          "xor_mask": 4
+        },
+        {
+          "guard_mask": 14,
+          "guard_value": 6,
+          "xor_mask": 8
+        }
+      ]
+    },
+    "ok": true,
+    "synthesis_ns": 3260,
+    "verify_ns": 23666
+  },
+  {
+    "task": "Q3",
+    "answer": {
+      "modulus": 3,
+      "minimum": [
+        0,
+        10,
+        5
+      ]
+    },
+    "ok": true,
+    "synthesis_ns": 7735,
+    "verify_ns": 12447
+  },
+  {
+    "task": "Q4",
+    "answer": {
+      "modulus": 6,
+      "minimum": [
+        0,
+        25,
+        20,
+        15,
+        10,
+        35
+      ]
+    },
+    "ok": true,
+    "synthesis_ns": 4836,
+    "verify_ns": 9686
+  },
+  {
+    "task": "Q5",
+    "answer": {
+      "modulus": 6,
+      "minimum": [
+        0,
+        null,
+        14,
+        null,
+        22,
+        null
+      ]
+    },
+    "ok": true,
+    "synthesis_ns": 1899,
+    "verify_ns": 6499
+  },
+  {
+    "task": "Q6",
+    "answer": {
+      "modulus": 9,
+      "minimum": [
+        0,
+        null,
+        null,
+        12,
+        null,
+        null,
+        15,
+        null,
+        null
+      ]
+    },
+    "ok": true,
+    "synthesis_ns": 1584,
+    "verify_ns": 6372
+  },
+  {
+    "task": "C3",
+    "answer": {
+      "row": [
+        1,
+        0
+      ],
+      "modulus": 2
+    },
+    "ok": true,
+    "synthesis_ns": 15350,
+    "verify_ns": 10353
+  },
+  {
+    "task": "C4",
+    "answer": {
+      "row": [
+        1,
+        1
+      ],
+      "modulus": 4
+    },
+    "ok": true,
+    "synthesis_ns": 22297,
+    "verify_ns": 7199
+  },
+  {
+    "task": "C5",
+    "answer": {
+      "poly": [
+        3,
+        4
+      ]
+    },
+    "ok": true,
+    "synthesis_ns": 49123,
+    "verify_ns": 27323
+  },
+  {
+    "task": "C6",
+    "answer": {
+      "poly": [
+        15,
+        16
+      ]
+    },
+    "ok": true,
+    "synthesis_ns": 477533,
+    "verify_ns": 126013
+  }
+]
