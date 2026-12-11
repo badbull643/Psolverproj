@@ -1,0 +1,8 @@
+id	status	claim	limits
+V18-R1	proved-standard-synthesis	Finite countermodel-guided shared-clause interpolation terminates; recursive source split well-founded	Exact oracle and full shared interface; no complexity gain guaranteed
+V18-R2	proved-standard-synthesis	Minimum blocking cube equals minimum hitting set of feasible-model discrepancies; selective witness lower bound plus refutation certifies optimum	Fixed context and clause language; not general proof lower bound; established implicit hitting-set principle
+V18-R3	proved	Even/odd parity interface requires 2^(n-1) clauses vs one GF(2) equation	CNF on shared bits only, no auxiliary predicates; representation-specific
+V18-E1	audited-diagnostic	33 cases, recursive core and DPLL both decisive; direct aggregate much faster; 387 decisive runs checked	Supplied groups, synthetic cases, simple comparators; no proof-search gain
+V18-E2	audited-exploratory	Flat core yields same 33 top-level clause sequences as recursive core, less aggregate computation	Specific split and oracle; not claim about all recursion
+V18-E3	audited-exploratory	362 exact min-core optima from 387 contexts; 36 improve; 25 caps; 8962 checked witnesses	Local cardinality only; prior selected contexts; not end-to-end rerun; high cost
+V18-open	open	Discovering reusable schema/predicate language cheaply; general reasoning amplification	V15 gate unrun; original N176 absent; inherited conjectures open

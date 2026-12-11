@@ -1,0 +1,11 @@
+id	status	claim	limits
+V17-R1	proved-synthesis	Countermodel obligations propagate along false-child paths to source; group necessity persists in at least one child	finite sound proof, fixed Γ, not unique step
+V17-R2	proved-standard-synthesis	Goal-relative interpolant sandwich P⊆C⊆Z\D and lemma coverage	semantic projection may cost full solution; restricted expressibility
+V17-R3	proved-standard-synthesis	Least fixed point AND/OR support profiles and deletion frontiers exact	finite sound rule dictionary; cyclic proofs require least fixed point
+V17-R3b	proved	Support/obligation antichains can each have exponential size while factored formula small	constructed propositional family; no general compactness
+V17-E1	audited-diagnostic	20 finite cases; 14/17 true goals proved, three PHP rule gaps, 3 false rejected; 340743 decisions agreed	manual dictionary; finite universe; direct proof cheaper
+V17-E2	audited-diagnostic	9 mandatory pairs, no singleton across 242 reachable profiles; 112373 false-trace steps	frontiers only size <=2, some post-explosion facts, not natural proof necessity
+V17-T1	manual-proof-plus-audit	IMO 2022 P1,P2 initial complete candidate proofs	public nonblind; no external grading or matched controls
+V17-T2	post-solution-synthesis	P3 recursive clique-order closure and degree-only counterexample	initial gap preserved; known solution supplied shortcut
+V17-E3	audited-diagnostic	268284 coin simulations agreed; all 1096 small graphs, 1797 shortcut checks	finite checks not proof; no solver speed advantage
+V17-open	open	Cheap automatic obligation extraction and useful lemma generation; general amplification	V15 gate unrun; original N176 absent; all inherited open questions remain
