@@ -1,0 +1,1928 @@
+{
+  "version": "v7-rank-1",
+  "expected_gguf": "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+  "records": [
+    {
+      "id": "G05",
+      "family": "graph",
+      "rows": 16,
+      "columns": [
+        1152,
+        18432,
+        4112,
+        32832,
+        33024,
+        10,
+        16896,
+        2112,
+        8256,
+        2560,
+        36864,
+        17408,
+        33,
+        513,
+        2056,
+        16388,
+        4608,
+        10240,
+        6144,
+        32769,
+        160,
+        80,
+        1536,
+        544,
+        12,
+        96,
+        34,
+        8704,
+        24,
+        5,
+        4160,
+        1026
+      ],
+      "residual": 43,
+      "available": 4292837359,
+      "selected": 2129920,
+      "remaining": 4,
+      "orders": [
+        [
+          31,
+          5,
+          26
+        ],
+        [
+          26,
+          5,
+          31
+        ]
+      ],
+      "viable": [
+        5,
+        26
+      ],
+      "gain": 5,
+      "index": 5,
+      "uniform": 0.6666666666666666,
+      "lookahead": {
+        "3000": {
+          "best": 5,
+          "branches": {
+            "5": {
+              "status": "solved",
+              "work_total": 565,
+              "wall_ns": 145577
+            },
+            "26": {
+              "status": "solved",
+              "work_total": 823,
+              "wall_ns": 243632
+            },
+            "31": {
+              "status": "excluded-within-bound",
+              "work_total": 846,
+              "wall_ns": 213495
+            }
+          }
+        },
+        "10000": {
+          "best": 5,
+          "branches": {
+            "5": {
+              "status": "solved",
+              "work_total": 565,
+              "wall_ns": 80471
+            },
+            "26": {
+              "status": "solved",
+              "work_total": 823,
+              "wall_ns": 186395
+            },
+            "31": {
+              "status": "excluded-within-bound",
+              "work_total": 846,
+              "wall_ns": 249584
+            }
+          }
+        },
+        "30000": {
+          "best": 5,
+          "branches": {
+            "5": {
+              "status": "solved",
+              "work_total": 565,
+              "wall_ns": 79171
+            },
+            "26": {
+              "status": "solved",
+              "work_total": 823,
+              "wall_ns": 208777
+            },
+            "31": {
+              "status": "excluded-within-bound",
+              "work_total": 846,
+              "wall_ns": 195171
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "G06",
+      "family": "graph",
+      "rows": 16,
+      "columns": [
+        1040,
+        1028,
+        32800,
+        80,
+        132,
+        264,
+        1536,
+        17,
+        10,
+        16385,
+        18432,
+        4352,
+        320,
+        34816,
+        10240,
+        6,
+        32772,
+        16640,
+        384,
+        513,
+        65,
+        1152,
+        32770,
+        5120,
+        160,
+        258,
+        257,
+        40960,
+        516,
+        24576,
+        2560,
+        12288
+      ],
+      "residual": 16388,
+      "available": 4278157019,
+      "selected": 32804,
+      "remaining": 3,
+      "orders": [
+        [
+          28,
+          16,
+          4,
+          1
+        ],
+        [
+          1,
+          4,
+          16,
+          28
+        ]
+      ],
+      "viable": [
+        4,
+        16,
+        28
+      ],
+      "gain": 1,
+      "index": 1,
+      "uniform": 0.75,
+      "lookahead": {
+        "3000": {
+          "best": 4,
+          "branches": {
+            "1": {
+              "status": "excluded-within-bound",
+              "work_total": 605,
+              "wall_ns": 114554
+            },
+            "4": {
+              "status": "solved",
+              "work_total": 597,
+              "wall_ns": 104689
+            },
+            "16": {
+              "status": "solved",
+              "work_total": 581,
+              "wall_ns": 90690
+            },
+            "28": {
+              "status": "solved",
+              "work_total": 632,
+              "wall_ns": 110171
+            }
+          }
+        },
+        "10000": {
+          "best": 4,
+          "branches": {
+            "1": {
+              "status": "excluded-within-bound",
+              "work_total": 605,
+              "wall_ns": 163039
+            },
+            "4": {
+              "status": "solved",
+              "work_total": 597,
+              "wall_ns": 105722
+            },
+            "16": {
+              "status": "solved",
+              "work_total": 581,
+              "wall_ns": 99067
+            },
+            "28": {
+              "status": "solved",
+              "work_total": 632,
+              "wall_ns": 111199
+            }
+          }
+        },
+        "30000": {
+          "best": 4,
+          "branches": {
+            "1": {
+              "status": "excluded-within-bound",
+              "work_total": 605,
+              "wall_ns": 101686
+            },
+            "4": {
+              "status": "solved",
+              "work_total": 597,
+              "wall_ns": 97118
+            },
+            "16": {
+              "status": "solved",
+              "work_total": 581,
+              "wall_ns": 86977
+            },
+            "28": {
+              "status": "solved",
+              "work_total": 632,
+              "wall_ns": 110719
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "G10",
+      "family": "graph",
+      "rows": 16,
+      "columns": [
+        272,
+        260,
+        9216,
+        144,
+        514,
+        8448,
+        1536,
+        4097,
+        4128,
+        576,
+        3072,
+        80,
+        17,
+        2080,
+        2112,
+        8193,
+        33,
+        192,
+        1152,
+        33280,
+        1040,
+        32772,
+        516,
+        8194,
+        40,
+        8256,
+        16448,
+        16512,
+        18432,
+        6144,
+        8224,
+        68
+      ],
+      "residual": 9216,
+      "available": 4275432447,
+      "selected": 2233344,
+      "remaining": 2,
+      "orders": [
+        [
+          20,
+          18,
+          2,
+          6
+        ],
+        [
+          6,
+          2,
+          18,
+          20
+        ]
+      ],
+      "viable": [
+        2
+      ],
+      "gain": 2,
+      "index": 2,
+      "uniform": 0.25,
+      "lookahead": {
+        "3000": {
+          "best": 2,
+          "branches": {
+            "2": {
+              "status": "solved",
+              "work_total": 431,
+              "wall_ns": 43109
+            },
+            "6": {
+              "status": "excluded-within-bound",
+              "work_total": 433,
+              "wall_ns": 44195
+            },
+            "18": {
+              "status": "excluded-within-bound",
+              "work_total": 433,
+              "wall_ns": 41547
+            },
+            "20": {
+              "status": "excluded-within-bound",
+              "work_total": 433,
+              "wall_ns": 55170
+            }
+          }
+        },
+        "10000": {
+          "best": 2,
+          "branches": {
+            "2": {
+              "status": "solved",
+              "work_total": 431,
+              "wall_ns": 39024
+            },
+            "6": {
+              "status": "excluded-within-bound",
+              "work_total": 433,
+              "wall_ns": 36916
+            },
+            "18": {
+              "status": "excluded-within-bound",
+              "work_total": 433,
+              "wall_ns": 38069
+            },
+            "20": {
+              "status": "excluded-within-bound",
+              "work_total": 433,
+              "wall_ns": 36011
+            }
+          }
+        },
+        "30000": {
+          "best": 2,
+          "branches": {
+            "2": {
+              "status": "solved",
+              "work_total": 431,
+              "wall_ns": 37720
+            },
+            "6": {
+              "status": "excluded-within-bound",
+              "work_total": 433,
+              "wall_ns": 39514
+            },
+            "18": {
+              "status": "excluded-within-bound",
+              "work_total": 433,
+              "wall_ns": 35339
+            },
+            "20": {
+              "status": "excluded-within-bound",
+              "work_total": 433,
+              "wall_ns": 34656
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "H05",
+      "family": "hyper",
+      "rows": 23,
+      "columns": [
+        393248,
+        283648,
+        3145808,
+        4210760,
+        51328,
+        1097728,
+        4242,
+        606244,
+        1605890,
+        528416,
+        1042,
+        2144,
+        264384,
+        262180,
+        2099208,
+        41984,
+        4587680,
+        541440,
+        264292,
+        77,
+        4288512,
+        4456712,
+        657409,
+        2506752,
+        2142464,
+        2689,
+        459904,
+        8482,
+        267776,
+        24736,
+        65872,
+        4784160,
+        18498,
+        6297600,
+        196688,
+        524481,
+        1048600,
+        74752,
+        1310912,
+        648
+      ],
+      "residual": 4146816,
+      "available": 1099511627775,
+      "selected": 0,
+      "remaining": 6,
+      "orders": [
+        [
+          39,
+          17,
+          25,
+          28
+        ],
+        [
+          28,
+          25,
+          17,
+          39
+        ]
+      ],
+      "viable": [
+        17
+      ],
+      "gain": 17,
+      "index": 17,
+      "uniform": 0.25,
+      "lookahead": {
+        "3000": {
+          "best": 17,
+          "branches": {
+            "17": {
+              "status": "unknown",
+              "work_total": 3001,
+              "wall_ns": 1151931
+            },
+            "28": {
+              "status": "unknown",
+              "work_total": 3001,
+              "wall_ns": 1230732
+            },
+            "39": {
+              "status": "unknown",
+              "work_total": 3001,
+              "wall_ns": 998521
+            },
+            "25": {
+              "status": "unknown",
+              "work_total": 3001,
+              "wall_ns": 1051121
+            }
+          }
+        },
+        "10000": {
+          "best": 17,
+          "branches": {
+            "17": {
+              "status": "unknown",
+              "work_total": 10001,
+              "wall_ns": 4172293
+            },
+            "28": {
+              "status": "unknown",
+              "work_total": 10001,
+              "wall_ns": 4270181
+            },
+            "39": {
+              "status": "unknown",
+              "work_total": 10001,
+              "wall_ns": 4480061
+            },
+            "25": {
+              "status": "unknown",
+              "work_total": 10001,
+              "wall_ns": 4436966
+            }
+          }
+        },
+        "30000": {
+          "best": 17,
+          "branches": {
+            "17": {
+              "status": "solved",
+              "work_total": 11780,
+              "wall_ns": 5782596
+            },
+            "28": {
+              "status": "excluded-within-bound",
+              "work_total": 22278,
+              "wall_ns": 12239082
+            },
+            "39": {
+              "status": "excluded-within-bound",
+              "work_total": 15911,
+              "wall_ns": 9704494
+            },
+            "25": {
+              "status": "excluded-within-bound",
+              "work_total": 14742,
+              "wall_ns": 6989033
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "H06",
+      "family": "hyper",
+      "rows": 23,
+      "columns": [
+        2621960,
+        8450,
+        294914,
+        65545,
+        1249280,
+        196865,
+        3149833,
+        4612,
+        262801,
+        116740,
+        4718656,
+        32836,
+        132193,
+        8481,
+        3178498,
+        163936,
+        564224,
+        172032,
+        1130504,
+        2135072,
+        410752,
+        50176,
+        524424,
+        610336,
+        2099393,
+        3411970,
+        102920,
+        590880,
+        24706,
+        2625560,
+        2260996,
+        2130004,
+        2065,
+        1573896,
+        2105354,
+        9217,
+        4473920,
+        2622464,
+        131585,
+        51212
+      ],
+      "residual": 1988655,
+      "available": 1099511627775,
+      "selected": 0,
+      "remaining": 6,
+      "orders": [
+        [
+          8,
+          2,
+          25,
+          36,
+          20
+        ],
+        [
+          20,
+          36,
+          25,
+          2,
+          8
+        ]
+      ],
+      "viable": [
+        25
+      ],
+      "gain": 25,
+      "index": 2,
+      "uniform": 0.2,
+      "lookahead": {
+        "3000": {
+          "best": 25,
+          "branches": {
+            "25": {
+              "status": "unknown",
+              "work_total": 3001,
+              "wall_ns": 1208351
+            },
+            "2": {
+              "status": "unknown",
+              "work_total": 3001,
+              "wall_ns": 970541
+            },
+            "20": {
+              "status": "unknown",
+              "work_total": 3001,
+              "wall_ns": 948080
+            },
+            "8": {
+              "status": "unknown",
+              "work_total": 3001,
+              "wall_ns": 1084740
+            },
+            "36": {
+              "status": "unknown",
+              "work_total": 3001,
+              "wall_ns": 1056879
+            }
+          }
+        },
+        "10000": {
+          "best": 25,
+          "branches": {
+            "25": {
+              "status": "solved",
+              "work_total": 5240,
+              "wall_ns": 1890259
+            },
+            "2": {
+              "status": "unknown",
+              "work_total": 10001,
+              "wall_ns": 4298328
+            },
+            "20": {
+              "status": "unknown",
+              "work_total": 10001,
+              "wall_ns": 4742808
+            },
+            "8": {
+              "status": "excluded-within-bound",
+              "work_total": 7906,
+              "wall_ns": 4262214
+            },
+            "36": {
+              "status": "excluded-within-bound",
+              "work_total": 8028,
+              "wall_ns": 3806167
+            }
+          }
+        },
+        "30000": {
+          "best": 25,
+          "branches": {
+            "25": {
+              "status": "solved",
+              "work_total": 5240,
+              "wall_ns": 2158298
+            },
+            "2": {
+              "status": "unknown",
+              "work_total": 30001,
+              "wall_ns": 16642839
+            },
+            "20": {
+              "status": "excluded-within-bound",
+              "work_total": 20963,
+              "wall_ns": 9740716
+            },
+            "8": {
+              "status": "excluded-within-bound",
+              "work_total": 7906,
+              "wall_ns": 3195222
+            },
+            "36": {
+              "status": "excluded-within-bound",
+              "work_total": 8028,
+              "wall_ns": 4538196
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "H07",
+      "family": "hyper",
+      "rows": 23,
+      "columns": [
+        3409920,
+        524376,
+        1179680,
+        4194904,
+        230400,
+        2565,
+        6293120,
+        2115584,
+        81970,
+        1089536,
+        4228096,
+        33536,
+        163872,
+        41984,
+        1124,
+        2162696,
+        532,
+        524433,
+        139362,
+        65649,
+        524418,
+        141600,
+        1056896,
+        263240,
+        526596,
+        33824,
+        270337,
+        148546,
+        33282,
+        65820,
+        561152,
+        306,
+        4423680,
+        4358176,
+        394,
+        112,
+        1310736,
+        278536,
+        533,
+        81984
+      ],
+      "residual": 4229634,
+      "available": 1098437885951,
+      "selected": 0,
+      "remaining": 6,
+      "orders": [
+        [
+          24,
+          5,
+          21,
+          7,
+          0
+        ],
+        [
+          0,
+          7,
+          21,
+          5,
+          24
+        ]
+      ],
+      "viable": [
+        5
+      ],
+      "gain": 5,
+      "index": 0,
+      "uniform": 0.2,
+      "lookahead": {
+        "3000": {
+          "best": 5,
+          "branches": {
+            "5": {
+              "status": "unknown",
+              "work_total": 3001,
+              "wall_ns": 1224171
+            },
+            "7": {
+              "status": "unknown",
+              "work_total": 3001,
+              "wall_ns": 1121008
+            },
+            "0": {
+              "status": "unknown",
+              "work_total": 3001,
+              "wall_ns": 1299880
+            },
+            "24": {
+              "status": "unknown",
+              "work_total": 3001,
+              "wall_ns": 1011446
+            },
+            "21": {
+              "status": "unknown",
+              "work_total": 3001,
+              "wall_ns": 1123301
+            }
+          }
+        },
+        "10000": {
+          "best": 5,
+          "branches": {
+            "5": {
+              "status": "solved",
+              "work_total": 6034,
+              "wall_ns": 3350674
+            },
+            "7": {
+              "status": "unknown",
+              "work_total": 10001,
+              "wall_ns": 4391689
+            },
+            "0": {
+              "status": "excluded-within-bound",
+              "work_total": 6903,
+              "wall_ns": 2799876
+            },
+            "24": {
+              "status": "unknown",
+              "work_total": 10001,
+              "wall_ns": 6024410
+            },
+            "21": {
+              "status": "unknown",
+              "work_total": 10001,
+              "wall_ns": 4570073
+            }
+          }
+        },
+        "30000": {
+          "best": 5,
+          "branches": {
+            "5": {
+              "status": "solved",
+              "work_total": 6034,
+              "wall_ns": 2399683
+            },
+            "7": {
+              "status": "excluded-within-bound",
+              "work_total": 10418,
+              "wall_ns": 4493798
+            },
+            "0": {
+              "status": "excluded-within-bound",
+              "work_total": 6903,
+              "wall_ns": 3358744
+            },
+            "24": {
+              "status": "excluded-within-bound",
+              "work_total": 10668,
+              "wall_ns": 5067454
+            },
+            "21": {
+              "status": "excluded-within-bound",
+              "work_total": 21863,
+              "wall_ns": 10582616
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "H09",
+      "family": "hyper",
+      "rows": 23,
+      "columns": [
+        1081472,
+        786704,
+        2359297,
+        229385,
+        9344,
+        344194,
+        262192,
+        65795,
+        1052740,
+        917505,
+        525364,
+        524546,
+        2183,
+        6422656,
+        4460546,
+        53264,
+        8386,
+        800,
+        820224,
+        65992,
+        33930,
+        66056,
+        524324,
+        35424,
+        1049640,
+        5242890,
+        1048978,
+        522,
+        4231176,
+        33162,
+        132097,
+        4195346,
+        525332,
+        49664,
+        608,
+        4197920,
+        1591300,
+        2359360,
+        33793,
+        278530
+      ],
+      "residual": 7577795,
+      "available": 1099511627775,
+      "selected": 0,
+      "remaining": 6,
+      "orders": [
+        [
+          16,
+          4
+        ],
+        [
+          4,
+          16
+        ]
+      ],
+      "viable": [
+        4
+      ],
+      "gain": 16,
+      "index": 4,
+      "uniform": 0.5,
+      "lookahead": {
+        "3000": {
+          "best": 16,
+          "branches": {
+            "16": {
+              "status": "unknown",
+              "work_total": 3001,
+              "wall_ns": 1459672
+            },
+            "4": {
+              "status": "unknown",
+              "work_total": 3001,
+              "wall_ns": 1042952
+            }
+          }
+        },
+        "10000": {
+          "best": 4,
+          "branches": {
+            "16": {
+              "status": "unknown",
+              "work_total": 10001,
+              "wall_ns": 4845604
+            },
+            "4": {
+              "status": "solved",
+              "work_total": 4766,
+              "wall_ns": 2116985
+            }
+          }
+        },
+        "30000": {
+          "best": 4,
+          "branches": {
+            "16": {
+              "status": "excluded-within-bound",
+              "work_total": 17903,
+              "wall_ns": 8682932
+            },
+            "4": {
+              "status": "solved",
+              "work_total": 4766,
+              "wall_ns": 1824613
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "H10",
+      "family": "hyper",
+      "rows": 23,
+      "columns": [
+        1082400,
+        2294848,
+        524301,
+        2662416,
+        2106240,
+        4399120,
+        1053344,
+        4743168,
+        2163844,
+        4198405,
+        4203552,
+        4203009,
+        3735552,
+        9104,
+        2238480,
+        1647104,
+        1053250,
+        1085442,
+        4198992,
+        2441217,
+        1051408,
+        5406720,
+        4523136,
+        529152,
+        2116,
+        38208,
+        2115072,
+        2130432,
+        1049625,
+        4359296,
+        262464,
+        141312,
+        1057800,
+        4472832,
+        133128,
+        1573400,
+        4161,
+        147520,
+        1572920,
+        270596
+      ],
+      "residual": 1848668,
+      "available": 1099511627775,
+      "selected": 0,
+      "remaining": 6,
+      "orders": [
+        [
+          39,
+          9,
+          8,
+          2,
+          24
+        ],
+        [
+          24,
+          2,
+          8,
+          9,
+          39
+        ]
+      ],
+      "viable": [
+        9
+      ],
+      "gain": 39,
+      "index": 2,
+      "uniform": 0.2,
+      "lookahead": {
+        "3000": {
+          "best": 39,
+          "branches": {
+            "39": {
+              "status": "unknown",
+              "work_total": 3001,
+              "wall_ns": 973347
+            },
+            "2": {
+              "status": "unknown",
+              "work_total": 3001,
+              "wall_ns": 947316
+            },
+            "24": {
+              "status": "unknown",
+              "work_total": 3001,
+              "wall_ns": 1014152
+            },
+            "9": {
+              "status": "unknown",
+              "work_total": 3001,
+              "wall_ns": 950689
+            },
+            "8": {
+              "status": "unknown",
+              "work_total": 3001,
+              "wall_ns": 1133167
+            }
+          }
+        },
+        "10000": {
+          "best": 39,
+          "branches": {
+            "39": {
+              "status": "unknown",
+              "work_total": 10001,
+              "wall_ns": 4078686
+            },
+            "2": {
+              "status": "unknown",
+              "work_total": 10001,
+              "wall_ns": 4292257
+            },
+            "24": {
+              "status": "unknown",
+              "work_total": 10001,
+              "wall_ns": 4124574
+            },
+            "9": {
+              "status": "unknown",
+              "work_total": 10001,
+              "wall_ns": 4278122
+            },
+            "8": {
+              "status": "unknown",
+              "work_total": 10001,
+              "wall_ns": 4377720
+            }
+          }
+        },
+        "30000": {
+          "best": 9,
+          "branches": {
+            "39": {
+              "status": "unknown",
+              "work_total": 30001,
+              "wall_ns": 13827235
+            },
+            "2": {
+              "status": "unknown",
+              "work_total": 30001,
+              "wall_ns": 15481481
+            },
+            "24": {
+              "status": "excluded-within-bound",
+              "work_total": 26217,
+              "wall_ns": 12619862
+            },
+            "9": {
+              "status": "solved",
+              "work_total": 22512,
+              "wall_ns": 12220755
+            },
+            "8": {
+              "status": "excluded-within-bound",
+              "work_total": 22562,
+              "wall_ns": 12110882
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "C05",
+      "family": "cluster",
+      "rows": 23,
+      "columns": [
+        19072,
+        840,
+        108,
+        1409024,
+        4480,
+        9472,
+        12800,
+        6389760,
+        88,
+        11264,
+        4784128,
+        425984,
+        83,
+        81,
+        5376,
+        23552,
+        6656,
+        2944,
+        4736,
+        7602176,
+        3342336,
+        2097540,
+        38976,
+        28,
+        3456,
+        99,
+        5275648,
+        5504,
+        4653056,
+        7,
+        29696,
+        13568,
+        112,
+        3178496,
+        2490368,
+        4625,
+        52,
+        7405568,
+        73734,
+        18048
+      ],
+      "residual": 467586,
+      "available": 1099511626751,
+      "selected": 1024,
+      "remaining": 5,
+      "orders": [
+        [
+          34,
+          28,
+          20,
+          11
+        ],
+        [
+          11,
+          20,
+          28,
+          34
+        ]
+      ],
+      "viable": [
+        34
+      ],
+      "gain": 28,
+      "index": 11,
+      "uniform": 0.25,
+      "lookahead": {
+        "3000": {
+          "best": 34,
+          "branches": {
+            "28": {
+              "status": "excluded-within-bound",
+              "work_total": 2124,
+              "wall_ns": 743118
+            },
+            "11": {
+              "status": "excluded-within-bound",
+              "work_total": 1759,
+              "wall_ns": 598314
+            },
+            "34": {
+              "status": "solved",
+              "work_total": 2100,
+              "wall_ns": 936210
+            },
+            "20": {
+              "status": "excluded-within-bound",
+              "work_total": 1417,
+              "wall_ns": 649952
+            }
+          }
+        },
+        "10000": {
+          "best": 34,
+          "branches": {
+            "28": {
+              "status": "excluded-within-bound",
+              "work_total": 2124,
+              "wall_ns": 609614
+            },
+            "11": {
+              "status": "excluded-within-bound",
+              "work_total": 1759,
+              "wall_ns": 827065
+            },
+            "34": {
+              "status": "solved",
+              "work_total": 2100,
+              "wall_ns": 556688
+            },
+            "20": {
+              "status": "excluded-within-bound",
+              "work_total": 1417,
+              "wall_ns": 294626
+            }
+          }
+        },
+        "30000": {
+          "best": 34,
+          "branches": {
+            "28": {
+              "status": "excluded-within-bound",
+              "work_total": 2124,
+              "wall_ns": 785174
+            },
+            "11": {
+              "status": "excluded-within-bound",
+              "work_total": 1759,
+              "wall_ns": 443148
+            },
+            "34": {
+              "status": "solved",
+              "work_total": 2100,
+              "wall_ns": 637064
+            },
+            "20": {
+              "status": "excluded-within-bound",
+              "work_total": 1417,
+              "wall_ns": 395504
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "C06",
+      "family": "cluster",
+      "rows": 23,
+      "columns": [
+        540692,
+        7405568,
+        83,
+        983040,
+        1792,
+        86,
+        108,
+        20608,
+        28672,
+        104,
+        5308416,
+        3932160,
+        7077888,
+        45,
+        6619136,
+        25088,
+        5373952,
+        43,
+        97,
+        4554752,
+        21248,
+        272896,
+        52,
+        5760,
+        425984,
+        38,
+        13056,
+        18704,
+        6815744,
+        917512,
+        102,
+        720896,
+        819200,
+        9344,
+        30,
+        7,
+        4653056,
+        7680,
+        16768,
+        58
+      ],
+      "residual": 418387,
+      "available": 1099511103487,
+      "selected": 524288,
+      "remaining": 5,
+      "orders": [
+        [
+          33,
+          26,
+          8,
+          15,
+          21
+        ],
+        [
+          21,
+          15,
+          8,
+          26,
+          33
+        ]
+      ],
+      "viable": [
+        15
+      ],
+      "gain": 15,
+      "index": 8,
+      "uniform": 0.2,
+      "lookahead": {
+        "3000": {
+          "best": 15,
+          "branches": {
+            "15": {
+              "status": "solved",
+              "work_total": 2509,
+              "wall_ns": 765454
+            },
+            "21": {
+              "status": "excluded-within-bound",
+              "work_total": 1304,
+              "wall_ns": 247656
+            },
+            "8": {
+              "status": "unknown",
+              "work_total": 3001,
+              "wall_ns": 2195246
+            },
+            "26": {
+              "status": "excluded-within-bound",
+              "work_total": 2214,
+              "wall_ns": 661124
+            },
+            "33": {
+              "status": "excluded-within-bound",
+              "work_total": 2695,
+              "wall_ns": 1274813
+            }
+          }
+        },
+        "10000": {
+          "best": 15,
+          "branches": {
+            "15": {
+              "status": "solved",
+              "work_total": 2509,
+              "wall_ns": 1048211
+            },
+            "21": {
+              "status": "excluded-within-bound",
+              "work_total": 1304,
+              "wall_ns": 266539
+            },
+            "8": {
+              "status": "excluded-within-bound",
+              "work_total": 3498,
+              "wall_ns": 1635543
+            },
+            "26": {
+              "status": "excluded-within-bound",
+              "work_total": 2214,
+              "wall_ns": 1071108
+            },
+            "33": {
+              "status": "excluded-within-bound",
+              "work_total": 2695,
+              "wall_ns": 905937
+            }
+          }
+        },
+        "30000": {
+          "best": 15,
+          "branches": {
+            "15": {
+              "status": "solved",
+              "work_total": 2509,
+              "wall_ns": 734403
+            },
+            "21": {
+              "status": "excluded-within-bound",
+              "work_total": 1304,
+              "wall_ns": 264558
+            },
+            "8": {
+              "status": "excluded-within-bound",
+              "work_total": 3498,
+              "wall_ns": 1404066
+            },
+            "26": {
+              "status": "excluded-within-bound",
+              "work_total": 2214,
+              "wall_ns": 740327
+            },
+            "33": {
+              "status": "excluded-within-bound",
+              "work_total": 2695,
+              "wall_ns": 939854
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "C07",
+      "family": "cluster",
+      "rows": 23,
+      "columns": [
+        4276224,
+        8240,
+        1441792,
+        2260992,
+        9344,
+        585,
+        76,
+        262736,
+        1212416,
+        4194376,
+        35,
+        3456,
+        120,
+        2916352,
+        15,
+        70,
+        22656,
+        3200,
+        90,
+        23040,
+        9728,
+        3211264,
+        3155968,
+        983040,
+        5799936,
+        4196388,
+        19584,
+        11008,
+        30,
+        6422528,
+        6619136,
+        25728,
+        19456,
+        784,
+        6881280,
+        86,
+        19,
+        132128,
+        17424,
+        3670016
+      ],
+      "residual": 3812355,
+      "available": 1099511627775,
+      "selected": 0,
+      "remaining": 6,
+      "orders": [
+        [
+          14,
+          10,
+          36,
+          5
+        ],
+        [
+          5,
+          36,
+          10,
+          14
+        ]
+      ],
+      "viable": [
+        10
+      ],
+      "gain": 10,
+      "index": 5,
+      "uniform": 0.25,
+      "lookahead": {
+        "3000": {
+          "best": 10,
+          "branches": {
+            "10": {
+              "status": "solved",
+              "work_total": 2147,
+              "wall_ns": 579841
+            },
+            "36": {
+              "status": "unknown",
+              "work_total": 3001,
+              "wall_ns": 1019618
+            },
+            "14": {
+              "status": "unknown",
+              "work_total": 3001,
+              "wall_ns": 1022369
+            },
+            "5": {
+              "status": "unknown",
+              "work_total": 3001,
+              "wall_ns": 975085
+            }
+          }
+        },
+        "10000": {
+          "best": 10,
+          "branches": {
+            "10": {
+              "status": "solved",
+              "work_total": 2147,
+              "wall_ns": 682220
+            },
+            "36": {
+              "status": "unknown",
+              "work_total": 10001,
+              "wall_ns": 5069380
+            },
+            "14": {
+              "status": "excluded-within-bound",
+              "work_total": 9946,
+              "wall_ns": 5253003
+            },
+            "5": {
+              "status": "excluded-within-bound",
+              "work_total": 7068,
+              "wall_ns": 3143039
+            }
+          }
+        },
+        "30000": {
+          "best": 10,
+          "branches": {
+            "10": {
+              "status": "solved",
+              "work_total": 2147,
+              "wall_ns": 1712095
+            },
+            "36": {
+              "status": "excluded-within-bound",
+              "work_total": 18958,
+              "wall_ns": 8338998
+            },
+            "14": {
+              "status": "excluded-within-bound",
+              "work_total": 9946,
+              "wall_ns": 4823120
+            },
+            "5": {
+              "status": "excluded-within-bound",
+              "work_total": 7068,
+              "wall_ns": 3200127
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "C09",
+      "family": "cluster",
+      "rows": 23,
+      "columns": [
+        17664,
+        5888,
+        851968,
+        5275648,
+        17152,
+        4882432,
+        2916352,
+        4735488,
+        753664,
+        88,
+        14848,
+        51,
+        14464,
+        28,
+        1441792,
+        16520,
+        1792,
+        83,
+        69,
+        14,
+        73,
+        1212416,
+        688128,
+        57,
+        4864,
+        622592,
+        106,
+        6324224,
+        534536,
+        70,
+        52,
+        5570560,
+        75,
+        25104,
+        6586368,
+        7077888,
+        19456,
+        6528,
+        9728,
+        5898240
+      ],
+      "residual": 6046515,
+      "available": 1099511627775,
+      "selected": 0,
+      "remaining": 6,
+      "orders": [
+        [
+          23,
+          30,
+          26,
+          11
+        ],
+        [
+          11,
+          26,
+          30,
+          23
+        ]
+      ],
+      "viable": [
+        11
+      ],
+      "gain": 11,
+      "index": 11,
+      "uniform": 0.25,
+      "lookahead": {
+        "3000": {
+          "best": 11,
+          "branches": {
+            "11": {
+              "status": "solved",
+              "work_total": 2242,
+              "wall_ns": 619846
+            },
+            "23": {
+              "status": "unknown",
+              "work_total": 3001,
+              "wall_ns": 1097680
+            },
+            "30": {
+              "status": "unknown",
+              "work_total": 3001,
+              "wall_ns": 986174
+            },
+            "26": {
+              "status": "unknown",
+              "work_total": 3001,
+              "wall_ns": 955043
+            }
+          }
+        },
+        "10000": {
+          "best": 11,
+          "branches": {
+            "11": {
+              "status": "solved",
+              "work_total": 2242,
+              "wall_ns": 870232
+            },
+            "23": {
+              "status": "excluded-within-bound",
+              "work_total": 7075,
+              "wall_ns": 3586539
+            },
+            "30": {
+              "status": "excluded-within-bound",
+              "work_total": 5642,
+              "wall_ns": 2551527
+            },
+            "26": {
+              "status": "excluded-within-bound",
+              "work_total": 8865,
+              "wall_ns": 4110658
+            }
+          }
+        },
+        "30000": {
+          "best": 11,
+          "branches": {
+            "11": {
+              "status": "solved",
+              "work_total": 2242,
+              "wall_ns": 642049
+            },
+            "23": {
+              "status": "excluded-within-bound",
+              "work_total": 7075,
+              "wall_ns": 3233401
+            },
+            "30": {
+              "status": "excluded-within-bound",
+              "work_total": 5642,
+              "wall_ns": 2661282
+            },
+            "26": {
+              "status": "excluded-within-bound",
+              "work_total": 8865,
+              "wall_ns": 4785259
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "C10",
+      "family": "cluster",
+      "rows": 23,
+      "columns": [
+        983040,
+        169984,
+        85,
+        30,
+        1245184,
+        7602176,
+        66320,
+        3440640,
+        90,
+        1572872,
+        1290,
+        113,
+        23552,
+        4136,
+        6553664,
+        688128,
+        5767168,
+        11,
+        26,
+        77,
+        37,
+        851968,
+        16768,
+        5373952,
+        2113,
+        4521984,
+        81954,
+        22528,
+        24832,
+        6848512,
+        2654208,
+        22016,
+        26112,
+        25,
+        4653056,
+        626688,
+        12416,
+        67,
+        10752,
+        2132992
+      ],
+      "residual": 495665,
+      "available": 1099511627775,
+      "selected": 0,
+      "remaining": 6,
+      "orders": [
+        [
+          20,
+          13,
+          11,
+          26
+        ],
+        [
+          26,
+          11,
+          13,
+          20
+        ]
+      ],
+      "viable": [
+        11,
+        13,
+        20
+      ],
+      "gain": 11,
+      "index": 11,
+      "uniform": 0.75,
+      "lookahead": {
+        "3000": {
+          "best": 13,
+          "branches": {
+            "11": {
+              "status": "unknown",
+              "work_total": 3001,
+              "wall_ns": 1524918
+            },
+            "13": {
+              "status": "solved",
+              "work_total": 2365,
+              "wall_ns": 1007907
+            },
+            "20": {
+              "status": "unknown",
+              "work_total": 3001,
+              "wall_ns": 1141340
+            },
+            "26": {
+              "status": "unknown",
+              "work_total": 3001,
+              "wall_ns": 1121254
+            }
+          }
+        },
+        "10000": {
+          "best": 13,
+          "branches": {
+            "11": {
+              "status": "unknown",
+              "work_total": 10001,
+              "wall_ns": 4351390
+            },
+            "13": {
+              "status": "solved",
+              "work_total": 2365,
+              "wall_ns": 909795
+            },
+            "20": {
+              "status": "unknown",
+              "work_total": 10001,
+              "wall_ns": 4521797
+            },
+            "26": {
+              "status": "excluded-within-bound",
+              "work_total": 6986,
+              "wall_ns": 3432506
+            }
+          }
+        },
+        "30000": {
+          "best": 11,
+          "branches": {
+            "11": {
+              "status": "solved",
+              "work_total": 19279,
+              "wall_ns": 9493399
+            },
+            "13": {
+              "status": "solved",
+              "work_total": 2365,
+              "wall_ns": 701867
+            },
+            "20": {
+              "status": "solved",
+              "work_total": 15173,
+              "wall_ns": 6752574
+            },
+            "26": {
+              "status": "excluded-within-bound",
+              "work_total": 6986,
+              "wall_ns": 2806346
+            }
+          }
+        }
+      }
+    }
+  ]
+}
