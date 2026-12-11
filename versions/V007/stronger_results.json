@@ -1,0 +1,608 @@
+{
+  "mitm": [
+    {
+      "task": "G11",
+      "status": "solved",
+      "support": 142936528420992,
+      "enumerated_halves": 294204,
+      "distinct_syndromes": 145570,
+      "queries": 9,
+      "wall_ns": 479959891
+    },
+    {
+      "task": "G12",
+      "status": "solved",
+      "support": 140737492566288,
+      "enumerated_halves": 23479,
+      "distinct_syndromes": 16605,
+      "queries": 255,
+      "wall_ns": 25228177
+    },
+    {
+      "task": "H11",
+      "status": "unknown",
+      "support": null,
+      "enumerated_halves": 1356202,
+      "distinct_syndromes": 1355783,
+      "queries": 3000000,
+      "wall_ns": 4676901405
+    },
+    {
+      "task": "H12",
+      "status": "excluded-within-bound",
+      "support": null,
+      "enumerated_halves": 73227,
+      "distinct_syndromes": 73227,
+      "queries": 1356202,
+      "wall_ns": 892666697
+    },
+    {
+      "task": "C11",
+      "status": "solved",
+      "support": 14222439680838654231600,
+      "enumerated_halves": 1356202,
+      "distinct_syndromes": 1255234,
+      "queries": 327705,
+      "wall_ns": 1544851845
+    },
+    {
+      "task": "C12",
+      "status": "excluded-within-bound",
+      "support": null,
+      "enumerated_halves": 73227,
+      "distinct_syndromes": 71561,
+      "queries": 1356202,
+      "wall_ns": 1095484986
+    }
+  ],
+  "canonical": [
+    {
+      "task": "G05",
+      "result": {
+        "status": "solved",
+        "support": 2134048,
+        "nodes": 5,
+        "work": {
+          "setup_rows": 480,
+          "stored_rows": 15,
+          "nodes": 5,
+          "row_scans": 90,
+          "propagations": 1,
+          "packing_checks": 12,
+          "score_checks": 210,
+          "branches": 4
+        },
+        "work_total": 817,
+        "forced_in": 0,
+        "forced_out": 1,
+        "wall_ns": 760922,
+        "decisions": []
+      }
+    },
+    {
+      "task": "G06",
+      "result": {
+        "status": "solved",
+        "support": 4203556,
+        "nodes": 6,
+        "work": {
+          "setup_rows": 480,
+          "stored_rows": 15,
+          "nodes": 6,
+          "row_scans": 105,
+          "packing_checks": 17,
+          "score_checks": 255,
+          "branches": 5,
+          "propagations": 1
+        },
+        "work_total": 884,
+        "forced_in": 0,
+        "forced_out": 1,
+        "wall_ns": 255290,
+        "decisions": []
+      }
+    },
+    {
+      "task": "G07",
+      "result": {
+        "status": "solved",
+        "support": 4231176,
+        "nodes": 5,
+        "work": {
+          "setup_rows": 480,
+          "stored_rows": 15,
+          "nodes": 5,
+          "row_scans": 75,
+          "packing_checks": 11,
+          "score_checks": 375,
+          "branches": 4
+        },
+        "work_total": 965,
+        "forced_in": 0,
+        "forced_out": 0,
+        "wall_ns": 300389,
+        "decisions": []
+      }
+    },
+    {
+      "task": "G08",
+      "result": {
+        "status": "excluded-within-bound",
+        "support": null,
+        "nodes": 94,
+        "work": {
+          "setup_rows": 480,
+          "stored_rows": 15,
+          "nodes": 94,
+          "row_scans": 1849,
+          "packing_checks": 289,
+          "score_checks": 1395,
+          "branches": 93,
+          "propagations": 74
+        },
+        "work_total": 4289,
+        "forced_in": 27,
+        "forced_out": 47,
+        "wall_ns": 4670653,
+        "decisions": []
+      }
+    },
+    {
+      "task": "G09",
+      "result": {
+        "status": "solved",
+        "support": 33554453,
+        "nodes": 5,
+        "work": {
+          "setup_rows": 448,
+          "stored_rows": 14,
+          "nodes": 5,
+          "row_scans": 70,
+          "packing_checks": 11,
+          "score_checks": 322,
+          "branches": 4
+        },
+        "work_total": 874,
+        "forced_in": 0,
+        "forced_out": 0,
+        "wall_ns": 211998,
+        "decisions": []
+      }
+    },
+    {
+      "task": "G10",
+      "result": {
+        "status": "solved",
+        "support": 2148041800,
+        "nodes": 342,
+        "work": {
+          "setup_rows": 480,
+          "stored_rows": 15,
+          "nodes": 342,
+          "row_scans": 6934,
+          "propagations": 285,
+          "packing_checks": 834,
+          "score_checks": 5325,
+          "branches": 341
+        },
+        "work_total": 14556,
+        "forced_in": 120,
+        "forced_out": 165,
+        "wall_ns": 8154027,
+        "decisions": []
+      }
+    },
+    {
+      "task": "G11",
+      "result": {
+        "status": "solved",
+        "support": 34515976192,
+        "nodes": 6,
+        "work": {
+          "setup_rows": 1196,
+          "stored_rows": 23,
+          "nodes": 6,
+          "row_scans": 161,
+          "propagations": 1,
+          "packing_checks": 23,
+          "score_checks": 690,
+          "branches": 5
+        },
+        "work_total": 2105,
+        "forced_in": 0,
+        "forced_out": 1,
+        "wall_ns": 868771,
+        "decisions": []
+      }
+    },
+    {
+      "task": "G12",
+      "result": {
+        "status": "solved",
+        "support": 554084487424,
+        "nodes": 8,
+        "work": {
+          "setup_rows": 1196,
+          "stored_rows": 23,
+          "nodes": 8,
+          "row_scans": 207,
+          "propagations": 1,
+          "packing_checks": 29,
+          "score_checks": 759,
+          "branches": 7
+        },
+        "work_total": 2230,
+        "forced_in": 0,
+        "forced_out": 1,
+        "wall_ns": 666085,
+        "decisions": []
+      }
+    },
+    {
+      "task": "H05",
+      "result": {
+        "status": "solved",
+        "support": 218235648,
+        "nodes": 2011,
+        "work": {
+          "setup_rows": 920,
+          "stored_rows": 23,
+          "nodes": 2011,
+          "row_scans": 64576,
+          "packing_checks": 13548,
+          "score_checks": 46391,
+          "branches": 2010,
+          "propagations": 1802
+        },
+        "work_total": 131281,
+        "forced_in": 662,
+        "forced_out": 1140,
+        "wall_ns": 131585458,
+        "decisions": []
+      }
+    },
+    {
+      "task": "H06",
+      "result": {
+        "status": "solved",
+        "support": 558379827224,
+        "nodes": 385,
+        "work": {
+          "setup_rows": 920,
+          "stored_rows": 23,
+          "nodes": 385,
+          "row_scans": 11975,
+          "packing_checks": 2657,
+          "score_checks": 9338,
+          "branches": 384,
+          "propagations": 306
+        },
+        "work_total": 25988,
+        "forced_in": 106,
+        "forced_out": 200,
+        "wall_ns": 23591408,
+        "decisions": []
+      }
+    },
+    {
+      "task": "H07",
+      "result": {
+        "status": "solved",
+        "support": 34360935456,
+        "nodes": 7,
+        "work": {
+          "setup_rows": 920,
+          "stored_rows": 23,
+          "nodes": 7,
+          "row_scans": 184,
+          "propagations": 1,
+          "packing_checks": 31,
+          "score_checks": 1081,
+          "branches": 6
+        },
+        "work_total": 2253,
+        "forced_in": 0,
+        "forced_out": 1,
+        "wall_ns": 694468,
+        "decisions": []
+      }
+    },
+    {
+      "task": "H08",
+      "result": {
+        "status": "excluded-within-bound",
+        "support": null,
+        "nodes": 872,
+        "work": {
+          "setup_rows": 920,
+          "stored_rows": 23,
+          "nodes": 872,
+          "row_scans": 24806,
+          "packing_checks": 7022,
+          "score_checks": 20033,
+          "branches": 871,
+          "propagations": 448
+        },
+        "work_total": 54995,
+        "forced_in": 165,
+        "forced_out": 283,
+        "wall_ns": 45521623,
+        "decisions": []
+      }
+    },
+    {
+      "task": "H09",
+      "result": {
+        "status": "solved",
+        "support": 275415310353,
+        "nodes": 3268,
+        "work": {
+          "setup_rows": 920,
+          "stored_rows": 23,
+          "nodes": 3268,
+          "row_scans": 104281,
+          "packing_checks": 24350,
+          "score_checks": 75762,
+          "branches": 3267,
+          "propagations": 2530
+        },
+        "work_total": 214401,
+        "forced_in": 1046,
+        "forced_out": 1484,
+        "wall_ns": 276280455,
+        "decisions": []
+      }
+    },
+    {
+      "task": "H10",
+      "result": {
+        "status": "solved",
+        "support": 5502929416,
+        "nodes": 2505,
+        "work": {
+          "setup_rows": 920,
+          "stored_rows": 23,
+          "nodes": 2505,
+          "row_scans": 78446,
+          "packing_checks": 17333,
+          "score_checks": 57799,
+          "branches": 2504,
+          "propagations": 2113
+        },
+        "work_total": 161643,
+        "forced_in": 849,
+        "forced_out": 1264,
+        "wall_ns": 135117789,
+        "decisions": []
+      }
+    },
+    {
+      "task": "H11",
+      "result": {
+        "status": "unknown",
+        "support": null,
+        "nodes": 2936,
+        "work": {
+          "setup_rows": 2888,
+          "stored_rows": 38,
+          "nodes": 2936,
+          "row_scans": 128540,
+          "packing_checks": 47463,
+          "score_checks": 114569,
+          "branches": 2935,
+          "propagations": 632
+        },
+        "work_total": 300001,
+        "forced_in": 124,
+        "forced_out": 508,
+        "wall_ns": 241681901,
+        "decisions": []
+      }
+    },
+    {
+      "task": "H12",
+      "result": {
+        "status": "unknown",
+        "support": null,
+        "nodes": 2912,
+        "work": {
+          "setup_rows": 2888,
+          "stored_rows": 38,
+          "nodes": 2912,
+          "row_scans": 135804,
+          "packing_checks": 42115,
+          "score_checks": 112176,
+          "branches": 2911,
+          "propagations": 1157
+        },
+        "work_total": 300001,
+        "forced_in": 275,
+        "forced_out": 882,
+        "wall_ns": 168509142,
+        "decisions": []
+      }
+    },
+    {
+      "task": "C05",
+      "result": {
+        "status": "solved",
+        "support": 292060136464,
+        "nodes": 18,
+        "work": {
+          "setup_rows": 920,
+          "stored_rows": 23,
+          "nodes": 18,
+          "row_scans": 667,
+          "propagations": 21,
+          "packing_checks": 98,
+          "score_checks": 713,
+          "branches": 17
+        },
+        "work_total": 2477,
+        "forced_in": 9,
+        "forced_out": 12,
+        "wall_ns": 821890,
+        "decisions": []
+      }
+    },
+    {
+      "task": "C06",
+      "result": {
+        "status": "solved",
+        "support": 577548,
+        "nodes": 7,
+        "work": {
+          "setup_rows": 920,
+          "stored_rows": 23,
+          "nodes": 7,
+          "row_scans": 161,
+          "packing_checks": 21,
+          "score_checks": 759,
+          "branches": 6
+        },
+        "work_total": 1897,
+        "forced_in": 0,
+        "forced_out": 0,
+        "wall_ns": 514577,
+        "decisions": []
+      }
+    },
+    {
+      "task": "C07",
+      "result": {
+        "status": "solved",
+        "support": 139062150144,
+        "nodes": 881,
+        "work": {
+          "setup_rows": 920,
+          "stored_rows": 23,
+          "nodes": 881,
+          "row_scans": 28951,
+          "packing_checks": 4700,
+          "score_checks": 20493,
+          "branches": 880,
+          "propagations": 921
+        },
+        "work_total": 57769,
+        "forced_in": 386,
+        "forced_out": 535,
+        "wall_ns": 34602174,
+        "decisions": []
+      }
+    },
+    {
+      "task": "C08",
+      "result": {
+        "status": "excluded-within-bound",
+        "support": null,
+        "nodes": 62,
+        "work": {
+          "setup_rows": 920,
+          "stored_rows": 23,
+          "nodes": 62,
+          "row_scans": 1969,
+          "propagations": 88,
+          "packing_checks": 257,
+          "score_checks": 1403,
+          "branches": 61
+        },
+        "work_total": 4783,
+        "forced_in": 41,
+        "forced_out": 47,
+        "wall_ns": 2053500,
+        "decisions": []
+      }
+    },
+    {
+      "task": "C09",
+      "result": {
+        "status": "solved",
+        "support": 17316186160,
+        "nodes": 7,
+        "work": {
+          "setup_rows": 920,
+          "stored_rows": 23,
+          "nodes": 7,
+          "row_scans": 184,
+          "propagations": 1,
+          "packing_checks": 28,
+          "score_checks": 552,
+          "branches": 6
+        },
+        "work_total": 1721,
+        "forced_in": 0,
+        "forced_out": 1,
+        "wall_ns": 379755,
+        "decisions": []
+      }
+    },
+    {
+      "task": "C10",
+      "result": {
+        "status": "solved",
+        "support": 8592072704,
+        "nodes": 5,
+        "work": {
+          "setup_rows": 920,
+          "stored_rows": 23,
+          "nodes": 5,
+          "row_scans": 115,
+          "packing_checks": 21,
+          "score_checks": 667,
+          "branches": 4
+        },
+        "work_total": 1755,
+        "forced_in": 0,
+        "forced_out": 0,
+        "wall_ns": 404664,
+        "decisions": []
+      }
+    },
+    {
+      "task": "C11",
+      "result": {
+        "status": "unknown",
+        "support": null,
+        "nodes": 2936,
+        "work": {
+          "setup_rows": 2888,
+          "stored_rows": 38,
+          "nodes": 2936,
+          "row_scans": 145964,
+          "packing_checks": 30588,
+          "score_checks": 112480,
+          "branches": 2935,
+          "propagations": 2172
+        },
+        "work_total": 300001,
+        "forced_in": 843,
+        "forced_out": 1329,
+        "wall_ns": 159205126,
+        "decisions": []
+      }
+    },
+    {
+      "task": "C12",
+      "result": {
+        "status": "unknown",
+        "support": null,
+        "nodes": 3062,
+        "work": {
+          "setup_rows": 2888,
+          "stored_rows": 38,
+          "nodes": 3062,
+          "row_scans": 143350,
+          "packing_checks": 28668,
+          "score_checks": 116928,
+          "branches": 3061,
+          "propagations": 2006
+        },
+        "work_total": 300001,
+        "forced_in": 911,
+        "forced_out": 1095,
+        "wall_ns": 159501806,
+        "decisions": []
+      }
+    }
+  ]
+}
