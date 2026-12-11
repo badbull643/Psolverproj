@@ -1,0 +1,89 @@
+{
+  "purpose": "Diagnostic of exact local-reasoning scope, necessity by forbidden-bag obstructions, and gap from global counting/relational rules. Not a blind benchmark.",
+  "divisibility": {
+    "vertices": [
+      3,
+      4,
+      5,
+      6,
+      8
+    ],
+    "domain": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "controls": "same chain without negated goal",
+    "domain_override": {
+      "8": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "pigeonhole": {
+    "holes": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "pigeons": "holes+1 and holes for controls"
+  },
+  "signed_cycles": {
+    "vertices": [
+      3,
+      4,
+      5,
+      6,
+      8
+    ],
+    "domain": [
+      0,
+      1
+    ],
+    "cases": "equality along chain, endpoint inequality or equality"
+  },
+  "hall": {
+    "description": "4 variables, first 3 restricted to 2 values, fourth unrestricted, all pairwise different; control first 3 have 3 values",
+    "domain": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "xor": {
+    "description": "x0+x1+x2=0, x1+x2+x3=0, x0 != x3; control x0=x3, arithmetic mod 2"
+  },
+  "random": {
+    "seed": 15179,
+    "cases": 12,
+    "variables": 5,
+    "domain": [
+      0,
+      1
+    ],
+    "constraints": 7,
+    "arity": [
+      2,
+      3
+    ],
+    "allow_probability": 0.55
+  },
+  "scope": "all subsets up to k; start k at max input arity, increase until refuted or k=n; stop on first refutation; on SAT run through n",
+  "forbidden_bag": "on each UNSAT instance at minimum tested k, remove each maximal k-bag in turn unless it is an input scope; recompute closure. For each test retain nonempty consistent tables or replayable deletion proof.",
+  "reference": "exhaustive full assignments for truth, premise deletion countermodels for indispensable premises, direct domain mathematics for chains, pigeonholes, Hall and XOR; separate synchronous tuple-pruning closure audit for all tested scope menus",
+  "cost": "report actual enumeration, projection work, fixed point operations, certificate bytes, wall time, separate audit. No inference-time or general solver claim.",
+  "caps": {
+    "full_assignments_per_case": 100000,
+    "initial_table_tuples_per_menu": 200000,
+    "updates_per_menu": 1000000
+  },
+  "selection": "chosen by assistant to challenge principle after reading history; diagnostic only; frozen before experiment",
+  "amendment": "First run stopped at div_8 because 6^8 exceeds 100000 reference cap. Retain initial protocol and partial log; use domain {1,2,3} for both 8-vertex chain cases to fit caps while retaining incomparable primes. No other changes."
+}

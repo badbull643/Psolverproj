@@ -1,0 +1,3372 @@
+{
+  "summary": {
+    "candidates": 191,
+    "nonneutral": 57,
+    "empty_join": 8,
+    "single_scope_refutations": 8,
+    "tuple_tests": 26810,
+    "compatibility_checks": 35351,
+    "cases": 16,
+    "search_ms": 19.093582000039078,
+    "validation_ms": 673.9720199997237
+  },
+  "cases": [
+    {
+      "name": "div_3",
+      "k": 3,
+      "rows": [
+        {
+          "scope": [
+            0,
+            1,
+            2
+          ],
+          "join_size": 0,
+          "lost": [
+            8,
+            17,
+            8
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 288,
+          "refuted_by_single_scope": true,
+          "old_tables_changed": true
+        }
+      ]
+    },
+    {
+      "name": "div_4",
+      "k": 3,
+      "rows": [
+        {
+          "scope": [
+            0,
+            1,
+            2
+          ],
+          "join_size": 11,
+          "lost": [
+            0,
+            17,
+            0
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 304,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            0,
+            1,
+            3
+          ],
+          "join_size": 24,
+          "lost": [
+            8,
+            0,
+            0
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 451,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            0,
+            2,
+            3
+          ],
+          "join_size": 24,
+          "lost": [
+            0,
+            0,
+            8
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 288,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            1,
+            2,
+            3
+          ],
+          "join_size": 11,
+          "lost": [
+            0,
+            17,
+            0
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 304,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        }
+      ]
+    },
+    {
+      "name": "div_5",
+      "k": 3,
+      "rows": [
+        {
+          "scope": [
+            0,
+            1,
+            2
+          ],
+          "join_size": 11,
+          "lost": [
+            0,
+            17,
+            0
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 304,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            0,
+            1,
+            3
+          ],
+          "join_size": 40,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 491,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            1,
+            4
+          ],
+          "join_size": 24,
+          "lost": [
+            8,
+            0,
+            0
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 451,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            0,
+            2,
+            3
+          ],
+          "join_size": 40,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 304,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            2,
+            4
+          ],
+          "join_size": 85,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 451,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            3,
+            4
+          ],
+          "join_size": 24,
+          "lost": [
+            0,
+            0,
+            8
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 288,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            1,
+            2,
+            3
+          ],
+          "join_size": 11,
+          "lost": [
+            0,
+            17,
+            0
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 304,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            1,
+            2,
+            4
+          ],
+          "join_size": 40,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 491,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            3,
+            4
+          ],
+          "join_size": 40,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 304,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            2,
+            3,
+            4
+          ],
+          "join_size": 11,
+          "lost": [
+            0,
+            17,
+            0
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 304,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        }
+      ]
+    },
+    {
+      "name": "div_6",
+      "k": 3,
+      "rows": [
+        {
+          "scope": [
+            0,
+            1,
+            2
+          ],
+          "join_size": 11,
+          "lost": [
+            0,
+            17,
+            0
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 304,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            0,
+            1,
+            3
+          ],
+          "join_size": 40,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 491,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            1,
+            4
+          ],
+          "join_size": 40,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 491,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            1,
+            5
+          ],
+          "join_size": 24,
+          "lost": [
+            8,
+            0,
+            0
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 451,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            0,
+            2,
+            3
+          ],
+          "join_size": 40,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 304,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            2,
+            4
+          ],
+          "join_size": 125,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 491,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            2,
+            5
+          ],
+          "join_size": 85,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 451,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            3,
+            4
+          ],
+          "join_size": 40,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 304,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            3,
+            5
+          ],
+          "join_size": 85,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 451,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            4,
+            5
+          ],
+          "join_size": 24,
+          "lost": [
+            0,
+            0,
+            8
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 288,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            1,
+            2,
+            3
+          ],
+          "join_size": 11,
+          "lost": [
+            0,
+            17,
+            0
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 304,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            1,
+            2,
+            4
+          ],
+          "join_size": 40,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 491,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            2,
+            5
+          ],
+          "join_size": 40,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 491,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            3,
+            4
+          ],
+          "join_size": 40,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 304,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            3,
+            5
+          ],
+          "join_size": 125,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 491,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            4,
+            5
+          ],
+          "join_size": 40,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 304,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            2,
+            3,
+            4
+          ],
+          "join_size": 11,
+          "lost": [
+            0,
+            17,
+            0
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 304,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            2,
+            3,
+            5
+          ],
+          "join_size": 40,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 491,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            2,
+            4,
+            5
+          ],
+          "join_size": 40,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 304,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            3,
+            4,
+            5
+          ],
+          "join_size": 11,
+          "lost": [
+            0,
+            17,
+            0
+          ],
+          "tuple_tests": 216,
+          "compatibility_checks": 304,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        }
+      ]
+    },
+    {
+      "name": "div_8",
+      "k": 3,
+      "rows": [
+        {
+          "scope": [
+            0,
+            1,
+            2
+          ],
+          "join_size": 2,
+          "lost": [
+            0,
+            2,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 37,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            0,
+            1,
+            3
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 47,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            1,
+            4
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 47,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            1,
+            5
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 47,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            1,
+            6
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 47,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            1,
+            7
+          ],
+          "join_size": 2,
+          "lost": [
+            2,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 43,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            0,
+            2,
+            3
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 37,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            2,
+            4
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 47,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            2,
+            5
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 47,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            2,
+            6
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 47,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            2,
+            7
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 43,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            3,
+            4
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 37,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            3,
+            5
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 47,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            3,
+            6
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 47,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            3,
+            7
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 43,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            4,
+            5
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 37,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            4,
+            6
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 47,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            4,
+            7
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 43,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            5,
+            6
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 37,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            5,
+            7
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 43,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            6,
+            7
+          ],
+          "join_size": 2,
+          "lost": [
+            0,
+            0,
+            2
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 35,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            1,
+            2,
+            3
+          ],
+          "join_size": 2,
+          "lost": [
+            0,
+            2,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 37,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            1,
+            2,
+            4
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 47,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            2,
+            5
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 47,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            2,
+            6
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 47,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            2,
+            7
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 47,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            3,
+            4
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 37,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            3,
+            5
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 47,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            3,
+            6
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 47,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            3,
+            7
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 47,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            4,
+            5
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 37,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            4,
+            6
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 47,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            4,
+            7
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 47,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            5,
+            6
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 37,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            5,
+            7
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 47,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            6,
+            7
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 37,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            2,
+            3,
+            4
+          ],
+          "join_size": 2,
+          "lost": [
+            0,
+            2,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 37,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            2,
+            3,
+            5
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 47,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            2,
+            3,
+            6
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 47,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            2,
+            3,
+            7
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 47,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            2,
+            4,
+            5
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 37,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            2,
+            4,
+            6
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 47,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            2,
+            4,
+            7
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 47,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            2,
+            5,
+            6
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 37,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            2,
+            5,
+            7
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 47,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            2,
+            6,
+            7
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 37,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            3,
+            4,
+            5
+          ],
+          "join_size": 2,
+          "lost": [
+            0,
+            2,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 37,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            3,
+            4,
+            6
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 47,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            3,
+            4,
+            7
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 47,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            3,
+            5,
+            6
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 37,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            3,
+            5,
+            7
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 47,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            3,
+            6,
+            7
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 37,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            4,
+            5,
+            6
+          ],
+          "join_size": 2,
+          "lost": [
+            0,
+            2,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 37,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            4,
+            5,
+            7
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 47,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            4,
+            6,
+            7
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 37,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            5,
+            6,
+            7
+          ],
+          "join_size": 2,
+          "lost": [
+            0,
+            2,
+            0
+          ],
+          "tuple_tests": 27,
+          "compatibility_checks": 37,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        }
+      ]
+    },
+    {
+      "name": "php_3_2",
+      "k": 3,
+      "rows": [
+        {
+          "scope": [
+            0,
+            1,
+            2
+          ],
+          "join_size": 0,
+          "lost": [
+            2,
+            2,
+            2
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 14,
+          "refuted_by_single_scope": true,
+          "old_tables_changed": true
+        }
+      ]
+    },
+    {
+      "name": "php_4_3",
+      "k": 4,
+      "rows": [
+        {
+          "scope": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "join_size": 0,
+          "lost": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "tuple_tests": 81,
+          "compatibility_checks": 105,
+          "refuted_by_single_scope": true,
+          "old_tables_changed": true
+        }
+      ]
+    },
+    {
+      "name": "php_5_4",
+      "k": 5,
+      "rows": [
+        {
+          "scope": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "join_size": 0,
+          "lost": [
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "tuple_tests": 1024,
+          "compatibility_checks": 1144,
+          "refuted_by_single_scope": true,
+          "old_tables_changed": true
+        }
+      ]
+    },
+    {
+      "name": "php_6_5",
+      "k": 6,
+      "rows": [
+        {
+          "scope": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "join_size": 0,
+          "lost": [
+            120,
+            120,
+            120,
+            120,
+            120,
+            120
+          ],
+          "tuple_tests": 15625,
+          "compatibility_checks": 16345,
+          "refuted_by_single_scope": true,
+          "old_tables_changed": true
+        }
+      ]
+    },
+    {
+      "name": "cycle_3",
+      "k": 3,
+      "rows": [
+        {
+          "scope": [
+            0,
+            1,
+            2
+          ],
+          "join_size": 0,
+          "lost": [
+            2,
+            2,
+            2
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 14,
+          "refuted_by_single_scope": true,
+          "old_tables_changed": true
+        }
+      ]
+    },
+    {
+      "name": "cycle_4",
+      "k": 3,
+      "rows": [
+        {
+          "scope": [
+            0,
+            1,
+            2
+          ],
+          "join_size": 2,
+          "lost": [
+            0,
+            2,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            0,
+            1,
+            3
+          ],
+          "join_size": 2,
+          "lost": [
+            2,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 20,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            0,
+            2,
+            3
+          ],
+          "join_size": 2,
+          "lost": [
+            0,
+            0,
+            2
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 14,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            1,
+            2,
+            3
+          ],
+          "join_size": 2,
+          "lost": [
+            0,
+            2,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        }
+      ]
+    },
+    {
+      "name": "cycle_5",
+      "k": 3,
+      "rows": [
+        {
+          "scope": [
+            0,
+            1,
+            2
+          ],
+          "join_size": 2,
+          "lost": [
+            0,
+            2,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            0,
+            1,
+            3
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            1,
+            4
+          ],
+          "join_size": 2,
+          "lost": [
+            2,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 20,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            0,
+            2,
+            3
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            2,
+            4
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 20,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            3,
+            4
+          ],
+          "join_size": 2,
+          "lost": [
+            0,
+            0,
+            2
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 14,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            1,
+            2,
+            3
+          ],
+          "join_size": 2,
+          "lost": [
+            0,
+            2,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            1,
+            2,
+            4
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            3,
+            4
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            2,
+            3,
+            4
+          ],
+          "join_size": 2,
+          "lost": [
+            0,
+            2,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        }
+      ]
+    },
+    {
+      "name": "cycle_6",
+      "k": 3,
+      "rows": [
+        {
+          "scope": [
+            0,
+            1,
+            2
+          ],
+          "join_size": 2,
+          "lost": [
+            0,
+            2,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            0,
+            1,
+            3
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            1,
+            4
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            1,
+            5
+          ],
+          "join_size": 2,
+          "lost": [
+            2,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 20,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            0,
+            2,
+            3
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            2,
+            4
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            2,
+            5
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 20,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            3,
+            4
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            3,
+            5
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 20,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            4,
+            5
+          ],
+          "join_size": 2,
+          "lost": [
+            0,
+            0,
+            2
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 14,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            1,
+            2,
+            3
+          ],
+          "join_size": 2,
+          "lost": [
+            0,
+            2,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            1,
+            2,
+            4
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            2,
+            5
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            3,
+            4
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            3,
+            5
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            4,
+            5
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            2,
+            3,
+            4
+          ],
+          "join_size": 2,
+          "lost": [
+            0,
+            2,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            2,
+            3,
+            5
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            2,
+            4,
+            5
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            3,
+            4,
+            5
+          ],
+          "join_size": 2,
+          "lost": [
+            0,
+            2,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        }
+      ]
+    },
+    {
+      "name": "cycle_8",
+      "k": 3,
+      "rows": [
+        {
+          "scope": [
+            0,
+            1,
+            2
+          ],
+          "join_size": 2,
+          "lost": [
+            0,
+            2,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            0,
+            1,
+            3
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            1,
+            4
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            1,
+            5
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            1,
+            6
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            1,
+            7
+          ],
+          "join_size": 2,
+          "lost": [
+            2,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 20,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            0,
+            2,
+            3
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            2,
+            4
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            2,
+            5
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            2,
+            6
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            2,
+            7
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 20,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            3,
+            4
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            3,
+            5
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            3,
+            6
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            3,
+            7
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 20,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            4,
+            5
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            4,
+            6
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            4,
+            7
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 20,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            5,
+            6
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            5,
+            7
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 20,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            0,
+            6,
+            7
+          ],
+          "join_size": 2,
+          "lost": [
+            0,
+            0,
+            2
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 14,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            1,
+            2,
+            3
+          ],
+          "join_size": 2,
+          "lost": [
+            0,
+            2,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            1,
+            2,
+            4
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            2,
+            5
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            2,
+            6
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            2,
+            7
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            3,
+            4
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            3,
+            5
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            3,
+            6
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            3,
+            7
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            4,
+            5
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            4,
+            6
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            4,
+            7
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            5,
+            6
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            5,
+            7
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            1,
+            6,
+            7
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            2,
+            3,
+            4
+          ],
+          "join_size": 2,
+          "lost": [
+            0,
+            2,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            2,
+            3,
+            5
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            2,
+            3,
+            6
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            2,
+            3,
+            7
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            2,
+            4,
+            5
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            2,
+            4,
+            6
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            2,
+            4,
+            7
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            2,
+            5,
+            6
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            2,
+            5,
+            7
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            2,
+            6,
+            7
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            3,
+            4,
+            5
+          ],
+          "join_size": 2,
+          "lost": [
+            0,
+            2,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            3,
+            4,
+            6
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            3,
+            4,
+            7
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            3,
+            5,
+            6
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            3,
+            5,
+            7
+          ],
+          "join_size": 8,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            3,
+            6,
+            7
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            4,
+            5,
+            6
+          ],
+          "join_size": 2,
+          "lost": [
+            0,
+            2,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            4,
+            5,
+            7
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 24,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            4,
+            6,
+            7
+          ],
+          "join_size": 4,
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": false
+        },
+        {
+          "scope": [
+            5,
+            6,
+            7
+          ],
+          "join_size": 2,
+          "lost": [
+            0,
+            2,
+            0
+          ],
+          "tuple_tests": 8,
+          "compatibility_checks": 16,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        }
+      ]
+    },
+    {
+      "name": "hall",
+      "k": 3,
+      "rows": [
+        {
+          "scope": [
+            0,
+            1,
+            2
+          ],
+          "join_size": 0,
+          "lost": [
+            2,
+            2,
+            2
+          ],
+          "tuple_tests": 64,
+          "compatibility_checks": 74,
+          "refuted_by_single_scope": true,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            0,
+            1,
+            3
+          ],
+          "join_size": 4,
+          "lost": [
+            2,
+            2,
+            0
+          ],
+          "tuple_tests": 64,
+          "compatibility_checks": 98,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            0,
+            2,
+            3
+          ],
+          "join_size": 4,
+          "lost": [
+            2,
+            2,
+            0
+          ],
+          "tuple_tests": 64,
+          "compatibility_checks": 98,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        },
+        {
+          "scope": [
+            1,
+            2,
+            3
+          ],
+          "join_size": 4,
+          "lost": [
+            2,
+            2,
+            0
+          ],
+          "tuple_tests": 64,
+          "compatibility_checks": 98,
+          "refuted_by_single_scope": false,
+          "old_tables_changed": true
+        }
+      ]
+    },
+    {
+      "name": "xor",
+      "k": 4,
+      "rows": [
+        {
+          "scope": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "join_size": 0,
+          "lost": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "tuple_tests": 16,
+          "compatibility_checks": 32,
+          "refuted_by_single_scope": true,
+          "old_tables_changed": true
+        }
+      ]
+    }
+  ]
+}
