@@ -1,0 +1,10 @@
+# V76 · Technical context and claims
+
+Targeted reading, 12 December 2026. No priority or state-of-the-art claim. The mathematical arguments are supplied in the proof note.
+
+- [Optimal Classification Trees for Continuous Feature Data Using Dynamic Programming with Branch-and-Bound](https://kjgm.github.io/publication/2025_contree). Numerical split optimisation and pruning of threshold ranges are established. The present tests concern an exact shallow tree with potentially several allowed outputs per row. Our implementations are local comparators. We did not run ConTree.
+- [OC1, A randomized algorithm for building oblique decision trees](https://sites.bu.edu/phenogeno/files/2014/06/oc1-conference.pdf). Using linear combinations for tree questions has an established literature. The coefficient study here is an exact planar finite-grid special case with a restricted child language.
+- [Program Synthesis using Abstraction Refinement](https://www.microsoft.com/en-us/research/publication/program-synthesis-using-abstraction-refinement/) and [Data-driven Numerical Invariant Synthesis with Automatic Generation of Attributes](https://link.springer.com/chapter/10.1007/978-3-031-13185-1_14). Failure-guided search, generated numerical attributes and refinement are established ideas. The specific object tested here is an incompatible group that another ordered feature must split.
+- V74 and V75 sources in the archive cover alternative acceptable labels, optimal decision trees, implicit hitting sets and affine partitions. V72 covers counterexample-guided synthesis.
+
+Ordering planar projections by pairwise tie events, monotone search and interval intersection are elementary techniques. The paired bad-group derivation and the empirical ablations are internal project work. Review critical direction methods, computational geometry of projection orders, version spaces, teaching dimension and active learning before making a novelty claim. The results do not resolve a general learning or mathematical invention problem.

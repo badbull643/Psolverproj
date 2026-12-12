@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two rules, one unseen test · V76</title>
+<style>
+*{box-sizing:border-box}body{max-width:1060px;margin:auto;padding:3% 4%;background:#f8f6ef;color:#172f3a;font:16px/1.5 system-ui,sans-serif}h1,h2{font:normal 27px/1.12 Georgia,serif;margin:10px 0}h1{font-size:clamp(32px,5vw,55px)}small{letter-spacing:.13em;font-weight:bold;color:#136255}main{display:grid;grid-template-columns:1.16fr 1fr;gap:16px;margin:16px 0}section{background:white;border:1px solid #d3ded8;padding:18px;border-radius:16px}button{font:inherit;border:1px solid #98aba9;padding:7px 11px;border-radius:7px;background:white;color:inherit;cursor:pointer}button[aria-pressed=true]{background:#124f51;color:white}button:focus-visible{outline:3px solid #de760a;z-index:1}#grid{display:grid;gap:2px;text-align:center;align-items:center;margin-top:16px}#grid button{padding:0;aspect-ratio:1;border:0;border-radius:3px;font-size:clamp(11px,1.5vw,17px);line-height:1}#grid .one{color:white;background:#147469}#grid .zero{background:#e5eceb}#grid .wrong{background:#ffceb0;color:#932f13;font-weight:bold}#grid button:hover,#grid button.selected{box-shadow:inset 0 0 0 2px #142639}#grid span{font-size:12px}#grid .top{border-top:2px solid #18353f}#grid .right{border-right:2px solid #18353f}.strip{display:flex;gap:5px;flex-wrap:wrap}.note{padding:12px;border-left:4px solid #dc832f;background:#fff3e7}b{color:#0f6256}#detail{background:#edf5f4;border-radius:8px;padding:12px}#score{font-weight:650;margin:10px 0}p{margin:10px 0 15px}footer{font-size:14px}@media(max-width:780px){main{grid-template-columns:1fr}section{padding:13px}body{padding:15px 3%}}
+</style>
+<small>SHAPE OF A PROBLEM &nbsp; / &nbsp; V76</small>
+<h1>Which rule survives the next example?</h1>
+<p>Two rules agree on every point the solver saw. Expand the grid to test their predictions. This is the recorded case <b>integer_fee_2_7_0</b>. A correct answer is 1 when 2y + 1 ≥ 3x + 4, and 0 otherwise.</p>
+<main><section><div class="strip"><button id="train">Original 7 × 7</button><button id="more">Expand to 14 × 14</button></div>
+<div id="grid"></div><div id="score" aria-live="polite"></div>
+<p>Each cell shows the predicted answer. Green means 1, grey means 0, and orange marks an error. The dark boundary encloses the original examples.</p>
+<p>Choose a cell to see the arithmetic.</p></section>
+<section><h2>1 &nbsp; Compare two discoveries</h2>
+<div class="strip"><button id="first">First successful plan</button><button id="simple">Smallest coefficients</button></div>
+<p id="formula"></p><p id="detail" aria-live="polite"></p>
+<button id="example">Try the unseen point (4, 8)</button>
+<h2>2 &nbsp; How did the first plan arise?</h2>
+<p>The engine tried to order points using x + ry. Two groups it could not finish in one ordinary question stayed in the wrong order for every r ≤ −1. It skipped those slopes together.</p>
+<p>Just past −1 the engine tried r = −6/7. It found a working cutoff and a final test on x. This plan is certified on the original grid.</p>
+<p class="note">A second search favoured small integer coefficients and one comparison. It recovered a rule equivalent to the fee condition by rearrangement. That identity proves its validity beyond this grid.</p>
+</section></main>
+<footer>Both plans received the original labels. Only the external check uses the fee formula. This demonstration is an illustrative case selected after the experiment.</footer>
+<script>
+const el=id=>document.getElementById(id);
+let n=7,mode=0,X=3,Y=6;
+function rule(x,y,m){return +(m?3*x-2*y<=-3:7*x-6*y<=-11&&x<=3)}
+function truth(x,y){return +(2*y+1>=3*x+4)}
+function show(){
+ for(let [i,b] of [['train',n===7],['more',n===14],['first',!mode],['simple',mode]])el(i).setAttribute('aria-pressed',String(!!b));
+ let z='',err=0;
+ for(let y=n;y>0;y--){
+ z+='<span>'+y+'</span>';
+ for(let x=1;x<=n;x++){
+ let v=rule(x,y,mode),bad=v!==truth(x,y);err+=+bad;
+ let c=[bad?'wrong':v?'one':'zero',x===X&&y===Y?'selected':'',n>7&&y===7&&x<=7?'top':'',n>7&&x===7&&y<=7?'right':''].join(' ');
+ z+='<button class="'+c+'" data-x="'+x+'" data-y="'+y+'" aria-label="x '+x+' y '+y+' prediction '+v+(bad?' incorrect':' correct')+'">'+v+'</button>'
+ }}
+ z+='<span>y/x</span>';for(let i=1;i<=n;i++)z+='<span>'+i+'</span>';
+ el('grid').style.gridTemplateColumns='24px repeat('+n+',1fr)';el('grid').innerHTML=z;
+ el('score').textContent=err+' errors on '+(n===7?'49 original points':'147 additional points')+'.';
+ el('formula').textContent=mode?'Return 1 if 3x − 2y ≤ −3. Otherwise return 0.':'Return 1 if 7x − 6y ≤ −11 and x ≤ 3. Otherwise return 0.';
+ let a=mode?3*X-2*Y:7*X-6*Y;
+ el('detail').textContent='At ('+X+', '+Y+'), '+(mode?'3x − 2y = ':'7x − 6y = ')+a+(mode?'':', and x = '+X)+'. The plan returns '+rule(X,Y,mode)+'. The fee test compares '+(2*Y+1)+' with '+(3*X+4)+' and requires '+truth(X,Y)+'.'
+}
+el('train').onclick=()=>{n=7;X=3;Y=6;show()};el('more').onclick=()=>{n=14;show()};
+el('first').onclick=()=>{mode=0;show()};el('simple').onclick=()=>{mode=1;show()};
+el('example').onclick=()=>{n=14;X=4;Y=8;show()};
+el('grid').onclick=e=>{if(e.target.dataset.x){X=+e.target.dataset.x;Y=+e.target.dataset.y;show()}};show()
+</script></html>

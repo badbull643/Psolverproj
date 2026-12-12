@@ -1,0 +1,325 @@
+case,raw,root,either,free,valid_tests,viable,selected,necessary,separate
+choice_closest_2_5_0,False,False,True,True,0,,-,-,7
+choice_closest_2_5_1,False,False,True,True,0,,-,-,7
+choice_closest_2_5_2,True,True,True,True,10,mod raw,raw,-,5
+choice_closest_2_7_0,False,False,False,True,0,,-,-,5
+choice_closest_2_7_1,False,False,False,True,0,,-,-,5
+choice_closest_2_7_2,True,True,True,True,4,raw,raw,-,5
+choice_closest_2_9_0,False,False,False,True,0,,-,-,5
+choice_closest_2_9_1,False,False,False,True,0,,-,-,5
+choice_closest_2_9_2,False,False,True,True,0,,-,-,5
+choice_closest_3_4_0,False,False,False,False,0,,-,-,11
+choice_closest_3_4_1,False,False,False,False,0,,-,-,11
+choice_closest_3_4_2,True,True,True,True,22,add distance max min mod mul raw rem sub,raw,-,14
+choice_closest_3_5_0,False,False,False,False,0,,-,-,11
+choice_closest_3_5_1,False,False,False,False,0,,-,-,11
+choice_closest_3_5_2,False,False,False,True,0,,-,-,13
+choice_closest_3_6_0,False,False,False,False,0,,-,-,11
+choice_closest_3_6_1,False,False,False,False,0,,-,-,11
+choice_closest_3_6_2,False,False,False,True,0,,-,-,13
+choice_rate_2_5_0,True,True,True,True,7,add mul raw,raw,-,7
+choice_rate_2_5_1,True,True,True,True,11,add max min mul raw sub,raw,-,4
+choice_rate_2_5_2,True,True,True,True,41,add distance max min mod mul raw rem sub,raw,-,1
+choice_rate_2_7_0,False,False,False,False,0,,-,-,8
+choice_rate_2_7_1,True,True,True,True,9,add mul raw,raw,-,5
+choice_rate_2_7_2,True,True,True,True,24,add max min mul raw sub,raw,-,3
+choice_rate_2_9_0,False,False,False,False,0,,-,-,8
+choice_rate_2_9_1,False,False,False,True,0,,-,-,8
+choice_rate_2_9_2,True,True,True,True,22,add max min mul raw sub,raw,-,2
+choice_rate_3_4_0,False,False,False,False,0,,-,-,9
+choice_rate_3_4_1,False,False,False,True,0,,-,-,12
+choice_rate_3_4_2,True,True,True,True,9,raw sub,raw,-,15
+choice_rate_3_5_0,False,False,False,False,0,,-,-,9
+choice_rate_3_5_1,False,False,False,False,0,,-,-,9
+choice_rate_3_5_2,False,False,False,True,0,,-,-,12
+choice_rate_3_6_0,False,False,False,False,0,,-,-,9
+choice_rate_3_6_1,False,False,False,False,0,,-,-,9
+choice_rate_3_6_2,False,False,False,False,0,,-,-,12
+choice_remainder_2_5_0,False,False,False,False,0,,-,-,4
+choice_remainder_2_5_1,True,True,True,True,69,add distance max min mod mul raw rem sub,-,-,0
+choice_remainder_2_5_2,True,True,True,True,69,add distance max min mod mul raw rem sub,-,-,0
+choice_remainder_2_7_0,False,False,False,False,0,,-,-,4
+choice_remainder_2_7_1,True,True,True,True,102,add distance max min mod mul raw rem sub,-,-,0
+choice_remainder_2_7_2,True,True,True,True,102,add distance max min mod mul raw rem sub,-,-,0
+choice_remainder_2_9_0,False,False,False,False,0,,-,-,4
+choice_remainder_2_9_1,True,True,True,True,135,add distance max min mod mul raw rem sub,-,-,0
+choice_remainder_2_9_2,True,True,True,True,135,add distance max min mod mul raw rem sub,-,-,0
+choice_remainder_3_4_0,False,False,False,False,0,,-,-,4
+choice_remainder_3_4_1,True,True,True,True,132,add distance max min mod mul raw rem sub,-,-,0
+choice_remainder_3_4_2,True,True,True,True,132,add distance max min mod mul raw rem sub,-,-,0
+choice_remainder_3_5_0,False,False,False,False,0,,-,-,4
+choice_remainder_3_5_1,True,True,True,True,177,add distance max min mod mul raw rem sub,-,-,0
+choice_remainder_3_5_2,True,True,True,True,177,add distance max min mod mul raw rem sub,-,-,0
+choice_remainder_3_6_0,False,False,False,False,0,,-,-,4
+choice_remainder_3_6_1,True,True,True,True,219,add distance max min mod mul raw rem sub,-,-,0
+choice_remainder_3_6_2,True,True,True,True,219,add distance max min mod mul raw rem sub,-,-,0
+choice_shelves_2_5_0,False,False,False,True,0,,-,-,6
+choice_shelves_2_5_1,False,False,False,True,0,,-,-,7
+choice_shelves_2_5_2,False,False,False,True,0,,-,-,7
+choice_shelves_2_7_0,False,False,False,True,0,,-,-,5
+choice_shelves_2_7_1,False,False,False,True,0,,-,-,5
+choice_shelves_2_7_2,False,False,False,True,0,,-,-,7
+choice_shelves_2_9_0,False,False,False,True,0,,-,-,5
+choice_shelves_2_9_1,False,False,False,True,0,,-,-,5
+choice_shelves_2_9_2,False,False,False,True,0,,-,-,5
+choice_shelves_3_4_0,False,False,False,False,0,,-,-,4
+choice_shelves_3_4_1,False,False,False,False,0,,-,-,5
+choice_shelves_3_4_2,False,False,False,True,0,,-,-,7
+choice_shelves_3_5_0,False,False,False,False,0,,-,-,4
+choice_shelves_3_5_1,False,False,False,False,0,,-,-,5
+choice_shelves_3_5_2,False,False,False,False,0,,-,-,6
+choice_shelves_3_6_0,False,False,False,False,0,,-,-,4
+choice_shelves_3_6_1,False,False,False,False,0,,-,-,4
+choice_shelves_3_6_2,False,False,False,False,0,,-,-,5
+choice_trade_2_5_0,False,False,False,False,0,,-,-,8
+choice_trade_2_5_1,False,True,True,True,4,mod rem sub,sub,-,7
+choice_trade_2_5_2,True,True,True,True,69,add distance max min mod mul raw rem sub,-,-,0
+choice_trade_2_7_0,False,False,False,False,0,,-,-,7
+choice_trade_2_7_1,False,True,True,True,1,sub,sub,sub,6
+choice_trade_2_7_2,False,True,True,True,4,mul rem sub,sub,-,6
+choice_trade_2_9_0,False,False,False,False,0,,-,-,7
+choice_trade_2_9_1,False,False,False,False,0,,-,-,7
+choice_trade_2_9_2,False,True,True,True,2,sub,sub,sub,6
+choice_trade_3_4_0,False,False,False,False,0,,-,-,10
+choice_trade_3_4_1,False,False,False,False,0,,-,-,15
+choice_trade_3_4_2,True,True,True,True,43,add distance max min mod mul raw rem sub,raw,-,6
+choice_trade_3_5_0,False,False,False,False,0,,-,-,10
+choice_trade_3_5_1,False,False,False,False,0,,-,-,10
+choice_trade_3_5_2,True,True,True,True,43,add distance max min mod mul raw rem sub,raw,-,6
+choice_trade_3_6_0,False,False,False,False,0,,-,-,8
+choice_trade_3_6_1,False,False,False,False,0,,-,-,10
+choice_trade_3_6_2,False,False,False,True,0,,-,-,18
+choice_travel_2_5_0,False,False,False,True,0,,-,-,9
+choice_travel_2_5_1,True,True,True,True,8,distance min raw sub,raw,-,6
+choice_travel_2_5_2,True,True,True,True,29,add distance min mul raw rem sub,raw,-,4
+choice_travel_2_7_0,False,False,False,False,0,,-,-,5
+choice_travel_2_7_1,True,True,True,True,8,distance min raw sub,raw,-,4
+choice_travel_2_7_2,True,True,True,True,16,distance min mul raw sub,raw,-,3
+choice_travel_2_9_0,False,False,False,False,0,,-,-,5
+choice_travel_2_9_1,False,False,False,True,0,,-,-,9
+choice_travel_2_9_2,True,True,True,True,14,distance min raw sub,raw,-,4
+choice_travel_3_4_0,False,False,False,False,0,,-,-,9
+choice_travel_3_4_1,False,False,False,True,0,,-,-,17
+choice_travel_3_4_2,True,True,True,True,32,add distance min mul raw rem sub,raw,-,9
+choice_travel_3_5_0,False,False,False,False,0,,-,-,5
+choice_travel_3_5_1,False,False,False,False,0,,-,-,11
+choice_travel_3_5_2,False,False,True,True,0,,-,-,17
+choice_travel_3_6_0,False,False,False,False,0,,-,-,5
+choice_travel_3_6_1,False,False,False,False,0,,-,-,10
+choice_travel_3_6_2,False,False,False,True,0,,-,-,17
+design_axis_2_5_0,True,True,True,True,69,add distance max min mod mul raw rem sub,-,-,0
+design_axis_2_5_1,True,True,True,True,69,add distance max min mod mul raw rem sub,-,-,0
+design_axis_2_5_2,True,True,True,True,69,add distance max min mod mul raw rem sub,-,-,0
+design_axis_2_7_0,True,True,True,True,102,add distance max min mod mul raw rem sub,-,-,0
+design_axis_2_7_1,True,True,True,True,102,add distance max min mod mul raw rem sub,-,-,0
+design_axis_2_7_2,True,True,True,True,102,add distance max min mod mul raw rem sub,-,-,0
+design_axis_2_9_0,True,True,True,True,135,add distance max min mod mul raw rem sub,-,-,0
+design_axis_2_9_1,True,True,True,True,135,add distance max min mod mul raw rem sub,-,-,0
+design_axis_2_9_2,True,True,True,True,135,add distance max min mod mul raw rem sub,-,-,0
+design_axis_3_4_0,True,True,True,True,132,add distance max min mod mul raw rem sub,-,-,0
+design_axis_3_4_1,True,True,True,True,132,add distance max min mod mul raw rem sub,-,-,0
+design_axis_3_4_2,True,True,True,True,132,add distance max min mod mul raw rem sub,-,-,0
+design_axis_3_5_0,True,True,True,True,177,add distance max min mod mul raw rem sub,-,-,0
+design_axis_3_5_1,True,True,True,True,177,add distance max min mod mul raw rem sub,-,-,0
+design_axis_3_5_2,True,True,True,True,177,add distance max min mod mul raw rem sub,-,-,0
+design_axis_3_6_0,True,True,True,True,219,add distance max min mod mul raw rem sub,-,-,0
+design_axis_3_6_1,True,True,True,True,219,add distance max min mod mul raw rem sub,-,-,0
+design_axis_3_6_2,True,True,True,True,219,add distance max min mod mul raw rem sub,-,-,0
+design_hinge_2_5_0,False,True,True,True,1,add,add,add,8
+design_hinge_2_5_1,False,True,True,True,2,add mul,add,-,5
+design_hinge_2_5_2,False,True,True,True,2,add mul,add,-,5
+design_hinge_2_7_0,False,True,True,True,1,add,add,add,6
+design_hinge_2_7_1,False,True,True,True,1,add,add,add,5
+design_hinge_2_7_2,False,True,True,True,2,add mul,add,-,4
+design_hinge_2_9_0,False,True,True,True,1,add,add,add,6
+design_hinge_2_9_1,False,True,True,True,1,add,add,add,5
+design_hinge_2_9_2,False,True,True,True,1,add,add,add,5
+design_hinge_3_4_0,False,True,True,True,1,add,add,add,8
+design_hinge_3_4_1,False,True,True,True,2,add mul,add,-,8
+design_hinge_3_4_2,False,True,True,True,2,add mul,add,-,10
+design_hinge_3_5_0,False,True,True,True,1,add,add,add,8
+design_hinge_3_5_1,False,True,True,True,2,add mul,add,-,8
+design_hinge_3_5_2,False,True,True,True,2,add mul,add,-,10
+design_hinge_3_6_0,False,True,True,True,1,add,add,add,8
+design_hinge_3_6_1,False,True,True,True,1,add,add,add,9
+design_hinge_3_6_2,False,True,True,True,2,add mul,add,-,8
+design_noise_2_5_0,False,False,False,False,0,,-,-,5
+design_noise_2_5_1,False,False,False,False,0,,-,-,4
+design_noise_2_5_2,False,False,False,False,0,,-,-,5
+design_noise_2_7_0,False,False,False,False,0,,-,-,4
+design_noise_2_7_1,False,False,False,False,0,,-,-,5
+design_noise_2_7_2,False,False,False,False,0,,-,-,4
+design_noise_2_9_0,False,False,False,False,0,,-,-,3
+design_noise_2_9_1,False,False,False,False,0,,-,-,3
+design_noise_2_9_2,False,False,False,False,0,,-,-,3
+design_noise_3_4_0,False,False,False,False,0,,-,-,8
+design_noise_3_4_1,False,False,False,False,0,,-,-,6
+design_noise_3_4_2,False,False,False,False,0,,-,-,4
+design_noise_3_5_0,False,False,False,False,0,,-,-,6
+design_noise_3_5_1,False,False,False,False,0,,-,-,6
+design_noise_3_5_2,False,False,False,False,0,,-,-,0
+design_noise_3_6_0,False,False,False,False,0,,-,-,2
+design_noise_3_6_1,False,False,False,False,0,,-,-,2
+design_noise_3_6_2,False,False,False,False,0,,-,-,0
+design_shuffled_2_5_0,True,True,True,True,1,raw,raw,-,6
+design_shuffled_2_5_1,True,True,True,True,1,raw,raw,-,6
+design_shuffled_2_5_2,True,True,True,True,1,raw,raw,-,6
+design_shuffled_2_7_0,True,True,True,True,1,raw,raw,-,4
+design_shuffled_2_7_1,True,True,True,True,1,raw,raw,-,5
+design_shuffled_2_7_2,True,True,True,True,1,raw,raw,-,4
+design_shuffled_2_9_0,True,True,True,True,1,raw,raw,-,4
+design_shuffled_2_9_1,True,True,True,True,1,raw,raw,-,4
+design_shuffled_2_9_2,True,True,True,True,1,raw,raw,-,4
+design_shuffled_3_4_0,False,False,True,True,0,,-,-,9
+design_shuffled_3_4_1,False,False,True,True,0,,-,-,9
+design_shuffled_3_4_2,False,False,True,True,0,,-,-,9
+design_shuffled_3_5_0,False,False,True,True,0,,-,-,9
+design_shuffled_3_5_1,False,False,True,True,0,,-,-,9
+design_shuffled_3_5_2,False,False,True,True,0,,-,-,9
+design_shuffled_3_6_0,False,False,True,True,0,,-,-,9
+design_shuffled_3_6_1,False,False,True,True,0,,-,-,9
+design_shuffled_3_6_2,False,False,True,True,0,,-,-,9
+design_split_2_5_0,False,True,True,True,1,mul,mul,mul,6
+design_split_2_5_1,False,True,True,True,1,mul,mul,mul,6
+design_split_2_5_2,True,True,True,True,3,min mul raw,raw,-,3
+design_split_2_7_0,False,True,True,True,1,mul,mul,mul,4
+design_split_2_7_1,False,True,True,True,1,mul,mul,mul,5
+design_split_2_7_2,False,True,True,True,1,mul,mul,mul,5
+design_split_2_9_0,False,True,True,True,1,mul,mul,mul,4
+design_split_2_9_1,False,True,True,True,1,mul,mul,mul,5
+design_split_2_9_2,False,True,True,True,1,mul,mul,mul,4
+design_split_3_4_0,False,True,True,True,1,mul,mul,mul,10
+design_split_3_4_1,True,True,True,True,4,min mul raw,raw,-,14
+design_split_3_4_2,True,True,True,True,5,add min mod mul raw,raw,-,6
+design_split_3_5_0,False,True,True,True,1,mul,mul,mul,9
+design_split_3_5_1,False,True,True,True,1,mul,mul,mul,12
+design_split_3_5_2,True,True,True,True,3,min mul raw,raw,-,6
+design_split_3_6_0,False,True,True,True,1,mul,mul,mul,8
+design_split_3_6_1,False,True,True,True,1,mul,mul,mul,9
+design_split_3_6_2,False,True,True,True,1,mul,mul,mul,12
+design_wrap_2_5_0,False,True,True,True,1,mod,mod,mod,5
+design_wrap_2_5_1,False,True,True,True,2,mod,mod,mod,8
+design_wrap_2_5_2,False,True,True,True,1,mod,mod,mod,5
+design_wrap_2_7_0,False,True,True,True,1,mod,mod,mod,5
+design_wrap_2_7_1,False,True,True,True,1,mod,mod,mod,4
+design_wrap_2_7_2,False,True,True,True,1,mod,mod,mod,8
+design_wrap_2_9_0,False,True,True,True,1,mod,mod,mod,5
+design_wrap_2_9_1,False,True,True,True,1,mod,mod,mod,4
+design_wrap_2_9_2,False,True,True,True,1,mod,mod,mod,4
+design_wrap_3_4_0,False,True,True,True,1,mod,mod,mod,9
+design_wrap_3_4_1,False,True,True,True,2,mod,mod,mod,11
+design_wrap_3_4_2,True,True,True,True,2,mod raw,raw,-,7
+design_wrap_3_5_0,False,True,True,True,1,mod,mod,mod,8
+design_wrap_3_5_1,False,True,True,True,2,mod,mod,mod,11
+design_wrap_3_5_2,False,True,True,True,1,mod,mod,mod,8
+design_wrap_3_6_0,False,True,True,True,1,mod,mod,mod,8
+design_wrap_3_6_1,False,True,True,True,1,mod,mod,mod,8
+design_wrap_3_6_2,False,True,True,True,1,mod,mod,mod,11
+integer_band_2_5_0,False,True,True,True,1,distance,distance,distance,5
+integer_band_2_5_1,False,True,True,True,1,distance,distance,distance,7
+integer_band_2_5_2,False,True,True,True,1,distance,distance,distance,7
+integer_band_2_7_0,False,True,True,True,1,distance,distance,distance,5
+integer_band_2_7_1,False,True,True,True,1,distance,distance,distance,5
+integer_band_2_7_2,False,True,True,True,1,distance,distance,distance,5
+integer_band_2_9_0,False,True,True,True,1,distance,distance,distance,5
+integer_band_2_9_1,False,True,True,True,1,distance,distance,distance,5
+integer_band_2_9_2,False,True,True,True,1,distance,distance,distance,5
+integer_band_3_4_0,False,True,True,True,1,distance,distance,distance,15
+integer_band_3_4_1,False,True,True,True,1,distance,distance,distance,15
+integer_band_3_4_2,True,True,True,True,132,add distance max min mod mul raw rem sub,-,-,0
+integer_band_3_5_0,False,True,True,True,1,distance,distance,distance,11
+integer_band_3_5_1,False,True,True,True,1,distance,distance,distance,13
+integer_band_3_5_2,False,True,True,True,1,distance,distance,distance,13
+integer_band_3_6_0,False,True,True,True,1,distance,distance,distance,11
+integer_band_3_6_1,False,True,True,True,1,distance,distance,distance,13
+integer_band_3_6_2,False,True,True,True,1,distance,distance,distance,13
+integer_capacity_2_5_0,False,True,True,True,1,add,add,add,8
+integer_capacity_2_5_1,False,True,True,True,2,add mul,add,-,9
+integer_capacity_2_5_2,False,True,True,True,2,add mul,add,-,9
+integer_capacity_2_7_0,False,True,True,True,1,add,add,add,6
+integer_capacity_2_7_1,False,True,True,True,1,add,add,add,6
+integer_capacity_2_7_2,False,True,True,True,2,add mul,add,-,7
+integer_capacity_2_9_0,False,True,True,True,1,add,add,add,6
+integer_capacity_2_9_1,False,True,True,True,1,add,add,add,6
+integer_capacity_2_9_2,False,True,True,True,1,add,add,add,6
+integer_capacity_3_4_0,False,False,False,False,0,,-,-,9
+integer_capacity_3_4_1,False,False,False,False,0,,-,-,9
+integer_capacity_3_4_2,False,False,False,False,0,,-,-,9
+integer_capacity_3_5_0,False,False,False,False,0,,-,-,9
+integer_capacity_3_5_1,False,False,False,False,0,,-,-,9
+integer_capacity_3_5_2,False,False,False,False,0,,-,-,9
+integer_capacity_3_6_0,False,False,False,False,0,,-,-,9
+integer_capacity_3_6_1,False,False,False,False,0,,-,-,9
+integer_capacity_3_6_2,False,False,False,False,0,,-,-,9
+integer_compare_2_5_0,False,True,True,True,1,sub,sub,sub,10
+integer_compare_2_5_1,False,True,True,True,1,sub,sub,sub,10
+integer_compare_2_5_2,False,True,True,True,1,sub,sub,sub,10
+integer_compare_2_7_0,False,True,True,True,1,sub,sub,sub,8
+integer_compare_2_7_1,False,True,True,True,1,sub,sub,sub,8
+integer_compare_2_7_2,False,True,True,True,1,sub,sub,sub,8
+integer_compare_2_9_0,False,True,True,True,1,sub,sub,sub,8
+integer_compare_2_9_1,False,True,True,True,1,sub,sub,sub,8
+integer_compare_2_9_2,False,True,True,True,1,sub,sub,sub,8
+integer_compare_3_4_0,False,True,True,True,1,sub,sub,sub,18
+integer_compare_3_4_1,False,True,True,True,1,sub,sub,sub,18
+integer_compare_3_4_2,False,True,True,True,2,distance sub,sub,-,17
+integer_compare_3_5_0,False,True,True,True,1,sub,sub,sub,16
+integer_compare_3_5_1,False,True,True,True,1,sub,sub,sub,16
+integer_compare_3_5_2,False,True,True,True,1,sub,sub,sub,16
+integer_compare_3_6_0,False,True,True,True,1,sub,sub,sub,16
+integer_compare_3_6_1,False,True,True,True,1,sub,sub,sub,16
+integer_compare_3_6_2,False,True,True,True,1,sub,sub,sub,16
+integer_divide_2_5_0,False,True,True,True,1,rem,rem,rem,6
+integer_divide_2_5_1,False,False,False,False,0,,-,-,7
+integer_divide_2_5_2,False,False,False,False,0,,-,-,5
+integer_divide_2_7_0,False,True,True,True,1,rem,rem,rem,6
+integer_divide_2_7_1,False,False,False,False,0,,-,-,6
+integer_divide_2_7_2,False,False,False,False,0,,-,-,5
+integer_divide_2_9_0,False,True,True,True,1,rem,rem,rem,6
+integer_divide_2_9_1,False,False,False,False,0,,-,-,6
+integer_divide_2_9_2,False,False,False,False,0,,-,-,5
+integer_divide_3_4_0,False,True,True,True,1,rem,rem,rem,9
+integer_divide_3_4_1,False,False,False,False,0,,-,-,10
+integer_divide_3_4_2,False,False,False,False,0,,-,-,6
+integer_divide_3_5_0,False,True,True,True,1,rem,rem,rem,9
+integer_divide_3_5_1,False,False,False,False,0,,-,-,10
+integer_divide_3_5_2,False,False,False,False,0,,-,-,5
+integer_divide_3_6_0,False,True,True,True,1,rem,rem,rem,9
+integer_divide_3_6_1,False,False,False,False,0,,-,-,10
+integer_divide_3_6_2,False,False,False,False,0,,-,-,5
+integer_fee_2_5_0,False,True,True,True,2,distance sub,sub,-,9
+integer_fee_2_5_1,False,True,True,True,1,sub,sub,sub,10
+integer_fee_2_5_2,False,True,True,True,2,rem sub,sub,-,9
+integer_fee_2_7_0,False,False,False,False,0,,-,-,9
+integer_fee_2_7_1,False,True,True,True,1,sub,sub,sub,8
+integer_fee_2_7_2,False,False,False,False,0,,-,-,8
+integer_fee_2_9_0,False,False,False,False,0,,-,-,9
+integer_fee_2_9_1,False,True,True,True,1,sub,sub,sub,8
+integer_fee_2_9_2,False,False,False,False,0,,-,-,8
+integer_fee_3_4_0,False,False,False,False,0,,-,-,12
+integer_fee_3_4_1,False,False,False,True,0,,-,-,10
+integer_fee_3_4_2,False,False,False,False,0,,-,-,9
+integer_fee_3_5_0,False,False,False,False,0,,-,-,11
+integer_fee_3_5_1,False,False,False,False,0,,-,-,10
+integer_fee_3_5_2,False,False,False,False,0,,-,-,9
+integer_fee_3_6_0,False,False,False,False,0,,-,-,11
+integer_fee_3_6_1,False,False,False,False,0,,-,-,10
+integer_fee_3_6_2,False,False,False,False,0,,-,-,9
+integer_rectangle_2_5_0,False,True,True,True,1,mul,mul,mul,10
+integer_rectangle_2_5_1,False,True,True,True,1,mul,mul,mul,8
+integer_rectangle_2_5_2,False,True,True,True,1,mul,mul,mul,8
+integer_rectangle_2_7_0,False,True,True,True,1,mul,mul,mul,8
+integer_rectangle_2_7_1,False,True,True,True,1,mul,mul,mul,6
+integer_rectangle_2_7_2,False,True,True,True,1,mul,mul,mul,6
+integer_rectangle_2_9_0,False,True,True,True,1,mul,mul,mul,8
+integer_rectangle_2_9_1,False,True,True,True,1,mul,mul,mul,6
+integer_rectangle_2_9_2,False,True,True,True,1,mul,mul,mul,6
+integer_rectangle_3_4_0,False,True,True,True,2,add mul,add,-,15
+integer_rectangle_3_4_1,False,True,True,True,1,mul,mul,mul,16
+integer_rectangle_3_4_2,False,True,True,True,1,mul,mul,mul,16
+integer_rectangle_3_5_0,False,True,True,True,1,mul,mul,mul,16
+integer_rectangle_3_5_1,False,True,True,True,1,mul,mul,mul,14
+integer_rectangle_3_5_2,False,True,True,True,1,mul,mul,mul,14
+integer_rectangle_3_6_0,False,True,True,True,2,add mul,add,-,13
+integer_rectangle_3_6_1,False,True,True,True,1,mul,mul,mul,14
+integer_rectangle_3_6_2,False,True,True,True,1,mul,mul,mul,14
