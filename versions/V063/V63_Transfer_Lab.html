@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One move beyond the question · V63</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f4ee;color:#143637;margin:0;font:16px/1.52 system-ui,sans-serif}main{max-width:998px;margin:auto;padding:26px 20px}
+h1,h2,p{margin:0 0 13px}h1{font:clamp(32px,5vw,52px)/1.12 Georgia,serif;letter-spacing:-1.3px}h2{font-size:20px}small,.label{font:650 12px system-ui;color:#456964;letter-spacing:1.2px;text-transform:uppercase}
+nav{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0}button,select{font:600 15px system-ui;padding:10px 13px;border-radius:9px;background:white;color:#19514e;border:1px solid #9ab6aa;cursor:pointer}button[aria-pressed=true]{color:white;background:#125e58}article{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;margin-top:18px}
+section{padding:20px;border:1px solid #dbe0d9;border-radius:16px;background:white;min-width:0}
+svg{display:block;height:auto;width:100%;max-height:410px;margin:auto}text{font:600 14px system-ui;fill:#153531;paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}
+label{display:block;margin:12px 0;font-weight:600}input{width:100%;accent-color:#127567;margin:10px 0}output{float:right}#msg{border-left:4px solid #ce7340;background:#fff3df;padding:15px;margin-top:16px}.line{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #e5ebe6;font-variant-numeric:tabular-nums}
+.muted,footer{font-size:14px;color:#4e6864}footer{margin-top:18px}#eq{font:24px/1.36 Georgia,serif;padding-bottom:12px;color:#156056}#grid{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;margin:12px 0}
+#grid button{padding:0;border:none;border-radius:5px;background:#eff2ec;aspect-ratio:1;font:600 14px system-ui}
+#grid .match{background:#bce8de}#grid .choice{color:white;background:#125e58}#grid .other{background:#fed5b1;color:#793603}button:focus-visible{outline:3px solid #c87032}
+@media(max-width:710px){article{grid-template-columns:1fr}main,section{padding:15px}nav button{padding:8px;font-size:14px}}
+</style>
+<main>
+<p class="label">The Shape of a Problem &nbsp; / &nbsp; V63</p>
+<h1>One move beyond the question</h1>
+<nav><button id="m0">1 · Find the centre</button><button id="m1">2 · Use an excluded point</button><button id="m2">3 · Count coincidences</button></nav>
+<p id="intro"></p>
+<article><section>
+<div id="draw"><svg viewBox="0 0 430 390" id="pic" role="img" aria-label="Geometric construction"></svg></div>
+<div id="grid"></div><p class="muted" id="legend"></p>
+</section><section>
+<div id="p0"><h2>Move away from the orthocentre</h2>
+<label>Horizontal shift <output id="dx"></output><input id="x" type="range" min="-35" max="35" value="0"></label>
+<label>Vertical shift <output id="dy"></output><input id="y" type="range" min="-35" max="35" value="0"></label>
+<button id="centre">Return to H</button></div>
+<div id="p1"><h2>Choose a rational point</h2>
+<label>Parameter t <output id="dt"></output><input id="t" type="range" min="2" max="12" value="2"></label></div>
+<div id="p2"><h2>Choose a residue map</h2>
+<select aria-label="Prime and root" id="prime"><option value="5">p = 5, r = 2</option><option value="13">p = 13, r = 5</option><option value="17">p = 17, r = 4</option></select><p class="muted">Pick a first cell, then any different cell. Compare their answers.</p></div>
+<div id="stats" aria-live="polite"></div><div id="msg"></div>
+</section></article>
+<footer>The first two scenes illustrate the frozen proofs. The grid explores a later argument inspired by problem 3. These diagrams are demonstrations. The written proofs supply the general conclusions.</footer></main>
+<script>
+const $=id=>document.getElementById(id),colour=['#127566','#d67b36','#64569c'],row=(k,v)=>'<div class="line"><span>'+k+'</span><strong>'+v+'</strong></div>',fmt=x=>x.toFixed(4);
+const circle=(a,r,c,fill='none',d='')=>'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="'+r+'" fill="'+fill+'" stroke="'+c+'" stroke-width="1.7" stroke-dasharray="'+d+'"/>';
+const line=(a,b,c,w=2)=>'<line x1="'+a[0]+'" x2="'+b[0]+'" y1="'+a[1]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+const label=(v,t,x=6,y=-7)=>'<text x="'+(v[0]+x)+'" y="'+(v[1]+y)+'">'+t+'</text>';
+const add=(a,b)=>a.map((v,j)=>v+b[j]),mul=(a,v)=>a.map(x=>x*v),sub=(a,b)=>add(a,mul(b,-1)),norm=a=>Math.hypot(...a);
+let mode=0,first=0,second=7;
+function geometry(){
+ const O=[215,195],sc=114,u=+$('x').value/100,v=+$('y').value/100,H=[.16,-.12],P=add(H,[u,v]),xy=a=>add(O,mul(a,sc)),A=[[0,-1],[-.8,.6],[.96,.28]];
+ $('dx').textContent=u.toFixed(2);$('dy').textContent=v.toFixed(2);
+ let pic=circle(O,sc,'#cad3cc','none','5 4'),radii=[],edges='';
+ A.forEach((a,i)=>{let b=A[(i+1)%3],c=A[(i+2)%3],m=mul(add(b,c),.5),d=sub(b,c),r=norm(sub(P,m)),e=mul(d,r/norm(d)),R=Math.hypot(norm(m),r);
+ radii.push(R*R);pic+=circle(O,sc*R,colour[i]);edges+=line(xy(b),xy(c),'#7c8d85',1.4)+line(xy(m),xy(P),colour[i],1)+circle(xy(m),3,colour[i],'white');
+ for(const p of [add(m,e),sub(m,e)])edges+=line(xy(m),xy(p),colour[i],2.5)+circle(xy(p),4,colour[i],colour[i]);
+ edges+=label(xy(a),'ABC'[i],i===1?-16:8,i===0?-8:14);
+ });
+ let same=u===0&&v===0;
+ $('pic').innerHTML=pic+edges+circle(O,3,'#182a28','#182a28')+label(O,'O',-13,14)+circle(xy(H),4,'#182a28','white')+label(xy(H),'H')+(same?'':circle(xy(P),4,'#be5828','#be5828')+label(xy(P),'P'));
+ $('stats').innerHTML=radii.map((r,i)=>row('Squared radius · '+['BC','CA','AB'][i],fmt(r))).join('');
+ $('msg').textContent=same?'All six endpoints lie on one circle. Squaring the radius removes the choice between the two endpoints.':'Moving the point separates at least two of the radii. Equality forces the displacement to be perpendicular to two independent directions.';
+}
+function frac(a,b){const g=(x,y)=>y?g(y,x%y):x,k=g(Math.abs(a),b);return (a/k)+(b===k?'':'/'+(b/k))}
+function algebra(){
+ const t=+$('t').value,D=t*t-t+1,m=[D-1,t,1-t],O=[215,188],R=143,loc=v=>add(O,[R*(v[0]-.5*v[1]-.5*v[2]),R*Math.sqrt(3)/2*(v[2]-v[1])]);
+ $('dt').textContent=t;
+ const V=[[1,0,0],[0,1,0],[0,0,1]].map(loc),q=loc(m.map(j=>j/D));
+ let pic=circle(O,R,'#0e7868')+line(V[0],q,'#d37d43',3);
+ V.forEach((a,i)=>pic+=circle(a,5,'#a95329','white')+label(a,['(1,0,0)','(0,1,0)','(0,0,1)'][i],i===0?-8:-38,i===2?24:-12));
+ $('pic').innerHTML=pic+circle(q,5,'#105d57','#105d57')+label(q,'Q',-17,19);
+ $('stats').innerHTML=row('D',D)+row('Point Q',m.map(a=>frac(a,D)).join(', '))+row('x',-t*(t-1))+row('y',frac(-t,(t-1)**2))+row('z',frac(t-1,t*t));
+ $('msg').textContent='The open point (1,0,0) cannot itself give a valid triple. Using it as an anchor makes the second intersection rational. Every displayed triple has product one and attains equality.';
+}
+function grid(){
+ const p=+$('prime').value,r={5:2,13:5,17:4}[p],xy=i=>[i%9,Math.floor(i/9)],f=i=>(xy(i)[0]+r*xy(i)[1])%p;
+ const d=sub(xy(first),xy(second)),s=d[0]**2+d[1]**2,match=f(first)===f(second);
+ let h='',count=0;
+ for(let i=0;i<81;i++){let ok=f(i)===f(first);count+=Number(ok);
+ h+='<button onclick="selectCell('+i+')" aria-label="Cell '+xy(i).join(',')+' answer '+f(i)+'" class="'+(i===first?'choice':i===second?'other':ok?'match':'')+'">'+f(i)+'</button>'}
+ $('grid').innerHTML=h;
+ $('stats').innerHTML=row('Cell A · answer','('+xy(first)+') · '+f(first))+row('Cell B · answer','('+xy(second)+') · '+f(second))+row('Same answer as A',count+' cells')+row('Squared distance',s)+row('Remainder modulo '+p,s%p);
+ $('msg').textContent=match?'The answers coincide. Since r² ≡ −1, the prime divides the squared distance.':'Different answers impose no condition for this root. Try a light green cell to get an agreement.';
+}
+let chooseFirst=true;
+function selectCell(i){if(chooseFirst){first=i;if(first===second)second=(i+1)%81;chooseFirst=false}else if(i!==first){second=i;chooseFirst=true}grid()}
+function show(m){
+ mode=m;for(let i=0;i<3;i++){$('m'+i).setAttribute('aria-pressed',i===m);$('p'+i).hidden=i!==m}
+ $('draw').hidden=m===2;$('grid').style.display=m===2?'grid':'none';
+ $('intro').textContent=['Each pair of endpoints is symmetric about a side midpoint. Their common centre can only be O. See what happens when the distance from a midpoint is measured to a movable point P instead of H.','The equality condition describes a circle in the plane a + b + c = 1. The three open points are excluded. A line through one of them produces a new valid point.','On a grid, give (u,v) the answer u + rv modulo p, with r² ≡ −1. Group the cells by their answers to count coincidences.'][m];
+ $('legend').textContent=['The dashed circle passes through A, B and C. The coloured dots are the six endpoints. Lengths use circumradius one.','The plane of the equality circle is shown face-on. The orange segment joins the excluded anchor to Q.','The grid starts at (0,0) in the upper left. A is dark green, B is orange. Light green cells agree with A.'][m];
+ [geometry,algebra,grid][m]();
+}
+for(let i=0;i<3;i++)$('m'+i).onclick=()=>show(i);
+$('x').oninput=$('y').oninput=geometry;$('centre').onclick=()=>{$('x').value=$('y').value=0;geometry()};$('t').oninput=algebra;$('prime').onchange=grid;second=12;show(0);
+</script></html>
