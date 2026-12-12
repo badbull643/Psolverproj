@@ -1,0 +1,42 @@
+mixture arm calls local verify hits slots p1 p100 p10000 cost_ms + verify_ms
+literal 137974 733848 13367672 0 275932 14239494 27898920 1393841520 599.47 744.75
+span 804 13249811 1243216 0 1580 14493831 14573427 22533027 975.8 62.46
+krylov 804 955022 1243216 0 1832 2199042 2278638 10238238 72.97 62.56
+answers 804 649845 1243216 134 2240 1893865 1973461 9933061 52.83 61.89
+matrix 1454 1240152 1617342 0 4320 2858948 3002894 17397494 85.1 87.24
+orbit 804 179040 1243216 330 3220 1423060 1502656 9462256 15.41 61.05
+aggregate prefix wins at 100
+literal [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] {'win': 30}
+span [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] {'win': 30}
+krylov [3, 4, 5, 6, 7, 8, 9, 10, 11, 12] {'win': 30}
+answers [3, 4, 5, 6, 7, 8, 9, 10, 11, 12] {'win': 30}
+matrix [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] {'win': 30}
+walk cold vs extra 262 214 winner orbit [13263982, 6912012, 844270, 724527, 982008, 540858]
+domino cold vs extra 78 30 winner orbit [228349, 144591, 156915, 145055, 249483, 126205]
+divisor cold vs extra 34 0 winner orbit [99207, 78861, 84407, 79676, 150656, 75354]
+ring cold vs extra 143 95 winner orbit [390696, 247337, 297614, 259587, 538207, 194612]
+dense cold vs extra 273 225 winner orbit [13916686, 7190626, 895432, 764616, 1082540, 565627]
+independent arm calls local verify hits slots p1 p100 p10000 cost_ms + verify_ms
+literal 148500 744778 15357811 0 296984 16251089 30952589 1501102589 684.2 857.67
+span 1370 13939848 1691499 0 2712 15632717 15768347 29331347 1018.23 90.02
+krylov 1370 1415989 1691499 0 2934 3108858 3244488 16807488 113.8 88.77
+answers 1370 1401507 1692271 0 3654 3095148 3230778 16793778 111.39 89.32
+matrix 1454 1241616 1732011 0 4320 2975081 3119027 17513627 67.31 117.15
+orbit 1370 820998 1693747 200 5576 2516115 2651745 16214745 63.11 88.71
+aggregate prefix wins at 100
+literal [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] {'win': 30}
+span [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] {'win': 23, 'loss': 7}
+krylov [7, 8, 9, 10, 11, 12] {'win': 25, 'loss': 5}
+answers [7, 8, 9, 10, 11, 12] {'win': 24, 'loss': 6}
+matrix [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] {'win': 27, 'loss': 3}
+walk cold vs extra 288 240 winner orbit [14769020, 7314232, 1089780, 1084835, 1000120, 980952]
+domino cold vs extra 288 240 winner orbit [299611, 247595, 260718, 260904, 230415, 229968]
+divisor cold vs extra 204 170 winner span [149921, 123003, 125535, 124012, 177883, 133035]
+ring cold vs extra 288 240 winner orbit [607910, 474226, 524427, 522547, 545142, 375666]
+dense cold vs extra 288 240 winner orbit [15126127, 7609291, 1244028, 1238480, 1165467, 932124]
+{'source': 'walk', 'target': 'divisor', 'count': 36, 'passed': 2, 'identical': 0, 'calls': 0, 'local': 5684}
+{'source': 'domino', 'target': 'domino', 'count': 30, 'passed': 12, 'identical': 12, 'calls': 132, 'local': 6386}
+{'source': 'domino', 'target': 'divisor', 'count': 36, 'passed': 6, 'identical': 0, 'calls': 0, 'local': 3084}
+{'source': 'divisor', 'target': 'divisor', 'count': 30, 'passed': 18, 'identical': 6, 'calls': 0, 'local': 1990}
+{'source': 'ring', 'target': 'divisor', 'count': 36, 'passed': 36, 'identical': 0, 'calls': 0, 'local': 3604}
+{'source': 'ring', 'target': 'ring', 'count': 30, 'passed': 19, 'identical': 8, 'calls': 326, 'local': 14666}

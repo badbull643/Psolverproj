@@ -1,0 +1,5 @@
+# Post-primary sensitivity · same 30 instances and request sequences
+
+The 1,009 horizon leaves remainder one modulo 12, 14, 16 and 8. Several observed relations therefore reduce the requested jump to an exceptionally short calculation. The reuse-heavy streams are also partially planted. Check two other horizons, 997 (another large odd power) and 1,024 (a power of two). Keep 1,009 as the original result. These are post hoc stress tests on exposed data.
+
+Include an extra conventional general competitor for all three horizons. Acquire the full linear map through basis queries, cache successive squares, and apply the selected squares to each request. This can save the original dense arm's matrix-by-matrix multiplies at the cost of more persistent storage. Use the same elementary counters, warm-up and verifier. Recheck against separate direct iteration. Report total at the 100 price, and sensitivity to omitting checking as a diagnostic only. No switching after seeing an individual instance. This does not reopen the V65 solver.
