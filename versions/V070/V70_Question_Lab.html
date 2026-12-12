@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which inputs must a proof use? · V70</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ed;color:#172f32;font:16px/1.55 system-ui}main{max-width:850px;margin:auto;padding:4vw 20px}h1,h2,p{margin:.4em 0 .65em}h1{font:clamp(32px,5vw,49px)/1.08 Georgia}h2{font-size:20px}.tag,small{font:600 12px/1.6 system-ui;letter-spacing:.08em;text-transform:uppercase;color:#206754}section{border-top:1px solid #c1cdc6;padding:17px 0}button,select{font:inherit;border:1px solid #708e84;border-radius:6px;padding:8px 10px;background:white;color:inherit;max-width:100%}button{background:#135d53;color:white;cursor:pointer}.row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}input{max-width:110px;accent-color:#135d53}b{color:#135d53}#sums,#result{font:23px/1.5 Georgia}#result{padding:15px;background:#e0ede7;border-radius:9px;overflow-wrap:anywhere}#note{font-size:14px}label{display:flex;align-items:center;gap:6px}#cost{font-variant-numeric:tabular-nums}.muted{color:#56645e}
+</style>
+<main>
+<div class="tag">Shape of a Problem &nbsp; / &nbsp; V70 &nbsp; / &nbsp; Live experiment</div>
+<h1>Which inputs must a proof use?</h1>
+<p>The conclusion asks for an integer k with c = ak. Can a few small changes tell us where to look?</p>
+<section><label>Task <select id="mode" onchange="paint()"><option>Divisibility chain</option><option>Repeated input</option></select></label>
+<p id="sums"></p>
+<div class="row"><label>x <input id="x" type="range" min="-5" max="6" value="2" oninput="paint()"><b id="vx"></b></label>
+<label>y <input id="y" type="range" min="-5" max="6" value="3" oninput="paint()"><b id="vy"></b></label></div>
+<p id="sample"></p></section>
+<section><h2>1 &nbsp; Change just one input</h2><p>For the test, fix a = 2. Read the required k at three consecutive values of each input.</p>
+<p id="dx"></p><p id="dy"></p><p id="note"></p></section>
+<section><h2>2 &nbsp; Try the elementary operations</h2>
+<p>Use x, y, +, − and ×. Compare the search with and without the restrictions inferred from those three readings.</p>
+<div class="row"><label>Input limit <select id="cap" onchange="paint()"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></label>
+<button onclick="search()">Search for k</button></div>
+<div aria-live="polite"><p id="result">Run the search to construct a witness.</p><p id="cost"></p></div>
+</section>
+<section class="muted"><small>Why this check works</small><p>Both tasks factor out a. After doing so the witness must be a polynomial in x and y. With at most four input occurrences, every candidate has degree at most four in each variable. Agreement on a 5 × 5 grid proves the polynomial identity by interpolation. Substitution then covers a = 0 as well.</p>
+<p>Teaching version with ordered trees and just two available inputs. The research run also handles additional observations, inverse lookup and symbolic verification. Counts here belong to this smaller search.</p></section>
+</main>
+<script>
+const $=s=>document.getElementById(s), fields=['mode','x','y','cap'];
+function target(m,x,y){const a=2,b=a*x;return (m?(b-a*y)*(x-y):b*y)/a}
+function degree(t){return t[0]-2*t[1]+t[2]!==0?2:t[0]!==t[1]?1:0}
+function paint(){
+ const [m,x,y]=[$('mode').selectedIndex,+$('x').value,+$('y').value];
+ $('vx').textContent=x;$('vy').textContent=y;
+ $('sums').textContent=m?'b = ax,   c = (b − ay)(x − y)':'b = ax,   c = by';
+ $('sample').textContent='With a = 2, we get b = '+2*x+', c = '+2*target(m,x,y)+' and k = '+target(m,x,y)+'.';
+ let D=[];
+ for(let i=0;i<2;i++){let t=[0,1,2].map(h=>target(m,x+(!i?h:0),y+(i?h:0))),d=degree(t);D.push(d);
+ $(i?'dy':'dx').textContent=(i?'y':'x')+' changes → k takes '+t.join(', ')+'. Minimum uses detected = '+d+'.'}
+ $('note').textContent=m?'A nonzero second difference forces two uses. An input used only once can give at most linear change.':'A flat line can hide dependence. Move a slider to zero and see what the test misses.';
+ $('result').textContent='Run the search to construct a witness.';$('cost').textContent='';
+ return [m,D];
+}
+function run(m,limits,cap){
+ const grid=Array.from({length:25},(_,i)=>[i%5-2,Math.floor(i/5)-2]);
+ const targetV=grid.map(([x,y])=>target(m,x,y));
+ // Skeletons represent ordered leaf counts. Only expand complete bags meeting both bounds.
+ let tests=0;
+ function* build(n,k){
+  if(n===1){yield [k?'x':'y',grid.map(v=>v[1-k])];return}
+  for(let size=1;size<n;size++)for(let j=Math.max(0,k-n+size);j<=Math.min(k,size);j++)
+   for(const [a,A] of build(size,j))for(const [b,B] of build(n-size,k-j))
+    for(const op of ['+','−','×'])yield ['('+a+' '+op+' '+b+')',A.map((t,i)=>op==='+'?t+B[i]:op==='−'?t-B[i]:t*B[i])];
+ }
+ for(let n=1;n<=cap;n++)for(let k=0;k<=n;k++){
+  if(k<limits[0]||n-k<limits[1])continue;
+  for(const [e,V] of build(n,k)){tests++;if(V.every((t,i)=>t===targetV[i]))return [e,tests]}
+ }
+ return [null,tests]
+}
+function search(){
+ const [m,D]=paint(),cap=+$('cap').value,[e,n]=run(m,D,cap),[other,k]=run(m,[0,0],cap);
+ $('result').textContent=e?'Verified witness   k = '+e:'No expression fits this input limit.';
+ $('cost').textContent='Complete candidates checked with guidance '+n+'  ·  without guidance '+k+'. Both searches use the same ordering.';
+ return [e,n,other,k]
+}
+paint();
+</script></html>

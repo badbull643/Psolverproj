@@ -1,0 +1,3 @@
+# Post-score algebraic control
+
+Because the supplied straight-line data allow symbolic expansion, rerun the identical bounded inverse search using only exact multidegrees from the expanded polynomials. Compute each coordinate degree of R minus that of L, and use the true degree of each available observation. No target quotient or collision filters. Retain the operation check. Also try the weaker rule that checks all dependency requirements from positive degree differences, capped at one. No change to the original test. Purely syntactic occurrence before cancellation is unsafe and excluded. Report speed, work and failures. No new winner from these data will be treated as validated on unseen families.
