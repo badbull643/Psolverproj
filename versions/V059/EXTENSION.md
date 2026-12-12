@@ -1,0 +1,3 @@
+# Exploratory diagnostics after the V59 comparison
+
+Investigate precisely when a different second question can help, when it cannot, and how the effect compounds beyond two labels. Use threshold rules with deliberately local disturbances, separate fixed tests from policy blocks and give a sparse-access impossibility. Independently verify selected one- and two-step optimisations with explicit enumeration. Check the manual contest proofs computationally where useful. Report census rates with equal individual weights as well as the frozen group-weighted endpoints and isolate two-step effects from tie-breaking. No retuning of locked policies.

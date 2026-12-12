@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find the reversal · V59</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1020px;background:#f8f6f0;color:#153934;padding:26px 22px;font:17px/1.48 system-ui,sans-serif}
+header,nav,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #c9d6cc;padding:12px 0}header,small{font-size:12px;letter-spacing:.11em;color:#386d61;text-transform:uppercase;font-weight:700}
+h1{font:normal clamp(36px,5vw,59px)/1.12 Georgia;margin:24px 0 10px;letter-spacing:-.04em}h2{font-size:21px;margin:3px 0 12px}
+p{margin:8px 0 14px}nav{margin:18px 0}select,button{font:inherit;color:inherit;background:white;border:1px solid #adc4b8;padding:8px 12px;border-radius:9px}button{font-size:15px;font-weight:bold;cursor:pointer}button:disabled{opacity:.48;cursor:auto}button:enabled:hover{background:#ffdfaa}button.primary{background:#ffcb75;border-color:transparent}button:focus-visible,select:focus-visible{outline:3px solid #d97344}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}section{padding:20px;border:1px solid #d1dcd4;border-radius:15px;background:white;min-width:0}.green{background:#113f37;color:#fff}.green small{color:#a1e2cc}.big{font:35px/1.1 Georgia;display:block;margin:6px 0 14px}
+.green button{color:#173a34}.quiet,details,footer{font-size:15px;color:#49685f}#cells{display:grid;gap:4px;margin:12px 0}.cell{padding:7px 0;background:#d9eee5;border-radius:5px;text-align:center;font:600 13px system-ui;color:#185840}.off{color:#879990;background:#edf0ee}.won{background:#ffc875;color:#553211}.dense{padding:3px 0;font-size:11px}
+#trail{max-height:280px;overflow:auto;font-size:15px;padding-left:24px}li{padding:5px}#meaning{min-height:44px;font-size:15px;color:#e5f5ef}#reveal{padding:11px 15px;background:#fff3da;border-radius:10px}details{border-top:1px solid #d1dcd4;padding:13px 0;margin:16px 0}summary{cursor:pointer;font-weight:bold}strong{font-weight:650}#score{font-variant-numeric:tabular-nums}.metric{padding-right:24px}
+@media(max-width:710px){body{padding:14px 12px}.grid{grid-template-columns:1fr}section{padding:14px}.dense{font-size:10px}.metric{padding-right:4px}.big{font-size:30px}#cells{gap:2px}}
+</style>
+<header><span>Shape of a Problem</span><span>V59 · Question lab</span></header>
+<h1>Find the reversal</h1>
+<p>A row of lights should go from off to on and never back. Somewhere there’s one adjacent <b>on → off</b> pair. Can you prove it exists without checking the whole row?</p>
+<nav><label>Possible pairs <select id="size"><option>4</option><option>8</option><option selected>16</option><option>32</option><option>64</option><option>128</option><option>256</option></select></label><button id="random">New hidden pair</button><button id="reset">Same pair again</button></nav>
+<section><div class="row"><h2 id="left"></h2></div><div id="cells"></div>
+<div class="quiet">Each tile represents two neighbouring lights. A single extra light between tiles lets us test which half contains the reversal. Grey tiles have been eliminated.</div></section>
+<div class="grid">
+<section class="green" aria-live="polite"><small id="mode"></small><div class="big" id="question"></div><p id="meaning"></p>
+<div class="row"><button class="primary" id="next">Ask once</button><button id="end">Finish</button><button id="back">Back</button></div></section>
+<section><h2>Questions needed</h2><div class="row" id="score"></div><p class="quiet">The fixed list must be ready for every location. The adaptive search chooses its next question after each answer.</p>
+<div id="reveal"></div></section>
+</div>
+<section><h2>Recorded answers</h2><div id="empty">Ask the first question to begin.</div><ol id="trail"></ol></section>
+<details><summary>Why these counts are exact</summary>
+<p>For each possible location, all preceding lights are off, the chosen pair reads on then off, and every later light is on. The only proof against an unrestricted nondecreasing row is to observe both lights of that one pair. A fixed list must therefore include both lights in all m pairs.</p>
+<p>For m a power of two, binary search on the separators takes log₂ m questions. Two more readings prove the reversal. A tree one level shallower could ask at most 2m − 1 questions across all of its internal nodes. Covering the 2m distinct necessary lights needs at least 2m nodes. The counts concern a proof from observed values, even if the location has already been deduced.</p>
+</details>
+<footer>Offline demonstration · This constructed example compares a fixed list with full adaptation. The separate V59 benchmark allows replanning after each pair.</footer>
+<script>
+const $=id=>document.getElementById(id);
+let m,hidden,steps;
+function answer(i,x){return x===3*i||x>3*i+1}
+function path(n,i){
+ let l=0,r=n,t=[];
+ function put(x,kind){let a=answer(i,x);t.push({x,kind,a,l,r});return a}
+ while(r-l>1){
+  let mid=(l+r)/2;
+  if(put(3*mid-1,'route'))r=mid;else l=mid;
+  t.at(-1).l=l;t.at(-1).r=r
+ }
+ put(3*l,'first');put(3*l+1,'second');return t
+}
+function start(i){m=Number($('size').value);hidden=i;steps=0;render()}
+function render(){
+ let t=path(m,hidden),prev=t[steps-1],next=t[steps],l=prev?prev.l:0,r=prev?prev.r:m;
+ let done=steps===t.length;
+ $('cells').style.gridTemplateColumns='repeat('+Math.min(m,m<=64?8:16)+',minmax(0,1fr))';
+ $('cells').innerHTML=Array.from({length:m},(_,j)=>'<div class="cell '+(m>64?'dense ':'')+(j<l||j>=r?'off':done?'won':'')+'">'+(j+1)+'</div>').join('');
+ $('left').textContent=done?'Pair '+(l+1)+' proved':r-l===1?'One location left · proof pending':(r-l)+' possible locations';
+ $('mode').textContent=done?'Complete':next.kind==='route'?'Locate the pair':'Verify the reversal';
+ $('question').textContent=done?'On → off':next.kind==='route'?'Check the gap after pair '+((next.x+1)/3)+'?':'Read the '+(next.kind==='first'?'left':'right')+' light in pair '+(l+1)+'?';
+ $('meaning').textContent=done?'Two measured values now contradict the proposed rule.':next.kind==='route'?'If this light is on, keep the left half. If it is off, keep the right half.':'Knowing the location tells us where to look. Both readings are still needed to show the contradiction.';
+ $('score').innerHTML='<div class="metric"><small>Adaptive</small><div class="big">'+steps+' / '+t.length+'</div></div><div><small>Fixed list</small><div class="big">'+2*m+'</div></div>';
+ $('reveal').textContent=done?'Proof using lights '+(3*l+1)+' and '+(3*l+2)+'. The earlier value is on and the later one is off.':steps?'Most recent answer · '+(prev.a?'on':'off')+'. '+(r-l)+' location'+(r-l===1?'':'s')+' left.':'All locations are initially possible.';
+ $('next').disabled=$('end').disabled=done;$('back').disabled=steps===0;
+ $('trail').innerHTML=t.slice(0,steps).map(v=>'<li>Light '+(v.x+1)+' · <b>'+(v.a?'on':'off')+'</b> · '+(v.kind==='route'?'keep pairs '+(v.l+1)+' to '+v.r:v.kind==='first'?'first proof value':'second proof value')+'</li>').join('');
+ $('empty').hidden=steps>0
+}
+$('size').onchange=$('random').onclick=()=>start(Math.floor(Math.random()*Number($('size').value)));
+$('reset').onclick=()=>start(hidden);$('next').onclick=()=>{steps++;render()};$('end').onclick=()=>{steps=Math.log2(m)+2;render()};$('back').onclick=()=>{steps--;render()};start(10)
+</script></html>
