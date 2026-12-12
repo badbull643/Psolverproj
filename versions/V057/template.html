@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which operation is missing? · V57</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:960px;background:#f7f5ee;color:#123932;font:17px/1.5 system-ui;padding:28px 20px}
+header,nav,.line{display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap;align-items:center}header,small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#387265}header,details{border-bottom:1px solid #cbd7cc;padding:12px 0}h1{font:normal clamp(36px,5vw,59px)/1.1 Georgia;letter-spacing:-.035em;margin:22px 0 8px}h2{font-size:20px;margin:0 0 12px}p{margin:8px 0 15px}select,button{font:inherit;padding:9px;border:1px solid #aac1b5;background:white;color:inherit;border-radius:9px;max-width:100%}button{cursor:pointer;font-weight:600;font-size:15px}button:disabled{opacity:.5;cursor:default}button.primary{background:#edb45e;color:#123932;border-color:transparent}button:enabled:hover{background:#ffe0a9}nav{justify-content:start;margin:21px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{padding:20px;background:white;border-radius:14px;border:1px solid #cfddd0}.green{background:#123932;color:white}.green small{color:#96dfc7}.big{font:39px Georgia;margin:12px 0}.pills{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}.pills span{display:grid;place-items:center;border:1px solid #5b837a;border-radius:50%;height:37px;width:37px;color:#9bb5ae}.pills .yes{background:#acedd7;color:#123932;font-weight:bold}#evidence{margin:14px 0;background:#fff5dc;border-color:#ebd5a4}#evidence div{margin:10px 0}#rows{font-variant-numeric:tabular-nums;font-size:15px}.line{border-top:1px solid #d9dfda;padding:6px 0}summary{cursor:pointer;font-weight:600}details,footer{font-size:15px}footer{padding:12px 0;color:#416a5a}#trace{columns:2;padding-left:36px}li{break-inside:avoid;margin:3px 0}#check{font-size:15px;color:#fff3d1} @media(max-width:670px){.grid{grid-template-columns:1fr}#trace{columns:1}body{padding:14px}}
+</style>
+<header><span>Shape of a Problem</span><span>V57 · Operation lab</span></header>
+<h1>Which operation is missing?</h1>
+<p>The learner starts with one idea. A set passes if it contains every required letter. Watch for an answer that makes this explanation impossible.</p>
+<nav><label for="target">Simulated rule</label><select id="target"><option value="1">A or B</option><option value="0">A and B</option><option value="2">A without B</option><option value="3">(A without B) or C</option><option value="4">Odd number of letters · outside</option></select><button id="random">Random hidden rule</button></nav>
+<div class="grid">
+<section class="panel green"><small id="step"></small><div id="display"></div><div id="check"></div>
+<nav><button class="primary" id="next">Ask once</button><button id="finish">Run to end</button><button id="back">Back</button><button id="reset">Restart</button></nav></section>
+<section class="panel" aria-live="polite"><small>Possible rules left</small><div id="count" class="big"></div><div id="rows"></div></section></div>
+<section class="panel" id="evidence"><h2>What the answers prove</h2><div id="proof"></div></section>
+<details open><summary>Examples asked</summary><ol id="trace"></ol></details>
+<details><summary>How to interpret the evidence</summary>
+<p>Each highlighted letter belongs to the example. The saved decision tree chooses a set, and only the simulator can read the selected target. A rule may require letters and exclude one, and may use up to two alternatives. Distinct rules have distinct behaviours on the 64 sets.</p>
+<p>All yes sets must contain every required letter. Their intersection is the strongest requirement that could fit them all. A no set containing that intersection refutes the starting language. A yes set contained in a no set proves that adding a letter can hurt. And a no set between the intersection and union of the yes sets rules out every single list of required and forbidden letters.</p>
+<p>The final comparison checks the answer on all 64 inputs after the search ends. It is outside the question count. Try the odd-count rule to see why a single survivor can mislead.</p></details>
+<footer>Offline research demo · Six letters · 24,353 distinct behaviours · The initial catalogue includes possible repairs.</footer>
+<script>
+const q=/*DATA*/;
+const el=id=>document.getElementById(id),names=['Only requirements','Exclusion','Alternatives','Both operations'];
+function fits(e,x){return e.some(([a,b])=>(x&a)===a&&!(x&b))}
+function subset(x,y){return (x&y)===x}
+function letters(x){return [...'ABCDEF'].filter((c,i)=>x>>i&1).join(', ')}
+function setstr(x){return x?'{'+letters(x)+'}':'∅'}
+function describe(e){return e.map(([a,b])=>'('+(a?'require '+letters(a):'any set')+(b?' without '+letters(b):'')+')').join(' or ')}
+const rules=[x=>(x&3)===3,x=>!!(x&3),x=>(x&3)===1,x=>(x&3)===1||!!(x&4),x=>!!(x.toString(2).split('1').length%2===0)];
+let oracle,history,place;
+function reset(){history=[];place=0;render()}
+function ask(){if(place===null||place<0)return;let [i,y,n]=q.tree[place],x=q.D[i],a=oracle(x);history.push([place,x,a]);place=a?y:n}
+function proof(){
+ const pos=history.filter(h=>h[2]).map(h=>h[1]),neg=history.filter(h=>!h[2]).map(h=>h[1]);
+ const meet=pos.reduce((a,b)=>a&b,63),union=pos.reduce((a,b)=>a|b,0);
+ const bad=neg.find(x=>subset(meet,x));let out=[];
+ if(bad===undefined)return 'A single required set still fits. The strongest candidate is '+setstr(meet)+'.';
+ out.push('<b>The starting language fails.</b> '+(pos.length?'Every requirement must be in '+setstr(meet)+', yet '+setstr(bad)+' contains that set and failed.':'The full set failed. It contains every possible requirement.'));
+ const p=pos.find(x=>neg.some(y=>subset(x,y)));
+ if(p!==undefined)out.push('<b>Absence matters.</b> '+setstr(p)+' passed but its larger set '+setstr(neg.find(y=>subset(p,y)))+' failed. Positive alternatives alone cannot do this.');
+ const n=neg.find(x=>subset(meet,x)&&subset(x,union));
+ if(pos.length&&n!==undefined)out.push('<b>Alternatives are needed in this grammar.</b> '+setstr(n)+' includes every letter common to all passing sets and no letter outside their union. No single list of requirements and exclusions can reject it.');
+ return out.map(x=>'<div>'+x+'</div>').join('')
+}
+function render(){
+ let counts=[0,0,0,0];
+ q.expr.forEach((e,i)=>{if(history.every(([,x,a])=>fits(e,x)===a))counts[q.group[i]]++});
+ el('count').textContent=counts.reduce((a,b)=>a+b,0).toLocaleString('en');
+ el('rows').innerHTML=counts.map((n,i)=>'<div class="line"><span>'+names[i]+'</span><b>'+n.toLocaleString('en')+'</b></div>').join('');
+ let done=place===null||place<0;el('step').textContent=done?'After '+history.length+' questions':'Question '+(history.length+1);
+ el('check').textContent='';
+ if(done){
+  if(place===null)el('display').innerHTML='<p>No survivor.</p>';
+  else{
+   let e=q.expr[-1-place],w=q.D.find(x=>fits(e,x)!==oracle(x));
+   el('display').innerHTML='<p>Surviving rule</p><b>'+describe(e)+'</b>';
+   el('check').textContent=w===undefined?'Verified on all 64 sets.':'False certainty. The two rules disagree on '+setstr(w)+'.'
+  }
+ }else{
+  let x=q.D[q.tree[place][0]];el('display').innerHTML='<p>Does this set pass?</p><div class="pills">'+[...'ABCDEF'].map((c,i)=>'<span class="'+((x>>i&1)?'yes':'')+'">'+c+'</span>').join('')+'</div><b>'+setstr(x)+'</b>'
+ }
+ el('trace').innerHTML=history.map(([,x,a])=>'<li>'+setstr(x)+' · <b>'+(a?'Yes':'No')+'</b></li>').join('');
+ el('proof').innerHTML=proof();el('next').disabled=el('finish').disabled=done;el('back').disabled=!history.length
+}
+el('next').onclick=()=>{ask();render()};el('finish').onclick=()=>{while(place!==null&&place>=0)ask();render()};
+el('back').onclick=()=>{if(history.length)place=history.pop()[0];render()};
+el('target').onchange=()=>{oracle=rules[+el('target').value];reset()};
+el('random').onclick=()=>{let e=q.expr[Math.floor(Math.random()*q.expr.length)];oracle=x=>fits(e,x);el('target').selectedIndex=-1;reset()};
+el('reset').onclick=reset;oracle=rules[1];reset()
+</script></html>
