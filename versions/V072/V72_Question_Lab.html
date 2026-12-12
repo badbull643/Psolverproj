@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Discover a question from failures · V72</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ec;color:#192e35;font:16px/1.6 system-ui}main{max-width:840px;margin:auto;padding:40px 20px}h1,h2{font:clamp(34px,5vw,52px)/1.07 Georgia;margin:12px 0}h2{font-size:25px}.tag,small{color:#1b655a;font-weight:650;font-size:12px;letter-spacing:.09em;text-transform:uppercase}section{border-top:1px solid #b8c9c4;padding:12px 0 24px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}button,select{background:white;border:1px solid #608881;border-radius:6px;padding:9px 12px;font:inherit;cursor:pointer;color:inherit}button[aria-pressed=true],.solid{background:#19594d;color:white}button:disabled{opacity:.4}button:focus-visible,select:focus-visible{outline:3px solid #c77c42}#expr{font:23px Georgia;line-height:1.6;margin:12px 0}#result{margin-top:14px;background:#f7e1ce;padding:12px 16px;border-radius:8px}#result.ok{background:#d8ece0}#history{font-size:14px;color:#37585a}.bar{background:#d5dfda;height:8px;border-radius:5px;margin:12px 0}.bar div{background:#286859;border-radius:5px;height:8px}p{margin:10px 0 16px}code{font-size:15px}b{color:#16493e}.muted{color:#436064;font-size:14px}</style>
+<main><div class="tag">Shape of a Problem &nbsp; / &nbsp; V72</div>
+<h1>Which question survives every test?</h1>
+<p>Choose A, B or C. There are 1,024 possible situations. Each can rule out one choice. You see six yes-or-no readings. Can you combine them into a single question that always lets you pick a valid answer?</p>
+<section><h2>1 &nbsp; Choose your readings</h2>
+<p>Click a reading to include it. The question asks whether an odd number of the selected readings are 1. This is called XOR.</p>
+<div class="row" id="buttons"></div><div id="expr"></div>
+<div class="row"><label>Even → <select id="even" onchange="manual()"><option>A</option><option selected>B</option><option>C</option></select></label><label>Odd → <select id="odd" onchange="manual()"><option selected>A</option><option>B</option><option>C</option></select></label><button onclick="set(0)">Clear readings</button></div>
+<div id="result" aria-live="polite"></div><div class="bar"><div id="fill"></div></div>
+<p class="muted">The page checks every situation in the recorded case <code>pick_three_6</code>. The research engine used equations to search for failures.</p></section>
+<section><h2>2 &nbsp; Follow the actual search</h2>
+<p>Three counterexamples ruled out constant answers. The solver then tried to choose B on even parity and A on odd parity. Each failure imposed another condition on the readings it could combine.</p>
+<div class="row"><button onclick="step(0)">Restart</button><button id="back" onclick="step(index-1)">Back</button><button id="next" class="solid" onclick="step(index+1)">Next attempt</button><button onclick="step(4)">Show solution</button></div>
+<p id="history"></p></section>
+<section><h2>3 &nbsp; Count the cost</h2>
+<p>The best strategy using individual questions has worst-case depth four. A combined question can give the answer in one step. Building the best such question still requires four raw readings.</p>
+<p class="muted">The engine was given the equations, the readings and permission to combine them by XOR. It found the combination and the two answers.</p></section></main>
+<script>
+const X=[103,609,97,883,589,36],rules=[[2,[[337,1],[623,0],[635,1]]],[4,[[325,0],[623,1],[830,0]]],[1,[[252,1],[962,1],[337,0]]],[7,[[635,1],[635,0]]]];
+const masks=[8,12,44,46,30],bad=[848,560,536,772,null],$=id=>document.getElementById(id), ABC='ABC';
+const count=v=>v.toString(2).split('1').length-1,par=x=>count(x)%2;
+function row(h){let x=X.reduce((v,a,j)=>v|(par(a&h)<<j),0),allowed=7;for(let [m,e] of rules)if(e.every(([a,b])=>par(h&a)===b))allowed&=~m;return [x,allowed]}
+const rows=Array.from({length:1024},(_,h)=>row(h)),digits=x=>Array.from({length:6},(_,i)=>(x>>i)&1).join(' ');
+let mask=8,index=0;
+function check(m,a,b){return rows.flatMap(([x,A],h)=>(A&(1<<(par(m&x)?b:a)))?[]:[h])}
+function paint(){
+ let picked=[],html='';
+ for(let j=0;j<6;j++){const enabled=!!(mask&(1<<j));if(enabled)picked.push('x'+(j+1));html+='<button aria-pressed="'+enabled+'" onclick="set(mask^'+(1<<j)+')">x'+(j+1)+'</button>'}
+ $('buttons').innerHTML=html;$('expr').textContent=picked.join(' ⊕ ')||'0 (always even)';
+ const a=$('even').selectedIndex,b=$('odd').selectedIndex,F=check(mask,a,b);
+ $('result').className=F.length?'':'ok';
+ let txt='<b>'+(1024-F.length)+' / 1,024 valid</b> · '+count(mask)+' readings selected. ';
+ if(!F.length)txt+='Every situation is covered.';
+ else{const h=index>=0&&bad[index]!==null?bad[index]:F[0],[x,A]=rows[h],w=par(mask&x)?b:a;
+ txt+='Situation '+h+' has readings <code>'+digits(x)+'</code>. Your plan chooses '+ABC[w]+', which is forbidden. You must choose '+[...ABC].filter((_,j)=>(A>>j)&1).join(' or ')+'.'}
+ $('result').innerHTML=txt;$('fill').style.width=((1024-F.length)*100/1024)+'%';
+ $('back').disabled=index<=0;$('next').disabled=index>=4;
+ $('history').textContent=index<0?'Manual test. Restart to see the recorded attempts.':'Attempt '+(index+1)+' of 5. '+(index===4?'Both branches passed the exact checker.':'B is forbidden on this example. Any future candidate with these same two answers must put these readings on its odd branch.');
+}
+function manual(){index=-1;paint()}
+function set(m){mask=m;manual()}
+function step(i){index=i;mask=masks[i];$('even').selectedIndex=1;$('odd').selectedIndex=0;paint()}
+step(0);
+</script></html>

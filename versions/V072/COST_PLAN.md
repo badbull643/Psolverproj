@@ -1,0 +1,5 @@
+# Raw cost after scoring
+
+Hold the minimum number of parity questions fixed whenever depth through two is possible. Within that depth minimise the maximum number of distinct original readings used along a path. Count reading a bit once per case and reuse it for free. No cross-case caching. Compare to the best primitive depth. Use the small exact projected masks and exhaustive parity combinations with child optimisation. Check positive solutions on the original rules. This is a follow-up on exposed data, not a change to scoring.
+
+Also compare the first one-question result on the large bank with exact minimum XOR weight using affine failure spaces. For each ordered pair of outputs consider all feasible linear coefficients. Enumerate free assignments only when nullity ≤16. Otherwise use meet in the middle on at most 24 variable coefficients, matching partial syndromes with minimum Hamming weight. Stop at the minimum across pairs. Include failures, projection, search, construction and checks. Record work separately. Report individual costs for the 24-bit example. Do not charge parity as a free observation when it must be built from raw readings.

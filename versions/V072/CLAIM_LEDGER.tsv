@@ -1,0 +1,12 @@
+Claim	Status	Boundary
+Counterexample search from compact rules	Verified	Binary affine rules and measurements. Solver sees equations, not a human-supplied list of failing cases
+Joint conflict collection beats first failure	Measured	110.07 vs 318.24 ms on 90. Simple batching 88.90 ms, direct 77.87 ms and later projection 23.47 ms
+Preferred answer per hidden situation is harmless	Refuted	Only 3 of 66 feasible cases remain feasible under this tightening
+Single parity from failures	Verified	29 nonconstant successes on 90 and 9 on 30 larger tasks. XOR and branch-answer family supplied
+One parity always suffices	Refuted	27 small cases still solvable by deeper primitive plans after one-parity failure
+Independent failure count bounded	Proved in model	Rank per prohibited resource. Rejected candidates must respect previous examples. No time guarantee
+Degree-d representative tests suffice	Proved in model	Parity depth d. Basis verified on 126 small tasks through depth two
+Representative solver wins generally	Unsupported	Faster than batch in the two-level study, slower than projected visible masks at these widths
+Fewer decisions save primitive information	Refuted as inference	124 decisions to 81. First combined plans cost 128 raw readings. Optimising yielded 124
+V71 exceptional-branch bound	Verified	Exact upper bound on 35/66. Loose by up to 5. Both extremes analysed
+Open-ended mathematical invention	Open	No autonomous choice of elementary operations. Internal tests only

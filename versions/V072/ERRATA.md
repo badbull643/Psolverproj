@@ -1,0 +1,2 @@
+During input generation, the equation scrambler requested two distinct indices in a one-equation guard. Return that guard unchanged. No score or solver existed at the time of correction. Original code and plan hash in initial.
+The mixed generator also unranked the chosen element of the ordered finite set directly to avoid materialising up to 16 million integers. Same sampling law and random draw. Both changes precede solver construction.

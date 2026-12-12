@@ -1,0 +1,12 @@
+# V72 · Literature positioning
+
+Targeted review, 12 December 2026. The mathematical arguments are self-contained. No claim of priority or comparison against an external production solver.
+
+- [Solar-Lezama, MIT synthesis course, Lecture 10](https://people.csail.mit.edu/asolar/SynthesisCourse2020/Lecture10.htm). The alternation between candidate construction and verification against a full specification is established counterexample-guided inductive synthesis. Our ordinary first-failure arm follows this pattern.
+- [Counterexample Guided Inductive Synthesis Modulo Theories](https://www.repository.cam.ac.uk/items/e0f2aa2a-af2b-4b9b-9429-6ff0a99a3559). Using the theory of the specification to infer restrictions beyond an individual failing example has precedents. Our concrete choice is binary linear elimination.
+- [Pu et al., Selecting Representative Examples for Program Synthesis](https://proceedings.mlr.press/v80/pu18b/pu18b.pdf). Which examples to retain is an established question. The V72 representative sets are justified by a polynomial identity argument in a restricted exact model.
+- [Parity decision tree background](https://arxiv.org/abs/2611.03452) and [binary multilinear polynomial and Reed–Muller background](https://eccc.weizmann.ac.il/report/2013/122/revision/1/download/). Parity trees, degree, square-free polynomial representations and interpolation are standard. The derivation in V72 does not depend on any recent asymptotic bound.
+- [Sequential independence and linear dimension](https://proceedings.neurips.cc/paper_files/paper/2021/file/f3d9de86462c28781cbe5c47ef22c3e5-Supplemental.pdf). The rank-increase principle has close analogues in the theory of eluder dimension. Here the field is binary and each resource has its own set of prohibited situations.
+- [dtControl](https://dtcontrol.readthedocs.io/en/stable/index.html) and the V71 reference note in the archived master cover related decision trees with more than one acceptable output. The V72 comparison against an arbitrary preferred answer is a diagnostic for accidental strengthening of the objective.
+
+Before any publication claim, review work on equivalence query mistake bounds, finite-field interpolation sets, representative sets for constrained synthesis, minimising parity decision trees for relations, and conflict-driven query selection. The experiments compare local algorithms with explicit limits, not the full literature.
