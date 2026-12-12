@@ -1,0 +1,62 @@
+changes []
+s 120
+bdd Counter({'hit': 114, 'miss': 6}) 12.49 211 0 0
+filter Counter({'hit': 113, 'miss': 7}) 19.89 211 27 0
+whole Counter({'hit': 114, 'not parity': 6}) 19.46 211 0 6
+sym Counter({'hit': 113, 'miss': 7}) 14.55 211 295 0
+pairs Counter({'hit': 113, 'miss': 7}) 15.09 224 0 396
+t 12
+bdd Counter({'hit': 12}) 50.44 10805 0 0
+filter Counter({'hit': 12}) 570.22 10888 156 0
+whole Counter({'hit': 12}) 541.98 10858 0 78
+sym Counter({'hit': 11, 'allocation': 1}) 767.13 40000 4305 0
+pairs Counter({'hit': 7, 'allocation': 5}) 4141.31 40000 0 29988
+bench 30
+bdd Counter({'hit': 29, 'miss': 1}) 1.57 140 0 0
+filter Counter({'hit': 28, 'miss': 2}) 7.73 140 4 0
+whole Counter({'hit': 28, 'empty': 1, 'not parity': 1}) 7.0 140 0 1
+sym Counter({'hit': 28, 'miss': 2}) 5.21 514 204 0
+pairs Counter({'hit': 28, 'miss': 2}) 12.08 748 0 670
+old 1
+bdd Counter({'hit': 1}) 0.31 210 0 0
+filter Counter({'hit': 1}) 4.6 556 34 0
+whole Counter({'not parity': 1}) 2.16 212 0 2
+sym Counter({'hit': 1}) 2.72 858 94 0
+pairs Counter({'hit': 1}) 25.56 3631 0 911
+unequal 12
+bdd Counter({'hit': 12}) 4.49 382 0 0
+filter Counter({'hit': 12}) 74.64 1069 516 0
+whole Counter({'not parity': 12}) 29.61 424 0 12
+sym Counter({'hit': 12}) 48.27 1462 1374 0
+pairs Counter({'hit': 12}) 557.47 7360 0 16203
+shared 12
+bdd Counter({'hit': 12}) 7.64 423 0 0
+filter Counter({'hit': 12}) 110.48 1163 568 0
+whole Counter({'not parity': 12}) 46.37 453 0 12
+sym Counter({'hit': 12}) 67.56 1853 1518 0
+pairs Counter({'hit': 12}) 787.72 9923 0 18567
+context 12
+bdd Counter({'hit': 7, 'miss': 5}) 6.17 391 0 0
+filter Counter({'hit': 12}) 83.86 1154 494 0
+whole Counter({'not parity': 12}) 36.04 403 0 13
+sym Counter({'hit': 12}) 79.73 1554 1410 0
+pairs Counter({'hit': 12}) 629.73 8401 0 16797
+triple 12
+bdd Counter({'hit': 12}) 6.36 382 0 0
+filter Counter({'hit': 12}) 85.08 1323 558 0
+whole Counter({'not parity': 12}) 34.89 433 0 12
+sym Counter({'hit': 12}) 60.65 2040 1470 0
+pairs Counter({'miss': 12}) 618.48 13184 0 11889
+fresh 48
+bdd Counter({'hit': 43, 'miss': 5}) 24.65 423 0 0
+filter Counter({'hit': 48}) 354.07 1323 2136 0
+whole Counter({'not parity': 48}) 146.91 453 0 49
+sym Counter({'hit': 48}) 256.21 2040 5772 0
+pairs Counter({'hit': 36, 'miss': 12}) 2593.41 13184 0 63456
+old 14 17163092019 ['test', 3] {'states': 7, 'vectors': 1154, 'bits': 8, 'derivatives': 34, 'trials': 4} [14, 14, 'not parity', 14, 14]
+t4_32 40 429049853758163107186368799942587076079339706258956588087153966720577658903981941342382073774141718915256928240447233790172079284703902977700073551144419328 ['test', 429049853758163107186368799942587076079339706258956588087153966720577658903981941342382073774141718915256928240447233790172079284703902977700073551144419328] {'states': 31, 'vectors': 60314, 'bits': 20, 'derivatives': 30, 'trials': 15} [40, 40, 40, 'allocation', 'allocation']
+bench24_4 3 8 ['leaf', 15] {'states': 1, 'vectors': 34, 'bits': 3, 'derivatives': 1} [4, 4, 'empty', 4, 4]
+bench965_4 3 13 ['leaf', 15] {'states': 1, 'vectors': 38, 'bits': 3, 'derivatives': 3} [3, 4, 'not parity', 4, 4]
+context0 41 1255924228196 ['test', 17179869248] {'states': 7, 'vectors': 1662, 'bits': 10, 'derivatives': 44, 'trials': 3} [41, 41, 'not parity', 41, 41]
+fresh differences []
+dt 0.01697646699943789
