@@ -1,0 +1,3 @@
+# Post-extension diagnostic
+
+The integer run capped on torus sizes 21 and 27 through coefficient growth. Preserve both outcomes. On capped probes only, enumerate every prime power in increasing order up to 32, independent of domain, using bounded modular arithmetic. A negative search through this finite bound would remain unresolved. Include the failed integer work in reporting. Check the translated coefficient sequences by differences after certificates have been constructed. Audit small systems against exhaustive weight assignments and validate all stored certificates. Compare search without the cap penalty where appropriate.

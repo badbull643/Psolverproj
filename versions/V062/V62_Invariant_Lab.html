@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Why no arrangement works · V62</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ef;color:#173637;font:16px/1.52 system-ui,sans-serif;margin:0}main{max-width:1000px;padding:24px 20px;margin:auto}h1{font:clamp(32px,5vw,51px)/1.1 Georgia,serif;letter-spacing:-1px;margin:12px 0 18px}h2{font-size:19px;margin:0 0 10px}p{margin:9px 0 14px}small,.label{font:650 12px/1.4 system-ui;text-transform:uppercase;letter-spacing:1.3px;color:#486967}
+button,select{font:600 15px system-ui;color:#174b4b;cursor:pointer;border:1px solid #98aea5;background:white;border-radius:9px;padding:10px 13px}button:focus-visible,select:focus-visible{outline:3px solid #dc883f;outline-offset:2px}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px}section{padding:20px;border-radius:16px;border:1px solid #d4dfd9;background:white;min-width:0}nav{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}nav button[aria-pressed=true]{background:#115953;color:white}
+#board{display:grid;gap:3px;margin:14px auto;max-width:375px}
+#board button{padding:0;border-radius:5px;border:0;aspect-ratio:1;background:#edf2eb;font-size:14px}#board .dark{background:#d8e8de}#board .on{background:#146c61;color:white}#board .alt{background:#ffdbae;color:#7b410c}
+#board .hot{background:#073c3d;color:white;box-shadow:inset 0 0 0 3px #d98c48}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{font-size:14px;text-align:right;padding:6px 0;border-bottom:1px solid #e7eee5}td:first-child,th:first-child{text-align:left}td:last-child{font-weight:700;color:#0b645c}
+#eq{font:22px/1.4 Georgia,serif;padding:14px 0}#conclusion{background:#fff3e0;padding:13px 16px;border-left:4px solid #d37d43}
+#raw{display:grid;grid-template-columns:repeat(auto-fit,minmax(24px,1fr));gap:4px;margin-top:10px}#raw span{border-radius:5px;text-align:center;color:#0b6358;background:#dfefe9;font-weight:650;padding:5px 0}#raw .mark{color:white;background:#146c61}footer,.muted{font-size:14px;color:#506764}footer{margin-top:15px}#witness{width:100%;margin-top:10px}
+@media(max-width:720px){article{grid-template-columns:1fr}section,main{padding:14px}nav button{font-size:14px;padding:8px}}
+</style>
+<main><div class="label">The Shape of a Problem &nbsp; / &nbsp; V62</div>
+<h1>Why no arrangement works</h1>
+<nav><button id="mode0">Three directions · 8 × 8</button><button id="mode1">Four directions · 9 × 9</button><button id="mode2">Six directions · 5 × 5</button></nav>
+<p id="intro"></p>
+<article><section><h2>Pick any square</h2><div class="muted">Rows and columns start at zero. Lines wrap around the board.</div>
+<div id="board"></div><div class="muted" id="hint"></div><button id="witness">Remove one direction</button></section>
+<section><h2 id="location"></h2><table><thead><tr><th>Direction</th><th>Line</th><th>Weight</th></tr></thead><tbody id="breakdown"></tbody></table><div id="eq" aria-live="polite"></div><div id="conclusion"></div></section></article>
+<section style="margin-top:14px"><h2>What pattern did the weights reveal?</h2>
+<label>Inspect a direction &nbsp; <select id="line"></select></label>
+<div id="raw"></div><p id="pattern"></p>
+<div class="muted">The weights come from the integer solver on scrambled sets. The coordinates were restored afterwards. The example with a direction removed uses a separate constructive proof.</div></section>
+<footer>This page checks every square locally. The weights certify impossibility for the full requirement. They do not measure the difficulty of all possible proofs.</footer></main>
+<script>
+const D=[{"n":8,"m":8,"w":[[2,3,4,5,6,7,0,1],[7,0,1,2,3,4,5,6],[7,6,5,4,3,2,1,0]],"s":[0,1],"b":1},{"n":9,"m":9,"w":[[7,7,0,4,1,0,1,4,0],[7,7,0,4,1,0,1,4,0],[4,0,4,7,0,1,1,0,7],[0,4,7,0,1,1,0,7,4]],"s":[0,1,-1],"b":1},{"n":5,"m":5,"w":[[0,1,0,0,2],[0,0,4,4,0],[4,1,3,0,0],[1,1,1,0,0],[0,3,4,1,0],[0,0,3,0,0]],"s":[3,1,0,4,2],"b":3}];
+const el=id=>document.getElementById(id);
+let index=1,x=1,y=2,show=false;
+function square(i,j){let {n,s}=D[index];return [i,...s.map(a=>(j+a*i)%n)]}
+function names(){const {s}=D[index];return ['Row x',...s.map(a=>a===0?'Column y':a===1?'y + x':a===-1?'x − y (renumbered)':('y + '+a+'x'))]}
+function locationIds(i,j){const a=square(i,j);if(index===1)a[3]=(i-j+D[index].n)%D[index].n;return a}
+function labels(){let v=names();if(index===1)v[3]='x − y';return v}
+function change(t){
+ index=t;show=false;x=1;y=2;
+ for(let j=0;j<3;j++)el('mode'+j).setAttribute('aria-pressed',j===t)
+ const {n,s}=D[index];let text='Select '+n+' squares so every line in each of the '+(s.length+1)+' directions is used exactly once. ';
+ el('intro').textContent=text+['This is equivalent to choosing every symbol once in a cyclic Latin square.','This is the queens problem on a board whose opposite edges meet.','The directions are rows and the five possible slopes on a board of side five.'][index];
+ el('line').innerHTML=labels().map((q,i)=>'<option value="'+i+'">'+q+'</option>').join('');el('line').value=0;
+ el('board').style.gridTemplateColumns='repeat('+n+',1fr)';
+ el('board').innerHTML=Array.from({length:n*n},(_,v)=>'<button aria-label="Row '+Math.floor(v/n)+', column '+v%n+'" onclick="pick('+Math.floor(v/n)+','+v%n+')"></button>').join('');render();
+}
+function pick(i,j){x=i;y=j;render()}
+function render(){
+ const {n,m,w,s,b}=D[index],len=w.length-(show?1:0),L=locationIds(x,y),line=Number(el('line').value),cells=el('board').children;
+ const V=w.map((v,i)=>v[L[i]]),sum=V.reduce((a,b)=>a+b,0),target=w.flat().reduce((a,b)=>a+b,0);
+ let count=0;const sets=Array.from({length:len},()=>new Set());
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+ const t=locationIds(i,j),z=cells[n*i+j],chosen=j===b*i%n;
+ if(t.reduce((v,q,h)=>v+w[h][q],0)%m===0)count++;
+ if(chosen)sets.forEach((a,h)=>a.add(t[h]));
+ z.className=show&&chosen?'alt':(i===x&&j===y?'hot':t[line]===L[line]?'on':(i+j)%2?'dark':'');
+ z.textContent=show&&chosen?'●':i===x&&j===y?'×':'';
+ }
+ el('location').textContent='Square ('+x+', '+y+')';
+ el('breakdown').innerHTML=labels().slice(0,len).map((l,h)=>'<tr><td>'+l+'</td><td>'+L[h]+'</td><td>'+V[h]+'</td></tr>').join('');
+ el('eq').textContent=show?'y = '+b+'x (mod '+n+')':V.join(' + ')+' ≡ '+sum%m+' (mod '+m+')';
+ el('conclusion').textContent=show?(sets.every(a=>a.size===n)?'The highlighted squares hit all '+n+' lines in every remaining direction exactly once. Removing the last requirement makes a solution possible.':'Invalid construction'):'All '+count+' squares contribute zero modulo '+m+'. Covering every line once would instead give '+target+' ≡ '+target%m+'. The totals disagree, so no selection works.';
+ el('hint').textContent=show?'Gold dots mark the solution with '+labels().at(-1)+' removed.':'Green marks the line being inspected below. The selected square has an orange outline.';
+ el('witness').textContent=show?'Restore all directions':'Remove one direction';
+ el('raw').innerHTML=w[line].map((v,j)=>'<span class="'+(j===L[line]?'mark':'')+'">'+v+'</span>').join('');
+ let a=w[line],d=0;
+ while(new Set(a).size>1&&d<n){a=a.map((q,j)=>(a[(j+1)%n]-q+m)%m);d++}
+ el('pattern').textContent='After '+d+' round'+(d===1?'':'s')+' of successive differences modulo '+m+', every value is '+a[0]+'. This sequence has degree '+d+'.'+(show?' These are the weights of the original full problem.':'');
+}
+for(let i=0;i<3;i++)el('mode'+i).onclick=()=>change(i);
+el('witness').onclick=()=>{show=!show;render()};el('line').onchange=render;change(1);
+</script></html>
