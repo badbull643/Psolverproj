@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How small can the proof get? · V58</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:26px 20px;max-width:980px;background:#f7f5ee;color:#133932;font:17px/1.5 system-ui}
+header,.bar,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header,small{text-transform:uppercase;letter-spacing:.11em;font-weight:bold;color:#38685c;font-size:12px}header{padding-bottom:13px;border-bottom:1px solid #bfd1c8}h1{font:normal clamp(36px,5vw,58px)/1.08 Georgia;letter-spacing:-.035em;margin:20px 0 12px}h2{margin:4px 0 12px;font-size:20px}p{margin:10px 0}.bar{justify-content:start;margin:18px 0}button,select{padding:9px 12px;border:1px solid #adbdaf;background:white;border-radius:9px;color:#133932;font:inherit;max-width:100%}button{cursor:pointer;font-weight:bold}button:disabled{opacity:.5;cursor:auto}button:enabled:hover{background:#f5d79d}label{font-size:15px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}section{background:white;border:1px solid #ccd9cd;border-radius:18px;padding:21px}.green{background:#103d35;color:white}.green small{color:#a8dfce}#question{font:32px/1.2 Georgia;margin:18px 0}#left{font:42px Georgia;margin:6px 0}#yes{background:#b7efcf}#no{background:#ffdab2}.line{font-size:15px;padding:6px 0;border-top:1px solid #d8e0da}.answer{font-weight:bold;color:#00664b}.negative{color:#ac441a}#insight{background:#fff3d6;border-color:#f3dfaa}.muted,details{font-size:15px;color:#41665b}details{padding:12px 0}summary{cursor:pointer;font-weight:bold}#log{margin-top:12px}.meter{display:flex;gap:4px;margin:16px 0}.meter i{background:#dbe7df;height:11px;border-radius:4px;flex:1}.meter .on{background:#14785f}
+@media(max-width:700px){.grid{grid-template-columns:1fr}body{padding:17px 12px}section{padding:15px}}
+</style>
+<header><span>Shape of a Problem</span><span>V58 · Proof lab</span></header>
+<h1>How small can the proof get?</h1>
+<p>You already know the proposed rule fails. Can you expose the failure using just three recorded answers? Choose either reply to each new question. Both branches are covered.</p>
+<div class="bar">
+<label>Domain <select id="domain"><option value="sets">Required letters</option><option value="arithmetic">Binary parity</option></select></label>
+<label>Starting answers <select id="size"><option>10</option><option>9</option><option>8</option><option>7</option><option>6</option><option>5</option><option>4</option></select></label>
+<button id="undo">Back</button><button id="restart">Restart</button></div>
+<p id="rule"></p>
+<div class="grid">
+<section class="green"><small id="step"></small><div id="question"></div>
+<div class="bar"><button id="yes">Yes</button><button id="no">No</button></div>
+<div id="hint"></div></section>
+<section aria-live="polite"><small>Answers in this proof</small><div id="left"></div><div id="meter" class="meter"></div><div id="proof"></div></section>
+</div>
+<section id="insight"><h2 id="title"></h2><p id="why"></p></section>
+<details><summary>Every answer recorded</summary><div id="log"></div></details>
+<p class="muted">The question trees are generated from the available primitive columns. Search considers every balanced division of the current proof and every unused input. Only the displayed follow-up questions count toward the label bound.</p>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id);
+let current,m,sets,trail;
+function letters(x){return [...'ABCDEFGHI'].slice(0,m).filter((a,i)=>x>>i&1).join('')||'∅'}
+function desc(x){return sets?(x?'Set '+letters(x):'Empty set'):'Selected '+letters(x)}
+function table(records){return records.map(([x,a])=>'<div class="line"><span>'+desc(current.permutation[x])+'</span><span class="answer '+(a?'':'negative')+'">'+(a?'Yes':'No')+'</span></div>').join('')}
+function render(){
+ let t=current.tree,log=current.start.slice();
+ for(let a of trail){log.push([t.ask,a]);t=a?t.yes:t.no}
+ // The original conflict at a branch is exactly the union of its leaf evidence minus later questions.
+ function support(v){if(v.witness)return new Map(v.witness);let a=support(v.yes),b=support(v.no);let u=new Map([...a,...b]);u.delete(v.ask);return u}
+ let proof=Array.from(support(t)),n=proof.length,done=!!t.witness;
+ $('left').textContent=n+' of '+(m+1);$('proof').innerHTML=table(proof);$('log').innerHTML=table(log);
+ $('meter').innerHTML=Array.from({length:m+1},(_,i)=>'<i class="'+(i<n?'on':'')+'"></i>').join('');
+ $('step').textContent=done?'Verified · '+trail.length+' extra questions':'Extra question '+(trail.length+1)+' of at most '+current.depth;
+ $('question').textContent=done?'Three answers suffice.':desc(current.permutation[t.ask])+'?';
+ $('yes').hidden=$('no').hidden=done;$('undo').disabled=!trail.length;
+ $('hint').textContent=done?'Use Back to try a different reply.':(sets?'Does the set pass?':'Is the result odd?');
+ $('rule').textContent=sets?'Proposed rule — A set passes exactly when it contains every letter on a fixed list. Each starting positive is missing a different letter. The empty set fails.':'Proposed rule — A fixed list of letters is marked. The result is yes when an odd number of marked letters are selected. Each letter alone gives no, yet all together give yes.';
+ $('title').textContent=done?'Why this is a contradiction':'Why either reply works';
+ if(sets){
+  let common=(1<<m)-1,negative;
+  for(let [x,a] of proof){if(a)common&=current.permutation[x];else negative=current.permutation[x]}
+  $('why').textContent='The passing sets have '+(common?letters(common)+' in common':'no letter in common')+'. Any required letters must be among those common to all of them. The rejected set '+letters(negative)+' contains every possible requirement.';
+ }else{
+  $('why').textContent='Every letter occurs an even number of times in these '+n+' selections. Under any fixed marking the number of yes answers must therefore be even. The recorded number is odd.'
+ }
+ if(!done)$('why').textContent+=' The next question separates two groups of observations that force opposite replies. Keep the group contradicted by your reply, plus that reply itself.';
+}
+function reset(){sets=$('domain').value==='sets';m=+$('size').value-1;current=data[$('domain').value+m];trail=[];render()}
+$('domain').onchange=$('size').onchange=$('restart').onclick=reset;
+$('yes').onclick=()=>{trail.push(1);render()};$('no').onclick=()=>{trail.push(0);render()};$('undo').onclick=()=>{trail.pop();render()};reset()
+</script></html>
