@@ -1,0 +1,64 @@
+Independent checks passed {'arm_no': 304, 'tutte': 21, 'partial': 42, 'root': 32, 'child': 30, 'term': 15, 'diagnostic': 16, 'arm_yes': 160, 'external_yes': 16, 'arm_cap': 16, 'posthoc': 1} {'rules': 71548, 'quad_rows': 6880} {'A': {'loss': True, 'success': False}, 'B': {'loss': True, 'success': False}, 'stop': True, 'replicated': False}
+TRIAL A
+paths Counter({'early': 14, 'quadratic budget': 6, 'quadratic proof': 2, 'root parity': 2})
+references {'graph': 18, 'tutte': 12, 'tutte_ns': 2650940, 'yes': 12, 'highs_ns': 319386849} graph-only ns 2641236
+affine Counter({('limit', 'none'): 6, ('closed', 'none'): 2}) {'search': 319111, 'check': 0, 'ns': 62700475, 'byte_count': 448}
+plain Counter({('separator', 'pair'): 7, ('separator', 'other'): 1}) {'search': 30314, 'check': 2697, 'ns': 5827625, 'byte_count': 876}
+arm resolved gm raw avg seconds peak mask workstops growthstops
+mrv 24 4552 16470 0.0403 0 0 0 0
+parts 24 3950 13112 0.0529 0 0 0 0
+wait 24 5929 24203 0.0489 0 0 0 0
+both 24 21415 33460 0.0648 0 0 0 0
+each 24 99671 210264 0.3836 0 0 0 0
+cut 24 6758 40915 0.0841 0 0 0 0
+fixed 24 20746 1160594 0.5575 0 11451 6 0
+direct 24 20852 1168584 0.9264 20 11202 6 0
+guided 24 21215 1202153 1.0041 20 9330 6 0
+parts {'search': 57959, 'signed': 1291616, 'setup': 811732, 'synthesis': 72247, 'quadratic': 26306875, 'checking': 311234}
+ungated 24 20782 1163005 0.5668 0 11368 6 0
+paired GM vs mrv, wait on common
+mrv 24 4551.891825 21214.637273
+parts 24 3950.061859 21214.637273
+wait 24 5928.617774 21214.637273
+both 24 21415.06853 21214.637273
+each 24 99671.268179 21214.637273
+cut 24 6758.353889 21214.637273
+fixed 24 20746.311449 21214.637273
+direct 24 20852.338865 21214.637273
+prefix already exceeds mrv 8 of 8
+final check exceeds mrv 2
+min prefix/mrv 3.750367581716243
+Tried projections vs mrv [(640002, 1137747, 9445), (640003, 3458546, 15892)]
+TRIAL B
+paths Counter({'early': 7, 'quadratic budget': 6, 'growth': 5, 'root parity': 5, 'quadratic proof': 1})
+references {'graph': 12, 'tutte': 9, 'tutte_ns': 2228524, 'yes': 4, 'highs_ns': 4978674119} graph-only ns 2199713
+affine Counter({('limit', 'none'): 7, ('closed', 'none'): 1}) {'search': 350452, 'check': 0, 'ns': 74096647, 'byte_count': 447}
+plain Counter({('separator', 'pair'): 7, ('separator', 'other'): 1}) {'search': 49854, 'check': 2911, 'ns': 9063252, 'byte_count': 860}
+arm resolved gm raw avg seconds peak mask workstops growthstops
+mrv 20 54199 101664 0.4808 0 0 0 0
+parts 20 66943 140889 0.8122 0 0 0 0
+wait 23 34678 117209 0.3288 0 0 0 0
+both 23 57112 119385 0.3289 0 0 0 0
+each 23 324312 8249160 13.8762 0 0 0 0
+cut 23 26115 149343 0.406 0 0 0 0
+fixed 23 99502 1944264 1.0832 0 11903 11 0
+direct 23 71071 1216831 1.8214 87 11468 6 5
+guided 23 71696 1228284 1.803 87 9324 6 5
+parts {'search': 593984, 'signed': 3252105, 'setup': 1573151, 'synthesis': 88397, 'quadratic': 22931098, 'checking': 1040075}
+ungated 23 99581 1945134 1.122 0 11816 11 0
+paired GM vs mrv, wait on common
+mrv 20 19089.456078 86840.562908
+parts 20 24595.096617 86840.562908
+wait 23 27107.958912 57843.616484
+both 23 45624.024768 57843.616484
+each 23 249149.468008 57843.616484
+cut 23 20164.441693 57843.616484
+fixed 23 81429.262647 57843.616484
+direct 23 57317.616636 57843.616484
+prefix already exceeds mrv 7 of 7
+final check exceeds mrv 1
+min prefix/mrv 4.278634146341464
+Tried projections vs mrv [(640102, 1446782, 11541)]
+B crossover 93756487.98195931
+all routes Counter({'early': 21, 'quadratic budget': 12, 'root parity': 7, 'growth': 5, 'quadratic proof': 3})
+projection share 0.8441209280096186
