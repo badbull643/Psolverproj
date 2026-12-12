@@ -1,0 +1,3 @@
+# Exploratory question design after the four-edge study
+
+The canonical-only worst path reached 44 and the combined pool plus gluing reached 11. Check the four-edge bottleneck by computing maximal proper canonical answer sets. Attempt the binary lower bounds of 10 worst-case labels and 8,865 total leaf depths for 899 equiprobable targets. These bounds follow from binary trees. Any success must be backed by an explicit replayable tree for all classes. Try retrospective search over the already used questions and larger sets of constructed examples. Investigate the five-edge boundary if feasible. All choices in this extension are exploratory and distinct from the frozen comparison.

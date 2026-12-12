@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shape of a Problem · V56 · The next example</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#17342e;font:17px/1.5 system-ui,sans-serif}main{max-width:990px;padding:26px 24px;margin:auto}
+h1,h2,p{margin:0 0 12px}h1{font:normal clamp(36px,6vw,64px)/1.1 Georgia,serif;letter-spacing:-.04em}h2{font-size:21px}small,.tag{font: bold 12px/1.5 system-ui;letter-spacing:.12em;text-transform:uppercase;color:#40685f}
+.tag{display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #cbd8cc;margin-bottom:22px}
+nav,.bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:15px 0}button,select,input{border:1px solid #9eafa4;border-radius:8px;font:inherit;padding:8px 11px;background:#fffef9;color:inherit;max-width:100%}button{cursor:pointer;font-size:15px;font-weight:600}button:hover{border-color:#17815e;background:#d6f0df}button:disabled{opacity:.45;cursor:auto}button.primary{background:#14533f;color:#fff;border-color:#14533f}button.primary:hover{background:#226b52}input{width:82px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}.box{background:#fffef9;border:1px solid #dae1d9;border-radius:16px;padding:21px;min-width:0}.dark{background:#173e35;color:#fff}.dark small{color:#aedacc}.big{font:normal 52px Georgia;display:block}.math{background:#edf1e7;font:16px/2 ui-monospace,monospace;padding:8px 14px;border-radius:8px}.edge{white-space:nowrap;margin-right:16px;display:inline-block}.a{color:#006b5b}.b{color:#a03c0c}#split{height:14px;background:#e79a60;border-radius:7px;overflow:hidden;margin:15px 0}#yes{background:#8bd9bf;height:100%}#splitlabel{display:flex;justify-content:space-between}.muted,details{font-size:15px;color:#425e56}.bubble{padding:12px;background:#ffe9ce;border-radius:9px;margin:14px 0}summary{font-weight:600;cursor:pointer}details{padding:12px 0;border-top:1px solid #ced7ce}ol{padding-left:30px}li{padding:5px}#note:empty{display:none}#note{margin:0 0 20px}#goal{color:#075e47}#controls{margin-top:18px}.mistake{color:#963806}label{display:flex;align-items:center;gap:7px;font-size:15px}button:focus-visible,summary:focus-visible{outline:3px solid #d98757}
+@media(max-width:670px){.grid{grid-template-columns:1fr}main{padding:20px 14px}.box{padding:16px}.tag{font-size:10px}}
+</style>
+<main>
+<div class="tag"><span>Shape of a Problem</span><span>V56 &nbsp; / &nbsp; Example lab</span></div>
+<h1>What should we ask next?</h1>
+<p>A hidden rule answers yes or no about each example. Watch how the size of the examples changes what we can learn.</p>
+<nav>
+<label>Arrows allowed <select id="cap"><option value="4">4 · up to 44 questions</option><option value="5">5 · up to 13 questions</option><option value="6" selected>6 · up to 10 questions</option></select></label>
+<label>Rule ID <input id="id" type="number" min="0" max="898" value="4"></label>
+<button id="start">Load ID</button><button id="rand">Random rule</button>
+</nav>
+<div class="bar"><button id="hard">Hard case · both loops</button><button id="out">Outside the grammar · AAAAA</button><button id="reveal">Show rule</button></div>
+<div id="goal"></div><div id="note" class="bubble"></div>
+<div class="grid">
+<section class="box">
+<small id="stage"></small><h2 id="title"></h2>
+<div class="math" id="question"></div>
+<p id="help" class="muted" style="margin-top:13px"></p>
+<div id="controls" class="bar"><button id="step" class="primary">Ask the rule</button><button id="finish">Run to end</button><button id="prev">Back</button><button id="again">Restart</button></div>
+</section>
+<section class="box dark" aria-live="polite"><small>Rules still possible</small><span class="big" id="left"></span>
+<div id="split"><div id="yes"></div></div><div id="splitlabel"></div><p id="status"></p><div id="cost"></div></section>
+</div>
+<details open><summary>Answers so far</summary><div id="trace"></div></details>
+<details><summary>How do I read an example?</summary>
+<p>Start at 0. Each arrow is labelled A or B. In an example, numbers are actual points. In a rule, numbers other than 0 are variables. Assign each variable a point, consistently across the whole rule. Two variables may use the same point, even 0. The answer is yes if every required arrow exists under some such assignment.</p>
+<p>The machine starts with the 899 distinct behaviours expressible with one to four reachable arrows. It chooses an example using a precomputed tree. Only the simulated answer uses the hidden rule. A single survivor is conclusive only if the catalogue includes the truth. Changing the arrow limit resets the same target. IDs run from 0 to 898.</p>
+<p>Try the hard case with each arrow limit. A root with both loops makes all rules true. When one loop is absent the hard case answers no. The challenge is to eliminate as many alternatives as possible each time.</p></details>
+</main>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id);
+const path5=Array.from({length:5},(_,i)=>[i,0,i+1]);
+let T,counts,h=4,goals,trail,show=false;
+function fmt(g){return g.map(([u,a,v])=>'<span class="edge">'+u+' <b class="'+(a?'b':'a')+'">—'+(a?'B':'A')+'→</b> '+v+'</span>').join('')}
+function fits(P,G){
+ const v=[0];
+ function go(todo){
+  if(!todo.length)return true;
+  let k=todo.findIndex(([u])=>v[u]!==undefined),[u,a,w]=todo[k],rest=todo.filter((e,i)=>i!==k);
+  for(const [i,b,j] of G){
+   if(v[u]!==i||b!==a||(v[w]!==undefined&&v[w]!==j))continue;
+   let old=v[w];v[w]=j;let ok=go(rest);v[w]=old;if(ok)return true;
+  }
+  return false
+ }
+ return go(P)
+}
+function count(i){if(i<0)return 1;return counts[i]??(counts[i]=count(T[i][1])+count(T[i][2]))}
+function start(id){
+ h=id;T=data.T[$('cap').value];goals=h<0?path5:data.R[h];trail=[0];counts=[];count(0);show=false;$('id').value=h<0?'':h;render()
+}
+function advance(){
+ let i=trail.at(-1);if(i<0)return;
+ let [g,y,n]=T[i];trail.push(fits(goals,g)?y:n)
+}
+function render(){
+ let i=trail.at(-1),done=i<0,d=trail.length-1,edges=0,history=[];
+ for(let j=0;j<d;j++){let [g,y,n]=T[trail[j]];edges+=g.length;history.push('<li>'+fmt(g)+' <strong>'+(trail[j+1]===y?'Yes':'No')+'</strong> · '+count(trail[j+1])+' left</li>')}
+ $('trace').innerHTML=d?'<ol>'+history.join('')+'</ol>':'Choose “Ask the rule” for one step or “Run to end” for the full experiment.';
+ $('goal').innerHTML=show||done?'<b>Actual rule '+(h<0?'(outside catalogue)':'#'+h)+'</b> &nbsp; '+fmt(goals):'';
+ $('reveal').textContent=show?'Hide rule':'Show rule';$('reveal').disabled=done;
+ $('note').innerHTML=h<0?(done?'<b>False certainty.</b> The surviving rule accepts a four-step A chain. The actual rule requires a fifth arrow. The four-step chain alone is a counterexample.':'This rule needs five consecutive A steps. Watch what happens when the catalogue omits it.'):'';
+ $('left').textContent=count(i)+' / 899';$('cost').textContent=d+' questions · '+edges+' arrows shown';
+ $('stage').textContent=done?'Result':'Question '+(d+1);$('title').textContent=done?'Surviving rule #'+(-1-i):'Does the rule accept this example?';
+ $('question').innerHTML=fmt(done?data.R[-1-i]:T[i][0]);
+ $('help').textContent=done?(h<0?'All answers fitted a shorter rule. A fresh test can disprove it.':'The survivor agrees with the hidden rule on every finite example.'): '0 is the root. Each line or group shows one directed arrow. No other arrows are present.';
+ $('step').disabled=$('finish').disabled=done;$('prev').disabled=!d;
+ $('split').hidden=done;$('splitlabel').innerHTML=done?'':('<span>Yes · '+count(T[i][1])+'</span><span>No · '+count(T[i][2])+'</span>');
+ if(!done)$('yes').style.width=100*count(T[i][1])/count(i)+'%';
+ $('status').textContent=done?(h<0?'The inference is wrong.':'Correct identification.'):(d?'Last answer was '+(T[trail[d-1]][1]===i?'yes.':'no.'):'The bar shows how the next example divides the possibilities.');
+}
+$('cap').onchange=()=>start(h);$('again').onclick=()=>start(h);$('hard').onclick=()=>start(4);$('out').onclick=()=>start(-1);
+$('start').onclick=()=>{let id=$('id').valueAsNumber;if(Number.isInteger(id)&&id>=0&&id<899)start(id);else $('note').textContent='Enter an integer from 0 to 898.'};
+$('rand').onclick=()=>start(Math.floor(Math.random()*899));$('step').onclick=()=>{advance();render()};$('finish').onclick=()=>{while(trail.at(-1)>=0)advance();render()};$('prev').onclick=()=>{if(trail.length>1)trail.pop();render()};$('reveal').onclick=()=>{show=!show;render()};start(4);
+</script></html>
