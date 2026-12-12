@@ -1,0 +1,2 @@
+# Follow-up chosen after deriving the V43 bound
+Complete binary tree of height D=2m+1 levels including leaves. Each internal independent bit chooses the next child. The addressed leaf gives the answer. Block B owns levels 0,2,...,2m. Test the lower bound m−s interruptions at cost D+s via adversarial choices that go away from speculative probes. Try to attain it by prefetching alternate pairs of grandchildren for s≤floor(m/2). This comparison allows the number of block rows to grow. No claim of a uniform answer for all three-label systems.
