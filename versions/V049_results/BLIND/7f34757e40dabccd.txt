@@ -1,0 +1,67 @@
+Let x1 through x8 be bits. All five equations below are modulo 2. Find the minimum number of ones among the eight bits. Give a rigorous proof, including an attaining assignment and a lower bound.
+E1: x1 + x6 + x7 + x8 = 0
+E2: x1 + x2 + x3 + x4 + x5 + x6 = 1
+E3: x1 + x2 + x4 + x6 + x7 = 0
+E4: x1 = 1
+E5: x1 + x4 + x5 + x8 = 0
+
+RESPONSE
+To solve the given system of equations modulo 2, we will follow a step-by-step approach to determine the minimum number of ones among the eight bits \(x_1, x_2, x_3, x_4, x_5, x_6, x_7, x_8\).
+
+### Step 1: Analyze the given equations
+The equations are:
+1. \(x_1 + x_6 + x_7 + x_8 = 0\)
+2. \(x_1 + x_2 + x_3 + x_4 + x_5 + x_6 = 1\)
+3. \(x_1 + x_2 + x_4 + x_6 + x_7 = 0\)
+4. \(x_1 = 1\)
+5. \(x_1 + x_4 + x_5 + x_8 = 0\)
+
+### Step 2: Substitute \(x_1 = 1\) into the equations
+Substituting \(x_1 = 1\) into the equations, we get:
+1. \(1 + x_6 + x_7 + x_8 = 0 \implies x_6 + x_7 + x_8 = 1\)
+2. \(1 + x_2 + x_3 + x_4 + x_5 + x_6 = 1 \implies x_2 + x_3 + x_4 + x_5 + x_6 = 0\)
+3. \(1 + x_2 + x_4 + x_6 + x_7 = 0 \implies x_2 + x_4 + x_6 + x_7 = 0\)
+4. \(x_4 + x_5 + x_8 = 1\)
+
+### Step 3: Simplify the equations
+We now have the simplified system:
+1. \(x_6 + x_7 + x_8 = 1\)
+2. \(x_2 + x_3 + x_4 + x_5 + x_6 = 0\)
+3. \(x_2 + x_4 + x_6 + x_7 = 0\)
+4. \(x_4 + x_5 + x_8 = 1\)
+
+### Step 4: Analyze the simplified system
+We will use these equations to find the values of \(x_2, x_3, x_4, x_5, x_6, x_7, x_8\).
+
+#### Equation 1: \(x_6 + x_7 + x_8 = 1\)
+This equation tells us that exactly one of \(x_6, x_7, x_8\) is 1.
+
+#### Equation 2: \(x_2 + x_3 + x_4 + x_5 + x_6 = 0\)
+Since \(x_1 = 1\), we need the sum of \(x_2, x_3, x_4, x_5, x_6\) to be 1 (because \(1 + 0 = 1\)).
+
+#### Equation 3: \(x_2 + x_4 + x_6 + x_7 = 0\)
+This equation tells us that the sum of \(x_2, x_4, x_6, x_7\) is 0.
+
+#### Equation 4: \(x_4 + x_5 + x_8 = 1\)
+This equation tells us that exactly one of \(x_4, x_5, x_8\) is 1.
+
+### Step 5: Determine the values of \(x_2, x_3, x_4, x_5, x_6, x_7, x_8\)
+We will try to find a consistent assignment that satisfies all equations.
+
+1. From Equation 1: \(x_6 + x_7 + x_8 = 1\), let's assume \(x_6 = 1\). Then \(x_7 + x_8 = 0\), so \(x_7 = 0\) and \(x_8 = 0\).
+
+2. Substitute \(x_6 = 1, x_7 = 0, x_8 = 0\) into Equation 2: \(x_2 + x_3 + x_4 + x_5 + 1 = 0 \implies x_2 + x_3 + x_4 + x_5 = 1\).
+
+3. Substitute \(x_6 = 1, x_7 = 0, x_8 = 0\) into Equation 3: \(x_2 + x_4 + 1 + 0 = 0 \implies x_2 + x_4 = 1\).
+
+4. From Equation 4: \(x_4 + x_5 + 0 = 1 \implies x_4 + x_5 = 1\).
+
+5. From \(x_2 + x_4 = 1\) and \(x_4 + x_5 = 1\), we can deduce:
+   - If \(x_4 = 1\), then \(x_2 = 0\) and \(x_5 = 0\).
+   - If \(x_4 = 0\), then \(x_2 = 1\) and \(x_5 = 1\).
+
+6. Check both cases:
+   - Case 1: \(x_4 = 1, x_2 = 0, x_5 = 0\)
+     - \(x_2 + x_3 + x_4 + x_5 = 0 + x_3 + 1 + 0 = 1 \implies x_3 = 0\)
+     - This assignment satisfies all equations.
+   - Case 2: \(x_4 = 0, x_2 = 1, x_5 = 1

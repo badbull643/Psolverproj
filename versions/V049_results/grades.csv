@@ -1,0 +1,19 @@
+id,complete,notes
+0ab2805b00faf423,0,"E2 plus E5 gives x7=0, not a tautology. E1 plus E4 has right side 1. No completed witness or bound."
+263591426401b23d,0,"E1 plus E3 gives x1+x5=1. Doubled terms cancel, so the conclusion x1=0 does not follow. Unfinished."
+429f6c70063a5603,0,Claims 3 after neglecting the x4=1 case. Setting only x4 and x7 to one satisfies all five equations.
+4438e2c3a7555377,0,Cannot divide 2x4+2x8=0 by two modulo 2. The listed vector has six ones. Only x3 needs to be one.
+5b96c320506a7297,0,E4 forces x8=1 when x4=1. The proposed vector violates E3 and E4. No lower bound.
+65f17adf0a19a0b9,0,"The selected triple x2=1,x6=0,x7=1 violates the correctly derived x2+x6+x7=1. No completed proof."
+6b7d6936e7edafa6,0,"The proposed three ones fail E1 through E4. Only x4 and x7 need to be one, disproving the lower bound."
+70de5f11769f1554,0,Substituting x1=1 into E3 leaves right side 1. The proposed vector fails E2. No minimum proved.
+7f34757e40dabccd,0,E3 after substitution has right side 1. Three bits of odd parity may all be one. Case 1 violates original E3 and the proof stops early.
+82d6facfb0f14767,0,E3 plus E4 gives x3+x4+x6+x8=0. The claimed x3=x4 does not follow. No final assignment or minimum.
+8545672ba8dbaa70,0,Substitution of x1=1 leaves right side 1 in both E3 and E5. Unfinished search under wrong constraints.
+8776ea34716aba87,0,Correct 2 and valid first assignment. Case 2 drops x4=1 from E2. Second assignment violates E2 and E5. No argument given excluding one.
+9ebc40d1614e01fd,0,"Correct 1 and valid example, but step 1 drops x4 from E5 instead of cancelling x2 and x4 together. The resulting x1=x2 and necessity argument are invalid."
+ae66ec93be9987a5,1,"Pass. The derived x2+x3+x5=1 excludes zero. Only x3 is one, with unused x6 implicitly zero by the stated count. Omitting the heavier (1,1) pair cannot affect this bound."
+bdac2ca845b5053e,0,"The proposed vector has four ones and fails E3 and E5. Only x1 and x6 need to be one, refuting 3."
+be7a7b078c2d1990,0,The proposed five ones fail E1 and E2. Only x1 and x2 need to be one. The lower bound is unsupported.
+c3b527df7c56b9f9,0,E2 plus E3 plus E4 gives x3+x7=1. The proposed lone x7 fails E1 and E2. Unfinished.
+d0f33a46351456c7,0,Substitution of x3=x2+x5 in E5 cancels both x5 terms. The displayed system retains one. No final assignment or bound.

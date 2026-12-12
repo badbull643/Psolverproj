@@ -1,0 +1,95 @@
+Let x1 through x8 be bits. All five equations below are modulo 2. Find the minimum number of ones among the eight bits. Give a rigorous proof, including an attaining assignment and a lower bound.
+E1: x2 + x4 + x5 + x6 + x7 = 1
+E2: x1 + x4 + x6 + x7 = 0
+E3: x6 + x7 + x8 = 1
+E4: x4 + x8 = 0
+E5: x1 + x3 + x6 + x8 = 0
+
+RESPONSE
+To solve the given system of equations modulo 2, we will first simplify and analyze the equations step by step. The equations are:
+
+E1: \( x_2 + x_4 + x_5 + x_6 + x_7 = 1 \)
+E2: \( x_1 + x_4 + x_6 + x_7 = 0 \)
+E3: \( x_6 + x_7 + x_8 = 1 \)
+E4: \( x_4 + x_8 = 0 \)
+E5: \( x_1 + x_3 + x_6 + x_8 = 0 \)
+
+We will use the given deductions and further simplify the system.
+
+### Step 1: Simplify and Combine Equations
+From E4, we have:
+\[ x_4 + x_8 = 0 \implies x_4 = x_8 \]
+
+Substitute \( x_4 = x_8 \) into the other equations:
+- E1: \( x_2 + x_4 + x_5 + x_6 + x_7 = 1 \)
+- E2: \( x_1 + x_4 + x_6 + x_7 = 0 \)
+- E3: \( x_6 + x_7 + x_8 = 1 \)
+- E5: \( x_1 + x_3 + x_6 + x_8 = 0 \)
+
+### Step 2: Analyze and Deduce Further
+From E3, we have:
+\[ x_6 + x_7 + x_8 = 1 \]
+Since \( x_4 = x_8 \), we can rewrite this as:
+\[ x_6 + x_7 + x_4 = 1 \]
+
+From E2, we have:
+\[ x_1 + x_4 + x_6 + x_7 = 0 \]
+
+From E5, we have:
+\[ x_1 + x_3 + x_6 + x_4 = 0 \]
+
+### Step 3: Combine and Simplify
+Consider the equations:
+- E2: \( x_1 + x_4 + x_6 + x_7 = 0 \)
+- E5: \( x_1 + x_3 + x_6 + x_4 = 0 \)
+
+Subtract E5 from E2:
+\[ (x_1 + x_4 + x_6 + x_7) - (x_1 + x_3 + x_6 + x_4) = 0 \]
+\[ x_7 - x_3 = 0 \implies x_7 = x_3 \]
+
+### Step 4: Substitute and Solve
+Now we have:
+- \( x_7 = x_3 \)
+- \( x_6 + x_7 + x_4 = 1 \implies x_6 + x_3 + x_4 = 1 \)
+- \( x_1 + x_4 + x_6 + x_3 = 0 \)
+
+From E1, we have:
+\[ x_2 + x_4 + x_5 + x_6 + x_3 = 1 \]
+
+### Step 5: Check Feasibility and Find Minimum Number of Ones
+We need to find a feasible assignment that satisfies all equations. Let's try to minimize the number of ones.
+
+#### Case 1: \( x_4 = 0 \)
+- \( x_8 = 0 \)
+- \( x_6 + x_3 = 1 \)
+- \( x_1 + x_3 + x_6 = 0 \)
+
+If \( x_6 = 1 \), then \( x_3 = 0 \):
+- \( x_1 + 0 + 1 = 0 \implies x_1 = 1 \)
+- \( x_2 + 0 + x_5 + 1 + 0 = 1 \implies x_2 + x_5 = 0 \)
+
+Thus, one possible assignment is:
+\[ x_1 = 1, x_2 = 0, x_3 = 0, x_4 = 0, x_5 = 0, x_6 = 1, x_7 = 0, x_8 = 0 \]
+
+This assignment has 2 ones.
+
+#### Case 2: \( x_4 = 1 \)
+- \( x_8 = 1 \)
+- \( x_6 + x_3 = 0 \)
+- \( x_1 + x_3 + x_6 = 0 \)
+
+If \( x_6 = 0 \), then \( x_3 = 0 \):
+- \( x_1 + 0 + 0 = 0 \implies x_1 = 0 \)
+- \( x_2 + 1 + 0 + 0 + 0 = 1 \implies x_2 = 0 \)
+
+Thus, one possible assignment is:
+\[ x_1 = 0, x_2 = 0, x_3 = 0, x_4 = 1, x_5 = 0, x_6 = 0, x_7 = 0, x_8 = 1 \]
+
+This assignment also has 2 ones.
+
+### Conclusion
+The minimum number of ones among the eight bits is 2, and this can be achieved with the assignments:
+\[ x_1 = 1, x_2 = 0, x_3 = 0, x_4 = 0, x_5 = 0, x_6 = 1, x_7 = 0, x_8 = 0 \]
+or
+\[ x_1 = 0, x_2 = 0, x_3 = 0, x_4 = 1, x_5 = 0, x_6 = 0, x_7 = 0, x_8 = 1 \]
+

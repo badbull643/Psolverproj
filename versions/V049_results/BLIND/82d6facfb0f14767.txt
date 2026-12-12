@@ -1,0 +1,57 @@
+Let x1 through x8 be bits. All five equations below are modulo 2. Find the minimum number of ones among the eight bits. Give a rigorous proof, including an attaining assignment and a lower bound.
+E1: x1 + x3 + x6 + x8 = 1
+E2: x2 + x4 + x5 + x6 + x7 + x8 = 1
+E3: x1 + x2 + x3 + x5 + x6 + x7 + x8 = 0
+E4: x1 + x2 + x4 + x5 + x7 = 0
+E5: x2 + x4 + x5 + x6 + x8 = 1
+
+RESPONSE
+To solve the given system of equations modulo 2, we will first simplify and analyze the equations step by step. The equations are:
+
+E1: \( x_1 + x_3 + x_6 + x_8 = 1 \)
+E2: \( x_2 + x_4 + x_5 + x_6 + x_7 + x_8 = 1 \)
+E3: \( x_1 + x_2 + x_3 + x_5 + x_6 + x_7 + x_8 = 0 \)
+E4: \( x_1 + x_2 + x_4 + x_5 + x_7 = 0 \)
+E5: \( x_2 + x_4 + x_5 + x_6 + x_8 = 1 \)
+
+We will use the method of combining equations to simplify the system.
+
+### Step 1: Combine Equations
+First, let's combine E1 and E5:
+\[ E1 + E5: (x_1 + x_3 + x_6 + x_8) + (x_2 + x_4 + x_5 + x_6 + x_8) = 1 + 1 \]
+\[ x_1 + x_2 + x_3 + x_4 + x_5 + 2x_6 + 2x_8 = 0 \]
+Since \(2x_6 \equiv 0 \pmod{2}\) and \(2x_8 \equiv 0 \pmod{2}\), we get:
+\[ x_1 + x_2 + x_3 + x_4 + x_5 = 0 \quad \text{(Equation 6)} \]
+
+Next, let's combine E2 and E5:
+\[ E2 + E5: (x_2 + x_4 + x_5 + x_6 + x_7 + x_8) + (x_2 + x_4 + x_5 + x_6 + x_8) = 1 + 1 \]
+\[ 2x_2 + 2x_4 + 2x_5 + 2x_6 + x_7 + 2x_8 = 0 \]
+Since \(2x_2 \equiv 0 \pmod{2}\), \(2x_4 \equiv 0 \pmod{2}\), \(2x_5 \equiv 0 \pmod{2}\), and \(2x_8 \equiv 0 \pmod{2}\), we get:
+\[ x_7 = 0 \quad \text{(Equation 7)} \]
+
+Now, let's combine E1 and E3:
+\[ E1 + E3: (x_1 + x_3 + x_6 + x_8) + (x_1 + x_2 + x_3 + x_5 + x_6 + x_7 + x_8) = 1 + 0 \]
+\[ 2x_1 + x_2 + 2x_3 + x_5 + 2x_6 + x_7 + 2x_8 = 1 \]
+Since \(2x_1 \equiv 0 \pmod{2}\), \(2x_3 \equiv 0 \pmod{2}\), \(2x_6 \equiv 0 \pmod{2}\), and \(2x_8 \equiv 0 \pmod{2}\), we get:
+\[ x_2 + x_5 = 1 \quad \text{(Equation 8)} \]
+
+Next, let's combine E2 and E4:
+\[ E2 + E4: (x_2 + x_4 + x_5 + x_6 + x_7 + x_8) + (x_1 + x_2 + x_4 + x_5 + x_7) = 1 + 0 \]
+\[ x_1 + 2x_2 + 2x_4 + 2x_5 + x_6 + 2x_7 + x_8 = 1 \]
+Since \(2x_2 \equiv 0 \pmod{2}\), \(2x_4 \equiv 0 \pmod{2}\), \(2x_5 \equiv 0 \pmod{2}\), and \(2x_7 \equiv 0 \pmod{2}\), we get:
+\[ x_1 + x_6 + x_8 = 1 \quad \text{(Equation 9)} \]
+
+Finally, let's combine E3 and E4:
+\[ E3 + E4: (x_1 + x_2 + x_3 + x_5 + x_6 + x_7 + x_8) + (x_1 + x_2 + x_4 + x_5 + x_7) = 0 + 0 \]
+\[ 2x_1 + 2x_2 + x_3 + x_4 + 2x_5 + 2x_6 + 2x_7 + 2x_8 = 0 \]
+Since \(2x_1 \equiv 0 \pmod{2}\), \(2x_2 \equiv 0 \pmod{2}\), \(2x_5 \equiv 0 \pmod{2}\), \(2x_6 \equiv 0 \pmod{2}\), and \(2x_7 \equiv 0 \pmod{2}\), we get:
+\[ x_3 + x_4 = 0 \quad \text{(Equation 10)} \]
+
+### Step 2: Simplify and Solve
+From Equation 10, we have:
+\[ x_3 = x_4 \]
+
+From Equation 8, we have:
+\[ x_2 + x_5 = 1 \]
+
+From Equation 7, we have:

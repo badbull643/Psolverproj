@@ -1,0 +1,65 @@
+Let x1 through x8 be bits. All five equations below are modulo 2. Find the minimum number of ones among the eight bits. Give a rigorous proof, including an attaining assignment and a lower bound.
+E1: x1 + x3 + x6 + x7 = 0
+E2: x1 + x2 + x5 + x6 + x7 = 0
+E3: x3 + x5 + x6 + x7 = 1
+E4: x1 + x2 + x8 = 1
+E5: x3 + x4 + x5 + x6 + x7 + x8 = 1
+
+RESPONSE
+To find the minimum number of ones among the eight bits \(x_1, x_2, \ldots, x_8\) that satisfy the given equations, we will analyze the equations step by step and derive a feasible assignment.
+
+Given equations:
+1. \(x_1 + x_3 + x_6 + x_7 \equiv 0 \pmod{2}\)
+2. \(x_1 + x_2 + x_5 + x_6 + x_7 \equiv 0 \pmod{2}\)
+3. \(x_3 + x_5 + x_6 + x_7 \equiv 1 \pmod{2}\)
+4. \(x_1 + x_2 + x_8 \equiv 1 \pmod{2}\)
+5. \(x_3 + x_4 + x_5 + x_6 + x_7 + x_8 \equiv 1 \pmod{2}\)
+
+We will use the derived equations to simplify and find a feasible assignment.
+
+### Step 1: Simplify the equations
+From the given equations, we can derive the following:
+- From E1 and E2: \(x_1 + x_3 + x_6 + x_7 \equiv 0 \pmod{2}\) and \(x_1 + x_2 + x_5 + x_6 + x_7 \equiv 0 \pmod{2}\)
+  \[
+  (x_1 + x_2 + x_5 + x_6 + x_7) - (x_1 + x_3 + x_6 + x_7) \equiv 0 \pmod{2} \implies x_2 + x_5 - x_3 \equiv 0 \pmod{2} \implies x_2 + x_5 \equiv x_3 \pmod{2}
+  \]
+  So, \(x_3 = x_2 + x_5 \pmod{2}\).
+
+- From E3: \(x_3 + x_5 + x_6 + x_7 \equiv 1 \pmod{2}\)
+  \[
+  x_3 + x_5 + x_6 + x_7 \equiv 1 \pmod{2}
+  \]
+
+- From E4: \(x_1 + x_2 + x_8 \equiv 1 \pmod{2}\)
+
+- From E5: \(x_3 + x_4 + x_5 + x_6 + x_7 + x_8 \equiv 1 \pmod{2}\)
+
+### Step 2: Substitute and simplify
+Using \(x_3 = x_2 + x_5 \pmod{2}\) in E3:
+\[
+(x_2 + x_5) + x_5 + x_6 + x_7 \equiv 1 \pmod{2} \implies x_2 + x_6 + x_7 \equiv 1 \pmod{2}
+\]
+
+Now we have:
+1. \(x_1 + x_3 + x_6 + x_7 \equiv 0 \pmod{2}\)
+2. \(x_1 + x_2 + x_5 + x_6 + x_7 \equiv 0 \pmod{2}\)
+3. \(x_2 + x_6 + x_7 \equiv 1 \pmod{2}\)
+4. \(x_1 + x_2 + x_8 \equiv 1 \pmod{2}\)
+5. \(x_2 + x_4 + x_5 + x_6 + x_7 + x_8 \equiv 1 \pmod{2}\)
+
+### Step 3: Find a feasible assignment
+We will try to find a feasible assignment by checking small values of bits.
+
+#### Check \(x_1 = 1\):
+- From E1: \(1 + x_3 + x_6 + x_7 \equiv 0 \pmod{2} \implies x_3 + x_6 + x_7 \equiv 1 \pmod{2}\)
+- From E2: \(1 + x_2 + x_5 + x_6 + x_7 \equiv 0 \pmod{2} \implies x_2 + x_5 + x_6 + x_7 \equiv 1 \pmod{2}\)
+
+#### Check \(x_2 = 1\):
+- From E3: \(1 + x_5 + x_6 + x_7 \equiv 1 \pmod{2} \implies x_5 + x_6 + x_7 \equiv 0 \pmod{2}\)
+- From E4: \(1 + 1 + x_8 \equiv 1 \pmod{2} \implies x_8 \equiv 1 \pmod{2} \implies x_8 = 1\)
+- From E5: \(1 + x_4 + x_5 + x_6 + x_7 + 1 \equiv 1 \pmod{2} \implies x_4 + x_5 + x_6 + x_7 \equiv 0 \pmod{2}\)
+
+#### Check \(x_5 = 0\):
+- From \(x_3 = x_2 + x_5 \pmod{2}\): \(x_3 = 1 + 0 \equiv 1 \pmod{2} \implies x_3 = 1\)
+- From \(x_5 + x_6 + x_7 \equiv 0 \pmod{2}\): \(0 + x_6 + x_7 \equiv 0 \pmod{2} \implies x_6 + x_7 \equiv 0 \pmod{2}\)
+- From \(x_4 + x_5 + x_

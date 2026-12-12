@@ -1,0 +1,76 @@
+Let x1 through x8 be bits. All five equations below are modulo 2. Find the minimum number of ones among the eight bits. Give a rigorous proof, including an attaining assignment and a lower bound.
+E1: x1 + x4 + x5 + x7 + x8 = 0
+E2: x2 + x4 = 0
+E3: x4 + x7 = 0
+E4: x2 + x3 + x8 = 1
+E5: x2 + x4 + x5 + x8 = 0
+
+RESPONSE
+To find the minimum number of ones among the eight bits \(x_1, x_2, \ldots, x_8\) that satisfy the given equations modulo 2, we will analyze the equations step by step and derive the necessary conditions.
+
+Given equations:
+1. \(x_1 + x_4 + x_5 + x_7 + x_8 = 0\)
+2. \(x_2 + x_4 = 0\)
+3. \(x_4 + x_7 = 0\)
+4. \(x_2 + x_3 + x_8 = 1\)
+5. \(x_2 + x_4 + x_5 + x_8 = 0\)
+
+### Step 1: Simplify and Analyze the Equations
+
+From equation (2):
+\[ x_2 + x_4 = 0 \implies x_2 = x_4 \]
+
+From equation (3):
+\[ x_4 + x_7 = 0 \implies x_4 = x_7 \]
+
+Thus, we have:
+\[ x_2 = x_4 = x_7 \]
+
+Substitute \(x_4 = x_7\) into equation (1):
+\[ x_1 + x_4 + x_5 + x_4 + x_8 = 0 \implies x_1 + 2x_4 + x_5 + x_8 = 0 \implies x_1 + x_5 + x_8 = 0 \]
+
+Substitute \(x_4 = x_7\) into equation (5):
+\[ x_2 + x_4 + x_5 + x_8 = 0 \implies x_2 + x_4 + x_5 + x_8 = 0 \implies x_2 + x_5 + x_8 = 0 \]
+
+### Step 2: Combine and Simplify Further
+
+From the simplified equations:
+\[ x_1 + x_5 + x_8 = 0 \]
+\[ x_2 + x_5 + x_8 = 0 \]
+
+Subtract the second equation from the first:
+\[ (x_1 + x_5 + x_8) - (x_2 + x_5 + x_8) = 0 \implies x_1 - x_2 = 0 \implies x_1 = x_2 \]
+
+Since \(x_2 = x_4 = x_7\), we have:
+\[ x_1 = x_2 = x_4 = x_7 \]
+
+### Step 3: Substitute Back into Remaining Equations
+
+Substitute \(x_1 = x_2 = x_4 = x_7\) into equation (4):
+\[ x_2 + x_3 + x_8 = 1 \implies x_1 + x_3 + x_8 = 1 \]
+
+### Step 4: Determine the Values
+
+We now have:
+\[ x_1 = x_2 = x_4 = x_7 \]
+\[ x_1 + x_3 + x_8 = 1 \]
+
+To satisfy \(x_1 + x_3 + x_8 = 1\), we need exactly one of \(x_3\) or \(x_8\) to be 1, and \(x_1\) to be 0 (since \(x_1 = x_2 = x_4 = x_7\)).
+
+Thus, the values are:
+\[ x_1 = 0, x_2 = 0, x_4 = 0, x_7 = 0, x_3 = 1, x_8 = 0 \]
+
+### Step 5: Verify the Solution
+
+Verify the solution with the original equations:
+1. \(0 + 0 + 0 + 0 + 0 = 0\) (True)
+2. \(0 + 0 = 0\) (True)
+3. \(0 + 0 = 0\) (True)
+4. \(0 + 1 + 0 = 1\) (True)
+5. \(0 + 0 + 0 + 0 = 0\) (True)
+
+The solution is valid. The number of ones in this assignment is 1.
+
+### Conclusion
+
+The minimum number of ones among the eight bits is \(\boxed{1}\).

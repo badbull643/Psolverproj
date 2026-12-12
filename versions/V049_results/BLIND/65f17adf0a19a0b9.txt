@@ -1,0 +1,94 @@
+Let x1 through x8 be bits. All five equations below are modulo 2. Find the minimum number of ones among the eight bits. Give a rigorous proof, including an attaining assignment and a lower bound.
+E1: x1 + x3 + x6 + x7 = 0
+E2: x1 + x2 + x5 + x6 + x7 = 0
+E3: x3 + x5 + x6 + x7 = 1
+E4: x1 + x2 + x8 = 1
+E5: x3 + x4 + x5 + x6 + x7 + x8 = 1
+
+RESPONSE
+To solve the problem, we need to find the minimum number of ones among the eight bits \(x_1, x_2, \ldots, x_8\) that satisfy the given equations modulo 2. The equations are:
+
+1. \(x_1 + x_3 + x_6 + x_7 = 0\)
+2. \(x_1 + x_2 + x_5 + x_6 + x_7 = 0\)
+3. \(x_3 + x_5 + x_6 + x_7 = 1\)
+4. \(x_1 + x_2 + x_8 = 1\)
+5. \(x_3 + x_4 + x_5 + x_6 + x_7 + x_8 = 1\)
+
+### Step 1: Analyze the Equations
+
+First, let's analyze the equations to see if we can find a pattern or a way to simplify them.
+
+From \(E1\) and \(E2\):
+\[ x_1 + x_3 + x_6 + x_7 = 0 \]
+\[ x_1 + x_2 + x_5 + x_6 + x_7 = 0 \]
+
+Subtracting \(E1\) from \(E2\):
+\[ (x_1 + x_2 + x_5 + x_6 + x_7) - (x_1 + x_3 + x_6 + x_7) = 0 \]
+\[ x_2 + x_5 - x_3 = 0 \]
+\[ x_2 + x_5 = x_3 \]
+
+From \(E3\):
+\[ x_3 + x_5 + x_6 + x_7 = 1 \]
+
+Substituting \(x_3 = x_2 + x_5\) into \(E3\):
+\[ (x_2 + x_5) + x_5 + x_6 + x_7 = 1 \]
+\[ x_2 + 2x_5 + x_6 + x_7 = 1 \]
+Since \(2x_5 \equiv 0 \pmod{2}\):
+\[ x_2 + x_6 + x_7 = 1 \]
+
+From \(E4\):
+\[ x_1 + x_2 + x_8 = 1 \]
+
+From \(E5\):
+\[ x_3 + x_4 + x_5 + x_6 + x_7 + x_8 = 1 \]
+Substituting \(x_3 = x_2 + x_5\):
+\[ (x_2 + x_5) + x_4 + x_5 + x_6 + x_7 + x_8 = 1 \]
+\[ x_2 + 2x_5 + x_4 + x_6 + x_7 + x_8 = 1 \]
+Since \(2x_5 \equiv 0 \pmod{2}\):
+\[ x_2 + x_4 + x_6 + x_7 + x_8 = 1 \]
+
+### Step 2: Find a Solution
+
+We now have the simplified system:
+1. \( x_1 + x_3 + x_6 + x_7 = 0 \)
+2. \( x_2 + x_6 + x_7 = 1 \)
+3. \( x_1 + x_2 + x_8 = 1 \)
+4. \( x_2 + x_4 + x_6 + x_7 + x_8 = 1 \)
+
+Let's try to find a solution by assigning values to the variables.
+
+#### Assigning Values:
+- Let \(x_2 = 1\), \(x_6 = 0\), \(x_7 = 0\):
+  - From \(E2\): \(1 + 0 + 0 = 1 \neq 0\), so this assignment is incorrect.
+
+- Let \(x_2 = 0\), \(x_6 = 1\), \(x_7 = 1\):
+  - From \(E2\): \(0 + 1 + 1 + 1 = 1 \neq 0\), so this assignment is incorrect.
+
+- Let \(x_2 = 1\), \(x_6 = 1\), \(x_7 = 0\):
+  - From \(E2\): \(1 + 1 + 1 + 0 = 1 \neq 0\), so this assignment is incorrect.
+
+- Let \(x_2 = 0\), \(x_6 = 0\), \(x_7 = 1\):
+  - From \(E2\): \(0 + 0 + 0 + 1 = 1 \neq 0\), so this assignment is incorrect.
+
+- Let \(x_2 = 1\), \(x_6 = 0\), \(x_7 = 1\):
+  - From \(E2\): \(1 + 0 + 0 + 1 = 0\), so this assignment is correct.
+
+Now, we have:
+- \(x_2 = 1\)
+- \(x_6 = 0\)
+- \(x_7 = 1\)
+
+From \(E1\):
+\[ x_1 + x_3 + 0 + 1 = 0 \]
+\[ x_1 + x_3 = 1 \]
+
+From \(E4\):
+\[ x_1 + 1 + x_8 = 1 \]
+\[ x_1 + x_8 = 0 \]
+
+From \(E5\):
+\[ x_3 + x_4 + 0 + 0 + 1 + x_8 = 1 \]
+\[ x_3 + x_4 + x_8 = 0 \]
+
+From \(E3\):
+\[ x_3 + 0 + 0 + 1 = 1

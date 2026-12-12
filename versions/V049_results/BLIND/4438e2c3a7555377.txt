@@ -1,0 +1,80 @@
+Let x1 through x8 be bits. All five equations below are modulo 2. Find the minimum number of ones among the eight bits. Give a rigorous proof, including an attaining assignment and a lower bound.
+E1: x1 + x4 + x5 + x7 + x8 = 0
+E2: x2 + x4 = 0
+E3: x4 + x7 = 0
+E4: x2 + x3 + x8 = 1
+E5: x2 + x4 + x5 + x8 = 0
+
+RESPONSE
+To solve the problem, we need to find the minimum number of ones among the eight bits \(x_1, x_2, x_3, x_4, x_5, x_6, x_7, x_8\) that satisfy the given equations modulo 2. The equations are:
+
+1. \(x_1 + x_4 + x_5 + x_7 + x_8 = 0\)
+2. \(x_2 + x_4 = 0\)
+3. \(x_4 + x_7 = 0\)
+4. \(x_2 + x_3 + x_8 = 1\)
+5. \(x_2 + x_4 + x_5 + x_8 = 0\)
+
+### Step-by-Step Solution
+
+1. **Simplify Equation 2:**
+   \[
+   x_2 + x_4 = 0 \implies x_2 = x_4
+   \]
+
+2. **Simplify Equation 3:**
+   \[
+   x_4 + x_7 = 0 \implies x_7 = x_4
+   \]
+
+3. **Substitute \(x_2 = x_4\) and \(x_7 = x_4\) into Equation 5:**
+   \[
+   x_2 + x_4 + x_5 + x_8 = 0 \implies x_4 + x_4 + x_5 + x_8 = 0 \implies x_5 + x_8 = 0 \implies x_5 = x_8
+   \]
+
+4. **Substitute \(x_2 = x_4\), \(x_7 = x_4\), and \(x_5 = x_8\) into Equation 4:**
+   \[
+   x_2 + x_3 + x_8 = 1 \implies x_4 + x_3 + x_8 = 1
+   \]
+
+5. **Substitute \(x_5 = x_8\) into Equation 1:**
+   \[
+   x_1 + x_4 + x_5 + x_7 + x_8 = 0 \implies x_1 + x_4 + x_8 + x_4 + x_8 = 0 \implies x_1 + 2x_4 + 2x_8 = 0 \implies x_1 = 0
+   \]
+   (since \(2x_4 \equiv 0 \pmod{2}\) and \(2x_8 \equiv 0 \pmod{2}\))
+
+6. **Simplify the system:**
+   - From \(x_1 = 0\), we have:
+     \[
+     0 + x_4 + x_8 + x_4 + x_8 = 0 \implies 2x_4 + 2x_8 = 0 \implies x_4 + x_8 = 0 \implies x_4 = x_8
+     \]
+   - From \(x_4 + x_3 + x_8 = 1\), and knowing \(x_4 = x_8\):
+     \[
+     x_4 + x_3 + x_4 = 1 \implies 2x_4 + x_3 = 1 \implies x_3 = 1
+     \]
+     (since \(2x_4 \equiv 0 \pmod{2}\))
+
+7. **Assign values:**
+   - \(x_1 = 0\)
+   - \(x_2 = x_4\)
+   - \(x_3 = 1\)
+   - \(x_4 = x_8\)
+   - \(x_5 = x_8\)
+   - \(x_7 = x_4\)
+
+8. **Find the minimum number of ones:**
+   - Let \(x_4 = 1\), then \(x_2 = 1\), \(x_8 = 1\), \(x_5 = 1\), \(x_7 = 1\).
+   - The bits are: \(x_1 = 0\), \(x_2 = 1\), \(x_3 = 1\), \(x_4 = 1\), \(x_5 = 1\), \(x_6 = 0\), \(x_7 = 1\), \(x_8 = 1\).
+
+Thus, the minimum number of ones is 5, and an attaining assignment is:
+\[
+x_1 = 0, x_2 = 1, x_3 = 1, x_4 = 1, x_5 = 1, x_6 = 0, x_7 = 1, x_8 = 1
+\]
+
+### Lower Bound Proof
+
+To prove that 5 is the minimum number of ones, consider the following:
+
+- Each equation modulo 2 involves a sum of bits that must equal 0 or 1.
+- The equations \(x_2 + x_4 = 0\), \(x_4 + x_7 = 0\), and \(x_5 + x_8 = 0\) imply that each pair of bits must be equal (either both 0 or both 1).
+- The equation \(x_4 + x_3 + x_8 = 1\) requires that at least one of \(x_3\), \(x_4\), or \(x_8\) is 1.
+- The equation \(x_1 + x_4 + x_5 + x_7 + x_8 = 0\) involves five bits, and since \(x_4 = x_8\) and \(x_5 = x_8\), we have \(x_1 + x_4 + x_4 + x_7 + x_4 = 0\), which

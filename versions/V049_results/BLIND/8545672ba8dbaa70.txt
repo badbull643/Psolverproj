@@ -1,0 +1,85 @@
+Let x1 through x8 be bits. All five equations below are modulo 2. Find the minimum number of ones among the eight bits. Give a rigorous proof, including an attaining assignment and a lower bound.
+E1: x1 + x6 + x7 + x8 = 0
+E2: x1 + x2 + x3 + x4 + x5 + x6 = 1
+E3: x1 + x2 + x4 + x6 + x7 = 0
+E4: x1 = 1
+E5: x1 + x4 + x5 + x8 = 0
+
+RESPONSE
+To solve the given system of equations modulo 2, we need to find the minimum number of ones among the eight bits \(x_1, x_2, x_3, x_4, x_5, x_6, x_7, x_8\). The equations are:
+
+1. \(x_1 + x_6 + x_7 + x_8 = 0\)
+2. \(x_1 + x_2 + x_3 + x_4 + x_5 + x_6 = 1\)
+3. \(x_1 + x_2 + x_4 + x_6 + x_7 = 0\)
+4. \(x_1 = 1\)
+5. \(x_1 + x_4 + x_5 + x_8 = 0\)
+
+First, we substitute \(x_1 = 1\) into the equations.
+
+### Substituting \(x_1 = 1\):
+
+1. \(1 + x_6 + x_7 + x_8 = 0 \implies x_6 + x_7 + x_8 = 1\)
+2. \(1 + x_2 + x_3 + x_4 + x_5 + x_6 = 1 \implies x_2 + x_3 + x_4 + x_5 + x_6 = 0\)
+3. \(1 + x_2 + x_4 + x_6 + x_7 = 0 \implies x_2 + x_4 + x_6 + x_7 = 0\)
+4. \(1 + x_4 + x_5 + x_8 = 0 \implies x_4 + x_5 + x_8 = 0\)
+
+Now we have the simplified system:
+
+1. \(x_6 + x_7 + x_8 = 1\)
+2. \(x_2 + x_3 + x_4 + x_5 + x_6 = 0\)
+3. \(x_2 + x_4 + x_6 + x_7 = 0\)
+4. \(x_4 + x_5 + x_8 = 0\)
+
+### Analyzing the simplified system:
+
+From equation 4: \(x_4 + x_5 + x_8 = 0\), we can express \(x_8\) in terms of \(x_4\) and \(x_5\):
+\[ x_8 = x_4 + x_5 \]
+
+Substitute \(x_8 = x_4 + x_5\) into equation 1:
+\[ x_6 + x_7 + (x_4 + x_5) = 1 \implies x_6 + x_7 + x_4 + x_5 = 1 \]
+
+Now we have:
+1. \(x_6 + x_7 + x_4 + x_5 = 1\)
+2. \(x_2 + x_3 + x_4 + x_5 + x_6 = 0\)
+3. \(x_2 + x_4 + x_6 + x_7 = 0\)
+
+### Finding a solution:
+
+We need to find values for \(x_2, x_3, x_4, x_5, x_6, x_7\) that satisfy these equations. Let's try to find a solution by assigning values step-by-step.
+
+#### Trying \(x_4 = 0\):
+
+1. \(x_6 + x_7 + x_5 = 1\)
+2. \(x_2 + x_3 + x_5 + x_6 = 0\)
+3. \(x_2 + x_6 + x_7 = 0\)
+
+From equation 3: \(x_2 + x_6 + x_7 = 0\), we can express \(x_2\) in terms of \(x_6\) and \(x_7\):
+\[ x_2 = x_6 + x_7 \]
+
+Substitute \(x_2 = x_6 + x_7\) into equation 2:
+\[ (x_6 + x_7) + x_3 + x_5 + x_6 = 0 \implies x_6 + x_7 + x_3 + x_5 + x_6 = 0 \implies 2x_6 + x_7 + x_3 + x_5 = 0 \implies x_7 + x_3 + x_5 = 0 \]
+
+Now we have:
+1. \(x_6 + x_7 + x_5 = 1\)
+2. \(x_7 + x_3 + x_5 = 0\)
+
+From equation 2: \(x_7 + x_3 + x_5 = 0\), we can express \(x_3\) in terms of \(x_7\) and \(x_5\):
+\[ x_3 = x_7 + x_5 \]
+
+Substitute \(x_3 = x_7 + x_5\) into equation 1:
+\[ x_6 + x_7 + x_5 = 1 \]
+
+We need to find values for \(x_6, x_7, x_5\) that satisfy this equation. Let's try \(x_5 = 1\):
+\[ x_6 + x_7 + 1 = 1 \implies x_6 + x_7 = 0 \implies x_6 = x_7 \]
+
+Now we have:
+\[ x_6 = x_7 \]
+
+Substitute \(x_6 = x_7\) and \(x_5 = 1\) into the equations:
+\[ x_3 = x_7 + 1 \]
+
+Let's try \(x_7 = 0\):
+\[ x_6 = 0, x_3 = 1 \]
+
+Now we have:
+\[ x

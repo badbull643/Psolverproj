@@ -1,0 +1,95 @@
+Let x1 through x8 be bits. All five equations below are modulo 2. Find the minimum number of ones among the eight bits. Give a rigorous proof, including an attaining assignment and a lower bound.
+E1: x2 + x4 + x5 + x6 + x7 = 1
+E2: x1 + x4 + x6 + x7 = 0
+E3: x6 + x7 + x8 = 1
+E4: x4 + x8 = 0
+E5: x1 + x3 + x6 + x8 = 0
+
+RESPONSE
+To solve the given system of equations modulo 2, we will first simplify and analyze the equations step by step. The equations are:
+
+E1: \( x_2 + x_4 + x_5 + x_6 + x_7 = 1 \)
+E2: \( x_1 + x_4 + x_6 + x_7 = 0 \)
+E3: \( x_6 + x_7 + x_8 = 1 \)
+E4: \( x_4 + x_8 = 0 \)
+E5: \( x_1 + x_3 + x_6 + x_8 = 0 \)
+
+We will use the method of simplification and substitution to find the minimum number of ones among the eight bits.
+
+### Step 1: Simplify and Analyze the Equations
+
+First, let's list the equations again for clarity:
+1. \( x_2 + x_4 + x_5 + x_6 + x_7 = 1 \)
+2. \( x_1 + x_4 + x_6 + x_7 = 0 \)
+3. \( x_6 + x_7 + x_8 = 1 \)
+4. \( x_4 + x_8 = 0 \)
+5. \( x_1 + x_3 + x_6 + x_8 = 0 \)
+
+### Step 2: Find Initial Relationships
+
+From E4: \( x_4 + x_8 = 0 \), we get:
+\[ x_8 = x_4 \]
+
+Substitute \( x_8 = x_4 \) into E3:
+\[ x_6 + x_7 + x_4 = 1 \]
+
+Now, substitute \( x_8 = x_4 \) into E5:
+\[ x_1 + x_3 + x_6 + x_4 = 0 \]
+
+### Step 3: Simplify E2 and E1
+
+From E2: \( x_1 + x_4 + x_6 + x_7 = 0 \), and using \( x_8 = x_4 \), we get:
+\[ x_1 + x_4 + x_6 + x_7 = 0 \]
+
+From E1: \( x_2 + x_4 + x_5 + x_6 + x_7 = 1 \), and using \( x_8 = x_4 \), we get:
+\[ x_2 + x_4 + x_5 + x_6 + x_7 = 1 \]
+
+### Step 4: Combine and Simplify
+
+We now have:
+1. \( x_2 + x_4 + x_5 + x_6 + x_7 = 1 \)
+2. \( x_1 + x_4 + x_6 + x_7 = 0 \)
+3. \( x_6 + x_7 + x_4 = 1 \)
+4. \( x_1 + x_3 + x_6 + x_4 = 0 \)
+
+### Step 5: Find a Feasible Solution
+
+Let's try to find a feasible solution by assigning values to the variables.
+
+#### Assign \( x_4 = 1 \):
+- From \( x_4 + x_8 = 0 \), we get \( x_8 = 0 \).
+- From \( x_6 + x_7 + x_4 = 1 \), we get \( x_6 + x_7 + 1 = 1 \), so \( x_6 + x_7 = 0 \).
+
+Now, we have:
+- \( x_4 = 1 \)
+- \( x_8 = 0 \)
+- \( x_6 + x_7 = 0 \)
+
+#### Assign \( x_6 = 0 \) and \( x_7 = 0 \):
+- From \( x_1 + x_4 + x_6 + x_7 = 0 \), we get \( x_1 + 1 + 0 + 0 = 0 \), so \( x_1 = 1 \).
+- From \( x_2 + x_4 + x_5 + x_6 + x_7 = 1 \), we get \( x_2 + 1 + x_5 + 0 + 0 = 1 \), so \( x_2 + x_5 = 0 \).
+
+Now, we have:
+- \( x_1 = 1 \)
+- \( x_2 + x_5 = 0 \)
+
+#### Assign \( x_2 = 0 \) and \( x_5 = 0 \):
+- From \( x_1 + x_3 + x_6 + x_8 = 0 \), we get \( 1 + x_3 + 0 + 0 = 0 \), so \( x_3 = 1 \).
+
+Now, we have:
+- \( x_1 = 1 \)
+- \( x_2 = 0 \)
+- \( x_3 = 1 \)
+- \( x_4 = 1 \)
+- \( x_5 = 0 \)
+- \( x_6 = 0 \)
+- \( x_7 = 0 \)
+- \( x_8 = 0 \)
+
+### Step 6: Verify the Solution
+
+Let's verify the solution by substituting back into the original equations:
+1. \( x_2 + x_4 + x_5 + x_6 + x_7 = 0 + 1 + 0 + 0 + 0 = 1 \) (True)
+2. \( x_1 + x_4 + x_6 + x_7 = 1 + 1 + 0 + 0 = 0 \) (True)
+3. \( x_6 + x_7 + x_8 = 0 + 0 + 0 = 0 \) (True)
+4. \( x_4 + x_8

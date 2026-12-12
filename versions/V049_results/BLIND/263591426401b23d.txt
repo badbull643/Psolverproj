@@ -1,0 +1,58 @@
+Let x1 through x8 be bits. All five equations below are modulo 2. Find the minimum number of ones among the eight bits. Give a rigorous proof, including an attaining assignment and a lower bound.
+E1: x1 + x3 + x6 + x7 = 0
+E2: x1 + x2 + x5 + x6 + x7 = 0
+E3: x3 + x5 + x6 + x7 = 1
+E4: x1 + x2 + x8 = 1
+E5: x3 + x4 + x5 + x6 + x7 + x8 = 1
+
+RESPONSE
+To find the minimum number of ones among the eight bits \(x_1, x_2, \ldots, x_8\), we will analyze the given equations modulo 2 and derive logical deductions step by step.
+
+### Given Equations:
+1. \(x_1 + x_3 + x_6 + x_7 = 0\)
+2. \(x_1 + x_2 + x_5 + x_6 + x_7 = 0\)
+3. \(x_3 + x_5 + x_6 + x_7 = 1\)
+4. \(x_1 + x_2 + x_8 = 1\)
+5. \(x_3 + x_4 + x_5 + x_6 + x_7 + x_8 = 1\)
+
+### Step-by-Step Analysis:
+
+1. **Equation Analysis:**
+   - From \(E1\): \(x_1 + x_3 + x_6 + x_7 = 0\)
+   - From \(E2\): \(x_1 + x_2 + x_5 + x_6 + x_7 = 0\)
+   - From \(E3\): \(x_3 + x_5 + x_6 + x_7 = 1\)
+   - From \(E4\): \(x_1 + x_2 + x_8 = 1\)
+   - From \(E5\): \(x_3 + x_4 + x_5 + x_6 + x_7 + x_8 = 1\)
+
+2. **Simplify and Combine Equations:**
+   - Subtract \(E1\) from \(E2\):
+     \[
+     (x_1 + x_2 + x_5 + x_6 + x_7) - (x_1 + x_3 + x_6 + x_7) = 0 \implies x_2 + x_5 - x_3 = 0 \implies x_2 + x_5 = x_3 \quad \text{(Equation [1,2])}
+     \]
+   - Combine \(E1\) and \(E3\):
+     \[
+     (x_1 + x_3 + x_6 + x_7) + (x_3 + x_5 + x_6 + x_7) = 1 \implies x_1 + x_3 + x_6 + x_7 + x_3 + x_5 + x_6 + x_7 = 1 \implies x_1 + x_5 + 2x_3 + 2x_6 + 2x_7 = 1 \implies x_1 + x_5 + x_3 + x_6 + x_7 = 1 \quad \text{(Equation [1,3])}
+     \]
+     Since \(x_3 + x_5 + x_6 + x_7 = 1\) (from \(E3\)), we get:
+     \[
+     x_1 + 1 = 1 \implies x_1 = 0
+     \]
+   - Combine \(E2\) and \(E3\):
+     \[
+     (x_1 + x_2 + x_5 + x_6 + x_7) + (x_3 + x_5 + x_6 + x_7) = 1 \implies x_1 + x_2 + x_5 + x_6 + x_7 + x_3 + x_5 + x_6 + x_7 = 1 \implies x_1 + x_2 + x_3 + 2x_5 + 2x_6 + 2x_7 = 1 \implies x_1 + x_2 + x_3 + x_5 + x_6 + x_7 = 1 \quad \text{(Equation [1,2,3])}
+     \]
+     Since \(x_1 + x_2 + x_5 + x_6 + x_7 = 0\) (from \(E2\)), we get:
+     \[
+     x_3 = 1
+     \]
+   - Combine \(E4\) and \(E5\):
+     \[
+     (x_1 + x_2 + x_8) + (x_3 + x_4 + x_5 + x_6 + x_7 + x_8) = 1 \implies x_1 + x_2 + x_8 + x_3 + x_4 + x_5 + x_6 + x_7 + x_8 = 1 \implies x_1 + x_2 + x_3 + x_4 + x_5 + x_6 + x_7 + 2x_8 = 1 \implies x_1 + x_2 + x_3 + x_4 + x_5 + x_6 + x_7 + x_8 = 1 \quad \text{(Equation [2,4,5])}
+     \]
+     Since \(x_1 + x_2 + x_8 = 1\) (from \(E4\)), we get:
+     \[
+     x_3 + x_4 + x_5 + x_6 + x_7 = 0 \implies 1 + x_4 + x_5 + x_6 + x_7 = 0 \implies x_4 + x_5 + x_6 + x_7 = 0
+     \]
+   - Combine \(E3\) and \(E5\):
+     \[
+     (x_3 + x_5 + x_6 + x_7) + (x_3 + x_4 + x_5 + x_6 + x_7 + x_8) = 1 \implies x_3 +
