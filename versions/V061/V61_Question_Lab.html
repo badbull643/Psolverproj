@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When is a clue worth buying? · V61</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ef;color:#163235;font:16px/1.5 system-ui,sans-serif;margin:0}main{max-width:940px;margin:auto;padding:30px 20px}
+h1,h2,p{margin:0 0 13px}h1{font:clamp(32px,5vw,53px)/1.12 Georgia,serif;letter-spacing:-1.4px}h2{font-size:21px}small,.eyebrow{font:650 12px system-ui;text-transform:uppercase;letter-spacing:1.3px;color:#446563}
+section{background:white;border:1px solid #dbe1d9;border-radius:15px;padding:20px;margin-top:14px}
+article{display:grid;grid-template-columns:1fr 1.22fr;gap:15px}
+button,select{background:white;border:1px solid #9aaba7;border-radius:8px;padding:9px 12px;font:600 15px system-ui;color:#134c4b;cursor:pointer}nav{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 8px}button.active{color:#fff;background:#105d57}
+label{display:block;font-weight:550;margin-bottom:15px}output{float:right;color:#155e58;font-weight:680}input{display:block;width:100%;accent-color:#0c746c;margin:10px 0}strong{font-variant-numeric:tabular-nums}.line{display:flex;justify-content:space-between;gap:10px;margin-top:11px}.muted,footer{font-size:14px;color:#506764}footer{margin-top:20px}
+#notice{font-size:17px;background:#fff3e2;padding:13px 16px;border-left:4px solid #d37d43;margin-top:17px}.track{background:#eaf1ed;height:10px;border-radius:5px;margin:5px 0 12px;overflow:hidden}.track i{display:block;background:#13857b;height:100%}
+#big{font:42px Georgia,serif;letter-spacing:-1px;color:#0b6961}#controls{margin-top:0}select{margin-right:7px;margin-bottom:6px;max-width:100%}
+@media(max-width:690px){article{grid-template-columns:1fr;gap:0}main{padding:20px 12px}section{padding:16px}.line{font-size:15px}button{padding:9px}}
+</style>
+<main>
+<p class="eyebrow">The Shape of a Problem &nbsp; / &nbsp; V61</p><h1>When is a clue worth buying?</h1>
+<nav><button id="order">Change the order</button><button id="delay">Ask later</button><button id="data">Explore V61</button></nav>
+<p id="intro"></p><article><section><h2 id="title"></h2>
+<div id="first">
+<label>Chance of row A <output id="pOut"></output><input type="range" min="1" max="99" value="80" id="p"></label>
+<label>Clue accuracy <output id="rOut"></output><input type="range" min="50" max="100" value="65" id="r"></label>
+<label>Cost of checking A <output id="aOut"></output><input type="range" min="1" max="30" value="10" id="a"></label>
+<label>Cost of checking B <output id="bOut"></output><input type="range" min="1" max="30" value="10" id="b"></label>
+<button id="worth">Try a useful clue</button> <button id="reset">Reset</button>
+</div>
+<div id="second">
+<label>Number of clue bits <output id="dOut"></output><input type="range" min="1" max="8" value="3" id="d"></label>
+<label>One rare case in <output id="kOut"></output><input type="range" min="3" max="64" value="8" id="k"></label>
+<p id="rare"></p><p class="muted">This is a separate mathematical example. All eight original benchmark families had zero benefit from waiting at the full-information optimum.</p>
+</div>
+<div id="third">
+<select id="group" aria-label="Problem family"></select><select id="size" aria-label="Fitting examples"><option value="1024">1,024 fit</option><option value="128">128 fit</option></select>
+<p id="desc"></p><p class="muted">Each point averages 12 shuffled encodings and fresh sample draws. Model selection used half the fit count again. Confirmed policies used that many once more.</p>
+</div>
+</section><section aria-live="polite"><p class="eyebrow" id="unit"></p><div id="big"></div><div id="result"></div><div id="notice"></div></section></article>
+<footer>Means count every clue and every row bit needed to exhibit the odd row. Lower is better. The first two tabs are exact illustrations. The last uses the saved V61 results. No network connection required.</footer>
+</main>
+<script>
+const data={"128":{"all":{"base":19.5733236,"cost":18.3471171,"early":18.9272664,"guard":17.2948405,"info":17.1472982,"pick":17.19369,"opt":16.5898438},"braid":{"base":18.0,"cost":14.5104167,"early":19.0,"guard":16.1640625,"info":14.5104167,"pick":14.3645833,"opt":14.0},"fork":{"base":18.0,"cost":8.765625,"early":12.0,"guard":8.78125,"info":8.75,"pick":8.78125,"opt":8.75},"votes":{"base":36.0,"cost":36.9902344,"early":37.0,"guard":36.0,"info":36.2363281,"pick":36.1035156,"opt":34.5},"triangle":{"base":16.4824219,"cost":17.4708659,"early":17.1132812,"guard":16.4824219,"info":16.8476562,"pick":16.8382161,"opt":15.84375},"mixed":{"base":19.0,"cost":11.1497396,"early":13.6432292,"guard":11.8268229,"info":10.984375,"pick":11.1497396,"opt":10.875},"ordered":{"base":13.1041667,"cost":15.8951823,"early":14.671875,"guard":13.1041667,"info":13.1041667,"pick":13.1041667,"opt":12.75},"rare":{"base":18.0,"cost":20.994873,"early":18.9897461,"guard":18.0,"info":18.4954427,"pick":18.7080485,"opt":18.0},"null":{"base":18.0,"cost":21.0,"early":19.0,"guard":18.0,"info":18.25,"pick":18.5,"opt":18.0}},"1024":{"all":{"base":19.4765625,"cost":16.7434082,"early":18.7939148,"guard":16.7897135,"info":16.7057292,"pick":16.6566569,"opt":16.5898438},"braid":{"base":18.0,"cost":14.0,"early":19.0,"guard":14.0,"info":14.0,"pick":14.0,"opt":14.0},"fork":{"base":18.0,"cost":8.75,"early":12.0,"guard":8.75,"info":8.75,"pick":8.75,"opt":8.75},"votes":{"base":36.0,"cost":35.4811198,"early":37.0,"guard":35.875,"info":35.0546875,"pick":34.8255208,"opt":34.5},"triangle":{"base":16.03125,"cost":16.0546875,"early":17.03125,"guard":16.03125,"info":16.1796875,"pick":16.0266927,"opt":15.84375},"mixed":{"base":19.0,"cost":10.8802083,"early":13.5,"guard":10.8802083,"info":10.8802083,"pick":10.8802083,"opt":10.875},"ordered":{"base":12.78125,"cost":12.78125,"early":13.8229167,"guard":12.78125,"info":12.78125,"pick":12.7708333,"opt":12.75},"rare":{"base":18.0,"cost":18.0,"early":18.9971517,"guard":18.0,"info":18.0,"pick":18.0,"opt":18.0},"null":{"base":18.0,"cost":18.0,"early":19.0,"guard":18.0,"info":18.0,"pick":18.0,"opt":18.0}}};
+const defs={all:'All eight families, weighted equally.',braid:'Three individually useless clues jointly predict which half contains the odd row.',fork:'One clue tells you which pair of clues to ask next.',votes:'Two groups of three vote by majority. Combining the two votes predicts a group of rows.',triangle:'The presence of a triangle in a four-vertex graph predicts a group of rows.',mixed:'Some checks cost five times more than others. A pair of clues interacts.',ordered:'The clue changes probabilities but never strictly reverses the optimal checking order.',rare:'The clue is helpful in just one configuration out of 64 of the six trigger bits.',null:'Every clue is independent of the target, even when combined.'};
+const $=id=>document.getElementById(id),num=id=>Number($(id).value),fmt=v=>v.toFixed(3),pct=v=>(100*v).toFixed(1)+'%';
+$('group').innerHTML=Object.keys(defs).map(v=>'<option value="'+v+'">'+(v==='all'?'All families':v[0].toUpperCase()+v.slice(1))+'</option>').join('');
+let tab='order';
+function row(k,v){return '<div class="line"><span>'+k+'</span><strong>'+v+'</strong></div>'}
+function draw(){
+const t=tab;
+for(const [i,z] of ['order','delay','data'].entries()){$(z).className=z===t?'active':'';$(['first','second','third'][i]).hidden=z!==t}
+for(const h of ['p','a','b','r','d','k'])$(h+'Out').textContent=num(h)+(['p','r'].includes(h)?'%':'');
+if(t==='order'){
+$('intro').textContent='Exactly one of two rows is odd. A clue costs one reading and names the correct row with the same accuracy in either case. You still have to check the winning row.';
+$('title').textContent='Adjust the two checks';$('unit').textContent='Net readings saved by buying the clue';
+const p=num('p')/100,r=num('r')/100,a=num('a'),b=num('b'),u=p*r,v=(1-p)*(1-r),s=p*(1-r),w=(1-p)*r;
+const best=(x,y)=>a*x+b*y+Math.min(a*y,b*x),where=(x,y)=>x*a===0&&y*b===0?'—':Math.abs(b*x-a*y)<1e-10?'Tie':b*x>a*y?'A first':'B first';
+const prior=best(p,1-p),post=best(u,v)+best(s,w),gain=prior-post;
+$('big').textContent=(gain>1?'+':'')+fmt(gain-1);
+$('result').innerHTML=row('Before the clue',where(p,1-p))+row('A reported · P(A) '+pct(u/(u+v)),where(u,v))+row('B reported · P(A) '+pct(s/(s+w)),where(s,w))+row('Without clue',fmt(prior))+row('Including clue',fmt(1+post));
+$('notice').textContent=gain<1e-9?'The original order remains optimal. Even a free clue would save no checking work.':gain<=1+1e-9?'The answers change which row comes first. The saving does not exceed the price of the clue.':'Buy the clue. Reordering the checks saves '+fmt(gain)+' readings before paying for it.';
+}else if(t==='delay'){
+const k=num('k'),d=num('d'),price=2*k;
+$('intro').textContent='One row is very likely to be odd. If it is even, the clue bits together locate the odd row among the remaining possibilities.';
+$('title').textContent='A reason to wait';$('unit').textContent='Expected saving from waiting';$('big').textContent=fmt(d*(1-1/k));
+$('rare').textContent='The common row wins '+pct(1-1/k)+' of the time. There are '+(2**d)+' other rows. Each check costs '+price+' readings.';
+$('result').innerHTML=row('Buy all clues first',fmt(price+2+d))+row('Check common row first',fmt(price+2+d/k))+row('Average clues when waiting',fmt(d/k));
+$('notice').textContent='When the common row wins, the answer to every clue would be wasted. After it fails, the very same clues are worth buying.';
+}else{
+const g=$('group').value,R=data[num('size')][g],max=Math.max(...Object.values(R));
+$('title').textContent='Choose a comparison';$('intro').textContent='Compare the average number of readings to complete a proof. The last row uses the true distribution, which the learners never see.';$('unit').textContent='Confirmed portfolio · mean readings';$('big').textContent=fmt(R.guard);$('desc').textContent=defs[g];
+$('result').innerHTML=Object.entries({base:'No clues',early:'Earliest association',info:'Entropy tree',cost:'Cost tree',pick:'Selected portfolio',guard:'Confirmed portfolio',opt:'Known-law optimum'}).map(([key,name])=>row(name,fmt(R[key]))+'<div class="track"><i style="width:'+100*R[key]/max+'%"></i></div>').join('');
+$('notice').textContent='The confirmed portfolio saves '+fmt(R.base-R.guard)+' readings against asking no clues. The comparison excludes the cost of gathering training examples.';
+}}
+for(const id of ['order','delay','data'])$(id).onclick=()=>{tab=id;draw()};
+for(const id of ['p','a','b','r','d','k','group','size'])$(id).oninput=draw;
+$('reset').onclick=()=>{$('p').value=80;$('r').value=65;$('a').value=$('b').value=10;draw()};
+$('worth').onclick=()=>{$('reset').onclick();$('p').value=50;$('r').value=90;draw()};draw();
+</script></html>

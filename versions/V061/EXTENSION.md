@@ -1,0 +1,5 @@
+# Exploratory work after the locked comparison
+
+The guarded portfolio had no observed losses to the no-clue reference, but it lost on mean work to a conventional entropy tree chosen on validation. Keep that result. Use the same unused-by-the-learner confirmation set for a retrospective matched guard on the conventional tree. Also analyse a bound on possible loss obtained from the two policies' terminal orders, without using any confirmation observations. Compare on both policies. No multiple-testing or fresh confirmation claim for this retrospective comparison.
+
+Independently audit the exact full-law reference with the weighted pair-cost identity, and compute an expanded reference allowing interleaved row openings and clue purchases under the same three-question cap. Use the first encoding of each family, since full-information optima are invariant to the permutations and negations. Log every state count and extract policies or reproducible root costs. This tests whether the original two-phase task hides further value. It is an oracle comparison, outside the primary learner contract.
