@@ -1,0 +1,242 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Shape of a Problem · Decision lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#163833;font:16px/1.5 system-ui}main{max-width:1120px;margin:auto;padding:26px 24px}header,.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}header{border-bottom:1px solid #bfc9bf;padding-bottom:14px;font-weight:650}small,label,th,.tag{font:600 12px/1.6 system-ui;letter-spacing:.07em;text-transform:uppercase;color:#496661}h1,h2,p{margin:0 0 12px}h1{font:normal clamp(30px,4vw,46px)/1.13 Georgia;margin:25px 0 10px}h2{font:normal 26px Georgia}nav{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #b7c7bd;border-radius:8px;padding:9px 13px;background:white;max-width:100%}button{cursor:pointer;font-weight:550;font-size:14px}button:hover,button[aria-pressed=true]{background:#d9efdf;border-color:#297159}.primary{background:#145947;color:white;border:none;width:100%;margin:15px 0 4px;padding:13px}.primary:hover{background:#256752}input,select,textarea{display:block;width:100%;margin:5px 0 10px}textarea{font:15px/1.45 monospace;resize:vertical}section{display:grid;grid-template-columns:minmax(300px, .86fr) minmax(0,1.3fr);gap:18px;align-items:start}article{background:white;border-radius:15px;padding:22px;border:1px solid #dce1d8}#hint,footer,#why,#history{font-size:14px;color:#48605d}#err{color:#a4331d}.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:15px;gap:6px}.metrics div{background:#edf2ed;border-radius:8px;padding:9px}strong{display:block;font:32px Georgia}.play{background:#103e38;border-radius:12px;padding:18px;color:white;margin:12px 0 17px}.play small{color:#b9ded2}.play button{min-width:72px;background:#cef599;color:#173e36;border:0}.play button:hover{background:white}#history{color:#d4e3dc;margin:8px 0;overflow-wrap:anywhere}#ask{font:24px Georgia;margin:10px 0}#reset{background:transparent;color:white;text-decoration:underline}table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}td,th{border-bottom:1px solid #dae4de;padding:6px 0}td:first-child,th:first-child{text-align:left}summary{cursor:pointer;font-weight:600}details{margin:15px 0}footer{margin:16px 0}#why{margin:8px 0}#proof{font:14px/1.6 monospace;white-space:pre-wrap}button:focus-visible{outline:3px solid #ea9e22}@media(max-width:760px){section{display:block}article{margin-bottom:12px;padding:15px}main{padding:15px}small,th{font-size:10px}.metrics div{padding:6px}}
+</style>
+<main><header>Shape of a Problem <span class=tag>V48 &nbsp; / &nbsp; Decision lab</span></header>
+<h1>Which question should come first?</h1>
+<p>Find the least you must spend to guarantee a correct answer, whatever the hidden bits turn out to be.</p>
+<nav id=ex></nav>
+<section>
+<article>
+<label for=kind>Problem type</label>
+<select id=kind><option value=expr>Evaluate a Boolean expression</option><option value=xor>Find any false XOR equation</option><option value=table>Evaluate a truth table</option></select>
+<label for=text>Problem</label><textarea rows=6 id=text spellcheck=false></textarea>
+<p id=hint></p>
+<label for=w>Read prices in order from a to h</label><input id=w>
+<label for=mode>Search method</label>
+<select id=mode><option value=lazy>Plan-guided search</option><option value=degree>Degree or minimum read price</option><option value=dp>Direct minimax</option></select>
+<button id=run class=primary>Solve and prove</button>
+<div id=err role=alert></div>
+</article>
+<article id=result aria-live=polite>
+<div class=metrics><div><small>First plan</small><strong id=first></strong></div><div><small>Optimum</small><strong id=cost></strong></div><div><small>States built</small><strong id=states></strong></div></div>
+<div class=play><div class=row><small>Try the strategy</small><small id=paid></small></div><div id=history></div><div id=ask></div>
+<div class=row><div id=answers><button id=zero>0</button> <button id=one>1</button></div><button id=reset>Restart</button></div></div>
+<h2>Why this cost is optimal</h2><div id=why></div>
+<details><summary>Inspect the lower bound</summary><div id=proof></div></details>
+<div class=row><button id=compare>Compare methods</button><button id=save>Export proof ↓</button></div><div id=comp></div>
+</article></section>
+<footer>Runs offline. Up to eight independent bits with positive integer prices from 1 to 99. All possible answers count toward the worst case. The exported JSON includes the encoded task, strategy and lower-bound proof for the separate Python checker.</footer>
+</main>
+<script>
+"use strict";
+function shape(task,mode="lazy"){
+ const start=performance.now(),{w,f}=task,n=w.length,N=1<<n,all=N-1;
+ if(n<1||n>8||w.some(x=>!Number.isInteger(x)||x<1||x>99))throw Error("Use 1–8 prices, each an integer from 1 to 99.");
+ const binary=typeof f==="string";
+ if(binary?!/^[01]+$/.test(f):!Array.isArray(f)||f.some(x=>!Number.isInteger(x)||x<=0||x>65535))throw Error("Enter bits or nonempty answer masks.");
+ if(f.length!==N)throw Error("Expected "+N+" entries for "+n+" prices.");
+ const a=binary?Array.from(f,x=>1<<Number(x)):f;
+ let count={states:0,degree:0,plans:0,obligations:0,attempts:0};
+ let cache=new Map(),memo=new Map(),nodes={},id=0;
+ const bit=x=>31-Math.clz32(x);
+ function state(M,X){
+  const key=M*N+X;
+  if(cache.has(key))return cache.get(key);
+  let common=65535,active=0;
+  for(let j=M;;j=(j-1)&M){
+   common&=a[X+j];
+   for(let h=j;h;h&=h-1)if(a[X+j]!==a[X+(j^(h&-h))])active|=h&-h;
+   if(!j)break;
+  }
+  let I=[],cap=0;
+  if(!common)for(let i=0;i<n;i++)if(M>>i&1){I.push(i);if(active>>i&1)cap+=w[i];}
+  let s={M,X,key,I,cap,active,common,child:[]};cache.set(key,s);count.states++;return s;
+ }
+ function kids(s,i){return s.child[i]??=[state(s.M^(1<<i),s.X),state(s.M^(1<<i),s.X+(1<<i))];}
+ function degree(s){
+  if(s.g!==undefined)return s.g;
+  if(s.common)return s.g=0;
+  if(!binary)return s.g=Math.min(...s.I.map(i=>w[i]));
+  count.degree++;
+  let p=new Int16Array(N),d=0;
+  for(let j=s.M;;j=(j-1)&s.M){p[j]=a[s.X+j]-1;if(!j)break;}
+  for(let i of s.I)for(let j=s.M;j;j=(j-1)&s.M)if(j>>i&1)p[j]-=p[j^(1<<i)];
+  for(let j=s.M;j;j=(j-1)&s.M)if(p[j]){
+   let t=0;for(let h=j;h;h&=h-1)t+=w[bit(h&-h)];d=Math.max(d,t);
+  }
+  return s.g=d;
+ }
+ const leaf=s=>({cost:0,out:bit(s.common&-s.common)});
+ const join=(i,l,r)=>({i,cost:w[i]+Math.max(l.cost,r.cost),children:[l,r]});
+ function order(s){
+  return s.order??=s.I.map(i=>{
+   let [l,r]=kids(s,i);return [i,w[i]+Math.max(l.cap,r.cap),l.cap+r.cap];
+  }).sort((a,b)=>a[1]-b[1]||a[2]-b[2]||a[0]-b[0]).map(t=>t[0]);
+ }
+ function feasible(s){
+  if(s.plan)return s.plan;
+  count.plans++;
+  if(s.common)return s.plan=leaf(s);
+  let i=order(s).find(j=>s.active>>j&1);
+  return s.plan=join(i,...kids(s,i).map(feasible));
+ }
+ const root=state(all,0);
+ let base=mode==="dp"?null:feasible(root),prep=performance.now();
+ function dp(s){
+  if(s.best)return s.best;
+  if(s.common)return s.best=leaf(s);
+  if(degree(s)===s.cap)return s.best=feasible(s);
+  let best;
+  for(let i of s.I)if(s.active>>i&1){
+   let t=join(i,...kids(s,i).map(dp));
+   if(!best||t.cost<best.cost)best=t;
+   if(best.cost===degree(s))break;
+  }
+  return s.best=best;
+ }
+ let greedy=mode.startsWith("greedy"),useU=mode.endsWith("lazy");
+ function prove(s,b){
+  let key=s.key+"."+b;
+  if(memo.has(key))return memo.get(key);
+  count.obligations++;
+  function save(x){memo.set(key,x);return x;}
+  if(s.common)return save({plan:leaf(s)});
+  if(degree(s)>=b)return save({proof:"degree"});
+  if(useU&&s.cap<b)return save({plan:feasible(s)});
+  let replies={};
+  for(let i of order(s)){
+   if(w[i]>=b)continue;
+   const K=kids(s,i),score=t=>useU?feasible(t).cost:degree(t);
+   let j=+(score(K[1])>score(K[0])),res=prove(K[j],b-w[i]);
+   if(!res.proof){
+    if(greedy)return save({});
+    let other=prove(K[1-j],b-w[i]);
+    if(!other.proof)return save({plan:join(i,...(j?[other.plan,res.plan]:[res.plan,other.plan]))});
+    j=1-j;
+   }
+   replies[i]=j;
+  }
+  return save({proof:replies});
+ }
+ let plan=base,ok=true;
+ if(mode==="dp")plan=dp(root);
+ else while(plan.cost){
+  count.attempts++;
+  let res=prove(root,plan.cost);
+  if(res.proof)break;
+  if(greedy){ok=false;break;}
+  if(!(res.plan.cost<plan.cost))throw Error("No descent");
+  plan=res.plan;
+ }
+ const solved=performance.now(),before={...count};
+ function extract(s,b){
+  if(!b)return;
+  let key=s.key+"."+b;
+  if(nodes[key])return;
+  let p;
+  if(mode==="dp"){
+   if(degree(s)>=b)p="degree";
+   else{
+    p={};
+    for(let i of s.I)if(w[i]<b){
+     let K=kids(s,i);
+     p[i]=dp(K[0]).cost>=b-w[i]?0:1;
+    }
+   }
+  }else p=memo.get(key).proof;
+  nodes[key]=p;
+  if(p!=="degree")for(let i in p)extract(kids(s,+i)[p[i]],b-w[i]);
+ }
+ if(ok)extract(root,plan.cost);
+ let done=performance.now();
+ return {task,mode,initial:base?.cost??null,plan,ok,nodes,count,before,ms:[prep-start,solved-prep,done-solved]};
+}
+if(typeof module!=="undefined")module.exports=shape;
+
+function parseTask(kind,text,prices){
+ const w=prices.trim().split(/[\s,]+/).map(Number),n=w.length;
+ if(!prices.trim()||n>8||w.some(x=>!Number.isInteger(x)||x<1||x>99))throw Error("Enter 1–8 integer prices from 1 to 99.");
+ if(text.length>1000)throw Error("Maximum 1,000 characters.");
+ const N=1<<n;
+ if(kind==="table")return {w,f:text.replace(/\s/g,"")};
+ const letters="abcdefgh".slice(0,n);
+ function index(c){let i=letters.indexOf(c);if(i<0||!c)throw Error("Use variables "+letters.split("").join(", ")+" for these prices.");return i;}
+ if(kind==="xor"){
+  const rows=text.trim().split(/\n/).filter(x=>x.trim()).map(line=>{
+   let [s,b,...extra]=line.replace(/\s/g,"").split("=");
+   if(!s||extra.length||!["0","1"].includes(b))throw Error("Use one equation per line, such as a ^ b = 1.");
+   let I=s.split("^").map(x=>{if(x.length!==1)throw Error("Separate variables with ^.");return index(x);});
+   return x=>I.reduce((a,i)=>a^(x>>i&1),Number(b));
+  });
+  if(!rows.length||rows.length>16)throw Error("Enter 1–16 equations.");
+  let f=Array.from({length:N},(_,x)=>rows.reduce((a,r,i)=>a|(r(x)<<i),0));
+  if(f.includes(0))throw Error("All equations can hold at once. No false equation is guaranteed.");
+  return {w,f};
+ }
+ const s=text.replace(/\s/g,"");let j=0;
+ function expr(k=0){
+  if(k<3){
+   const op="|^&"[k];let h=expr(k+1);
+   while(s[j]===op){j++;let l=h,r=expr(k+1);h=x=>op==="|"?l(x)|r(x):op==="^"?l(x)^r(x):l(x)&r(x);}
+   return h;
+  }
+  let c=s[j++];
+  if(c==="("){let a=expr();if(s[j++]!==")")throw Error("Missing closing parenthesis.");return a;}
+  if(c==="!"){let a=expr(3);return x=>1-a(x);}
+  if(c==="1"||c==="0")return ()=>Number(c);
+  let i=index(c);return x=>x>>i&1;
+ }
+ let h=expr();if(j!==s.length)throw Error("Unexpected character at position "+(j+1)+".");
+ return {w,f:Array.from({length:N},(_,x)=>h(x)).join("")};
+}
+const examples=[
+ ["expr","(!a & b) | (a & c)","1 2 4"],
+ ["xor","c ^ d ^ e ^ f = 1\na ^ b ^ d ^ e = 0\nb ^ c ^ f = 0\nb ^ e = 0\nd ^ e = 0\nc ^ d = 0\na ^ b ^ c = 0","1 1 1 1 1 1"],
+ ["table","11111111000001100000000100000111","1 1 1 1 1"]
+];
+if(typeof module!=="undefined")module.exports={parseTask,examples};
+examples.push(["table", "00000000001100111010101000000000000011111011101110101010100010001100110000001111111111110000111100001111000000001010101000000000", "4 4 5 3 1 4 1"]);
+
+const el=id=>document.getElementById(id),names="abcdefgh";
+let current,node,paid,path;
+function hint(){
+ el("hint").textContent={expr:"Use ! for NOT, & for AND, ^ for XOR and | for OR, in that precedence order. Parentheses are allowed.",xor:"Each line compares a parity to 0 or 1. At least one line must fail on every input. Find any failing line. Up to 16 lines. Here the degree method uses minimum read price.",table:"Enter one output bit per assignment. Count from zero in binary with a changing fastest. For two variables, AND is 0001."}[el("kind").value];
+}
+function play(){
+ el("paid").textContent="Spent "+paid+" / "+current.plan.cost;
+ el("history").textContent=path.join("  →  ")||"Choose answers as you go.";
+ const done=node.out!==undefined;
+ el("answers").hidden=done;
+ el("ask").textContent=done?(typeof current.task.f==="string"?"Output "+node.out:"Line "+(node.out+1)+" is false."):"Read "+names[node.i]+" for "+current.task.w[node.i]+" unit"+(current.task.w[node.i]===1?"":"s");
+}
+function reset(){path=[];paid=0;node=current.plan;play();}
+el("reset").onclick=reset;
+["zero","one"].forEach((id,j)=>el(id).onclick=()=>{path.push(names[node.i]+" = "+j);paid+=current.task.w[node.i];node=node.children[j];play();});
+function run(){
+ el("err").textContent="";el("result").hidden=true;el("comp").replaceChildren();
+ try{
+ const task=parseTask(el("kind").value,el("text").value,el("w").value);
+ current=shape(task,el("mode").value);
+ const c=current.plan.cost,n=task.w.length,N=1<<n,p=current.nodes[(N-1)*N+"."+c];
+ el("first").textContent=current.initial??"—";el("cost").textContent=c;el("states").textContent=current.count.states;
+ el("why").textContent="The plan costs at most "+c+". "+(!c?"One answer works for every assignment.":p==="degree"?(typeof task.f==="string"?"A nonzero polynomial term has weight "+c+". A cheaper tree could only produce terms of lower weight.":"No answer works everywhere, so at least one read is necessary. The least expensive read costs "+c+"."):"For every possible opening read, at least one answer forces the total cost to reach "+c+". The proof repeats this test on smaller problems.");
+ el("proof").textContent=!c?"No reads required.":p==="degree"?"The root bound closes the proof immediately.":task.w.map((x,i)=>names[i]+"  "+(x>=c?"costs "+x+" immediately":"reply "+p[i]+" forces at least "+(c-x)+" more after paying "+x)).join("\n");
+ el("result").hidden=false;reset();
+ }catch(e){el("err").textContent=e.message;}
+}
+el("run").onclick=run;
+el("save").onclick=()=>{let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(current)],{type:"application/json"}));a.download="shape-proof.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
+el("compare").onclick=()=>{
+ let t=document.createElement("table");t.innerHTML="<tr><th>Method</th><th>Cost</th><th>States</th><th>Proof nodes</th></tr>";
+ ["lazy","degree","dp"].forEach((m,i)=>{let a=shape(current.task,m),r=t.insertRow();for(let v of [["Plan-guided",typeof current.task.f==="string"?"Degree-first":"Min. price","Minimax"][i],a.plan.cost,a.count.states,Object.keys(a.nodes).length])r.insertCell().textContent=v;});el("comp").replaceChildren(t);
+};
+function dirty(){el("result").hidden=true;el("err").textContent="";for(let b of el("ex").children)b.setAttribute("aria-pressed",false);hint();}
+for(let id of ["kind","text","w","mode"])el(id).oninput=dirty;
+["Switch","False equation","Hidden saving","Cost 22 → 16"].forEach((s,i)=>{
+ let b=document.createElement("button");b.textContent=s;el("ex").append(b);
+ b.onclick=()=>{[el("kind").value,el("text").value,el("w").value]=examples[i];dirty();b.setAttribute("aria-pressed",true);run();};
+});
+el("ex").children[1].click();
+</script></html>

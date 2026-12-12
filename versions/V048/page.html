@@ -1,0 +1,75 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Shape of a Problem · Decision lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#163833;font:16px/1.5 system-ui}main{max-width:1120px;margin:auto;padding:26px 24px}header,.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}header{border-bottom:1px solid #bfc9bf;padding-bottom:14px;font-weight:650}small,label,th,.tag{font:600 12px/1.6 system-ui;letter-spacing:.07em;text-transform:uppercase;color:#496661}h1,h2,p{margin:0 0 12px}h1{font:normal clamp(30px,4vw,46px)/1.13 Georgia;margin:25px 0 10px}h2{font:normal 26px Georgia}nav{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #b7c7bd;border-radius:8px;padding:9px 13px;background:white;max-width:100%}button{cursor:pointer;font-weight:550;font-size:14px}button:hover,button[aria-pressed=true]{background:#d9efdf;border-color:#297159}.primary{background:#145947;color:white;border:none;width:100%;margin:15px 0 4px;padding:13px}.primary:hover{background:#256752}input,select,textarea{display:block;width:100%;margin:5px 0 10px}textarea{font:15px/1.45 monospace;resize:vertical}section{display:grid;grid-template-columns:minmax(300px, .86fr) minmax(0,1.3fr);gap:18px;align-items:start}article{background:white;border-radius:15px;padding:22px;border:1px solid #dce1d8}#hint,footer,#why,#history{font-size:14px;color:#48605d}#err{color:#a4331d}.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:15px;gap:6px}.metrics div{background:#edf2ed;border-radius:8px;padding:9px}strong{display:block;font:32px Georgia}.play{background:#103e38;border-radius:12px;padding:18px;color:white;margin:12px 0 17px}.play small{color:#b9ded2}.play button{min-width:72px;background:#cef599;color:#173e36;border:0}.play button:hover{background:white}#history{color:#d4e3dc;margin:8px 0;overflow-wrap:anywhere}#ask{font:24px Georgia;margin:10px 0}#reset{background:transparent;color:white;text-decoration:underline}table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}td,th{border-bottom:1px solid #dae4de;padding:6px 0}td:first-child,th:first-child{text-align:left}summary{cursor:pointer;font-weight:600}details{margin:15px 0}footer{margin:16px 0}#why{margin:8px 0}#proof{font:14px/1.6 monospace;white-space:pre-wrap}button:focus-visible{outline:3px solid #ea9e22}@media(max-width:760px){section{display:block}article{margin-bottom:12px;padding:15px}main{padding:15px}small,th{font-size:10px}.metrics div{padding:6px}}
+</style>
+<main><header>Shape of a Problem <span class=tag>V48 &nbsp; / &nbsp; Decision lab</span></header>
+<h1>Which question should come first?</h1>
+<p>Find the least you must spend to guarantee a correct answer, whatever the hidden bits turn out to be.</p>
+<nav id=ex></nav>
+<section>
+<article>
+<label for=kind>Problem type</label>
+<select id=kind><option value=expr>Evaluate a Boolean expression</option><option value=xor>Find any false XOR equation</option><option value=table>Evaluate a truth table</option></select>
+<label for=text>Problem</label><textarea rows=6 id=text spellcheck=false></textarea>
+<p id=hint></p>
+<label for=w>Read prices in order from a to h</label><input id=w>
+<label for=mode>Search method</label>
+<select id=mode><option value=lazy>Plan-guided search</option><option value=degree>Degree or minimum read price</option><option value=dp>Direct minimax</option></select>
+<button id=run class=primary>Solve and prove</button>
+<div id=err role=alert></div>
+</article>
+<article id=result aria-live=polite>
+<div class=metrics><div><small>First plan</small><strong id=first></strong></div><div><small>Optimum</small><strong id=cost></strong></div><div><small>States built</small><strong id=states></strong></div></div>
+<div class=play><div class=row><small>Try the strategy</small><small id=paid></small></div><div id=history></div><div id=ask></div>
+<div class=row><div id=answers><button id=zero>0</button> <button id=one>1</button></div><button id=reset>Restart</button></div></div>
+<h2>Why this cost is optimal</h2><div id=why></div>
+<details><summary>Inspect the lower bound</summary><div id=proof></div></details>
+<div class=row><button id=compare>Compare methods</button><button id=save>Export proof ↓</button></div><div id=comp></div>
+</article></section>
+<footer>Runs offline. Up to eight independent bits with positive integer prices from 1 to 99. All possible answers count toward the worst case. The exported JSON includes the encoded task, strategy and lower-bound proof for the separate Python checker.</footer>
+</main>
+<script>
+/*CORE*/
+/*INPUT*/
+const el=id=>document.getElementById(id),names="abcdefgh";
+let current,node,paid,path;
+function hint(){
+ el("hint").textContent={expr:"Use ! for NOT, & for AND, ^ for XOR and | for OR, in that precedence order. Parentheses are allowed.",xor:"Each line compares a parity to 0 or 1. At least one line must fail on every input. Find any failing line. Up to 16 lines. Here the degree method uses minimum read price.",table:"Enter one output bit per assignment. Count from zero in binary with a changing fastest. For two variables, AND is 0001."}[el("kind").value];
+}
+function play(){
+ el("paid").textContent="Spent "+paid+" / "+current.plan.cost;
+ el("history").textContent=path.join("  →  ")||"Choose answers as you go.";
+ const done=node.out!==undefined;
+ el("answers").hidden=done;
+ el("ask").textContent=done?(typeof current.task.f==="string"?"Output "+node.out:"Line "+(node.out+1)+" is false."):"Read "+names[node.i]+" for "+current.task.w[node.i]+" unit"+(current.task.w[node.i]===1?"":"s");
+}
+function reset(){path=[];paid=0;node=current.plan;play();}
+el("reset").onclick=reset;
+["zero","one"].forEach((id,j)=>el(id).onclick=()=>{path.push(names[node.i]+" = "+j);paid+=current.task.w[node.i];node=node.children[j];play();});
+function run(){
+ el("err").textContent="";el("result").hidden=true;el("comp").replaceChildren();
+ try{
+ const task=parseTask(el("kind").value,el("text").value,el("w").value);
+ current=shape(task,el("mode").value);
+ const c=current.plan.cost,n=task.w.length,N=1<<n,p=current.nodes[(N-1)*N+"."+c];
+ el("first").textContent=current.initial??"—";el("cost").textContent=c;el("states").textContent=current.count.states;
+ el("why").textContent="The plan costs at most "+c+". "+(!c?"One answer works for every assignment.":p==="degree"?(typeof task.f==="string"?"A nonzero polynomial term has weight "+c+". A cheaper tree could only produce terms of lower weight.":"No answer works everywhere, so at least one read is necessary. The least expensive read costs "+c+"."):"For every possible opening read, at least one answer forces the total cost to reach "+c+". The proof repeats this test on smaller problems.");
+ el("proof").textContent=!c?"No reads required.":p==="degree"?"The root bound closes the proof immediately.":task.w.map((x,i)=>names[i]+"  "+(x>=c?"costs "+x+" immediately":"reply "+p[i]+" forces at least "+(c-x)+" more after paying "+x)).join("\n");
+ el("result").hidden=false;reset();
+ }catch(e){el("err").textContent=e.message;}
+}
+el("run").onclick=run;
+el("save").onclick=()=>{let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(current)],{type:"application/json"}));a.download="shape-proof.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
+el("compare").onclick=()=>{
+ let t=document.createElement("table");t.innerHTML="<tr><th>Method</th><th>Cost</th><th>States</th><th>Proof nodes</th></tr>";
+ ["lazy","degree","dp"].forEach((m,i)=>{let a=shape(current.task,m),r=t.insertRow();for(let v of [["Plan-guided",typeof current.task.f==="string"?"Degree-first":"Min. price","Minimax"][i],a.plan.cost,a.count.states,Object.keys(a.nodes).length])r.insertCell().textContent=v;});el("comp").replaceChildren(t);
+};
+function dirty(){el("result").hidden=true;el("err").textContent="";for(let b of el("ex").children)b.setAttribute("aria-pressed",false);hint();}
+for(let id of ["kind","text","w","mode"])el(id).oninput=dirty;
+["Switch","False equation","Hidden saving","Cost 22 → 16"].forEach((s,i)=>{
+ let b=document.createElement("button");b.textContent=s;el("ex").append(b);
+ b.onclick=()=>{[el("kind").value,el("text").value,el("w").value]=examples[i];dirty();b.setAttribute("aria-pressed",true);run();};
+});
+el("ex").children[1].click();
+</script></html>

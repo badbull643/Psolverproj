@@ -1,0 +1,1 @@
+After observing 154 root degree closures, test 40 additional inconsistent parity systems. Six or seven variables, full-rank random binary rows plus their sum, odd total target parity, unit and unequal prices. Do not remove easy cases. All five modes. The degree rule falls back to the cheapest read for multiple-answer tasks. Compare with direct minimax. Exploratory.
