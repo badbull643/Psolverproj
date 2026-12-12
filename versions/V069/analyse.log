@@ -1,0 +1,111 @@
+setup totals ms [0.68, 1.422, 2183.31, 1.381] prep 8.323 timed 4595.88 depth verification 30.53
+basis moves 270 draws 32 catalogue attempts 1482255
+learn all 135
+balanced 91 135 1878 224 11909 136.789 0.19 202.141 {'unique': 135}
+bucket 89 135 1897 243 11914 148.922 0.185 194.993 {'unique': 135}
+failure 85 135 1966 312 11902 210.598 0.223 206.685 {'unique': 135}
+first 88 135 1888 234 11923 149.657 0.171 197.276 {'unique': 135}
+plain 36 98 4403 1318 10227 60.491 0.339 8.988 {'unique': 98, 'ask': 37}
+learn minus_first 130
+balanced 87 130 1831 213 11745 135.577 0.186 200.764 {'unique': 130}
+bucket 86 130 1846 228 11750 147.756 0.181 193.879 {'unique': 130}
+failure 82 130 1914 296 11738 209.106 0.218 205.558 {'unique': 130}
+first 85 130 1837 219 11759 148.531 0.167 196.125 {'unique': 130}
+plain 36 95 4202 1258 10170 58.566 0.324 8.652 {'unique': 95, 'ask': 35}
+learn cube 45
+balanced 29 45 735 96 10349 104.014 0.084 158.861 {'unique': 45}
+bucket 28 45 755 116 10349 124.605 0.087 157.291 {'unique': 45}
+failure 24 45 813 174 10348 166.765 0.122 167.644 {'unique': 45}
+first 28 45 755 116 10349 124.022 0.072 159.111 {'unique': 45}
+plain 0 20 2362 659 9365 43.351 0.18 5.084 {'unique': 20, 'ask': 25}
+learn edge 45
+balanced 30 45 701 87 1560 27.115 0.066 36.323 {'unique': 45}
+bucket 29 45 700 86 1565 20.31 0.061 30.742 {'unique': 45}
+failure 28 45 711 97 1554 37.976 0.064 32.214 {'unique': 45}
+first 28 45 691 77 1574 21.417 0.06 31.147 {'unique': 45}
+plain 4 33 1599 618 862 15.22 0.123 2.946 {'unique': 33, 'ask': 12}
+learn machine 45
+balanced 32 45 442 41 0 5.66 0.041 6.957 {'unique': 45}
+bucket 32 45 442 41 0 4.007 0.038 6.96 {'unique': 45}
+failure 33 45 442 41 0 5.857 0.037 6.826 {'unique': 45}
+first 32 45 442 41 0 4.218 0.039 7.018 {'unique': 45}
+plain 32 45 442 41 0 1.92 0.036 0.958 {'unique': 45}
+learn conflict 27
+balanced 0 0 54 0 0 0.094 0.008 1.552 {'conflict': 27}
+bucket 0 0 54 0 0 0.201 0.008 1.566 {'conflict': 27}
+failure 0 0 54 0 0 0.169 0.008 1.681 {'conflict': 27}
+first 0 0 54 0 0 0.218 0.007 1.709 {'conflict': 27}
+plain 0 0 54 0 0 0.14 0.008 0.531 {'conflict': 27}
+learn overt 9
+balanced 0 0 18 0 0 0.043 0.001 0.895 {'conflict': 9}
+bucket 0 0 18 0 0 0.085 0.001 0.923 {'conflict': 9}
+failure 0 0 18 0 0 0.082 0.001 0.975 {'conflict': 9}
+first 0 0 18 0 0 0.101 0.002 0.957 {'conflict': 9}
+plain 0 0 576 0 0 8.388 0.043 1.508 {'ask': 9}
+learn silent 9
+balanced 0 0 290 0 0 48.116 0.034 87.396 {'unique': 9}
+bucket 0 0 287 0 0 47.427 0.029 82.726 {'unique': 9}
+failure 0 0 287 0 0 62.892 0.032 92.752 {'unique': 9}
+first 0 0 287 0 0 46.433 0.028 84.435 {'unique': 9}
+plain 0 0 576 0 0 7.761 0.043 2.379 {'ask': 9}
+delta balanced Counter({0: 88, 1: 27, -1: 20})
+delta bucket Counter({0: 91, 1: 27, -1: 17})
+delta failure Counter({0: 135})
+delta first Counter({0: 93, 1: 25, -1: 17})
+delta plain Counter({-1: 95, 0: 36, 1: 4})
+balanced queries 63 minsum 1654 at min 65 floor attainable by 12 94
+by rank fraction [(0, 27, 27), (1, 27, 27), (2, 25, 27), (3, 12, 54)]
+bucket queries 63 minsum 1654 at min 68 floor attainable by 12 94
+by rank fraction [(0, 27, 27), (1, 27, 27), (2, 24, 27), (3, 11, 54)]
+failure queries 63 minsum 1654 at min 73 floor attainable by 12 94
+by rank fraction [(0, 27, 27), (1, 26, 27), (2, 20, 27), (3, 12, 54)]
+first queries 63 minsum 1654 at min 69 floor attainable by 12 94
+by rank fraction [(0, 27, 27), (1, 27, 27), (2, 23, 27), (3, 11, 54)]
+plain queries 64 minsum 1654 at min 25 floor attainable by 12 94
+by rank fraction [(0, 12, 27), (1, 10, 27), (2, 8, 27), (3, 6, 54)]
+construct all 135
+basis 531 315 618 14740 531 0 7254 15.657 0.0 10.714 {'solved': 135}
+generic 562 346 634 14820 562 0 7326 15.192 0.0 11.568 {'solved': 135}
+repair 510 309 2706 20535 510 1409 6472 18.966 0.0 12.491 {'solved': 135}
+reuse 675 330 0 0 135 0 3868 5.944 0.0 7.231 {'solved': 135}
+saturate 675 330 1350 28230 135 0 3868 12.653 0.0 6.993 {'solved': 135}
+construct minus_first 130
+basis 514 305 606 14548 514 0 7088 15.36 0.0 10.517 {'solved': 130}
+generic 545 336 622 14628 545 0 7160 14.852 0.0 11.354 {'solved': 130}
+repair 495 299 2658 20219 495 1382 6366 18.57 0.0 12.208 {'solved': 130}
+reuse 655 320 0 0 130 0 3777 5.786 0.0 7.059 {'solved': 130}
+saturate 655 320 1310 27590 130 0 3777 12.318 0.0 6.816 {'solved': 130}
+construct cube 45
+basis 179 108 220 9808 179 0 5165 9.087 0.0 6.988 {'solved': 45}
+generic 179 108 220 9808 179 0 5165 8.452 0.0 7.486 {'solved': 45}
+repair 172 108 1055 12168 172 543 4481 10.627 0.0 8.285 {'solved': 45}
+reuse 225 108 0 0 45 0 2595 3.316 0.0 4.515 {'solved': 45}
+saturate 225 108 450 18240 45 0 2595 7.459 0.0 4.53 {'solved': 45}
+construct edge 45
+basis 182 108 241 3973 182 0 1659 3.965 0.0 2.701 {'solved': 45}
+generic 182 108 241 3973 182 0 1659 3.795 0.0 2.762 {'solved': 45}
+repair 178 108 1015 6159 178 521 1571 5.645 0.0 3.09 {'solved': 45}
+reuse 225 108 0 0 45 0 977 1.666 0.0 1.816 {'solved': 45}
+saturate 225 108 450 7230 45 0 977 3.227 0.0 1.72 {'solved': 45}
+construct machine 45
+basis 170 99 157 959 170 0 430 2.605 0.0 1.025 {'solved': 45}
+generic 201 130 173 1039 201 0 502 2.945 0.0 1.321 {'solved': 45}
+repair 160 93 636 2208 160 345 420 2.694 0.0 1.116 {'solved': 45}
+reuse 225 114 0 0 45 0 296 0.962 0.0 0.9 {'solved': 45}
+saturate 225 114 450 2760 45 0 296 1.967 0.0 0.744 {'solved': 45}
+construct overt 9
+basis 45 0 90 3648 45 0 53 1.806 0.0 2.634 {'impossible': 9}
+generic 45 0 90 3648 45 0 53 1.879 0.0 2.492 {'impossible': 9}
+repair 35 0 489 3632 35 248 46 2.522 0.0 2.494 {'impossible': 9}
+reuse 45 0 0 0 9 0 29 0.43 0.0 0.925 {'impossible': 9}
+saturate 45 0 90 3648 9 0 29 1.054 0.0 0.974 {'impossible': 9}
+delta basis Counter({1: 108, 0: 27})
+delta generic Counter({1: 108, 0: 27})
+delta repair Counter({0: 135})
+delta reuse Counter({1: 108, 0: 27})
+delta saturate Counter({1: 96, -1: 35, 0: 4})
+basis depth Counter({2: 47, 3: 32, 0: 27, 4: 18, 1: 11}) minimum 135 max moves 10 max columns 6
+generic depth Counter({2: 47, 3: 32, 0: 27, 4: 18, 1: 11}) minimum 135 max moves 10 max columns 8
+repair depth Counter({2: 47, 3: 32, 0: 27, 4: 18, 1: 11}) minimum 135 max moves 79 max columns 6
+reuse depth Counter({2: 52, 3: 33, 0: 27, 4: 18, 1: 5}) minimum 128 max moves 0 max columns 6
+saturate depth Counter({2: 52, 3: 33, 0: 27, 4: 18, 1: 5}) minimum 128 max moves 12 max columns 6

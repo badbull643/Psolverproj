@@ -1,0 +1,14 @@
+# Separate diagnostic after V69 main scoring · Change the operation
+
+The primary experiment ends at a certified obstruction. On the nine revealed cube controls the full target merged a single pair. Without changing any primary score, test whether a witness can specify which kind of additional operation to use. This experiment supplies the entire desired relation. It does not automatically detect a silent mistake.
+
+Use the same nine controls for illustration. Also precommit fresh anonymised cubes of dimensions 3 through 6, three seeds each, with a different random basis defining a direction and a flat. In an affine flat of dimension r containing that direction, join precisely the parallel pairs in that direction. Elsewhere keep states separate. Use all r=1,…,d, plus a negative with exactly three parallel pairs at the corners of a square of four such pairs. Include the case of no need for a new operation. Shuffle coordinates, labels, actions and cases. No anchor, direction, construction coordinates, number of mergers or class count goes to the solver beyond the given equality relation.
+
+All arms compute the initial forward span. Permit any of the 16 binary truth tables on two initial parity expressions and subsequent binary addition, comparison and tuple formation. No nesting. Charge one new column per added gate. This is a new supplied language. The solver must find the arguments and gate. Score gate count in this specific library, attempts, and actual build and check time. A representation is accepted only by independent evaluation. No neural or human work.
+
+1. Generic enumeration on all pairs of different nonzero initial linear forms, gates in ascending truth-table order. Append independent results. Stop on success or exhaustion.
+2. Witness filter in the same order, append the first gate that changes the current failed parity equation, then repeat. Track all unsuccessful candidates. Permit clearing only those equations already broken. A rejected gate may matter for a later witness.
+3. Witness with preservation. As in 2 but require the new column itself to be constant on each required class. This may miss constructions in general. Abstain on exhaustion unless independently refuted.
+4. Conventional baseline, append standard quadratic monomials on a basis with incremental checks. Also include a promise-based direct linear-algebra construction using the span of the observed merges when all have one direction. Treat its limitations separately. Independently test impossibility using all monomials.
+
+Prediction under the parallel-pair promise is a minimum of d−r added Boolean gates, achieved by the preservation constraint. Try to refute it. Three of four protected pairs must force the fourth with a single quadratic layer. Keep all results even on failure. The complete finite bank is the cap, dimension at most six. Prices of human discovery and of obtaining a full target remain outside this diagnostic.

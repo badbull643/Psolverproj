@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which move repairs the failure? · V69</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:930px;padding:4vw;background:#f6f4ee;color:#173537;font:16px/1.55 system-ui,sans-serif}header{border-top:4px solid #11705f;padding-top:16px}h1,h2{font:normal clamp(35px,5vw,52px)/1.13 Georgia;margin:12px 0}h2{font-size:26px}small{color:#126252;letter-spacing:2px;font-weight:bold}p{max-width:76ch}section{background:white;border-radius:12px;border:1px solid #dde4e1;padding:20px;margin:20px 0}button{border:1px solid #75a498;background:white;color:#176251;font:inherit;padding:7px 14px;border-radius:7px;cursor:pointer}button[aria-pressed=true]{background:#156658;color:white}nav{display:flex;gap:6px;flex-wrap:wrap}table{width:100%;border-collapse:collapse;text-align:center;margin:16px 0}td,th{padding:8px 5px;border-bottom:1px solid #dae4df}th{font-size:14px}td:first-child,th:first-child{text-align:left}.bits{font:bold 18px monospace}.good,.bad{padding:13px 16px;margin:12px 0;background:#e6f4ef;border-left:4px solid #1f7967}.bad{background:#fff1e7;border-color:#b75a28}#barA,#barB{height:17px;background:#c46032;margin:6px 0 12px;min-width:2px}#barB{background:#127260}input{width:100%;accent-color:#127260}footer{font-size:14px}label{display:block;font-weight:600}summary{cursor:pointer}#joint{font-weight:600}
+</style>
+<header><small>SHAPE OF A PROBLEM &nbsp; / &nbsp; V69</small><h1>Which move repairs the failure?</h1><p>All five states already look different. The task is to treat states 1 and 2 as the same while keeping every other state separate. Try to build the missing test using XOR, which gives 1 when two bits differ.</p></header>
+<section><small>01 &nbsp; / &nbsp; THE FAILED DISTINCTION</small><h2>One bit affects two pairs</h2>
+<p>Read a bit now, or after following an arrow labelled 0 or 1. Keep the first two readings in the final answer. Choose the third below. A word such as 00 means follow arrow 0 twice, then read.</p>
+<nav id="options"></nav>
+<table><thead><tr><th>State</th><th>Now</th><th>0</th><th>1</th><th id=extra>00</th><th>Output</th></tr></thead><tbody id="rows"></tbody></table>
+<div id="status" aria-live="polite"></div>
+<p id="joint"></p>
+<details><summary>Why must the four states be considered together?</summary><p>For the first three readings, the bit changes between states 1 and 2 exactly as it does between 0 and 4. Combining those readings by XOR always preserves that equality. Any repair must give an odd total over states 0, 1, 2 and 4. The reading after 00 does this. Combine it with the reading after 1 to cancel just the change that must disappear.</p></details>
+<details><summary>Inspect every short word</summary><div id=words></div></details></section>
+<section><small>02 &nbsp; / &nbsp; THE QUESTION TRAP</small><h2>What if the useful reply never comes?</h2><p>On an intentionally difficult ordering of binary vectors, the target depends on just the lowest bit. A strategy that maximizes what it would learn from a “same” reply keeps hearing “different”. Both strategies begin with the same two answers.</p>
+<label for="width">Dimension <span id=d></span></label><input id="width" type="range" min="2" max="12" value="8">
+<div id=bars aria-live="polite"><div id=ta></div><div id=barA></div><div id=tb></div><div id=barB></div></div><p id="note"></p>
+<p>Both counts include the two supplied answers. The chart is specific to the constructed ordering and the named scoring rule. It does not estimate average performance.</p></section>
+<footer>Case 69240_2 from the recorded state-machine experiment. The first panel computes the words directly from the two arrow tables. The second panel uses the formulas proved in V69_THEOREMS.md.</footer>
+<script>
+const e=id=>document.getElementById(id);
+const A=[[0,3,0,1,0],[1,4,1,1,4]],b=[0,1,1,0,0],V=[0,1,2,3,4],support=[0,1,2,4];
+function column(w){return V.map(i=>b[[...w].reduce((x,t)=>A[t][x],i)])}
+const choices=['No third bit','Read 1','Read 00','1 XOR 00'];
+function show(k){
+ choices.forEach((v,i)=>e('b'+i).setAttribute('aria-pressed',i===k));
+ const a=column('0'),c=column('1'),d=column('00');
+ const L=V.map(i=>[b[i],a[i],...(k?[k===1?c[i]:k===2?d[i]:c[i]^d[i]]:[])].join(''));
+ e('rows').innerHTML=V.map(i=>'<tr><td>'+i+'</td><td>'+b[i]+'</td><td>'+a[i]+'</td><td>'+c[i]+'</td><td>'+d[i]+'</td><td class="bits">'+L[i]+'</td></tr>').join('');
+ const m=L[1]===L[2],s=L[0]!==L[4],ok=m&&s&&new Set(L).size===4;
+ e('status').className=ok?'good':'bad';
+ e('status').textContent=(m?'1 and 2 stay together. ':'1 and 2 are wrongly separated. ')+(s?'0 and 4 are apart. ':'0 and 4 are wrongly merged. ')+(ok?'All required comparisons hold.':'');
+ e('joint').textContent=ok?'The repair combines a new observation with an old one.':'A correct third bit must change one comparison without changing the other.';
+ return ok;
+}
+choices.forEach((v,i)=>{let el=document.createElement('button');el.id='b'+i;el.textContent=v;el.onclick=()=>show(i);e('options').appendChild(el)});
+e('words').innerHTML='<table><thead><tr><th>Word</th><th>Bits at states 0 to 4</th><th>Odd on witness?</th></tr></thead><tbody>'+['','0','1','00','01','10','11'].map(w=>{let x=column(w);return '<tr><td>'+(w||'Now')+'</td><td class="bits">'+x.join('')+'</td><td>'+(support.reduce((z,i)=>z^x[i],0)?'Yes':'No')+'</td></tr>'}).join('')+'</tbody></table>';
+function draw(){const d=+e('width').value;let x=2**(d-1)+d-1,y=2*d-1;
+ e('d').textContent=d+' · '+(2**d).toLocaleString('en-GB')+' states';
+ e('ta').textContent='Failure score · '+x+' questions';e('tb').textContent='First unresolved · '+y+' questions';
+ e('barA').style.width='100%';e('barB').style.width=100*y/x+'%';
+ e('note').textContent=d<=8?'The code reproduced these counts in the stress test.':'These counts follow from the proof. The empirical stress test stopped at dimension 8.';return [x,y]}
+e('width').oninput=draw;draw();show(1);
+</script></html>

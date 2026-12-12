@@ -1,0 +1,12 @@
+# V69 · Closest prior methods
+
+A targeted positioning note, 12 December 2026. No priority or external review claim.
+
+- [Nowak, The Geometry of Generalized Binary Search](https://arxiv.org/abs/0910.4397). The strongest measured question baseline splits the remaining population of distinct answer functions as evenly as possible. It relies on an explicit finite catalogue in this implementation. An optimized implementation need not pay the same compilation cost.
+- [Goldman and Kearns, On the Complexity of Teaching](https://www.sciencedirect.com/science/article/pii/S0022000085710033). The distinction between a teacher-selected identifying set and an adaptive learner's queries is established. Our per-target formula is a count for a particular binary linear closure model, without a claim that its proof or formula is new.
+- [DePavia, Medrano Martín del Campo and Tani, Error-Tolerant Exact Query Learning of Finite Set Partitions with Same-Cluster Oracle](https://arxiv.org/abs/2305.13402). Pairwise partition queries are an existing problem. Our ordinary closure baseline is noiseless. A hidden target outside the grammar can answer every pair truthfully. That is different from corrupting individual answers.
+- [Kiefer, Notes on Equivalence and Minimization of Weighted Automata](https://arxiv.org/abs/2009.01217). Forward and backward spans and linear independence are established tools for deciding equivalence. The current experiment builds a failed parity constraint from the requested grouping and uses the familiar linear search to repair it.
+- [Carlet, Boolean Functions for Cryptography and Coding Theory](https://www.math.univ-paris13.fr/~carlet/book-fcts-Bool-vect-crypt-codes.pdf), Definition 7 and Proposition 5. The directional difference of a quadratic Boolean function is affine. This standard fact underlies the non-nested gate calculation.
+- The V64 and V68 literature notes in the archived chain cover additional background on algebraic closure, concept generation, symmetry groups and classical refinement. V58–61 already recorded failures of hand-designed query rules relative to conventional search.
+
+Further review before publication should include teaching sets of flats of representable matroids, learning linear kernels, minimum degree partition representations, complexity measured by multiplicative gates and counterexample-guided synthesis. The combined model and negative examples are presented as internal work.

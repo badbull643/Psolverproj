@@ -1,0 +1,3 @@
+# Post hoc mathematical stress test
+
+The exposed 69062 rank-2 trace spent 32 consecutive answers on different pairs before encountering the first same pair. Test an explanation on a separate family. No change to frozen policies or scores. Use the full d-cube with an objective that reads bit zero, origin first, then one, then interleave each odd vector 1+2^i with its even partner 2^i in increasing i=1,…,d−1. Place remaining odd vectors before remaining even vectors. The first two comparisons test one and three against zero. Compare the frozen first-unresolved rule and frozen failure rule on the identical ordering. Predict 2d−1 versus 2^(d−1)+d−1 paid answers. Check dimensions 2 through 8 with actual decision code. Use this to challenge the heuristic only.
