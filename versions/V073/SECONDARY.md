@@ -1,0 +1,3 @@
+# V73 secondary diagnostics
+
+Written after the ten primary arms completed. Keep all their scores. On the nonlinear successes minimise distinct input bits over the entire one-product grammar and over all two-level parity trees restricted to a common pair. Root and leaf parity costs are unions of the bits on a path. Also minimise over unrestricted trees, including extra successes. For each output, form the set of readings denying that output. Greedily span these sets by augmented linear and degree-two evaluation vectors in increasing reading order. Compare counts. Test whether some one-product plan passes the smaller evidence but fails on the full relation. Record times separately from the scored solvers. No new held-out claim.

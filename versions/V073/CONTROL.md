@@ -1,0 +1,3 @@
+# V73 · Follow-up after primary results
+
+Ordinary quadratic interpolation was fast and every first completion on the one-product successes had rank two. Build a same-language comparator that tries it first. A contradiction gives an explicit dependence annihilating every quadratic. If successful and the polar rank is two, factor it. If higher rank and all coefficients are forced, reject. Otherwise fall back to direct search for this pair. Keep the primary inputs and compare new runs of direct, guided, quadratic and this method in three rotations, including compilation and positive verification. Look separately for a small partial task where the first completion would cause a false rejection. This is exploratory. No revision to the primary ranking.

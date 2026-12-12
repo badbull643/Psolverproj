@@ -1,0 +1,110 @@
+input generation ms 18.710751
+design 80 Counter({('one', True): 32, ('beyond', False): 14, ('affine', True): 9, ('higher', False): 9, ('many', True): 8, ('empty', False): 8})
+denials, linear, quadratic, unsafe, timings 4689 973 2441 60 [54.85, 2.32, 3.95, 6.05, 580.66]
+optimal fixed, adaptive restricted, free Counter({(4, 4, 4): 6, (5, 4, 4): 5, (5, 5, 5): 3, (6, 6, 6): 3, (4, 3, 3): 3, (6, 5, 5): 3, (3, 3, 3): 2, (7, 6, 6): 2, (5, 3, 3): 2, (2, 2, 2): 1, (3, 2, 2): 1, (6, 4, 4): 1})
+arm solved ms reads xors gates rankprice refuted tried corrections checked left
+linear 9 3.2782 24 15 0 0 0 0 0 0 0
+raw 41 55.6303 177 175 32 32 0 94928 94928 0 0
+filter 41 39.7412 177 175 32 32 0 94928 36809 0 0
+guided 41 20.0568 177 176 32 32 0 0 0 12716 1814
+direct 41 11.785 177 175 32 32 0 0 0 0 1814
+ce_direct 41 23.4102 177 175 32 32 655 0 0 0 2973
+ce_guided 41 28.9866 177 176 32 32 654 0 0 9895 2993
+pairtree 41 103.6558 163 111 0 0 0 0 0 0 0
+quad 50 9.2704 226 291 204 50 0 0 0 0 0
+tree 49 140.0753 196 130 0 0 0 0 0 0 0
+guided menu Counter({True: 55})
+mixed 64 Counter({('beyond', False): 41, ('many', True): 9, ('one', True): 5, ('many', False): 5, ('constant', True): 4})
+denials, linear, quadratic, unsafe, timings 4697 919 2415 46 [41.58, 2.03, 3.9, 8.98, 75.43]
+optimal fixed, adaptive restricted, free Counter({(2, 2, 2): 3, (3, 3, 3): 2})
+arm solved ms reads xors gates rankprice refuted tried corrections checked left
+linear 4 2.5346 0 0 0 0 0 0 0 0 0
+raw 9 64.3846 12 9 5 5 0 115596 115596 0 0
+filter 9 44.0562 12 9 5 5 0 115596 45766 0 0
+guided 9 40.2643 12 9 5 5 0 0 0 33457 2562
+direct 9 13.594 12 9 5 5 0 0 0 0 2562
+ce_direct 9 15.5221 12 9 5 5 477 0 0 0 3059
+ce_guided 9 22.4003 12 9 5 5 476 0 0 11236 3060
+pairtree 9 134.985 12 2 0 0 0 0 0 0 0
+quad 9 3.329 12 11 9 5 0 0 0 0 0
+tree 18 168.9411 31 3 0 0 0 0 0 0 0
+guided menu Counter({True: 46})
+old 126 Counter({('affine', True): 40, ('many', True): 31, ('empty', False): 26, ('many', False): 10, ('constant', True): 10, ('one', True): 7, ('beyond', True): 2})
+denials, linear, quadratic, unsafe, timings 12848 2597 6455 59 [55.83, 5.44, 9.95, 160.54, 246.93]
+optimal fixed, adaptive restricted, free Counter({(4, 4, 4): 2, (5, 4, 4): 1, (5, 5, 5): 1, (6, 6, 6): 1, (6, 5, 5): 1, (3, 3, 3): 1})
+arm solved ms reads xors gates rankprice refuted tried corrections checked left
+linear 50 6.7025 79 39 0 0 0 0 0 0 0
+raw 57 16.8128 113 78 7 7 0 18443 18443 0 0
+filter 57 13.1666 113 78 7 7 0 18443 7121 0 0
+guided 57 8.8367 113 75 7 7 0 0 0 1717 323
+direct 57 7.9278 113 78 7 7 0 0 0 0 323
+ce_direct 57 12.9275 113 78 7 7 490 0 0 0 557
+ce_guided 57 14.3288 113 75 7 7 488 0 0 1627 551
+pairtree 57 27.0213 113 66 0 0 0 0 0 0 0
+quad 57 7.308 113 88 39 7 0 0 0 0 0
+tree 90 117.0749 226 122 0 0 0 0 0 0 0
+guided menu Counter({True: 9})
+fresh 144 Counter({('beyond', False): 55, ('one', True): 37, ('many', True): 17, ('affine', True): 9, ('higher', False): 9, ('empty', False): 8, ('many', False): 5, ('constant', True): 4})
+denials, linear, quadratic, unsafe, timings 9386 1892 4856 106 [96.43, 4.34, 7.85, 15.03, 656.09]
+optimal fixed, adaptive restricted, free Counter({(4, 4, 4): 6, (5, 4, 4): 5, (2, 2, 2): 4, (3, 3, 3): 4, (5, 5, 5): 3, (6, 6, 6): 3, (4, 3, 3): 3, (6, 5, 5): 3, (7, 6, 6): 2, (5, 3, 3): 2, (3, 2, 2): 1, (6, 4, 4): 1})
+arm solved ms reads xors gates rankprice refuted tried corrections checked left
+linear 13 5.8128 24 15 0 0 0 0 0 0 0
+raw 50 119.9187 189 184 37 37 0 210524 210524 0 0
+filter 50 84.0589 189 184 37 37 0 210524 82575 0 0
+guided 50 61.4347 189 185 37 37 0 0 0 46173 4376
+direct 50 25.7177 189 184 37 37 0 0 0 0 4376
+ce_direct 50 39.0611 189 184 37 37 1132 0 0 0 6032
+ce_guided 50 52.5015 189 185 37 37 1130 0 0 21131 6053
+pairtree 50 240.4921 175 113 0 0 0 0 0 0 0
+quad 59 12.6089 238 302 213 55 0 0 0 0 0
+tree 67 309.0164 227 133 0 0 0 0 0 0 0
+guided menu Counter({True: 101})
+hard 101 Counter({('beyond', False): 55, ('one', True): 37, ('higher', False): 9})
+denials, linear, quadratic, unsafe, timings 6076 1321 3330 92 [67.67, 2.84, 5.11, 14.3, 514.29]
+optimal fixed, adaptive restricted, free Counter({(4, 4, 4): 6, (5, 4, 4): 5, (2, 2, 2): 4, (3, 3, 3): 4, (5, 5, 5): 3, (6, 6, 6): 3, (4, 3, 3): 3, (6, 5, 5): 3, (7, 6, 6): 2, (5, 3, 3): 2, (3, 2, 2): 1, (6, 4, 4): 1})
+arm solved ms reads xors gates rankprice refuted tried corrections checked left
+linear 0 4.0241 0 0 0 0 0 0 0 0 0
+raw 37 118.3113 165 169 37 37 0 210524 210524 0 0
+filter 37 82.5106 165 169 37 37 0 210524 82575 0 0
+guided 37 59.7381 165 170 37 37 0 0 0 46173 4376
+direct 37 23.9785 165 169 37 37 0 0 0 0 4376
+ce_direct 37 35.9452 165 169 37 37 995 0 0 0 6032
+ce_guided 37 49.5881 165 170 37 37 993 0 0 21131 6053
+pairtree 37 238.7935 151 98 0 0 0 0 0 0 0
+quad 46 10.7885 214 287 213 55 0 0 0 0 0
+tree 37 235.7372 151 98 0 0 0 0 0 0 0
+guided menu Counter({True: 101})
+extra 37 Counter({('one', True): 37})
+denials, linear, quadratic, unsafe, timings 2140 497 1197 35 [22.51, 1.09, 1.79, 3.99, 514.25]
+optimal fixed, adaptive restricted, free Counter({(4, 4, 4): 6, (5, 4, 4): 5, (2, 2, 2): 4, (3, 3, 3): 4, (5, 5, 5): 3, (6, 6, 6): 3, (4, 3, 3): 3, (6, 5, 5): 3, (7, 6, 6): 2, (5, 3, 3): 2, (3, 2, 2): 1, (6, 4, 4): 1})
+arm solved ms reads xors gates rankprice refuted tried corrections checked left
+linear 0 1.3584 0 0 0 0 0 0 0 0 0
+raw 37 19.1181 165 169 37 37 0 32036 32036 0 0
+filter 37 14.8996 165 169 37 37 0 32036 12447 0 0
+guided 37 9.8272 165 170 37 37 0 0 0 5606 424
+direct 37 3.755 165 169 37 37 0 0 0 0 424
+ce_direct 37 11.7684 165 169 37 37 379 0 0 0 1191
+ce_guided 37 15.6239 165 170 37 37 377 0 0 3787 1216
+pairtree 37 26.2447 151 98 0 0 0 0 0 0 0
+quad 37 6.0367 165 217 157 37 0 0 0 0 0
+tree 37 24.6948 151 98 0 0 0 0 0 0 0
+guided menu Counter({True: 37})
+gap design_late_5_0 5 4
+gap design_late_5_1 4 3
+gap design_late_6_0 6 5
+gap design_late_6_1 5 4
+gap design_late_7_0 7 6
+gap design_late_7_1 7 6
+gap design_mix_4_0 4 3
+gap design_mix_4_1 3 2
+gap design_mix_5_0 5 4
+gap design_mix_5_1 5 3
+gap design_mix_6_0 4 3
+gap design_mix_7_1 6 5
+gap design_partial_5_1 5 3
+gap design_partial_6_0 5 4
+gap design_partial_6_1 5 4
+gap design_partial_7_0 6 5
+gap design_partial_7_1 6 4
+extra tree Counter({'colour': 8, 'nearest': 8, 'residue': 1})
+rank overshoot []
