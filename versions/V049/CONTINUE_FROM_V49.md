@@ -1,0 +1,7 @@
+# Continue from V49
+
+Read the unchanged [research guide](RESEARCH_STRATEGY_GUIDE.md), V49_RESEARCH_REPORT.md, CLAIM_LEDGER.tsv and the kit START_HERE.md. The user's engine means the local Qwen tool. V48 is nested unchanged. Do not divert into the standalone decision lab.
+
+V49 recovered V7, replayed downstream work and built a local 18-request development pilot with verified hints, blind grading and CSV analysis. No new model inference yet. Use the original Qwen2.5 7B weights. If a blind archive arrives, preserve grading isolation. Do not inspect mappings before grading. If only setup errors arrive, troubleshoot without silently substituting weights or changing the locked run. Do not call assistant grading independent. V50 should evaluate proof reconstruction failures when data exist, or develop a separate test of automatically validating Qwen's proposed assignments and lower-bound steps while keeping the V49 lock intact. Keep conventional exact enumeration as a comparator.
+
+Last mixed public transfer V46 IMO 2011 Day 1. Next around V50–51, separate from holdout. Human experiment remains with user. Preserve earlier corrections and negatives, V47 scalar hypotheses, equal-two-visit separation, fixed-three-row relative slack, positive-upper-slack circuit conjecture, transport, N163E/N177, N181, N155/N224, unavailable complete N176, cone interfaces, approximation and general amplification. No universal discovery, speed or model claims.
