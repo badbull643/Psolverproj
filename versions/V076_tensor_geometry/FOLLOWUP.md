@@ -1,0 +1,3 @@
+# Secondary check after the first results
+
+Each case gets one correct binary answer at unit cost. Before using the new labels, rank queries by proximity to half of the geometric mass, the same after stretching x tenfold, proximity to half the count of distinct feasible answer tables, and maximum worst-case number of inputs resolved. Tie break by increasing (x,y). Report the actual and guaranteed number of previously ambiguous points settled including the asked point, plus the uniform random expectation over ambiguous inputs. Compare on exposed data only. Enumerate every one of at most 256 tables per case using strict rational bounds. Weighting tables uniformly depends on the query pool. Runtime here is for a replayable check, not a solver benchmark.

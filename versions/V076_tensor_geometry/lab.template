@@ -1,0 +1,33 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Which example should we ask for?</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ee;color:#173a39;font:16px/1.5 system-ui;margin:auto;max-width:885px;padding:clamp(14px,4vw,45px)}header{font-weight:700;letter-spacing:.13em;font-size:12px;color:#8c4d2f}h1{font:normal clamp(31px,5vw,47px)/1.1 Georgia;margin:16px 0}p{max-width:76ch}select,button{font:inherit;color:inherit;border:1px solid #abc1bb;border-radius:7px;padding:6px;background:white;cursor:pointer}button:hover{border-color:teal}button[aria-pressed=true]{background:#144d48;color:white}label{display:inline-block;margin:4px 15px 4px 0}.box{margin-top:18px;background:white;border-radius:12px;padding:clamp(9px,2vw,22px)}.grid{display:grid;gap:4px;text-align:center;font-size:14px;align-items:stretch}.grid button{padding:5px 0;font-size:clamp(10px,2vw,14px)}.grid span{padding:4px 0;border-radius:4px}.one{color:white;background:#197769}.zero{background:#ebefed}.off{opacity:.18}.focus{outline:2px solid #b95e26;outline-offset:-2px}strong{color:#9d4718}small{display:block;color:#496662}#out{min-height:56px;margin:10px 0}#hold{overflow-x:auto}.grid{min-width:410px}#answers button{margin:3px 2px}h2{font-size:18px;margin:4px 0 9px}footer{font-size:14px;margin-top:16px}
+</style>
+<header>SHAPE OF A PROBLEM  /  V76 REVISITED</header>
+<h1>Which example should we ask for?</h1>
+<p>Each column is a point where straight-line rules still disagree. Each row shows a complete set of possible answers. Every row fits the original examples. Pick a column, then try either answer to see which rows survive.</p>
+<label>Case <select id="case"></select></label><label>Geometry <select id="scale"><option value="p1">Original units</option><option value="p1_x10">Stretch x by 10</option></select></label>
+<div class=box><h2 id=title></h2><small>Percentages give the share of line mass voting 1. Orange marks your question. On narrow screens, scroll the table sideways.</small>
+<p id=rec></p><div id=hold><div class=grid id=grid></div></div>
+<p id=branches></p><div id=answers></div><div id=out aria-live=polite></div></div>
+<footer>These four examples have a special ordering. A 1 forces every point to its left to be 1, and a 0 forces every point to its right to be 0. The implications were checked using exact fractions. Stretching the axis changes the weights, while the implications stay fixed. Try both settings in the first case.</footer>
+<script>
+const data=DATA_HERE;
+const el=id=>document.getElementById(id),keys=Object.keys(data);
+el('case').innerHTML=keys.map((k,i)=>'<option value="'+k+'">'+(i+1)+' · '+k.slice(14).replace('_',' / ')+'</option>').join('');
+function show(q=null,v=null){
+ const {rows:r,labels:L}=data[el('case').value],p=i=>Number(r[i][el('scale').value]),ids=r.map((_,i)=>i),order=ids.slice().sort((i,j)=>p(j)-p(i)),name=i=>'('+r[i].x+', '+r[i].y+')',rec=ids.slice().sort((i,j)=>Math.abs(p(i)-.5)-Math.abs(p(j)-.5))[0];
+ if(q===null)q=rec;
+ const keep=w=>L.filter(t=>w===null||t[q]===w),known=w=>ids.filter(i=>new Set(keep(w).map(t=>t[i])).size===1);
+ el('title').textContent=r.length+' questions · '+L.length+' possible answer patterns';
+ el('rec').innerHTML='Closest to a 50–50 split by geometric weight <button id="choose">'+name(rec)+'</button>';
+ el('choose').onclick=()=>show();
+ el('grid').style.gridTemplateColumns='repeat('+r.length+',1fr)';
+ el('grid').innerHTML=order.map(i=>'<button aria-pressed="'+(i===q)+'">'+name(i)+'<br>'+(p(i)*100).toFixed(1)+'%</button>').join('')+L.map(t=>order.map(i=>'<span class="'+(t[i]?'one':'zero')+(q===i?' focus':'')+(v!==null&&t[q]!==v?' off':'')+'">'+t[i]+'</span>').join('')).join('');
+ el('grid').querySelectorAll('button').forEach((b,j)=>b.onclick=()=>show(order[j]));
+ el('branches').innerHTML='<strong>Ask '+name(q)+'</strong> · 0 settles '+known(0).length+' points. 1 settles '+known(1).length+'. Both counts include the question.';
+ el('answers').innerHTML=['Try 0','Try 1','Reveal V76 answer','Reset'].map((s,j)=>'<button aria-pressed="'+(j===v)+'">'+s+'</button>').join('');
+ el('answers').querySelectorAll('button').forEach((b,j)=>b.onclick=()=>show(q,[0,1,+r[q].truth,null][j]));
+ el('out').textContent=v===null?'Both answers remain possible. Choose one to filter the table.':'With '+name(q)+' = '+v+', '+keep(v).length+' of '+L.length+' patterns survive. Settled points include '+known(v).map(i=>name(i)+' = '+keep(v)[0][i]).join(', ')+'.';
+}
+el('case').onchange=el('scale').onchange=()=>show();show();
+</script></html>
