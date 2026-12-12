@@ -1,0 +1,11 @@
+# V68 · Focused prior-work check and placement
+
+This note supplements the V64 audit in the earlier master. No novelty claim follows from it.
+
+- The [loop literature on left and right translations](https://arxiv.org/pdf/1404.5472#page=3) defines a multiplication group and the stabilizer of the identity. [The structure of automorphic loops](https://arxiv.org/abs/1210.1642) illustrates that preserving multiplication is a substantive condition in this setting. V68 explicitly checks that condition. Finite monoids make the one-hole argument immediate.
+- [Araújo and collaborators on conjugacy in inverse semigroups](https://arxiv.org/pdf/1810.03208#page=2) distinguish unit conjugacy from other semigroup conjugacies. Theorem 2 uses the unit concept only. It has no claim to select a canonical concept across all semigroups.
+- [Gray, The minimal number of generators of a finite semigroup](https://arxiv.org/pdf/1307.8280) discusses relative rank. V68 applies this established measure to the number of additional invariance checks. Its proof is elementary group action reasoning. Search for equivalent formulations in equivariant function theory and relative generation before any priority claim.
+- [McKay and Piperno, Practical graph isomorphism, II](https://arxiv.org/abs/1301.1493) and the [nauty and Traces search description](https://pallini.di.uniroma1.it/SearchTree.html) provide context for the addendum’s refinement and naming proposals. A named input supplied with a problem differs from an arbitrary individualisation used as a search branch. V68 neither benchmarks these graph tools nor resolves the E5–E6 graph cost question.
+- The additional methods are conventional two-sided matching, incremental partition refinement, enumeration of expressions and closure. The V64 review already covers counting logics, algebraic proof systems, clones, QuickSpec, HR and Graffiti. The relationship of arbitrary fixed group-count statistics to full higher-dimensional Weisfeiler–Leman refinement requires separate proof. No equivalence is assumed here.
+
+The evidence supports a reproducible application of established mathematics and a precise guarantee in the stated model. External assessment and an exhaustive literature review remain outstanding.

@@ -1,0 +1,5 @@
+# Post-primary diagnostic on exposed A5 only
+
+The full partition already answers E2, so test a strictly weaker input to selection. Retain the named test bank and prior four cells. For each possible single inner symmetry g in turn, screen a candidate by equality along the arrows of g only. Compare first surviving positive and highest-scoring surviving gain with exact E2 classes. Record the entire distribution, including identity and failed screens. Check whether the stabilizer of the name together with g generates enough moves. Test equivalence for the original name and count coverage for all 24 five-cycle anchors via the independent group criterion. Do not choose g by looking at the winning words.
+
+Also try the first nonidentity legal composition in a fixed order, obtained from scratch for both public relabellings without supplying the group law. Compare ordinary group conjugation from a uniformly sampled unit by exact averaging over units. Include direct first-pair discovery charges and full word cost. This cannot establish held-out performance or change the frozen comparison. A pass against a single map generally has no guarantee without an additional proof.

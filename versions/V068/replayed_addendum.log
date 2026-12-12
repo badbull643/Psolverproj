@@ -1,0 +1,70 @@
+
+===== E1: DNA strings, two anonymous actions =====
+points 4096; unresolved pairs 8,386,560
+  try 1: R passes 64, resolves 258,048 -> KEEP
+  try 4: RC passes 64, resolves 253,952 -> KEEP
+tried 30, kept 2, classes 3
+EcoRI GAATTC, BamHI GGATCC, HindIII AAGCTT pass RC: True
+colour refinement: from nothing 1 class; seeded with raw tests 2 classes
+[e1 took 0.1 s]
+
+===== E2: groups from two anonymous actions (S5, A5) =====
+S5: 120 objects; tried 152; kept ['x', 'xx', 'xxx', 'xyy', 'xxxx']; classes 7; true classes 7; equal True
+A5: 60 objects; tried 152; kept ['x', 'xx', 'xxx']; classes 4; true classes 5; equal False
+A5 merged class of 24 = true classes 12 + 12; table symmetries 120, swapping them 60
+escape: greedy's first named test xa -> class sizes [1, 1, 15, 20, 23]
+meaningful test YayX gives the true classes: True; its position 408 of 624
+[e2 took 1.3 s]
+
+===== E3: rook 4x4 vs Shrikhande =====
+level 1: 60 relations, 180 tests, cross pairs unresolved 256 of 256
+2-WL cross pairs unresolved: 256
+level 2: 64 triangles reified
+  triangles x is a corner: rook [6], Shrikhande [6]
+  triangles x touches exactly 0 corners: rook [38], Shrikhande [40]
+  triangles x touches exactly 1 corners: rook [18], Shrikhande [12]
+  triangles x touches exactly 2 corners: rook [0], Shrikhande [6]
+  triangles x touches exactly 3 corners: rook [2], Shrikhande [0]
+cross pairs unresolved after level 2: 0
+[e3 took 0.1 s]
+
+===== E4: battery of 2-WL-equivalent pairs, automatic group reification =====
+hidden intercalate counts: {'L5a': 0, 'L5b': 4, 'Z6': 9, 'S3': 27, 'R1': 7, 'R2': 15}
+rook 4x4 vs Shrikhande: separated (groups of 3); separating tests 16, presence 4; checks 17,920
+Latin 5: cyclic vs other: separated (groups of 3); separating tests 16, presence 0; checks 115,000
+Latin 6: Z6 vs S3: separated (groups of 3); separating tests 16, presence 0; checks 514,080
+Latin 6: Z6 vs R1: separated (groups of 3); separating tests 16, presence 0; checks 514,080
+Latin 6: S3 vs R1: separated (groups of 3); separating tests 16, presence 0; checks 514,080
+Latin 6: R1 vs R2: separated (groups of 3); separating tests 16, presence 0; checks 514,080
+CONTROL: R1 vs relabelled copy: not separated up to 4 (-); separating tests 0, presence 0; checks 4,755,240
+CONTROL: S3 vs relabelled copy: not separated up to 4 (-); separating tests 0, presence 0; checks 4,755,240
+  networkx isomorphic, CONTROL: R1 vs relabelled copy: True
+  networkx isomorphic, CONTROL: S3 vs relabelled copy: True
+[e4 took 4.0 s]
+
+===== E5: table policy vs naive ladder =====
+[table] Trees: same degrees, pendant moved: ITERATE | SEPARATED | work 280
+[naive] Trees: same degrees, pendant moved: ITERATE | SEPARATED | work 280
+[table] Rook 4x4 vs Shrikhande: WIDEN > WIDEN | SEPARATED | work 149,440
+[naive] Rook 4x4 vs Shrikhande: WIDEN > WIDEN | SEPARATED | work 149,440
+[table] Latin 6: Z6 vs S3: WIDEN > WIDEN | SEPARATED | work 2,009,376
+[naive] Latin 6: Z6 vs S3: WIDEN > WIDEN | SEPARATED | work 2,009,376
+[table] Petersen: marked joined pair vs marked unjoined pair: NAME | SEPARATED | work 320
+[naive] Petersen: marked joined pair vs marked unjoined pair: WIDEN > WIDEN > WIDEN > NAME | SEPARATED | work 54,920
+[table] CONTROL: Latin R1 vs relabelled copy: none | SAME (symmetry proof) | work 2,304
+[naive] CONTROL: Latin R1 vs relabelled copy: WIDEN > WIDEN > WIDEN | NOT SEPARATED (no proof) | work 6,997,032
+[table] CONTROL: Petersen joined pair vs another joined pair: NAME | SAME (symmetry proof) | work 320
+[naive] CONTROL: Petersen joined pair vs another joined pair: WIDEN > WIDEN > WIDEN > NAME > WIDEN > WIDEN > WIDEN | NOT SEPARATED (no proof) | work 133,520
+[e5 took 6.3 s]
+
+===== E6: engine derives which moves a witness rules out =====
+Trees: same degrees, pendant moved: SEPARATED | ITERATE chosen from ['ITERATE', 'SPECTRUM', 'WIDEN'] | work 280
+Rook 4x4 vs Shrikhande: SEPARATED | ITERATE out (fixpoint) > SPECTRUM chosen from ['SPECTRUM', 'WIDEN'] > SPECTRUM failed > ITERATE out (fixpoint) > WIDEN chosen from ['WIDEN'] > WIDEN chosen from ['WIDEN'] | work 182,208
+Latin 6: Z6 vs S3: SEPARATED | ITERATE out (fixpoint) > SPECTRUM chosen from ['SPECTRUM', 'WIDEN'] > SPECTRUM failed > ITERATE out (fixpoint) > WIDEN chosen from ['WIDEN'] > WIDEN chosen from ['WIDEN'] | work 2,382,624
+Petersen: marked joined pair vs marked unjoined pair: SEPARATED | ITERATE out (fixpoint) > WIDEN out (symmetry preserves its reads) > SPECTRUM out (symmetry) > NAME chosen from ['NAME'] | work 320
+CONTROL: Latin R1 vs relabelled copy: SAME (symmetry proof) | ITERATE out (fixpoint) > WIDEN out (symmetry preserves its reads) > SPECTRUM out (symmetry) | work 2,304
+CONTROL: Petersen joined pair vs another joined pair: SAME (symmetry proof) | ITERATE out (fixpoint) > WIDEN out (symmetry preserves its reads) > SPECTRUM out (symmetry) > NAME out (symmetry) | work 160
+NEW: 6-cycle vs two triangles: SEPARATED (eigenvalues) | ITERATE out (fixpoint) > SPECTRUM chosen from ['SPECTRUM', 'WIDEN'] > SPECTRUM separated | work 1,800
+[e6 took 4.5 s]
+
+All experiments finished in 16.3 s
