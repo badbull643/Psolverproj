@@ -1,0 +1,2 @@
+# Follow-up design
+Compare short certificates for the decision D≥U₁. Close nodes by degree when possible. For the rest, for each move try only the reply retaining greater one-visit price (tie zero), and independently try the child of larger degree (tie zero). Compare an exact recursive search trying either reply. Also score the uniform price rule without degree. Count visited state/budget pairs and include preprocessing separately. Never count an inconclusive certificate as a gap. Independently replay selected proof graphs.
