@@ -1,0 +1,24 @@
+batch 0
+{'n': 128, 'raw': 317, 'affine': 272, 'pair': 210, 'below_raw': 102, 'below_affine': 58, 'above_affine': 1, 'deep_improves': 45, 'deep_extra_one': 36, 'greedy': 122, 'guided': 121, 'early_commitment': 85, 'invalid_pairs': 63, 'extra_reads': 2, 'raw_better_uses': 18}
+distinct
+{'n': 95, 'raw': 243, 'affine': 215, 'pair': 165, 'below_raw': 75, 'below_affine': 48, 'above_affine': 1, 'deep_improves': 37, 'deep_extra_one': 28, 'greedy': 91, 'guided': 90, 'early_commitment': 68, 'invalid_pairs': 46, 'extra_reads': 2, 'raw_better_uses': 14}
+distinct and unseen
+{'n': 95, 'raw': 243, 'affine': 215, 'pair': 165, 'below_raw': 75, 'below_affine': 48, 'above_affine': 1, 'deep_improves': 37, 'deep_extra_one': 28, 'greedy': 91, 'guided': 90, 'early_commitment': 68, 'invalid_pairs': 46, 'extra_reads': 2, 'raw_better_uses': 14}
+Local operation <=1 bit 109 extra ['choice13', 'choice18', 'choice29', 'vote01', 'vote02', 'vote04', 'vote07', 'vote12', 'vote13', 'vote14', 'vote17', 'vote23', 'vote24', 'vote26', 'vote31', 'exclude03', 'exclude05', 'exclude08', 'exclude11', 'exclude15', 'exclude21', 'exclude27', 'exclude28', 'exclude32']
+time ms [8.982801, 1.310975, 210.390519]
+batch 1
+{'n': 128, 'raw': 327, 'affine': 282, 'pair': 222, 'below_raw': 104, 'below_affine': 61, 'above_affine': 2, 'deep_improves': 48, 'deep_extra_one': 31, 'greedy': 124, 'guided': 122, 'early_commitment': 85, 'invalid_pairs': 63, 'extra_reads': 5, 'raw_better_uses': 22}
+distinct
+{'n': 103, 'raw': 261, 'affine': 230, 'pair': 179, 'below_raw': 81, 'below_affine': 52, 'above_affine': 2, 'deep_improves': 40, 'deep_extra_one': 25, 'greedy': 99, 'guided': 97, 'early_commitment': 70, 'invalid_pairs': 48, 'extra_reads': 5, 'raw_better_uses': 15}
+distinct and unseen
+{'n': 80, 'raw': 201, 'affine': 176, 'pair': 138, 'below_raw': 62, 'below_affine': 39, 'above_affine': 2, 'deep_improves': 31, 'deep_extra_one': 20, 'greedy': 76, 'guided': 74, 'early_commitment': 58, 'invalid_pairs': 37, 'extra_reads': 5, 'raw_better_uses': 13}
+Local operation <=1 bit 96 extra ['vote01', 'vote03', 'vote08', 'vote09', 'vote10', 'vote13', 'vote17', 'vote18', 'vote21', 'vote22', 'vote23', 'vote27', 'vote28', 'vote29', 'vote30', 'vote31', 'vote32', 'exclude06', 'exclude14', 'exclude22', 'exclude30']
+time ms [9.682153, 1.163313, 253.635403]
+live primary
+{'n': 16, 'raw': 46, 'affine': 42, 'pair': 32, 'below_raw': 13, 'below_affine': 9, 'above_affine': 0, 'deep_improves': 6, 'deep_extra_one': 5, 'greedy': 16, 'guided': 16, 'early_commitment': 10, 'invalid_pairs': 8, 'extra_reads': 1, 'raw_better_uses': 2}
+room 16
+live challenge
+{'n': 8, 'raw': 21, 'affine': 21, 'pair': 15, 'below_raw': 6, 'below_affine': 6, 'above_affine': 0, 'deep_improves': 6, 'deep_extra_one': 5, 'greedy': 8, 'guided': 8, 'early_commitment': 0, 'invalid_pairs': 0, 'extra_reads': 0, 'raw_better_uses': 0}
+room 8
+distinct live tasks 21
+all distinct 175

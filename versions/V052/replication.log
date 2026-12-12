@@ -1,0 +1,72 @@
+all 128 distinct 103
+raw [(0, 7), (1, 10), (2, 32), (3, 63), (4, 16)] nodes 998
+xor2 [(0, 7), (1, 23), (2, 48), (3, 34), (4, 16)] nodes 1293
+affine [(0, 7), (1, 25), (2, 47), (3, 33), (4, 16)] nodes 1622
+pair [(0, 7), (1, 37), (2, 67), (3, 17)] nodes 914
+deep [(0, 7), (1, 68), (2, 53)] nodes 669
+pair < raw, pair < affine, worse than affine, deep <=2 < pair, fixed loses, paircheck invalid, mixed guided 104 61 2 17 85 63 119
+Cost of pair code totals {'signals': 222, 'uses': 349, 'distinct': 332, 'gates': 127}
+short 128 128 9
+greedy 128 128 124
+random 8192 3052 671
+short_guided 128 128 17
+greedy_guided 128 128 122
+random_guided 8192 5247 1043
+network 32 distinct 22
+raw [(1, 6), (3, 12), (4, 14)] nodes 315
+xor2 [(1, 6), (3, 12), (4, 14)] nodes 562
+affine [(1, 6), (3, 12), (4, 14)] nodes 812
+pair [(1, 6), (2, 13), (3, 13)] nodes 367
+deep [(1, 18), (2, 14)] nodes 166
+pair < raw, pair < affine, worse than affine, deep <=2 < pair, fixed loses, paircheck invalid, mixed guided 26 26 0 13 0 0 32
+Cost of pair code totals {'signals': 71, 'uses': 100, 'distinct': 98, 'gates': 29}
+short 32 32 1
+greedy 32 32 31
+random 2048 177 12
+short_guided 32 32 6
+greedy_guided 32 32 31
+random_guided 2048 675 94
+choice 32 distinct 32
+raw [(0, 6), (1, 2), (2, 9), (3, 13), (4, 2)] nodes 204
+xor2 [(0, 6), (1, 2), (2, 9), (3, 13), (4, 2)] nodes 289
+affine [(0, 6), (1, 2), (2, 9), (3, 13), (4, 2)] nodes 349
+pair [(0, 6), (1, 11), (2, 11), (3, 4)] nodes 208
+deep [(0, 6), (1, 16), (2, 10)] nodes 248
+pair < raw, pair < affine, worse than affine, deep <=2 < pair, fixed loses, paircheck invalid, mixed guided 22 22 0 4 22 0 26
+Cost of pair code totals {'signals': 45, 'uses': 70, 'distinct': 68, 'gates': 25}
+short 32 32 7
+greedy 32 32 31
+random 2048 685 413
+short_guided 32 32 9
+greedy_guided 32 32 30
+random_guided 2048 1187 509
+vote 32 distinct 17
+raw [(0, 1), (2, 11), (3, 20)] nodes 241
+xor2 [(0, 1), (1, 11), (2, 12), (3, 8)] nodes 242
+affine [(0, 1), (1, 11), (2, 12), (3, 8)] nodes 277
+pair [(0, 1), (1, 11), (2, 20)] nodes 159
+deep [(0, 1), (1, 14), (2, 17)] nodes 135
+pair < raw, pair < affine, worse than affine, deep <=2 < pair, fixed loses, paircheck invalid, mixed guided 31 8 0 0 31 31 29
+Cost of pair code totals {'signals': 51, 'uses': 93, 'distinct': 82, 'gates': 42}
+short 32 32 1
+greedy 32 32 32
+random 2048 1221 177
+short_guided 32 32 1
+greedy_guided 32 32 32
+random_guided 2048 1793 308
+exclude 32 distinct 32
+raw [(1, 2), (2, 12), (3, 18)] nodes 238
+xor2 [(1, 4), (2, 27), (3, 1)] nodes 200
+affine [(1, 6), (2, 26)] nodes 184
+pair [(1, 9), (2, 23)] nodes 180
+deep [(1, 20), (2, 12)] nodes 120
+pair < raw, pair < affine, worse than affine, deep <=2 < pair, fixed loses, paircheck invalid, mixed guided 25 5 2 0 32 32 32
+Cost of pair code totals {'signals': 55, 'uses': 86, 'distinct': 84, 'gates': 31}
+short 32 32 0
+greedy 32 32 30
+random 2048 969 69
+short_guided 32 32 1
+greedy_guided 32 32 29
+random_guided 2048 1592 132
+Aggregate ms {'encoding_check': 5.236, 'raw': 13.668, 'direct_raw': 11.811, 'render_raw': 14.737, 'check_raw': 5.724, 'xor2': 20.738, 'direct_xor2': 42.476, 'render_xor2': 13.865, 'check_xor2': 10.799, 'affine': 29.872, 'direct_affine': 69.778, 'render_affine': 14.675, 'check_affine': 16.603, 'pair': 29.535, 'direct_pair': 99.637, 'render_pair': 14.936, 'check_pair': 34.69, 'deep': 93.773, 'direct_deep': 561.168, 'render_deep': 31.554, 'check_deep': 436.096, 'setcover': 139.899, 'onlypairs': 25.924, 'fixed': 105.642, 'room': 175.626, 'short': 11.585, 'greedy': 140.086, 'random': 470.931, 'short_guided': 14.073, 'greedy_guided': 150.233, 'random_guided': 854.2, 'policies_total': 1651.705}
+elapsed seconds 3.753155825
