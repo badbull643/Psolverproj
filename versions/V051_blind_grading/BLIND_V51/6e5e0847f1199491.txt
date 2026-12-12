@@ -1,0 +1,119 @@
+Let x1 through x8 be bits. All five equations below are modulo 2. Find the minimum number of ones among the eight bits. Give a rigorous proof, including an attaining assignment and a lower bound.
+E1: x1 + x4 + x5 + x7 + x8 = 0
+E2: x2 + x4 = 0
+E3: x4 + x7 = 0
+E4: x2 + x3 + x8 = 1
+E5: x2 + x4 + x5 + x8 = 0
+
+RESPONSE
+To solve the given system of equations modulo 2, we start by analyzing the equations and using the provided working notes to simplify and find the values of the bits \(x_1, x_2, \ldots, x_8\).
+
+Given equations:
+\[
+\begin{align*}
+E1: & \quad x_1 + x_4 + x_5 + x_7 + x_8 = 0 \\
+E2: & \quad x_2 + x_4 = 0 \\
+E3: & \quad x_4 + x_7 = 0 \\
+E4: & \quad x_2 + x_3 + x_8 = 1 \\
+E5: & \quad x_2 + x_4 + x_5 + x_8 = 0
+\end{align*}
+\]
+
+### Step-by-Step Solution:
+
+1. **From \(E2\) and \(E3\):**
+   \[
+   x_2 + x_4 = 0 \quad \text{(1)}
+   \]
+   \[
+   x_4 + x_7 = 0 \quad \text{(2)}
+   \]
+   Adding (1) and (2):
+   \[
+   x_2 + x_4 + x_4 + x_7 = 0 \implies x_2 + x_7 = 0 \quad \text{(3)}
+   \]
+
+2. **From \(E4\) and (3):**
+   \[
+   x_2 + x_3 + x_8 = 1 \quad \text{(4)}
+   \]
+   \[
+   x_2 + x_7 = 0 \implies x_2 = x_7 \quad \text{(5)}
+   \]
+   Substitute \(x_2 = x_7\) into (4):
+   \[
+   x_2 + x_3 + x_8 = 1 \quad \text{(6)}
+   \]
+
+3. **From \(E5\) and (3):**
+   \[
+   x_2 + x_4 + x_5 + x_8 = 0 \quad \text{(7)}
+   \]
+   Substitute \(x_2 = x_7\) into (7):
+   \[
+   x_7 + x_4 + x_5 + x_8 = 0 \quad \text{(8)}
+   \]
+
+4. **From \(E1\), (2), and (8):**
+   \[
+   x_1 + x_4 + x_5 + x_7 + x_8 = 0 \quad \text{(9)}
+   \]
+   \[
+   x_4 + x_7 = 0 \implies x_7 = x_4 \quad \text{(10)}
+   \]
+   Substitute \(x_7 = x_4\) into (9):
+   \[
+   x_1 + x_4 + x_5 + x_4 + x_8 = 0 \implies x_1 + 2x_4 + x_5 + x_8 = 0 \implies x_1 + x_5 + x_8 = 0 \quad \text{(11)}
+   \]
+
+5. **From (6) and (11):**
+   \[
+   x_2 + x_3 + x_8 = 1 \quad \text{(6)}
+   \]
+   \[
+   x_1 + x_5 + x_8 = 0 \quad \text{(11)}
+   \]
+
+6. **From (8) and (10):**
+   \[
+   x_7 + x_4 + x_5 + x_8 = 0 \implies x_4 + x_4 + x_5 + x_8 = 0 \implies x_5 + x_8 = 0 \quad \text{(12)}
+   \]
+
+7. **From (12):**
+   \[
+   x_5 = x_8 \quad \text{(13)}
+   \]
+
+8. **Substitute \(x_5 = x_8\) into (11):**
+   \[
+   x_1 + x_8 + x_8 = 0 \implies x_1 + x_8 = 0 \implies x_1 = x_8 \quad \text{(14)}
+   \]
+
+9. **Substitute \(x_8 = x_1\) into (6):**
+   \[
+   x_2 + x_3 + x_1 = 1 \quad \text{(15)}
+   \]
+
+10. **Substitute \(x_8 = x_1\) into (12):**
+    \[
+    x_5 = x_1 \quad \text{(16)}
+    \]
+
+11. **Substitute \(x_5 = x_1\) and \(x_8 = x_1\) into (10):**
+    \[
+    x_4 + x_4 + x_1 + x_1 = 0 \implies 2x_4 + 2x_1 = 0 \implies x_4 + x_1 = 0 \implies x_4 = x_1 \quad \text{(17)}
+    \]
+
+12. **Substitute \(x_4 = x_1\) into (2):**
+    \[
+    x_1 + x_7 = 0 \implies x_7 = x_1 \quad \text{(18)}
+    \]
+
+13. **Substitute \(x_7 = x_1\) into (3):**
+    \[
+    x_2 + x_1 = 0 \implies x_2 = x_1 \quad \text{(19)}
+    \]
+
+14. **Substitute \(x_2 = x_1\) into (15):**
+    \[
+    x_1 + x

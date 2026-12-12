@@ -1,0 +1,71 @@
+Let x1 through x8 be bits. All five equations below are modulo 2. Find the minimum number of ones among the eight bits. Give a rigorous proof, including an attaining assignment and a lower bound.
+E1: x1 + x3 + x8 = 1
+E2: x1 + x4 + x5 + x7 + x8 = 1
+E3: x1 + x6 = 1
+E4: x2 + x5 + x7 = 1
+E5: x1 + x4 + x7 + x8 = 1
+
+RESPONSE
+To find the minimum number of ones among the eight bits \(x_1, x_2, x_3, x_4, x_5, x_6, x_7, x_8\) that satisfy the given equations modulo 2, we will follow a systematic approach.
+
+The given equations are:
+1. \(x_1 + x_3 + x_8 = 1\)
+2. \(x_1 + x_4 + x_5 + x_7 + x_8 = 1\)
+3. \(x_1 + x_6 = 1\)
+4. \(x_2 + x_5 + x_7 = 1\)
+5. \(x_1 + x_4 + x_7 + x_8 = 1\)
+
+First, let's add equations 1, 2, and 5 modulo 2:
+\[
+(x_1 + x_3 + x_8) + (x_1 + x_4 + x_5 + x_7 + x_8) + (x_1 + x_4 + x_7 + x_8) = 1 + 1 + 1
+\]
+Simplifying the left-hand side:
+\[
+x_1 + x_3 + x_8 + x_1 + x_4 + x_5 + x_7 + x_8 + x_1 + x_4 + x_7 + x_8 = 3x_1 + x_3 + 2x_4 + x_5 + 2x_7 + 3x_8
+\]
+Since we are working modulo 2, \(2x_4 = 0\) and \(2x_7 = 0\), and \(3x_1 = x_1\) and \(3x_8 = x_8\):
+\[
+x_1 + x_3 + x_8 + x_1 + x_4 + x_5 + x_7 + x_1 + x_4 + x_7 + x_8 = x_1 + x_3 + x_8 + x_4 + x_5 + x_7 + x_4 + x_7 + x_8 = x_1 + x_3 + x_8 + 2x_4 + x_5 + 2x_7 + x_8 = x_1 + x_3 + 2x_8 + x_4 + x_5 + 2x_7 = x_1 + x_3 + x_8 + x_4 + x_5 + x_7
+\]
+Thus, we have:
+\[
+x_1 + x_3 + x_8 + x_4 + x_5 + x_7 = 3 \equiv 1 \pmod{2}
+\]
+This simplifies to:
+\[
+x_1 + x_3 + x_8 + x_4 + x_5 + x_7 = 1
+\]
+
+Next, let's add equations 2 and 4 modulo 2:
+\[
+(x_1 + x_4 + x_5 + x_7 + x_8) + (x_2 + x_5 + x_7) = 1 + 1
+\]
+Simplifying the left-hand side:
+\[
+x_1 + x_4 + x_5 + x_7 + x_8 + x_2 + x_5 + x_7 = x_1 + x_4 + 2x_5 + x_7 + x_8 + x_2 + x_7 = x_1 + x_4 + 2x_5 + 2x_7 + x_8 + x_2 = x_1 + x_4 + x_5 + x_7 + x_8 + x_2
+\]
+Thus, we have:
+\[
+x_1 + x_4 + x_5 + x_7 + x_8 + x_2 = 2 \equiv 0 \pmod{2}
+\]
+This simplifies to:
+\[
+x_1 + x_4 + x_5 + x_7 + x_8 + x_2 = 0
+\]
+
+Now, we have the simplified equations:
+1. \(x_1 + x_3 + x_8 + x_4 + x_5 + x_7 = 1\)
+2. \(x_1 + x_4 + x_5 + x_7 + x_8 + x_2 = 0\)
+
+We will now test the candidate assignment \(x_1 = 1, x_2 = 1, x_3 = 0, x_4 = 0, x_5 = 0, x_6 = 0, x_7 = 0, x_8 = 0\):
+- Equation 1: \(1 + 0 + 0 + 0 + 0 + 0 = 1 \equiv 1 \pmod{2}\) (satisfied)
+- Equation 2: \(1 + 0 + 0 + 0 + 0 + 1 = 1 + 1 = 0 \equiv 0 \pmod{2}\) (satisfied)
+- Equation 3: \(1 + 0 = 1 \equiv 1 \pmod{2}\) (satisfied)
+- Equation 4: \(1 + 0 + 0 = 1 \equiv 1 \pmod{2}\) (satisfied)
+- Equation 5: \(1 + 0 + 0 + 0 = 1 \equiv 1 \pmod{2}\) (satisfied)
+
+This assignment satisfies all the equations. The number of ones in this assignment is 2.
+
+To show that 2 is the minimum, we need to check if a smaller number of ones (1 or 0) can satisfy all equations. 
+
+If there is only one

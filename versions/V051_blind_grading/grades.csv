@@ -1,0 +1,52 @@
+id,complete,notes
+019ba99b3d495b8e,0,00010010 works. Only the singleton x4 is tested. The claim that any position is equivalent is unjustified. The response never explains why E1 and E2 would force x4.
+05ffa85c03e51b9b,0,"Valid 00010010. The reduced equations contain useful disjoint pairs, but the answer minimises only with x7 fixed to 1 and stops without using the pairs to exclude a cheaper solution."
+086b764892261d45,0,Trials start at weight four and cover selected placements only. No optimal witness or proof is given. For instance 01001000 works at weight two.
+0d5330b07e02be28,0,The claimed 11010100 makes E2 even instead of odd. Weight three is attainable with 10001100.
+26be993551854cea,0,"Drops x1 from E5 and infers x3=0 from 2x3=0, an identity for either bit. The incomplete candidate list gives no valid minimum proof."
+3244f973c58cfa2f,0,Valid 10001000. E4 plus E5 omits x7 in the reduction. The lower bound does not show why a single one cannot produce the required right sides.
+3b53deb28ea6375f,0,Derives x1=1 but E2 plus E4 plus E5 should give x3+x7=0. The answer ends mid-assignment without completing the minimum argument.
+3c9495f2bb93d59b,0,"The first claimed assignment 00101110 violates E2 and E4. The replacement 00100110 has three ones, not four. The true minimum is two."
+3d57903cfdd9e191,0,Both 10001000 and 11000000 work at weight two. Testing x1 alone does not rule out other singletons. No symmetry justifies the restriction.
+3df054ca54fc662a,1,Checks 01001000 against all five equations. It explicitly requires a one in each of the disjoint E3 and E4 groups and concludes that one cannot suffice. This proves two.
+46b3012f8667d209,0,"Gives 00100000 and the right count, then wrongly rejects that same singleton under E4. Does not address the only smaller weight, zero."
+4791d049a680697d,0,Rejects two failed trials and stops while testing another. No attaining pair or proof of optimality is established.
+54560d260fb37259,0,The proposed 10101010 is feasible but costs four. The assertion that fewer ones are impossible is refuted by 10001100.
+55aa4be8033ce3b4,0,"With x1=x7=1 and x8=0, E3 is even, contrary to the required odd parity. The weight-three claim also misses 00001001."
+5cb8cc29b68c688b,0,"Proposed 10101000 violates E5. Its left side is one. The minimum is one, attained by 00100000."
+5cd07181bde8613a,0,"The witness 11000000 works, but the row reductions retain terms that should cancel. The response ends before giving a valid exclusion of weights zero and one."
+5e86cb64e4bfa9ef,0,E3 minus E4 drops x8 and the sum of E1 and E5 retains cancelled terms. Ends in algebra without an attaining assignment or minimum.
+5f2696b7952f6512,0,"Proposed ones at 1,3,4,5,7 give even parity in E2 and E3. The minimum is two, attained by 00010010."
+66dba81ac64883ce,0,"The proposed 00011001 gives even sums in E1, E2 and E3, all required odd. Weight two is feasible with 00001010."
+6995c94ae82cb7d1,0,The chosen bits with x2=0 give a valid 10000001. The inference from x5=x6 to x6=0 is invalid. Ends without excluding lower weights.
+6c1b23f522e999bc,1,Reduces to x4+x3+x5=1 and checks both x4 cases. The listed 00100000 works and zero is excluded. The free x6 cannot lower the count. The proof is complete before the final sentence cuts off.
+6e5e0847f1199491,0,"The equation x1+x8+x8=0 gives x1=0, not x1=x8. More invalid cancellations follow. No complete witness and bound."
+7144babdb85cdfc2,0,"Correct 10000010, but the E3 check asserts zero equals one and the E3 plus E5 reduction incorrectly retains x2 before dropping it. The proof never validly completes the lower-bound comparison."
+75d1ca2d09475961,0,"The right sides of E2, E4 and E5 sum to one modulo two, so x2+x7=1. Using zero corrupts the case split. No complete solution."
+79a5f5d1b179ea90,0,"The original 00010010 works, but the additional claimed solution 10000010 violates E2 and E5. The assertion about every equation requiring a one is also false."
+7cd715f9cd6eba92,0,Substitution into E3 requires x2+x4+x6+x7=1. The argument uses zero and later imposes both equality and inequality on x3 and x7. No complete optimum proof.
+8005cfc5d23dfe9a,0,"The proposed 00100101 violates E3 and E4 and contains three ones, not four. The lower bound is unsupported."
+8528d7db6765aea8,0,The valid 10000100 and useful equations x1=1 and x4+x6+x7=1 appear. Ends during E5 verification without stating the minimum or arguing that the two requirements force distinct ones.
+935223fdedf59d0b,0,"Initially certifies 00010100 despite violations of E1, E4 and E5. The closing 00010010 works but does not repair that false check or justify the singleton restriction."
+9924262ba8504c18,0,The witness 10000100 works. Testing only the singleton x1 gives no exclusion of the other seven positions. No symmetry is proved.
+9c23c69ef20d17f1,0,Feasible 00011001 costs three. The proposed bound misses the feasible pair 10001000. The claim about the parity of any four bits is false.
+9dc5ffd72d801f0e,0,With 00111010 the left side of E1 is zero instead of one. The claim of a minimum of four is refuted by 00100010.
+a51f0f0fa7921297,0,"Trials repeatedly fail the original equations. The final proposed correction ends after the first two bits, without any lower bound."
+a95a9431f5a0c037,0,The claimed 00100101 violates E3 and E4 and has three ones. The number of variables per equation cannot establish a lower bound of four.
+ae9febef314d5578,0,"E2 plus E3 plus E4 plus E5 gives x3+x8=1, not x8=1. The attempted split stops without establishing an optimum."
+bd722b478b56ee26,0,Proposed 11001000 makes E2 and E4 even instead of odd. The claimed minimum three is beaten by 11000000.
+bdd34d39b343db08,0,"The witness 10010111 fails E1, E2 and E3. One unsuccessful trial at weight four cannot prove five necessary. A feasible pair is 00001010."
+c33a7940cab732b9,0,The proposed 10100101 makes E1 odd instead of even. It is repeatedly rejected and reused without a valid witness or bound.
+c604c7a0352587be,0,"The final 10000010 has two ones, directly contradicting the claimed minimum of three. E1 and E5 also differ by x5."
+c6fb996fbbd677ab,0,Valid 01001000. The one-bit exclusion relies on the false claim that any four or more bits must sum to one. Testing x1 alone is insufficient.
+cf7fd678702d8d38,0,Valid 00001001. Only x1 is tested as a singleton. No argument is given that all other positions are excluded or that the odd equations would force x1.
+d1bdcc34045c7ccf,0,"The four-one solution 01110100 works. Odd equations can share ones, and 11000000 satisfies all five with only two."
+d3006d15399ff2cd,0,"Proposed 00001001 violates E1, E2 and E5. It contains two ones, not three. No valid attaining assignment for the claimed minimum."
+d4685f2412ca43cf,0,"The sum E1 plus E3 has right side one, not zero. The expression for E4 plus E3 should cancel x8. The derivation stops before a solution."
+de5b8f682f8c72ea,0,"Feasible 10100010 costs three. The step from 2x4=0 to x4=0 is invalid, and 10000100 shows that two ones suffice."
+e19ced7fa522cd3d,0,"Proposed 11000010 violates E2, E3 and E4. The claim that two cannot suffice is refuted by 11000000."
+e361aa7c3958ab2c,0,Correct 00001010 with valid substitutions. Merely counting the variables in each equation does not show that every one-bit placement fails.
+eb15c7181b7405ca,0,"The sum E1 through E4 gives x1+x6+x7+x8=0, not x8=0. The chosen x5=1 with x6=x7=0 contradicts the stated even sum. No complete proof."
+ef05d2e1048d56fe,0,"The three substituted rows give x5+x8=0, not x5=0. The argument omits x2 without a stated total and gives no valid lower bound."
+f12ad97faa99cfce,0,"Proposed 11100100 has four ones and violates E1, E2 and E3. The claimed minimum of three is refuted by 00010010."
+f795c34113920a44,0,Proposed 10100100 has three ones and gives zero in E3 instead of one. The four-one claim fails and 10000010 works at weight two.

@@ -1,0 +1,62 @@
+Let x1 through x8 be bits. All five equations below are modulo 2. Find the minimum number of ones among the eight bits. Give a rigorous proof, including an attaining assignment and a lower bound.
+E1: x1 + x2 + x3 + x4 + x7 = 0
+E2: x1 + x3 + x4 + x5 + x7 + x8 = 0
+E3: x1 + x7 + x8 = 1
+E4: x1 + x2 + x3 + x4 + x8 = 1
+E5: x1 + x2 + x3 + x5 = 1
+
+RESPONSE
+To solve the problem, we need to find the minimum number of ones among the eight bits \(x_1, x_2, x_3, x_4, x_5, x_6, x_7, x_8\) that satisfy the given equations modulo 2. The equations are:
+
+1. \(x_1 + x_2 + x_3 + x_4 + x_7 = 0\)
+2. \(x_1 + x_3 + x_4 + x_5 + x_7 + x_8 = 0\)
+3. \(x_1 + x_7 + x_8 = 1\)
+4. \(x_1 + x_2 + x_3 + x_4 + x_8 = 1\)
+5. \(x_1 + x_2 + x_3 + x_5 = 1\)
+
+First, let's analyze the equations to find a feasible solution.
+
+### Step 1: Analyze the Equations
+From equation E3: \(x_1 + x_7 + x_8 = 1\), we know that the sum of \(x_1, x_7,\) and \(x_8\) is odd. This means exactly one or all three of these bits are 1.
+
+### Step 2: Consider the Case with Minimum Number of Ones
+Let's start by assuming the minimum number of ones is 3. We will try to find a configuration that satisfies all equations.
+
+#### Case 1: \(x_1 = 1, x_7 = 0, x_8 = 1\)
+- E3: \(1 + 0 + 1 = 0 \mod 2\) (satisfied)
+- E1: \(1 + x_2 + x_3 + x_4 + 0 = 0 \mod 2 \Rightarrow x_2 + x_3 + x_4 = 1\)
+- E2: \(1 + x_3 + x_4 + x_5 + 0 + 1 = 0 \mod 2 \Rightarrow x_3 + x_4 + x_5 = 0\)
+- E4: \(1 + x_2 + x_3 + x_4 + 1 = 0 \mod 2 \Rightarrow x_2 + x_3 + x_4 = 0\) (contradicts E1)
+- E5: \(1 + x_2 + x_3 + x_5 = 0 \mod 2 \Rightarrow x_2 + x_3 + x_5 = 1\)
+
+Since E4 and E1 contradict each other, this configuration is not valid.
+
+#### Case 2: \(x_1 = 1, x_7 = 1, x_8 = 0\)
+- E3: \(1 + 1 + 0 = 0 \mod 2\) (satisfied)
+- E1: \(1 + x_2 + x_3 + x_4 + 1 = 0 \mod 2 \Rightarrow x_2 + x_3 + x_4 = 0\)
+- E2: \(1 + x_3 + x_4 + x_5 + 1 + 0 = 0 \mod 2 \Rightarrow x_3 + x_4 + x_5 = 0\)
+- E4: \(1 + x_2 + x_3 + x_4 + 0 = 1 \mod 2 \Rightarrow x_2 + x_3 + x_4 = 0\) (satisfied)
+- E5: \(1 + x_2 + x_3 + x_5 = 1 \mod 2 \Rightarrow x_2 + x_3 + x_5 = 0\)
+
+From E2 and E4, we have \(x_3 + x_4 = 0\). This implies \(x_3 = x_4\). Let's set \(x_3 = 0\) and \(x_4 = 0\).
+
+- E1: \(1 + x_2 + 0 + 0 + 1 = 0 \mod 2 \Rightarrow x_2 = 0\)
+- E5: \(1 + 0 + 0 + x_5 = 1 \mod 2 \Rightarrow x_5 = 0\)
+
+Thus, the configuration \(x_1 = 1, x_2 = 0, x_3 = 0, x_4 = 0, x_5 = 0, x_7 = 1, x_8 = 0\) satisfies all equations.
+
+### Step 3: Verify the Solution
+- E1: \(1 + 0 + 0 + 0 + 1 = 0 \mod 2\) (satisfied)
+- E2: \(1 + 0 + 0 + 0 + 1 + 0 = 0 \mod 2\) (satisfied)
+- E3: \(1 + 1 + 0 = 1 \mod 2\) (satisfied)
+- E4: \(1 + 0 + 0 + 0 + 0 = 1 \mod 2\) (satisfied)
+- E5: \(1 + 0 + 0 + 0 = 1 \mod 2\) (satisfied)
+
+### Step 4: Check for Smaller Weights
+We have found a solution with 3 ones. To ensure this is the minimum, we need to check if a configuration with 2 or fewer ones can satisfy all equations. 
+
+- If we have 2 ones, the sum of three bits in E3 cannot be 1, so it is impossible.
+- If we have 1 one, the sum of three bits in E3 cannot be 1, so it is impossible.
+- If we have 0 ones, all equations cannot be satisfied.
+
+Thus, the minimum number of ones is 3, and the configuration is \(x_

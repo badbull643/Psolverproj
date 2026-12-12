@@ -1,0 +1,87 @@
+Let x1 through x8 be bits. All five equations below are modulo 2. Find the minimum number of ones among the eight bits. Give a rigorous proof, including an attaining assignment and a lower bound.
+E1: x1 + x3 + x8 = 1
+E2: x1 + x4 + x5 + x7 + x8 = 1
+E3: x1 + x6 = 1
+E4: x2 + x5 + x7 = 1
+E5: x1 + x4 + x7 + x8 = 1
+
+RESPONSE
+To find the minimum number of ones among the eight bits \(x_1, x_2, x_3, x_4, x_5, x_6, x_7, x_8\) that satisfy the given equations modulo 2, we will follow a step-by-step approach.
+
+Given equations:
+1. \(x_1 + x_3 + x_8 = 1\)
+2. \(x_1 + x_4 + x_5 + x_7 + x_8 = 1\)
+3. \(x_1 + x_6 = 1\)
+4. \(x_2 + x_5 + x_7 = 1\)
+5. \(x_1 + x_4 + x_7 + x_8 = 1\)
+
+First, let's add equations 1 and 3:
+\[ (x_1 + x_3 + x_8) + (x_1 + x_6) = 1 + 1 \]
+\[ x_1 + x_3 + x_8 + x_1 + x_6 = 0 \]
+\[ 2x_1 + x_3 + x_6 + x_8 = 0 \]
+Since \(2x_1 \equiv 0 \pmod{2}\), we have:
+\[ x_3 + x_6 + x_8 = 0 \]
+This implies:
+\[ x_3 + x_6 + x_8 = 0 \quad \text{(1)} \]
+
+Next, let's add equations 2, 4, and 5:
+\[ (x_1 + x_4 + x_5 + x_7 + x_8) + (x_2 + x_5 + x_7) + (x_1 + x_4 + x_7 + x_8) = 1 + 1 + 1 \]
+\[ x_1 + x_4 + x_5 + x_7 + x_8 + x_2 + x_5 + x_7 + x_1 + x_4 + x_7 + x_8 = 0 \]
+\[ 2x_1 + 2x_4 + 2x_5 + 3x_7 + 2x_8 + x_2 = 0 \]
+Since \(2x_1, 2x_4, 2x_5, 2x_8 \equiv 0 \pmod{2}\), we have:
+\[ 3x_7 + x_2 = 0 \]
+This implies:
+\[ x_2 + x_7 = 0 \]
+Thus:
+\[ x_2 = x_7 \quad \text{(2)} \]
+
+From equation 5, substituting \(x_7 = x_2\):
+\[ x_1 + x_4 + x_2 + x_8 = 1 \quad \text{(5')} \]
+
+From equation 4, substituting \(x_7 = x_2\):
+\[ x_2 + x_5 + x_2 = 1 \]
+\[ 2x_2 + x_5 = 1 \]
+Since \(2x_2 \equiv 0 \pmod{2}\), we have:
+\[ x_5 = 1 \quad \text{(3)} \]
+
+From equation 2, substituting \(x_5 = 1\):
+\[ x_1 + 1 + x_4 + x_7 + x_8 = 1 \]
+\[ x_1 + x_4 + x_7 + x_8 = 0 \quad \text{(2')} \]
+
+From equation 1, substituting \(x_8 = 0\) (since \(x_3 + x_6 + x_8 = 0\) and \(x_8 = 0\) is a valid solution):
+\[ x_1 + x_3 + 0 = 1 \]
+\[ x_1 + x_3 = 1 \quad \text{(4)} \]
+
+From equation 3, substituting \(x_8 = 0\):
+\[ x_1 + x_6 = 1 \quad \text{(3')} \]
+
+From equation 5', substituting \(x_8 = 0\):
+\[ x_1 + x_4 + x_2 + 0 = 1 \]
+\[ x_1 + x_4 + x_2 = 1 \quad \text{(5'')} \]
+
+Now, we have:
+1. \(x_1 + x_3 = 1\)
+2. \(x_1 + x_6 = 1\)
+3. \(x_1 + x_4 + x_2 = 1\)
+
+From equation 1 and 2:
+\[ x_1 + x_3 = 1 \]
+\[ x_1 + x_6 = 1 \]
+If \(x_1 = 0\), then \(x_3 = 1\) and \(x_6 = 1\). If \(x_1 = 1\), then \(x_3 = 0\) and \(x_6 = 0\).
+
+Let's check the case \(x_1 = 0\):
+\[ x_3 = 1 \]
+\[ x_6 = 1 \]
+\[ x_1 + x_4 + x_2 = 1 \]
+\[ 0 + x_4 + x_2 = 1 \]
+\[ x_4 + x_2 = 1 \]
+
+From \(x_2 = x_7\), we have:
+\[ x_4 + x_7 = 1 \]
+
+Let's check the case \(x_2 = 0\):
+\[ x_4 = 1 \]
+\[ x_7 = 0 \]
+
+Thus, the bits are:
+\[ x_1 = 0, x_2 = 0, x_3 = 1, x_4 = 1

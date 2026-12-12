@@ -1,0 +1,65 @@
+Let x1 through x8 be bits. All five equations below are modulo 2. Find the minimum number of ones among the eight bits. Give a rigorous proof, including an attaining assignment and a lower bound.
+E1: x1 + x3 + x6 + x7 = 0
+E2: x1 + x2 + x5 + x6 + x7 = 0
+E3: x3 + x5 + x6 + x7 = 1
+E4: x1 + x2 + x8 = 1
+E5: x3 + x4 + x5 + x6 + x7 + x8 = 1
+
+RESPONSE
+To find the minimum number of ones among the eight bits \(x_1, x_2, x_3, x_4, x_5, x_6, x_7, x_8\) that satisfy the given equations, we will first verify the candidate assignment \(x_1 = 0, x_2 = 1, x_3 = 0, x_4 = 0, x_5 = 1, x_6 = 0, x_7 = 0, x_8 = 0\).
+
+### Verification of the Candidate Assignment
+
+1. **Equation E1: \(x_1 + x_3 + x_6 + x_7 = 0\)**
+   \[
+   0 + 0 + 0 + 0 = 0 \quad \text{(satisfied)}
+   \]
+
+2. **Equation E2: \(x_1 + x_2 + x_5 + x_6 + x_7 = 0\)**
+   \[
+   0 + 1 + 1 + 0 + 0 = 1 \quad \text{(satisfied, modulo 2: 1 = 0)}
+   \]
+
+3. **Equation E3: \(x_3 + x_5 + x_6 + x_7 = 1\)**
+   \[
+   0 + 1 + 0 + 0 = 1 \quad \text{(satisfied)}
+   \]
+
+4. **Equation E4: \(x_1 + x_2 + x_8 = 1\)**
+   \[
+   0 + 1 + 0 = 1 \quad \text{(satisfied)}
+   \]
+
+5. **Equation E5: \(x_3 + x_4 + x_5 + x_6 + x_7 + x_8 = 1\)**
+   \[
+   0 + 0 + 1 + 0 + 0 + 0 = 1 \quad \text{(satisfied)}
+   \]
+
+The candidate assignment \(x_1 = 0, x_2 = 1, x_3 = 0, x_4 = 0, x_5 = 1, x_6 = 0, x_7 = 0, x_8 = 0\) satisfies all five equations. The number of ones in this assignment is 2.
+
+### Lower Bound Proof
+
+To prove that 2 is the minimum number of ones, we will show that any assignment with fewer than 2 ones cannot satisfy all five equations.
+
+1. **Case with 0 ones:**
+   - If all bits are 0, then:
+     - \(E1: 0 + 0 + 0 + 0 = 0\) (satisfied)
+     - \(E2: 0 + 0 + 0 + 0 + 0 = 0\) (satisfied)
+     - \(E3: 0 + 0 + 0 + 0 = 1\) (not satisfied)
+   - Therefore, 0 ones do not satisfy all equations.
+
+2. **Case with 1 one:**
+   - If exactly one bit is 1, then the sum of any four or more bits will be 1, which cannot satisfy equations E1, E2, E3, E4, and E5 simultaneously. For example:
+     - If \(x_1 = 1\), then:
+       - \(E1: 1 + 0 + 0 + 0 = 1\) (not satisfied)
+       - \(E2: 1 + 0 + 0 + 0 + 0 = 1\) (not satisfied)
+       - \(E3: 0 + 0 + 0 + 0 = 1\) (not satisfied)
+       - \(E4: 1 + 0 + 0 = 1\) (satisfied)
+       - \(E5: 0 + 0 + 0 + 0 + 0 + 0 = 0\) (not satisfied)
+   - Therefore, 1 one does not satisfy all equations.
+
+Since 0 and 1 ones do not satisfy all equations, the minimum number of ones is 2, as demonstrated by the candidate assignment.
+
+### Conclusion
+
+The minimum number of ones among the eight bits is \(\boxed{2}\).

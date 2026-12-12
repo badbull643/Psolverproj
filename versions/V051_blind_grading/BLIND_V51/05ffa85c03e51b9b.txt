@@ -1,0 +1,90 @@
+Let x1 through x8 be bits. All five equations below are modulo 2. Find the minimum number of ones among the eight bits. Give a rigorous proof, including an attaining assignment and a lower bound.
+E1: x3 + x4 + x5 + x6 = 1
+E2: x1 + x2 + x4 + x8 = 1
+E3: x1 + x3 + x4 + x6 + x7 = 0
+E4: x2 + x6 + x8 = 0
+E5: x1 + x5 + x6 = 0
+
+RESPONSE
+To find the minimum number of ones among the eight bits \(x_1, x_2, x_3, x_4, x_5, x_6, x_7, x_8\) that satisfy the given equations modulo 2, we will first derive the relationships between the bits and then find a solution that minimizes the number of ones.
+
+Given equations:
+\[
+\begin{align*}
+E1: & \quad x_3 + x_4 + x_5 + x_6 = 1 \\
+E2: & \quad x_1 + x_2 + x_4 + x_8 = 1 \\
+E3: & \quad x_1 + x_3 + x_4 + x_6 + x_7 = 0 \\
+E4: & \quad x_2 + x_6 + x_8 = 0 \\
+E5: & \quad x_1 + x_5 + x_6 = 0 \\
+\end{align*}
+\]
+
+First, we add equations \(E1\) and \(E3\):
+\[
+(x_3 + x_4 + x_5 + x_6) + (x_1 + x_3 + x_4 + x_6 + x_7) = 1 + 0 \implies x_1 + x_5 + x_7 = 1
+\]
+
+Next, we add equations \(E1\), \(E3\), \(E4\), and \(E5\):
+\[
+(x_3 + x_4 + x_5 + x_6) + (x_1 + x_3 + x_4 + x_6 + x_7) + (x_2 + x_6 + x_8) + (x_1 + x_5 + x_6) = 1 + 0 + 0 + 0 \implies x_2 + x_7 + x_8 = 1
+\]
+
+Then, we add equations \(E2\), \(E3\), and \(E4\):
+\[
+(x_1 + x_2 + x_4 + x_8) + (x_1 + x_3 + x_4 + x_6 + x_7) + (x_2 + x_6 + x_8) = 1 + 0 + 0 \implies x_3 + x_7 = 1
+\]
+
+Next, we add equations \(E2\), \(E4\), and \(E5\):
+\[
+(x_1 + x_2 + x_4 + x_8) + (x_2 + x_6 + x_8) + (x_1 + x_5 + x_6) = 1 + 0 + 0 \implies x_4 + x_5 = 1
+\]
+
+Finally, we add equations \(E1\), \(E3\), and \(E5\):
+\[
+(x_3 + x_4 + x_5 + x_6) + (x_1 + x_3 + x_4 + x_6 + x_7) + (x_1 + x_5 + x_6) = 1 + 0 + 0 \implies x_6 + x_7 = 1
+\]
+
+Now, we have the following simplified equations:
+\[
+\begin{align*}
+x_1 + x_5 + x_7 & = 1 \\
+x_2 + x_7 + x_8 & = 1 \\
+x_3 + x_7 & = 1 \\
+x_4 + x_5 & = 1 \\
+x_6 + x_7 & = 1 \\
+\end{align*}
+\]
+
+We need to find a solution that minimizes the number of ones. Let's start by setting \(x_7 = 1\). Then:
+\[
+\begin{align*}
+x_1 + x_5 + 1 & = 1 \implies x_1 + x_5 = 0 \implies x_1 = x_5 \\
+x_2 + 1 + x_8 & = 1 \implies x_2 + x_8 = 0 \implies x_2 = x_8 \\
+x_3 + 1 & = 1 \implies x_3 = 0 \\
+x_4 + x_5 & = 1 \\
+x_6 + 1 & = 1 \implies x_6 = 0 \\
+\end{align*}
+\]
+
+Since \(x_1 = x_5\) and \(x_2 = x_8\), we can set \(x_1 = x_5 = 0\) and \(x_2 = x_8 = 0\) to minimize the number of ones. Then:
+\[
+x_4 + 0 = 1 \implies x_4 = 1
+\]
+
+Thus, the solution is:
+\[
+x_1 = 0, \quad x_2 = 0, \quad x_3 = 0, \quad x_4 = 1, \quad x_5 = 0, \quad x_6 = 0, \quad x_7 = 1, \quad x_8 = 0
+\]
+
+We verify this solution with the original equations:
+\[
+\begin{align*}
+E1: & \quad 0 + 1 + 0 + 0 = 1 \\
+E2: & \quad 0 + 0 + 1 + 0 = 1 \\
+E3: & \quad 0 + 0 + 1 + 0 + 1 = 0 \\
+E4: & \quad 0 + 0 + 0 = 0 \\
+E5: & \quad 0 + 0 + 0 = 0 \\
+\end{align*}
+\]
+
+All equations are satisfied. The number of ones in this

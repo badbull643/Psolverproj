@@ -1,0 +1,76 @@
+Let x1 through x8 be bits. All five equations below are modulo 2. Find the minimum number of ones among the eight bits. Give a rigorous proof, including an attaining assignment and a lower bound.
+E1: x2 + x4 + x5 + x6 + x7 = 1
+E2: x1 + x4 + x6 + x7 = 0
+E3: x6 + x7 + x8 = 1
+E4: x4 + x8 = 0
+E5: x1 + x3 + x6 + x8 = 0
+
+RESPONSE
+To find the minimum number of ones among the eight bits \(x_1, x_2, x_3, x_4, x_5, x_6, x_7, x_8\) that satisfy the given equations, we will first solve the system of equations and then verify the solution.
+
+The given equations are:
+1. \(x_2 + x_4 + x_5 + x_6 + x_7 \equiv 1 \pmod{2}\)
+2. \(x_1 + x_4 + x_6 + x_7 \equiv 0 \pmod{2}\)
+3. \(x_6 + x_7 + x_8 \equiv 1 \pmod{2}\)
+4. \(x_4 + x_8 \equiv 0 \pmod{2}\)
+5. \(x_1 + x_3 + x_6 + x_8 \equiv 0 \pmod{2}\)
+
+We will start by analyzing the equations and finding a solution.
+
+### Step 1: Simplify and Solve the Equations
+
+First, let's add equations 2, 3, and 4 modulo 2:
+\[ (x_1 + x_4 + x_6 + x_7) + (x_6 + x_7 + x_8) + (x_4 + x_8) \equiv 0 + 1 + 0 \pmod{2} \]
+\[ x_1 + x_4 + x_6 + x_7 + x_6 + x_7 + x_8 + x_4 + x_8 \equiv 1 \pmod{2} \]
+\[ x_1 + 2x_4 + 2x_6 + 2x_7 + 2x_8 \equiv 1 \pmod{2} \]
+Since \(2x_i \equiv 0 \pmod{2}\) for any bit \(x_i\), this simplifies to:
+\[ x_1 \equiv 1 \pmod{2} \]
+Thus, \(x_1 = 1\).
+
+### Step 2: Substitute \(x_1 = 1\) into the Equations
+
+Substitute \(x_1 = 1\) into equation 5:
+\[ 1 + x_3 + x_6 + x_8 \equiv 0 \pmod{2} \]
+\[ x_3 + x_6 + x_8 \equiv 1 \pmod{2} \]
+
+### Step 3: Use Equation 4 to Express \(x_8\)
+
+From equation 4:
+\[ x_4 + x_8 \equiv 0 \pmod{2} \]
+\[ x_8 \equiv x_4 \pmod{2} \]
+
+### Step 4: Substitute \(x_8 = x_4\) into the Simplified Equation
+
+Substitute \(x_8 = x_4\) into the equation \(x_3 + x_6 + x_8 \equiv 1 \pmod{2}\):
+\[ x_3 + x_6 + x_4 \equiv 1 \pmod{2} \]
+
+### Step 5: Use Equation 3 to Express \(x_7\)
+
+From equation 3:
+\[ x_6 + x_7 + x_8 \equiv 1 \pmod{2} \]
+\[ x_6 + x_7 + x_4 \equiv 1 \pmod{2} \]
+
+### Step 6: Use Equation 2 to Express \(x_7\)
+
+From equation 2:
+\[ x_1 + x_4 + x_6 + x_7 \equiv 0 \pmod{2} \]
+\[ 1 + x_4 + x_6 + x_7 \equiv 0 \pmod{2} \]
+\[ x_4 + x_6 + x_7 \equiv 1 \pmod{2} \]
+
+### Step 7: Solve for \(x_7\)
+
+We now have two equations involving \(x_7\):
+1. \(x_6 + x_7 + x_4 \equiv 1 \pmod{2}\)
+2. \(x_4 + x_6 + x_7 \equiv 1 \pmod{2}\)
+
+These two equations are identical, so we only need to consider one of them. Let's use \(x_6 + x_7 + x_4 \equiv 1 \pmod{2}\).
+
+### Step 8: Find a Consistent Solution
+
+We need to find values for \(x_2, x_3, x_4, x_5, x_6, x_7, x_8\) that satisfy all equations. Let's try the candidate assignment \(x_1 = 1, x_2 = 0, x_3 = 0, x_4 = 0, x_5 = 0, x_6 = 1, x_7 = 0, x_8 = 0\):
+
+1. \(x_2 + x_4 + x_5 + x_6 + x_7 = 0 + 0 + 0 + 1 + 0 = 1 \equiv 1 \pmod{2}\) (satisfied)
+2. \(x_1 + x_4 + x_6 + x_7 = 1 + 0 + 1 + 0 = 0 \equiv 0 \pmod{2}\) (satisfied)
+3. \(x_6 + x_7 + x_8 = 1 + 0 + 0 = 1 \equiv 1 \pmod{2}\) (satisfied)
+4. \(x_4 + x_8 = 0 + 0 = 0 \equiv 0 \pmod{2}\) (satisfied)
+5. \(x_1 + x_3 + x_6 + x_8 =

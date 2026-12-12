@@ -1,0 +1,84 @@
+Let x1 through x8 be bits. All five equations below are modulo 2. Find the minimum number of ones among the eight bits. Give a rigorous proof, including an attaining assignment and a lower bound.
+E1: x1 + x2 + x3 + x4 + x7 = 0
+E2: x1 + x3 + x4 + x5 + x7 + x8 = 0
+E3: x1 + x7 + x8 = 1
+E4: x1 + x2 + x3 + x4 + x8 = 1
+E5: x1 + x2 + x3 + x5 = 1
+
+RESPONSE
+To solve the given system of equations modulo 2, we start by analyzing the equations and using the provided working notes to simplify and find the values of the bits \(x_1, x_2, \ldots, x_8\).
+
+Given equations:
+\[
+\begin{align*}
+E1: & \quad x_1 + x_2 + x_3 + x_4 + x_7 = 0 \\
+E2: & \quad x_1 + x_3 + x_4 + x_5 + x_7 + x_8 = 0 \\
+E3: & \quad x_1 + x_7 + x_8 = 1 \\
+E4: & \quad x_1 + x_2 + x_3 + x_4 + x_8 = 1 \\
+E5: & \quad x_1 + x_2 + x_3 + x_5 = 1 \\
+\end{align*}
+\]
+
+### Step-by-Step Solution:
+
+1. **From \(E1\) and \(E3\):**
+   \[
+   x_1 + x_7 + x_8 = 1 \quad \text{(E3)}
+   \]
+   \[
+   x_1 + x_2 + x_3 + x_4 + x_7 + x_8 = 0 \quad \text{(E2)}
+   \]
+   Adding \(E1\) and \(E3\):
+   \[
+   (x_1 + x_2 + x_3 + x_4 + x_7) + (x_1 + x_7 + x_8) = 0 + 1 \implies x_1 + x_2 + x_3 + x_4 + x_7 + x_1 + x_7 + x_8 = 1 \implies x_2 + x_3 + x_4 + x_8 = 0 \quad \text{(1)}
+   \]
+
+2. **From \(E4\) and \(E3\):**
+   \[
+   x_1 + x_2 + x_3 + x_4 + x_8 = 1 \quad \text{(E4)}
+   \]
+   \[
+   x_1 + x_7 + x_8 = 1 \quad \text{(E3)}
+   \]
+   Adding \(E4\) and \(E3\):
+   \[
+   (x_1 + x_2 + x_3 + x_4 + x_8) + (x_1 + x_7 + x_8) = 1 + 1 \implies x_1 + x_2 + x_3 + x_4 + x_8 + x_1 + x_7 + x_8 = 0 \implies x_2 + x_3 + x_4 + x_7 + x_8 = 0 \quad \text{(2)}
+   \]
+
+3. **From \(E5\) and \(E3\):**
+   \[
+   x_1 + x_2 + x_3 + x_5 = 1 \quad \text{(E5)}
+   \]
+   \[
+   x_1 + x_7 + x_8 = 1 \quad \text{(E3)}
+   \]
+   Adding \(E5\) and \(E3\):
+   \[
+   (x_1 + x_2 + x_3 + x_5) + (x_1 + x_7 + x_8) = 1 + 1 \implies x_1 + x_2 + x_3 + x_5 + x_1 + x_7 + x_8 = 0 \implies x_2 + x_3 + x_5 + x_7 + x_8 = 0 \quad \text{(3)}
+   \]
+
+4. **From \(E1\) and \(E4\):**
+   \[
+   x_1 + x_2 + x_3 + x_4 + x_7 = 0 \quad \text{(E1)}
+   \]
+   \[
+   x_1 + x_2 + x_3 + x_4 + x_8 = 1 \quad \text{(E4)}
+   \]
+   Adding \(E1\) and \(E4\):
+   \[
+   (x_1 + x_2 + x_3 + x_4 + x_7) + (x_1 + x_2 + x_3 + x_4 + x_8) = 0 + 1 \implies x_1 + x_2 + x_3 + x_4 + x_7 + x_1 + x_2 + x_3 + x_4 + x_8 = 1 \implies x_7 + x_8 = 1 \quad \text{(4)}
+   \]
+
+5. **From \(E2\) and \(E3\):**
+   \[
+   x_1 + x_3 + x_4 + x_5 + x_7 + x_8 = 0 \quad \text{(E2)}
+   \]
+   \[
+   x_1 + x_7 + x_8 = 1 \quad \text{(E3)}
+   \]
+   Adding \(E2\) and \(E3\):
+   \[
+   (x_1 + x_3 + x_4 + x_5 + x_7 + x_8) + (x_1 + x_7 + x_8) = 0 + 1 \implies x_1 + x_3 + x_4 + x_5 + x_7 + x_1 + x_7 + x_8 = 1 \implies x_3 + x_4 + x_5 + x_8 = 0 \quad \text{(5)}
+   \]
+
+6. **From \(E1\) and \(E5\
