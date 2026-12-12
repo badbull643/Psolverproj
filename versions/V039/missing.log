@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/26ec5480797e/v39/audit.py", line 118, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/scratch/26ec5480797e/v39/audit.py", line 77, in main
+    for r in [first,index]:check(C,r,V)
+                           ^^^^^^^^^^^^
+  File "/workspace/scratch/26ec5480797e/v39/audit.py", line 23, in check
+    assert c['forced']==reduce(and_,(m for m in V if V[m]==d))
+                        ^^^^^^
+NameError: name 'reduce' is not defined
