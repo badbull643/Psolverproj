@@ -1,0 +1,91 @@
+Verified traces and proof trees. Counts before and after repair
+F C 12 {'initial': 7, 'final': 12, 'nodes': 55, 'lifts': 3, 'ties': 17, 'other_changes': 30, 'wall_ns': 22823001400} failures 0
+F D 12 {'initial': 8, 'final': 12, 'nodes': 31, 'lifts': 3, 'ties': 57, 'other_changes': 13, 'wall_ns': 22809955400} failures 0
+F T 12 {'initial': 11, 'final': 12, 'nodes': 6, 'lifts': 2, 'ties': 56, 'other_changes': 14, 'wall_ns': 22774913400} failures 0
+F engine only C 6 12
+F engine only D 11 12
+F initial T only / D only 3 0
+F final T only / D only 0 0
+S C 2 {'initial': 0, 'final': 2, 'nodes': 6, 'lifts': 2, 'ties': 3, 'other_changes': 3, 'wall_ns': 3812561000} failures 0
+S D 2 {'initial': 0, 'final': 2, 'nodes': 6, 'lifts': 2, 'ties': 10, 'other_changes': 1, 'wall_ns': 3787595000} failures 0
+S T 2 {'initial': 0, 'final': 2, 'nodes': 6, 'lifts': 2, 'ties': 10, 'other_changes': 1, 'wall_ns': 3788541600} failures 0
+S engine only C 0 2
+S engine only D 0 2
+S initial T only / D only 0 0
+S final T only / D only 0 0
+Manifest {"backend":"0.3.4","gpu":-1,"plan":"03c267769b5a9bc611abcf0b01e921aadd6e1258c6c52c371732a5aaba6a09ba","python":"3.12.10","weights":"2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730"}
+Setup [(23.7925579, 691, 0.0)]
+Repeated logit values / max difference 1106 0.0 unique prefixes 833
+Counts 42 1386
+F C {'initial': 7, 'symbolic_initial': 6, 'same_assignment': 11, 'same_draft': 2, 'replaced': 4, 'raised': 2, 'nodes': 55, 'final': 12} cost exact 8 bound tight 10 neural gain/loss [['F09'], []]
+  assignment {'forced': 60, 'tie': 0, 'strict': 36, 'changed': 31, 'against': 1, 'lost': 4} forced changes 22 tie 1 0
+  proof {'forced': 229, 'tie': 17, 'strict': 54, 'changed': 98, 'against': 6, 'lost': 1} forced changes 77 tie 1 5
+F D {'initial': 8, 'symbolic_initial': 11, 'same_assignment': 8, 'same_draft': 1, 'replaced': 2, 'raised': 2, 'nodes': 31, 'final': 12} cost exact 10 bound tight 10 neural gain/loss [[], ['F05', 'F08', 'F10']]
+  assignment {'forced': 60, 'tie': 8, 'strict': 28, 'changed': 40, 'against': 2, 'lost': 2} forced changes 30 tie 1 4
+  proof {'forced': 242, 'tie': 49, 'strict': 9, 'changed': 97, 'against': 1, 'lost': 1} forced changes 94 tie 1 15
+F T {'initial': 11, 'symbolic_initial': 11, 'same_assignment': 10, 'same_draft': 2, 'replaced': 0, 'raised': 1, 'nodes': 6, 'final': 12} cost exact 12 bound tight 11 neural gain/loss [[], []]
+  assignment {'forced': 60, 'tie': 7, 'strict': 29, 'changed': 43, 'against': 0, 'lost': 0} forced changes 30 tie 1 3
+  proof {'forced': 243, 'tie': 49, 'strict': 8, 'changed': 98, 'against': 0, 'lost': 0} forced changes 97 tie 1 14
+Paired F T D [['F05', 'F08', 'F10'], []]
+Paired F D C [['F06'], []]
+Paired F T C [['F05', 'F06', 'F08', 'F10'], []]
+S C {'initial': 0, 'symbolic_initial': 0, 'same_assignment': 2, 'same_draft': 1, 'replaced': 0, 'raised': 2, 'nodes': 6, 'final': 2} cost exact 2 bound tight 0 neural gain/loss [[], []]
+  assignment {'forced': 10, 'tie': 0, 'strict': 6, 'changed': 4, 'against': 0, 'lost': 0} forced changes 2 tie 1 0
+  proof {'forced': 39, 'tie': 3, 'strict': 8, 'changed': 18, 'against': 1, 'lost': 0} forced changes 17 tie 1 1
+S D {'initial': 0, 'symbolic_initial': 0, 'same_assignment': 1, 'same_draft': 0, 'replaced': 0, 'raised': 2, 'nodes': 6, 'final': 2} cost exact 2 bound tight 0 neural gain/loss [[], []]
+  assignment {'forced': 10, 'tie': 3, 'strict': 3, 'changed': 4, 'against': 0, 'lost': 0} forced changes 3 tie 1 1
+  proof {'forced': 41, 'tie': 7, 'strict': 2, 'changed': 19, 'against': 0, 'lost': 0} forced changes 19 tie 1 2
+S T {'initial': 0, 'symbolic_initial': 0, 'same_assignment': 1, 'same_draft': 0, 'replaced': 0, 'raised': 2, 'nodes': 6, 'final': 2} cost exact 2 bound tight 0 neural gain/loss [[], []]
+  assignment {'forced': 10, 'tie': 3, 'strict': 3, 'changed': 4, 'against': 0, 'lost': 0} forced changes 3 tie 1 1
+  proof {'forced': 41, 'tie': 7, 'strict': 2, 'changed': 19, 'against': 0, 'lost': 0} forced changes 19 tie 1 2
+Paired S T D [[], []]
+Paired S D C [[], []]
+Paired S T C [[], []]
+all C {'initial': 7, 'symbolic_initial': 6, 'same_assignment': 13, 'same_draft': 3, 'replaced': 4, 'raised': 4, 'nodes': 61, 'final': 14} cost exact 10 bound tight 10 neural gain/loss [['F09'], []]
+  assignment {'forced': 70, 'tie': 0, 'strict': 42, 'changed': 35, 'against': 1, 'lost': 4} forced changes 24 tie 1 0
+  proof {'forced': 268, 'tie': 20, 'strict': 62, 'changed': 116, 'against': 7, 'lost': 1} forced changes 94 tie 1 6
+all D {'initial': 8, 'symbolic_initial': 11, 'same_assignment': 9, 'same_draft': 1, 'replaced': 2, 'raised': 4, 'nodes': 37, 'final': 14} cost exact 12 bound tight 10 neural gain/loss [[], ['F05', 'F08', 'F10']]
+  assignment {'forced': 70, 'tie': 11, 'strict': 31, 'changed': 44, 'against': 2, 'lost': 2} forced changes 33 tie 1 5
+  proof {'forced': 283, 'tie': 56, 'strict': 11, 'changed': 116, 'against': 1, 'lost': 1} forced changes 113 tie 1 17
+all T {'initial': 11, 'symbolic_initial': 11, 'same_assignment': 11, 'same_draft': 2, 'replaced': 0, 'raised': 3, 'nodes': 12, 'final': 14} cost exact 14 bound tight 11 neural gain/loss [[], []]
+  assignment {'forced': 70, 'tie': 10, 'strict': 32, 'changed': 47, 'against': 0, 'lost': 0} forced changes 33 tie 1 4
+  proof {'forced': 284, 'tie': 56, 'strict': 10, 'changed': 117, 'against': 0, 'lost': 0} forced changes 116 tie 1 16
+Paired all T D [['F05', 'F08', 'F10'], []]
+Paired all D C [['F06'], []]
+Paired all T C [['F05', 'F06', 'F08', 'F10'], []]
+Decision F05 C 2 assignment 0 0 0 -1.0254497528076172 -1.5 0 0 1 0 0 3 2 1
+Decision F05 C 14 proof 0011010011000 0 0 -1.6770191192626953 1.5 0 0 1 0 1 2 2 0
+Decision F05 D 11 proof 0110000010 1 1 2.969074249267578 -1.5 0 0 1 0 1 2 1 1
+Decision F06 C 6 assignment 00001 0 0 -1.0467796325683594 -1.5 0 0 1 0 0 3 2 1
+Decision F06 C 10 proof 000010110 0 0 -2.3405990600585938 1.5 0 0 1 0 1 2 2 0
+Decision F08 C 2 assignment 0 0 0 -1.3069896697998047 -1.5 0 0 1 0 0 4 3 1
+Decision F08 C 14 proof 0011001110011 0 0 -1.6990833282470703 1.5 0 0 1 0 1 3 3 0
+Decision F08 C 15 proof 00110011100110 1 1 1.7681598663330078 -1.5 0 0 1 0 1 3 2 1
+Decision F08 D 5 assignment 0100 1 1 2.0354137420654297 -1.5 0 0 1 0 1 3 4 1
+Decision F09 C 4 assignment 000 1 1 2.1277923583984375 -1.5 0 0 1 0 1 3 2 0
+Decision F10 C 1 assignment  0 0 -5.118574142456055 -1.5 0 0 1 0 0 3 2 1
+Decision F10 D 1 assignment  0 0 -5.118574142456055 1.5 0 0 1 0 1 3 2 1
+Decision F11 C 15 proof 01001000001101 0 0 -1.5675296783447266 1.5 0 0 1 0 1 2 2 0
+Decision F12 C 10 proof 001000110 0 0 -2.2791213989257812 1.5 0 0 1 0 1 3 3 0
+Decision S76 C 10 proof 001010011 0 0 -3.5915603637695312 1.5 0 0 1 0 1 2 2 0
+Costs C {'initial_tokens': 5545, 'forward': 6427, 'wall_ns': 26635562400, 'digit_ns': 26585126200, 'policy_ns': 28985900, 'search_ns': 1141000, 'check_ns': 665300, 'replay_ns': 14734700, 'encode_ns': 33489200}
+Costs D {'initial_tokens': 5545, 'forward': 6427, 'wall_ns': 26597550400, 'digit_ns': 26544685400, 'policy_ns': 34431900, 'search_ns': 968400, 'check_ns': 659500, 'replay_ns': 18336200, 'encode_ns': 32454800}
+Costs T {'initial_tokens': 5545, 'forward': 6427, 'wall_ns': 26563455000, 'digit_ns': 26508555500, 'policy_ns': 33810400, 'search_ns': 609400, 'check_ns': 670700, 'replay_ns': 18082700, 'encode_ns': 35124100}
+Total attempts ns 79796567800 forwards 19281
+First D/T divergence F05 11
+First D/T divergence F08 5
+First D/T divergence F10 1
+Archived offline times in ns F direct 811772
+Engine C total ns 4779919 nodes 66
+Engine D total ns 5045638 nodes 6
+Archived offline times in ns S direct 139157
+Engine C total ns 1011787 nodes 6
+Engine D total ns 1016543 nodes 6
+Ties over the 14 630
+C strict different attainable objectives 39 raw best 25 chosen best 34
+C tie different attainable objectives 0 raw best 0 chosen best 0
+D strict different attainable objectives 42 raw best 25 chosen best 39
+D tie different attainable objectives 0 raw best 0 chosen best 0
+T strict different attainable objectives 42 raw best 27 chosen best 42
+T tie different attainable objectives 0 raw best 0 chosen best 0
+Verified.

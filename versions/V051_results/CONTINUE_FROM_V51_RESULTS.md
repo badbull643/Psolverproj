@@ -1,0 +1,11 @@
+# Continue from V51 token results
+
+Read [the unchanged strategy guide](RESEARCH_STRATEGY_GUIDE.md), V51_TOKEN_RESULTS.md and the previous V51 handover in the nested continuation. Step 03 is finished. Do not repeat it. The user runs Qwen on Windows. Keep the separate human experiment untouched.
+
+The new 12 gave C 7, D 8, T 11, purely structural 11, purely local 6, all 12 after repair. S15 and S76 independently 0/2 then 2/2. Forced feasibility is built in. All 66 mathematical ties in T preserved the same best objective. The initial T advantage over D arose at strict choices on F05 (proof), F08 and F10 (assignment). C alone benefited from Qwen on F09. Keep these observations separate from autonomous discovery, prose and the V50 results.
+
+Step 04 is the next user-side run. Accept BLIND_V51.zip on its own. Grade only answers against original equations and supplied rubric before exposing request identities. Preserve explanatory notes and return a filled grades.csv. Keep internal judgments distinct from external independent assessment. After grades freeze the user runs 05_ANALYSE_GRADES.cmd. Verify PROOF_RESULTS_V51.zip, one grade per ID, shared prompts, P/N cohorts, paired scores and cost. This prose diagnostic uses V50 drafts and is independent of the F and S token pilot.
+
+For a future research step test choice of representation when possible choices differ in attainable quality. Keep unselected controls and explicit baseline costs. Preserve earlier open hypotheses, negative results, N155 requirements and transfer schedule in CONTINUE_FROM_V51.md. The last manual transfer was V51, IMO 2010 Day 1.
+
+From the extracted results checkpoint run python audit_results.py with Python 3.12. It checks the original input and kit digests, extracts the kit to a temporary directory, runs its reviewer and the separate enumeration, and checks both CSVs byte for byte. Read assignments, masks and prefixes as strings to preserve leading zeros. Blank best_if entries mean that digit is excluded. The best value is a minimum cost during assignment and a maximum bound during proof construction. The included benchmark and ties files come from the pre-run V51 checkpoint. The entire earlier continuation is nested unchanged in the full results continuation.
