@@ -1,0 +1,3 @@
+# Section 8 · Selection before retrieval
+
+12 December 2026. Take IMO 2018 Day 1, P1 through P3, without substitution. Use the official statement paper, avoid solutions until recording and hashing attempts and gaps. I recall the year may include an anti-Pascal triangle problem. I may have seen any of the tasks, standard methods or solutions during training. Manual model work, no blindness, grader or attribution of a causal advantage. Identify the actual information obligation, test whether multiple acceptable answers genuinely matter, and record conventional competing ideas and failures. Preserve unsolved cases. Consult official solutions after freezing, where available.

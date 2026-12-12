@@ -1,0 +1,21 @@
+675 agreement checks. New depths {'double_match_3': 3, 'double_match_4': 4, 'double_match_5': 5, 'double_path_3': 3, 'double_path_4': 4, 'double_path_5': 5, 'double_pick_3': 3, 'double_pick_4': 4, 'double_pick_5': 5, 'index_match_3': 3, 'index_match_4': 3, 'index_match_5': 4, 'index_path_3': 3, 'index_path_4': 3, 'index_path_5': 4, 'index_pick_3': 3, 'index_pick_4': 3, 'index_pick_5': 4}
+main dp 97 56.576 [56.266, 56.576, 59.027] {'dp': 97}
+main enhanced 97 56.791 [56.791, 57.675, 55.344] {'enhanced': 71, 'impossible': 26}
+main recursive 97 90.864 [90.55, 92.282, 90.864] {'recursive': 97}
+main reduce 97 61.681 [62.775, 57.742, 61.681] {'fallback': 52, 'impossible': 26, 'constant': 16, 'cover': 3}
+main cost 97 58.113 [58.539, 57.721, 58.113] {'fallback': 52, 'impossible': 26, 'constant': 16, 'cover': 3}
+stress dp 20 1107.431 [1057.36, 1107.431, 1152.203] {'dp': 20}
+stress enhanced 20 915.222 [893.331, 944.888, 915.222] {'enhanced': 20}
+stress recursive 20 16.189 [15.902, 16.819, 16.189] {'recursive': 20}
+stress reduce 20 153.124 [153.124, 144.916, 160.038] {'cover': 20}
+stress cost 20 9.209 [9.236, 9.209, 8.93] {'special': 20}
+double dp 9 47.611 [47.611, 50.904, 47.387] {'dp': 9}
+double enhanced 9 40.688 [40.688, 41.171, 39.95] {'enhanced': 9}
+double recursive 9 6.273 [6.859, 6.273, 6.152] {'recursive': 9}
+double reduce 9 33.674 [33.57, 34.175, 33.674] {'cover': 9}
+double cost 9 32.847 [33.474, 32.847, 32.486] {'cover': 9}
+index dp 9 22.042 [22.042, 22.088, 21.665] {'dp': 9}
+index enhanced 9 19.647 [19.301, 21.033, 19.647] {'enhanced': 9}
+index recursive 9 8.024 [7.819, 8.024, 8.366] {'recursive': 9}
+index reduce 9 19.748 [19.748, 38.202, 19.512] {'fallback': 9}
+index cost 9 19.906 [19.917, 19.659, 19.906] {'fallback': 9}

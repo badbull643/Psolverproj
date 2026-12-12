@@ -1,0 +1,14 @@
+# Continue Shape of a Problem · V71 complete
+
+Read the [unchanged guide](RESEARCH_STRATEGY_GUIDE.md), [active direction](RESEARCH_DIRECTION.md), [old open register](DIRECTION_AT_V65.md), [report](V71_RESEARCH_REPORT.md), [mathematics](V71_THEOREMS.md), [claim ledger](CLAIM_LEDGER.tsv) and [transfer review](TRANSFER_REVIEW.md). The master contains V70 and earlier history unmodified. This checkpoint runs independently.
+
+## Proposed V72 · How can a solver acquire the missing situations?
+
+In V70 the researcher proposed starting with the goal and trying small operations under necessary information. V71 allows multiple valid outputs, but reveals the entire list of situations up front. Remove that advantage. Start with a compact problem specification and a candidate plan. Have a separate check search for legal situations on which its answer fails. Accumulate failures that jointly invalidate a proposed leaf. Compare to verifying one arbitrary selected answer per row and to ordinary counterexample-guided synthesis with a comparable oracle. Charge the search for counterexamples, cases in which there are none, all rejected plans and policy verification.
+
+- Distinguish an oracle giving the first failure of a particular plan from one giving a minimal joint obstruction. Supplying an obstruction for free weakens the discovery claim. Use exact small cases for an independently checkable truth set. Require a certificate of completeness or labelled abstention where hidden violations are possible.
+- Test whether the lower bound at a hypothetical reply pattern can be established without an explicit scenario table. Compare cheap contradictions with full construction, and try cases where all pairs work but a group fails. Include unremarkable mixed tasks and adversarial tasks. Retain exact DP and the specialist cascade as real competitors.
+- Try the theoretical bound with exceptional branches needing h additional questions. First identify where the inequality can be strict or vacuous. Precommit the model and caps before evaluation. Use a fresh mixed family before any claim of benefit.
+- Keep fixed selection, depth of a strategy, discovery cost, certification cost, reuse and transfer distinct. The strong win against ordinary DP on the isolated-row family was overtaken by a specialist. Recursive packing lost on mixed data. Avoid new learned scheduling on the strength of these results.
+
+Section 8 manual transfer is complete for V71. Revisit around V74–76. Preserve V69 model errors, V70 ranking losses, V64–68 boundaries, V65 stop, V63 addendum and open problems including N155 pending and complete N176 unavailable. Keep Qwen paused under the prior gate. The researcher runs the separate human pilot. The elementary-operation and divisibility proposals were researcher-led. No independent grade or priority claim.

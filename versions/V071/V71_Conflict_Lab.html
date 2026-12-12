@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When pairs miss the conflict · V71</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ec;color:#182d32;font:16px/1.55 system-ui}main{max-width:850px;padding:4vw 18px;margin:auto}h1{font:clamp(32px,5vw,48px)/1.12 Georgia;margin:.4em 0}h2{font:25px/1.25 Georgia;margin:0 0 14px}.tag,small{font:bold 12px/1.5 system-ui;letter-spacing:.09em;color:#286059;text-transform:uppercase}section{padding:20px 0;border-top:1px solid #b0c4bd}p{margin:8px 0 14px}button,select{border:1px solid #71918b;font:inherit;padding:7px 12px;background:#fff;color:#193c37;border-radius:7px;cursor:pointer}button[aria-pressed=true]{background:#184e48;color:white}button:disabled{opacity:.44;cursor:default}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.band{padding:14px;margin:12px 0 0;background:#dcece3;border-radius:8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}.card{padding:13px;background:white;border:1px solid #cbd4cb;border-radius:8px}.warn{color:#8b3923}.note{font-size:14px;color:#415657}b{color:#184e48}#message{min-height:60px}#worlds{font-size:14px}button:focus-visible,select:focus-visible{outline:3px solid #bf633c}
+</style><main>
+<div class="tag">Shape of a Problem &nbsp; / &nbsp; V71</div>
+<h1>When every pair looks possible</h1>
+<p>A valid plan must work in every situation still possible. Toggle the situations below and look for one choice that works throughout.</p>
+<section><h2>1 &nbsp; What can you safely choose?</h2>
+<div id="picks" class="row"></div>
+<div id="common" class="band" aria-live="polite"></div>
+</section>
+<section><h2>2 &nbsp; How many questions are unavoidable?</h2>
+<p>Pick A, B or C for each group. Exactly one group has one forbidden choice. You can ask about one choice in one group at a time. The demonstration answers “no” whenever a compatible situation allows it.</p>
+<div class="row"><label>Groups <select id="size" onchange="reset()"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label><button onclick="reset()">Start over</button><button id="auto" onclick="next()">Ask a useful question</button></div>
+<p class="note">Each button asks “Is this choice forbidden here?” A green card indicates a group where a safe choice is known.</p>
+<div id="cards" class="grid"></div>
+<div class="band" id="message" aria-live="polite"></div>
+<p id="worlds"></p>
+</section><section><h2>3 &nbsp; Why the lower bound works</h2>
+<p>Until a group has been queried, any of its three choices could still be forbidden. Every pair of surviving situations allows a shared plan. All three possible prohibitions in one group prevent a shared plan. So every untouched group still needs a question.</p>
+<p>There is no situation in which every answer is “no”. The solver can still use this hypothetical reply pattern to prove a lower bound. Every prefix before the final useful question is consistent with a real situation. Asking about A once per group achieves the bound, including when the answer is “yes”.</p>
+<p class="note">This is a small interactive version of the isolated-situation experiment. The study also tested matchings and routes. It does not assume all tasks have this structure.</p></section></main>
+<script>
+const el=s=>document.getElementById(s), ABC='ABC';
+let selected=7,possible=[],m=3,asked=0,last='';
+function topPanel(i=-1){
+ if(i>=0)selected^=1<<i;
+ let h='',common='';
+ for(let j=0;j<3;j++){
+   let list=[...ABC].filter((_,k)=>k!==j).join(' or ');
+   h+='<button aria-pressed="'+!!(selected>>j&1)+'" onclick="topPanel('+j+')">'+list+'</button>';
+   if(!(selected>>j&1))common+=ABC[j]+' ';
+ }
+ el('picks').innerHTML=h;
+ el('common').textContent=selected===0?'No situations selected. All choices are available.':common?'Safe together — '+common:'No common choice. Turn off any one situation and try again.';
+ return common.trim()
+}
+function reset(){
+ m=+el('size').value;possible=Array.from({length:3*m},(_,i)=>i);asked=0;last='';draw()
+}
+function missing(g){return [0,1,2].filter(j=>!possible.includes(3*g+j))}
+function ask(i){
+ if(!possible.includes(i))return;
+ const no=possible.filter(k=>k!==i);
+ if(no.length){possible=no;last='No. '}else last='Yes. ';
+ asked++;draw()
+}
+function next(){for(let g=0;g<m;g++)if(!missing(g).length){ask(g*3);break}}
+function draw(){
+ let plan=[],h='',left=0;
+ for(let g=0;g<m;g++){
+   const a=missing(g);if(!a.length)left++;
+   plan.push(a.length?ABC[a[0]]:'?');
+   h+='<div class="card" '+(a.length?'style="background:#e2f1e6"':'')+'><small>Group '+(g+1)+'</small><div class="row">';
+   for(let j=0;j<3;j++)h+='<button aria-label="Group '+(g+1)+', is '+ABC[j]+' forbidden?" '+(a.includes(j)?'disabled':'')+' onclick="ask('+(g*3+j)+')">'+ABC[j]+'</button>';
+   h+='</div>'+(a.length?'Safe here — '+a.map(j=>ABC[j]).join(', '):'<span class="warn">Still unresolved</span>')+'</div>'
+ }
+ el('cards').innerHTML=h;
+ el('message').textContent=last+asked+' asked · '+possible.length+' situations left · '+left+' unresolved groups. '+(left?'Current partial plan ':'Verified plan ')+plan.join('  ');
+ el('worlds').textContent='Possible prohibitions — '+possible.map(j=>(Math.floor(j/3)+1)+ABC[j%3]).join(', ');
+ el('auto').disabled=left===0;
+ return plan;
+}
+topPanel();reset()
+</script></html>

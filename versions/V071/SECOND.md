@@ -1,0 +1,5 @@
+# V71 secondary diagnostic after primary scoring
+
+Check if every test has a side admitting a common answer, preferring the smaller side. Use a conventional hitting-set recursion to find the shortest sequence whose other sides admit a common answer. Separately detect the special case of one isolated row per query, all rows isolatable. Pick the most widely accepted answer. For graph tasks with at most one missing edge per row use minimum-cost matching or shortest path. Fall back to the general reduction then enhanced DP if needed. Charge recognition. Compare the primary DP and recursive method, enhanced DP remembering maximum failed depth and trying the larger child first, the general reduction and the specialist cascade. Record build plus check over three rotations.
+
+Keep the original scores. Add controls using m=3,4,5 groups of triples in all three domains. Replace isolated tests by the three two-of-three flags per group. In another family also encode the group index in binary, creating branches that contain whole unresolved groups. No tuning on new cases. Verify depths independently.
