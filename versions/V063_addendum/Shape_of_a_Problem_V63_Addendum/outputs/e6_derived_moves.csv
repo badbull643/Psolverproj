@@ -1,0 +1,8 @@
+case,predicted,outcome,steps,work,symmetry_searches
+"Trees: same degrees, pendant moved",ITERATE,SEPARATED,"ITERATE chosen from ['ITERATE', 'SPECTRUM', 'WIDEN']",280,1
+Rook 4x4 vs Shrikhande,WIDEN,SEPARATED,"ITERATE out (fixpoint) > SPECTRUM chosen from ['SPECTRUM', 'WIDEN'] > SPECTRUM failed > ITERATE out (fixpoint) > WIDEN chosen from ['WIDEN'] > WIDEN chosen from ['WIDEN']",182208,1
+Latin 6: Z6 vs S3,WIDEN,SEPARATED,"ITERATE out (fixpoint) > SPECTRUM chosen from ['SPECTRUM', 'WIDEN'] > SPECTRUM failed > ITERATE out (fixpoint) > WIDEN chosen from ['WIDEN'] > WIDEN chosen from ['WIDEN']",2382624,1
+Petersen: marked joined pair vs marked unjoined pair,NAME,SEPARATED,ITERATE out (fixpoint) > WIDEN out (symmetry preserves its reads) > SPECTRUM out (symmetry) > NAME chosen from ['NAME'],320,2
+CONTROL: Latin R1 vs relabelled copy,SAME,SAME (symmetry proof),ITERATE out (fixpoint) > WIDEN out (symmetry preserves its reads) > SPECTRUM out (symmetry),2304,1
+CONTROL: Petersen joined pair vs another joined pair,SAME,SAME (symmetry proof),ITERATE out (fixpoint) > WIDEN out (symmetry preserves its reads) > SPECTRUM out (symmetry) > NAME out (symmetry),160,2
+NEW: 6-cycle vs two triangles,SPECTRUM,SEPARATED (eigenvalues),"ITERATE out (fixpoint) > SPECTRUM chosen from ['SPECTRUM', 'WIDEN'] > SPECTRUM separated",1800,1

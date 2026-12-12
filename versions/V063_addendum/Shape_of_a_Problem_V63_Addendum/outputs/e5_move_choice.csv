@@ -1,0 +1,13 @@
+case,policy,predicted,outcome,moves,work,symmetry_searches
+"Trees: same degrees, pendant moved",table,ITERATE,SEPARATED,ITERATE,280,0
+"Trees: same degrees, pendant moved",naive,ITERATE,SEPARATED,ITERATE,280,0
+Rook 4x4 vs Shrikhande,table,WIDEN,SEPARATED,WIDEN > WIDEN,149440,1
+Rook 4x4 vs Shrikhande,naive,WIDEN,SEPARATED,WIDEN > WIDEN,149440,0
+Latin 6: Z6 vs S3,table,WIDEN,SEPARATED,WIDEN > WIDEN,2009376,1
+Latin 6: Z6 vs S3,naive,WIDEN,SEPARATED,WIDEN > WIDEN,2009376,0
+Petersen: marked joined pair vs marked unjoined pair,table,NAME,SEPARATED,NAME,320,1
+Petersen: marked joined pair vs marked unjoined pair,naive,NAME,SEPARATED,WIDEN > WIDEN > WIDEN > NAME,54920,0
+CONTROL: Latin R1 vs relabelled copy,table,SAME,SAME (symmetry proof),none,2304,1
+CONTROL: Latin R1 vs relabelled copy,naive,SAME,NOT SEPARATED (no proof),WIDEN > WIDEN > WIDEN,6997032,0
+CONTROL: Petersen joined pair vs another joined pair,table,SAME,SAME (symmetry proof),NAME,320,2
+CONTROL: Petersen joined pair vs another joined pair,naive,SAME,NOT SEPARATED (no proof),WIDEN > WIDEN > WIDEN > NAME > WIDEN > WIDEN > WIDEN,133520,0

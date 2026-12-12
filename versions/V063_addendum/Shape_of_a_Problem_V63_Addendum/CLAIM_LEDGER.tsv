@@ -1,0 +1,13 @@
+id	claim	status	evidence
+A1	Compose-and-return on two anonymous actions recovers reverse-complement palindromes among length-6 DNA strings	computed, rediscovery	E1; outputs/e1_dna_trace.csv
+A2	Seeded colour refinement does not separate the palindromes that the RC return test finds	computed	E1 run_log
+A3	Composition-only tests on the reified group recover exactly the 7 conjugacy classes of S5	computed, rediscovery	E2; outputs/e2_group_trace.csv
+A4	In A5 the two 5-cycle classes are merged; 60 of 120 table symmetries swap them, so no composition-only test can separate them	computed; standard group theory	E2 run_log
+A5	Greedy pair-count scoring with naming picks a non-class test; the class test is at position 408 of 624	computed, negative	E2 run_log
+A6	Relation moves with counting and 2-WL leave all 256 rook/Shrikhande cross pairs unresolved; triangle reification resolves all	computed; known theory	E3; outputs/e3_graph_trace.csv
+A7	Automatic group reification separates six 2-WL-equivalent pairs at size 3 and leaves two isomorphic controls unseparated up to size 4	computed	E4; outputs/e4_*.csv
+A8	A fixed witness policy chooses iterate, widen or name correctly in six cases and proves both controls identical	computed	E5; outputs/e5_move_choice.csv
+A9	An engine given only what each move reads derives the eliminations by symmetry and fixpoint checks and chooses correctly in seven cases, including a held-out spectral case	computed	E6; outputs/e6_derived_moves.csv
+A10	E5-E6 symmetry witness is a full isomorphism search, so efficiency evidence is circular	limitation	ADDENDUM_REPORT.md E6 caveat
+A11	One-directional pair encoding was not relabelling-invariant with marks; fixed by reading both directions	bug, fixed	ADDENDUM_REPORT.md bug section
+A12	No novelty claimed; methods correspond to WL, subgraph counting and individualisation-refinement	context, to be audited	ADDENDUM_REPORT.md related work
