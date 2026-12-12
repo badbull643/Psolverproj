@@ -1,0 +1,24 @@
+Cohort arm feasible optimal valid_certificate failed forced changed_by_force changed_by_bias forward_tokens wall_seconds
+P A 0 0 0 0 0 0 0 2184 10.554
+P B 0 0 0 0 0 0 0 2734 11.307
+P H 6 1 1 0 153 47 0 2734 11.349
+P C 6 2 1 0 149 48 11 2734 11.347
+P D 6 4 4 0 152 53 6 2734 11.358
+P D only, C only 3 0
+N A 0 0 0 0 0 0 0 2187 10.561
+N B 1 0 0 0 0 0 0 2732 11.34
+N H 6 3 2 0 153 45 0 2732 11.322
+N C 6 5 5 0 150 44 9 2732 11.311
+N D 6 5 5 0 151 44 6 2732 11.339
+N D only, C only 0 0
+Forward tokens, attempt seconds, setup seconds, policy seconds 26235 111.7881666 24.3311628 0.069825
+D first loss N5 1 {'chosen': 0, 'excluded': [None, None], 'forced': False, 'override': False, 'prefix': '', 'raw': [31.07406234741211, 26.02169418334961], 'scores': [26.57406234741211, 23.02169418334961]}
+D first loss P5 4 {'chosen': 1, 'excluded': [None, None], 'forced': False, 'override': False, 'prefix': '100', 'raw': [25.590251922607422, 27.320537567138672], 'scores': [22.590251922607422, 22.820537567138672]}
+D first loss P3 1 {'chosen': 0, 'excluded': [None, None], 'forced': False, 'override': False, 'prefix': '', 'raw': [31.037076950073242, 26.112873077392578], 'scores': [26.537076950073242, 23.112873077392578]}
+Repeated raw digit scores compared and max delta 952 0.0
+H {'symbolic': 4, 'gains': 2, 'losses': 3, 'x_force': 60, 'x_hard': 22, 'x_soft': 0, 'x_different_symbolic': 8, 'x_tied': 36, 'x_tied_different': 8, 'proof_force': 246, 'proof_hard': 70, 'proof_soft': 0, 'proof_different_symbolic': 21, 'proof_tied': 54, 'proof_tied_different': 21}
+C {'symbolic': 7, 'gains': 1, 'losses': 2, 'x_force': 60, 'x_hard': 26, 'x_soft': 9, 'x_different_symbolic': 2, 'x_strict': 36, 'x_strict_different': 2, 'proof_force': 239, 'proof_hard': 66, 'proof_soft': 11, 'proof_different_symbolic': 19, 'proof_tied': 16, 'proof_tied_different': 8, 'proof_strict': 45, 'proof_strict_different': 11}
+D {'symbolic': 12, 'gains': 0, 'losses': 3, 'x_force': 60, 'x_hard': 26, 'x_soft': 8, 'x_different_symbolic': 3, 'x_strict': 28, 'x_strict_different': 3, 'proof_force': 243, 'proof_hard': 71, 'proof_soft': 4, 'proof_different_symbolic': 16, 'proof_tied': 50, 'proof_tied_different': 16, 'x_tied': 8, 'x_tied_different': 0, 'proof_strict': 7, 'proof_strict_different': 0}
+Post hoc N5 11000000 14 5 135441
+Post hoc P5 10001100 12 3 54871
+Post hoc P3 10001000 12 3 57675
