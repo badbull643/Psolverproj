@@ -1,0 +1,45 @@
+permutation distinct 24 train overlap 0 types [('function', 0), ('bijection', 24), ('other', 0)]
+permutation 16 2306 2306 1706 0 600 775 775 670.25 1849 2002 1989 1976 2303
+type wins/loss [('pooled', [14, 10]), ('individual', [18, 5]), ('semantic', [24, 0]), ('swap', [12, 11])]
+no distinction 0 bounds [775, 2007, 2292, 2306]
+type predicted hits 2071.7
+pooled predicted hits 2132.9
+map distinct 24 train overlap 0 types [('function', 24), ('bijection', 0), ('other', 0)]
+map 16 2190 2189 2190 1 0 877 877 738.6875 2021 1932 2090 2065 2188
+type wins/loss [('pooled', [21, 1]), ('individual', [18, 3]), ('semantic', [24, 0]), ('swap', [10, 9])]
+no distinction 0 bounds [877, 2047, 2170, 2189]
+type predicted hits 2107.3
+pooled predicted hits 2025.6
+directed distinct 24 train overlap 0 types [('function', 0), ('bijection', 0), ('other', 24)]
+directed 16 1684 1683 1684 1 0 1251 1251 1147.65625 1656 1665 1647 1634 1683
+type wins/loss [('pooled', [5, 6]), ('individual', [9, 5]), ('semantic', [24, 0]), ('swap', [7, 4])]
+no distinction 0 bounds [1251, 1676, 1682, 1683]
+type predicted hits 1681.0
+pooled predicted hits 1557.6
+subsets distinct 24 train overlap 0 types [('function', 24), ('bijection', 0), ('other', 0)]
+subsets 16 1522 1343 1421 78 0 520 576 463.03125 1024 958 1154 1146 1342
+type wins/loss [('pooled', [19, 2]), ('individual', [17, 2]), ('semantic', [22, 0]), ('swap', [7, 9])]
+no distinction 0 bounds [520, 1024, 1306, 1343]
+type predicted hits 1464.5
+pooled predicted hits 1407.7
+hom distinct 22 train overlap 0 types [('function', 21), ('bijection', 3), ('other', 0)]
+hom 16 1713 798 782 0 16 16 52 98.59375 383 426 610 559 798
+type wins/loss [('pooled', [9, 0]), ('individual', [12, 0]), ('semantic', [15, 0]), ('swap', [5, 3])]
+no distinction 4 bounds [16, 383, 758, 798]
+type predicted hits 1633.2
+pooled predicted hits 1584.4
+grid distinct 24 train overlap 0 types [('function', 0), ('bijection', 0), ('other', 24)]
+grid 16 2880 1436 2767 1331 0 88 88 209.40625 88 118 816 616 1436
+type wins/loss [('pooled', [20, 0]), ('individual', [20, 0]), ('semantic', [20, 0]), ('swap', [12, 6])]
+no distinction 0 bounds [88, 1246, 1246, 1436]
+type predicted hits 2874.8
+pooled predicted hits 2663.8
+test total 7.535442131 seconds
+timings ms [('all', 2562.75), ('colour', 36.87), ('individual', 53.12), ('individual16', 11.99), ('individual4', 3.08), ('oracle', 35.51), ('oracle16', 10.76), ('oracle4', 3.32), ('oracle_select', 269.68), ('pooled', 45.02), ('pooled16', 10.87), ('pooled4', 3.41), ('random32', 1174.83), ('semantic', 3045.82), ('short', 39.75), ('short16', 11.91), ('short4', 3.47), ('swap', 40.67), ('swap16', 15.1), ('swap4', 3.36), ('type', 40.81), ('type16', 12.66), ('type4', 3.35)]
+semantic calls 246102
+unique orders
+bijection [(1, '(S*S)'), (3, '(R*(R*(S*S)))'), (4, '(S*(R*(R*(S*S))))'), (5, '(R*(R*(R*(S*S))))'), (6, '(R*S)'), (7, '(S*(R*S))'), (9, '(S*(S*(S*(R*S))))'), (11, '(S*(R*(R*S)))'), (12, '(S*R)'), (13, '(S*(S*R))')]
+function [(2, '(~R*R)'), (4, '(~S*S)'), (6, '(~S*(R*S))'), (8, '(~(R*S)*(R*S))'), (9, '(~R*~(R*S))'), (10, '(R*~S)'), (12, '(R*(S*(R*~S)))'), (13, '(S*~(R*S))'), (15, '(S*(R*R))'), (16, '(~R*(S*(R*R)))')]
+individual [(1, '(R*S)'), (2, '(S*R)'), (3, '(S*S)'), (4, '(R*R)'), (6, '(~R*R)'), (8, '(~S*S)'), (9, '(R*(S*R))'), (10, '(S*(S*R))'), (11, '(R*(R*S))'), (12, '(S*(R*R))'), (13, '(R*(S*S))'), (14, '(R*~S)'), (15, '(S*~R)'), (16, '(S*(R*S))')]
+other [(1, '(R*S)'), (2, '(R*(R*S))'), (3, '(S*(R*(R*S)))'), (4, '(S*(S*(R*(R*S))))'), (5, '(S*(R*S))'), (7, '(R*(S*R))'), (9, '(R*~(R*(S*R)))'), (10, '(~(R*(S*R))*R)'), (11, '(S*(S*R))'), (12, '(S*~(R*(S*R)))'), (14, '(R*~(R*(R*S)))'), (15, '(~(R*(R*S))*S)')]
+pooled [(1, '(R*S)'), (2, '(S*(R*S))'), (3, '(S*(S*(R*S)))'), (4, '(R*(S*(S*(R*S))))'), (6, '(~S*S)'), (7, '(R*~S)'), (8, '(~S*R)'), (10, '(S*(R*(R*~S)))'), (11, '(R*(R*(R*~S)))'), (12, '(S*R)'), (13, '(~S*(R*~S))'), (14, '(S*S)'), (15, '(R*(S*R))'), (16, '(S*(S*R))')]
