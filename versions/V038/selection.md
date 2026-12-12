@@ -1,0 +1,1 @@
+V38 full public transfer. IMO 2013 Day 1, P1 to P3. Select before looking up statements. Manual attempts may have prior exposure. Freeze them before reading solutions. No independent grading or comparison of reasoning ability.

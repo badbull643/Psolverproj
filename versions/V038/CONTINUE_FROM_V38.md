@@ -1,0 +1,8 @@
+# Continue the Shape of a Problem from V38
+Read the unchanged RESEARCH_STRATEGY_GUIDE.md, then V38_RESEARCH_REPORT.md, CLAIM_LEDGER.tsv and README.md. The full continuation nests the verified V37 continuation unchanged.
+
+V38 proved the first informative group principle for affine promises and affine outcome relations. A nonlinear address task and parity have the same short conditional answer distributions but different costs. This persists with an identical linear output under different promises. A weighted Walsh path lower bound generates necessary roots, sometimes incompletely. Structured expansion supplied and strong pairing control also succeeded. All four-bit functions checked and 90 weighted examples. On affine promises retain all tied cheap character representations. Otherwise 8/45 tight examples lost every optimal choice. All reported computations are internal.
+
+V39 should investigate discovering the needed representation from compact local constraints without a supplied expansion. Charge for discovering and certifying terms, cancellations and ties. Compare against conventional simplification, decision diagrams and direct search. Keep worst-case and probabilistic results separate. Last public transfer IMO 2013 Day 1 at V38 with frozen manual attempts. Next around V41–V43. Human study reserved for user. No weaker-model trial.
+
+The original positive-upper-slack circuit conjecture, transport, N163E/N177, N181, N155/N224, unavailable complete N176, cone interfaces, approximation and general amplification remain open. No broad novelty or general reasoning advantage claimed.
