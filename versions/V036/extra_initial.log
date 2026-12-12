@@ -1,0 +1,11 @@
+edge shortcut 0.08963725700050418
+4_1 roots [32]
+redundant [2, 3, 12]
+Traceback (most recent call last):
+  File "/workspace/scratch/26ec5480797e/v36/extra.py", line 75, in <module>
+    st=time.perf_counter();d,c=large.audit(A,P);vt=time.perf_counter()-st
+                               ^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/26ec5480797e/v36/large.py", line 76, in audit
+    assert a==1 and k==len(A)
+           ^^^^^^^^^^^^^^^^^^
+AssertionError

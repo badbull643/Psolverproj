@@ -1,0 +1,8 @@
+edge shortcut 0.09206696899991584
+4_1 roots [32]
+redundant [2, 3, 12]
+Traceback (most recent call last):
+  File "/workspace/scratch/26ec5480797e/v36/extra.py", line 89, in <module>
+    assert d==c==k+3 and len(small.span([x>>1 for x in A]))==len(A)-1
+                             ^^^^^^^^^^
+AttributeError: module 'small' has no attribute 'span'

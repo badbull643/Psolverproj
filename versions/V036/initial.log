@@ -1,0 +1,21 @@
+read 0.034905175999938365
+Traceback (most recent call last):
+  File "/workspace/scratch/26ec5480797e/v36/large.py", line 88, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/scratch/26ec5480797e/v36/large.py", line 80, in main
+    st=clock();P=plan(A,mode);dt=clock()-st
+                 ^^^^^^^^^^^^
+  File "/workspace/scratch/26ec5480797e/v36/large.py", line 53, in plan
+    return rec(list(range(len(A))),0,max((v>>1).bit_count() for v in A))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/26ec5480797e/v36/large.py", line 51, in rec
+    z=rec(L,paid|q,B-q.bit_count());w=rec(H,paid|q,B-q.bit_count())
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/26ec5480797e/v36/large.py", line 48, in rec
+    else:q=split(E,I)
+           ^^^^^^^^^^
+  File "/workspace/scratch/26ec5480797e/v36/large.py", line 24, in split
+    assert len(seq)==len(I)
+           ^^^^^^^^^^^^^^^^
+AssertionError

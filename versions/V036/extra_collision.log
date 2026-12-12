@@ -1,0 +1,12 @@
+edge shortcut 0.08194352999998955
+4_1 roots [32]
+redundant [2, 3, 12]
+rec 0 6 0 3 3 2.3534999854746275e-05 0.0003145560001485137 1.8117000081474544e-05
+Traceback (most recent call last):
+  File "/workspace/scratch/26ec5480797e/v36/extra.py", line 92, in <module>
+    st=time.perf_counter();P=solve(dict(enumerate(A)),max((x>>1).bit_count() for x in A));dt=time.perf_counter()-st
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/26ec5480797e/v36/extra.py", line 55, in solve
+    assert Q.bit_count()==1
+           ^^^^^^^^^^^^^^^^
+AssertionError
