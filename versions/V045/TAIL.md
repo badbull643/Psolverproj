@@ -1,0 +1,2 @@
+# Follow-up designed after the sweeps
+Shorten V43 to positions 0 through 2k+2 with implicit selectors at the last position of each side, flags priced 2, then 3 through index 2k, then two unit flags. Choose payload prices so a hit at index i pays T−i including opposite flags with T=5k+8. Prove the forced prefix through 2k−1 and independently recover it by truth table and polynomial search for k=1,2. At k=2 test if 5% slack still forces at least two exits. This would refute a one-exit bound, not every finite bound.

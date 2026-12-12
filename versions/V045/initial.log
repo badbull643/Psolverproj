@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/26ec5480797e/v45/initial.py", line 73, in <module>
+    f,w,I=create(k);P=plan(k,I);H=check(f,w,I,P,k)
+                                  ^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/26ec5480797e/v45/initial.py", line 67, in check
+    assert options==[I[t][0]],(k,t,w,options,A,W[A])
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: (1, 0, [1, 2, 6, 1, 3, 2, 1, 3, 3, 1, 3, 1, 4], [0, 9], array([ 533,  535,  848,  849,  976,  977, 2218, 2234, 3202, 3210, 3714,
+       3722, 4624, 4625, 4688, 4689, 6672, 6673, 6736, 6737]), array([11, 13,  8,  9, 11, 12,  9, 12,  9, 10, 10, 11,  8,  9,  9, 10,  9,
+       10, 10, 11], dtype=uint8))
