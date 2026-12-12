@@ -1,0 +1,23 @@
+sample truth checks 44544
+map Counter({3: 15, 2: 12, 4: 10, None: 6, 5: 3, 1: 2}) {'outside_tree': 42, 'switch': 28, 'forced': 27, 'no_one_join': 0, 'unseen': 0} maxvars>minvars 0 three required 25
+sparse Counter({None: 19, 2: 13, 1: 9, 3: 4, 4: 3}) {'outside_tree': 12, 'switch': 13, 'forced': 12, 'no_one_join': 1, 'unseen': 0} maxvars>minvars 4 three required 8
+permutation Counter({3: 18, 4: 11, 2: 7, 5: 5, None: 2, 1: 2, 6: 2, 7: 1}) {'outside_tree': 46, 'switch': 26, 'forced': 25, 'no_one_join': 0, 'unseen': 0} maxvars>minvars 0 three required 29
+affine Counter({2: 20, 3: 14, None: 9, 4: 3, 1: 1, 5: 1}) {'outside_tree': 39, 'switch': 27, 'forced': 26, 'no_one_join': 0, 'unseen': 0} maxvars>minvars 1 three required 16
+all Counter({2: 52, 3: 51, None: 36, 4: 27, 1: 14, 5: 9, 6: 2, 7: 1}) {'outside_tree': 139, 'switch': 94, 'forced': 90, 'no_one_join': 1, 'unseen': 0} maxvars>minvars 5 three required 78
+all distinct 192 overlap individual tables 1
+joint proof ((0, 1, 1), (1, 0, 2), (1, 1, 1), (2, 1, 1)) [(0, 1)]
+short 16 47.0 47.0
+short 64 67.0 67.0
+short 256 117.0 117.0
+pooled 16 71.0 29.0
+pooled 64 111.0 39.0
+pooled 256 126.0 43.0
+typed 16 65.0 19.0
+typed 64 87.0 26.0
+typed 256 123.0 43.0
+random 16 44.03125 2.46875
+random 64 86.40625 6.375
+random 256 120.375 14.5
+checks at 64 short 8935
+checks at 64 pooled 6820
+checks at 64 typed 7842

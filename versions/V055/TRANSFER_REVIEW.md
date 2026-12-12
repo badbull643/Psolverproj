@@ -1,0 +1,13 @@
+# After the freeze · IMO 2009
+
+The [official paper](https://www.imo-official.org/assets/documents/problems/2009/2009_eng.pdf) and [shortlist solutions](https://www.imo-official.org/assets/documents/problems/2009/IMO2009SL.pdf) identify the three tasks as N1 (p. 69 in the printed numbering), G2 (pp. 49–50 onward) and A6 (pp. 21–22 onward). The shortlist was consulted only after TRANSFER_ATTEMPTS.md had been hashed.
+
+- P1 agrees with N1 solution 3. In a commutative semigroup a cycle satisfying xy = x on each oriented edge collapses to a single element by the same product argument. Commutativity matters in the proof. In a left-zero semigroup xy = x holds for every ordered pair and different elements can be on a cycle. The arithmetic question uses the ordinary multiplicative residue semigroup, including zero divisors.
+- P2 and the first G2 solution both reach equality of the two chord products. The published solution uses triangle similarity. The submitted proof uses the centre of the tangent circle. With K = t(Q−A)/2 the circle identity gives t²|Q−A|²/4 = −ctv, and likewise for L. Both factors are nonzero by the interior hypotheses. This checks the signs and the factor of four.
+- P3 shares the bounded-gap and extremal ideas of A6. The official first approach propagates extremal gaps. Its second approach also compares the slopes. The frozen proof uses the first h positions in every a-block. Checking f(an+b+h) = f(f(f(n)+1)) needs the second hypothesis, whereas f(an+b) = f(f(f(n))) uses the first. These are positive indices even when b is negative. The maximum and minimum exist by integrality and boundedness.
+
+## Transfer assessment
+
+All three first attempts close under this internal audit. No external grading or evidence of blind discovery. P3 gives an independent principle worth retaining. Suppose a bounded real sequence d has, for each n, a block of a terms with sum a dₙ and a designated h terms in that same block with sum C independent of n, where 1 ≤ h ≤ a. Let m and M be its infimum and supremum. Then C+(a−h)m ≤ a dₙ ≤ C+(a−h)M. Taking the infimum and supremum gives hm ≥ C ≥ hM, hence d is constantly C/h. No integrality, ordering within the block or disjointness of the blocks is necessary. If those h-term sums vary within ε of C, the same argument gives |dₙ−C/h| ≤ ε/h. The bound is attained by a constant shifted sequence. If h = 0 constant behaviour need not follow, as disjoint pairs of alternating constant runs show for a = 2 with selectable blocks.
+
+This is an internal elementary consequence of the frozen proof. Identifying a shared block is useful. The structural language alone did not suggest the correct indices or the centre of the tangent circle. None of these proofs was produced by the new finite engine.

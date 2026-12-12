@@ -1,0 +1,3 @@
+# V55 mixed transfer selection · 12 December 2026
+
+Continue backwards from V51 with the complete first day of IMO 2009. All three problems regardless of apparent fit. Use the official paper only for initial statements. Preserve first proof texts or gaps before consulting any known solutions. Assess whether shared witnesses, variable identification or creating an auxiliary object contributed or merely redescribed a standard method. This is a manual internal exercise by an assistant that may have seen public problems and solutions during training. No claim of blindness, official marks, matched advantage or Qwen or human data.

@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>V55 · When must two variables agree?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192f39;background:#f6f4ec;font:16px/1.48 system-ui,sans-serif}main{width:min(1040px,93%);margin:32px auto}small,summary{font-size:13px;letter-spacing:.07em;font-weight:650}small{color:#066452}h1{font:normal clamp(31px,4.5vw,49px)/1.08 Georgia,serif;letter-spacing:-.025em;margin:.35em 0}p{max-width:800px}section{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;background:white;padding:18px;border:1px solid #dbddd8;border-radius:16px;align-items:center}svg{width:100%;max-height:265px}button{background:#fff;font:inherit;text-align:left;color:inherit;cursor:pointer;border:1px solid #bdc9c5;border-radius:9px;padding:10px 13px;display:block;width:100%;margin:6px 0}button[aria-pressed=true]{background:#193c44;color:white}button:hover{border-color:#16836c}#status{padding:14px 0;font-weight:600}#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}article{background:white;padding:14px 16px;border-radius:12px;border-top:4px solid #087760}article.fail{border-color:#ba4519}b{display:block;margin:9px 0;color:#087760}.fail b{color:#a33a14}code{display:block;white-space:normal;font-size:14px}details{margin:20px 0;border-top:1px solid #bdc9c5;padding:15px 0}summary{cursor:pointer}table{width:100%;font-size:14px;margin:12px 0;text-align:left;border-collapse:collapse}th,td{padding:4px;border-bottom:1px solid #ccc}.sub{font-size:14px;color:#475c62}#rule{text-align:center;font-weight:600}svg text{text-anchor:middle;font:600 19px system-ui} @media(max-width:720px){section{grid-template-columns:1fr}#cards{grid-template-columns:repeat(2,1fr)}main{margin:16px auto}}@media(max-width:400px){#cards{grid-template-columns:1fr}}
+</style><main>
+<small>THE SHAPE OF A PROBLEM &nbsp; / &nbsp; V55 &nbsp; / &nbsp; SPARSE 19</small>
+<h1>When must two variables agree?</h1>
+<p>Find one rule that works on both positive examples and fails on both negatives. Each arrow must exist in the chosen example. The starting point <strong>x</strong> is always 0. A and B are different kinds of arrows.</p>
+<section><div><svg viewBox="0 0 480 235" role="img" aria-label="Pattern of required arrows">
+<defs><marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#067765"/></marker><marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#be5722"/></marker></defs>
+<g stroke="#067765" stroke-width="3" fill="none" marker-end="url(#teal)"><path d="M84 114 H183"/><path d="M197 91 C123 3 305 3 231 91"/><path id="return" d="M354 135 Q299 184 237 135"/></g>
+<path stroke="#be5722" stroke-width="3" fill="none" d="M237 93 Q299 44 354 93" marker-end="url(#orange)"/>
+<g fill="#067765"><text x="134" y="101">B</text><text x="214" y="26">B</text><text x="300" y="191" id="back">B</text></g><text x="300" y="57" fill="#be5722">A</text>
+<g stroke="#1b3e47" stroke-width="2" fill="#ecf5f2"><circle cx="54" cy="114" r="29"/><circle cx="214" cy="114" r="29"/><circle cx="377" cy="114" r="29"/></g>
+<g fill="#193c44"><text x="54" y="120">x</text><text x="214" y="120">y</text><text x="377" y="120">z</text><text x="54" y="171" style="font-size:15px">root 0</text><g id="extra" display="none"><circle cx="421" cy="207" r="23" fill="#ecf5f2" stroke="#193c44"/><text x="421" y="214">w</text></g><text id="relation" x="190" y="210"></text></g></svg>
+<code id="rule"></code></div>
+<div><small>CHANGE THE RULE</small><button data-k="0">Keep x and y free to coincide</button><button data-k="1">Force y to be x</button><button data-k="2">Require y to differ from x</button><button data-k="3">Let the last B end anywhere</button><p class="sub">The inequality is an extra diagnostic beyond the engine’s grammar. The other choices use only equality and fresh variables.</p></div></section>
+<div aria-live="polite"><div id="status"></div><div id="cards"></div></div>
+<p id="why"></p>
+<details><summary>Inspect the four input tables</summary><p>Each entry shows the destinations reachable by a single action. A dash means there is no such arrow. All 25 assignments to y and z are tested for each input. When the rule includes w, all five choices for w are tried too.</p><div id="data"></div></details>
+<p class="sub">The original rule is the only shortest fit up to renaming in this four-constraint grammar. The example was selected after checking all 192 tasks. The scores show agreement with these four labels only.</p></main>
+<script>
+const cases=[{"A": [[2, 3], [3, 4], [2, 4], [2, 3], [0]], "B": [[0, 1], [0, 4], [0, 1], [], [4]]}, {"A": [[3], [2], [0, 2, 3], [], []], "B": [[1], [1], [1, 4], [3], [2]]}, {"A": [[2], [0], [2, 3, 4], [0, 1, 2], [2]], "B": [[0, 3], [1, 3], [2, 3, 4], [1, 2], [2]]}, {"A": [[1, 2], [], [], [0, 3], [3]], "B": [[], [2, 4], [4], [1], [0]]}];
+const labels=['Positive 1','Positive 2','Negative 1','Negative 2'];
+const $=id=>document.getElementById(id);
+function matches({A,B},mode){
+ let ans=[];
+ for(let y=0;y<5;y++)for(let z=0;z<5;z++){
+ if(mode===1&&y!==0||mode===2&&y===0)continue;
+ if(!B[0].includes(y)||!B[y].includes(y)||!A[y].includes(z))continue;
+ if(mode===3){for(let w of B[z])ans.push([0,y,z,w])}
+ else if(B[z].includes(y))ans.push([0,y,z]);
+ }
+ return ans
+}
+function render(k){
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));
+ $('return').setAttribute('d',k===3?'M389 141 L410 185':'M354 135 Q299 184 237 135');
+ $('extra').setAttribute('display',k===3?'inline':'none');
+ $('back').setAttribute('x',k===3?432:300);$('back').setAttribute('y',k===3?168:191);
+ $('relation').textContent=['','y = x','y ≠ x',''][k];
+ $('rule').textContent='B(x,y)  ·  B(y,y)  ·  A(y,z)  ·  B(z,'+(k===3?'w':'y')+')';
+ let score=0;
+ $('cards').innerHTML=cases.map((obj,i)=>{
+ let a=matches(obj,k),ok=(a.length>0)===(i<2);score+=+ok;
+ return '<article class="'+(ok?'':'fail')+'"><small>'+labels[i]+'</small><b>'+(ok?'✓ Correct':'✗ Incorrect')+'</b><div>'+(a.length?'Accepted':'Rejected')+'</div><code>'+(a.length?'('+(k===3?'x,y,z,w':'x,y,z')+') = ('+a[0].join(',')+')':'No assignment')+'</code>'+(a.length>1?'<div class="sub">'+a.length+' assignments</div>':'')+'</article>'}).join('');
+ $('status').textContent=score+' of 4 labels matched';
+ $('why').textContent=['A fresh variable can take an old value. The first positive needs y = 0. The second needs y = 1. Both need the last arrow to return to that same y.','In the second positive example, the only B arrow from 0 goes to 1. Merging x and y removes its only solution.','The first positive needs y = 0, so forbidding equality loses it.','Negative 1 now slips through. From 0 the A arrow takes us to 2. There is a B arrow out of 2, but none that goes back to 0.'][k]
+}
+$('data').innerHTML=cases.map((obj,i)=>'<h3>'+labels[i]+'</h3><table><tr><th>From</th><th>A destinations</th><th>B destinations</th></tr>'+obj.A.map((v,j)=>'<tr><td>'+j+'</td><td>'+(v.join(', ')||'–')+'</td><td>'+(obj.B[j].join(', ')||'–')+'</td></tr>').join('')+'</table>').join('');
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>render(+b.dataset.k));render(0)
+</script></html>
