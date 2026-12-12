@@ -1,0 +1,57 @@
+id,group,arm,code,valid,optimal
+network01,primary,syntax,021 220 011,1,0
+network01,primary,obligation,021 220 011,1,0
+network02,primary,syntax,011 220 110 031,1,0
+network02,primary,obligation,021 121 330,1,1
+network03,primary,syntax,021 330,1,0
+network03,primary,obligation,031 330,1,0
+network04,primary,syntax,021 110 031,1,0
+network04,primary,obligation,011 110 031,1,0
+choice01,primary,syntax,021 220 110,1,0
+choice01,primary,obligation,021 220 110,1,0
+choice02,primary,syntax,021 132 020,1,0
+choice02,primary,obligation,010 132 220,1,0
+choice03,primary,syntax,021 012 234 010,1,0
+choice03,primary,obligation,021 012 234 010,1,0
+choice04,primary,syntax,021 133 220,1,0
+choice04,primary,obligation,021 133 220,1,0
+vote01,primary,syntax,012 233,1,1
+vote01,primary,obligation,021 012 220,1,0
+vote02,primary,syntax,011 020 110,1,0
+vote02,primary,obligation,011 020 110,1,0
+vote03,primary,syntax,011 020,1,0
+vote03,primary,obligation,021 020,1,0
+vote04,primary,syntax,011 130 000,1,0
+vote04,primary,obligation,021 230 000,1,0
+exclude01,primary,syntax,011 230 000,1,0
+exclude01,primary,obligation,011 230 000,1,0
+exclude02,primary,syntax,010 000 220,1,0
+exclude02,primary,obligation,010 000 220,1,0
+exclude03,primary,syntax,010 330 000,1,0
+exclude03,primary,obligation,010 330 000,1,0
+exclude04,primary,syntax,011 030 110,1,0
+exclude04,primary,obligation,020 110,1,1
+network05,challenge,syntax,021 220 031,1,0
+network05,challenge,obligation,021 220 031,1,0
+network06,challenge,syntax,011 330,1,1
+network06,challenge,obligation,011 330,1,1
+network07,challenge,syntax,011 000 231,1,0
+network07,challenge,obligation,011 000 231,1,0
+network08,challenge,syntax,011 121 330,1,1
+network08,challenge,obligation,011 121 330,1,1
+network09,challenge,syntax,021 330,1,1
+network09,challenge,obligation,021 330,1,1
+network10,challenge,syntax,021 330,1,0
+network10,challenge,obligation,031 330,1,0
+network11,challenge,syntax,021 330,1,0
+network11,challenge,obligation,031 330,1,0
+network12,challenge,syntax,021 220 011,1,0
+network12,challenge,obligation,021 220 011,1,0
+network18,greedy_misses,syntax,021 110 330 000,0,0
+network18,greedy_misses,obligation,011 231,1,1
+choice16,greedy_misses,syntax,011 220 330 000,1,0
+choice16,greedy_misses,obligation,021 330 220 013,1,0
+choice28,greedy_misses,syntax,011 330 000 110,1,0
+choice28,greedy_misses,obligation,031 000 133,1,0
+exclude27,greedy_misses,syntax,011 034 220,1,0
+exclude27,greedy_misses,obligation,020 110 000,1,0

@@ -1,0 +1,64 @@
+Verified 8 records. Setup seconds 23.8667758 Repeated logits 40 max difference 0.0
+{
+  "greedy_misses": {
+    "short": {
+      "n": 4,
+      "optimal": 0,
+      "valid": 4
+    },
+    "greedy": {
+      "n": 4,
+      "optimal": 0,
+      "valid": 4
+    },
+    "random": {
+      "n": 256,
+      "optimal": 0,
+      "valid": 34
+    },
+    "short_guided": {
+      "n": 4,
+      "optimal": 0,
+      "valid": 4
+    },
+    "greedy_guided": {
+      "n": 4,
+      "optimal": 0,
+      "valid": 4
+    },
+    "random_guided": {
+      "n": 256,
+      "optimal": 1,
+      "valid": 84
+    },
+    "obligation": {
+      "n": 4,
+      "valid": 2,
+      "optimal": 0,
+      "failed": 0,
+      "signals": 15,
+      "digits": 45,
+      "forced": 9,
+      "versus_syntax": 9,
+      "versus_raw": 13,
+      "forward": 1289,
+      "wall_ns": 4463611300
+    },
+    "syntax": {
+      "n": 4,
+      "valid": 0,
+      "optimal": 0,
+      "failed": 0,
+      "signals": 16,
+      "digits": 48,
+      "forced": 6,
+      "versus_syntax": 0,
+      "versus_raw": 6,
+      "forward": 1298,
+      "wall_ns": 4564092300
+    },
+    "paired": {
+      "ties": 4
+    }
+  }
+}

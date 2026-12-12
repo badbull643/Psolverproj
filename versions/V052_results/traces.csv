@@ -1,0 +1,649 @@
+id,group,arm,digit,signal,conflict,prefix,syntax,allowed,optimal_digits,syntax_winner,chosen,first_loss
+network01,primary,syntax,1,1,,,0123,0123,012,0,0,0
+network01,primary,syntax,2,1,,0,0123,0123,12,2,2,0
+network01,primary,syntax,3,1,,02,01234,01234,2,1,1,1
+network01,primary,syntax,4,2,,,0123,0123,,1,1,0
+network01,primary,syntax,5,2,,1,123,123,,3,3,0
+network01,primary,syntax,6,2,,13,01234,01234,,2,2,0
+network01,primary,syntax,7,3,,,0123,0123,,2,2,0
+network01,primary,syntax,8,3,,2,23,23,,3,3,0
+network01,primary,syntax,9,3,,23,01234,01234,,0,0,0
+network01,primary,syntax,10,4,,,0123,0123,,0,0,0
+network01,primary,syntax,11,4,,0,0123,0123,,3,3,0
+network01,primary,syntax,12,4,,03,01234,01234,,2,2,0
+network01,primary,obligation,1,1,1001 1111,,0123,012,012,0,0,0
+network01,primary,obligation,2,1,1001 1111,0,0123,12,1,2,2,1
+network01,primary,obligation,3,1,1001 1111,02,01234,013,,1,1,0
+network01,primary,obligation,4,2,1001 1101,,0123,01,,1,1,0
+network01,primary,obligation,5,2,1001 1101,1,123,123,,3,3,0
+network01,primary,obligation,6,2,1001 1101,13,01234,014,,2,0,0
+network01,primary,obligation,7,3,1001 1100,,0123,0123,,2,2,0
+network01,primary,obligation,8,3,1001 1100,2,23,3,,3,3,0
+network01,primary,obligation,9,3,1001 1100,23,01234,024,,1,0,0
+network01,primary,obligation,10,4,0111 1000,,0123,0123,,3,3,0
+network01,primary,obligation,11,4,0111 1000,3,3,3,,3,3,0
+network01,primary,obligation,12,4,0111 1000,33,0,0,,0,0,0
+network02,primary,syntax,1,1,,,0123,0123,0123,0,0,0
+network02,primary,syntax,2,1,,0,0123,0123,0123,1,1,0
+network02,primary,syntax,3,1,,01,01234,01234,023,1,1,1
+network02,primary,syntax,4,2,,,0123,0123,,1,1,0
+network02,primary,syntax,5,2,,1,123,123,,2,2,0
+network02,primary,syntax,6,2,,12,01234,01234,,0,0,0
+network02,primary,syntax,7,3,,,0123,0123,,2,2,0
+network02,primary,syntax,8,3,,2,23,23,,3,3,0
+network02,primary,syntax,9,3,,23,01234,01234,,1,1,0
+network02,primary,syntax,10,4,,,0123,0123,,3,3,0
+network02,primary,syntax,11,4,,3,3,3,,3,3,0
+network02,primary,syntax,12,4,,33,0,0,,0,0,0
+network02,primary,obligation,1,1,1101 1111,,0123,012,012,0,0,0
+network02,primary,obligation,2,1,1101 1111,0,0123,2,2,1,2,0
+network02,primary,obligation,3,1,1101 1111,02,01234,013,013,1,1,0
+network02,primary,obligation,4,2,0111 1101,,0123,012,012,1,1,0
+network02,primary,obligation,5,2,0111 1101,1,123,2,2,3,2,0
+network02,primary,obligation,6,2,0111 1101,12,01234,013,1,3,3,1
+network02,primary,obligation,7,3,0111 1001,,0123,012,,2,2,0
+network02,primary,obligation,8,3,0111 1001,2,23,23,,3,3,0
+network02,primary,obligation,9,3,0111 1001,23,01234,014,,0,0,0
+network02,primary,obligation,10,4,0111 1000,,0123,0123,,3,3,0
+network02,primary,obligation,11,4,0111 1000,3,3,3,,3,3,0
+network02,primary,obligation,12,4,0111 1000,33,0,0,,0,0,0
+network03,primary,syntax,1,1,,,0123,0123,3,0,0,1
+network03,primary,syntax,2,1,,0,0123,0123,,2,2,0
+network03,primary,syntax,3,1,,02,01234,01234,,1,1,0
+network03,primary,syntax,4,2,,,0123,0123,,1,1,0
+network03,primary,syntax,5,2,,1,123,123,,3,3,0
+network03,primary,syntax,6,2,,13,01234,01234,,2,2,0
+network03,primary,syntax,7,3,,,0123,0123,,2,2,0
+network03,primary,syntax,8,3,,2,23,23,,3,3,0
+network03,primary,syntax,9,3,,23,01234,01234,,0,0,0
+network03,primary,syntax,10,4,,,0123,0123,,3,3,0
+network03,primary,syntax,11,4,,3,3,3,,3,3,0
+network03,primary,syntax,12,4,,33,0,0,,0,0,0
+network03,primary,obligation,1,1,1110 1111,,0123,0123,3,0,0,1
+network03,primary,obligation,2,1,1110 1111,0,0123,3,,2,3,0
+network03,primary,obligation,3,1,1110 1111,03,01234,013,,1,1,0
+network03,primary,obligation,4,2,0111 1110,,0123,0123,,1,1,0
+network03,primary,obligation,5,2,0111 1110,1,123,3,,2,3,0
+network03,primary,obligation,6,2,0111 1110,13,01234,013,,2,0,0
+network03,primary,obligation,7,3,0111 1010,,0123,0123,,2,2,0
+network03,primary,obligation,8,3,0111 1010,2,23,3,,3,3,0
+network03,primary,obligation,9,3,0111 1010,23,01234,013,,2,0,0
+network03,primary,obligation,10,4,0111 1000,,0123,0123,,3,3,0
+network03,primary,obligation,11,4,0111 1000,3,3,3,,3,3,0
+network03,primary,obligation,12,4,0111 1000,33,0,0,,0,0,0
+network04,primary,syntax,1,1,,,0123,0123,01,0,0,0
+network04,primary,syntax,2,1,,0,0123,0123,13,2,2,1
+network04,primary,syntax,3,1,,02,01234,01234,,1,1,0
+network04,primary,syntax,4,2,,,0123,0123,,1,1,0
+network04,primary,syntax,5,2,,1,123,123,,3,3,0
+network04,primary,syntax,6,2,,13,01234,01234,,0,0,0
+network04,primary,syntax,7,3,,,0123,0123,,2,2,0
+network04,primary,syntax,8,3,,2,23,23,,3,3,0
+network04,primary,syntax,9,3,,23,01234,01234,,1,1,0
+network04,primary,syntax,10,4,,,0123,0123,,3,3,0
+network04,primary,syntax,11,4,,3,3,3,,3,3,0
+network04,primary,syntax,12,4,,33,0,0,,0,0,0
+network04,primary,obligation,1,1,1010 1111,,0123,0123,01,0,0,0
+network04,primary,obligation,2,1,1010 1111,0,0123,13,3,2,1,1
+network04,primary,obligation,3,1,1010 1111,01,01234,013,,1,1,0
+network04,primary,obligation,4,2,1010 1011,,0123,0123,,1,1,0
+network04,primary,obligation,5,2,1010 1011,1,123,3,,2,3,0
+network04,primary,obligation,6,2,1010 1011,13,01234,024,,2,2,0
+network04,primary,obligation,7,3,0011 1011,,0123,0,,2,0,0
+network04,primary,obligation,8,3,0011 1011,0,0123,0123,,2,2,0
+network04,primary,obligation,9,3,0011 1011,02,01234,014,,1,1,0
+network04,primary,obligation,10,4,0011 1001,,0123,012,,1,1,0
+network04,primary,obligation,11,4,0011 1001,1,123,2,,2,2,0
+network04,primary,obligation,12,4,0011 1001,12,01234,024,,0,0,0
+choice01,primary,syntax,1,1,,,0123,0123,012,0,0,0
+choice01,primary,syntax,2,1,,0,0123,0123,1,2,2,1
+choice01,primary,syntax,3,1,,02,01234,01234,,1,1,0
+choice01,primary,syntax,4,2,,,0123,0123,,1,1,0
+choice01,primary,syntax,5,2,,1,123,123,,3,3,0
+choice01,primary,syntax,6,2,,13,01234,01234,,2,2,0
+choice01,primary,syntax,7,3,,,0123,0123,,2,2,0
+choice01,primary,syntax,8,3,,2,23,23,,3,3,0
+choice01,primary,syntax,9,3,,23,01234,01234,,0,0,0
+choice01,primary,syntax,10,4,,,0123,0123,,0,0,0
+choice01,primary,syntax,11,4,,0,0123,0123,,3,3,0
+choice01,primary,syntax,12,4,,03,01234,01234,,2,2,0
+choice01,primary,obligation,1,1,1011 1101,,0123,012,12,0,0,1
+choice01,primary,obligation,2,1,1011 1101,0,0123,12,,2,2,0
+choice01,primary,obligation,3,1,1011 1101,02,01234,013,,1,1,0
+choice01,primary,obligation,4,2,0111 1101,,0123,012,,1,1,0
+choice01,primary,obligation,5,2,0111 1101,1,123,2,,3,2,0
+choice01,primary,obligation,6,2,0111 1101,12,01234,013,,3,3,0
+choice01,primary,obligation,7,3,0111 1001,,0123,012,,2,2,0
+choice01,primary,obligation,8,3,0111 1001,2,23,23,,3,3,0
+choice01,primary,obligation,9,3,0111 1001,23,01234,014,,0,0,0
+choice01,primary,obligation,10,4,0111 1000,,0123,0123,,3,3,0
+choice01,primary,obligation,11,4,0111 1000,3,3,3,,3,3,0
+choice01,primary,obligation,12,4,0111 1000,33,0,0,,0,0,0
+choice02,primary,syntax,1,1,,,0123,0123,01,0,0,0
+choice02,primary,syntax,2,1,,0,0123,0123,2,2,2,0
+choice02,primary,syntax,3,1,,02,01234,01234,2,1,1,1
+choice02,primary,syntax,4,2,,,0123,0123,,1,1,0
+choice02,primary,syntax,5,2,,1,123,123,,3,3,0
+choice02,primary,syntax,6,2,,13,01234,01234,,2,2,0
+choice02,primary,syntax,7,3,,,0123,0123,,2,2,0
+choice02,primary,syntax,8,3,,2,23,23,,3,3,0
+choice02,primary,syntax,9,3,,23,01234,01234,,0,0,0
+choice02,primary,syntax,10,4,,,0123,0123,,0,0,0
+choice02,primary,syntax,11,4,,0,0123,0123,,1,1,0
+choice02,primary,syntax,12,4,,01,01234,01234,,3,3,0
+choice02,primary,obligation,1,1,1010 1111,,0123,0123,1,0,0,1
+choice02,primary,obligation,2,1,1010 1111,0,0123,13,,2,1,0
+choice02,primary,obligation,3,1,1010 1111,01,01234,013,,0,0,0
+choice02,primary,obligation,4,2,1001 1010,,0123,0123,,1,1,0
+choice02,primary,obligation,5,2,1001 1010,1,123,23,,2,2,0
+choice02,primary,obligation,6,2,1001 1010,12,01234,024,,0,0,0
+choice02,primary,obligation,7,3,1000 1001,,0123,0123,,2,2,0
+choice02,primary,obligation,8,3,1000 1001,2,23,3,,3,3,0
+choice02,primary,obligation,9,3,1000 1001,23,01234,024,,0,0,0
+choice02,primary,obligation,10,4,0111 1000,,0123,0123,,0,0,0
+choice02,primary,obligation,11,4,0111 1000,0,0123,0123,,3,3,0
+choice02,primary,obligation,12,4,0111 1000,03,01234,34,,1,3,0
+choice03,primary,syntax,1,1,,,0123,0123,012,0,0,0
+choice03,primary,syntax,2,1,,0,0123,0123,01,2,2,1
+choice03,primary,syntax,3,1,,02,01234,01234,,1,1,0
+choice03,primary,syntax,4,2,,,0123,0123,,1,1,0
+choice03,primary,syntax,5,2,,1,123,123,,3,3,0
+choice03,primary,syntax,6,2,,13,01234,01234,,2,2,0
+choice03,primary,syntax,7,3,,,0123,0123,,2,2,0
+choice03,primary,syntax,8,3,,2,23,23,,3,3,0
+choice03,primary,syntax,9,3,,23,01234,01234,,0,0,0
+choice03,primary,syntax,10,4,,,0123,0123,,3,3,0
+choice03,primary,syntax,11,4,,3,3,3,,3,3,0
+choice03,primary,syntax,12,4,,33,0,0,,0,0,0
+choice03,primary,obligation,1,1,1001 1111,,0123,012,012,0,0,0
+choice03,primary,obligation,2,1,1001 1111,0,0123,12,1,2,2,1
+choice03,primary,obligation,3,1,1001 1111,02,01234,013,,1,1,0
+choice03,primary,obligation,4,2,1001 1101,,0123,01,,1,1,0
+choice03,primary,obligation,5,2,1001 1101,1,123,123,,3,3,0
+choice03,primary,obligation,6,2,1001 1101,13,01234,014,,2,0,0
+choice03,primary,obligation,7,3,1001 1100,,0123,0123,,2,2,0
+choice03,primary,obligation,8,3,1001 1100,2,23,3,,3,3,0
+choice03,primary,obligation,9,3,1001 1100,23,01234,024,,1,0,0
+choice03,primary,obligation,10,4,0000 1000,,0123,0,,3,0,0
+choice03,primary,obligation,11,4,0000 1000,0,0123,0123,,3,3,0
+choice03,primary,obligation,12,4,0000 1000,03,01234,023,,2,2,0
+choice04,primary,syntax,1,1,,,0123,0123,0123,0,0,0
+choice04,primary,syntax,2,1,,0,0123,0123,2,2,2,0
+choice04,primary,syntax,3,1,,02,01234,01234,4,1,1,1
+choice04,primary,syntax,4,2,,,0123,0123,,1,1,0
+choice04,primary,syntax,5,2,,1,123,123,,3,3,0
+choice04,primary,syntax,6,2,,13,01234,01234,,2,2,0
+choice04,primary,syntax,7,3,,,0123,0123,,2,2,0
+choice04,primary,syntax,8,3,,2,23,23,,3,3,0
+choice04,primary,syntax,9,3,,23,01234,01234,,0,0,0
+choice04,primary,syntax,10,4,,,0123,0123,,3,3,0
+choice04,primary,syntax,11,4,,3,3,3,,3,3,0
+choice04,primary,syntax,12,4,,33,0,0,,0,0,0
+choice04,primary,obligation,1,1,1100 1111,,0123,0123,123,0,0,1
+choice04,primary,obligation,2,1,1100 1111,0,0123,23,,2,2,0
+choice04,primary,obligation,3,1,1100 1111,02,01234,013,,1,1,0
+choice04,primary,obligation,4,2,1100 1101,,0123,0123,,1,1,0
+choice04,primary,obligation,5,2,1100 1101,1,123,3,,3,3,0
+choice04,primary,obligation,6,2,1100 1101,13,01234,013,,2,0,0
+choice04,primary,obligation,7,3,1001 1100,,0123,0123,,2,2,0
+choice04,primary,obligation,8,3,1001 1100,2,23,3,,3,3,0
+choice04,primary,obligation,9,3,1001 1100,23,01234,024,,1,0,0
+choice04,primary,obligation,10,4,0011 1100,,0123,0123,,3,3,0
+choice04,primary,obligation,11,4,0011 1100,3,3,3,,3,3,0
+choice04,primary,obligation,12,4,0011 1100,33,0,0,,0,0,0
+vote01,primary,syntax,1,1,,,0123,0123,012,0,0,0
+vote01,primary,syntax,2,1,,0,0123,0123,0123,1,1,0
+vote01,primary,syntax,3,1,,01,01234,01234,24,2,2,0
+vote01,primary,syntax,4,2,,,0123,0123,2,1,1,1
+vote01,primary,syntax,5,2,,1,123,123,,2,2,0
+vote01,primary,syntax,6,2,,12,01234,01234,,3,3,0
+vote01,primary,syntax,7,3,,,0123,0123,,0,0,0
+vote01,primary,syntax,8,3,,0,0123,0123,,3,3,0
+vote01,primary,syntax,9,3,,03,01234,01234,,1,1,0
+vote01,primary,syntax,10,4,,,0123,0123,,2,2,0
+vote01,primary,syntax,11,4,,2,23,23,,3,3,0
+vote01,primary,syntax,12,4,,23,01234,01234,,0,0,0
+vote01,primary,obligation,1,1,1100 1101 1110,,0123,0123,012,0,0,0
+vote01,primary,obligation,2,1,1100 1101 1110,0,0123,23,23,1,2,0
+vote01,primary,obligation,3,1,1100 1101 1110,02,01234,013,0,1,1,1
+vote01,primary,obligation,4,2,0001 1100 1101,,0123,0123,,1,1,0
+vote01,primary,obligation,5,2,0001 1100 1101,1,123,123,,3,3,0
+vote01,primary,obligation,6,2,0001 1100 1101,13,01234,0134,,2,0,0
+vote01,primary,obligation,7,3,0001 1001 1100,,0123,0123,,2,2,0
+vote01,primary,obligation,8,3,0001 1001 1100,2,23,3,,3,3,0
+vote01,primary,obligation,9,3,0001 1001 1100,23,01234,024,,1,0,0
+vote02,primary,syntax,1,1,,,0123,0123,012,0,0,0
+vote02,primary,syntax,2,1,,0,0123,0123,0123,1,1,0
+vote02,primary,syntax,3,1,,01,01234,01234,034,1,1,1
+vote02,primary,syntax,4,2,,,0123,0123,,1,1,0
+vote02,primary,syntax,5,2,,1,123,123,,2,2,0
+vote02,primary,syntax,6,2,,12,01234,01234,,3,3,0
+vote02,primary,syntax,7,3,,,0123,0123,,2,2,0
+vote02,primary,syntax,8,3,,2,23,23,,3,3,0
+vote02,primary,syntax,9,3,,23,01234,01234,,4,4,0
+vote02,primary,syntax,10,4,,,0123,0123,,0,0,0
+vote02,primary,syntax,11,4,,0,0123,0123,,3,3,0
+vote02,primary,syntax,12,4,,03,01234,01234,,2,2,0
+vote02,primary,obligation,1,1,1001 1011 1101,,0123,012,012,0,0,0
+vote02,primary,obligation,2,1,1001 1011 1101,0,0123,12,12,1,1,0
+vote02,primary,obligation,3,1,1001 1011 1101,01,01234,013,03,1,1,1
+vote02,primary,obligation,4,2,0101 1010,,0123,0123,,1,1,0
+vote02,primary,obligation,5,2,0101 1010,1,123,123,,2,2,0
+vote02,primary,obligation,6,2,0101 1010,12,01234,34,,3,3,0
+vote02,primary,obligation,7,3,0011 1001 1011,,0123,012,,2,2,0
+vote02,primary,obligation,8,3,0011 1001 1011,2,23,23,,3,3,0
+vote02,primary,obligation,9,3,0011 1001 1011,23,01234,014,,4,4,0
+vote02,primary,obligation,10,4,0011 1000 1011,,0123,0123,,0,0,0
+vote02,primary,obligation,11,4,0011 1000 1011,0,0123,0123,,3,3,0
+vote02,primary,obligation,12,4,0011 1000 1011,03,01234,0134,,2,1,0
+vote03,primary,syntax,1,1,,,0123,0123,02,0,0,0
+vote03,primary,syntax,2,1,,0,0123,0123,23,1,1,1
+vote03,primary,syntax,3,1,,01,01234,01234,,1,1,0
+vote03,primary,syntax,4,2,,,0123,0123,,1,1,0
+vote03,primary,syntax,5,2,,1,123,123,,2,2,0
+vote03,primary,syntax,6,2,,12,01234,01234,,2,2,0
+vote03,primary,syntax,7,3,,,0123,0123,,2,2,0
+vote03,primary,syntax,8,3,,2,23,23,,3,3,0
+vote03,primary,syntax,9,3,,23,01234,01234,,3,3,0
+vote03,primary,syntax,10,4,,,0123,0123,,0,0,0
+vote03,primary,syntax,11,4,,0,0123,0123,,3,3,0
+vote03,primary,syntax,12,4,,03,01234,01234,,4,4,0
+vote03,primary,obligation,1,1,1100 1101 1110,,0123,0123,02,0,0,0
+vote03,primary,obligation,2,1,1100 1101 1110,0,0123,23,23,1,2,0
+vote03,primary,obligation,3,1,1100 1101 1110,02,01234,013,0,1,1,1
+vote03,primary,obligation,4,2,0101 1100 1101,,0123,0123,,1,1,0
+vote03,primary,obligation,5,2,0101 1100 1101,1,123,3,,3,3,0
+vote03,primary,obligation,6,2,0101 1100 1101,13,01234,013,,0,0,0
+vote03,primary,obligation,7,3,0001 1001 1100,,0123,0123,,2,2,0
+vote03,primary,obligation,8,3,0001 1001 1100,2,23,3,,3,3,0
+vote03,primary,obligation,9,3,0001 1001 1100,23,01234,024,,1,0,0
+vote04,primary,syntax,1,1,,,0123,0123,012,0,0,0
+vote04,primary,syntax,2,1,,0,0123,0123,123,1,1,0
+vote04,primary,syntax,3,1,,01,01234,01234,23,1,1,1
+vote04,primary,syntax,4,2,,,0123,0123,,1,1,0
+vote04,primary,syntax,5,2,,1,123,123,,2,2,0
+vote04,primary,syntax,6,2,,12,01234,01234,,2,2,0
+vote04,primary,syntax,7,3,,,0123,0123,,2,2,0
+vote04,primary,syntax,8,3,,2,23,23,,3,3,0
+vote04,primary,syntax,9,3,,23,01234,01234,,3,3,0
+vote04,primary,syntax,10,4,,,0123,0123,,0,0,0
+vote04,primary,syntax,11,4,,0,0123,0123,,3,3,0
+vote04,primary,syntax,12,4,,03,01234,01234,,4,4,0
+vote04,primary,obligation,1,1,1100 1101 1110,,0123,0123,012,0,0,0
+vote04,primary,obligation,2,1,1100 1101 1110,0,0123,23,23,1,2,0
+vote04,primary,obligation,3,1,1100 1101 1110,02,01234,013,3,1,1,1
+vote04,primary,obligation,4,2,0110 1100 1101,,0123,0123,,1,1,0
+vote04,primary,obligation,5,2,0110 1100 1101,1,123,23,,3,3,0
+vote04,primary,obligation,6,2,0110 1100 1101,13,01234,013,,2,0,0
+vote04,primary,obligation,7,3,0110 1001,,0123,0123,,2,2,0
+vote04,primary,obligation,8,3,0110 1001,2,23,23,,3,3,0
+vote04,primary,obligation,9,3,0110 1001,23,01234,34,,1,4,0
+exclude01,primary,syntax,1,1,,,0123,0123,012,0,0,0
+exclude01,primary,syntax,2,1,,0,0123,0123,0123,1,1,0
+exclude01,primary,syntax,3,1,,01,01234,01234,034,1,1,1
+exclude01,primary,syntax,4,2,,,0123,0123,,1,1,0
+exclude01,primary,syntax,5,2,,1,123,123,,2,2,0
+exclude01,primary,syntax,6,2,,12,01234,01234,,0,0,0
+exclude01,primary,syntax,7,3,,,0123,0123,,2,2,0
+exclude01,primary,syntax,8,3,,2,23,23,,3,3,0
+exclude01,primary,syntax,9,3,,23,01234,01234,,1,1,0
+exclude01,primary,syntax,10,4,,,0123,0123,,3,3,0
+exclude01,primary,syntax,11,4,,3,3,3,,3,3,0
+exclude01,primary,syntax,12,4,,33,0,0,,0,0,0
+exclude01,primary,obligation,1,1,1001 1101 1111,,0123,012,012,0,0,0
+exclude01,primary,obligation,2,1,1001 1101 1111,0,0123,12,12,1,1,0
+exclude01,primary,obligation,3,1,1001 1101 1111,01,01234,013,03,1,1,1
+exclude01,primary,obligation,4,2,1001 1010 1011,,0123,0123,,1,1,0
+exclude01,primary,obligation,5,2,1001 1010 1011,1,123,23,,2,2,0
+exclude01,primary,obligation,6,2,1001 1010 1011,12,01234,024,,0,0,0
+exclude01,primary,obligation,7,3,0001 0110 1001,,0123,0123,,2,2,0
+exclude01,primary,obligation,8,3,0001 0110 1001,2,23,23,,3,3,0
+exclude01,primary,obligation,9,3,0001 0110 1001,23,01234,34,,1,3,0
+exclude02,primary,syntax,1,1,,,0123,0123,012,0,0,0
+exclude02,primary,syntax,2,1,,0,0123,0123,0123,1,1,0
+exclude02,primary,syntax,3,1,,01,01234,01234,124,0,0,1
+exclude02,primary,syntax,4,2,,,0123,0123,,0,0,0
+exclude02,primary,syntax,5,2,,0,0123,0123,,2,2,0
+exclude02,primary,syntax,6,2,,02,01234,01234,,1,1,0
+exclude02,primary,syntax,7,3,,,0123,0123,,1,1,0
+exclude02,primary,syntax,8,3,,1,123,123,,3,3,0
+exclude02,primary,syntax,9,3,,13,01234,01234,,2,2,0
+exclude02,primary,syntax,10,4,,,0123,0123,,2,2,0
+exclude02,primary,syntax,11,4,,2,23,23,,3,3,0
+exclude02,primary,syntax,12,4,,23,01234,01234,,1,1,0
+exclude02,primary,obligation,1,1,0111 1101 1111,,0123,012,012,0,0,0
+exclude02,primary,obligation,2,1,0111 1101 1111,0,0123,0123,0123,1,1,0
+exclude02,primary,obligation,3,1,0111 1101 1111,01,01234,014,14,0,0,1
+exclude02,primary,obligation,4,2,0111 1001 1011,,0123,012,,0,0,0
+exclude02,primary,obligation,5,2,0111 1001 1011,0,0123,0123,,2,2,0
+exclude02,primary,obligation,6,2,0111 1001 1011,02,01234,0134,,1,1,0
+exclude02,primary,obligation,7,3,0001 1100 1101,,0123,0123,,1,1,0
+exclude02,primary,obligation,8,3,0001 1100 1101,1,123,123,,3,3,0
+exclude02,primary,obligation,9,3,0001 1100 1101,13,01234,0134,,2,1,0
+exclude02,primary,obligation,10,4,0001 0011 1100,,0123,0123,,2,2,0
+exclude02,primary,obligation,11,4,0001 0011 1100,2,23,23,,3,3,0
+exclude02,primary,obligation,12,4,0001 0011 1100,23,01234,0124,,0,0,0
+exclude03,primary,syntax,1,1,,,0123,0123,0123,0,0,0
+exclude03,primary,syntax,2,1,,0,0123,0123,023,1,1,1
+exclude03,primary,syntax,3,1,,01,01234,01234,,0,0,0
+exclude03,primary,syntax,4,2,,,0123,0123,,1,1,0
+exclude03,primary,syntax,5,2,,1,123,123,,2,2,0
+exclude03,primary,syntax,6,2,,12,01234,01234,,0,0,0
+exclude03,primary,syntax,7,3,,,0123,0123,,2,2,0
+exclude03,primary,syntax,8,3,,2,23,23,,3,3,0
+exclude03,primary,syntax,9,3,,23,01234,01234,,1,1,0
+exclude03,primary,syntax,10,4,,,0123,0123,,3,3,0
+exclude03,primary,syntax,11,4,,3,3,3,,3,3,0
+exclude03,primary,syntax,12,4,,33,0,0,,0,0,0
+exclude03,primary,obligation,1,1,1010 1100 1111,,0123,0123,0123,0,0,0
+exclude03,primary,obligation,2,1,1010 1100 1111,0,0123,123,23,1,1,1
+exclude03,primary,obligation,3,1,1010 1100 1111,01,01234,013,,0,0,0
+exclude03,primary,obligation,4,2,1000 1010 1011,,0123,0123,,1,1,0
+exclude03,primary,obligation,5,2,1000 1010 1011,1,123,23,,2,2,0
+exclude03,primary,obligation,6,2,1000 1010 1011,12,01234,024,,0,0,0
+exclude03,primary,obligation,7,3,0110 1000 1001,,0123,0123,,2,2,0
+exclude03,primary,obligation,8,3,0110 1000 1001,2,23,23,,3,3,0
+exclude03,primary,obligation,9,3,0110 1000 1001,23,01234,0234,,1,0,0
+exclude04,primary,syntax,1,1,,,0123,0123,0123,0,0,0
+exclude04,primary,syntax,2,1,,0,0123,0123,12,1,1,0
+exclude04,primary,syntax,3,1,,01,01234,01234,4,1,1,1
+exclude04,primary,syntax,4,2,,,0123,0123,,1,1,0
+exclude04,primary,syntax,5,2,,1,123,123,,2,2,0
+exclude04,primary,syntax,6,2,,12,01234,01234,,3,3,0
+exclude04,primary,syntax,7,3,,,0123,0123,,2,2,0
+exclude04,primary,syntax,8,3,,2,23,23,,3,3,0
+exclude04,primary,syntax,9,3,,23,01234,01234,,1,1,0
+exclude04,primary,syntax,10,4,,,0123,0123,,3,3,0
+exclude04,primary,syntax,11,4,,3,3,3,,3,3,0
+exclude04,primary,syntax,12,4,,33,0,0,,0,0,0
+exclude04,primary,obligation,1,1,1101 1110 1111,,0123,0123,0123,0,0,0
+exclude04,primary,obligation,2,1,1101 1110 1111,0,0123,23,2,1,2,0
+exclude04,primary,obligation,3,1,1101 1110 1111,02,01234,013,0,0,0,0
+exclude04,primary,obligation,4,2,0110 1000 1101,,0123,0123,1,1,1,0
+exclude04,primary,obligation,5,2,0110 1000 1101,1,123,123,1,3,3,1
+exclude04,primary,obligation,6,2,0110 1000 1101,13,01234,0123,,2,2,0
+exclude04,primary,obligation,7,3,0011 0110 1101,,0123,0123,,2,2,0
+exclude04,primary,obligation,8,3,0011 0110 1101,2,23,23,,3,3,0
+exclude04,primary,obligation,9,3,0011 0110 1101,23,01234,0134,,1,1,0
+network05,challenge,syntax,1,1,,,0123,0123,02,0,0,0
+network05,challenge,syntax,2,1,,0,0123,0123,23,2,2,0
+network05,challenge,syntax,3,1,,02,01234,01234,2,1,1,1
+network05,challenge,syntax,4,2,,,0123,0123,,1,1,0
+network05,challenge,syntax,5,2,,1,123,123,,3,3,0
+network05,challenge,syntax,6,2,,13,01234,01234,,2,2,0
+network05,challenge,syntax,7,3,,,0123,0123,,2,2,0
+network05,challenge,syntax,8,3,,2,23,23,,3,3,0
+network05,challenge,syntax,9,3,,23,01234,01234,,0,0,0
+network05,challenge,syntax,10,4,,,0123,0123,,0,0,0
+network05,challenge,syntax,11,4,,0,0123,0123,,3,3,0
+network05,challenge,syntax,12,4,,03,01234,01234,,2,2,0
+network05,challenge,obligation,1,1,1100 1111,,0123,0123,02,0,0,0
+network05,challenge,obligation,2,1,1100 1111,0,0123,23,3,2,2,1
+network05,challenge,obligation,3,1,1100 1111,02,01234,013,,1,1,0
+network05,challenge,obligation,4,2,1100 1101,,0123,0123,,1,1,0
+network05,challenge,obligation,5,2,1100 1101,1,123,3,,3,3,0
+network05,challenge,obligation,6,2,1100 1101,13,01234,013,,2,0,0
+network05,challenge,obligation,7,3,1001 1100,,0123,0123,,2,2,0
+network05,challenge,obligation,8,3,1001 1100,2,23,3,,3,3,0
+network05,challenge,obligation,9,3,1001 1100,23,01234,024,,1,0,0
+network05,challenge,obligation,10,4,0111 1000,,0123,0123,,3,3,0
+network05,challenge,obligation,11,4,0111 1000,3,3,3,,3,3,0
+network05,challenge,obligation,12,4,0111 1000,33,0,0,,0,0,0
+network06,challenge,syntax,1,1,,,0123,0123,013,0,0,0
+network06,challenge,syntax,2,1,,0,0123,0123,13,1,1,0
+network06,challenge,syntax,3,1,,01,01234,01234,1,1,1,0
+network06,challenge,syntax,4,2,,,0123,0123,3,1,1,1
+network06,challenge,syntax,5,2,,1,123,123,,2,2,0
+network06,challenge,syntax,6,2,,12,01234,01234,,3,3,0
+network06,challenge,syntax,7,3,,,0123,0123,,2,2,0
+network06,challenge,syntax,8,3,,2,23,23,,3,3,0
+network06,challenge,syntax,9,3,,23,01234,01234,,0,0,0
+network06,challenge,syntax,10,4,,,0123,0123,,3,3,0
+network06,challenge,syntax,11,4,,3,3,3,,3,3,0
+network06,challenge,syntax,12,4,,33,0,0,,0,0,0
+network06,challenge,obligation,1,1,1010 1111,,0123,0123,013,0,0,0
+network06,challenge,obligation,2,1,1010 1111,0,0123,13,1,1,1,0
+network06,challenge,obligation,3,1,1010 1111,01,01234,013,1,1,1,0
+network06,challenge,obligation,4,2,1010 1011,,0123,0123,3,1,1,1
+network06,challenge,obligation,5,2,1010 1011,1,123,3,,2,3,0
+network06,challenge,obligation,6,2,1010 1011,13,01234,024,,2,2,0
+network06,challenge,obligation,7,3,0110 1011,,0123,0123,,2,2,0
+network06,challenge,obligation,8,3,0110 1011,2,23,3,,3,3,0
+network06,challenge,obligation,9,3,0110 1011,23,01234,013,,4,1,0
+network06,challenge,obligation,10,4,0110 1001,,0123,0123,,3,3,0
+network06,challenge,obligation,11,4,0110 1001,3,3,3,,3,3,0
+network06,challenge,obligation,12,4,0110 1001,33,0,0,,0,0,0
+network07,challenge,syntax,1,1,,,0123,0123,02,0,0,0
+network07,challenge,syntax,2,1,,0,0123,0123,023,1,1,1
+network07,challenge,syntax,3,1,,01,01234,01234,,1,1,0
+network07,challenge,syntax,4,2,,,0123,0123,,1,1,0
+network07,challenge,syntax,5,2,,1,123,123,,2,2,0
+network07,challenge,syntax,6,2,,12,01234,01234,,3,3,0
+network07,challenge,syntax,7,3,,,0123,0123,,2,2,0
+network07,challenge,syntax,8,3,,2,23,23,,3,3,0
+network07,challenge,syntax,9,3,,23,01234,01234,,0,0,0
+network07,challenge,syntax,10,4,,,0123,0123,,3,3,0
+network07,challenge,syntax,11,4,,3,3,3,,3,3,0
+network07,challenge,syntax,12,4,,33,0,0,,0,0,0
+network07,challenge,obligation,1,1,0110 1111,,0123,0123,02,0,0,0
+network07,challenge,obligation,2,1,0110 1111,0,0123,0123,03,1,1,1
+network07,challenge,obligation,3,1,0110 1111,01,01234,014,,1,1,0
+network07,challenge,obligation,4,2,0110 1011,,0123,0123,,1,1,0
+network07,challenge,obligation,5,2,0110 1011,1,123,123,,2,2,0
+network07,challenge,obligation,6,2,0110 1011,12,01234,014,,3,0,0
+network07,challenge,obligation,7,3,0110 1001,,0123,0123,,2,2,0
+network07,challenge,obligation,8,3,0110 1001,2,23,23,,3,3,0
+network07,challenge,obligation,9,3,0110 1001,23,01234,34,,1,3,0
+network07,challenge,obligation,10,4,0001 1001,,0123,0,,3,0,0
+network07,challenge,obligation,11,4,0001 1001,0,0123,0123,,3,3,0
+network07,challenge,obligation,12,4,0001 1001,03,01234,014,,1,1,0
+network08,challenge,syntax,1,1,,,0123,0123,0123,0,0,0
+network08,challenge,syntax,2,1,,0,0123,0123,0123,1,1,0
+network08,challenge,syntax,3,1,,01,01234,01234,014,1,1,0
+network08,challenge,syntax,4,2,,,0123,0123,0123,1,1,0
+network08,challenge,syntax,5,2,,1,123,123,123,2,2,0
+network08,challenge,syntax,6,2,,12,01234,01234,0134,3,3,0
+network08,challenge,syntax,7,3,,,0123,0123,1,2,2,1
+network08,challenge,syntax,8,3,,2,23,23,,3,3,0
+network08,challenge,syntax,9,3,,23,01234,01234,,0,0,0
+network08,challenge,syntax,10,4,,,0123,0123,,3,3,0
+network08,challenge,syntax,11,4,,3,3,3,,3,3,0
+network08,challenge,syntax,12,4,,33,0,0,,0,0,0
+network08,challenge,obligation,1,1,1011 1111,,0123,01,01,0,0,0
+network08,challenge,obligation,2,1,1011 1111,0,0123,1,1,1,1,0
+network08,challenge,obligation,3,1,1011 1111,01,01234,013,01,1,1,0
+network08,challenge,obligation,4,2,0111 1011,,0123,01,01,1,1,0
+network08,challenge,obligation,5,2,0111 1011,1,123,123,123,2,2,0
+network08,challenge,obligation,6,2,0111 1011,12,01234,014,014,3,0,0
+network08,challenge,obligation,7,3,0111 1001,,0123,012,12,2,2,0
+network08,challenge,obligation,8,3,0111 1001,2,23,23,3,3,3,0
+network08,challenge,obligation,9,3,0111 1001,23,01234,014,1,1,1,0
+network09,challenge,syntax,1,1,,,0123,0123,023,0,0,0
+network09,challenge,syntax,2,1,,0,0123,0123,23,2,2,0
+network09,challenge,syntax,3,1,,02,01234,01234,1,1,1,0
+network09,challenge,syntax,4,2,,,0123,0123,3,1,1,1
+network09,challenge,syntax,5,2,,1,123,123,,3,3,0
+network09,challenge,syntax,6,2,,13,01234,01234,,2,2,0
+network09,challenge,syntax,7,3,,,0123,0123,,2,2,0
+network09,challenge,syntax,8,3,,2,23,23,,3,3,0
+network09,challenge,syntax,9,3,,23,01234,01234,,0,0,0
+network09,challenge,syntax,10,4,,,0123,0123,,0,0,0
+network09,challenge,syntax,11,4,,0,0123,0123,,3,3,0
+network09,challenge,syntax,12,4,,03,01234,01234,,2,2,0
+network09,challenge,obligation,1,1,1100 1111,,0123,0123,023,0,0,0
+network09,challenge,obligation,2,1,1100 1111,0,0123,23,2,2,2,0
+network09,challenge,obligation,3,1,1100 1111,02,01234,013,1,1,1,0
+network09,challenge,obligation,4,2,1100 1101,,0123,0123,3,1,1,1
+network09,challenge,obligation,5,2,1100 1101,1,123,3,,3,3,0
+network09,challenge,obligation,6,2,1100 1101,13,01234,013,,2,0,0
+network09,challenge,obligation,7,3,1001 1100,,0123,0123,,2,2,0
+network09,challenge,obligation,8,3,1001 1100,2,23,3,,3,3,0
+network09,challenge,obligation,9,3,1001 1100,23,01234,024,,1,0,0
+network09,challenge,obligation,10,4,0111 1000,,0123,0123,,3,3,0
+network09,challenge,obligation,11,4,0111 1000,3,3,3,,3,3,0
+network09,challenge,obligation,12,4,0111 1000,33,0,0,,0,0,0
+network10,challenge,syntax,1,1,,,0123,0123,3,0,0,1
+network10,challenge,syntax,2,1,,0,0123,0123,,2,2,0
+network10,challenge,syntax,3,1,,02,01234,01234,,1,1,0
+network10,challenge,syntax,4,2,,,0123,0123,,1,1,0
+network10,challenge,syntax,5,2,,1,123,123,,3,3,0
+network10,challenge,syntax,6,2,,13,01234,01234,,2,2,0
+network10,challenge,syntax,7,3,,,0123,0123,,2,2,0
+network10,challenge,syntax,8,3,,2,23,23,,3,3,0
+network10,challenge,syntax,9,3,,23,01234,01234,,0,0,0
+network10,challenge,syntax,10,4,,,0123,0123,,3,3,0
+network10,challenge,syntax,11,4,,3,3,3,,3,3,0
+network10,challenge,syntax,12,4,,33,0,0,,0,0,0
+network10,challenge,obligation,1,1,1110 1111,,0123,0123,3,0,0,1
+network10,challenge,obligation,2,1,1110 1111,0,0123,3,,2,3,0
+network10,challenge,obligation,3,1,1110 1111,03,01234,013,,1,1,0
+network10,challenge,obligation,4,2,0111 1110,,0123,0123,,1,1,0
+network10,challenge,obligation,5,2,0111 1110,1,123,3,,2,3,0
+network10,challenge,obligation,6,2,0111 1110,13,01234,013,,2,0,0
+network10,challenge,obligation,7,3,0111 1010,,0123,0123,,2,2,0
+network10,challenge,obligation,8,3,0111 1010,2,23,3,,3,3,0
+network10,challenge,obligation,9,3,0111 1010,23,01234,013,,2,0,0
+network10,challenge,obligation,10,4,0111 1000,,0123,0123,,3,3,0
+network10,challenge,obligation,11,4,0111 1000,3,3,3,,3,3,0
+network10,challenge,obligation,12,4,0111 1000,33,0,0,,0,0,0
+network11,challenge,syntax,1,1,,,0123,0123,3,0,0,1
+network11,challenge,syntax,2,1,,0,0123,0123,,2,2,0
+network11,challenge,syntax,3,1,,02,01234,01234,,1,1,0
+network11,challenge,syntax,4,2,,,0123,0123,,1,1,0
+network11,challenge,syntax,5,2,,1,123,123,,3,3,0
+network11,challenge,syntax,6,2,,13,01234,01234,,2,2,0
+network11,challenge,syntax,7,3,,,0123,0123,,2,2,0
+network11,challenge,syntax,8,3,,2,23,23,,3,3,0
+network11,challenge,syntax,9,3,,23,01234,01234,,0,0,0
+network11,challenge,syntax,10,4,,,0123,0123,,3,3,0
+network11,challenge,syntax,11,4,,3,3,3,,3,3,0
+network11,challenge,syntax,12,4,,33,0,0,,0,0,0
+network11,challenge,obligation,1,1,1110 1111,,0123,0123,3,0,0,1
+network11,challenge,obligation,2,1,1110 1111,0,0123,3,,2,3,0
+network11,challenge,obligation,3,1,1110 1111,03,01234,013,,1,1,0
+network11,challenge,obligation,4,2,0111 1110,,0123,0123,,1,1,0
+network11,challenge,obligation,5,2,0111 1110,1,123,3,,2,3,0
+network11,challenge,obligation,6,2,0111 1110,13,01234,013,,2,0,0
+network11,challenge,obligation,7,3,0111 1010,,0123,0123,,2,2,0
+network11,challenge,obligation,8,3,0111 1010,2,23,3,,3,3,0
+network11,challenge,obligation,9,3,0111 1010,23,01234,013,,2,0,0
+network11,challenge,obligation,10,4,0111 1000,,0123,0123,,3,3,0
+network11,challenge,obligation,11,4,0111 1000,3,3,3,,3,3,0
+network11,challenge,obligation,12,4,0111 1000,33,0,0,,0,0,0
+network12,challenge,syntax,1,1,,,0123,0123,012,0,0,0
+network12,challenge,syntax,2,1,,0,0123,0123,12,2,2,0
+network12,challenge,syntax,3,1,,02,01234,01234,2,1,1,1
+network12,challenge,syntax,4,2,,,0123,0123,,1,1,0
+network12,challenge,syntax,5,2,,1,123,123,,3,3,0
+network12,challenge,syntax,6,2,,13,01234,01234,,2,2,0
+network12,challenge,syntax,7,3,,,0123,0123,,2,2,0
+network12,challenge,syntax,8,3,,2,23,23,,3,3,0
+network12,challenge,syntax,9,3,,23,01234,01234,,0,0,0
+network12,challenge,syntax,10,4,,,0123,0123,,0,0,0
+network12,challenge,syntax,11,4,,0,0123,0123,,3,3,0
+network12,challenge,syntax,12,4,,03,01234,01234,,2,2,0
+network12,challenge,obligation,1,1,1001 1111,,0123,012,012,0,0,0
+network12,challenge,obligation,2,1,1001 1111,0,0123,12,1,2,2,1
+network12,challenge,obligation,3,1,1001 1111,02,01234,013,,1,1,0
+network12,challenge,obligation,4,2,1001 1101,,0123,01,,1,1,0
+network12,challenge,obligation,5,2,1001 1101,1,123,123,,3,3,0
+network12,challenge,obligation,6,2,1001 1101,13,01234,014,,2,0,0
+network12,challenge,obligation,7,3,1001 1100,,0123,0123,,2,2,0
+network12,challenge,obligation,8,3,1001 1100,2,23,3,,3,3,0
+network12,challenge,obligation,9,3,1001 1100,23,01234,024,,1,0,0
+network12,challenge,obligation,10,4,0111 1000,,0123,0123,,3,3,0
+network12,challenge,obligation,11,4,0111 1000,3,3,3,,3,3,0
+network12,challenge,obligation,12,4,0111 1000,33,0,0,,0,0,0
+network18,greedy_misses,syntax,1,1,,,0123,0123,02,0,0,0
+network18,greedy_misses,syntax,2,1,,0,0123,0123,1,2,2,1
+network18,greedy_misses,syntax,3,1,,02,01234,01234,,1,1,0
+network18,greedy_misses,syntax,4,2,,,0123,0123,,1,1,0
+network18,greedy_misses,syntax,5,2,,1,123,123,,3,3,0
+network18,greedy_misses,syntax,6,2,,13,01234,01234,,0,0,0
+network18,greedy_misses,syntax,7,3,,,0123,0123,,2,2,0
+network18,greedy_misses,syntax,8,3,,2,23,23,,3,3,0
+network18,greedy_misses,syntax,9,3,,23,01234,01234,,1,1,0
+network18,greedy_misses,syntax,10,4,,,0123,0123,,3,3,0
+network18,greedy_misses,syntax,11,4,,3,3,3,,3,3,0
+network18,greedy_misses,syntax,12,4,,33,0,0,,0,0,0
+network18,greedy_misses,obligation,1,1,1010 1111,,0123,0123,02,0,0,0
+network18,greedy_misses,obligation,2,1,1010 1111,0,0123,13,1,2,1,0
+network18,greedy_misses,obligation,3,1,1010 1111,01,01234,013,1,1,1,0
+network18,greedy_misses,obligation,4,2,1010 1011,,0123,0123,2,1,1,1
+network18,greedy_misses,obligation,5,2,1010 1011,1,123,3,,2,3,0
+network18,greedy_misses,obligation,6,2,1010 1011,13,01234,024,,2,2,0
+network18,greedy_misses,obligation,7,3,1001 1011,,0123,012,,2,2,0
+network18,greedy_misses,obligation,8,3,1001 1011,2,23,23,,3,3,0
+network18,greedy_misses,obligation,9,3,1001 1011,23,01234,014,,4,4,0
+network18,greedy_misses,obligation,10,4,0110 1011,,0123,0123,,3,3,0
+network18,greedy_misses,obligation,11,4,0110 1011,3,3,3,,3,3,0
+network18,greedy_misses,obligation,12,4,0110 1011,33,0,0,,0,0,0
+choice16,greedy_misses,syntax,1,1,,,0123,0123,013,0,0,0
+choice16,greedy_misses,syntax,2,1,,0,0123,0123,1,1,1,0
+choice16,greedy_misses,syntax,3,1,,01,01234,01234,3,1,1,1
+choice16,greedy_misses,syntax,4,2,,,0123,0123,,1,1,0
+choice16,greedy_misses,syntax,5,2,,1,123,123,,2,2,0
+choice16,greedy_misses,syntax,6,2,,12,01234,01234,,0,0,0
+choice16,greedy_misses,syntax,7,3,,,0123,0123,,2,2,0
+choice16,greedy_misses,syntax,8,3,,2,23,23,,3,3,0
+choice16,greedy_misses,syntax,9,3,,23,01234,01234,,0,0,0
+choice16,greedy_misses,syntax,10,4,,,0123,0123,,3,3,0
+choice16,greedy_misses,syntax,11,4,,3,3,3,,3,3,0
+choice16,greedy_misses,syntax,12,4,,33,0,0,,0,0,0
+choice16,greedy_misses,obligation,1,1,1100 1111,,0123,0123,3,0,0,1
+choice16,greedy_misses,obligation,2,1,1100 1111,0,0123,23,,1,2,0
+choice16,greedy_misses,obligation,3,1,1100 1111,02,01234,013,,1,1,0
+choice16,greedy_misses,obligation,4,2,1100 1101,,0123,0123,,1,1,0
+choice16,greedy_misses,obligation,5,2,1100 1101,1,123,3,,3,3,0
+choice16,greedy_misses,obligation,6,2,1100 1101,13,01234,013,,0,0,0
+choice16,greedy_misses,obligation,7,3,1001 1100,,0123,0123,,2,2,0
+choice16,greedy_misses,obligation,8,3,1001 1100,2,23,3,,3,3,0
+choice16,greedy_misses,obligation,9,3,1001 1100,23,01234,024,,1,0,0
+choice16,greedy_misses,obligation,10,4,0000 1000,,0123,0,,3,0,0
+choice16,greedy_misses,obligation,11,4,0000 1000,0,0123,0123,,3,3,0
+choice16,greedy_misses,obligation,12,4,0000 1000,03,01234,023,,2,2,0
+choice28,greedy_misses,syntax,1,1,,,0123,0123,01,0,0,0
+choice28,greedy_misses,syntax,2,1,,0,0123,0123,3,1,1,1
+choice28,greedy_misses,syntax,3,1,,01,01234,01234,,1,1,0
+choice28,greedy_misses,syntax,4,2,,,0123,0123,,1,1,0
+choice28,greedy_misses,syntax,5,2,,1,123,123,,2,2,0
+choice28,greedy_misses,syntax,6,2,,12,01234,01234,,0,0,0
+choice28,greedy_misses,syntax,7,3,,,0123,0123,,2,2,0
+choice28,greedy_misses,syntax,8,3,,2,23,23,,3,3,0
+choice28,greedy_misses,syntax,9,3,,23,01234,01234,,1,1,0
+choice28,greedy_misses,syntax,10,4,,,0123,0123,,3,3,0
+choice28,greedy_misses,syntax,11,4,,3,3,3,,3,3,0
+choice28,greedy_misses,syntax,12,4,,33,0,0,,0,0,0
+choice28,greedy_misses,obligation,1,1,1110 1111,,0123,0123,01,0,0,0
+choice28,greedy_misses,obligation,2,1,1110 1111,0,0123,3,3,1,3,0
+choice28,greedy_misses,obligation,3,1,1110 1111,03,01234,013,3,1,1,1
+choice28,greedy_misses,obligation,4,2,1010 1110,,0123,01,,1,1,0
+choice28,greedy_misses,obligation,5,2,1010 1110,1,123,123,,2,2,0
+choice28,greedy_misses,obligation,6,2,1010 1110,12,01234,014,,3,0,0
+choice28,greedy_misses,obligation,7,3,1010 1100,,0123,012,,2,2,0
+choice28,greedy_misses,obligation,8,3,1010 1100,2,23,23,,3,3,0
+choice28,greedy_misses,obligation,9,3,1010 1100,23,01234,023,,0,0,0
+choice28,greedy_misses,obligation,10,4,0111 1000,,0123,0123,,3,3,0
+choice28,greedy_misses,obligation,11,4,0111 1000,3,3,3,,3,3,0
+choice28,greedy_misses,obligation,12,4,0111 1000,33,0,0,,0,0,0
+exclude27,greedy_misses,syntax,1,1,,,0123,0123,02,0,0,0
+exclude27,greedy_misses,syntax,2,1,,0,0123,0123,1,1,1,0
+exclude27,greedy_misses,syntax,3,1,,01,01234,01234,3,1,1,1
+exclude27,greedy_misses,syntax,4,2,,,0123,0123,,1,1,0
+exclude27,greedy_misses,syntax,5,2,,1,123,123,,2,2,0
+exclude27,greedy_misses,syntax,6,2,,12,01234,01234,,3,3,0
+exclude27,greedy_misses,syntax,7,3,,,0123,0123,,2,2,0
+exclude27,greedy_misses,syntax,8,3,,2,23,23,,3,3,0
+exclude27,greedy_misses,syntax,9,3,,23,01234,01234,,4,4,0
+exclude27,greedy_misses,syntax,10,4,,,0123,0123,,0,0,0
+exclude27,greedy_misses,syntax,11,4,,0,0123,0123,,2,2,0
+exclude27,greedy_misses,syntax,12,4,,02,01234,01234,,2,2,0
+exclude27,greedy_misses,obligation,1,1,1100 1110 1111,,0123,0123,2,0,0,1
+exclude27,greedy_misses,obligation,2,1,1100 1110 1111,0,0123,23,,1,2,0
+exclude27,greedy_misses,obligation,3,1,1100 1110 1111,02,01234,013,,0,0,0
+exclude27,greedy_misses,obligation,4,2,0110 1100 1101,,0123,0123,,1,1,0
+exclude27,greedy_misses,obligation,5,2,0110 1100 1101,1,123,23,,3,3,0
+exclude27,greedy_misses,obligation,6,2,0110 1100 1101,13,01234,013,,0,0,0
+exclude27,greedy_misses,obligation,7,3,0010 1000 1101,,0123,0123,,2,2,0
+exclude27,greedy_misses,obligation,8,3,0010 1000 1101,2,23,23,,3,3,0
+exclude27,greedy_misses,obligation,9,3,0010 1000 1101,23,01234,0234,,1,0,0

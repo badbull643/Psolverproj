@@ -1,0 +1,126 @@
+Verified 48 records. Setup seconds 24.1949853 Repeated logits 895 max difference 0.0
+{
+  "primary": {
+    "short": {
+      "n": 16,
+      "optimal": 0,
+      "valid": 16
+    },
+    "greedy": {
+      "n": 16,
+      "optimal": 16,
+      "valid": 16
+    },
+    "random": {
+      "n": 1024,
+      "optimal": 26,
+      "valid": 324
+    },
+    "short_guided": {
+      "n": 16,
+      "optimal": 2,
+      "valid": 16
+    },
+    "greedy_guided": {
+      "n": 16,
+      "optimal": 16,
+      "valid": 16
+    },
+    "random_guided": {
+      "n": 1024,
+      "optimal": 71,
+      "valid": 592
+    },
+    "syntax": {
+      "n": 16,
+      "valid": 7,
+      "optimal": 0,
+      "failed": 0,
+      "signals": 64,
+      "digits": 192,
+      "forced": 16,
+      "versus_syntax": 0,
+      "versus_raw": 18,
+      "forward": 5274,
+      "wall_ns": 18347704600
+    },
+    "obligation": {
+      "n": 16,
+      "valid": 10,
+      "optimal": 0,
+      "failed": 0,
+      "signals": 58,
+      "digits": 174,
+      "forced": 28,
+      "versus_syntax": 32,
+      "versus_raw": 45,
+      "forward": 5220,
+      "wall_ns": 17313123300
+    },
+    "paired": {
+      "ties": 16
+    }
+  },
+  "challenge": {
+    "short": {
+      "n": 8,
+      "optimal": 0,
+      "valid": 8
+    },
+    "greedy": {
+      "n": 8,
+      "optimal": 8,
+      "valid": 8
+    },
+    "random": {
+      "n": 512,
+      "optimal": 8,
+      "valid": 59
+    },
+    "short_guided": {
+      "n": 8,
+      "optimal": 2,
+      "valid": 8
+    },
+    "greedy_guided": {
+      "n": 8,
+      "optimal": 8,
+      "valid": 8
+    },
+    "random_guided": {
+      "n": 512,
+      "optimal": 20,
+      "valid": 183
+    },
+    "syntax": {
+      "n": 8,
+      "valid": 3,
+      "optimal": 0,
+      "failed": 0,
+      "signals": 32,
+      "digits": 96,
+      "forced": 10,
+      "versus_syntax": 0,
+      "versus_raw": 13,
+      "forward": 2544,
+      "wall_ns": 9261644700
+    },
+    "obligation": {
+      "n": 8,
+      "valid": 5,
+      "optimal": 1,
+      "failed": 0,
+      "signals": 31,
+      "digits": 93,
+      "forced": 27,
+      "versus_syntax": 20,
+      "versus_raw": 33,
+      "forward": 2535,
+      "wall_ns": 8888977200
+    },
+    "paired": {
+      "ties": 7,
+      "guided_only": 1
+    }
+  }
+}

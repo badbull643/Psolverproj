@@ -1,0 +1,33 @@
+DISCOVERY setup 24194985300 startup tokens 636
+STRESS setup 23866775800 startup tokens 636
+primary 16 distinct 16
+syntax lost digit Counter({3: 9, 2: 5, 1: 1, 4: 1}) first Counter({'021': 7, '011': 6, '010': 2, '012': 1})
+static digit rankings [('valid', 0, 2.0, 2, 0), ('optimal', 0, 0.0, 1, 120)]
+obligation lost digit Counter({3: 6, 2: 4, 1: 4, 6: 1, 5: 1}) first Counter({'021': 8, '011': 3, '010': 3, '031': 1, '020': 1})
+static digit rankings [('valid', 6, 12.0, 16, 102), ('optimal', 0, 1.0, 1, 120)]
+challenge 8 distinct 7
+syntax lost digit Counter({3: 2, 4: 2, 1: 2, 2: 1, 7: 1}) first Counter({'021': 5, '011': 3})
+static digit rankings [('valid', 0, 2.0, 2, 0), ('optimal', 0, 0.0, 2, 120)]
+obligation lost digit Counter({2: 3, 4: 2, 1: 2, '': 1}) first Counter({'021': 3, '011': 3, '031': 2})
+static digit rankings [('valid', 3, 6.0, 8, 110), ('optimal', 0, 0.0, 2, 30)]
+greedy_misses 4 distinct 4
+syntax lost digit Counter({2: 2, 3: 2}) first Counter({'011': 3, '021': 1})
+static digit rankings [('valid', 0, 0.0, 0, 120), ('optimal', 0, 0.0, 0, 120)]
+obligation lost digit Counter({1: 2, 4: 1, 3: 1}) first Counter({'011': 1, '021': 1, '031': 1, '020': 1})
+static digit rankings [('valid', 0, 2.0, 4, 70), ('optimal', 0, 0.0, 0, 120)]
+hybrid primary syntax valid 16 optimal ['vote01']
+hybrid primary obligation valid 16 optimal ['network02', 'exclude04']
+hybrid challenge syntax valid 8 optimal ['network06', 'network08', 'network09']
+hybrid challenge obligation valid 8 optimal ['network06', 'network08', 'network09']
+hybrid greedy_misses syntax valid 3 optimal []
+hybrid greedy_misses obligation valid 4 optimal ['network18']
+primary tied_top 26 trials optimal on 16 tasks
+primary guided 266 trials optimal on 16 tasks
+primary all 544 trials optimal on 16 tasks
+challenge tied_top 8 trials optimal on 8 tasks
+challenge guided 110 trials optimal on 8 tasks
+challenge all 272 trials optimal on 8 tasks
+greedy_misses tied_top 12 trials optimal on 2 tasks
+greedy_misses guided 60 trials optimal on 3 tasks
+greedy_misses all 136 trials optimal on 4 tasks
+Verified all records, schedules, decoder results, masks, first loss positions and controls.
