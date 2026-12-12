@@ -1,0 +1,31 @@
+group,first,second,outcome,first_only,second_only,tied
+P,repair,hybrid,complete,,,6
+P,repair,hybrid,found,P3,,5
+P,repair,symbolic,complete,,P6,5
+P,repair,symbolic,found,,P2,5
+P,symbolic,linear,complete,P6,,5
+P,symbolic,linear,found,P2 P3 P4 P6,,2
+P,symbolic,free,complete,P6,P2,4
+P,symbolic,free,found,P1 P3 P4 P6,,2
+P,repair,free,complete,,P2,5
+P,repair,free,found,P1 P3 P4 P6,P2,1
+N,repair,hybrid,complete,,,6
+N,repair,hybrid,found,N5,,5
+N,repair,symbolic,complete,,,6
+N,repair,symbolic,found,N5,N1 N2 N3,2
+N,symbolic,linear,complete,,,6
+N,symbolic,linear,found,N1 N2 N3,N4 N6,1
+N,symbolic,free,complete,,,6
+N,symbolic,free,found,N1 N2 N3,N4,2
+N,repair,free,complete,,,6
+N,repair,free,found,N5,N4,4
+both,repair,hybrid,complete,,,12
+both,repair,hybrid,found,P3 N5,,10
+both,repair,symbolic,complete,,P6,11
+both,repair,symbolic,found,N5,P2 N1 N2 N3,7
+both,symbolic,linear,complete,P6,,11
+both,symbolic,linear,found,P2 P3 P4 P6 N1 N2 N3,N4 N6,3
+both,symbolic,free,complete,P6,P2,10
+both,symbolic,free,found,P1 P3 P4 P6 N1 N2 N3,N4,4
+both,repair,free,complete,,P2,11
+both,repair,free,found,P1 P3 P4 P6 N5,P2 N4,5
