@@ -1,0 +1,673 @@
+{
+  "states": 1430,
+  "surviving_responses": 23220,
+  "one_step": 12,
+  "one_step_dead": 8,
+  "random": 120,
+  "policies": 10,
+  "rows": [
+    {
+      "r": 1,
+      "gap": 0,
+      "sets": 4,
+      "pair": false,
+      "diag_plus_pair": 261,
+      "mrv": 36,
+      "guided": 36,
+      "method": "yes",
+      "stop": "",
+      "formula": null,
+      "local": null
+    },
+    {
+      "r": 1,
+      "gap": 2,
+      "sets": 12,
+      "pair": true,
+      "diag_plus_pair": 1457,
+      "mrv": 222,
+      "guided": 222,
+      "method": "no",
+      "stop": "",
+      "formula": [
+        "^",
+        "a",
+        [
+          "|",
+          "a",
+          "b"
+        ]
+      ],
+      "local": {
+        "result": "separator",
+        "cost": 84,
+        "row": 0,
+        "expr": [
+          "~",
+          [
+            "^",
+            0,
+            [
+              "|",
+              4,
+              8
+            ]
+          ]
+        ],
+        "class": "other"
+      }
+    },
+    {
+      "r": 1,
+      "gap": 4,
+      "sets": 20,
+      "pair": true,
+      "diag_plus_pair": 4266,
+      "mrv": 376,
+      "guided": 376,
+      "method": "no",
+      "stop": "",
+      "formula": [
+        "^",
+        "a",
+        [
+          "|",
+          "a",
+          "b"
+        ]
+      ],
+      "local": {
+        "result": "separator",
+        "cost": 458,
+        "row": 0,
+        "expr": [
+          "~",
+          [
+            "|",
+            [
+              "~",
+              0
+            ],
+            [
+              "^",
+              0,
+              4
+            ]
+          ]
+        ],
+        "class": "pair"
+      }
+    },
+    {
+      "r": 2,
+      "gap": 0,
+      "sets": 10,
+      "pair": false,
+      "diag_plus_pair": 1851,
+      "mrv": 90,
+      "guided": 90,
+      "method": "yes",
+      "stop": "",
+      "formula": null,
+      "local": null
+    },
+    {
+      "r": 2,
+      "gap": 2,
+      "sets": 20,
+      "pair": true,
+      "diag_plus_pair": 5952,
+      "mrv": 578,
+      "guided": 578,
+      "method": "no",
+      "stop": "",
+      "formula": [
+        "^",
+        "a",
+        [
+          "|",
+          "a",
+          "b"
+        ]
+      ],
+      "local": {
+        "result": "separator",
+        "cost": 361,
+        "row": 0,
+        "expr": [
+          "~",
+          [
+            "^",
+            [
+              "^",
+              0,
+              5
+            ],
+            [
+              "|",
+              10,
+              15
+            ]
+          ]
+        ],
+        "class": "other"
+      }
+    },
+    {
+      "r": 2,
+      "gap": 4,
+      "sets": 30,
+      "pair": true,
+      "diag_plus_pair": 13447,
+      "mrv": 892,
+      "guided": 892,
+      "method": "no",
+      "stop": "",
+      "formula": [
+        "^",
+        "a",
+        [
+          "|",
+          "a",
+          "b"
+        ]
+      ],
+      "local": {
+        "result": "separator",
+        "cost": 1213,
+        "row": 0,
+        "expr": [
+          "~",
+          [
+            "|",
+            [
+              "~",
+              5
+            ],
+            [
+              "^",
+              5,
+              10
+            ]
+          ]
+        ],
+        "class": "pair"
+      }
+    },
+    {
+      "r": 3,
+      "gap": 0,
+      "sets": 18,
+      "pair": false,
+      "diag_plus_pair": 7933,
+      "mrv": 183,
+      "guided": 183,
+      "method": "yes",
+      "stop": "",
+      "formula": null,
+      "local": null
+    },
+    {
+      "r": 3,
+      "gap": 2,
+      "sets": 30,
+      "pair": true,
+      "diag_plus_pair": 23756,
+      "mrv": 1150,
+      "guided": 1150,
+      "method": "no",
+      "stop": "",
+      "formula": [
+        "^",
+        "a",
+        [
+          "|",
+          "a",
+          "b"
+        ]
+      ],
+      "local": {
+        "result": "separator",
+        "cost": 488,
+        "row": 0,
+        "expr": [
+          "~",
+          [
+            "|",
+            [
+              "~",
+              0
+            ],
+            [
+              "^",
+              0,
+              6
+            ]
+          ]
+        ],
+        "class": "pair"
+      }
+    },
+    {
+      "r": 3,
+      "gap": 4,
+      "sets": 42,
+      "pair": false,
+      "diag_plus_pair": 136720,
+      "mrv": 1931,
+      "guided": 1931,
+      "method": "no",
+      "stop": "",
+      "formula": [
+        "^",
+        "a",
+        [
+          "|",
+          "a",
+          "b"
+        ]
+      ],
+      "local": {
+        "result": "separator",
+        "cost": 1072,
+        "row": 0,
+        "expr": [
+          "~",
+          [
+            "|",
+            [
+              "~",
+              0
+            ],
+            [
+              "^",
+              0,
+              6
+            ]
+          ]
+        ],
+        "class": "pair"
+      }
+    },
+    {
+      "r": 4,
+      "gap": 0,
+      "sets": 28,
+      "pair": false,
+      "diag_plus_pair": 29437,
+      "mrv": 286,
+      "guided": 286,
+      "method": "yes",
+      "stop": "",
+      "formula": null,
+      "local": null
+    },
+    {
+      "r": 4,
+      "gap": 2,
+      "sets": 42,
+      "pair": true,
+      "diag_plus_pair": 71196,
+      "mrv": 2255,
+      "guided": 2255,
+      "method": "no",
+      "stop": "",
+      "formula": [
+        "^",
+        "a",
+        [
+          "|",
+          "a",
+          "b"
+        ]
+      ],
+      "local": {
+        "result": "separator",
+        "cost": 1249,
+        "row": 0,
+        "expr": [
+          "~",
+          [
+            "|",
+            [
+              "~",
+              7
+            ],
+            [
+              "^",
+              7,
+              14
+            ]
+          ]
+        ],
+        "class": "pair"
+      }
+    },
+    {
+      "r": 4,
+      "gap": 4,
+      "sets": 56,
+      "pair": false,
+      "diag_plus_pair": 358008,
+      "mrv": 3438,
+      "guided": 3438,
+      "method": "no",
+      "stop": "",
+      "formula": [
+        "^",
+        "a",
+        [
+          "|",
+          "a",
+          "b"
+        ]
+      ],
+      "local": {
+        "result": "separator",
+        "cost": 2621,
+        "row": 0,
+        "expr": [
+          "~",
+          [
+            "|",
+            [
+              "~",
+              7
+            ],
+            [
+              "^",
+              7,
+              14
+            ]
+          ]
+        ],
+        "class": "pair"
+      }
+    },
+    {
+      "r": 5,
+      "gap": 0,
+      "sets": 40,
+      "pair": false,
+      "diag_plus_pair": 94431,
+      "mrv": 410,
+      "guided": 410,
+      "method": "yes",
+      "stop": "",
+      "formula": null,
+      "local": null
+    },
+    {
+      "r": 5,
+      "gap": 2,
+      "sets": 56,
+      "pair": true,
+      "diag_plus_pair": 192417,
+      "mrv": 4499,
+      "guided": 4499,
+      "method": "no",
+      "stop": "",
+      "formula": [
+        "^",
+        "a",
+        [
+          "|",
+          "a",
+          "b"
+        ]
+      ],
+      "local": {
+        "result": "separator",
+        "cost": 1114,
+        "row": 0,
+        "expr": [
+          "~",
+          [
+            "|",
+            [
+              "~",
+              0
+            ],
+            [
+              "^",
+              0,
+              8
+            ]
+          ]
+        ],
+        "class": "pair"
+      }
+    },
+    {
+      "r": 5,
+      "gap": 4,
+      "sets": 72,
+      "pair": false,
+      "diag_plus_pair": 843933,
+      "mrv": 6348,
+      "guided": 6348,
+      "method": "no",
+      "stop": "",
+      "formula": [
+        "^",
+        "a",
+        [
+          "|",
+          "a",
+          "b"
+        ]
+      ],
+      "local": {
+        "result": "separator",
+        "cost": 2078,
+        "row": 0,
+        "expr": [
+          "~",
+          [
+            "|",
+            [
+              "~",
+              0
+            ],
+            [
+              "^",
+              0,
+              8
+            ]
+          ]
+        ],
+        "class": "pair"
+      }
+    },
+    {
+      "r": 6,
+      "gap": 0,
+      "sets": 54,
+      "pair": false,
+      "diag_plus_pair": 264947,
+      "mrv": 555,
+      "guided": 555,
+      "method": "yes",
+      "stop": "",
+      "formula": null,
+      "local": null
+    },
+    {
+      "r": 6,
+      "gap": 2,
+      "sets": 72,
+      "pair": true,
+      "diag_plus_pair": 472121,
+      "mrv": 9314,
+      "guided": 710068,
+      "method": "quad",
+      "stop": "",
+      "formula": [
+        "^",
+        "a",
+        [
+          "|",
+          "a",
+          "b"
+        ]
+      ],
+      "local": {
+        "result": "separator",
+        "cost": 2669,
+        "row": 0,
+        "expr": [
+          "~",
+          [
+            "|",
+            [
+              "~",
+              9
+            ],
+            [
+              "^",
+              9,
+              18
+            ]
+          ]
+        ],
+        "class": "pair"
+      }
+    },
+    {
+      "r": 6,
+      "gap": 4,
+      "sets": 90,
+      "pair": false,
+      "diag_plus_pair": 1842260,
+      "mrv": 12373,
+      "guided": 2295339,
+      "method": "no",
+      "stop": "",
+      "formula": [
+        "^",
+        "a",
+        [
+          "|",
+          "a",
+          "b"
+        ]
+      ],
+      "local": {
+        "result": "separator",
+        "cost": 4853,
+        "row": 0,
+        "expr": [
+          "~",
+          [
+            "|",
+            [
+              "~",
+              9
+            ],
+            [
+              "^",
+              9,
+              18
+            ]
+          ]
+        ],
+        "class": "pair"
+      }
+    },
+    {
+      "r": 7,
+      "gap": 0,
+      "sets": 70,
+      "pair": false,
+      "diag_plus_pair": 661410,
+      "mrv": 721,
+      "guided": 721,
+      "method": "yes",
+      "stop": "",
+      "formula": null,
+      "local": null
+    },
+    {
+      "r": 7,
+      "gap": 2,
+      "sets": 90,
+      "pair": true,
+      "diag_plus_pair": 1063683,
+      "mrv": 20052,
+      "guided": 1569369,
+      "method": "quad",
+      "stop": "",
+      "formula": [
+        "^",
+        "a",
+        [
+          "|",
+          "a",
+          "b"
+        ]
+      ],
+      "local": {
+        "result": "separator",
+        "cost": 2132,
+        "row": 0,
+        "expr": [
+          "~",
+          [
+            "|",
+            [
+              "~",
+              0
+            ],
+            [
+              "^",
+              0,
+              10
+            ]
+          ]
+        ],
+        "class": "pair"
+      }
+    },
+    {
+      "r": 7,
+      "gap": 4,
+      "sets": 110,
+      "pair": false,
+      "diag_plus_pair": 3738422,
+      "mrv": 25473,
+      "guided": 4027686,
+      "method": "no",
+      "stop": "work",
+      "formula": [
+        "^",
+        "a",
+        [
+          "|",
+          "a",
+          "b"
+        ]
+      ],
+      "local": {
+        "result": "separator",
+        "cost": 3572,
+        "row": 0,
+        "expr": [
+          "~",
+          [
+            "|",
+            [
+              "~",
+              0
+            ],
+            [
+              "^",
+              0,
+              10
+            ]
+          ]
+        ],
+        "class": "pair"
+      }
+    }
+  ]
+}
