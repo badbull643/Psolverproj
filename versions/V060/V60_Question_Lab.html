@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When answers work together · V60</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#162e30;font:16px/1.5 system-ui,sans-serif}main{margin:0 auto;max-width:960px;padding:28px 20px}h1,h2,p{margin:0 0 12px}h1{font:clamp(32px,5vw,52px)/1.1 Georgia,serif;letter-spacing:-1.2px}h2{font-size:19px}small,.label{font:600 12px/1.5 system-ui;letter-spacing:1.3px;text-transform:uppercase;color:#446563}section{border-radius:16px;background:white;border:1px solid #dbdfd7;padding:22px}nav,.controls{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 15px}button,select{color:#163f42;background:transparent;cursor:pointer;font:600 15px/1.3 system-ui;border:1px solid #95a8a2;border-radius:9px;padding:11px 14px}button:disabled{opacity:.38;cursor:default}button[aria-pressed=true],#next{background:#0e5957;color:white;border-color:#0e5957}#example{margin-left:auto}article{display:grid;grid-template-columns:1fr 1fr;gap:12px}#explain{border-left:4px solid #d58146;padding:8px 14px;background:#fff6e9;margin:16px 0 0}#facts{min-height:110px}.bar{background:#eef2ee;height:12px;border-radius:6px;margin:4px 0 15px;overflow:hidden}.bar i{display:block;background:#158480;height:100%}.row{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}.meter{display:flex;gap:4px;margin:14px 0}.meter span{height:9px;flex:1;background:#dde3e0;border-radius:2px}.meter .on{background:#158480}.meter .raw{background:#c56a28}.answer{font:17px monospace;padding:6px 8px;color:#164a49;border-bottom:1px solid #e2e7e2}.answer b{float:right}.answer:last-child{background:#e5f5f1}.muted{color:#4d6663;font-size:14px}#intro{max-width:80ch}details{margin:16px 0}summary{cursor:pointer;font-weight:600}#rules{word-break:break-word}footer{font-size:14px;color:#4d6663;margin-top:18px}@media(max-width:680px){article{grid-template-columns:1fr}#example{margin-left:0}section{padding:16px}main{padding:20px 12px}nav{gap:6px}button,select{font-size:14px;padding:10px}#facts{min-height:0}}
+</style>
+<main>
+<p class="label">The Shape of a Problem &nbsp; / &nbsp; V60</p>
+<h1>When answers work together</h1>
+<nav><button id="exact">Find the odd row</button><button id="prob">Shift the odds</button><select id="example" aria-label="Hidden example"></select></nav>
+<p id="intro"></p>
+<div class="controls"><button id="next">Ask next question</button><button id="back">Back</button><button id="reset">Reset</button></div>
+<div class="meter" id="meter"></div>
+<article><section><p class="label" id="stage"></p><h2 id="title"></h2>
+<div id="bars" aria-live="polite"></div><div id="facts"><p id="explain"></p></div></section>
+<section><p class="label">Observed answers</p><h2 id="count"></h2><div id="history"></div></section></article>
+<details><summary>What is being measured?</summary><div id="rules"></div></details>
+<footer>Every proportion is computed by filtering the possible assignments in your browser. This is an offline simulation with fixed examples. No model is running.</footer></main>
+<script>
+const $=id=>document.getElementById(id),H=[24939,14893,6058,18229],Q=[3,132,24,20480,1280,10240];
+function parity(x){let a=0;while(x){x&=x-1;a^=1}return a}
+function bits(m){return Array.from({length:15},(_,j)=>1<<j).filter(q=>q&m)}
+const labels=m=>bits(m).map(x=>'x'+(1+Math.log2(x))).join(' ⊕ ');
+const worlds=[[],[]];
+for(let x=0;x<32768;x++){const y=H.reduce((y,h,i)=>y|(parity(h&x)<<i),0);if(y&&!(y&(y-1)))worlds[0].push([x,Math.log2(y)])}
+for(let x=0;x<512;x++){let y=0;for(let j=0;j<9;j+=3)y^=Number(bits((x>>j)&7).length>=2);worlds[1].push([x,y])}
+let mode=0,k=0;
+function setMode(b){mode=b;k=0;$('exact').setAttribute('aria-pressed',!b);$('prob').setAttribute('aria-pressed',!!b);
+$('example').innerHTML=['A','B','C','D'].map((v,i)=>'<option value="'+i+'">Example '+v+'</option>').join('');
+$('intro').textContent=b?'Nine bits form three groups of three. Each group votes by majority. Is the number of yes votes odd? The search chose one bit from each group.':'Exactly one of four rows contains an odd number of ones. First locate it by asking whether two bits differ. Then read all eight bits of that row individually to show the proof.';
+$('rules').innerHTML=b?'<p>Groups are x1–x3, x4–x6 and x7–x9. Each has a yes vote if at least two bits are 1. All 512 assignments are equally likely. The selected readings came from a search over intersections of yes answers. This demonstration stops at the first change in odds.</p>':'<p>The symbol ⊕ means addition modulo two. These are the four original checks from the first shuffled simplex instance.</p>'+H.map((h,i)=>'<p>Row '+(i+1)+' &nbsp; '+labels(h)+'</p>').join('')+'<p>Questions 1–4 together give one binary digit of the zero-based row index. Questions 3–6 give the other. The middle two answers are used twice. This is the follow-up joint plan.</p>';draw()}
+function draw(){
+const b=mode,all=worlds[b],id=+$('example').value,x=b?[511,0,78,173][id]:all.filter(w=>w[1]===[2,0,3,1][id])[257+id*147][0];
+let pool=all,history='',asked=[];
+for(let j=0;j<k;j++){
+let q=b?[1,8,64][j]:j<6?Q[j]:bits(H[pool[0][1]])[j-6];
+let z=parity(q&x);asked.push(z);
+pool=pool.filter(w=>parity(q&w[0])===z);
+history+='<div class="answer"><b>'+z+'</b>'+(j+1)+'. '+labels(q)+'</div>'
+}
+const total=b?3:14;
+$('meter').innerHTML=Array.from({length:total},(_,i)=>'<span class="'+(i>=k?'':!b&&i>=6?'raw':'on')+'"></span>').join('');
+$('stage').textContent=b?'Probabilistic clue':k<6?'Locating the failure':'Checking the raw values';
+$('history').innerHTML=history||'<p class="muted">Ask the first question to reveal its answer.</p>';
+$('title').textContent=pool.length.toLocaleString('en-GB')+' possible assignments';
+$('count').textContent=k+' of '+total+' readings';
+$('bars').innerHTML=(b?['Even','Odd']:['Row 1','Row 2','Row 3','Row 4']).map((v,i)=>{const rate=100*pool.filter(w=>w[1]===i).length/pool.length;return '<div class="row"><span>'+v+'</span><strong>'+rate+'%</strong></div><div class="bar"><i style="width:'+rate+'%"></i></div>'}).join('');
+$('explain').textContent=b?(k<3?'Each unread group still contributes a fair vote. Knowing a bit in the other groups leaves the result evenly balanced.':'All three readings together give one outcome a small advantage. Both outcomes remain possible.'):
+ k===0?'Each row starts equally likely. Watch the assignments shrink before the row probabilities move.':k<4?'The answers rule out assignments at exactly the same rate in all four rows. No row has become more likely.':k<6?'The first four answers divide the rows in half. The fifth alone cannot finish the job.':k<14?'Row '+(pool[0][1]+1)+' is certain. The required proof still needs '+(14-k)+' individual readings.':'Row '+(pool[0][1]+1)+' has '+asked.slice(6).reduce((a,b)=>a+b,0)+' ones. An odd count completes the proof.';
+$('next').disabled=k===total;$('next').textContent=k===total?'Complete':b||k<6?'Ask next question':'Read next proof bit';$('back').disabled=!k;$('reset').disabled=!k;
+}
+$('next').onclick=()=>{k++;draw()};$('back').onclick=()=>{k--;draw()};$('reset').onclick=$('example').onchange=()=>{k=0;draw()};$('exact').onclick=()=>setMode(0);$('prob').onclick=()=>setMode(1);setMode(0)
+</script></html>
