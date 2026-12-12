@@ -1,0 +1,103 @@
+{
+ "divisors": {
+  "base": {
+   "appends": 43376,
+   "audit_mod": 74442,
+   "composites": 4330,
+   "powers": 42,
+   "strip_div": 7390,
+   "strip_mod": 11678
+  },
+  "eligible": {
+   "cases": 135226,
+   "forward": 299562,
+   "forward_faster": 0,
+   "mixed_pass": 0,
+   "passed": 1526,
+   "reverse": 181132,
+   "reverse_faster": 113216,
+   "ties": 22010
+  },
+  "other": {
+   "cases": 76944,
+   "forward": 247881,
+   "forward_faster": 8044,
+   "mixed_pass": 23620,
+   "passed": 24152,
+   "reverse": 238969,
+   "reverse_faster": 16080,
+   "ties": 52820
+  }
+ },
+ "offsets": {
+  "all": {
+   "count": 1013,
+   "raw": {
+    "bits": 595,
+    "check_products": 33347,
+    "failed": 10620,
+    "hbits": 37,
+    "longest_pass": 37,
+    "success": 982,
+    "terms": 11602,
+    "updates": 91121
+   },
+   "split": {
+    "bits": 38,
+    "check_products": 33712,
+    "failed": 2737,
+    "hbits": 37,
+    "longest_pass": 37,
+    "success": 1013,
+    "terms": 3750,
+    "updates": 29962
+   }
+  },
+  "g1": {
+   "count": 982,
+   "raw": {
+    "bits": 38,
+    "check_products": 33347,
+    "failed": 2684,
+    "hbits": 37,
+    "longest_pass": 37,
+    "success": 982,
+    "terms": 3666,
+    "updates": 29681
+   },
+   "split": {
+    "bits": 38,
+    "check_products": 33347,
+    "failed": 2684,
+    "hbits": 37,
+    "longest_pass": 37,
+    "success": 982,
+    "terms": 3666,
+    "updates": 29681
+   }
+  },
+  "g2plus": {
+   "count": 31,
+   "raw": {
+    "bits": 595,
+    "check_products": 0,
+    "failed": 7936,
+    "hbits": 0,
+    "longest_pass": 0,
+    "success": 0,
+    "terms": 7936,
+    "updates": 61440
+   },
+   "split": {
+    "bits": 10,
+    "check_products": 365,
+    "failed": 53,
+    "hbits": 9,
+    "longest_pass": 9,
+    "success": 31,
+    "terms": 84,
+    "updates": 281
+   }
+  }
+ }
+}
