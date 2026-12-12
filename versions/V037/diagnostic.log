@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/26ec5480797e/v37/diagnostic.py", line 72, in <module>
+    h,N=verify(C,b,I,w,P);assert h==v;st['replays']+=N
+        ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/26ec5480797e/v37/diagnostic.py", line 21, in verify
+    assert len(p['out'])==len(I) and all(g&y&(1<<j) for j,g in zip(p["out"],I)),(s,x,y,p,I,C,b,P)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('old_graph4_0', 3, 1, {'out': [3]}, [15], [12, 5, 9, 6], 8, [[0, 1], 6, [[2], 8, {'out': [3]}, {'out': [0]}], [[3], 4, {'out': [2]}, {'out': [1]}]])

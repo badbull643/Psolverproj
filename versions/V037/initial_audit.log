@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/26ec5480797e/v37/audit.py", line 72, in <module>
+    h,N=verify(C,b,I,w,P);assert h==v;st['replays']+=N
+        ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/26ec5480797e/v37/audit.py", line 21, in verify
+    assert len(p['out'])==len(I) and all(g&y&(1<<j) for j,g in zip(p['out'],I))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
