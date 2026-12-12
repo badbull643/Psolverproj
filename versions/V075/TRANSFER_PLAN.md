@@ -1,0 +1,3 @@
+# V75 · Mixed transfer commitment · 12 December 2026
+
+Before retrieving statements, choose IMO 2020 Day 1, problems 1–3 in full, in contest order. V71 used 2018 Day 1. No cherry-picking or substitutions. Prior exposure through model training is possible and a familiar trick may be recalled. No claim of blind testing, independent grading or human participation. Use only statements until freezing the first written proof attempts, gaps and process observations. Compare with published solutions afterwards. Look for an aggregate restriction forcing a local decision, distinguish a useful deduction from a retrospective description, preserve standard methods and failures. The contest transfer is mathematical work by the assistant, separate from the automatic engine.

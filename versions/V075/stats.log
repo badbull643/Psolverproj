@@ -1,0 +1,25 @@
+all 192 solved 108 interval feasible 163 hall feasible 162
+solved [('amb', 108, 3553), ('boxforced', 28, 387), ('hallforced', 28, 411), ('treeforced', 101, 2886), ('extraedges', 9, 24), ('tightened', 31, 448)]
+hall vs tree Counter({(False, True): 73, (True, True): 28, (False, False): 7})
+times [513.1528, 25.4825, 24.8169, 40.9076, 40.4661, 52.0706, 1.4942]
+design 96 solved 64 interval feasible 96 hall feasible 96
+solved [('amb', 64, 2481), ('boxforced', 16, 360), ('hallforced', 16, 376), ('treeforced', 64, 2454), ('extraedges', 1, 16), ('tightened', 16, 376)]
+hall vs tree Counter({(False, True): 48, (True, True): 16})
+times [260.8789, 13.276, 12.731, 24.3369, 24.4633, 33.9328, 0.7499]
+mixed 96 solved 44 interval feasible 67 hall feasible 66
+solved [('amb', 44, 1072), ('boxforced', 12, 27), ('hallforced', 12, 35), ('treeforced', 37, 432), ('extraedges', 8, 8), ('tightened', 15, 72)]
+hall vs tree Counter({(False, True): 25, (True, True): 12, (False, False): 7})
+times [252.2739, 12.2082, 12.086, 16.8676, 16.0028, 18.4617, 0.7479]
+solved 108 solved 108 interval feasible 108 hall feasible 108
+solved [('amb', 108, 3553), ('boxforced', 28, 387), ('hallforced', 28, 411), ('treeforced', 101, 2886), ('extraedges', 9, 24), ('tightened', 31, 448)]
+hall vs tree Counter({(False, True): 73, (True, True): 28, (False, False): 7})
+times [163.1573, 13.5221, 13.3312, 23.2867, 23.7446, 31.9702, 0.7682]
+rejected 84 solved 0 interval feasible 55 hall feasible 54
+solved [('amb', 0, 0), ('boxforced', 0, 0), ('hallforced', 0, 0), ('treeforced', 0, 0), ('extraedges', 0, 0), ('tightened', 0, 0)]
+hall vs tree Counter()
+times [349.9955, 12.0047, 11.4857, 17.621, 16.7416, 20.1037, 0.7292]
+distinct 192 generation 24345947
+strict hall [('design_matching_6_1', 1, 1), ('design_matching_6_2', 2, 2), ('design_matching_6_3', 2, 2), ('design_quota_6_0', 16, 16), ('mixed_cells_4_0', 1, 1), ('mixed_cells_4_1', 1, 1), ('mixed_cells_4_2', 1, 1), ('mixed_cells_4_3', 1, 1), ('mixed_cells_5_0', 1, 1), ('mixed_cells_5_1', 1, 1), ('mixed_cells_6_0', 1, 1), ('mixed_cells_7_0', 1, 1)]
+multiquota Counter({(False, False): 40, (False, True): 40, (True, False): 22, (True, True): 6})
+cases with new fixes Counter({'quota': 15, 'cells': 8, 'transport': 4, 'vacant': 1})
+examples [{'case': 'mixed_cells_4_0', 'n': 16, 'amb': 3, 'box': 1, 'hall': 1, 'roots': 3, 'boxforced': 2, 'hallforced': 3, 'treeforced': 3, 'extraedges': 1, 'tightened': 3}, {'case': 'mixed_cells_4_1', 'n': 16, 'amb': 3, 'box': 1, 'hall': 1, 'roots': 3, 'boxforced': 2, 'hallforced': 3, 'treeforced': 3, 'extraedges': 1, 'tightened': 3}, {'case': 'mixed_cells_4_2', 'n': 16, 'amb': 3, 'box': 1, 'hall': 1, 'roots': 3, 'boxforced': 2, 'hallforced': 3, 'treeforced': 3, 'extraedges': 1, 'tightened': 3}]

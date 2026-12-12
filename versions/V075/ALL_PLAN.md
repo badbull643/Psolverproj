@@ -1,0 +1,3 @@
+# Post-score all-support cost check
+
+The main timings pay for only one valid tree or a rejection. Full discovery of every necessary choice is a different output. Measure an exact method using bit masks of oriented second questions with all roots scanned. Compare with the original exhaustive checker, the original local test, the alternated count and local tests, and a packed index of all affine quarters. Include every input, including unsolved cases. Compare per-task preparation and sharing an index across equal input widths. Retain the screening baseline for existence. Keep a concrete demonstration of the distinction.

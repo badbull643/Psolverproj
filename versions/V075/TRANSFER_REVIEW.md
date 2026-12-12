@@ -1,0 +1,20 @@
+# V75 · Manual transfer and prior methods
+
+12 December 2026 · [Selection record](TRANSFER_PLAN.md) · [First proof attempts](ATTEMPTS.md)
+
+## IMO 2020 Day 1
+
+The [official English paper](https://www.imo-official.org/problems/2020/eng.pdf) was retrieved after choosing the complete first day. The first attempts were hashed before reading the [published shortlist solutions](https://www.imo-official.org/assets/documents/problems/2020/IMO2020SL.pdf). The retrieval results identified the shortlist's title before the attempts. Possible prior model exposure cannot be excluded. This is a retrospective internal proof review after freezing the first attempts. No score, independent grading or weaker-model comparison.
+
+1. **Geometry.** The angle ratios imply both relevant angles at the base of APB are acute. Thus the chosen circumcentre is on the correct side of each chord, even if the angle at P is obtuse. Opposite supplementary angles give the two circles through it. The arc midpoint gives the internal bisector. The official second solution uses the same circumcentre and angle calculation. The initial coordinate route was longer and included a possible zero denominator. The synthetic proof avoids it. Equidistance suggested where to look. No specific counting obstruction emerged.
+2. **Inequality.** Weighted AM–GM bounds the product by a sum of squares. Ordering gives the common factor bound. Splitting at a=1/2 covers equality at the boundary because b,c,d are strictly positive. The first official A4 solution uses weighted AM–GM and a cubic expansion. The second uses the factor bound and a split at one half. Our proof combines those ideas with the two elementary estimates. Straightforward inequalities explain the result.
+3. **Coloured weights.** Every component of the four-regular multigraph has an even edge count. Closed alternating traversal handles loops and multiple edges. This is the first official C6 method. The second published approach uses a graph on individual objects. The equal-sum grouping provides a sufficient shortcut, with no proof that all solutions require it. A useful extension follows directly. Any multiset with a given partition into equal-sum pairs and colour multiplicities divisible by four admits the same balancing argument. Every colour degree is divisible by four, hence every component has an even number of edges. This extension is a simple consequence rather than evidence of historical novelty.
+
+No attempt required the specific codimension-two result. The strongest analogy is that complementary pairs remove one obligation before treating the remaining colour constraints. All three proofs have plausible conventional explanations. Prior exposure and absence of a matched baseline prevent a causal claim.
+
+## Technical context
+
+- [Régin, Generalized Arc Consistency for Global Cardinality Constraint](https://www.aiinternational.org/Papers/AAAI/1996/AAAI96-031.pdf). Flow-based removal of unsupported values for cardinality constraints is established. Our quota vectors are enumerated because frequencies must be multiples of a quarter. The elementary support proof uses Hall's marriage theorem.
+- [Bamberg, Filmus, Ihringer and Kurz, Affine vector space partitions](https://link.springer.com/article/10.1007/s10623-023-01263-z). Classification and enumeration of affine partitions are established research. The three-bit reduction should be checked against earlier low-codimension classification work before any publication claim.
+- [Unambiguous Parity-Query Complexity](https://onlinelibrary.wiley.com/doi/10.1002/rsa.70010). The distinction between partitioning by affine pieces and computing by parity trees is an established problem. The present work specialises it to exact per-input support in a small relation with optional answers. It makes no claim to have originated that distinction.
+- V74's archived sources cover permissive controller construction, exact decision trees, implicit hitting sets and critical-number theory. No comparison against a production solver or priority claim is implied by the in-house timing.

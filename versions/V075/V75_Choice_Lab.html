@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which choice is forced? · V75</title>
+<style>
+*{box-sizing:border-box}body{max-width:990px;margin:auto;background:#f8f7f2;color:#142f3b;padding:30px 4%;font:16px/1.5 system-ui,sans-serif}small{letter-spacing:.14em;font-weight:bold;color:#0e695a}h1,h2{font-family:Georgia,serif;font-weight:400;margin:10px 0;line-height:1.15}h1{font-size:clamp(32px,5vw,52px)}h2{font-size:25px}section{border-radius:15px;padding:18px;background:white;border:1px solid #d8dfd9}main{display:grid;grid-template-columns:1fr 1fr;gap:16px}button,select{background:white;color:inherit;border:1px solid #8ca8a1;border-radius:7px;font:inherit;cursor:pointer;padding:6px 11px;margin:3px}button:hover{background:#e6f0ee}button[aria-pressed=true]{background:#194a54;color:white}table{border-collapse:collapse;width:100%;text-align:center;margin-top:15px}td,th{padding:6px;border-bottom:1px solid #d7dddb}th{font-size:13px}td:first-child{font:16px monospace}tr.fixed{background:#faf1d8}#decision{border-left:4px solid #17745b;background:#edf6f0;padding:12px}#decision.no{border-color:#be532d;background:#fff1ea}#sets{display:grid;grid-template-columns:1fr 1fr;gap:10px}article{background:#eef2f5;border-radius:9px;padding:11px}article strong{font-size:14px}p{margin:10px 0 15px}footer{font-size:14px;margin-top:18px}#all{background:#0e664f;color:white}#form{font-family:monospace;font-size:15px;white-space:normal}@media(max-width:730px){main{grid-template-columns:1fr}body{padding:18px 3%}}
+</style>
+<small>SHAPE OF A PROBLEM &nbsp; / &nbsp; V75</small>
+<h1>Which choice is forced?</h1>
+<p>Eight inputs need four answers. You can ask two yes/no questions per input. Each question reports whether an odd number of your chosen bits are 1. The second question can depend on the first reply.</p>
+<main><section>
+<h2>1 &nbsp; Assign the two ties</h2>
+<p>Only the gold rows allow A or B. Each answer must occupy exactly two rows. Both assignments below satisfy that count.</p>
+<button id="first">A then B</button><button id="swap">B then A</button>
+<table><thead><tr><th>Input xyz</th><th>Allowed</th><th>Chosen</th><th>First reply</th></tr></thead><tbody id="grid"></tbody></table>
+<p id="tally"></p>
+</section><section>
+<h2>2 &nbsp; Try the opening question</h2>
+<p>Each side of the split can return at most two answers. Can you avoid breaking up every pair of equal answers?</p>
+<label>First question <select id="sel"></select></label>
+<div id="sets"></div><p aria-live="polite" id="decision"></p>
+<button id="all">Test all seven questions</button>
+<div id="form" aria-live="polite"></div></section></main>
+<footer>Each branch is tested against all possible second questions. XOR means parity. The demonstration is a constructed three-bit example of the V75 common-root obstruction.</footer>
+<script>
+const el=id=>document.getElementById(id), labels='ABCD', words=['','z','y','y XOR z','x','x XOR z','x XOR y','x XOR y XOR z'];
+const X=Array.from({length:8},(_,i)=>i),bits=x=>x.toString(2).padStart(3,'0'),dot=(x,q)=>bits(x&q).split('1').length%2^1;
+let mode=0;
+function plan(m,q){
+ let Y=m?'BBCAACDD':'ABCBACDD';
+ let sides=[0,1].map(b=>{
+ let rows=X.filter(x=>dot(x,q)===b),choices=[...new Set(rows.map(x=>Y[x]))],fit=null;
+ for(let a=0;a<8;a++){
+ let v=[0,1].map(j=>new Set(rows.filter(x=>dot(x,a)===j).map(x=>Y[x])));
+ if(v.every(t=>t.size<=1)){fit=[a,...v.map(t=>[...t][0])];break}}
+ return {rows,choices,fit}
+ });
+ return {Y,sides,works:sides.every(s=>s.fit)}
+}
+function show(){
+ let q=+el('sel').value,{Y,sides,works}=plan(mode,q);
+ el('first').setAttribute('aria-pressed',String(!mode));el('swap').setAttribute('aria-pressed',String(!!mode));
+ el('grid').innerHTML=X.map(x=>'<tr class="'+([0,3].includes(x)?'fixed':'')+'"><td>'+bits(x)+'</td><td>'+([0,3].includes(x)?'A or B':Y[x])+'</td><td><b>'+Y[x]+'</b></td><td>'+dot(x,q)+'</td></tr>').join('');
+ el('tally').textContent='Counts pass · '+[...labels].map(a=>a+' '+X.filter(x=>Y[x]===a).length).join('  /  ');
+ el('sets').innerHTML=sides.map(({rows,choices,fit},b)=>'<article><strong>Reply '+b+'</strong><p>'+rows.map(bits).join(' · ')+'</p><p>Needs '+choices.join(', ')+'</p>'+(fit?'Ask '+words[fit[0]]+'.<br>0 gives '+fit[1]+'<br>1 gives '+fit[2]:'Too many answers.')+'</article>').join('');
+ el('decision').className=works?'':'no';
+ el('decision').textContent=works?'This question works. Both branches can finish in one more question.':'This split fails. A second yes/no question cannot distinguish all the answers required on a branch.';
+ el('form').textContent=''
+}
+el('sel').innerHTML=X.slice(1).map(q=>'<option value="'+q+'">'+words[q]+'</option>').join('');el('sel').value='4';el('sel').onchange=show;
+el('first').onclick=()=>{mode=0;show()};el('swap').onclick=()=>{mode=1;show()};
+el('all').onclick=()=>{let w=X.slice(1).filter(q=>plan(mode,q).works);if(w.length)el('sel').value=String(w[0]);show();el('form').textContent=w.length?'Only '+words[w[0]]+' works. The 000 row must receive B and 011 must receive A.':'No question works with this assignment. Try the other way to resolve the ties.'};show()
+</script></html>
