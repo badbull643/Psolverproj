@@ -1,0 +1,5 @@
+# V74 · Audits and supplementary checks
+
+Written after the first timings. Keep the original three-rotation rankings. The aggregate screen versus hybrid gap is small. Repeat the two arms in 20 matched blocks with alternating order within each case and reversed case order on alternating pairs of blocks. Record sums by domain, spread and fit counts. Do not treat correlated blocks as independent samples. Track how many failures beyond single-row denial actually remove a future opportunity. Also charge preparation once in a supplementary shared-input run to isolate search cost. No new performance claim on held cases.
+
+Enumerate minimal answer counts ignoring depth and under depth two. Compare the costs of allowing another answer versus another input by enumerating all feasible trees using question and leaf masks. Check every negative status, all returned plans and all witness tags. Inspect a smallest example where the candidate first question can solve either side separately but both are impossible jointly. Test the prior gate counterexample. Label follow-ups separately.

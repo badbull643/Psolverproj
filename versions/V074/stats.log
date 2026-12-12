@@ -1,0 +1,86 @@
+all 232 cover to minimum Counter({(3, None): 56, (4, 4): 48, (3, 3): 34, (2, None): 23, (1, 1): 20, (2, 2): 18, (2, 3): 16, (4, None): 15, (3, 4): 2})
+separate sides 52 opt reads 410 cost improvements 0
+packed 138 426.1047 410 7486 0 0 0
+algebra 138 62.5091 412 7486 28082 0 0
+direct 138 58.9823 412 7486 28082 0 0
+learn 138 51.4592 412 1802 3304 2839 60164
+screen 138 48.8866 412 1858 2119 0 0
+hybrid 138 46.9531 412 774 1010 691 1460
+common 38 64.4063 33 10654 44357 0 0
+ordinary 61 24.0174 73 1088 0 0 0
+lookup 232 4.3409 1096 0 0 0 0
+{'group': 'all', 'price': 'total', 'screen': 48.8632, 'hybrid': 47.7603, 'wins': 18, 'saving': 1.4963, 'worst': -2.0206, 'best': 8.3421}
+{'group': 'all', 'price': 'search', 'screen': 31.4317, 'hybrid': 29.9083, 'wins': 18, 'saving': 1.6175, 'worst': -0.31, 'best': 4.2125}
+design 96 cover to minimum Counter({(4, 4): 28, (3, 3): 19, (2, None): 17, (2, 3): 16, (4, None): 11, (3, None): 3, (3, 4): 2})
+separate sides 19 opt reads 300 cost improvements 0
+packed 65 216.6536 300 3688 0 0 0
+algebra 65 25.3973 301 3688 14437 0 0
+direct 65 22.7014 301 3688 14437 0 0
+learn 65 18.8104 301 1048 1809 1594 33573
+screen 65 18.6206 301 1551 1716 0 0
+hybrid 65 17.1358 301 580 735 533 1345
+common 0 25.2527 0 5664 23782 0 0
+ordinary 1 7.0159 2 525 0 0 0
+lookup 96 1.9899 528 0 0 0 0
+{'group': 'design', 'price': 'total', 'screen': 18.4658, 'hybrid': 16.9738, 'wins': 19, 'saving': 1.514, 'worst': -0.0654, 'best': 8.299}
+{'group': 'design', 'price': 'search', 'screen': 14.1199, 'hybrid': 12.3773, 'wins': 20, 'saving': 1.7778, 'worst': 0.4466, 'best': 3.9861}
+integer 64 cover to minimum Counter({(3, None): 27, (4, 4): 16, (1, 1): 8, (2, None): 6, (2, 2): 6, (3, 3): 1})
+separate sides 6 opt reads 49 cost improvements 0
+packed 31 150.4141 49 2474 0 0 0
+algebra 31 12.0277 49 2474 8197 0 0
+direct 31 11.1693 49 2474 8197 0 0
+learn 31 8.7223 49 443 792 727 18543
+screen 31 7.7586 49 199 238 0 0
+hybrid 31 7.903 49 133 170 115 68
+common 14 12.0478 14 3192 12494 0 0
+ordinary 28 4.5133 38 278 0 0 0
+lookup 64 1.3393 352 0 0 0 0
+{'group': 'integer', 'price': 'total', 'screen': 7.4858, 'hybrid': 7.6359, 'wins': 5, 'saving': -0.1499, 'worst': -0.7635, 'best': 0.2852}
+{'group': 'integer', 'price': 'search', 'screen': 4.7711, 'hybrid': 4.9697, 'wins': 2, 'saving': -0.1648, 'worst': -0.5957, 'best': 0.3113}
+ternary 72 cover to minimum Counter({(3, None): 26, (3, 3): 14, (2, 2): 12, (1, 1): 12, (4, None): 4, (4, 4): 4})
+separate sides 27 opt reads 61 cost improvements 0
+packed 42 59.4806 61 1324 0 0 0
+algebra 42 25.5162 62 1324 5448 0 0
+direct 42 25.2948 62 1324 5448 0 0
+learn 42 23.7508 62 311 703 518 8048
+screen 42 22.1794 62 108 165 0 0
+hybrid 42 22.064 62 61 105 43 47
+common 24 27.3102 19 1798 8081 0 0
+ordinary 32 12.3954 33 285 0 0 0
+lookup 72 1.059 216 0 0 0 0
+{'group': 'ternary', 'price': 'total', 'screen': 22.9054, 'hybrid': 22.7796, 'wins': 11, 'saving': 0.0779, 'worst': -1.1917, 'best': 2.8476}
+{'group': 'ternary', 'price': 'search', 'screen': 12.3081, 'hybrid': 12.3738, 'wins': 11, 'saving': 0.0071, 'worst': -2.5016, 'best': 0.7455}
+hard 198 cover to minimum Counter({(3, None): 56, (4, 4): 48, (3, 3): 34, (2, None): 23, (2, 3): 16, (4, None): 15, (2, 2): 4, (3, 4): 2})
+separate sides 52 opt reads 389 cost improvements 0
+{'group': 'hard', 'price': 'total', 'screen': 46.3299, 'hybrid': 45.2569, 'wins': 18, 'saving': 1.461, 'worst': -1.9622, 'best': 8.248}
+{'group': 'hard', 'price': 'search', 'screen': 31.2736, 'hybrid': 29.767, 'wins': 18, 'saving': 1.6271, 'worst': -0.3076, 'best': 4.2079}
+solved 138 cover to minimum Counter({(4, 4): 48, (3, 3): 34, (1, 1): 20, (2, 2): 18, (2, 3): 16, (3, 4): 2})
+separate sides 0 opt reads 410 cost improvements 0
+{'group': 'solved', 'price': 'total', 'screen': 21.6614, 'hybrid': 21.376, 'wins': 13, 'saving': 0.0615, 'worst': -1.6838, 'best': 2.7449}
+{'group': 'solved', 'price': 'search', 'screen': 12.8099, 'hybrid': 12.7014, 'wins': 16, 'saving': 0.222, 'worst': -1.3424, 'best': 1.2066}
+all_shared 35 cover to minimum Counter({(1, 1): 20, (2, 2): 15})
+separate sides 0 opt reads 23 cost improvements 0
+{'group': 'all_shared', 'price': 'total', 'screen': 2.6023, 'hybrid': 2.5692, 'wins': 8, 'saving': -0.0101, 'worst': -0.3098, 'best': 2.3034}
+{'group': 'all_shared', 'price': 'search', 'screen': 0.2278, 'hybrid': 0.2339, 'wins': 6, 'saving': -0.0111, 'worst': -0.0454, 'best': 0.035}
+special [('design_escape_4_0', 2, 3), ('design_escape_4_1', 2, 3), ('design_escape_4_2', 2, 3), ('design_escape_4_3', 2, 3), ('design_escape_5_0', 2, 3), ('design_escape_5_1', 2, 3), ('design_escape_5_2', 2, 3), ('design_escape_5_3', 2, 3), ('design_escape_6_0', 2, 3), ('design_escape_6_1', 2, 3), ('design_escape_6_2', 2, 3), ('design_escape_6_3', 2, 3), ('design_escape_7_0', 2, 3), ('design_escape_7_1', 2, 3), ('design_escape_7_2', 2, 3), ('design_escape_7_3', 2, 3), ('design_loose_5_0', 3, 4), ('design_loose_5_2', 3, 4)]
+separate Counter({'cubic': 16, 'distance': 7, 'spread': 6, 'total': 6, 'queue': 5, 'middle': 4, 'noise': 3, 'largest': 2, 'smallest': 2, 'factor': 1})
+strict Counter({'escape': 16, 'four': 16, 'loose': 16, 'three': 16, 'interval': 16, 'largest': 6, 'smallest': 6, 'distance': 3, 'total': 3, 'noise': 1, 'factor': 1})
+old Counter({(2, 2): 93, (2, None): 64, (3, 3): 44, (None, None): 34, (1, 1): 14, (3, None): 13, (4, 4): 4, (5, None): 2, (2, 3): 2})
+all Counter({('factor', True): 78, ('blocked', False): 28, ('unique', False): 21, ('fallback', True): 3, ('fallback', False): 1})
+[9.9953, 28.7096, 43.7635, 21.36]
+p4 Counter({('factor', True): 23, ('blocked', False): 4, ('unique', False): 2})
+[0.741, 0.9814, 1.5943, 0.931]
+p5 Counter({('factor', True): 18, ('blocked', False): 6, ('unique', False): 5, ('fallback', True): 3})
+[1.4511, 2.4789, 4.052, 2.0311]
+p6 Counter({('factor', True): 18, ('blocked', False): 9, ('unique', False): 7, ('fallback', False): 1})
+[2.8143, 7.4254, 10.8727, 4.8372]
+p7 Counter({('factor', True): 19, ('blocked', False): 9, ('unique', False): 7})
+[4.7043, 17.7585, 26.8363, 13.4624]
+d42 Counter({('factor', True): 24, ('blocked', False): 6, ('unique', False): 4, ('fallback', True): 3, ('fallback', False): 1})
+[3.7347, 9.4945, 11.0048, 6.4263]
+d70 Counter({('factor', True): 27, ('blocked', False): 10, ('unique', False): 9})
+[3.1722, 9.5851, 14.8029, 6.5139]
+d93 Counter({('factor', True): 27, ('blocked', False): 12, ('unique', False): 8})
+[3.0831, 9.6218, 18.0278, 6.4297]
+rescued ['partial_5_42_11', 'partial_5_42_4', 'partial_5_42_7']
+generation [23273529, 4288394, 11721786]

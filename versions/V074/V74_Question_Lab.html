@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The value of a third answer · V74</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1050px;padding:30px 4%;color:#172f3a;background:#f6f5ef;font:16px/1.5 system-ui,sans-serif}h1,h2{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(33px,5vw,54px);margin:6px 0 10px;line-height:1.1}h2{margin:0 0 10px;font-size:25px}small{letter-spacing:.13em;font-weight:bold;color:#116154}section,article{padding:20px;background:white;border:1px solid #d1ddd6;border-radius:14px}main{display:grid;grid-template-columns:1.12fr 1fr;gap:16px}select,button{font:inherit;padding:6px 9px;background:white;border:1px solid #a4b7b3;border-radius:7px;color:inherit;cursor:pointer;margin:3px 0}button:hover{border-color:#0f6453;box-shadow:0 0 0 1px #0f6453}#board{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:14px 0}#board button{font:15px monospace;padding:11px 2px;margin:0}.off{color:#8b2522;background:#fae4db}.used{background:#135e52;color:white}.focus{border:2px solid #d3992c}.big{font:46px Georgia;display:block}aside{display:flex;gap:14px;margin:20px 0}article{width:50%;background:#e9efe8}article:first-child{background:#fff}#procedure{background:#f1f5f1;padding:12px 12px 12px 30px;border-radius:8px}li{margin:6px 0}p{margin:10px 0 14px}footer{font-size:14px;margin:16px 0}b{color:#125f52}@media(max-width:730px){main{grid-template-columns:1fr}body{padding:18px 3%}article{padding:11px}section{padding:16px}}
+</style>
+<small>SHAPE OF A PROBLEM &nbsp; / &nbsp; V74</small>
+<h1>How much is another answer worth?</h1>
+<p>Imagine a rule that must return 0 or 1. On some inputs, a third answer ★ is also acceptable. Change where it is allowed and watch the least number of yes/no parity questions change.</p>
+<label>Number of tail bits <select id="size"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+<aside aria-live="polite"><article>Only 0 and 1 <span class="big" id="old"></span>questions at worst</article><article>With ★ available <span class="big" id="depth"></span>questions at worst</article></aside>
+<main><section><h2>1 &nbsp; Edit the acceptable answers</h2>
+<p>First read a. If a = 0, give the first tail bit. Otherwise read c. If c = 0, give 0. The grid covers the remaining case, a = c = 1. Here only the all-ones tail requires 1 by default. All other tails take 0.</p>
+<button id="clear">Allow ★ everywhere</button> <button id="one">Block all ones</button> <button id="other">Block another row</button> <button id="clique">Block every pair of zeros</button>
+<div id="board"></div>
+<p>Click any tail to toggle ★. A cross removes permission. Dark green shows where the computed strategy uses ★. The gold outline marks all ones. Read bits from left to right, starting with x₁.</p></section>
+<section><h2>2 &nbsp; See why the depth changes</h2>
+<div id="reason"></div>
+<ol id="procedure"></ol>
+<p id="graph"></p>
+<p>A parity question returns 1 when an odd number of its selected bits are 1. It can cost several original readings. The counts above measure questions.</p></section></main>
+<footer>Exact for this family. The page searches all possible parity checks on the tail, reusing equivalent surviving sets. It runs entirely in this browser.</footer>
+<script>
+const el=id=>document.getElementById(id);
+let k,N,H;
+function bits(x){let n=0;while(x){x&=x-1;n++}return n}
+function solve(k,H){
+ const n=1<<k,v=n-1,all=(1n<<BigInt(n))-1n;
+ if(H>>BigInt(v)&1n)return {d:k+2,qs:[],S:0n};
+ let layer=new Map([[all,[]]]),masks=[];
+ for(let q=1;q<n;q++){let z=0n;for(let x=0;x<n;x++)if(!(bits((x^v)&q)%2))z|=1n<<BigInt(x);masks.push([q,z])}
+ for(let t=0;t<=k;t++){
+  for(let [S,qs] of layer)if(!(S&H))return {d:t+2,qs,S};
+  let next=new Map();
+  for(let [S,qs] of layer)for(let [q,M] of masks){let z=S&M;if(z!==S&&!next.has(z))next.set(z,qs.concat(q))}
+  layer=next
+ }
+}
+function boot(){k=Number(el('size').value);N=1<<k;H=0n;paint()}
+function paint(){
+ let {d,qs,S}=solve(k,H),v=N-1,g='',cnt=0;
+ el('old').textContent=k+2;el('depth').textContent=d;
+ for(let x=0;x<N;x++){
+  let b=1n<<BigInt(x),bad=Boolean(H&b),on=Boolean(S&b),w=x.toString(2).padStart(k,'0');
+  cnt+=+on;g+='<button data-x="'+x+'" aria-label="'+w+(bad?' blocked':' allowed')+'" class="'+(bad?'off':on?'used':'')+(x===v?' focus':'')+'">'+w+(bad?' ×':' ★')+'</button>'
+ }
+ el('board').innerHTML=g;
+ el('reason').innerHTML=S?'<p>To save questions, the all-ones row must be able to return ★. Keep the largest set containing that row that passes the same parity checks and contains no blocked row.</p><p><b>'+cnt+' of '+N+' tails</b> remain after '+qs.length+' extra checks. Each independent check halves the number of remaining tails.</p>':'<p>Blocking ★ on all ones makes the required count of 1 answers odd. Every shorter parity tree groups inputs in even-sized sets, so none can work. Other permissions cannot repair that count.</p>';
+ const list=S?qs.map(q=>'Ask '+Array.from({length:k},(_,i)=>q>>(k-1-i)&1?'x'+(i+1):'').filter(Boolean).join(' XOR ')+'. If the answer differs from '+(bits(q)%2)+', give 0.').concat('Give ★ if every check passes.'):['Read the tail bits until one is zero and give 0.','If all tail bits are one, give 1.'];
+ el('procedure').innerHTML=['When a = c = 1, use this plan.'].concat(list).map(x=>'<li>'+x+'</li>').join('');
+ el('graph').textContent=H===clique()?'Each blocked pair of zeros means two vertices need different colours. The complete graph here needs '+k+' colours, so the colour codes need '+(d-2)+' bits.':'Try blocking every pair of zeros to see the graph-colouring case.'
+}
+function clique(){let z=0n;for(let i=0;i<N;i++)if(bits(i)===k-2)z|=1n<<BigInt(i);return z}
+el('size').onchange=boot;el('clear').onclick=boot;
+el('one').onclick=()=>{H=1n<<BigInt(N-1);paint()};
+el('other').onclick=()=>{H=1n;paint()};
+el('clique').onclick=()=>{H=clique();paint()};
+el('board').onclick=e=>{if(e.target.dataset.x!==undefined){H^=1n<<BigInt(e.target.dataset.x);paint()}};
+boot();
+</script></html>

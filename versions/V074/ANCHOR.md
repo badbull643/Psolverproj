@@ -1,0 +1,3 @@
+# Secondary consequence of the compact study
+
+After the compact trial, test the consequence of a mandatory label being permitted on exactly one quarter of the cube. Deduce necessity by frequency divisibility when that label is removed. Compute all parity roots constant on its permitted support and exhaust only these roots using the scan child fitter. Independently derive a basis of the constant parities by intersecting affine equation row spaces through membership tests on small generating sets for the support. Compare with the earlier results on the same scrambled cases. Record the number of valid first questions. Check an equally large nonflat support as a sharp counterexample to a size-only rule. No additional held-out claim.
