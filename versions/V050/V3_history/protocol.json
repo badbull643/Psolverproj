@@ -1,0 +1,235 @@
+{
+  "version": "decoding-v3-smoke",
+  "tasks": [
+    {
+      "id": "S1",
+      "n": 12,
+      "k": 3,
+      "rows": [
+        [
+          3442,
+          0
+        ],
+        [
+          3414,
+          0
+        ],
+        [
+          916,
+          0
+        ],
+        [
+          1369,
+          0
+        ],
+        [
+          1963,
+          0
+        ],
+        [
+          2180,
+          0
+        ],
+        [
+          1082,
+          0
+        ],
+        [
+          3943,
+          0
+        ],
+        [
+          2954,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "S2",
+      "n": 14,
+      "k": 3,
+      "rows": [
+        [
+          697,
+          0
+        ],
+        [
+          12260,
+          0
+        ],
+        [
+          1803,
+          0
+        ],
+        [
+          2675,
+          0
+        ],
+        [
+          2250,
+          0
+        ],
+        [
+          8249,
+          0
+        ],
+        [
+          1096,
+          0
+        ],
+        [
+          4232,
+          0
+        ],
+        [
+          15241,
+          0
+        ],
+        [
+          6715,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "S3",
+      "n": 16,
+      "k": 4,
+      "rows": [
+        [
+          60690,
+          0
+        ],
+        [
+          36257,
+          0
+        ],
+        [
+          32898,
+          0
+        ],
+        [
+          5688,
+          0
+        ],
+        [
+          48014,
+          0
+        ],
+        [
+          25017,
+          0
+        ],
+        [
+          3937,
+          0
+        ],
+        [
+          64002,
+          0
+        ],
+        [
+          48319,
+          0
+        ],
+        [
+          54932,
+          0
+        ],
+        [
+          53790,
+          1
+        ]
+      ]
+    }
+  ],
+  "schedule": [
+    {
+      "task": "S1",
+      "arm": "A",
+      "seed": 22602
+    },
+    {
+      "task": "S1",
+      "arm": "E",
+      "seed": 22602
+    },
+    {
+      "task": "S1",
+      "arm": "D",
+      "seed": 22602
+    },
+    {
+      "task": "S1",
+      "arm": "B",
+      "seed": 22602
+    },
+    {
+      "task": "S1",
+      "arm": "C",
+      "seed": 22602
+    },
+    {
+      "task": "S2",
+      "arm": "B",
+      "seed": 22603
+    },
+    {
+      "task": "S2",
+      "arm": "E",
+      "seed": 22603
+    },
+    {
+      "task": "S2",
+      "arm": "C",
+      "seed": 22603
+    },
+    {
+      "task": "S2",
+      "arm": "D",
+      "seed": 22603
+    },
+    {
+      "task": "S2",
+      "arm": "A",
+      "seed": 22603
+    },
+    {
+      "task": "S3",
+      "arm": "B",
+      "seed": 22604
+    },
+    {
+      "task": "S3",
+      "arm": "D",
+      "seed": 22604
+    },
+    {
+      "task": "S3",
+      "arm": "E",
+      "seed": 22604
+    },
+    {
+      "task": "S3",
+      "arm": "A",
+      "seed": 22604
+    },
+    {
+      "task": "S3",
+      "arm": "C",
+      "seed": 22604
+    }
+  ],
+  "budget": 48,
+  "primary": "C vs B: sparse parity prefix pruning with same sampled DFS frontier. Secondary D vs C: soft lower bound bias; E vs D: best-first vs sampled DFS (not matched policies); B vs A: no-repeat frontier vs restart. S: model-free uniform logits with D algorithm. All share forced digit grammar.",
+  "settings": {
+    "n_ctx": 1024,
+    "n_batch": 256,
+    "soft_penalty": 1.5,
+    "depth_bonus_best_first": 1.5,
+    "temperature": 1,
+    "fixed_model_calls_per_run_max": 48
+  },
+  "generator_seed": 226031,
+  "stopping": "First verified leaf or decision budget. No changes after freeze. Smoke test only."
+}

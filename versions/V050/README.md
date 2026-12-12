@@ -1,0 +1,7 @@
+# V50 checkpoint
+
+Extract Shape_Qwen_V50_Windows.zip into its own folder. See START_HERE.md there. The short test requires only launchers 01, 02 and 03. The optional proof branch uses OPTIONAL_RUN_PROOFS and later 04. No Qwen outputs from V50 are included.
+
+For reproducibility on Linux with Python 3.12 run python replay.py from this extracted checkpoint. No third-party packages are needed for offline replay. It extracts both supplied code archives into a temporary folder, verifies design inputs, reruns the recovered V3 analysis with original records, the V50 audit and unit tests and the follow-up stress generator. It compares deterministic fields. Time measurements can vary. The V3 archive combines the original results checkpoint files and the three archived V3 raw local data files from the V8 continuation. Its internal hash list covers the original checkpoint files. Original manifest and trace checks are also performed by analyse.py. Do not mix those logs with V50.
+
+baseline.log lists task, exact minimum, maximum packing, checked digit alternatives, reference time in ns and the model-free weight, packing size and ns for each policy. stress.json holds the exploratory examples and exact results. DESIGN.md predates offline scoring. The short extraction of the 60 structured trials and the stress sweep were added after inspecting model-free saturation. The long route preserves the original schedule and settings.
