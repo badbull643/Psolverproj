@@ -1,0 +1,10 @@
+f1c537aa0958ad9d7262240b01ed39e65b32539c3d83b86c114c966323bb9c61  laws_v102.py
+Frozen 13 December 2026 before any run on the 19-law fresh set. Development used only exposed laws (dev set in laws_v102.DEV).
+Development fixes, in order (round 1 logs in ../dev/*round1*, round 2 in ../dev/, round 3 in ../dev3/):
+ a. inversion only along the monotone branch connected to the data; abstain when query inputs lie beyond it (return obligation).
+    Found on II_11_27: log|w| bridges jumped across a pole.
+ b. bridge rival names limited to the next 30 pool entries - WITHDRAWN in round 3: it stopped the scan before the right name when
+    the first name failed downstream (velocity addition regression); the rival re-solve has its own small budget anyway.
+ c. generated names start from the grammar's simple values (+-1, half negated) as well as a random point.
+ e. names containing the sign-preserving factor also get those starts (the sign jump blocked the optimiser from moving k from
+    +1 to -1; velocity addition regressed until this fix).

@@ -1,0 +1,19 @@
+fresh_v102_s2 PMLB:feynman_III_12_43                               OK recovered-candidate level 1.5 (separate/name) 0.159155*('mul', ('pow', 0))[1]+5.31539e-18 | q 40 0.1s
+fresh_v102_s2 PMLB:feynman_III_15_27                               OK recovered-candidate level 1 drop->L1('mul', ('pow', 0), ('pow', 1)) | q 158 3.1s
+fresh_v102_s2 PMLB:feynman_II_11_20                                OK recovered-candidate level 1.5 (separate/name) drop->0.333333*lib[PMLB:feynman_III_12_43][-1]+1.29813e-17 | q 84 0.0s
+fresh_v102_s2 PMLB:feynman_II_13_34                                OK recovered-candidate level 1.5 (separate/name) 1*('mul', ('onep', 0))[-1,-2,-0.5]+1.03188e-16 | q 42 2.0s
+fresh_v102_s2 PMLB:feynman_II_21_32                                OK recovered-candidate level 1.5 (separate/name) drop->0.0795775*('mul', ('onep', 0))[-1,-1,-1]+-1.52592e-17 | q 79 2.0s
+fresh_v102_s2 PMLB:feynman_II_27_18                                OK recovered-candidate level 1 1 | q 23 0.0s
+fresh_v102_s2 PMLB:feynman_II_35_21                                -- unknown: no name in pool   | q 90 53.1s
+fresh_v102_s2 PMLB:feynman_II_3_24                                 OK recovered-candidate level 1 drop->0.0795775 | q 44 0.0s
+fresh_v102_s2 PMLB:feynman_II_6_15a                                OK recovered-candidate level 2 (merge) MERGE(0*1^-1.0)->SEP_mul(0.38787*('mul', ('onep', 0))[1,2,0.5]+-4.50742e-17; 0.49855*lib[PMLB:feynman_III_12_4 | q 14556 112.5s
+fresh_v102_s2 PMLB:feynman_I_12_11                                 OK recovered-candidate level 2 (compare) CMP_sub@0(SEP_mul(-0.269117*lib[PMLB:feynman_III_12_43][1]+0.740316; -0.302236*('mul', ('sin', 0))[1,1]+-1.205 | q 9287 139.6s
+fresh_v102_s2 PMLB:feynman_I_15_10                                 OK recovered-candidate level 1.5 (separate/name) 1*lib[PMLB:feynman_II_13_34][1]+4.99522e-16 | q 45 0.0s
+fresh_v102_s2 PMLB:feynman_I_18_4                                  -- unknown: budget   | q 2162 151.5s
+fresh_v102_s2 PMLB:feynman_I_24_6                                  OK recovered-candidate level 1.5 (separate/name) drop->0.25*lib[PMLB:feynman_III_12_43][2]+0.25 | q 83 0.0s
+fresh_v102_s2 PMLB:feynman_I_27_6                                  -- unknown: budget   | q 15183 151.2s
+fresh_v102_s2 PMLB:feynman_I_34_8                                  OK recovered-candidate level 1 drop->1 | q 45 0.0s
+fresh_v102_s2 PMLB:feynman_I_50_26                                 -- unknown: budget   | q 48025 151.3s
+fresh_v102_s2 PMLB:feynman_test_1                                  -- unknown: separable, but level 1 and the slice names failed (vocabulary or budget   | q 382 29.2s
+fresh_v102_s2 PMLB:feynman_test_12                                 -- unknown: budget   | q 19280 150.6s
+fresh_v102_s2 PMLB:feynman_test_4                                  OK recovered-candidate level 2 (tout) drop->INV[lib[PMLB:feynman_III_12_43]](L1('add', ('pow', 0), ('onep', 1))) | q 2467 115.2s
