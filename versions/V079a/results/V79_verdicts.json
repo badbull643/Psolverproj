@@ -1,0 +1,175 @@
+{
+ "tolerance": 0.1,
+ "H1": {
+  "sidon2d": {
+   "gap": [
+    "translation x+1",
+    "scaling 2x",
+    "negation -x"
+   ],
+   "available": [
+    "compare.symmetry_gap",
+    "search.direct",
+    "group.orbits",
+    "count.size_witness",
+    "cancel.boundary",
+    "group.residues",
+    "quotient"
+   ],
+   "executable": [
+    "quotient",
+    "group.orbits",
+    "repair.local",
+    "restrict.stabilizer"
+   ]
+  },
+  "corner": {
+   "gap": [
+    "translation x+1",
+    "scaling 2x"
+   ],
+   "available": [
+    "compare.symmetry_gap",
+    "search.direct",
+    "group.orbits",
+    "count.size_witness",
+    "cancel.boundary",
+    "group.residues",
+    "quotient"
+   ],
+   "executable": [
+    "quotient",
+    "group.orbits",
+    "repair.local",
+    "restrict.stabilizer"
+   ]
+  },
+  "msidon": {
+   "gap": [
+    "scaling 2x"
+   ],
+   "available": [
+    "compare.symmetry_gap",
+    "search.direct",
+    "cancel.boundary",
+    "name.exponents",
+    "change.multiplicative"
+   ],
+   "executable": [
+    "change.multiplicative",
+    "repair.local"
+   ]
+  },
+  "code4": {
+   "gap": [],
+   "available": [
+    "compare.symmetry_gap",
+    "search.direct",
+    "group.orbits",
+    "count.size_witness"
+   ],
+   "executable": [
+    "group.orbits",
+    "repair.local",
+    "restrict.stabilizer"
+   ]
+  }
+ },
+ "H2": {
+  "sidon2d": "pass",
+  "corner": "pass",
+  "msidon": "pass",
+  "code4": "pass"
+ },
+ "H3": {
+  "quotient": "fail",
+  "change.multiplicative": "pass"
+ },
+ "H4": {
+  "quotient": {
+   "cls": "dead weight",
+   "hurts_on": [],
+   "detail": {
+    "sidon2d": [
+     0,
+     0,
+     -1
+    ],
+    "corner": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  "change.multiplicative": {
+   "cls": "family-specific",
+   "hurts_on": [
+    "msidon"
+   ],
+   "detail": {
+    "msidon": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  "group.orbits": {
+   "cls": "core",
+   "hurts_on": [
+    "sidon2d",
+    "corner",
+    "code4"
+   ],
+   "detail": {
+    "sidon2d": [
+     0,
+     0,
+     1
+    ],
+    "corner": [
+     0,
+     1,
+     -1
+    ],
+    "code4": [
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  "repair.local": {
+   "cls": "core",
+   "hurts_on": [
+    "sidon2d",
+    "corner",
+    "msidon",
+    "code4"
+   ],
+   "detail": {
+    "sidon2d": [
+     0,
+     0,
+     1
+    ],
+    "corner": [
+     0,
+     1,
+     0
+    ],
+    "msidon": [
+     0,
+     1,
+     1
+    ],
+    "code4": [
+     0,
+     1,
+     1
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,11 @@
+Claim	Status	Boundary
+The generalised quotient fires only when its conditions hold	Measured (H1)	Fired on grid Sidon and corner-free sets; quiet on multiplicative Sidon and the code control
+The multiplicative change of variables fires only when its conditions hold	Measured (H1)	Fired only on multiplicative Sidon sets
+The generalised quotient produces better sets than direct search	Refuted on blind problems	Never improved the incumbent at any size (stage trace)
+The multiplicative change of variables produces better sets than direct search	Refuted on blind problems	Never improved the incumbent; its frozen H3 pass is a time-split artifact (DEVIATIONS 2)
+The engine beats direct search at equal cost on all four chosen problems	Measured (H2)	Gains from orbit languages and repair; 60 s caps; simple baselines
+Orbit languages under a single reflection can carry a problem	Measured	Corner-free sets: 43 vs 37 at n=9 and 63 vs 54 at n=12, transpose-only symmetry
+Generic local repair helps where no symmetry exists	Measured	Multiplicative Sidon: 42 vs 36 at N=100, 28 vs 27 at N=60
+Engine values exceed the true optima	Not claimed	43, 63 and 42 exceed our own 240 s references only; true optima unknown here
+Ablation by disabling a move measures that move	Refuted (protocol flaw)	Disabling a move changes the time split; use fixed slots or stage attribution
+Construct-then-repair beats the specialist on Costas arrays	Exploratory lead	n=20: construction 19 vs specialist 18; n=18 reversed; repair added nothing; one run
