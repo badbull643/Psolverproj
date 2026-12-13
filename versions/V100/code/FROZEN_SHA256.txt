@@ -1,0 +1,12 @@
+35ecab1ae82c49d9139de6c9062e8cdff2a07ef3ad7e359a12373ebf659e2493  laws_v100.py
+Frozen 13 December 2026 before any run on the fresh set (seed 100). Smoke tests used ONLY development/exposed cases
+(V96 velocity addition, I_16_6, test_10, II_11_27 and the four lost-information controls). Pre-freeze development fixes, in order:
+ 1. the bridge just built is offered first as an input map psi (reification of the new object; found on velocity addition);
+ 2. psi candidates tried cheapest first across all kinds (log forms were queued behind larger templates);
+ 3. lift residual normalised per rectangle (a steep phi passed spuriously on test_10 under global normalisation);
+ 4. more bridge time when the Thomsen certificate passes (22 of 30 s instead of 14);
+ 5. degenerate constant maps rejected (an exponent snapped to 0 made phi constant on velocity addition);
+ 6. cheaper fits (4 starts, fewer evaluations) for phi and psi;
+ 7. inversion brackets expand in small geometric steps (an expansion jumped across the pole of log|1-1/y|);
+ 8. brentq relative tolerance 1e-15 (4e-16 is below scipy's floor; the error was silently swallowed);
+ 9. V100_BUDGET / V100_TAG environment settings for the exploratory long-budget run; joint training error recorded.
