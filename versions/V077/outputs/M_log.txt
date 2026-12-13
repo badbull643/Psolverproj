@@ -1,0 +1,27 @@
+   m=8: length 35 from Z_57, multiplier 7, Sidon set of size 8 (ceiling 8)
+symmetry witness: the interval problem has 2 affine symmetries (identity, reflection)
+invariance gap: constraint preserved by translations=True, scalings=True; domain breaks translations
+rule: quotient escalation Z -> Z_M (lifting lemma: valid mod M implies valid in Z)
+size witness in Z_M: k(k-1) <= M-1, so M >= 57
+{'m': 8, 'known_optimum': 34, 'found_length': 35, 'optimal': False, 'ruler': '[0, 4, 5, 17, 19, 25, 28, 35]', 'source': '{"M": 57, "u": 7, "k": 8, "ceiling": 8, "orbit_count": 21}', 'seconds_to_best': 0.0, 'languages': 6819, 'moduli_scanned': '57..424'}
+   m=9: length 45 from Z_73, multiplier 2, Sidon set of size 9 (ceiling 9)
+{'m': 9, 'known_optimum': 44, 'found_length': 45, 'optimal': False, 'ruler': '[0, 3, 9, 16, 20, 21, 35, 43, 45]', 'source': '{"M": 73, "u": 2, "k": 9, "ceiling": 9, "orbit_count": 9}', 'seconds_to_best': 0.0, 'languages': 6641, 'moduli_scanned': '73..423'}
+   m=10: length 55 from Z_91, multiplier 3, Sidon set of size 10 (ceiling 10)
+{'m': 10, 'known_optimum': 55, 'found_length': 55, 'optimal': True, 'ruler': '[0, 2, 14, 21, 29, 32, 45, 49, 54, 55]', 'source': '{"M": 91, "u": 3, "k": 10, "ceiling": 10, "orbit_count": 17}', 'seconds_to_best': 0.0, 'languages': 6473, 'moduli_scanned': '91..424'}
+   m=11: length 74 from Z_120, multiplier 11, Sidon set of size 11 (ceiling 11)
+   m=11: length 72 from Z_133, multiplier 11, Sidon set of size 12 (ceiling 12)
+{'m': 11, 'known_optimum': 72, 'found_length': 72, 'optimal': True, 'ruler': '[0, 3, 14, 16, 20, 41, 48, 53, 63, 71, 72]', 'source': '{"M": 133, "u": 11, "k": 12, "ceiling": 12, "orbit_count": 45}', 'seconds_to_best': 4.08, 'languages': 6382, 'moduli_scanned': '111..429'}
+   m=12: length 85 from Z_133, multiplier 11, Sidon set of size 12 (ceiling 12)
+{'m': 12, 'known_optimum': 85, 'found_length': 85, 'optimal': True, 'ruler': '[0, 2, 6, 24, 29, 40, 43, 55, 68, 75, 76, 85]', 'source': '{"M": 133, "u": 11, "k": 12, "ceiling": 12, "orbit_count": 45}', 'seconds_to_best': 0.0, 'languages': 6104, 'moduli_scanned': '133..430'}
+   m=13: length 111 from Z_168, multiplier 13, Sidon set of size 13 (ceiling 13)
+{'m': 13, 'known_optimum': 106, 'found_length': 111, 'optimal': False, 'ruler': '[0, 6, 18, 19, 23, 39, 49, 64, 71, 73, 100, 108, 111]', 'source': '{"M": 168, "u": 13, "k": 13, "ceiling": 13, "orbit_count": 84}', 'seconds_to_best': 2.59, 'languages': 5783, 'moduli_scanned': '157..432'}
+   m=14: length 127 from Z_183, multiplier 13, Sidon set of size 14 (ceiling 14)
+{'m': 14, 'known_optimum': 127, 'found_length': 127, 'optimal': True, 'ruler': '[0, 4, 6, 20, 35, 52, 59, 77, 78, 86, 89, 99, 122, 127]', 'source': '{"M": 183, "u": 13, "k": 14, "ceiling": 14, "orbit_count": 63}', 'seconds_to_best': 0.0, 'languages': 5517, 'moduli_scanned': '183..436'}
+   m=15: length 165 from Z_255, multiplier 2, Sidon set of size 16 (ceiling 16)
+   m=15: length 163 from Z_273, multiplier 2, Sidon set of size 17 (ceiling 17)
+   m=15: length 155 from Z_307, multiplier 17, Sidon set of size 18 (ceiling 18)
+{'m': 15, 'known_optimum': 151, 'found_length': 155, 'optimal': False, 'ruler': '[0, 4, 5, 15, 33, 57, 59, 78, 105, 117, 125, 139, 142, 148, 155]', 'source': '{"M": 307, "u": 17, "k": 18, "ceiling": 18, "orbit_count": 103}', 'seconds_to_best': 65.09, 'languages': 5254, 'moduli_scanned': '211..446'}
+   m=16: length 183 from Z_255, multiplier 2, Sidon set of size 16 (ceiling 16)
+   m=16: length 181 from Z_273, multiplier 2, Sidon set of size 17 (ceiling 17)
+   m=16: length 179 from Z_307, multiplier 17, Sidon set of size 18 (ceiling 18)
+{'m': 16, 'known_optimum': 177, 'found_length': 179, 'optimal': False, 'ruler': '[0, 6, 19, 40, 58, 67, 78, 83, 109, 132, 133, 162, 165, 169, 177, 179]', 'source': '{"M": 307, "u": 17, "k": 18, "ceiling": 18, "orbit_count": 103}', 'seconds_to_best': 48.34, 'languages': 5020, 'moduli_scanned': '241..456'}

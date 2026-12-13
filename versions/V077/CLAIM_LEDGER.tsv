@@ -1,0 +1,19 @@
+Claim	Status	Boundary
+The coset language for the C7-complement fourth power cannot exceed 14	Internal proof	Sizes are multiples of 7; the Lovasz ceiling is 19. Recomputed by replay.py
+The coset language for C9-complement powers is empty	Internal proof	Every order-9 cyclic subgroup contains 3g, never separated from 0. Recomputed by replay.py
+Orbit languages derived from the two witnesses find 17 and 16	Measured (rediscovery)	Known optima. Randomised search with fixed seed; the derivation rule was written by the author
+Richer symmetry groups improve the five-dimensional cases	Negative	35 (C7) and 32 (C9) not improved by 1-3 generator groups, stabilizer descent or local search within the stated caps
+Escalation must keep the incumbent	Measured	Orbit search alone found 32 where cosets had 35 (C7, d=5)
+One engine finds known optima across codes, odd-cycle powers and caps	Measured	Nine known optima from an empty start: A(8,3), A(9,3), A(10,3), A(10,4), A(11,4), C7 d4, C9 d4, caps n=4,5,6. Found, not proved optimal
+Bounds close most languages without search	Measured	77% of 1,974 (theta-prime engine) and 59% of 82,225 (k-wise engine; cap n=4 dominates). Workload-dependent
+All numerical language closures can be made exact	Internal proof (finite)	284 of 284 closures re-proved by integer Bareiss checks; 4 exported certificates re-checked by a stdlib checker. The orbit computation itself is not independently re-derived by the checker
+Symmetry languages stall when the best answer is symmetry-poor	Measured; interpretation	Open-case stabilizers have order 7 and 8; the code optima found have 16 to 320. Correlation on few cases
+A mismatch witness leads to the quotient move for Golomb rulers	Measured	Optimal for 10, 11, 12, 14 marks; within 1-5 for 8, 9, 13, 15, 16. Rule written with this problem in view
+The quotient move beats plain search on hard Golomb orders	Measured against a simple baseline	Plain DFS told the length found nothing for 15 and 16 marks in 240 s (or at 155 and 179). Specialist solvers are much stronger
+The invariance-gap routine picks the right rule on six problems	Measured	R2 for the three interval problems, R1 for the three group-domain problems. Empirical symmetry tests; routine written after the Golomb case
+Sum-free sets: a scaling-only gap gives the optimum via preimage cut-back	Measured	Optimum for N = 20, 40, 60, 100, 200 via Z_2 residue {1}. Trivial mathematics; decision chain not tuned to this problem
+The quotient move helps for sets without 3-term progressions	Negative	Optimal at N = 20, 30; 14 versus 15, 16, 19 at N = 40, 50, 60. Direct exact search computes r3(1..60) in 0.26 s
+A mismatch witness implies the move pays	Refuted	3-term progressions. A move must be compared with direct search at equal cost
+Generic local search matches structured languages	Negative	C local search stalls at 16 and 32 for C7 d4 and d5 (structured: 17 and 35); matches 32 for C9 d5
+Frozen V77 implication experiment	Not run	Design only (Helly-bounded certificates, controls, rounding rung). Remains the open protocol
+General mathematical invention	Open	All optima were known; tests were not blind; rules written after their motivating cases

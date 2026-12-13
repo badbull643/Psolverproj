@@ -1,0 +1,28 @@
+# Shape of a Problem · Active direction after V65
+
+12 December 2026 · V66 · Approved expansion of the programme
+
+**Can the necessary information and structural limitations of a problem guide the discovery of new mathematical representations and operations, and under what conditions do those discoveries justify their cost through increased capability, generality, efficiency or reuse?**
+
+The earlier [direction and open register](DIRECTION_AT_V65.md) and [strategy guide](RESEARCH_STRATEGY_GUIDE.md) remain in effect wherever compatible. The V65 two-loss rule was met. Keep the stopped exact-cover policy closed. V66 returns to Strand A.
+
+## Evidence to keep separate
+
+- **Generality.** Which different mathematical problems admit the same mechanism? Identify what was translated or assumed before the solver started.
+- **Discovery.** Which mathematical objects were actually constructed? Document the grammar, hints, oracle and verification rules. Distinguish a new formula from a new way of finding formulas.
+- **Transfer.** Report reuse of a procedure, reuse of a particular object in a new task and transport across domains separately. Apply the same correctness requirement to each.
+- **Capability.** Compare what answers can be certified under each restricted language and information budget. State the scope of impossibility.
+- **Efficiency.** Measure the full cost of obtaining and checking the object and using it again. Compare both with strong general procedures and with relevant specialists. Give competing methods the same opportunity to amortise their preparation. Report which method wins for which workload. Do not invent a historical discovery price for an existing algorithm.
+
+A correct, transferable construction can be valuable despite losing a particular speed comparison. Record the loss and the gain in separate columns. Keep probability subordinate to tested decisions, Qwen paused and the human pilot with the researcher. The V66–V68 window for mixed transfer remains open.
+
+---
+
+## V77 addendum · 13 December 2026
+
+Recorded at the request of Daniel's collaborator during V77. Earlier text above is unchanged and remains in effect.
+
+- **Generality before optimisation.** Stop tuning small cases. Prefer tests of whether one mechanism works across unrelated problem families, with the same code and settings.
+- **Working thesis (proposed):** understand a problem by comparing the symmetries of its parts. Witnesses are *obstructions* (what a language cannot reach) or *mismatches* (a symmetry the constraints have but the problem lacks). Each names the next move.
+- **Cost rule (reinforced by a V77 loss):** a witness shows a move exists, not that it pays. Compare every escalated move with direct search in the original space at equal cost, and keep the winner.
+- **Blind tests next.** Rules in V77 were written after their motivating cases. The next numbered experiment should freeze a protocol and use problems chosen by someone other than the engine's author.

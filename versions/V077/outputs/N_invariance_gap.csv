@@ -1,0 +1,7 @@
+problem,domain,constraints,problem_symmetries,constraint_only_symmetries,rule,move,cut_back
+"Golomb ruler / Sidon set, interval [0, 50]","[0, 50] in Z","sum [1, 1, -1, -1] . x = 0",reflection lo+hi-x,"translation x+1, scaling 2x, negation -x",R2,quotient Z -> Z_M (lifting lemma: integer solutions stay solutions mod M),"window of N <= M consecutive residues (coefficient sum 0, injectivity needed)"
+"No 3-term progression, interval [1, 50]","[1, 50] in Z","sum [1, 1, -2] . x = 0",reflection lo+hi-x,"translation x+1, scaling 2x, negation -x",R2,quotient Z -> Z_M (lifting lemma: integer solutions stay solutions mod M),"window of N <= M consecutive residues (coefficient sum 0, injectivity needed)"
+"Sum-free set, interval [1, 50]","[1, 50] in Z","sum [1, 1, -1] . x = 0",none,"scaling 2x, negation -x",R2,quotient Z -> Z_M (lifting lemma: integer solutions stay solutions mod M),preimage (every modular solution is nontrivial when M does not divide [1])
+"Cap set, AG(4,3)",Z_3^4,"sum [1, 1, 1] . x = 0 (mod 3)","translation +e1, negation -x, coordinate swap, scaling 2x",none,R1,no gap: use orbit languages of the problem's own symmetries,
+"Binary code n=8, d=3",Z_2^8,forbidden differences: Hamming distance < 3,"translation +e1, negation -x, coordinate swap",none,R1,no gap: use orbit languages of the problem's own symmetries,
+Odd-cycle power C7-complement^4,Z_7^4,forbidden differences: strong-product conflict in C7-complement,"translation +e1, negation -x, coordinate swap",none,R1,no gap: use orbit languages of the problem's own symmetries,

@@ -1,0 +1,25 @@
+=== A. Implication certificates on the four exposed V76 cases
+integer_fee_2_7_0: 8 ambiguous questions; 28 certified implications; data points needed {1: 24, 2: 4}
+integer_fee_2_7_2: 4 ambiguous questions; 6 certified implications; data points needed {1: 6}
+integer_fee_2_9_0: 8 ambiguous questions; 28 certified implications; data points needed {1: 26, 2: 2}
+integer_fee_2_9_2: 8 ambiguous questions; 28 certified implications; data points needed {1: 25, 2: 3}
+ALL: 90 implications; data points needed {1: 81, 2: 9}; maximum 2 (Kirchberger bound 2)
+
+=== B. Feasible answer patterns versus pairwise checks
+{'case': 'integer_fee_2_7_0', 'true_patterns': 9, 'pairwise_allows': 9, 'missed_by_pairwise': ''}
+{'case': 'integer_fee_2_7_2', 'true_patterns': 5, 'pairwise_allows': 5, 'missed_by_pairwise': ''}
+{'case': 'integer_fee_2_9_0', 'true_patterns': 9, 'pairwise_allows': 9, 'missed_by_pairwise': ''}
+{'case': 'integer_fee_2_9_2', 'true_patterns': 9, 'pairwise_allows': 9, 'missed_by_pairwise': ''}
+{'case': 'constructed: three collinear points', 'true_patterns': 6, 'pairwise_allows': 8, 'missed_by_pairwise': '010 101'}
+{'case': 'constructed: four points in convex position', 'true_patterns': 14, 'pairwise_allows': 16, 'missed_by_pairwise': '0101 1010'}
+
+=== C. Rounding rung: {0,1/2}-cuts from anonymous incidences
+{'case': 'bridge: centre + 3 triangles', 'items': 10, 'sets': 12, 'exact_cover_exists': False, 'mod2_consistent': True, 'lp_relaxation_feasible': True, 'rounding_verdict': 'refuted', 'rounds': 1, 'cuts_added': 6, 'cuts_matching_hidden_odd_components': 2, 'plain_search_nodes': 6, 'subsets_scanned': 372, 'lp_solves': 2, 'plain_ms': 0.1, 'rounding_ms': 3.5}
+{'case': 'hubs r=2, k=4 odd cliques (impossible)', 'items': 18, 'sets': 34, 'exact_cover_exists': False, 'mod2_consistent': True, 'lp_relaxation_feasible': True, 'rounding_verdict': 'refuted', 'rounds': 2, 'cuts_added': 28, 'cuts_matching_hidden_odd_components': 4, 'plain_search_nodes': 35, 'subsets_scanned': 18768, 'lp_solves': 3, 'plain_ms': 0.3, 'rounding_ms': 60.9}
+{'case': 'control: hubs r=2, k=2 odd cliques (possible)', 'items': 10, 'sets': 17, 'exact_cover_exists': True, 'mod2_consistent': True, 'lp_relaxation_feasible': True, 'rounding_verdict': 'undecided (no violated cut)', 'rounds': 0, 'cuts_added': 0, 'cuts_matching_hidden_odd_components': 0, 'plain_search_nodes': 6, 'subsets_scanned': 372, 'lp_solves': 1, 'plain_ms': 0.1, 'rounding_ms': 2.3}
+{'case': 'hubs r=3, k=5 odd cliques (impossible)', 'items': 24, 'sets': 51, 'exact_cover_exists': False, 'mod2_consistent': True, 'lp_relaxation_feasible': True, 'rounding_verdict': 'refuted', 'rounds': 2, 'cuts_added': 40, 'cuts_matching_hidden_odd_components': 4, 'plain_search_nodes': 788, 'subsets_scanned': 89056, 'lp_solves': 3, 'plain_ms': 4.0, 'rounding_ms': 289.5}
+{'case': 'control: hubs r=3, k=3 odd cliques (possible)', 'items': 16, 'sets': 32, 'exact_cover_exists': True, 'mod2_consistent': True, 'lp_relaxation_feasible': True, 'rounding_verdict': 'undecided (no violated cut)', 'rounds': 0, 'cuts_added': 0, 'cuts_matching_hidden_odd_components': 0, 'plain_search_nodes': 9, 'subsets_scanned': 4928, 'lp_solves': 1, 'plain_ms': 0.2, 'rounding_ms': 16.2}
+{'case': 'hubs r=4, k=6 odd cliques (impossible)', 'items': 28, 'sets': 63, 'exact_cover_exists': False, 'mod2_consistent': True, 'lp_relaxation_feasible': True, 'rounding_verdict': 'refuted', 'rounds': 3, 'cuts_added': 60, 'cuts_matching_hidden_odd_components': 6, 'plain_search_nodes': 3143, 'subsets_scanned': 304668, 'lp_solves': 4, 'plain_ms': 16.3, 'rounding_ms': 989.7}
+{'case': 'control: hubs r=4, k=4 odd cliques (possible)', 'items': 20, 'sets': 42, 'exact_cover_exists': True, 'mod2_consistent': True, 'lp_relaxation_feasible': True, 'rounding_verdict': 'undecided (no violated cut)', 'rounds': 0, 'cuts_added': 0, 'cuts_matching_hidden_odd_components': 0, 'plain_search_nodes': 14, 'subsets_scanned': 16644, 'lp_solves': 1, 'plain_ms': 0.2, 'rounding_ms': 58.5}
+
+Timings above vary by machine and are not in the CSV files.

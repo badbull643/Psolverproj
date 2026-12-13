@@ -1,0 +1,44 @@
+code:3 q=2 d=8: theta' ceiling 25.6000 -> 25; known 20; start 0
+   orbits, 1 generator: improved to 16  orbit sizes [2, 2, 2, 2, 4, 4]
+   orbits, 1 generator: improved to 20  orbit sizes [1, 1, 2, 8, 8]
+   {'problem': 'code:3 q=2 d=8', 'stage': 'stabilizer descent 1', 'stabilizer_order': 16, 'size': 20, 'languages': 15, 'closed:theta bound': 6, 'open:search budget': 6, 'closed:exhaustive search': 3, 'seconds': 60.0}
+{'problem': 'code:3 q=2 d=8', 'theta_prime': 25.6, 'ceiling': 25, 'known': 20, 'start': 0, 'final': 20, 'verified': True, 'final_stabilizer_order': 16}
+code:3 q=2 d=9: theta' ceiling 42.6667 -> 42; known 40; start 0
+   orbits, 1 generator: improved to 32  orbit sizes [2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4]
+   orbits, 1 generator: improved to 36  orbit sizes [1, 1, 2, 4, 4, 8, 8, 8]
+   orbits, 1 generator: improved to 40  orbit sizes [1, 1, 1, 1, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4]
+   {'problem': 'code:3 q=2 d=9', 'stage': 'stabilizer descent 1', 'stabilizer_order': 32, 'size': 40, 'languages': 85, 'closed:theta bound': 29, 'open:search budget': 18, 'closed:size witness': 38, 'seconds': 60.0}
+{'problem': 'code:3 q=2 d=9', 'theta_prime': 42.6667, 'ceiling': 42, 'known': 40, 'start': 0, 'final': 40, 'verified': True, 'final_stabilizer_order': 32}
+code:3 q=2 d=10: theta' ceiling 85.3333 -> 85; known 72; start 0
+   orbits, 1 generator: improved to 64  orbit sizes [1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4]
+   orbits, 1 generator: improved to 72  orbit sizes [1, 1, 2, 4, 4, 4, 8, 8, 8, 8, 8, 8, 8]
+   {'problem': 'code:3 q=2 d=10', 'stage': 'stabilizer descent 1', 'stabilizer_order': 16, 'size': 72, 'languages': 5, 'open:search budget': 5, 'seconds': 73.6}
+{'problem': 'code:3 q=2 d=10', 'theta_prime': 85.3333, 'ceiling': 85, 'known': 72, 'start': 0, 'final': 72, 'verified': True, 'final_stabilizer_order': 16}
+code:4 q=2 d=10: theta' ceiling 42.6667 -> 42; known 40; start 0
+   orbits, 1 generator: improved to 32  orbit sizes [2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4]
+   orbits, 1 generator: improved to 38  orbit sizes [1, 1, 4, 8, 8, 8, 8]
+   orbits, 1 generator: improved to 40  orbit sizes [10, 10, 10, 10]
+   {'problem': 'code:4 q=2 d=10', 'stage': 'stabilizer descent 1', 'stabilizer_order': 320, 'size': 40, 'languages': 4, 'closed:exhaustive search': 1, 'closed:size witness': 1, 'open:search budget': 1, 'closed:theta bound': 1, 'seconds': 187.5}
+{'problem': 'code:4 q=2 d=10', 'theta_prime': 42.6667, 'ceiling': 42, 'known': 40, 'start': 0, 'final': 40, 'verified': True, 'final_stabilizer_order': 320}
+code:4 q=2 d=11: theta' ceiling 85.3333 -> 85; known 72; start 0
+   orbits, 1 generator: improved to 56  orbit sizes [4, 4, 12, 12, 12, 12]
+   orbits, 1 generator: improved to 64  orbit sizes [16, 16, 16, 16]
+   orbits, 1 generator: improved to 68  orbit sizes [1, 1, 11, 11, 11, 11, 11, 11]
+   orbits, 1 generator: improved to 72  orbit sizes [1, 1, 2, 4, 4, 4, 8, 8, 8, 8, 8, 8, 8]
+   {'problem': 'code:4 q=2 d=11', 'stage': 'stabilizer descent 1', 'stabilizer_order': 16, 'size': 72, 'languages': 13, 'closed:theta bound': 4, 'open:search budget': 9, 'seconds': 135.8}
+{'problem': 'code:4 q=2 d=11', 'theta_prime': 85.3333, 'ceiling': 85, 'known': 72, 'start': 0, 'final': 72, 'verified': True, 'final_stabilizer_order': 16}
+oddcycle q=7 d=4: theta' ceiling 19.8180 -> 19; known 17; start 0
+   orbits, 1 generator: improved to 16  orbit sizes [1, 1, 2, 4, 4, 4]
+   orbits, 1 generator: improved to 17  orbit sizes [1, 8, 8]
+   {'problem': 'oddcycle q=7 d=4', 'stage': 'stabilizer descent 1', 'stabilizer_order': 8, 'size': 17, 'languages': 4, 'open:search budget': 2, 'closed:size witness': 2, 'seconds': 60.0}
+{'problem': 'oddcycle q=7 d=4', 'theta_prime': 19.818, 'ceiling': 19, 'known': 17, 'start': 0, 'final': 17, 'verified': True, 'final_stabilizer_order': 8}
+oddcycle q=9 d=4: theta' ceiling 18.1547 -> 18; known 16; start 0
+   orbits, 1 generator: improved to 16  orbit sizes [1, 1, 2, 4, 4, 4]
+   {'problem': 'oddcycle q=9 d=4', 'stage': 'stabilizer descent 1', 'stabilizer_order': 4, 'size': 16, 'languages': 3, 'open:search budget': 2, 'skipped:too many orbits': 1, 'seconds': 60.0}
+{'problem': 'oddcycle q=9 d=4', 'theta_prime': 18.1547, 'ceiling': 18, 'known': 16, 'start': 0, 'final': 16, 'verified': True, 'final_stabilizer_order': 4}
+oddcycle q=7 d=5: theta' ceiling 41.8144 -> 41; known None; start 35
+   {'problem': 'oddcycle q=7 d=5', 'stage': 'stabilizer descent 1', 'stabilizer_order': 7, 'size': 35, 'languages': 2, 'closed:size witness': 1, 'skipped:too many orbits': 1, 'seconds': 60.0}
+{'problem': 'oddcycle q=7 d=5', 'theta_prime': 41.8144, 'ceiling': 41, 'known': None, 'start': 35, 'final': 35, 'verified': True, 'final_stabilizer_order': 7}
+oddcycle q=9 d=5: theta' ceiling 37.4745 -> 37; known None; start 32
+   {'problem': 'oddcycle q=9 d=5', 'stage': 'stabilizer descent 1', 'stabilizer_order': 8, 'size': 32, 'languages': 4, 'skipped:too many orbits': 3, 'open:search budget': 1, 'seconds': 60.0}
+{'problem': 'oddcycle q=9 d=5', 'theta_prime': 37.4745, 'ceiling': 37, 'known': None, 'start': 32, 'final': 32, 'verified': True, 'final_stabilizer_order': 8}

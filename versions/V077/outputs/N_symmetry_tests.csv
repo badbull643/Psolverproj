@@ -1,0 +1,24 @@
+problem,map,constraint,domain
+"Golomb ruler / Sidon set, interval [0, 50]",translation x+1,True,False
+"Golomb ruler / Sidon set, interval [0, 50]",scaling 2x,True,False
+"Golomb ruler / Sidon set, interval [0, 50]",negation -x,True,False
+"Golomb ruler / Sidon set, interval [0, 50]",reflection lo+hi-x,True,True
+"No 3-term progression, interval [1, 50]",translation x+1,True,False
+"No 3-term progression, interval [1, 50]",scaling 2x,True,False
+"No 3-term progression, interval [1, 50]",negation -x,True,False
+"No 3-term progression, interval [1, 50]",reflection lo+hi-x,True,True
+"Sum-free set, interval [1, 50]",translation x+1,False,False
+"Sum-free set, interval [1, 50]",scaling 2x,True,False
+"Sum-free set, interval [1, 50]",negation -x,True,False
+"Sum-free set, interval [1, 50]",reflection lo+hi-x,False,True
+"Cap set, AG(4,3)",translation +e1,True,True
+"Cap set, AG(4,3)",negation -x,True,True
+"Cap set, AG(4,3)",coordinate swap,True,True
+"Cap set, AG(4,3)",scaling 2x,True,True
+"Binary code n=8, d=3",translation +e1,True,True
+"Binary code n=8, d=3",negation -x,True,True
+"Binary code n=8, d=3",coordinate swap,True,True
+Odd-cycle power C7-complement^4,translation +e1,True,True
+Odd-cycle power C7-complement^4,negation -x,True,True
+Odd-cycle power C7-complement^4,coordinate swap,True,True
+Odd-cycle power C7-complement^4,scaling 2x,False,True

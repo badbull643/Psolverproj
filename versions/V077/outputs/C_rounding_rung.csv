@@ -1,0 +1,8 @@
+case,items,sets,exact_cover_exists,mod2_consistent,lp_relaxation_feasible,rounding_verdict,rounds,cuts_added,cuts_matching_hidden_odd_components,plain_search_nodes,subsets_scanned,lp_solves
+bridge: centre + 3 triangles,10,12,False,True,True,refuted,1,6,2,6,372,2
+"hubs r=2, k=4 odd cliques (impossible)",18,34,False,True,True,refuted,2,28,4,35,18768,3
+"control: hubs r=2, k=2 odd cliques (possible)",10,17,True,True,True,undecided (no violated cut),0,0,0,6,372,1
+"hubs r=3, k=5 odd cliques (impossible)",24,51,False,True,True,refuted,2,40,4,788,89056,3
+"control: hubs r=3, k=3 odd cliques (possible)",16,32,True,True,True,undecided (no violated cut),0,0,0,9,4928,1
+"hubs r=4, k=6 odd cliques (impossible)",28,63,False,True,True,refuted,3,60,6,3143,304668,4
+"control: hubs r=4, k=4 odd cliques (possible)",20,42,True,True,True,undecided (no violated cut),0,0,0,14,16644,1
