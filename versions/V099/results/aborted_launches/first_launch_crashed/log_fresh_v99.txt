@@ -1,0 +1,26 @@
+fresh v99 PMLB:feynman_III_9_52                              -- error: maximum recursion depth exceeded 
+fresh v99 PMLB:feynman_II_11_27                              -- error: maximum recursion depth exceeded 
+fresh v99 PMLB:feynman_II_2_42                               -- error: maximum recursion depth exceeded 
+fresh v99 PMLB:feynman_II_34_29b                             -- error: maximum recursion depth exceeded 
+fresh v99 PMLB:feynman_II_38_3                               -- error: maximum recursion depth exceeded 
+fresh v99 PMLB:feynman_II_8_31                               -- error: maximum recursion depth exceeded 
+fresh v99 PMLB:feynman_I_12_1                                -- error: maximum recursion depth exceeded 
+fresh v99 PMLB:feynman_I_12_4                                -- error: maximum recursion depth exceeded 
+fresh v99 PMLB:feynman_I_15_3t                               -- error: maximum recursion depth exceeded 
+fresh v99 PMLB:feynman_I_15_3x                               -- error: maximum recursion depth exceeded 
+fresh v99 PMLB:feynman_I_18_14                               -- error: maximum recursion depth exceeded 
+Traceback (most recent call last):
+  File "/home/claude/v99/code/laws_v99.py", line 204, in <module>
+    run(arm, which, out, redundant)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/v99/code/laws_v99.py", line 175, in run
+    vt, yt = L.sample(law, rng, 200, "test")
+             ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/v96bsave/V96b/code/laws_v96.py", line 57, in sample
+    return v, law["f"](v)
+              ~~~~~~~~^^^
+  File "/home/claude/v96bsave/V96b/code/laws_v96b.py", line 42, in <lambda>
+    f = lambda v: eval(spec["rhs"], {"__builtins__": {}}, dict(NS, **{k: v[k] for k, _ in spec["feats"]}))
+                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 1, in <module>
+KeyError: '__import__'

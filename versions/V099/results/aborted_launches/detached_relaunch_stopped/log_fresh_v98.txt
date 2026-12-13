@@ -1,0 +1,48 @@
+/home/claude/v96bsave/V96b/code/laws_v96.py:77: RuntimeWarning: overflow encountered in exp
+  "exp": (2, lambda u, q: np.exp(q[0] * np.abs(u) ** q[1])),
+/home/claude/v96bsave/V96b/code/laws_v96.py:75: RuntimeWarning: overflow encountered in power
+  "pow": (1, lambda u, q: np.abs(u) ** q[0]),
+/usr/local/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: invalid value encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/trf.py:527: RuntimeWarning: overflow encountered in dot
+  cost_new = 0.5 * np.dot(f_new, f_new)
+/usr/local/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: overflow encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:115: RuntimeWarning: overflow encountered in power
+  phi_prime = -np.sum(suf ** 2 / denom**3) / p_norm
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:154: RuntimeWarning: divide by zero encountered in scalar divide
+  ratio = phi / phi_prime
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:166: RuntimeWarning: divide by zero encountered in scalar divide
+  p *= Delta / norm(p)
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:166: RuntimeWarning: invalid value encountered in multiply
+  p *= Delta / norm(p)
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/least_squares.py:965: RuntimeWarning: overflow encountered in dot
+  initial_cost = 0.5 * np.dot(f0, f0)
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/trf.py:433: RuntimeWarning: overflow encountered in dot
+  cost = 0.5 * np.dot(f, f)
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:595: RuntimeWarning: overflow encountered in dot
+  return J.T.dot(f)
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:118: RuntimeWarning: overflow encountered in multiply
+  suf = s * uf
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:141: RuntimeWarning: invalid value encountered in scalar multiply
+  alpha = max(0.001 * alpha_upper, (alpha_lower * alpha_upper)**0.5)
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:112: RuntimeWarning: overflow encountered in square
+  denom = s**2 + alpha
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:113: RuntimeWarning: invalid value encountered in divide
+  p_norm = norm(suf / denom)
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:115: RuntimeWarning: overflow encountered in square
+  phi_prime = -np.sum(suf ** 2 / denom**3) / p_norm
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:115: RuntimeWarning: invalid value encountered in divide
+  phi_prime = -np.sum(suf ** 2 / denom**3) / p_norm
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:161: RuntimeWarning: overflow encountered in square
+  p = -V.dot(suf / (s**2 + alpha))
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_numdiff.py:710: RuntimeWarning: invalid value encountered in subtract
+  df = [f_eval - f0 for f_eval in f_evals]
+/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py:2767: RuntimeWarning: overflow encountered in dot
+  sqnorm = x.dot(x)
+fresh v98 PMLB:feynman_III_9_52                              -- uncertified: out of time {'fits': 87, 'generated': None, 'generated_dropped': None, 'comp_fits': None}
+fresh v98 PMLB:feynman_II_11_27                              -- certified: missing operation {'fits': 0, 'generated': None, 'generated_dropped': None, 'comp_fits': None}
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:136: RuntimeWarning: divide by zero encountered in scalar divide
+  alpha_lower = -phi / phi_prime
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:115: RuntimeWarning: invalid value encountered in scalar divide
+  phi_prime = -np.sum(suf ** 2 / denom**3) / p_norm

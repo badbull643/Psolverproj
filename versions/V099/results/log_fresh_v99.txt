@@ -1,0 +1,54 @@
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/trf.py:527: RuntimeWarning: overflow encountered in dot
+  cost_new = 0.5 * np.dot(f_new, f_new)
+fresh v99 PMLB:feynman_III_9_52                              -- uncertified: out of time (composition) {'fits': 0, 'generated': 325, 'generated_dropped': 75, 'comp_fits': 35}
+/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py:2767: RuntimeWarning: overflow encountered in dot
+  sqnorm = x.dot(x)
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:141: RuntimeWarning: invalid value encountered in scalar multiply
+  alpha = max(0.001 * alpha_upper, (alpha_lower * alpha_upper)**0.5)
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:115: RuntimeWarning: overflow encountered in square
+  phi_prime = -np.sum(suf ** 2 / denom**3) / p_norm
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:115: RuntimeWarning: invalid value encountered in divide
+  phi_prime = -np.sum(suf ** 2 / denom**3) / p_norm
+fresh v99 PMLB:feynman_II_11_27                              -- wrong law (fits training, fails extrapolation) {'fits': 0, 'generated': 325, 'generated_dropped': 75, 'comp_fits': 6}
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:115: RuntimeWarning: overflow encountered in power
+  phi_prime = -np.sum(suf ** 2 / denom**3) / p_norm
+/home/claude/v96bsave/V96b/code/laws_v96.py:77: RuntimeWarning: overflow encountered in exp
+  "exp": (2, lambda u, q: np.exp(q[0] * np.abs(u) ** q[1])),
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:136: RuntimeWarning: divide by zero encountered in scalar divide
+  alpha_lower = -phi / phi_prime
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:115: RuntimeWarning: invalid value encountered in scalar divide
+  phi_prime = -np.sum(suf ** 2 / denom**3) / p_norm
+fresh v99 PMLB:feynman_II_2_42                               -- uncertified: out of time {'fits': 46, 'generated': 0, 'generated_dropped': 0, 'comp_fits': 0}
+fresh v99 PMLB:feynman_II_34_29b                             OK recovered-candidate {'fits': 11, 'generated': 0, 'generated_dropped': 0, 'comp_fits': 0}
+fresh v99 PMLB:feynman_II_38_3                               OK recovered-candidate {'fits': 11, 'generated': 0, 'generated_dropped': 0, 'comp_fits': 0}
+fresh v99 PMLB:feynman_II_8_31                               OK recovered-candidate {'fits': 1, 'generated': 0, 'generated_dropped': 0, 'comp_fits': 0}
+fresh v99 PMLB:feynman_I_12_1                                OK recovered-candidate {'fits': 2, 'generated': 0, 'generated_dropped': 0, 'comp_fits': 0}
+fresh v99 PMLB:feynman_I_12_4                                OK recovered-candidate {'fits': 1, 'generated': 0, 'generated_dropped': 0, 'comp_fits': 0}
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/least_squares.py:965: RuntimeWarning: overflow encountered in dot
+  initial_cost = 0.5 * np.dot(f0, f0)
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/trf.py:433: RuntimeWarning: overflow encountered in dot
+  cost = 0.5 * np.dot(f, f)
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:595: RuntimeWarning: overflow encountered in dot
+  return J.T.dot(f)
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:118: RuntimeWarning: overflow encountered in multiply
+  suf = s * uf
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:112: RuntimeWarning: overflow encountered in square
+  denom = s**2 + alpha
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:113: RuntimeWarning: invalid value encountered in divide
+  p_norm = norm(suf / denom)
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:161: RuntimeWarning: overflow encountered in square
+  p = -V.dot(suf / (s**2 + alpha))
+fresh v99 PMLB:feynman_I_15_3t                               -- uncertified: out of time (composition) {'fits': 0, 'generated': 325, 'generated_dropped': 75, 'comp_fits': 22}
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:154: RuntimeWarning: divide by zero encountered in scalar divide
+  ratio = phi / phi_prime
+fresh v99 PMLB:feynman_I_15_3x                               -- uncertified: out of time {'fits': 46, 'generated': 0, 'generated_dropped': 0, 'comp_fits': 0}
+fresh v99 PMLB:feynman_I_18_14                               OK recovered-candidate {'fits': 6, 'generated': 0, 'generated_dropped': 0, 'comp_fits': 0}
+fresh v99 PMLB:feynman_I_26_2                                OK recovered-candidate {'fits': 0, 'generated': 325, 'generated_dropped': 75, 'comp_fits': 33}
+fresh v99 PMLB:feynman_I_29_4                                OK recovered-candidate {'fits': 1, 'generated': 0, 'generated_dropped': 0, 'comp_fits': 0}
+fresh v99 PMLB:feynman_I_40_1                                OK recovered-candidate {'fits': 17, 'generated': 0, 'generated_dropped': 0, 'comp_fits': 0}
+fresh v99 PMLB:feynman_I_48_2                                -- uncertified: out of time {'fits': 23, 'generated': 0, 'generated_dropped': 0, 'comp_fits': 0}
+fresh v99 PMLB:feynman_I_6_2a                                OK recovered-candidate {'fits': 3, 'generated': 0, 'generated_dropped': 0, 'comp_fits': 0}
+fresh v99 PMLB:feynman_I_8_14                                -- uncertified: out of time (composition) {'fits': 0, 'generated': 650, 'generated_dropped': 150, 'comp_fits': 36}
+fresh v99 PMLB:feynman_test_15                               -- uncertified: out of time (composition) {'fits': 0, 'generated': 325, 'generated_dropped': 75, 'comp_fits': 49}
+fresh v99 PMLB:feynman_test_19                               -- uncertified: out of time (composition) {'fits': 0, 'generated': 650, 'generated_dropped': 150, 'comp_fits': 24}
+fresh v99 PMLB:feynman_test_5                                OK recovered-candidate {'fits': 12, 'generated': 0, 'generated_dropped': 0, 'comp_fits': 0}

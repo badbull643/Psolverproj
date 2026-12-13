@@ -1,0 +1,20 @@
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/trf.py:527: RuntimeWarning: overflow encountered in dot
+  cost_new = 0.5 * np.dot(f_new, f_new)
+fresh v99 PMLB:feynman_III_9_52                              -- uncertified: out of time (composition) {'fits': 0, 'generated': 325, 'generated_dropped': 75, 'comp_fits': 42}
+/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py:2767: RuntimeWarning: overflow encountered in dot
+  sqnorm = x.dot(x)
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:141: RuntimeWarning: invalid value encountered in scalar multiply
+  alpha = max(0.001 * alpha_upper, (alpha_lower * alpha_upper)**0.5)
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:115: RuntimeWarning: overflow encountered in square
+  phi_prime = -np.sum(suf ** 2 / denom**3) / p_norm
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:115: RuntimeWarning: invalid value encountered in divide
+  phi_prime = -np.sum(suf ** 2 / denom**3) / p_norm
+fresh v99 PMLB:feynman_II_11_27                              -- wrong law (fits training, fails extrapolation) {'fits': 0, 'generated': 325, 'generated_dropped': 75, 'comp_fits': 6}
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:115: RuntimeWarning: overflow encountered in power
+  phi_prime = -np.sum(suf ** 2 / denom**3) / p_norm
+/home/claude/v96bsave/V96b/code/laws_v96.py:77: RuntimeWarning: overflow encountered in exp
+  "exp": (2, lambda u, q: np.exp(q[0] * np.abs(u) ** q[1])),
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:136: RuntimeWarning: divide by zero encountered in scalar divide
+  alpha_lower = -phi / phi_prime
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/common.py:115: RuntimeWarning: invalid value encountered in scalar divide
+  phi_prime = -np.sum(suf ** 2 / denom**3) / p_norm

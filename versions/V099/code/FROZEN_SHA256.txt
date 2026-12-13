@@ -1,0 +1,5 @@
+eb8152943eb97e069fd50ccfabaa15ebfb1da3856c15963490afede1b7e67380  laws_v99.py
+Pre-run fix 1: duplicate commuted inner templates removed after a synthetic smoke test (no law data used).
+Crash fixes after the first launch (that launch's logs kept in results_failed_launch/; none of its rows are used):
+  (a) certificates_v99 called itself through the patched name -> now calls the saved V98 function;
+  (b) sampling feynman_I_26_2 outside arcsin's domain raised inside eval -> sampling under np.errstate(ignore).
