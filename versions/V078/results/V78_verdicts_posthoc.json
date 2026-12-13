@@ -1,0 +1,125 @@
+{
+ "tolerance_seconds": 0.1,
+ "H2": {
+  "costas": {
+   "engine_vs_direct": [
+    0,
+    1,
+    1
+   ],
+   "engine_vs_specialist": [
+    0,
+    -1,
+    -1
+   ],
+   "H2": "pass"
+  },
+  "no3": {
+   "engine_vs_direct": [
+    1,
+    1,
+    1
+   ],
+   "engine_vs_specialist": [
+    -1,
+    1,
+    1
+   ],
+   "H2": "pass"
+  },
+  "gp": {
+   "engine_vs_direct": [
+    0,
+    0,
+    0
+   ],
+   "engine_vs_specialist": [
+    null,
+    null,
+    null
+   ],
+   "H2": "no difference"
+  },
+  "cover": {
+   "engine_vs_direct": [
+    0,
+    0,
+    0
+   ],
+   "engine_vs_specialist": [
+    null,
+    null,
+    null
+   ],
+   "H2": "no difference"
+  }
+ },
+ "H4": {
+  "group.orbits": {
+   "cls": "core",
+   "hurts_on": [
+    "costas",
+    "no3"
+   ],
+   "detail": {
+    "costas": [
+     0,
+     1,
+     1
+    ],
+    "no3": [
+     1,
+     1,
+     1
+    ],
+    "cover": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "restrict.stabilizer": {
+   "cls": "dead weight",
+   "hurts_on": [],
+   "detail": {
+    "costas": [
+     0,
+     0,
+     0
+    ],
+    "no3": [
+     0,
+     0,
+     0
+    ],
+    "cover": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "count.size_witness": {
+   "cls": "dead weight",
+   "hurts_on": [],
+   "detail": {
+    "costas": [
+     0,
+     0,
+     0
+    ],
+    "no3": [
+     0,
+     0,
+     0
+    ],
+    "cover": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ }
+}

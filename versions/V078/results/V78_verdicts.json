@@ -1,0 +1,81 @@
+{
+ "H2": {
+  "costas": "pass",
+  "no3": "pass",
+  "gp": "pass",
+  "cover": "fail"
+ },
+ "H4": {
+  "group.orbits": {
+   "cls": "core",
+   "hurts_on": [
+    "costas",
+    "no3"
+   ],
+   "detail": {
+    "costas": [
+     "same",
+     "hurts",
+     "hurts"
+    ],
+    "no3": [
+     "hurts",
+     "hurts",
+     "hurts"
+    ],
+    "cover": [
+     "helps",
+     "same",
+     "same"
+    ]
+   }
+  },
+  "restrict.stabilizer": {
+   "cls": "family-specific",
+   "hurts_on": [
+    "no3"
+   ],
+   "detail": {
+    "costas": [
+     "same",
+     "helps",
+     "same"
+    ],
+    "no3": [
+     "same",
+     "hurts",
+     "same"
+    ],
+    "cover": [
+     "helps",
+     "same",
+     "same"
+    ]
+   }
+  },
+  "count.size_witness": {
+   "cls": "core",
+   "hurts_on": [
+    "no3",
+    "cover"
+   ],
+   "detail": {
+    "costas": [
+     "helps",
+     "helps",
+     "same"
+    ],
+    "no3": [
+     "same",
+     "hurts",
+     "same"
+    ],
+    "cover": [
+     "helps",
+     "same",
+     "hurts"
+    ]
+   }
+  }
+ }
+}

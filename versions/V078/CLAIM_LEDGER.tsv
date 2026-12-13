@@ -1,0 +1,14 @@
+Claim	Status	Boundary
+The invariance-gap routine and registry make the pre-registered decisions on four user-chosen problems	Measured (H1 pass)	Predictions by the author, not Daniel; empirical symmetry tests
+Orbit languages beat generic direct search on Costas arrays and no-three-in-line	Measured (H2)	Costas 14 and 18, no-three-in-line 8, 12 and 16 at 60 s; simple Python baselines
+Orbit languages beat the row-wise specialist on no-three-in-line	Measured	24 vs 22 at n=12 and 30 vs 26 at n=16; the specialist is standard, not state of the art
+Orbit languages beat the specialist on Costas arrays	Refuted	The specialist reached 14 and 18; the engine reached 14 and 17
+The engine helps on covering codes K(n,1)	Not shown	Direct search reached 12, 16 and 32 within milliseconds
+The engine helps on sets without geometric progressions	Not applicable	No escalated move executable; identical to direct search by construction
+group.orbits is a core move	Measured (H4, post hoc reading)	Removing it lowers the value on 2 of 4 problems; the frozen rule agrees
+restrict.stabilizer and count.size_witness are core	Not supported here	No effect beyond 0.1 s on any problem; the frozen rule's contrary verdicts rest on 2 ms differences
+The quotient's conditions prevent unsafe use	Measured	Blocked on all four problems for the stated reasons
+The registry has moves for every gap it detects	Refuted	Grid-boundary and multiplicative gaps found with no registered move
+reify.certificate's requirement is accurate	Refuted	Proposed on oracle-defined problems where it cannot run
+The frozen H2 and H4 rules are well posed	Refuted (protocol flaw)	No timing tolerance; both readings published
+General mathematical invention	Open	No new values; the unproved 89 for N=120 is a 300 s best, not a claim

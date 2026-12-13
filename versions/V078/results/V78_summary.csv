@@ -1,0 +1,13 @@
+problem,size,reference,direct,direct_t_ref,engine,engine_t_ref,specialist,specialist_t_ref,verdict,executed,proposed_not_executable
+costas,10,10,10,0.02,10,0.034,10,0.0,direct better,group.orbits restrict.stabilizer count.size_witness,reify.certificate
+costas,14,14,13,,14,30.613,14,0.453,engine better,group.orbits restrict.stabilizer count.size_witness,reify.certificate
+costas,18,18,16,,17,,18,15.862,engine better,group.orbits restrict.stabilizer count.size_witness,reify.certificate
+no3,8,16,15,,16,30.006,16,0.752,engine better,group.orbits restrict.stabilizer count.size_witness,reify.certificate
+no3,12,24,21,,24,30.12,22,,engine better,group.orbits restrict.stabilizer count.size_witness,reify.certificate
+no3,16,32,26,,30,,26,,engine better,group.orbits restrict.stabilizer count.size_witness,reify.certificate
+gp,30,23,23,0.001,23,0.002,,,direct better,,cancel.boundary
+gp,60,46,46,0.017,46,0.017,,,no difference,,cancel.boundary
+gp,120,89,89,0.032,89,0.031,,,engine better,,cancel.boundary
+cover,6,12,12,0.017,12,0.023,,,direct better,group.orbits restrict.stabilizer count.size_witness,reify.certificate
+cover,7,16,16,0.0,16,0.005,,,direct better,group.orbits restrict.stabilizer count.size_witness,reify.certificate
+cover,8,32,32,0.001,32,0.006,,,direct better,group.orbits restrict.stabilizer count.size_witness,reify.certificate
