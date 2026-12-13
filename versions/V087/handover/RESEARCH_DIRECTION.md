@@ -1,0 +1,137 @@
+# Shape of a Problem · Active direction after V65
+
+12 December 2026 · V66 · Approved expansion of the programme
+
+**Can the necessary information and structural limitations of a problem guide the discovery of new mathematical representations and operations, and under what conditions do those discoveries justify their cost through increased capability, generality, efficiency or reuse?**
+
+The earlier [direction and open register](DIRECTION_AT_V65.md) and [strategy guide](RESEARCH_STRATEGY_GUIDE.md) remain in effect wherever compatible. The V65 two-loss rule was met. Keep the stopped exact-cover policy closed. V66 returns to Strand A.
+
+## Evidence to keep separate
+
+- **Generality.** Which different mathematical problems admit the same mechanism? Identify what was translated or assumed before the solver started.
+- **Discovery.** Which mathematical objects were actually constructed? Document the grammar, hints, oracle and verification rules. Distinguish a new formula from a new way of finding formulas.
+- **Transfer.** Report reuse of a procedure, reuse of a particular object in a new task and transport across domains separately. Apply the same correctness requirement to each.
+- **Capability.** Compare what answers can be certified under each restricted language and information budget. State the scope of impossibility.
+- **Efficiency.** Measure the full cost of obtaining and checking the object and using it again. Compare both with strong general procedures and with relevant specialists. Give competing methods the same opportunity to amortise their preparation. Report which method wins for which workload. Do not invent a historical discovery price for an existing algorithm.
+
+A correct, transferable construction can be valuable despite losing a particular speed comparison. Record the loss and the gain in separate columns. Keep probability subordinate to tested decisions, Qwen paused and the human pilot with the researcher. The V66–V68 window for mixed transfer remains open.
+
+---
+
+## V77 addendum · 13 December 2026
+
+Recorded at the request of Daniel's collaborator during V77. Earlier text above is unchanged and remains in effect.
+
+- **Generality before optimisation.** Stop tuning small cases. Prefer tests of whether one mechanism works across unrelated problem families, with the same code and settings.
+- **Working thesis (proposed):** understand a problem by comparing the symmetries of its parts. Witnesses are *obstructions* (what a language cannot reach) or *mismatches* (a symmetry the constraints have but the problem lacks). Each names the next move.
+- **Cost rule (reinforced by a V77 loss):** a witness shows a move exists, not that it pays. Compare every escalated move with direct search in the original space at equal cost, and keep the winner.
+- **Blind tests next.** Rules in V77 were written after their motivating cases. The next numbered experiment should freeze a protocol and use problems chosen by someone other than the engine's author.
+
+---
+
+## V78 addendum · 13 December 2026
+
+Earlier text is unchanged.
+
+- **Operations carry conditions and costs.** Moves live in a registry with requirements tested on computed features, a core/derived marking and an ablation switch. Proposed but non-executable moves are recorded, not silently skipped.
+- **Protocols must fix tolerances in advance.** V78's frozen rules lacked a timing tolerance. Future comparisons treat differences below a stated threshold as ties.
+- **Missing moves are findings.** When the gap routine detects a symmetry with no registered move, record it, and add the move only under a new frozen protocol.
+
+---
+
+## V79a addendum · 13 December 2026
+
+Earlier text is unchanged.
+
+- **The stop rule is in force.** Both moves added for V78's gaps (the grid quotient and the multiplicative change of variables) fired correctly but never produced a better answer on blind problems. Add no further move before a new frozen protocol.
+- **Ablation design.** Disabling a move changes the time split. Measure moves with fixed time slots or stage-by-stage attribution.
+- **What transfers:** orbit languages (even under one reflection) and generic local repair. Study why before extending the registry.
+
+---
+
+## V80 addendum · 13 December 2026
+
+Earlier text is unchanged.
+
+- **Where moves pay (blind evidence, V78–V80):**
+  - orbit languages: 6 of 7 symmetric problems;
+  - the quotient: interval problems with integer linear rules (not grids);
+  - repair: only when nothing structured ran first.
+- **Ablation design:** fixed slots plus a separate seed per move. Credit gains by stage.
+- **The stop rule remains:** no new moves before a new frozen protocol.
+
+---
+
+## V81 addendum · 13 December 2026
+
+Earlier text is unchanged.
+
+- **Why orbit languages work (exploratory evidence):** symmetric optima are common but not universal at these sizes, and a language search is a much smaller search. When a language search completes below the target, it proves the move cannot help. This is a stated condition plus a check, replacing the empirical rule.
+- **Engines give each move its own random seed** (V81 engine), which removes the V80 ablation confound.
+
+---
+
+## V79b addendum · 13 December 2026
+
+Earlier text is unchanged.
+
+- **Implications between questions are discoverable and certifiable on blind families** (lines, boxes, convex regions). Certificates stay within the classical Helly-type bounds, and the null control certifies nothing.
+- **Pairwise chains are not the general structure.** Search for constraints up to the family's bound.
+- **Open:** which question to ask next (the V76 selection question).
+
+---
+
+## V82 addendum · 13 December 2026
+
+Earlier text is unchanged.
+
+- **Selection:** ask the question that splits the remaining possibilities most evenly. It matched the exact optimum on every instance. The most-connected question is worse than random.
+- **The two halves join** through containment between construction languages: completed searches certify whole families of languages useless (exploratory).
+
+---
+
+## V83 addendum · 13 December 2026
+
+Earlier text is unchanged.
+
+- **One engine runs both halves.** Certificates between construction languages skip searches, and the engine was never worse and better on rectangles (exploratory).
+- **No result so far is new mathematics.** A literature check found our multiplicative Sidon values below the known optimum (OEIS A338006). The first realistic contribution is to tabulate exact small values where no table appears to exist (for example corner-free sets with d > 0), after a proper literature search.
+
+---
+
+## V84 addendum · 13 December 2026
+
+Earlier text is unchanged.
+
+- **First candidate contribution:** exact maximum corner-free sets in the n × n grid, for both definitions (d > 0 up to n = 11, d ≠ 0 up to n = 10), with every set saved and checkable. No published table was found, but OEIS still has to be checked directly.
+- **Exact methods beat the engine at n = 9** (45 against 43). For tabulating small values, use exact solvers. Keep the engine for sizes beyond their reach.
+
+---
+
+## V85 addendum · 13 December 2026
+
+Earlier text is unchanged.
+
+- **Daniel's audit found no prior table** of exact corner-free values in either definition (OEIS, arXiv, MathOverflow). Publication priority is not established.
+- **A second, independent exact method (CP-SAT with inductive sub-square cuts) confirms d > 0 up to n = 9.** The larger terms still rest on one solver. A certified proof (SAT with LRAT) is the way to close them.
+
+---
+
+## V86 addendum · 13 December 2026
+
+Earlier text is unchanged.
+
+- **Generality, step 2: one problem format** (elements plus forbidden configurations), with automatic symmetry finding. Where the symmetry group is small, it reproduces the hand-built setups (5 of 5 after one exploratory fix; 3 of 7 as frozen).
+- **Two general gaps remain:**
+  - choosing useful subgroups inside very large symmetry groups;
+  - recovering arithmetic structure that the format hides (the quotient move).
+- **Noted for later:** try the approach on problems outside combinatorics.
+
+---
+
+## V87 addendum · 13 December 2026
+
+Earlier text is unchanged.
+
+- **On a frozen mixed benchmark (nine problems, three groups), the engine never beat CP-SAT:** 6 losses and 3 ties. Symmetry helped only on 2 of the 4 symmetric problems and on none of the others. Its earlier prominence came from our choice of grid problems.
+- **Direction change:** the engine's structural operations should be tested as additions to standard solvers (as the sub-square cuts in V85 were), not as a replacement for them.
