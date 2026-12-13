@@ -1,0 +1,8 @@
+a832ac545067fe3901190fca524ddb2ce0166c722f83d200511f5de3b5718684  laws_v103.py
+Frozen 13 December 2026 before any run on the new 12-law set (newlaws.py, fixed earlier; hash in NEWLAWS_SHA256.txt).
+Development on four exposed laws only (I_16_6, test_10, II_35_21, test_1). Fixes during development:
+ 1. objects named in a law are offered first when naming that law's own pieces (test_10: a piece is the bridge itself);
+ 2. the sparsest ODE relation is found by searching supports of 2-4 monomials (greedy removal went down a wrong path on tanh);
+ 3. when the certified profile is fully separable, Separate with naming runs before level-1 template fitting (level 1 spent
+    76 of 77 s on test_10's child and starved naming).
+Both arms on the new set use the same 75 s wall cap per law.

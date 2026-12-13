@@ -1,0 +1,750 @@
+{
+"NEW:Michaelis-Menten": {
+"names": [
+"S",
+"Km",
+"Vmax"
+],
+"scale": [
+0.0,
+0.0,
+1.0
+],
+"groups": [
+[
+-1,
+1,
+0
+]
+],
+"ranges": {
+"S": [
+3,
+6
+],
+"Km": [
+3,
+6
+],
+"Vmax": [
+3,
+5
+]
+},
+"consts": {},
+"rhs": null,
+"true_key": "Michaelis-Menten"
+},
+"NEW:Hill equation (n=2.5)": {
+"names": [
+"S",
+"K"
+],
+"scale": [
+0.0,
+0.0
+],
+"groups": [
+[
+-1,
+1
+]
+],
+"ranges": {
+"S": [
+2,
+4
+],
+"K": [
+2,
+4
+]
+},
+"consts": {},
+"rhs": null,
+"true_key": "Hill equation (n=2.5)"
+},
+"NEW:Langevin paramagnet": {
+"names": [
+"n",
+"mu",
+"B",
+"Tk",
+"k"
+],
+"scale": [
+1.0,
+1.0,
+0.0,
+0.0,
+0.0
+],
+"groups": [
+[
+0,
+-1,
+-1,
+1,
+1
+]
+],
+"ranges": {
+"n": [
+2,
+3
+],
+"mu": [
+2,
+3
+],
+"B": [
+2,
+3
+],
+"Tk": [
+2,
+3
+]
+},
+"consts": {
+"k": 1.3
+},
+"rhs": null,
+"true_key": "Langevin paramagnet"
+},
+"NEW:Einstein heat capacity": {
+"names": [
+"thE",
+"Tk",
+"R"
+],
+"scale": [
+0.0,
+0.0,
+1.0
+],
+"groups": [
+[
+-1,
+1,
+0
+]
+],
+"ranges": {
+"thE": [
+3,
+5
+],
+"Tk": [
+3,
+5
+]
+},
+"consts": {
+"R": 0.8
+},
+"rhs": null,
+"true_key": "Einstein heat capacity"
+},
+"NEW:logistic growth": {
+"names": [
+"K",
+"N0",
+"r",
+"t"
+],
+"scale": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"groups": [
+[
+-1,
+1,
+0,
+0
+],
+[
+0,
+0,
+1,
+1
+]
+],
+"ranges": {
+"K": [
+10,
+15
+],
+"N0": [
+3,
+4.5
+],
+"r": [
+1.5,
+2.5
+],
+"t": [
+2,
+3
+]
+},
+"consts": {},
+"rhs": null,
+"true_key": "logistic growth"
+},
+"NEW:Tsiolkovsky rocket": {
+"names": [
+"ve",
+"m0",
+"mf"
+],
+"scale": [
+1.0,
+0.0,
+0.0
+],
+"groups": [
+[
+0,
+-1,
+1
+]
+],
+"ranges": {
+"ve": [
+3,
+5
+],
+"m0": [
+4,
+6
+],
+"mf": [
+1.5,
+1.9
+]
+},
+"consts": {},
+"rhs": null,
+"true_key": "Tsiolkovsky rocket"
+},
+"NEW:gravitational time dilation": {
+"names": [
+"tf",
+"Mm",
+"r",
+"G",
+"c"
+],
+"scale": [
+1.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"groups": [
+[
+2,
+1,
+-3,
+1,
+0
+],
+[
+1,
+0,
+-1,
+0,
+1
+]
+],
+"ranges": {
+"tf": [
+3,
+5
+],
+"Mm": [
+2,
+3
+],
+"r": [
+4,
+6
+]
+},
+"consts": {
+"G": 1.3,
+"c": 3.0
+},
+"rhs": null,
+"true_key": "gravitational time dilation"
+},
+"NEW:Malus law": {
+"names": [
+"I0",
+"th"
+],
+"scale": [
+1.0,
+0.0
+],
+"groups": [
+[
+0,
+1
+]
+],
+"ranges": {
+"I0": [
+3,
+5
+],
+"th": [
+0.8,
+1.4
+]
+},
+"consts": {},
+"rhs": null,
+"true_key": "Malus law"
+},
+"NEW:Rydberg wavelength": {
+"names": [
+"n1",
+"n2",
+"Rinf"
+],
+"scale": [
+0.0,
+0.0,
+-1.0
+],
+"groups": [
+[
+1,
+0,
+0
+],
+[
+0,
+1,
+0
+]
+],
+"ranges": {
+"n1": [
+1.8,
+2.2
+],
+"n2": [
+4,
+6
+]
+},
+"consts": {
+"Rinf": 1.1
+},
+"rhs": null,
+"true_key": "Rydberg wavelength"
+},
+"NEW:projectile maximum height": {
+"names": [
+"v0",
+"th",
+"g"
+],
+"scale": [
+2.0,
+0.0,
+-1.0
+],
+"groups": [
+[
+0,
+1,
+0
+]
+],
+"ranges": {
+"v0": [
+3,
+5
+],
+"th": [
+0.9,
+1.4
+]
+},
+"consts": {
+"g": 2.1
+},
+"rhs": null,
+"true_key": "projectile maximum height"
+},
+"NEW:modified Arrhenius": {
+"names": [
+"A",
+"Ea",
+"Tk",
+"R"
+],
+"scale": [
+1.0,
+0.0,
+0.5,
+0.0
+],
+"groups": [
+[
+0,
+-1,
+1,
+1
+]
+],
+"ranges": {
+"A": [
+3,
+5
+],
+"Ea": [
+3,
+5
+],
+"Tk": [
+3,
+5
+]
+},
+"consts": {
+"R": 0.8
+},
+"rhs": null,
+"true_key": "modified Arrhenius"
+},
+"NEW:Fermi-Dirac occupation": {
+"names": [
+"E",
+"muc",
+"Tk",
+"k"
+],
+"scale": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"groups": [
+[
+-1,
+1,
+0,
+0
+],
+[
+-1,
+0,
+1,
+1
+]
+],
+"ranges": {
+"E": [
+2,
+3
+],
+"muc": [
+1,
+1.5
+],
+"Tk": [
+2,
+3
+]
+},
+"consts": {
+"k": 1.3
+},
+"rhs": null,
+"true_key": "Fermi-Dirac occupation"
+},
+"PMLB:feynman_I_16_6": {
+"names": [
+"c",
+"v",
+"u",
+"z"
+],
+"scale": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"groups": [
+[
+-1,
+1,
+0,
+0
+],
+[
+-1,
+0,
+1,
+0
+]
+],
+"ranges": {
+"c": [
+5.0,
+9.0
+],
+"v": [
+5.0,
+9.0
+],
+"u": [
+5.0,
+9.0
+],
+"z": [
+5.0,
+9.0
+]
+},
+"consts": {},
+"rhs": "(u+v)/(1+u*v/c**2)",
+"true_key": null
+},
+"PMLB:feynman_test_10": {
+"names": [
+"c",
+"v",
+"theta2",
+"z"
+],
+"scale": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"groups": [
+[
+-1,
+1,
+0,
+0
+],
+[
+0,
+0,
+1,
+0
+]
+],
+"ranges": {
+"c": [
+6.0,
+8.0
+],
+"v": [
+3.0,
+5.0
+],
+"theta2": [
+3.0,
+5.0
+],
+"z": [
+5.0,
+9.0
+]
+},
+"consts": {},
+"rhs": "arccos((cos(theta2)-v/c)/(1-v/c*cos(theta2)))",
+"true_key": null
+},
+"PMLB:feynman_II_35_21": {
+"names": [
+"n_rho",
+"mom",
+"B",
+"kb",
+"T",
+"z"
+],
+"scale": [
+1.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"groups": [
+[
+0,
+-1,
+-1,
+1,
+1,
+0
+],
+[
+1,
+0,
+0,
+0,
+0,
+3
+]
+],
+"ranges": {
+"n_rho": [
+5.0,
+9.0
+],
+"mom": [
+5.0,
+9.0
+],
+"B": [
+5.0,
+9.0
+],
+"kb": [
+5.0,
+9.0
+],
+"T": [
+5.0,
+9.0
+],
+"z": [
+5.0,
+9.0
+]
+},
+"consts": {},
+"rhs": "n_rho*mom*tanh(mom*B/(kb*T))",
+"true_key": null
+},
+"PMLB:feynman_test_1": {
+"names": [
+"Z_1",
+"Z_2",
+"alpha",
+"hbar",
+"c",
+"E_n",
+"theta",
+"z"
+],
+"scale": [
+0.0,
+0.0,
+0.0,
+2.0,
+2.0,
+-2.0,
+0.0,
+0.0
+],
+"groups": [
+[
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0
+],
+[
+0,
+0,
+0,
+-1,
+-1,
+1,
+0,
+1
+]
+],
+"ranges": {
+"Z_1": [
+2.0,
+3.0
+],
+"Z_2": [
+2.0,
+3.0
+],
+"alpha": [
+2.0,
+3.0
+],
+"hbar": [
+2.0,
+3.0
+],
+"c": [
+2.0,
+3.0
+],
+"E_n": [
+3.0,
+5.0
+],
+"theta": [
+3.0,
+5.0
+],
+"z": [
+5.0,
+9.0
+]
+},
+"consts": {},
+"rhs": "(Z_1*Z_2*alpha*hbar*c/(4*E_n*sin(theta/2)**2))**2",
+"true_key": null
+}
+}

@@ -1,0 +1,40 @@
+{
+ "feynman_I_16_6": [
+  "profile {(0, 1): 'quasi'}; numeric bridge quality 2.9e-03 on y' in [0.4837,1.229]",
+  "bridge itself (tol 1e-4): no name in pool (900 fits, 69s)",
+  "its DERIVATIVE (tol 1e-3): no name in pool (900 fits, 70s)",
+  "derivative psi: linear 1st-order ODE with polynomial coefficients (deg<=2): smallest relative singular value 1.0e-03",
+  "derivative psi: autonomous ODE g'=P(g), deg<=3: smallest relative singular value 3.3e-02"
+ ],
+ "feynman_test_10": [
+  "profile {(0, 1): 'quasi'}; numeric bridge quality 1.6e-05 on y' in [1.26,3.079]",
+  "bridge itself (tol 1e-4): no name in pool (900 fits, 86s)",
+  "its DERIVATIVE (tol 1e-3): no name in pool (900 fits, 76s)",
+  "its INVERSE (tol 1e-4): no name in pool (900 fits, 64s)",
+  "derivative psi: linear 1st-order ODE with polynomial coefficients (deg<=2): smallest relative singular value 8.3e-05",
+  "derivative psi: autonomous ODE g'=P(g), deg<=3: smallest relative singular value 1.7e-02"
+ ],
+ "feynman_II_35_21:0": [
+  "slice 0 itself: no name in pool (900 fits, 58s)",
+  "slice 0 DERIVATIVE (tol 1e-6): no name in pool (900 fits, 61s)",
+  "slice 0 INVERSE: no name in pool (900 fits, 72s)",
+  "slice 0: linear 1st-order ODE with polynomial coefficients (deg<=2): smallest relative singular value 1.6e-05",
+  "slice 0: autonomous ODE g'=P(g), deg<=3: smallest relative singular value 1.2e-03"
+ ],
+ "feynman_test_1:0": [
+  "slice 0 itself: NAMED ('mul', ('pow', 0)) theta=[2.0] err=3.6e-16 (1 fits, 0s)"
+ ],
+ "feynman_test_1:1": [
+  "slice not measurable"
+ ],
+ "feynman_test_1:2": [
+  "slice not measurable"
+ ],
+ "feynman_test_1:3": [
+  "slice 3 itself: no name in pool (900 fits, 59s)",
+  "slice 3 DERIVATIVE (tol 1e-6): no name in pool (900 fits, 56s)",
+  "slice 3 INVERSE: NAMED arcsin(('mul', ('onep', 0))) theta=[-0.8757, -0.5, 0.5] err=6.3e-13 (88 fits, 1s)",
+  "slice 3: linear 1st-order ODE with polynomial coefficients (deg<=2): smallest relative singular value 1.2e-07",
+  "slice 3: autonomous ODE g'=P(g), deg<=3: smallest relative singular value 8.3e-04"
+ ]
+}

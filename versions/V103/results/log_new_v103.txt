@@ -1,0 +1,12 @@
+new_v103_s1 NEW:Michaelis-Menten                     OK recovered-candidate level 1.5 (separate/name) 1*('mul', ('onep', 0))[1,1,-1]+1.7878e-16 | 0.2s
+new_v103_s1 NEW:Hill equation (n=2.5)                OK recovered-candidate level 1.5 (separate/name) 1*lib[NEW:Michaelis-Menten][2.5]+1.26431e-16 | 0.0s
+new_v103_s1 NEW:Langevin paramagnet                  OK recovered-candidate level 1 +NAME ODE[0.1174t^0g^0g'^0 + -0.1174t^0g^2g'^0 + -0.2348t^1g^1g'^0 + 0.1174t^2g^0g'^1; through (0.822,0.3704)] | 1.1s
+new_v103_s1 NEW:Einstein heat capacity               -- unknown: no name (pool, ODE relation, inverse)   | 72.6s
+new_v103_s1 NEW:logistic growth                      -- abstain: some query inputs lie beyond the invertible branch of a bridg level 2 (tout) +NAME INV[NAMED[mob of id, p=1, q=0]](SEP_add(1*lib[named in this law][1]+-1.19155; -1*('mul', ('pow', 0))[1]+1.0686 | 0.2s
+new_v103_s1 NEW:Tsiolkovsky rocket                   OK recovered-candidate level 1.5 (separate/name) -1*log(('mul', ('pow', 0)))[1]+5.86116e-17 | 0.1s
+new_v103_s1 NEW:gravitational time dilation          -- unknown: budget   | 75.4s
+new_v103_s1 NEW:Malus law                            OK recovered-candidate level 1.5 (separate/name) 0.5*('mul', ('cos', 0))[2,1]+0.5 | 0.1s
+new_v103_s1 NEW:Rydberg wavelength                   OK recovered-candidate level 2 (tout) INV[('mul', ('pow', 0))](L1('add', ('pow', 0), ('pow', 1))) | 23.4s
+new_v103_s1 NEW:projectile maximum height            OK recovered-candidate level 1.5 (separate/name) -0.25*lib[NEW:Malus law][1]+0.25 | 0.0s
+new_v103_s1 NEW:modified Arrhenius                   OK recovered-candidate level 1.5 (separate/name) 1*lib[NEW:Rydberg wavelength](('mul', ('exp', 0)))[1,-1]+-1.18419e-16 | 0.1s
+new_v103_s1 NEW:Fermi-Dirac occupation               -- unknown: budget   | 75.1s
