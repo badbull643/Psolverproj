@@ -1,0 +1,14 @@
+exposed_v101_s1 V96:relativistic velocity addition (stress case)           OK recovered-candidate level 2 (tout) INV[log(('mul', ('onep', 0)))](SEP_add(-2.8108*log(('mul', ('onep', 0)))[1,-1,0.8742]+-0.419565; -9.38644*log(('mul', (' | units 100 207 q 980 159.6s
+exposed_v101_s1 PMLB:feynman_I_16_6                                        -- unknown: transformations tried, none led to a verified model   | units 0 433 q 22025 25.9s
+exposed_v101_s1 PMLB:feynman_test_10                                       -- unknown: budget   | units 100 803 q 6038 150.0s
+exposed_v101_s1 PMLB:feynman_test_8                                        OK recovered-candidate level 2 (tout) INV[lib[V96:relativistic velocity addition (stress case)]](SEP_add(-6.58747*lib[V96:relativistic velocity addition (stre | units 100 144 q 719 146.6s
+exposed_v101_s1 PMLB:feynman_test_15                                       -- unknown: transformations tried, none led to a verified model   | units 0 398 q 116984 32.3s
+exposed_v101_s1 PMLB:feynman_I_15_3t                                       -- unknown: budget   | units 100 1762 q 13511 150.1s
+exposed_v101_s1 PMLB:feynman_I_8_14                                        -- unknown: transformations tried, none led to a verified model   | units 0 2674 q 423389 114.0s
+exposed_v101_s1 PMLB:feynman_test_19                                       -- unknown: budget   | units 0 1990 q 741070 150.3s
+exposed_v101_s1 PMLB:feynman_III_9_52                                      -- unknown: transformations tried, none led to a verified model   | units 0 403 q 48619 16.5s
+exposed_v101_s1 PMLB:feynman_II_11_27                                      -- recovered-candidate -> WRONG LAW (fits training, fails extrapolation) level 2 (tout) INV[log(('mul', ('onep', 0)))](SEP_add(-15.8465*lib[V96:relativistic velocity addition (stress case)](('mul', ('sin', 0) | units 100 584 q 936 32.0s
+exposed_v101_s1 CONTROL-correct:pendulum period                            OK recovered-candidate level 1 6.28319 | units 0 0 q 20 0.0s
+exposed_v101_s1 CONTROL-lossy:pendulum period (units of g mislabelled)     OK certified: lost information; recovered on raw variables level 1 L1('mul', ('pow', 0), ('pow', 1)) | units 10 0 q 82 2.1s
+exposed_v101_s1 CONTROL-correct:spring-mass period                         OK recovered-candidate level 1 6.28319 | units 0 0 q 20 0.0s
+exposed_v101_s1 CONTROL-lossy:spring-mass period (units of k mislabelled)  OK certified: lost information; recovered on raw variables level 1 L1('mul', ('pow', 0), ('pow', 1)) | units 10 0 q 84 4.5s

@@ -1,0 +1,20 @@
+fresh_v101_s1 PMLB:feynman_III_4_33                                      -- unknown: no name in pool   | units 0 350 q 45 14.2s
+fresh_v101_s1 PMLB:feynman_III_7_38                                      OK recovered-candidate level 1 12.5664 | units 0 0 q 22 0.0s
+fresh_v101_s1 PMLB:feynman_II_10_9                                       OK recovered-candidate level 1.5 (separate/name) -1*('mul', ('onep', 0))[1,-1,-1]+1 | units 0 112 q 39 1.8s
+fresh_v101_s1 PMLB:feynman_II_11_28                                      -- recovered-candidate -> WRONG LAW (fits training, fails extrapolation) level 2 (merge) MERGE(0*1^1.0)->drop->3*('mul', ('onep', 0))[-0.3333,1,-1]+-2 | units 0 507 q 5519 29.0s
+fresh_v101_s1 PMLB:feynman_II_15_5                                       OK recovered-candidate level 1.5 (separate/name) -1*('mul', ('cos', 0))[1,1]+6.62762e-17 | units 0 81 q 45 0.6s
+fresh_v101_s1 PMLB:feynman_II_24_17                                      -- unknown: no name in pool   | units 0 386 q 85 14.2s
+fresh_v101_s1 PMLB:feynman_II_35_18                                      -- unknown: separable, but level 1 and the slice names failed (vocabulary or budget)   | units 100 439 q 143 114.3s
+fresh_v101_s1 PMLB:feynman_II_6_11                                       OK recovered-candidate level 1.5 (separate/name) drop->0.0795775*lib[PMLB:feynman_II_15_5][1]+-1.38639e-17 | units 0 10 q 79 0.0s
+fresh_v101_s1 PMLB:feynman_I_10_7                                        OK recovered-candidate level 1.5 (separate/name) 0.846642*('mul', ('onep', 0), ('onep', 0))[-1,-2,-0.5,2.353,0,0.1376]+-3.33435e-16 | units 0 386 q 42 16.4s
+fresh_v101_s1 PMLB:feynman_I_13_4                                        OK recovered-candidate level 1.5 (separate/name) SEP_add(0.5*('mul', ('pow', 0))[2]+1.33995; 0.5*('mul', ('pow', 0))[2]+1.15274) | units 100 129 q 197 133.8s
+fresh_v101_s1 PMLB:feynman_I_30_3                                        -- unknown: transformations tried, none led to a verified model   | units 100 918 q 237258 126.1s
+fresh_v101_s1 PMLB:feynman_I_32_17                                       OK recovered-candidate level 2 (tout) drop->INV[log(('mul', ('onep', 0)))](SEP_add(14.8034*log(('mul', ('pow', 0)))[1]+-17.5753; 12.4403*log(('mul', ('pow', 0 | units 100 751 q 1075 35.6s
+fresh_v101_s1 PMLB:feynman_I_34_14                                       -- unknown: no name in pool   | units 0 446 q 93 15.3s
+fresh_v101_s1 PMLB:feynman_I_38_12                                       OK recovered-candidate level 1 drop->0.31831 | units 0 0 q 44 0.0s
+fresh_v101_s1 PMLB:feynman_I_39_11                                       OK recovered-candidate level 1.5 (separate/name) drop->1*('mul', ('onep', 0))[-1,-1,-1]+-1 | units 0 208 q 88 2.4s
+fresh_v101_s1 PMLB:feynman_I_41_16                                       OK recovered-candidate level 1.5 (separate/name) drop->0.0161258*lib[PMLB:feynman_I_39_11](('mul', ('exp', 0)))[-0.1592,-1]+5.37535e-14 | units 0 163 q 85 1.2s
+fresh_v101_s1 PMLB:feynman_I_43_16                                       OK certified: lost information; recovered on raw variables level 1.5 (separate/name) drop->SEP_mul(1.69083*lib[PMLB:feynman_I_13_4][0.5]+2.27032e-16; 2.3712*lib[PMLB:feynman_I_13_4][0.5]+-8.95358e-16; 2.54 | units 100 80 q 483 33.8s
+fresh_v101_s1 PMLB:feynman_I_43_31                                       OK recovered-candidate level 1 1 | units 0 0 q 21 0.0s
+fresh_v101_s1 PMLB:feynman_test_20                                       -- unknown: budget   | units 83 1383 q 91826 150.5s
+fresh_v101_s1 PMLB:feynman_test_9                                        OK recovered-candidate level 1.5 (separate/name) drop->SEP_mul(-10.4338*('add', ('pow', 0), ('pow', 0))[1,2,3]+4.54868e-15; -8.37892*lib[PMLB:feynman_I_13_4][-2.5]+4.028 | units 100 228 q 242 123.2s

@@ -1,0 +1,11 @@
+f0f5380756daeb6f39195aa7dfdd77483df5cec4431f3d4adeeef2c759195420  laws_v101.py
+Frozen 13 December 2026 before any run on the seed-101 fresh set. Development used only exposed/earlier laws
+(V96 Kepler and velocity addition; PMLB I_30_5, test_18, I_16_6, II_11_27, test_10, test_8, I_6_2, III_10_19, I_15_3t; control).
+Fixes made during development, in order:
+ 1. self-review before any run: the input-map rule is stated as a proof (THEORY_V101 Prop. 1), not an experiment (the first
+    draft called a stub an experiment); queries no longer double-counted; fresh joint-check points perturb training rows (uniform
+    points in group space were mostly unmeasurable); bridge rivals continue the scan instead of restarting; budget 3000 units.
+ 2. speed: 2 starts per naming fit; alternatives searched only among the next 30 pool entries; rival re-solve capped at 30 s;
+    wall cap 150 s per law.
+ 3. numeric bridge: two spline resolutions (11 and 21 knots), guide threshold 2e-2 and naming-guide tolerance 1e-2 (the curve is
+    only a guide: every name is verified exactly on separate rectangles). Found on I_16_6 (quality 3e-3 with 11 knots).
