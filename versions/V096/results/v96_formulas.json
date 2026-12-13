@@ -1,0 +1,299 @@
+[
+ {
+  "law": "Kepler third law",
+  "names": [
+   "a",
+   "M",
+   "G"
+  ],
+  "scale": [
+   1.5,
+   -0.5,
+   -0.5
+  ],
+  "groups": [],
+  "template": "('const',)",
+  "params": [
+   6.283185307179586
+  ]
+ },
+ {
+  "law": "pendulum period",
+  "names": [
+   "L",
+   "g"
+  ],
+  "scale": [
+   0.5,
+   -0.5
+  ],
+  "groups": [],
+  "template": "('const',)",
+  "params": [
+   6.283185307179586
+  ]
+ },
+ {
+  "law": "spring-mass period",
+  "names": [
+   "m",
+   "k"
+  ],
+  "scale": [
+   0.5,
+   -0.5
+  ],
+  "groups": [],
+  "template": "('const',)",
+  "params": [
+   6.283185307179586
+  ]
+ },
+ {
+  "law": "Newton gravity",
+  "names": [
+   "m1",
+   "m2",
+   "r",
+   "G"
+  ],
+  "scale": [
+   2.0,
+   0.0,
+   -2.0,
+   1.0
+  ],
+  "groups": [
+   [
+    -1,
+    1,
+    0,
+    0
+   ]
+  ],
+  "template": "('mul', ('pow', 0))",
+  "params": [
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "law": "Coulomb law",
+  "names": [
+   "q1",
+   "q2",
+   "r",
+   "eps"
+  ],
+  "scale": [
+   2.0,
+   0.0,
+   -2.0,
+   -1.0
+  ],
+  "groups": [
+   [
+    -1,
+    1,
+    0,
+    0
+   ]
+  ],
+  "template": "('mul', ('pow', 0))",
+  "params": [
+   0.07957747154594767,
+   1.0
+  ]
+ },
+ {
+  "law": "ideal gas",
+  "names": [
+   "n",
+   "Tk",
+   "V",
+   "R"
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   -1.0,
+   1.0
+  ],
+  "groups": [],
+  "template": "('const',)",
+  "params": [
+   1.0
+  ]
+ },
+ {
+  "law": "kinetic + potential energy",
+  "names": [
+   "m",
+   "v",
+   "h",
+   "g"
+  ],
+  "scale": [
+   1.0,
+   2.0,
+   0.0,
+   0.0
+  ],
+  "groups": [
+   [
+    0,
+    -2,
+    1,
+    1
+   ]
+  ],
+  "template": "('add', ('pow', 0), ('pow', 0))",
+  "params": [
+   0.9999999999999956,
+   0.5000000000000044,
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "law": "projectile range",
+  "names": [
+   "v",
+   "th",
+   "g"
+  ],
+  "scale": [
+   2.0,
+   0.0,
+   -1.0
+  ],
+  "groups": [
+   [
+    0,
+    1,
+    0
+   ]
+  ],
+  "template": "('mul', ('sin', 0))",
+  "params": [
+   0.9999999999983783,
+   2.0,
+   1.0
+  ]
+ },
+ {
+  "law": "relativistic energy",
+  "names": [
+   "m",
+   "v",
+   "c"
+  ],
+  "scale": [
+   1.0,
+   2.0,
+   0.0
+  ],
+  "groups": [
+   [
+    0,
+    -1,
+    1
+   ]
+  ],
+  "template": "('mul', ('pow', 0), ('onep', 0))",
+  "params": [
+   0.9999999999999983,
+   2.0,
+   -1.0,
+   -2.0,
+   -0.5
+  ]
+ },
+ {
+  "law": "relativistic Doppler",
+  "names": [
+   "f0",
+   "v",
+   "c"
+  ],
+  "scale": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "groups": [
+   [
+    0,
+    -1,
+    1
+   ]
+  ],
+  "template": null,
+  "params": null,
+  "diagnostic_64_starts": {
+   "template": "('mul', ('onep', 0), ('onep', 0))",
+   "params": [
+    1.0,
+    1.0,
+    -1.0,
+    1.0,
+    -1.0,
+    -2.0,
+    -0.5
+   ]
+  }
+ },
+ {
+  "law": "exponential decay",
+  "names": [
+   "x0",
+   "t",
+   "tau"
+  ],
+  "scale": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "groups": [
+   [
+    0,
+    -1,
+    1
+   ]
+  ],
+  "template": "('mul', ('exp', 0))",
+  "params": [
+   0.9999999999999999,
+   -1.0,
+   -1.0
+  ]
+ },
+ {
+  "law": "relativistic velocity addition (stress case)",
+  "names": [
+   "u",
+   "w",
+   "c"
+  ],
+  "scale": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "groups": [
+   [
+    -1,
+    1,
+    0
+   ],
+   [
+    -1,
+    0,
+    1
+   ]
+  ],
+  "template": null,
+  "params": null
+ }
+]
