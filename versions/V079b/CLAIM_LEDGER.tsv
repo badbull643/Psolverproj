@@ -1,0 +1,8 @@
+Claim	Status	Boundary
+Implications between questions can be discovered without being given the order	Measured (blind families)	Lines, boxes and convex regions on a 12x12 grid; 8 data points, 8 questions, 25 instances each
+Every certificate respects the classical bound (Kirchberger, Caratheodory, box bound 5)	Measured; theorem	0 of 977 over the bound; largest certificate 3 data points
+The engine certifies nothing false	Measured	Null control: 0 claims; 230 of 230 forced answers correct
+Pairwise implications capture every constraint	Refuted	Missed constraints in 6, 5 and 16 of 25 instances (lines, boxes, convex)
+Constraints on at most 4 questions recover the feasible answers exactly	Measured	All 75 instances
+A single fitted rule is reliable on questions the data does not settle	Refuted	27-46% wrong on unforced questions; simple baselines
+Which question to ask next	Not tested	The V76 selection question remains open

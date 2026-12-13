@@ -1,0 +1,32 @@
+# Shape of a Problem · Continue after V80
+
+**For Daniel · 13 December 2026**
+
+V80 was a short blind retest of the unchanged V79a registry, on two problems your collaborator chose: rectangle-free grids, and sets with no x + y = 3z. Each move had a fixed time slot, and gains were credited to the stage that produced them.
+
+## Results
+
+- **The engine beat direct search on both problems:** rectangle-free grids 45 against 25 at n = 13; x + y = 3z 75 against 67 at N = 150.
+- **The quotient paid where its original design case holds** (an interval with integer linear rules): it found the odd numbers for x + y = 3z. It added only 4 on grids. V79a's "the quotient never pays" was too broad.
+- **Orbit languages have now paid on 6 of the 7 symmetric blind problems.** Repair helps only when nothing structured ran first.
+- **One more design lesson:** a shared random stream still confounds single ablation runs. Give each move its own seed.
+
+## Next
+
+1. Test the hypothesis for *why* orbit languages work (smaller search, plus common symmetric optima), for example by counting symmetric optima at small sizes.
+2. Then V79b, the frozen implication experiment from the V76 handover.
+
+The stop rule stays in force. Qwen stays paused and the human pilot stays with you.
+
+## Update after V81 (13 December 2026)
+
+- **Why orbit languages work.** In 6 of 8 small instances the optimum is symmetric under a subgroup of order 2 or 4, and the language search reaches it in milliseconds where full search often cannot. In the other 2, the completed language search proves no symmetric optimum exists. This gives the move a condition, and a check for when it fails.
+- **Per-move random seeds** fix the V80 ablation confound.
+- **Next:** V79b, the frozen implication experiment.
+
+## Update after V79b (13 December 2026)
+
+- **The implication experiment from the V76 handover has been run**, on families you chose: lines, boxes, convex regions, and a null control. Across 75 instances the engine found 230 forced answers (all correct), 628 pairwise implications and 119 higher-order constraints, each with a certificate of at most 3 data points. None exceeded the classical bound, and nothing was certified in the null control.
+- **Pairwise links missed constraints** in 6, 5 and 16 of 25 instances. Constraints on 3 or 4 questions closed the gap everywhere.
+- **A single fitted rule was wrong on 27–46% of the questions the data did not settle.** The certified engine abstains on those.
+- **Next:** the selection question (which question to ask next), and whether the move-registry and implication halves can be joined in one engine.
