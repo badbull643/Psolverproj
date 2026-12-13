@@ -1,0 +1,47 @@
+{
+ "P2": {
+  "name": "P2",
+  "kind": "holds",
+  "direct": false,
+  "sweeps": {},
+  "named": {},
+  "seconds": 0.1
+ },
+ "P4": {
+  "name": "P4",
+  "kind": "max",
+  "direct": 4,
+  "sweeps": {},
+  "named": {},
+  "witness": {
+   "note": "no small instance within limits"
+  },
+  "seconds": 46.8
+ },
+ "P5": {
+  "name": "P5",
+  "kind": "holds",
+  "direct": true,
+  "sweeps": {
+   "n|others_actual": {
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": true,
+    "7": false,
+    "8": true,
+    "9": true,
+    "10": true,
+    "11": false,
+    "12": true,
+    "13": false,
+    "14": false,
+    "15": false,
+    "16": true
+   }
+  },
+  "named": {},
+  "seconds": 2.8
+ }
+}
