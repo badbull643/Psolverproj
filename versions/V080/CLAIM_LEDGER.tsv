@@ -1,0 +1,7 @@
+Claim	Status	Boundary
+The quotient pays on interval problems with integer linear rules	Measured (blind)	x+y=3z at N=150: +8 (odd numbers, 75 vs 67); consistent with V77 Golomb and sum-free results
+The quotient pays on grid problems	Mostly refuted	+4 on rectangle-free n=13; 0 on n=10; never on V79a grid Sidon or corner-free sets
+Orbit languages pay on symmetric blind problems	Measured	Rectangle-free +9 and +16 here; positive on 6 of 7 symmetric blind problems in V78-V80 (no gain on covering codes, where direct search was instant)
+Repair adds value after a structured construction	Refuted here	Stage gain 0 after orbits or quotient; +8 and +11 only when orbits were disabled
+Ablation by disabling a move is clean with fixed slots	Refuted (protocol flaw)	A shared random stream still shifts later moves; use per-move seeds
+Orbit languages work because they shrink search and symmetric optima are common	Hypothesis	Not tested
