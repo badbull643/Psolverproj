@@ -1,0 +1,10 @@
+# HiGHS integer-programming runs (corner_ilp.py n mode time_limit_s), verbatim value lines
+# mode 0: d > 0; mode 1: d != 0. "proved" = solver finished with gap 0.
+9 0 45 proved
+10 0 53 proved
+11 0 63 proved
+12 0 73 status 1: Time limit reached. (HiGHS Status 13: Time limit reached)
+9 1 39 proved
+10 1 48 proved
+11 1 56 status 1: Time limit reached. (HiGHS Status 13: Time limit reached)
+# n = 1..8, both modes: proved by C branch-and-bound (corner_exact.c) and by HiGHS; n <= 4 also by brute force.
