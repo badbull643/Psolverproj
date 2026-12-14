@@ -1,0 +1,22 @@
+EVIDENCE REPORT for O04
+Question kind: count; constants: {'n': 40}
+Small cases, varying n (others actual): 0: 1, 1: 2, 2: 3, 3: 5, 4: 8, 5: 13, 6: 21, 7: 34, 8: 55, 9: 89, 10: 144, 11: 233, 12: 377, 13: 610, 14: 987, 15: 1597, 16: 2584, 17: 4181, 18: 6765, 19: 10946, 20: 17711, 21: 28657, 22: 46368
+  Named sequence O04:n: defined by its relation; stored with 40 terms
+  Description: relation from verbs: (-1)*a(n) + (1)*a(n-1) + (1)*a(n-2) = 0 (checked on 18 terms it was not fitted to)
+  Prediction at n = 40: 267914296
+  No task is predicted to pay in the time left: the rest goes to discovery
+Time allocation (V111): direct 0.0 s, gain 0.00; small[n|others_actual] 15.4 s, gain 5.30; full 0.0 s, gain 0.00; obligations 0.0 s, gain 0.00. Slices chosen by the planner 0, by the V94 rule 1; planner CPU 0.03 s; 43 s left over, given to discovery
+  obligations: the plain route is estimated to need 0 s of 41 s, so the escalation was weighted down (estimated, V20)
+Witnesses (typed; the engine reasons over these):
+  Witness [insufficient information] from necessary information: param=n
+  Witness [obligation unmet] from construction search: obligation=refine the summary
+Ideas named from necessary information:
+  Necessary information: no quantity in the grammar (or pair) is sufficient on sizes [3, 4, 5]; least ambiguity 3 conflicting fibres, for "q5" (certificate of insufficiency)
+  Obligation "refine the summary" (from witnesses ['insufficient information']): find a second quantity that separates the objects in the conflicting fibres (the pair must be sufficient)
+    Necessary information: no quantity in the grammar (or pair) is sufficient on sizes [3, 4, 5]; least ambiguity 3 conflicting fibres, for "q5" (certificate of insufficiency)
+    construction "refine the summary on its conflicting fibres": not met (still insufficient)
+Route record (count/Subsets): {'full': 1.0, 'small': 1.5}
+Self-record: the answer was supported by ['verbs relation']; indispensable step: verbs relation
+Self-record: operations that have never paid in 6+ attempts (given less time): necessary information
+ANSWER: 267914296   [evidence: pattern; relation from verbs in n, 18 held-out checks: (-1)*a(n) + (1)*a(n-1) + (1)*a(n-2) = 0]
+

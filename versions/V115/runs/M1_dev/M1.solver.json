@@ -1,0 +1,23 @@
+{
+ "problem": "M1",
+ "kind": "min",
+ "params": {
+  "k": 25
+ },
+ "budget": 600.0,
+ "stages": {
+  "direct": {
+   "status": "done",
+   "value": "720",
+   "witness": "720",
+   "exhausted": "True",
+   "assumptions": "[]",
+   "derived": "['Substituting a=x, b=n, c=n in the universal condition gives a condition on every element alone; a limit read off it (Bounder) makes the inner search finite', 'Specialising the universal condition (s ...",
+   "seconds": "73.302"
+  }
+ },
+ "answer": 720,
+ "strength": "exhaustive",
+ "how": "evaluated exhaustively at the stated size",
+ "seconds": 136.6
+}

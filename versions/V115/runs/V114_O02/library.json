@@ -1,0 +1,201 @@
+[
+{
+"level": "schedule",
+"key": "min/Functions",
+"origin": "schedule:min/Functions",
+"wins": {
+"full": 1.0,
+"small": 2.1
+}
+},
+{
+"level": "ops",
+"origin": "ops",
+"record": {
+"necessary information": {
+"attempts": 1,
+"payoffs": 0,
+"demoted": false,
+"unsupporting": 1
+},
+"direct": {
+"attempts": 0,
+"payoffs": 0,
+"demoted": false
+},
+"verbs relation": {
+"attempts": 0,
+"payoffs": 0,
+"demoted": false
+},
+"witness naming": {
+"attempts": 1,
+"payoffs": 1,
+"demoted": false
+},
+"build": {
+"attempts": 1,
+"payoffs": 0,
+"demoted": false,
+"unsupporting": 1
+},
+"planner vs V94": {
+"attempts": 1,
+"payoffs": 0,
+"demoted": false
+},
+"witness vs plain": {
+"attempts": 1,
+"payoffs": 1,
+"demoted": false
+},
+"full vs plain": {
+"attempts": 1,
+"payoffs": 0,
+"demoted": false,
+"losses": 1
+},
+"families": {
+"attempts": 1,
+"payoffs": 0,
+"demoted": false,
+"unsupporting": 1
+}
+}
+},
+{
+"name": "O02:witness[size]",
+"kind": "witness template",
+"definition": "{(1/2\u00b7n, 1/2\u00b7n) -> red; (1/2\u00b7n, 1/2\u00b7n + 1) -> red; (1/2\u00b7n + 1, 1/2\u00b7n) -> red; (1/2\u00b7n + 1, 1/2\u00b7n + 1) -> red}",
+"default": "white",
+"sizes": [
+2,
+4
+],
+"type": "Func(size, Set(positions))",
+"origin": "O02:witness[size]",
+"level": 1,
+"procedure": "witness template"
+},
+{
+"level": "verb",
+"name": "scale a named witness template",
+"origin": "witness naming of O02:witness[size]",
+"composition": "collect optimal small objects . compare (anti-unify, coordinates affine in the size) . name . restrict(size := N) . evaluate . describe the scores",
+"uses": 1
+},
+{
+"level": "name",
+"name": "process: recolour one point",
+"kind": "process",
+"definition": "f -> f with the value at one point changed",
+"origin": "the type of the objects in O02",
+"evidence": null,
+"type": "Op(object -> object)",
+"facts": 0,
+"size": 1,
+"info_level": 1,
+"score": -2,
+"uses": 0
+},
+{
+"level": "certificate",
+"kind": "lost information",
+"origin": "O02",
+"why": "least ambiguity 2 on sizes [2, 3]: no generated summary keeps the information the answer needs"
+},
+{
+"level": "witness-link",
+"origin": "learned witness links",
+"witness_kinds": [
+"no description"
+],
+"obligation": "describe the sequence another way",
+"construction": "describe each exponent sequence",
+"successes": 0,
+"failures": 1,
+"problems": [
+"O02"
+]
+},
+{
+"level": "witness-link",
+"origin": "learned witness links",
+"witness_kinds": [
+"no description"
+],
+"obligation": "describe the sequence another way",
+"construction": "inverse description",
+"successes": 0,
+"failures": 1,
+"problems": [
+"O02"
+]
+},
+{
+"level": "witness-link",
+"origin": "learned witness links",
+"witness_kinds": [
+"no description"
+],
+"obligation": "describe the sequence another way",
+"construction": "conjecture from named sequences",
+"successes": 0,
+"failures": 1,
+"problems": [
+"O02"
+]
+},
+{
+"level": "witness-link",
+"origin": "learned witness links",
+"witness_kinds": [
+"insufficient information"
+],
+"obligation": "refine the summary",
+"construction": "refine the summary on its conflicting fibres",
+"successes": 0,
+"failures": 1,
+"problems": [
+"O02"
+]
+},
+{
+"level": "certificate",
+"kind": "lost information",
+"origin": "O02",
+"why": "least ambiguity 2 on sizes [2, 3]: no generated summary keeps the information the answer needs"
+},
+{
+"level": "witness-link",
+"origin": "learned witness links",
+"witness_kinds": [
+"symmetry"
+],
+"obligation": "exploit the symmetry",
+"construction": "orbit languages under subgroups",
+"successes": 0,
+"failures": 1,
+"problems": [
+"O02"
+]
+},
+{
+"level": "trace",
+"origin": "trace:O02",
+"key": "min/Functions",
+"steps": [
+"families",
+"build",
+"witness naming",
+"necessary information"
+],
+"paid": "witness naming",
+"supported_by": [
+"witness naming"
+],
+"indispensable": [
+"witness naming"
+]
+}
+]

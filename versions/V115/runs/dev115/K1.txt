@@ -1,0 +1,38 @@
+EVIDENCE REPORT for K1
+Question kind: count; constants: {'size': 11}
+  Counting by parts: the product rule agreed with brute force on 2 sizes (named as a law)
+  Multiplicative conjecture: no small combination of local types explains the exponent of 5
+Full-size stage stopped at the end of its time window.
+Obligation "explain the product structure" (from witnesses ['product structure']): find a class z of positions such that each prime exponent is a sum over the classes of z (multiplicative law)
+  [local type] Multiplicative conjecture: no small combination of local types explains the exponent of 5
+  [parities and border] Multiplicative conjecture: no small combination of local types explains the exponent of 3
+  [interaction degree] Multiplicative conjecture: no small combination of local types explains the exponent of 3
+  [coordinate parities] Multiplicative conjecture: no small combination of local types explains the exponent of 3
+  construction "group positions by a key, then fit exponents over the classes": not met (no key gives classes that explain the exponents under the evidence standard)
+  construction "describe each exponent sequence": not met (the exponent of 3 is not described)
+Obligation "get more sizes cheaply" (from witnesses ['product structure', 'cost blow-up']): find a cheaper exact counter (a separator to decide first, or residual classes) and predict the next size within budget
+  construction "separator classes from the interaction graph, decided first": not met (baseline did not finish on the small sizes)
+  construction "residual classes (interface)": not met (residual classes not cheaper (5.59 s against 3.94 s))
+Full-size stage stopped at the end of its time window.
+Full-size stage stopped at the end of its time window.
+  No task is predicted to pay in the time left: the rest goes to discovery
+Time allocation (V111): direct 0.0 s, gain 0.00; small[size|others_actual] 3.1 s, gain 0.30; count by parts[size] 17.7 s, gain 0.50; full 0.4 s, gain 0.00; obligations 14.6 s, gain 0.00. Slices chosen by the planner 2, by the V94 rule 4; planner CPU 0.59 s; 22 s left over, given to discovery
+  Witness rule: escalate count by parts[size]: the multiplicative conjecture needs more sizes
+  Planner against the V94 rule (planner CPU charged): 0.000 against 0.038 evidence per second; record 0 of 2
+  Control arm (V77): full did not beat the plain route at equal cost (levels 0 against 0); record 0 won, 2 not
+  Control arm (V77): obligations did not beat the plain route at equal cost (levels 0 against 0); record 0 won, 2 not
+Witnesses (typed; the engine reasons over these):
+  Witness [cost blow-up] from count by parts: param=size, size=6, times=[(1, 0.0008051395416259766), (2, 0.0009009838104248047), (3,
+  Witness [product structure] from exact counts by parts: counts={1: 1, 2: 3, 3: 81, 4: 525, 5: 354375}, param=size
+  Witness [insufficient information] from necessary information: param=size
+  Witness [obligation unmet] from construction search: obligation=refine the summary
+Ideas named from necessary information:
+  Structural profile: elements 756, constraints 96, max_degree 69, mean_degree 35.38, components 1, bipartite False, spectral_gap 3.5838, free_elements 0
+  Necessary information: no quantity in the grammar (or pair) is sufficient on sizes [2]; least ambiguity 1 conflicting fibres, for "q1" (certificate of insufficiency)
+  Obligation "refine the summary" (from witnesses ['insufficient information']): find a second quantity that separates the objects in the conflicting fibres (the pair must be sufficient)
+    Necessary information: no quantity in the grammar (or pair) is sufficient on sizes [2]; least ambiguity 1 conflicting fibres, for "q1" (certificate of insufficiency)
+    construction "refine the summary on its conflicting fibres": not met (still insufficient)
+Route record (count/Subsets): {'full': 1.0, 'small': 1.5}
+ANSWER: none found
+Named in this run (ranked by compression): independent parts multiply [law, score -2]
+

@@ -1,0 +1,43 @@
+{
+ "problem": "O03",
+ "kind": "count",
+ "params": {
+  "n": 10
+ },
+ "budget": 60.0,
+ "stages": {
+  "direct": {
+   "status": "done",
+   "value": "1334961",
+   "exhausted": "True",
+   "seconds": "7.51"
+  },
+  "small_cases": {
+   "n | others_actual": {
+    "values": {
+     "0": "1",
+     "1": "0",
+     "2": "1",
+     "3": "2",
+     "4": "9",
+     "5": "44",
+     "6": "265",
+     "7": "1854",
+     "8": "14833",
+     "9": "133496"
+    },
+    "skipped": [],
+    "description": {
+     "family": "relation from verbs",
+     "formula": "(-1)*a(n) + (-1)*a(n-1) + (1)*(n * a(n-1)) + (-1)*a(n-2) + (1)*(n * a(n-2)) = 0",
+     "heldout": 2
+    },
+    "prediction": "1334961"
+   }
+  }
+ },
+ "answer": 1334961,
+ "strength": "exhaustive",
+ "how": "evaluated exhaustively at the stated size",
+ "seconds": 12.1
+}

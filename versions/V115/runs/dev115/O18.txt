@@ -1,0 +1,15 @@
+EVIDENCE REPORT for O18
+Question kind: count; constants: {'perimeter': 100}
+Reading the term: bound propagation: the condition limits the unknowns to tuples(1..98, 1..98, 1..98)
+Direct evaluation at the stated size finished in 1.008 s: 208
+Time allocation (V111): direct 1.0 s, gain 5.00; small[perimeter|others_actual] 0.0 s, gain 0.00; full 0.0 s, gain 0.00; obligations 0.0 s, gain 0.00. Slices chosen by the planner 0, by the V94 rule 1; planner CPU 0.03 s; 57 s left over, given to discovery
+Ideas named from necessary information:
+  Necessary information: no quantities are defined for these objects
+  Necessary information: 4 of 4 conditions (top level and inside quantifiers) are indispensable on sizes [3, 4, 5]
+  Curriculum: 3 variants (one condition dropped each) analysed; 0 summaries named on them
+Route record (count/Tuples): {'full': 1.0, 'small': 2.5}
+Self-record: the answer was supported by ['direct']; indispensable step: direct
+Self-record: operations that have never paid in 6+ attempts (given less time): necessary information
+ANSWER: 208   [evidence: exhaustive; evaluated exhaustively at the stated size]
+Named in this run (ranked by compression): condition (t[0] <= t[1]) [indispensable condition, score -2]; condition (t[1] <= t[2]) [indispensable condition, score -2]; condition (((t[0] + t[1]) + t[2]) = perimeter) [indispensable condition, score -2]; condition (t[2] < (t[0] + t[1])) [indispensable condition, score -2]
+

@@ -1,0 +1,15 @@
+EVIDENCE REPORT for M1
+Question kind: min; constants: {'k': 25}
+Direct evaluation did not finish in 8.009 s
+Direct evaluation did not finish in 44.831 s
+Derived from the symbols: Substituting a=x, b=n, c=n in the universal condition gives a condition on every element alone; a limit read off it (Bounder) makes the inner search finite
+Derived from the symbols: Specialising the universal condition (setting its variables equal, or to known members) gives conditions on single elements and on pairs; every element lies in the finite set they allow, pairs that break them are excluded, and the solver works on that set
+Derived from the symbols: a set found by the solver satisfies the whole original condition (checked directly)
+Direct evaluation at the stated size finished in 73.302 s: 720 (example: 720)
+Time allocation (V111): direct 126.1 s, gain 5.00; small[k|others_actual] 9.0 s, gain 0.00; full 0.0 s, gain 0.00; obligations 0.0 s, gain 0.00. Slices chosen by the planner 4, by the V94 rule 1; planner CPU 0.14 s; 447 s left over, given to discovery
+  Planner against the V94 rule (planner CPU charged): 0.039 against 0.000 evidence per second; record 1 of 1
+Ideas named from necessary information:
+  Necessary information: no small case with enough objects and more than one answer
+Route record (min/Integers): {'full': 1.0, 'small': 1.5}
+Self-record: the answer was supported by ['direct']; indispensable step: direct
+ANSWER: 720   [evidence: exhaustive; evaluated exhaustively at the stated size]

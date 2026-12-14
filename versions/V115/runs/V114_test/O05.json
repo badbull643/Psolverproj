@@ -1,0 +1,37 @@
+{
+ "problem": "O05",
+ "kind": "count",
+ "params": {
+  "rows": 2,
+  "cols": 30
+ },
+ "budget": 60.0,
+ "stages": {
+  "small_cases": {
+   "cols | others_actual": {
+    "values": {
+     "0": "1",
+     "1": "1",
+     "2": "2",
+     "3": "3",
+     "4": "5",
+     "5": "8",
+     "6": "13",
+     "7": "21"
+    },
+    "skipped": [],
+    "description": {
+     "family": "relation from verbs",
+     "formula": "(-1)*a(n) + (1)*a(n-1) + (1)*a(n-2) = 0",
+     "heldout": 3
+    },
+    "prediction": "1346269"
+   }
+  }
+ },
+ "answer": 1346269,
+ "strength": "pattern",
+ "how": "relation from verbs in cols, 3 held-out checks: (-1)*a(n) + (1)*a(n-1) + (1)*a(n-2) = 0",
+ "seconds": 59.4,
+ "correct": true
+}
