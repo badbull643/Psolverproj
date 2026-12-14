@@ -14,7 +14,7 @@ Can one domain-free solver, given only Qwen's encoding of a plain-language probl
 | Reasoner | `qwen2.5:7b` through Ollama, model ID `845dbda0ea48`, on Daniel's machine |
 | Machine | Intel i9-9900K, 32 GB RAM, GTX 1080 (8 GB) |
 | Where it runs | Daniel's Windows machine, started by Daniel with one command. Ollama is local, and Claude's workspace cannot reach it, so Claude cannot run or steer the test. |
-| Budget | **10 minutes wall clock per problem per arm** (open choice A) |
+| Budget | **10 minutes wall clock per problem per arm** (agreed by Daniel) |
 | Qwen sampling | fixed temperature, seeds and context length, recorded in `config.json` at the freeze |
 
 ## 3 · The single problem format
@@ -88,6 +88,18 @@ Carried over from earlier versions:
   - Daniel gives them **only after the freeze**, as plain-text files in `versions/V104/heldout/`.
   - Claude does not read them before the run, and never attempts them.
 
+## 6b · Problems are run one at a time
+
+Agreed by Daniel: no batches, so improvements stay quick.
+
+- **Development problems:** run individually whenever useful. The engine may change freely between runs.
+- **Held-out problems (rolling):**
+  - each held-out problem is run **once**, by the engine revision frozen at that moment;
+  - after its run it is **exposed**: it joins the development material and is never counted as held-out again;
+  - between two held-out problems the engine may be improved, but each improvement is frozen as a new revision (tag `V104.1`, `V104.2`, …) **before** the next held-out problem is read;
+  - the results table records, for every held-out problem, the revision that ran it.
+- **Supplying held-out problems:** Daniel supplies them one at a time, or in a folder that only the harness opens one problem at a time. For track S, Claude reads a held-out problem only after the current revision is frozen, encodes it literally (charter §2b), commits the encoding, and then runs it once.
+
 ## 7 · Scoring
 
 - **Final answers:** exact match after normalising forms, against the official answer.
@@ -116,6 +128,6 @@ To be filled in when Daniel approves:
 
 ## Open choices for Daniel
 
-- **A · Budget:** 10 minutes per problem per arm. For 25 held-out problems that is about 8–9 hours for both arms. Fewer minutes or fewer problems would shorten it.
-- **B · Development suite:** may Claude choose it from public past contests and known combinatorial problems, with Daniel able to swap any?
-- **C · Python:** a Python 3.10+ install on Windows, which the run needs.
+- **A · Budget:** agreed: 10 minutes per problem per arm, problems run individually (§6b).
+- **B · Development suite:** agreed: Claude chooses it; Daniel may swap any problem.
+- **C · Python:** confirmed: Python 3.10 or later is installed on Daniel's Windows machine.
