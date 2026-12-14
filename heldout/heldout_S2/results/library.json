@@ -1,0 +1,94 @@
+[
+{
+"level": "ops",
+"origin": "ops",
+"record": {
+"direct": {
+"attempts": 1,
+"payoffs": 1,
+"demoted": false
+}
+}
+},
+{
+"level": "schedule",
+"key": "count/Subsets",
+"origin": "schedule:count/Subsets",
+"wins": {
+"full": 1.0,
+"small": 1.5
+}
+},
+{
+"level": "name",
+"name": "process: add one element",
+"kind": "process",
+"definition": "S -> S + {e}",
+"origin": "the type of the objects in K1",
+"evidence": null,
+"type": "Op(object -> object)",
+"facts": 0,
+"size": 1,
+"score": -1,
+"uses": 0
+},
+{
+"level": "name",
+"name": "process: remove one element",
+"kind": "process",
+"definition": "S -> S - {e}",
+"origin": "the type of the objects in K1",
+"evidence": null,
+"type": "Op(object -> object)",
+"facts": 0,
+"size": 1,
+"score": -1,
+"uses": 0
+},
+{
+"level": "name",
+"name": "process: exchange one element",
+"kind": "process",
+"definition": "S -> S - {a} + {b}",
+"origin": "the type of the objects in K1",
+"evidence": null,
+"type": "Op(object -> object)",
+"facts": 0,
+"size": 1,
+"score": -1,
+"uses": 0
+},
+{
+"level": "schedule",
+"key": "min/Tuples",
+"origin": "schedule:min/Tuples",
+"wins": {
+"full": 1.0,
+"small": 1.5
+}
+},
+{
+"level": "schedule",
+"key": "value/?",
+"origin": "schedule:value/?",
+"wins": {
+"full": 1.0,
+"small": 1.5
+}
+},
+{
+"level": "trace",
+"origin": "trace:K3",
+"key": "value/?",
+"steps": [
+"direct"
+],
+"paid": "direct",
+"supported_by": [
+"direct"
+],
+"indispensable": [
+"direct"
+]
+}
+]
