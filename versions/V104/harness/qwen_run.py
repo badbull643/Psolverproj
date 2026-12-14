@@ -46,12 +46,29 @@ class Ollama:
         return 'Dry run.\nFINAL ANSWER: 1'
 
 # ---------------------------------------------------------------- answers
+def _boxed(text):
+    out = []; i = 0
+    while True:
+        i = text.find('\\boxed{', i)
+        if i < 0: return out
+        j = i + 7; depth = 1
+        while j < len(text) and depth:
+            depth += {'{': 1, '}': -1}.get(text[j], 0); j += 1
+        out.append(text[i + 7:j - 1]); i = j
+
 def extract(text):
-    m = re.findall(r'FINAL ANSWER\s*[:：]\s*(.+)', text, flags=re.I)
-    if not m: return None
-    a = m[-1].strip().strip('.').strip()
-    a = re.sub(r'\\boxed\{(.*)\}', r'\1', a).replace('$', '').strip()
-    return a
+    """The answer Qwen states: a 'FINAL ANSWER:' line if there is one, otherwise the last \\boxed{...}."""
+    m = re.findall(r'FINAL ANSWER\**\s*[:：]\s*\**\s*(.+)', text, flags=re.I)
+    if m:
+        a = m[-1]
+        b = _boxed(a)
+        a = b[-1] if b else a
+    else:
+        b = _boxed(text)
+        if not b: return None
+        a = b[-1]
+    a = a.strip().strip('.').strip().replace('$', '').replace('\\(', '').replace('\\)', '').replace('\\[', '').replace('\\]', '').strip()
+    return a or None
 
 def normal(a):
     if a is None: return None
@@ -84,6 +101,24 @@ def arm_A(q, cfg, statement, budget, log):
         log.append(dict(step='solve', sample=i, seconds=round(time.time() - t0, 1), tokens=n, reply=txt, answer=a)); i += 1
     return vote(answers), answers
 
+def smoke_test(Spec, p):
+    """Load the encoding and run its condition on a few small objects. Returns an error message, or None."""
+    import itertools as it, signal
+    try:
+        sp = Spec(p); errs = sp.problems()
+        if errs: return '; '.join(errs)
+        if sp.outside: return None
+        small = {k: (min(v, 4) if isinstance(v, int) and not isinstance(v, bool) else v) for k, v in sp.params.items()}
+        if sp.kind == 'value': return None
+        S = sp.space(small); t0 = time.time()
+        for x in it.islice(iter(S), 30):
+            sp.holds(x, small)
+            if sp.kind in ('max', 'min') and sp.score is not None: sp.val(x, small)
+            if time.time() - t0 > 5: break
+        return None
+    except Exception as e:
+        return repr(e)[:400]
+
 def arm_B(q, cfg, statement, budget, log, workdir, library):
     from psolve.spec import Spec
     t0 = time.time(); left = lambda: budget - (time.time() - t0)
@@ -99,17 +134,14 @@ def arm_B(q, cfg, statement, budget, log, workdir, library):
         code = re.findall(r'```(?:python)?\n(.*?)```', txt, flags=re.S)
         code = code[0] if code else txt
         p = os.path.join(workdir, f'encoding_{attempt}.py'); open(p, 'w', encoding='utf-8').write(code)
-        problem = None
-        try:
-            sp = Spec(p); errs = sp.problems()
-            if errs: problem = '; '.join(errs)
-            elif not sp.outside and sp.kind != 'value': sp.space({k: (min(v, 3) if isinstance(v, int) and not isinstance(v, bool) else v) for k, v in sp.params.items()})
-        except Exception as e: problem = repr(e)[:400]
+        problem = smoke_test(Spec, p)
         log.append(dict(step='encode', attempt=attempt, tokens=n, reply=txt, file=os.path.basename(p), problem=problem))
         if problem is None: enc_path = p; break
         msgs += [{'role': 'assistant', 'content': txt}, {'role': 'user', 'content': f'The encoding failed to load: {problem}\nFix it and reply with the corrected encoding only.'}]
     evidence = 'The solver could not run: no valid encoding was produced.'
-    if enc_path:
+    solver_runs = 0
+    while enc_path and solver_runs < cfg['arm_B'].get('solver_runs', 2):
+        solver_runs += 1
         import subprocess
         sb = max(10, left() * cfg['arm_B']['solver_share']); out = os.path.join(workdir, 'solver.json')
         cmd = [sys.executable, '-m', 'psolve.run', enc_path, '--budget', str(int(sb)), '--library', library, '--out', out]
@@ -121,6 +153,19 @@ def arm_B(q, cfg, statement, budget, log, workdir, library):
         else:
             evidence = 'The solver was stopped by its watchdog before reporting.'
             log.append(dict(step='solver', killed=True))
+        failed = 'failed with an error' in evidence and 'ANSWER: none found' in evidence
+        if not failed or left() < 120 or solver_runs >= cfg['arm_B'].get('solver_runs', 2): break
+        err = next((l for l in evidence.splitlines() if 'failed with an error' in l), '')
+        msgs += [{'role': 'user', 'content': f'Running the encoding gave an error: {err}\nFix the encoding and reply with the corrected encoding only.'}]
+        try: txt, n = q.chat(msgs, cfg['seed'] + 150 + solver_runs, left())
+        except Exception as e: log.append(dict(step='repair', error=repr(e))); break
+        code = re.findall(r'```(?:python)?\n(.*?)```', txt, flags=re.S); code = code[0] if code else txt
+        p = os.path.join(workdir, f'encoding_repair_{solver_runs}.py'); open(p, 'w', encoding='utf-8').write(code)
+        problem = smoke_test(Spec, p)
+        log.append(dict(step='repair', tokens=n, reply=txt, file=os.path.basename(p), problem=problem))
+        msgs += [{'role': 'assistant', 'content': txt}]
+        if problem is not None: break
+        enc_path = p
     open(os.path.join(workdir, 'evidence.txt'), 'w', encoding='utf-8').write(evidence + '\n')
     prompt = (f'Problem:\n{statement}\n\nA computer solver worked on this problem from an encoding of it. Its evidence report follows. '
               f'The report can be wrong if the encoding misread the problem, so check it against the problem.\n\n{evidence}')
