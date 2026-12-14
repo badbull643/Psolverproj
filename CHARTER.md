@@ -55,6 +55,19 @@ Set by Daniel. The engine should be as general as possible, so as little as poss
 - **Each version should shrink the built-in list,** or explain why it could not. The check is the ablation-recovery test: remove a built-in item and see whether the engine rebuilds an equivalent from its failures.
 - **Not an absolute (Daniel, 2026-12-14):** if a problem genuinely needs a built-in item, adding it is fine. It must be declared in `HARDCODED.md`, with the reason it is needed.
 
+## 2d · Self-application applies to everything
+
+Set by Daniel, 14 December 2026. The engine's methods apply to the engine itself, without exception: verbs,
+constructions, obligations, witness kinds, grouping keys, quantity recipes, evidence standards, thresholds, the cost
+model and scheduler, encodings and the format guide, and test results.
+- **Every component should be data the engine can read**, as named objects with a type, a definition it can inspect,
+  evidence and a record of cost and payoff, so that it can name, compare, generate, test and reuse it like anything
+  else.
+- **The one exception is the evaluation boundary.** The frozen held-out protocol, the autonomy rule (§2) and the
+  final scoring are outside self-modification. The engine may study them but not change them. Every self-change is
+  judged by a test it did not design and has not seen. Otherwise it can fool itself; the K1 false fit under a loose
+  standard is a small example.
+
 ## 3 · How a problem flows
 
 1. **Statement:** the problem in plain text, as published.
@@ -140,6 +153,7 @@ After three versions with held-out results, compare Qwen + solver with Qwen alon
   - olympiad-style maths and combinatorial search as the domains;
   - success means reasoner + solver beats the reasoner without it.
 
+- **2026-12-14:** Daniel added §2d: self-application applies to every component; only the evaluation boundary is outside it.
 - **2026-12-14:** Daniel clarified §2c: the built-in list is not an absolute; needed items are fine if declared.
 - **2026-12-14:** Daniel added §2c: no hardcoding beyond a declared minimal core; the built-in list should shrink with each version.
 - **2026-12-14:** Daniel added §6b: development and theory research also happen whenever needed, not only testing.
