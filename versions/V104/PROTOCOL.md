@@ -67,15 +67,17 @@ Carried over from earlier versions:
 - naming by a defining relation (V103);
 - varying constants and naming sequences, with the BMO1 faults fixed (olympiad engine).
 
-## 5 · Arms
+## 5 · Arms and tracks
 
-| Arm | What it is | Counted as autonomous? |
-|---|---|---|
-| **A · Qwen alone** | Qwen answers directly: several samples, then a majority vote, within the budget | baseline |
-| **B · Qwen + solver** | Qwen writes the spec, the solver runs, Qwen answers using the evidence | **yes, the main test** |
-| **C · Solver on reference specs** | Specs written by Claude after the run; separates encoding errors from solving errors | **no, a labelled control** |
+| Track / arm | What it is | Runs where | Counts towards |
+|---|---|---|---|
+| **A · Qwen alone** | Qwen answers directly: several samples, then a majority vote, within the budget | Daniel's machine | G2 baseline |
+| **B · Qwen + solver** | Qwen writes the spec, the solver runs, Qwen answers using the evidence | Daniel's machine | **G2, the main autonomy test** |
+| **S · Solver only** | A literal encoding by Claude or Daniel under charter §2b, frozen before the run; the solver's own output is the answer | anywhere, including Claude's cloud workspace | **G1**, reported separately |
 
-The primary measure is B against A: correct answers, compared problem by problem.
+- **The primary G2 measure** is B against A: correct answers, compared problem by problem.
+- **Track S** also separates encoding errors from solving errors. Where S has a problem right and B has it wrong, the encoding was the weak point.
+- **Track S can run on any day.** Daniel's machine is not needed.
 
 ## 6 · Problem sets
 
@@ -89,6 +91,7 @@ The primary measure is B against A: correct answers, compared problem by problem
 ## 7 · Scoring
 
 - **Final answers:** exact match after normalising forms, against the official answer.
+- **Track S:** the solver's own final answer, scored the same way. Each encoding's hash is recorded before its run.
 - **Optimisation:** the answer must be valid according to an independent checker, and its value is reported against the best known value.
   - The checkers are written after the run; they check answers and do not produce them.
 - **Report:**

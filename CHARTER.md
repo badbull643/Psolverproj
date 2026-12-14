@@ -30,6 +30,22 @@ The point of every test is to see what the system discovers **by itself**. Earli
 - **Qwen writes the encodings in the main arms.** An encoding written by a human or by Claude is allowed only in the separately labelled control arm, and is never counted as autonomous.
 - **The report says plainly where any idea came from:** the engine, Qwen, Claude or Daniel.
 
+## 2b · Solver-only track: testing the solver without Qwen
+
+Daniel will not always have his computer, so the solver can also be tested on its own wherever it runs (Claude's cloud workspace included). The only human or Claude step is **translating the problem into the solver's input format**. That translation must carry no help:
+
+- **Literal encoding rules:**
+  - every constant in the statement becomes a named parameter;
+  - objects take the most literal form the statement uses (a colouring stays a colouring);
+  - the constraint is transcribed as stated: no lemmas, simplifications, bounds, symmetry information, search hints, derived conditions or answers;
+  - the kind of question is the one asked;
+  - a problem that cannot be written literally in the format is recorded as **outside the format**, not improvised.
+- **Encode before thinking about the solution.** The translator does not try the problem.
+- **Freeze before running.** The encoding is committed, and its hash recorded, before the solver runs on it. It is never edited after seeing solver output. A corrected encoding is a new, logged encoding version, and the run with the original one is kept.
+- **The engine is frozen before any test problem is read.** Encodings are written only afterwards.
+- **Audit.** Encodings live in the repository next to the statement, so Daniel (or another model) can check them against the rules.
+- **Reporting.** This track measures **G1 (what the solver discovers by itself from a literal encoding)** and is reported separately from G2. Its limit is stated in every report: a translator who has read the problem might leak an idea despite the rules. That is why the Qwen track, where nobody but Qwen sees the problem before the run, remains the primary test of autonomy.
+
 ## 3 · How a problem flows
 
 1. **Statement:** the problem in plain text, as published.
@@ -105,6 +121,7 @@ After three versions with held-out results, compare Qwen + solver with Qwen alon
   - olympiad-style maths and combinatorial search as the domains;
   - success means reasoner + solver beats the reasoner without it.
 
+- **2026-12-14:** Daniel added the solver-only track (§2b): solver tests without Qwen, where the only step is a literal translation into the input format.
 - **2026-12-14:** Daniel's changes:
   - the primary comparison is Qwen + solver against **Qwen alone** (Claude's proposed plain-code control was dropped);
   - the autonomy rule (§2) was added;
