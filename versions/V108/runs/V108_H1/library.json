@@ -1,0 +1,43 @@
+[
+{
+"level": "schedule",
+"key": "count/Integers",
+"origin": "schedule:count/Integers",
+"wins": {
+"full": 1.0,
+"small": 1.5
+}
+},
+{
+"level": "ops",
+"origin": "ops",
+"record": {
+"build": {
+"attempts": 1,
+"payoffs": 0,
+"demoted": false
+},
+"direct": {
+"attempts": 1,
+"payoffs": 0,
+"demoted": false
+},
+"families": {
+"attempts": 1,
+"payoffs": 0,
+"demoted": false
+}
+}
+},
+{
+"level": "trace",
+"origin": "trace:H1",
+"key": "count/Integers",
+"steps": [
+"direct",
+"families",
+"build"
+],
+"paid": null
+}
+]
