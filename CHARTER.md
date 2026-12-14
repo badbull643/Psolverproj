@@ -46,6 +46,14 @@ Daniel will not always have his computer, so the solver can also be tested on it
 - **Audit.** Encodings live in the repository next to the statement, so Daniel (or another model) can check them against the rules.
 - **Reporting.** This track measures **G1 (what the solver discovers by itself from a literal encoding)** and is reported separately from G2. Its limit is stated in every report: a translator who has read the problem might leak an idea despite the rules. That is why the Qwen track, where nobody but Qwen sees the problem before the run, remains the primary test of autonomy.
 
+## 2c · No hardcoding beyond a declared minimal core
+
+Set by Daniel. The engine should be as general as possible, so as little as possible is hardcoded.
+- **The core is minimal and declared.** It holds only what cannot be derived: the problem language, evaluation, and a small set of primitive verbs. Every built-in item is listed in the version's `HARDCODED.md` with the reason it is built in.
+- **Everything else is constructed by the engine** from the core and its failures, then named, stored with its origin, and reused. That covers description families, transforms, features, search strategies, and objects promoted to operations.
+- **Settings count as hardcoding too:** time shares, stage order, thresholds and similar. Where possible they adapt to what pays, rather than being fixed.
+- **Each version should shrink the built-in list,** or explain why it could not. The check is the ablation-recovery test: remove a built-in item and see whether the engine rebuilds an equivalent from its failures.
+
 ## 3 · How a problem flows
 
 1. **Statement:** the problem in plain text, as published.
@@ -131,6 +139,7 @@ After three versions with held-out results, compare Qwen + solver with Qwen alon
   - olympiad-style maths and combinatorial search as the domains;
   - success means reasoner + solver beats the reasoner without it.
 
+- **2026-12-14:** Daniel added §2c: no hardcoding beyond a declared minimal core; the built-in list should shrink with each version.
 - **2026-12-14:** Daniel added §6b: development and theory research also happen whenever needed, not only testing.
 - **2026-12-14:** Daniel added the solver-only track (§2b): solver tests without Qwen, where the only step is a literal translation into the input format.
 - **2026-12-14:** Daniel's changes:
