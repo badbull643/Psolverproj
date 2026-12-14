@@ -7,11 +7,11 @@ rows = []
 for pid in sorted(os.listdir(res)):
     af = os.path.join(probs, pid, 'answer.json')
     if not os.path.isdir(os.path.join(res, pid)) or not os.path.exists(af): continue
-    truth = normal(str(json.load(open(af))['answer']))
+    truth = normal(str(json.load(open(af, encoding='utf-8'))['answer']))
     r = {}
     for arm in 'AB':
         f = os.path.join(res, pid, 'arm_' + arm, 'final.json')
-        if os.path.exists(f): r[arm] = json.load(open(f))['final_answer'] == truth
+        if os.path.exists(f): r[arm] = json.load(open(f, encoding='utf-8'))['final_answer'] == truth
     rows.append((pid, r)); print(pid, ' '.join(f'{k}:{"RIGHT" if v else "wrong"}' for k, v in sorted(r.items())))
 for arm in 'AB':
     done = [r[arm] for _, r in rows if arm in r]

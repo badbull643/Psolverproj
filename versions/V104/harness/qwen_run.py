@@ -42,7 +42,7 @@ class Ollama:
     def _dry(self, messages):
         last = messages[-1]['content']
         if 'Translate' in messages[0]['content'] and os.environ.get('DRY_ENCODING'):
-            return '```python\n' + open(os.environ['DRY_ENCODING']).read() + '\n```'
+            return '```python\n' + open(os.environ['DRY_ENCODING'], encoding='utf-8').read() + '\n```'
         return 'Dry run.\nFINAL ANSWER: 1'
 
 # ---------------------------------------------------------------- answers
@@ -87,9 +87,9 @@ def arm_A(q, cfg, statement, budget, log):
 def arm_B(q, cfg, statement, budget, log, workdir, library):
     from psolve.spec import Spec
     t0 = time.time(); left = lambda: budget - (time.time() - t0)
-    guide = open(os.path.join(HERE, 'FORMAT_GUIDE.md')).read()
-    examples = ''.join(f'\nExample problem:\n{open(os.path.join(HERE, "examples", e + ".md")).read()}\nExample encoding:\n```python\n'
-                       f'{open(os.path.join(HERE, "examples", e + ".py")).read()}```\n' for e in cfg['arm_B']['examples'])
+    guide = open(os.path.join(HERE, 'FORMAT_GUIDE.md'), encoding='utf-8').read()
+    examples = ''.join(f'\nExample problem:\n{open(os.path.join(HERE, "examples", e + ".md"), encoding="utf-8").read()}\nExample encoding:\n```python\n'
+                       f'{open(os.path.join(HERE, "examples", e + ".py"), encoding="utf-8").read()}```\n' for e in cfg['arm_B']['examples'])
     msgs = [{'role': 'system', 'content': guide + examples}, {'role': 'user', 'content': 'Problem:\n' + statement}]
     enc_path = None
     for attempt in range(cfg['arm_B']['encode_tries']):
@@ -116,7 +116,7 @@ def arm_B(q, cfg, statement, budget, log, workdir, library):
         try: subprocess.run(cmd, cwd=os.path.join(HERE, '..', 'solver'), timeout=sb + 60, capture_output=True)
         except subprocess.TimeoutExpired: pass
         if os.path.exists(out):
-            rec = json.load(open(out)); evidence = open(os.path.splitext(out)[0] + '.txt', encoding='utf-8').read()
+            rec = json.load(open(out, encoding='utf-8')); evidence = open(os.path.splitext(out)[0] + '.txt', encoding='utf-8').read()
             log.append(dict(step='solver', seconds=rec.get('seconds'), answer=rec.get('answer'), strength=rec.get('strength')))
         else:
             evidence = 'The solver was stopped by its watchdog before reporting.'
@@ -133,6 +133,7 @@ def arm_B(q, cfg, statement, budget, log, workdir, library):
     return vote(answers), answers
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(errors="replace")
     ap = argparse.ArgumentParser(); ap.add_argument('problem'); ap.add_argument('--arm', choices='AB', required=True)
     ap.add_argument('--results', default=os.path.join(HERE, '..', 'results')); ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args()
@@ -148,7 +149,7 @@ def main():
                tokens=q.tokens, calls=q.calls, model=cfg['model'], model_digest=digest, config_sha256=cfg_hash,
                dry_run=a.dry_run, started=time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(t0)))
     json.dump(log, open(os.path.join(out, 'transcript.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
-    json.dump(res, open(os.path.join(out, 'final.json'), 'w'), indent=1)
+    json.dump(res, open(os.path.join(out, 'final.json'), 'w', encoding='utf-8'), indent=1)
     print(f'{pid} arm {a.arm}: FINAL ANSWER {final}  ({res["seconds"]} s, {q.tokens} tokens)')
 
 if __name__ == '__main__':

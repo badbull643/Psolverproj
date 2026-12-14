@@ -30,7 +30,7 @@ def short(x, n=200):
     return s if len(s) <= n else s[:n] + ' ...'
 
 def load_library(path):
-    if path and os.path.exists(path): return json.load(open(path))
+    if path and os.path.exists(path): return json.load(open(path, encoding='utf-8'))
     return []
 
 def sweep(spec, P, p, mode, deadline, per_eval=3.0, rng=None):
@@ -170,7 +170,7 @@ def solve(path, budget=600.0, library_path=None, seed=0):
     shutdown()
     rec['seconds'] = round(time.time() - t0, 1)
     if library_path:
-        json.dump(library, open(library_path, 'w'), indent=0)
+        json.dump(library, open(library_path, 'w', encoding='utf-8'), indent=0)
     return rec, '\n'.join(lines)
 
 def _full_stage_body(spec, P, win_end, rng, emit):
@@ -266,13 +266,14 @@ def run_full_stage(path, P, win_end, seed):
     return got
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(errors="replace")
     ap = argparse.ArgumentParser(); ap.add_argument('encoding'); ap.add_argument('--budget', type=float, default=600)
     ap.add_argument('--library'); ap.add_argument('--out'); ap.add_argument('--seed', type=int, default=0)
     a = ap.parse_args()
     rec, text = solve(a.encoding, a.budget, a.library, a.seed)
     print(text)
     if a.out:
-        json.dump(rec, open(a.out, 'w'), indent=1, default=str)
-        open(os.path.splitext(a.out)[0] + '.txt', 'w').write(text + '\n')
+        json.dump(rec, open(a.out, 'w', encoding='utf-8'), indent=1, default=str)
+        open(os.path.splitext(a.out)[0] + '.txt', 'w', encoding='utf-8').write(text + '\n')
 
 if __name__ == '__main__': main()

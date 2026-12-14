@@ -15,7 +15,7 @@ def solve_guarded(enc, budget, lib, outdir, pid):
     except subprocess.TimeoutExpired:
         pass
     if os.path.exists(out):
-        rec = json.load(open(out)); text = open(os.path.splitext(out)[0] + '.txt').read()
+        rec = json.load(open(out, encoding='utf-8')); text = open(os.path.splitext(out)[0] + '.txt').read()
         return rec, text
     return dict(problem=pid, answer=None, strength=None, killed=True, seconds=budget + 60), 'The solver was stopped by the watchdog.'
 
@@ -27,6 +27,7 @@ def same(a, b):
     except Exception: return False
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(errors="replace")
     ap = argparse.ArgumentParser(); ap.add_argument('enc'); ap.add_argument('dev'); ap.add_argument('out')
     ap.add_argument('--budget', type=float, default=60); ap.add_argument('--only', default='')
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
@@ -39,13 +40,13 @@ def main():
         rec, text = solve_guarded(os.path.join(a.enc, pid + '.py'), a.budget, lib, a.out, pid)
         truth = json.load(open(os.path.join(a.dev, pid, 'answer.json')))['answer']
         rec['correct'] = same(rec.get('answer'), truth)
-        json.dump(rec, open(os.path.join(a.out, pid + '.json'), 'w'), indent=1, default=str)
-        open(os.path.join(a.out, pid + '.txt'), 'w').write(text + '\n')
+        json.dump(rec, open(os.path.join(a.out, pid + '.json'), 'w', encoding='utf-8'), indent=1, default=str)
+        open(os.path.join(a.out, pid + '.txt'), 'w', encoding='utf-8').write(text + '\n')
         rows.append((pid, rec['correct'], rec.get('answer'), rec.get('strength'), rec.get('seconds'), rec.get('outside') or ''))
         print(f"{pid} {'RIGHT' if rec['correct'] else 'wrong'} answer={str(rec.get('answer'))[:40]} evidence={rec.get('strength')} {rec.get('seconds')}s {rec.get('outside') or ''}", flush=True)
     right = sum(r[1] for r in rows)
     print(f'TOTAL {right}/{len(rows)} correct')
-    json.dump(rows, open(os.path.join(a.out, 'summary.json'), 'w'), indent=1, default=str)
+    json.dump(rows, open(os.path.join(a.out, 'summary.json'), 'w', encoding='utf-8'), indent=1, default=str)
 
 
 if __name__ == '__main__':
