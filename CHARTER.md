@@ -90,6 +90,16 @@ Daniel will not always have his computer, so the solver can also be tested on it
 - **Keep negative results.** Keep exposed problems separate from held-out ones.
 - **One save point per version:** `versions/V1xx/`, one commit, one tag. Run `python tools/verify.py` before pushing.
 
+## 6b · Testing, development and theory together
+
+A great deal of past effort went into testing. From now on, **development and theory research happen whenever they are needed**, not only test runs. That covers:
+- building and improving the solver between versions;
+- working out why something fails;
+- proving what an operation can or cannot do;
+- reading the relevant literature.
+
+Theory work is recorded like any other step, with its claims marked as proved, checked, conjectured or open. Tests stay short and are run when they can answer a question, not by default.
+
 ## 7 · Not goals
 
 These are not goals, unless this charter is changed:
@@ -121,6 +131,7 @@ After three versions with held-out results, compare Qwen + solver with Qwen alon
   - olympiad-style maths and combinatorial search as the domains;
   - success means reasoner + solver beats the reasoner without it.
 
+- **2026-12-14:** Daniel added §6b: development and theory research also happen whenever needed, not only testing.
 - **2026-12-14:** Daniel added the solver-only track (§2b): solver tests without Qwen, where the only step is a literal translation into the input format.
 - **2026-12-14:** Daniel's changes:
   - the primary comparison is Qwen + solver against **Qwen alone** (Claude's proposed plain-code control was dropped);
