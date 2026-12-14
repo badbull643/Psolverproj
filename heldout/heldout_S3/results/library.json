@@ -1,0 +1,135 @@
+[
+{
+"level": "schedule",
+"key": "min/Integers",
+"origin": "schedule:min/Integers",
+"wins": {
+"full": 1.0,
+"small": 2.5
+}
+},
+{
+"level": "ops",
+"origin": "ops",
+"record": {
+"necessary information": {
+"attempts": 1,
+"payoffs": 0,
+"demoted": false,
+"unsupporting": 1
+},
+"direct": {
+"attempts": 2,
+"payoffs": 2,
+"demoted": false
+},
+"verbs relation": {
+"attempts": 0,
+"payoffs": 0,
+"demoted": false
+},
+"build": {
+"attempts": 1,
+"payoffs": 0,
+"demoted": false,
+"unsupporting": 1
+},
+"obligations vs plain": {
+"attempts": 1,
+"payoffs": 0,
+"demoted": false,
+"losses": 1
+},
+"families": {
+"attempts": 1,
+"payoffs": 0,
+"demoted": false,
+"unsupporting": 1
+}
+}
+},
+{
+"level": "trace",
+"origin": "trace:L1",
+"key": "min/Integers",
+"steps": [
+"direct",
+"necessary information"
+],
+"paid": "direct",
+"supported_by": [
+"direct"
+],
+"indispensable": [
+"direct"
+]
+},
+{
+"level": "schedule",
+"key": "value/?",
+"origin": "schedule:value/?",
+"wins": {
+"full": 1.0,
+"small": 2.5
+}
+},
+{
+"level": "witness-link",
+"origin": "learned witness links",
+"witness_kinds": [
+"no description"
+],
+"obligation": "describe the sequence another way",
+"construction": "describe each exponent sequence",
+"successes": 0,
+"failures": 1,
+"problems": [
+"L2"
+]
+},
+{
+"level": "witness-link",
+"origin": "learned witness links",
+"witness_kinds": [
+"no description"
+],
+"obligation": "describe the sequence another way",
+"construction": "inverse description",
+"successes": 0,
+"failures": 1,
+"problems": [
+"L2"
+]
+},
+{
+"level": "witness-link",
+"origin": "learned witness links",
+"witness_kinds": [
+"no description"
+],
+"obligation": "describe the sequence another way",
+"construction": "conjecture from named sequences",
+"successes": 0,
+"failures": 1,
+"problems": [
+"L2"
+]
+},
+{
+"level": "trace",
+"origin": "trace:L2",
+"key": "value/?",
+"steps": [
+"direct",
+"families",
+"build"
+],
+"paid": "direct",
+"supported_by": [
+"direct"
+],
+"indispensable": [
+"direct"
+]
+}
+]
