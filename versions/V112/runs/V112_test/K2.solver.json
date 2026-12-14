@@ -1,0 +1,15 @@
+{
+ "problem": "K2",
+ "kind": "min",
+ "params": {
+  "g1": 102,
+  "g2": 103,
+  "g3": 100
+ },
+ "budget": 60.0,
+ "stages": {},
+ "answer": 3500,
+ "strength": "exact-structure",
+ "how": "visited in order of increasing score (monotone in each coordinate, checked on samples); first valid tuple (204, 3296)",
+ "seconds": 22.7
+}

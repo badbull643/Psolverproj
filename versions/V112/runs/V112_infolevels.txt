@@ -1,0 +1,29 @@
+Information levels of the verbs (tested on small domains):
+  swap two entries: level 1 (natural)
+  rotate: level 1 (natural)
+  reverse a sequence: level 1 (natural)
+  shift (drop the first term): level 1 (natural)
+  pair (duplicate): level 1 (natural)
+  project: level 1 (natural)
+  collect (apply to each): level 1 (natural)
+  group (positions by equal value): level 2 (equality)
+  remove duplicates: level 1 (natural)
+  union: level 1 (natural)
+  count (cardinality): level 2 (equality)
+  equal?: level 2 (equality)
+  sort: level 3 (order)
+  maximum: level 3 (order)
+  sum: level 4 (specific)
+  difference of terms: level 4 (specific)
+  residue mod 3: level 4 (specific)
+Census of maps A^m -> A^k that commute with every renaming (equivariant), against what the generators give:
+  n=2, m=1, k=1: equivariant 2 (brute force 2), level 2 1, level 1 1
+  n=2, m=2, k=1: equivariant 4 (brute force 4), level 2 2, level 1 2
+  n=3, m=2, k=1: equivariant 3 (brute force 3), level 2 2, level 1 2
+  n=2, m=1, k=2: equivariant 4 (brute force 4), level 2 1, level 1 1
+  n=3, m=1, k=2: equivariant 1 (brute force 1), level 2 1, level 1 1
+  n=2, m=2, k=2: equivariant 16 (brute force 16), level 2 4, level 1 4
+  m=2, k=1: n=1: =, n=2: extra 2, n=3: extra 1, n=4: =, n=5: =, n=6: =, n=7: =; level 2 is everything from n = 4 on
+  m=2, k=2: n=1: =, n=2: extra 12, n=3: extra 5, n=4: =, n=5: =, n=6: =, n=7: =; level 2 is everything from n = 4 on
+  m=3, k=1: n=1: =, n=2: extra 8, n=3: extra 57, n=4: extra 8, n=5: =, n=6: =, n=7: =; level 2 is everything from n = 5 on
+  m=3, k=2: n=1: =, n=2: extra 192, n=3: extra 5985, n=4: extra 448, n=5: =, n=6: =, n=7: =; level 2 is everything from n = 5 on

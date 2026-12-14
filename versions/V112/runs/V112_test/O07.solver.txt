@@ -1,0 +1,14 @@
+EVIDENCE REPORT for O07
+Question kind: sum; constants: {'b': 19, 'c': 99}
+Direct evaluation did not finish in 2.003 s; searched up to 985089, found [1, 9, 10, 18]
+Direct evaluation did not finish in 7.562 s; searched up to 5230593, found [1, 9, 10, 18]
+Direct evaluation did not finish in 6.303 s; searched up to 4177921, found [1, 9, 10, 18]
+Direct evaluation did not finish in 15.75 s; searched up to 10676225, found [1, 9, 10, 18]
+Direct evaluation did not finish in 12.002 s; searched up to 6297601, found [1, 9, 10, 18]
+  No task is predicted to pay in the time left: the rest goes to discovery
+Time allocation (V111): direct 43.6 s, gain 1.00; small[b|others_actual] 0.0 s, gain 0.00; small[b|others_small] 0.0 s, gain 0.00; small[c|others_actual] 9.0 s, gain 0.00; small[c|others_small] 0.0 s, gain 0.00. Slices chosen by the planner 6, by the V94 rule 1; planner CPU 1.30 s; 6 s left over, given to discovery
+  Planner against the V94 rule (planner CPU charged): 0.000 against 0.498 evidence per second; record 2 of 7
+Route record (sum/Integers): {'full': 1.0, 'small': 1.5}
+Self-record: the answer was supported by ['families']; indispensable step: families
+Self-record: operations that have never paid in 6+ attempts (given less time): necessary information
+ANSWER: 38   [evidence: partial; all solutions up to 6297601 (the search did not finish)]

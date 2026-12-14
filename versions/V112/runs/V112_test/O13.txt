@@ -1,0 +1,15 @@
+EVIDENCE REPORT for O13
+Question kind: count; constants: {'vertices': 20, 'colours': 3}
+Small cases, varying vertices (others actual): 0: 1, 1: 0, 2: 6, 3: 6, 4: 18, 5: 30, 6: 66, 7: 126, 8: 258, 9: 510, 10: 1026, 11: 2046, 12: 4098, 13: 8190
+  Named sequence O13:vertices: defined by its relation; stored with 40 terms
+  Description: relation from verbs: (1)*a(n) + (-1/2)*(n * a(n)) + (-1)*a(n-1) + (1/2)*(n * a(n-1)) + (-2)*a(n-2) + (1)*(n * a(n-2)) = 0 (checked on 6 terms it was not fitted to)
+  Prediction at vertices = 20: 1048578
+  No task is predicted to pay in the time left: the rest goes to discovery
+Time allocation (V111): direct 0.0 s, gain 0.00; small[vertices|others_actual] 8.7 s, gain 4.40; small[vertices|others_small] 0.0 s, gain 0.00; small[colours|others_actual] 0.0 s, gain 0.00; small[colours|others_small] 0.0 s, gain 0.00; full 0.0 s, gain 0.00. Slices chosen by the planner 0, by the V94 rule 1; planner CPU 5.47 s; 49 s left over, given to discovery
+Ideas named from necessary information:
+  Necessary information: no quantity in the grammar (or pair) is sufficient on sizes [2, 3, 4]; least ambiguity 3 conflicting fibres, for "q5" (certificate of insufficiency)
+Route record (count/Functions): {'full': 1.0, 'small': 2.1}
+Self-record: the answer was supported by ['verbs relation']; indispensable step: verbs relation
+Self-record: operations that have never paid in 6+ attempts (given less time): necessary information
+ANSWER: 1048578   [evidence: pattern; relation from verbs in vertices, 6 held-out checks: (1)*a(n) + (-1/2)*(n * a(n)) + (-1)*a(n-1) + (1/2)*(n * a(n-1)) + (-2)*a(n-2) + (1)*(n * a(n-2)) = 0]
+
