@@ -1,0 +1,49 @@
+# Gap audit: what the notes contain that the engine (V104–V112) left out
+
+**14 December 2026 · Claude, at Daniel's request.**
+
+**Sources read:** `docs/NEW_CHAT_HANDOVER.md`, `docs/RESEARCH_DIRECTION.md` (all addenda V77–V103),
+`RESEARCH_STRATEGY_GUIDE.md` (§4–§6), the V25 master handover, the V100 and V22 reports, and `docs/VERSIONS.md`.
+
+**Already carried over:**
+- the verbs: restrict, compare, combine, collect, transform, reverse, group, repeat, name;
+- naming and the library;
+- payoff-based time sharing (V94, in V111);
+- necessary information (summaries, indispensable conditions);
+- description certificates;
+- small cases and sequence naming;
+- constraint learning with the exact solver.
+
+| Id | Item (source) | Status before V113 |
+|---|---|---|
+| A1 | Witnesses choose among always-available operations, with escalation when the chosen one fails (V76, V91) | only for ordering sequence pieces |
+| A2 | Certified failures eliminate whole operation families; uncertified ones only escalate effort (V65, V98) | only for the old formula families |
+| A3 | Operations generated from certificates (compose + reverse), pruned by the certificate (V99) | missing |
+| A4 | Push a witness to its boundary case (V97) | missing |
+| A5 | Invent the example that resolves uncertainty (V56) | missing |
+| B | Symmetry: automatic finding, orbit languages, exact symmetric solving, subgroup choice, ceilings (V81–V89) | translation only |
+| C | Structure as hints and cuts for one strong solver; automatic window cuts (V85, V93) | missing |
+| D1 | Bridges as level-2 objects with lift and return (V22, V100) | missing |
+| D2 | Thomsen-style certificate that a whole level cannot help (V100) | missing |
+| D3 | Lost-information certificate (V20, V100) | an ambiguity count only, never used |
+| D4 | Rival explanations with abstention (V100) | missing |
+| D5 | Naming functions by a defining relation, including inverses (V103) | sequences only |
+| D6 | Acceptance only on strict improvement of the certified profile (V101) | missing |
+| E1 | Interaction theory: residual equivalence (N147), the guide's top roadmap item | missing |
+| E2 | Representation invariants and admissible recodings (N148) | missing |
+| E3 | Cheap transformation discovery: graph, spectral and residual methods (N150) | missing |
+| E4 | Lower bounds from irreducible interactions (N151) | missing |
+| E5 | A structural profile instead of one difficulty number (guide §5) | missing |
+| F1 | Implications between questions, certified (V79b) | missing |
+| F2 | Ask the question that splits the possibilities most evenly (V82) | missing |
+| F3 | Intermediate questions (V59, V60) | missing |
+| G1 | Continuous optimisation adapter, with saddle witnesses and local repair (V90–V91) | missing |
+| G2 | Orderings and scheduling adapter (V95) | partial (local search only) |
+| G3 | Law discovery adapter: dimensional quotient, transform, combine (V96–V103) | missing |
+| G4 | The quotient move: arithmetic structure hidden by the format (V78–V80) | missing |
+| H1 | The V26 grammar: seven families with legality and return obligations | Separate and Abstract missing |
+| H2 | Derive transformations from what the answer must preserve (V32) | missing |
+| H3 | What can be safely forgotten (V37) | only conditions |
+| H4 | When two variables should be one object (V55) | hole merging only |
+
+What V113 does with each item is recorded in `versions/V113/STATUS.md`.
