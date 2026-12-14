@@ -1,0 +1,75 @@
+# The Shape of a Problem
+
+A research programme on **the shape of a problem**: how a task's structure, interactions, representation, available information and cost model govern the work needed to solve it. The current thesis (V63–V76) is that when a solver's operations provably cannot settle a problem, the certified reason for the failure says what to build next, cheaply enough to be worth it.
+
+This repository holds the whole record, from the N-series interface work (10 December 2026) to V103 and the BMO1 2026/27 olympiad test (13 December 2026). It used to be a chain of zip files, each containing the previous one. Here **each save point is one commit**, tagged and dated with its own file times.
+
+## Start here
+
+1. [`RESEARCH_STRATEGY_GUIDE.md`](RESEARCH_STRATEGY_GUIDE.md): the durable guide, unchanged since N147 (SHA-256 `b868ce2f…`, checked by `tools/verify.py`).
+2. [`docs/NEW_CHAT_HANDOVER.md`](docs/NEW_CHAT_HANDOVER.md): where the project stands, what is supported and what is negative, and the proposed V104.
+3. [`docs/VERSIONS.md`](docs/VERSIONS.md): every save point with its date, title and folder.
+
+`docs/START_HERE.md` and `docs/MASTER_HANDOVER.md` are the last zip-era copies. Where they mention `Archive/*.zip`, read "the git history".
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `RESEARCH_STRATEGY_GUIDE.md` | The strategy guide, at the root as the guide itself asks |
+| `docs/` | The current hand-over, research direction, master handover, and the save point index |
+| `versions/<label>/` | One folder per save point (`N01`–`N12`, `V002` … `V103`, plus `_results`, `_proof`, `_master` and similar). Checkpoint contents are unchanged. |
+| `versions/<label>/handover/` | Files the continuation or master wrapper of that save point added (handover notes, manifests) that are not already elsewhere |
+| `engines/` | Current code of the three engines: `unified_engine_V94_V95` (needs numpy, OR-Tools), `law_engine_V103` (numpy, scipy ≥ 1.8, sympy), `olympiad_engine` (standard library, frozen) |
+| `olympiad/BMO1_2026_27/` | The BMO1 2026/27 test: frozen P1 attempt, result, engine run on P2–P6, replay |
+| `tools/verify.py` | Checks the repository against the archive it came from |
+| `tools/original_manifest.tsv.gz` | All 7,821 members of the 221 nested zips: SHA-256, size, time, and where it went |
+| `tools/build/` | The scripts that rebuilt this repository from `Shape_of_a_Problem_NewChat_Master.zip` |
+
+## Working with the history
+
+    git log --oneline                 # 133 save points, oldest at the bottom
+    git show V076 --stat              # what V76 added
+    git checkout V076                 # the project as it stood at V76 (git switch main to return)
+    git diff V102 V103 --stat         # what changed between two save points
+
+Tags are the folder labels, for example `V030`, `V049_results`, `V096b`, `V103_handover`.
+
+## What changed from the zip chain
+
+- **Nested archives are gone.** Each save point's `Archive/…zip` of the previous save point is replaced by the previous commit. Other nested zips (Qwen run kits, blind-grading packs, result packs) are unpacked in place, at the save point where they first appeared.
+- **Duplicates are stored once.** A checkpoint is always kept complete, including inherited copies. A wrapper's file is skipped when its exact content is already in the tree.
+- **Ten files over 5 MB are gzipped** (raw JSON logs and inputs), with `.gz` added to the name.
+- **Nothing else is altered.** `tools/verify.py` confirms that all 7,537 archived files (4,578 distinct) are in `HEAD` byte for byte. The other 284 archive members were nested zips. `.gitattributes` turns off line-ending conversion, so checkouts on Windows stay identical too.
+- **Old integrity files refer to the zip layout.** Each version's `SHA256SUMS.txt` and `verify_save.py` list `Archive/*.zip` entries that are now history, so they will report those as missing. Use `tools/verify.py` instead. Replay scripts inside version folders are as archived and were not re-run in this layout.
+
+## Verify
+
+    python tools/verify.py              # every archived file present, byte for byte; guide unchanged
+    python tools/verify.py --history    # also: every save point tag exists and holds its folder
+    python tools/verify.py --replay     # also: re-run the BMO1 olympiad replay (standard library, under a minute)
+
+## Conventions for new work
+
+These carry over from the hand-over (§6):
+
+- **A new save point is a folder, a commit and a tag:** `versions/V104/`, one commit titled `V104: <question>`, tag `V104`.
+- **Freeze before evaluating.** Commit the protocol and code first, and record the commit hash in the report. Preserve negative results. Keep exposed cases separate from blind ones.
+- **Every report ends with a complete NOT IMPLEMENTED list**, and says plainly what the engine did by itself and what a human or model supplied.
+- **Keep tests to about 10 minutes.**
+- **Keep `RESEARCH_STRATEGY_GUIDE.md` unchanged.** Only append to `docs/RESEARCH_DIRECTION.md` and `docs/MASTER_HANDOVER.md`.
+- **Run `python tools/verify.py` before pushing.**
+
+## Credits
+
+The research is Daniel's, developed in conversations with AI assistants. From the hand-over, the collaborator's ideas to credit in every report are:
+- the necessary-information idea;
+- elementary operations;
+- divisibility as the motivating example;
+- certified failures ruling out whole operation families;
+- applying the framework to itself;
+- abstractions at higher levels, treated as objects;
+- every operation always available;
+- naming discovered objects as typed definitions.
+
+**Not included:** the complete N176 save point and earlier N-series archives were already unavailable. The surviving N-series sources (N100, N129, N179–N223) are in `versions/N01_quantitative_interface_research/`. Two files that the strategy guide cites, `continuation/N154_certificates/OLYMPIAD_TRANSFER.md` and the `N154E2` folder, are not in any archive.
