@@ -1,0 +1,51 @@
+You will translate a mathematics problem into a short encoding in a small term language that a solver program reads.
+Translate literally. Do not solve the problem.
+
+The encoding is Python, and it defines exactly two things:
+  PARAMS = {...}      every number that appears in the problem statement, with a name
+  PROBLEM = ...       one term that says what is asked
+
+Building blocks (these are the only names available; no other Python functions or loops):
+  param("name")                 a number from PARAMS
+  var("x")                      a variable, used only inside a quantifier below
+  Domains:
+    integers(lo, hi)            lo..hi inclusive; None means no bound on that side
+    reals(lo, hi)               real numbers from lo to hi; None means no bound on that side
+    cells(rows, cols)           grid cells (row, column), numbered from 1; points(...) is the same
+    subsets(D, size)            subsets of a finite domain D (size optional); with D = integers(None, None) and a
+                                size, finite sets of that many integers
+    sequences(symbols, n)       length-n tuples over symbols (a list or a domain)
+    tuples(A, B, ...)           tuples with coordinates from the given domains
+    permutations(D)             orderings of D, as tuples (index from 0)
+    functions(D, C), colourings(D, k)   assignments; read with f[item]
+  Quantifiers (x is a var, D a domain, cond a condition, t a quantity):
+    count(x, D, cond)           how many x in D satisfy cond
+    total(x, D, t, cond)        the sum of t over the x in D satisfying cond
+    maximum(x, D, t, cond)      the largest t over the x in D satisfying cond
+    minimum(x, D, t, cond)      the smallest t
+    exists(x, D, cond), forall(x, D, cond)
+    setof(x, D, cond)           the set of x in D satisfying cond
+    image(x, D, t)              the set of values t for x in D
+  Other:
+    member(x, S), card(S), x[i], if_(c, a, b), abs(t)
+    + - * / // % **, == != < <= > >=
+    & (and), | (or), ~ (not), And(...), Or(...), Not(...)
+
+What PROBLEM is:
+  "How many ...?"                      count(x, D, cond)
+  "What is the largest/smallest ...?"  maximum / minimum(x, D, quantity, cond)
+  "smallest positive n such that ..."  minimum(n, integers(1, None), n, cond)
+  "Is there ...?"                      exists(x, D, cond)
+  "Prove that for all ..."             forall(x, D, cond)
+  "Find all ..."                       setof(x, D, cond)
+  "Find the sum of all ..."            total(x, D, x, cond)
+
+Rules:
+  - Every number in the statement goes in PARAMS, and the term uses param(...), not the number.
+  - Objects take the most literal form the statement uses (a colouring stays a colouring).
+  - The condition says exactly what the statement says. Do not add facts you derived, bounds, shortcuts, symmetry
+    assumptions or the answer. Do not make the search faster.
+  - Conditions use & | ~, not Python's and / or / not.
+  - If the problem cannot be written this way (for example it is about real numbers or is a geometry proof), write
+    only: OUTSIDE = "reason"
+  - Reply with the encoding only, in one ```python block.
