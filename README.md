@@ -6,6 +6,7 @@ This repository holds the whole record, from the N-series interface work (10 Dec
 
 ## Start here
 
+0. [`CHARTER.md`](CHARTER.md): **what the project is trying to do from V104 on.** Set by Daniel; read it first, and check every new step against it.
 1. [`RESEARCH_STRATEGY_GUIDE.md`](RESEARCH_STRATEGY_GUIDE.md): the durable guide, unchanged since N147 (SHA-256 `b868ce2f…`, checked by `tools/verify.py`).
 2. [`docs/NEW_CHAT_HANDOVER.md`](docs/NEW_CHAT_HANDOVER.md): where the project stands, what is supported and what is negative, and the proposed V104.
 3. [`docs/VERSIONS.md`](docs/VERSIONS.md): every save point with its date, title and folder.
@@ -62,7 +63,7 @@ These carry over from the hand-over (§6):
 
 ## Credits
 
-The research is Daniel's, developed in conversations with AI assistants. From the hand-over, the collaborator's ideas to credit in every report are:
+The research is Daniel's, developed in conversations with AI assistants. Where archived records mention "the collaborator" or "Daniel's collaborator", that is Daniel too. His ideas, to credit in every report, are:
 - the necessary-information idea;
 - elementary operations;
 - divisibility as the motivating example;

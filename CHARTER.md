@@ -1,0 +1,111 @@
+# Charter · the general solver and the weak-reasoner partnership
+
+**Set by Daniel on 14 December 2026.** Daniel is the researcher who works with Claude on this project. In the archived records, "Daniel", "the researcher", "the collaborator" and "Daniel's collaborator" all mean the same person: an earlier chat wrongly treated them as two. This file fixes what the project is trying to do from V104 on. It changes only when Daniel decides to change it, and every change is recorded in the change log at the bottom. Every version's report must say which goal below it advances. If an instruction in a chat seems to conflict with this charter, ask before acting on it.
+
+## 1 · The goal
+
+Build **one general solver** and show that it **makes a weak local reasoner better** at solving problems neither has seen.
+
+- **G1 · Generality.** One core and one problem representation for every problem. There is no per-problem setup and no hand-chosen features or vocabulary. Domain knowledge enters only through the core's library of named objects, and anything that reaches it from a human is listed in the report.
+- **G2 · Amplification.** A weak local model (Qwen via Ollama) reads each problem in plain language, encodes it for the solver, and writes the final answer. The solver supplies what such models do badly:
+  - exact small cases;
+  - certified failures, and the obligations they imply;
+  - constructed operations;
+  - named objects;
+  - checked answers.
+
+## 2 · Autonomy: the engine runs without help
+
+The point of every test is to see what the system discovers **by itself**. Earlier versions were repeatedly weakened by help during runs: hand-picked features, encodings and fixes written by the assistant, and problems solved by the assistant first (BMO1 P1). From V104 on:
+
+- **During a test run, nobody intervenes:** not Claude, not Daniel. Claude's job in a run is to start the frozen code, then record and report its output unchanged. Claude does not:
+  - edit the code or encodings;
+  - choose features, operations or library contents;
+  - restart with different settings;
+  - fix a crash in the middle of a run;
+  - solve a problem itself.
+- **Any intervention voids the run.** If something has to be changed (a crash, say), the run is logged as failed. The fix goes into a new frozen version, and the run is repeated from the start.
+- **Claude does not attempt or solve held-out problems,** before or during a test, and does not read them before the code is frozen. After the run, Claude may compare the results with known solutions and explain them, labelled as Claude's analysis.
+- **Improvements happen only between versions,** on the development suite, and are recorded as design changes made by Claude or Daniel. They are never counted as discovery.
+- **Qwen writes the encodings in the main arms.** An encoding written by a human or by Claude is allowed only in the separately labelled control arm, and is never counted as autonomous.
+- **The report says plainly where any idea came from:** the engine, Qwen, Claude or Daniel.
+
+## 3 · How a problem flows
+
+1. **Statement:** the problem in plain text, as published.
+2. **Encoding:** Qwen turns it into the solver's single problem format: one executable, checkable representation for all domains. The format is fixed in V104 and then changed only with a logged reason.
+3. **Solving:** the core loop:
+   - attempt;
+   - if nothing in the current language fits, produce a certified failure witness;
+   - derive the obligation it implies;
+   - construct candidate operations aimed at that obligation;
+   - charge the full cost;
+   - add what works to the library;
+   - retry.
+4. **Answer:** Qwen states the final answer, using the solver's evidence. The answer is checked automatically against the known answer, or by a verifier.
+
+## 4 · What counts as success
+
+**Primary measure:** on held-out problems, **Qwen + solver** against **Qwen alone**, with the same model and the same budget. Report the number of correct, independently checked answers, compared problem by problem.
+
+**Also reported:**
+- the solver alone, on encodings written by a human or Claude: a labelled control that separates encoding errors from solving errors, and is never counted as autonomous;
+- cost: wall time, tokens, solver work.
+
+## 5 · The benchmark
+
+**Domains:**
+- olympiad-style mathematics with a checkable final answer (counting, number theory, algebra, inequalities);
+- combinatorial search and optimisation with a checkable objective (extremal sets, packing, scheduling, constraint problems).
+
+**Sets:**
+- **Development suite:** chosen once at V104 and frozen. It is used to build and debug, and never to claim results.
+- **Held-out sets:** fresh for each major test, from sources published after the Qwen version's release where possible, and chosen by Daniel where possible. They are read only after the code is frozen, and they are never reused as held-out.
+- **Recorded for every problem:** its source, date, answer type and the reason it was included. Failures are kept.
+
+**Budget:** each problem has a fixed per-arm limit on Daniel's machine, set in the V104 protocol and about 10 minutes or less. The exact Qwen tag and model digest are fixed in the same protocol.
+
+## 6 · Rules for every version
+
+- **Freeze first.** Commit the protocol and code before evaluation, and record the commit hash.
+- **Same code for every problem.** A domain-specific trick must become a general operation or a named library object, or it is not allowed.
+- **Say who did what:** what the engine did by itself, and what Qwen, Daniel or Claude supplied (encodings, features, library contents). See §2.
+- **End every report with a complete NOT IMPLEMENTED list.**
+- **Keep negative results.** Keep exposed problems separate from held-out ones.
+- **One save point per version:** `versions/V1xx/`, one commit, one tag. Run `python tools/verify.py` before pushing.
+
+## 7 · Not goals
+
+These are not goals, unless this charter is changed:
+- beating specialised solvers (CP-SAT and the like) on speed;
+- more law-discovery work, or more single-family specialisation;
+- prompt engineering on its own;
+- complete written proofs (useful, but secondary to finding the key idea and the right answer).
+
+## 8 · Starting material
+
+Existing pieces are candidates for the core, not commitments:
+- the witness → obligation loop, the interval theorem and the certified-elimination ideas (V76, V98–V99);
+- payoff-based time sharing (V94);
+- structure fed as hints and cuts to a strong solver (V93);
+- levels of abstraction, the library and naming by a defining relation (V100–V103);
+- varying a problem's constants and naming sequences (olympiad engine);
+- the CEGAR-Def work (N212), together with a check of what is new against CEGAR/CEGIS and related literature.
+
+## 9 · Review
+
+After three versions with held-out results, compare Qwen + solver with Qwen alone. If the solver adds nothing, stop and rethink the approach before adding features.
+
+## Change log
+
+- **2026-12-14:** charter created. Daniel's decisions:
+  - goals 2 and 3 (a general solver and amplifying a weak reasoner);
+  - plain statements encoded by the model;
+  - Qwen via Ollama as the reasoner;
+  - olympiad-style maths and combinatorial search as the domains;
+  - success means reasoner + solver beats the reasoner without it.
+
+- **2026-12-14:** Daniel's changes:
+  - the primary comparison is Qwen + solver against **Qwen alone** (Claude's proposed plain-code control was dropped);
+  - the autonomy rule (§2) was added;
+  - it is recorded that Daniel and "the collaborator" in the archived records are the same person.
