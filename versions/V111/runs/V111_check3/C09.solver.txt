@@ -1,0 +1,45 @@
+EVIDENCE REPORT for C09
+Question kind: min; constants: {'board': 8}
+Direct evaluation did not finish in 2.001 s
+Witness naming: optimal objects collected at sizes 1 (1 optimal, value 1), 2 (4 optimal, value 1), 3 (1 optimal, value 1), 4 (12 optimal, value 2)
+Witness naming: named C09:witness[board] := {(1/2·n + 1/2, 1/2·n + 1/2)}, fitted on sizes [1, 3]
+  the template is not a valid object at size 5
+  template scores by size: 1: 1, 3: 1
+  the stated size is not in this class
+Witness naming: no template (coordinates polynomial in the size, or a predicate on coordinates) fits the witnesses (recorded as a naming certificate)
+Small cases, varying board (others actual): 0: 0, 1: 1, 2: 1, 3: 1, 4: 2
+  No description in the library fits. Certificates: 
+  Witness: None
+  Obligation: None
+  Build result: not enough terms to build and still hold out 2 (5)
+  Small cases (board): the next size (5) is predicted to take 39 s, more than the 32 s left; stopped
+Quick local search: 7
+Naming: named C09:requires[sq]: all 6 learned requirements are instances; 58 unseen instances predicted and certified
+Named object C09:requires[sq] (requirement family): T(sq) = {e in ground : (member(sq, singleton(e)) | exists(q in singleton(e): (((q[0] = sq[0]) | (q[1] = sq[1])) | (abs((q[0] - sq[0])) = abs((q[1] - sq[1]))))))}; evidence {'learned': 6, 'matched': 6, 'predicted': 58, 'certified': 58}. It was used as an operation that generated all 64 constraints at once.
+Promotion rule: learning cost 0.472 s for 6 facts; generating 64 instances cost 0.011 s; promoted to an operation
+The condition is monotone (supersets of valid sets stayed valid on every sample). Learning constraints from failed candidates: 2 rounds, 64 constraints, status timeout
+Best valid set while learning: 5 (optimality not proved)
+Local search: best 7 (example [(2, 4), (3, 8), (4, 2), (5, 7), (6, 3), (7, 7), (8, 2)])
+Full-size stage stopped at the end of its time window.
+Quick local search: 6
+Naming: reused procedure "requirement family" from C09:requires[sq]: 64 requirements indexed by sq, 64 certified against this problem
+The condition is monotone (supersets of valid sets stayed valid on every sample). Learning constraints from failed candidates: 5 rounds, 64 constraints, status timeout
+Best valid set while learning: 5 (optimality not proved)
+Local search: best 6 (example [(2, 4), (3, 8), (6, 2), (6, 3), (7, 7), (8, 5)])
+Full-size stage stopped at the end of its time window.
+Quick local search: 6
+Naming: reused procedure "requirement family" from C09:requires[sq]: 64 requirements indexed by sq, 64 certified against this problem
+The condition is monotone (supersets of valid sets stayed valid on every sample). Learning constraints from failed candidates: 5 rounds, 64 constraints, status timeout
+Best valid set while learning: 5 (optimality not proved)
+Local search: best 8 (example [(1, 5), (2, 4), (3, 2), (5, 1), (5, 7), (6, 4), (7, 5), (8, 3)])
+Full-size stage stopped at the end of its time window.
+Direct evaluation did not finish in 5.761 s; best so far 5
+Time allocation (V111): direct 7.8 s, gain 0.05; small[board|others_actual] 23.8 s, gain 0.50; witness 0.5 s, gain 0.00; full 22.5 s, gain 2.00. Slices chosen by the planner 3, by the V94 rule 6; planner CPU 0.06 s
+  Planner against the V94 rule (planner CPU charged): 0.000 against 0.082 evidence per second; record 0 of 1
+  Control arm (V77): witness did not beat the plain route at equal cost (levels 0 against 1); record 0 won, 1 not
+  Control arm (V77): full won the plain route at equal cost (levels 2 against 1); record 1 won, 0 not
+Ideas named from necessary information:
+  Necessary information: no quantity in the grammar (or pair) is sufficient on sizes [2, 3]; least ambiguity 2 conflicting fibres, for "q3" (certificate of insufficiency)
+Route record (min/Subsets): {'full': 3.0, 'small': 1.0}
+Self-record: the answer was supported by ['cegar', 'families']; no single step was indispensable
+ANSWER: 5   [evidence: search; best valid set found while learning constraints (optimality not proved)]

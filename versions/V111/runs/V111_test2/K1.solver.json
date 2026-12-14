@@ -1,0 +1,39 @@
+{
+ "problem": "K1",
+ "kind": "count",
+ "params": {
+  "size": 11
+ },
+ "budget": 60.0,
+ "stages": {
+  "direct": {
+   "status": "timeout",
+   "count_so_far": "0",
+   "checked": "366593",
+   "seconds": "0.978"
+  },
+  "full_size": {
+   "monotone": null,
+   "probes": 0
+  },
+  "small_cases": {
+   "size | others_actual": {
+    "values": {
+     "0": "1",
+     "1": "1",
+     "2": "3",
+     "3": "81"
+    },
+    "skipped": [],
+    "build": {
+     "witness_certificates": [],
+     "attempts": [],
+     "result": "not enough terms to build and still hold out 2 (4)"
+    }
+   }
+  }
+ },
+ "answer": null,
+ "strength": null,
+ "seconds": 58.4
+}

@@ -1,0 +1,2166 @@
+[
+{
+"level": "schedule",
+"key": "min/Subsets",
+"origin": "schedule:min/Subsets",
+"wins": {
+"full": 3.4,
+"small": 1.0
+}
+},
+{
+"level": "ops",
+"origin": "ops",
+"record": {
+"necessary information": {
+"attempts": 15,
+"payoffs": 0,
+"demoted": true,
+"unsupporting": 15
+},
+"direct": {
+"attempts": 16,
+"payoffs": 4,
+"demoted": false
+},
+"verbs relation": {
+"attempts": 8,
+"payoffs": 7,
+"demoted": false,
+"unsupporting": 1
+},
+"witness naming": {
+"attempts": 4,
+"payoffs": 1,
+"demoted": false,
+"unsupporting": 3
+},
+"build": {
+"attempts": 5,
+"payoffs": 0,
+"demoted": false,
+"unsupporting": 5
+},
+"planner vs V94": {
+"attempts": 10,
+"payoffs": 6,
+"demoted": false
+},
+"witness vs plain": {
+"attempts": 4,
+"payoffs": 1,
+"demoted": false,
+"losses": 3
+},
+"full vs plain": {
+"attempts": 12,
+"payoffs": 3,
+"demoted": false,
+"losses": 9
+},
+"families": {
+"attempts": 5,
+"payoffs": 0,
+"demoted": false,
+"unsupporting": 5
+},
+"local search": {
+"attempts": 3,
+"payoffs": 0,
+"demoted": false,
+"unsupporting": 1
+},
+"naming": {
+"attempts": 4,
+"payoffs": 0,
+"demoted": false,
+"unsupporting": 4
+},
+"cegar": {
+"attempts": 3,
+"payoffs": 3,
+"demoted": false
+},
+"probing": {
+"attempts": 3,
+"payoffs": 0,
+"demoted": false,
+"unsupporting": 3
+}
+}
+},
+{
+"level": "certificate",
+"origin": "C09:witness[board]",
+"why": "Witness naming: no template (coordinates polynomial in the size, or a predicate on coordinates) fits the witnesses (recorded as a naming certificate)"
+},
+{
+"procedure": "requirement family",
+"origin": "C09:requires[sq]",
+"definition": "T(sq) = {e in ground : (member(sq, singleton(e)) | exists(q in singleton(e): (((q[0] = sq[0]) | (q[1] = sq[1])) | (abs((q[0] - sq[0])) = abs((q[1] - sq[1]))))))}",
+"payoff": 0,
+"template": [
+"or",
+[
+"member",
+[
+"var",
+[
+"lit",
+"sq"
+]
+],
+[
+"singleton",
+[
+"var",
+[
+"lit",
+"__e"
+]
+]
+]
+],
+[
+"exists",
+[
+"var",
+[
+"lit",
+"q"
+]
+],
+[
+"singleton",
+[
+"var",
+[
+"lit",
+"__e"
+]
+]
+],
+[
+"or",
+[
+"or",
+[
+"eq",
+[
+"index",
+[
+"var",
+[
+"lit",
+"q"
+]
+],
+[
+"const",
+0
+]
+],
+[
+"index",
+[
+"var",
+[
+"lit",
+"sq"
+]
+],
+[
+"const",
+0
+]
+]
+],
+[
+"eq",
+[
+"index",
+[
+"var",
+[
+"lit",
+"q"
+]
+],
+[
+"const",
+1
+]
+],
+[
+"index",
+[
+"var",
+[
+"lit",
+"sq"
+]
+],
+[
+"const",
+1
+]
+]
+]
+],
+[
+"eq",
+[
+"abs",
+[
+"sub",
+[
+"index",
+[
+"var",
+[
+"lit",
+"q"
+]
+],
+[
+"const",
+0
+]
+],
+[
+"index",
+[
+"var",
+[
+"lit",
+"sq"
+]
+],
+[
+"const",
+0
+]
+]
+]
+],
+[
+"abs",
+[
+"sub",
+[
+"index",
+[
+"var",
+[
+"lit",
+"q"
+]
+],
+[
+"const",
+1
+]
+],
+[
+"index",
+[
+"var",
+[
+"lit",
+"sq"
+]
+],
+[
+"const",
+1
+]
+]
+]
+]
+]
+]
+]
+],
+"index": "sq",
+"composition": "restrict(sq := i) . collect(e in ground) . transform(S -> {e}) applied to the clause",
+"level": 1,
+"promotion": {
+"learn_seconds": 0.376,
+"facts_learned": 6,
+"generate_seconds": 0.011,
+"instances": 64,
+"promoted": true
+},
+"type": "Func(sq: ground, Set(ground))",
+"cost_seconds": 0.387,
+"saved_seconds": 0.752,
+"uses": 2
+},
+{
+"level": "name",
+"name": "process: add one element",
+"kind": "process",
+"definition": "S -> S + {e}",
+"origin": "the type of the objects in C09",
+"evidence": null,
+"type": "Op(object -> object)",
+"facts": 0,
+"size": 1,
+"score": -1,
+"uses": 5
+},
+{
+"level": "name",
+"name": "process: remove one element",
+"kind": "process",
+"definition": "S -> S - {e}",
+"origin": "the type of the objects in C09",
+"evidence": null,
+"type": "Op(object -> object)",
+"facts": 0,
+"size": 1,
+"score": -1,
+"uses": 5
+},
+{
+"level": "name",
+"name": "process: exchange one element",
+"kind": "process",
+"definition": "S -> S - {a} + {b}",
+"origin": "the type of the objects in C09",
+"evidence": null,
+"type": "Op(object -> object)",
+"facts": 0,
+"size": 1,
+"score": -1,
+"uses": 5
+},
+{
+"level": "trace",
+"origin": "trace:C09",
+"key": "min/Subsets",
+"steps": [
+"direct",
+"witness naming",
+"families",
+"build",
+"local search",
+"naming",
+"cegar",
+"necessary information"
+],
+"paid": "cegar",
+"supported_by": [
+"cegar",
+"local search"
+],
+"indispensable": []
+},
+{
+"level": "schedule",
+"key": "min/Integers",
+"origin": "schedule:min/Integers",
+"wins": {
+"full": 1.0,
+"small": 3.5
+}
+},
+{
+"level": "trace",
+"origin": "trace:C10",
+"key": "min/Integers",
+"steps": [
+"direct",
+"necessary information"
+],
+"paid": "direct",
+"supported_by": [
+"direct"
+],
+"indispensable": [
+"direct"
+]
+},
+{
+"level": "schedule",
+"key": "count/Subsets",
+"origin": "schedule:count/Subsets",
+"wins": {
+"full": 1.0,
+"small": 2.7
+}
+},
+{
+"level": "schedule",
+"key": "count/Functions",
+"origin": "schedule:count/Functions",
+"wins": {
+"full": 1.0,
+"small": 2.7
+}
+},
+{
+"name": "O01:top",
+"formula": "(3)*a(n) + (-1)*(n * a(n)) + (1)*(n * a(n-1)) = 0",
+"terms": {
+"0": "0",
+"1": "0",
+"2": "0",
+"3": "1",
+"4": "4",
+"5": "10",
+"6": "20",
+"7": "35",
+"8": "56",
+"9": "84",
+"10": "120",
+"11": "165",
+"12": "220",
+"13": "286",
+"14": "364",
+"15": "455",
+"16": "560",
+"17": "680",
+"18": "816",
+"19": "969",
+"20": "1140",
+"21": "1330",
+"22": "1540",
+"23": "1771",
+"24": "2024",
+"25": "2300",
+"26": "2600",
+"27": "2925",
+"28": "3276",
+"29": "3654",
+"30": "4060",
+"31": "4495",
+"32": "4960",
+"33": "5456",
+"34": "5984",
+"35": "6545",
+"36": "7140",
+"37": "7770",
+"38": "8436",
+"39": "9139"
+},
+"kind": "named sequence",
+"definition": "the sequence fixed by (3)*a(n) + (-1)*(n * a(n)) + (1)*(n * a(n-1)) = 0 and its first terms"
+},
+{
+"level": "name",
+"name": "process: recolour one point",
+"kind": "process",
+"definition": "f -> f with the value at one point changed",
+"origin": "the type of the objects in O01",
+"evidence": null,
+"type": "Op(object -> object)",
+"facts": 0,
+"size": 1,
+"score": -1,
+"uses": 2
+},
+{
+"level": "name",
+"name": "O01: condition ((maximum(i in setof(i in integers(1, top): (c[i] = 'red')):",
+"kind": "indispensable condition",
+"definition": "((maximum(i in setof(i in integers(1, top): (c[i] = 'red')): i, True) - minimum(i in setof(i in integers(1, top): (c[i] ",
+"origin": "O01",
+"evidence": null,
+"type": "Bool",
+"facts": 1,
+"size": 1,
+"score": 0,
+"uses": 0
+},
+{
+"level": "trace",
+"origin": "trace:O01",
+"key": "count/Functions",
+"steps": [
+"direct",
+"verbs relation",
+"necessary information"
+],
+"paid": "verbs relation",
+"supported_by": [
+"verbs relation"
+],
+"indispensable": [
+"verbs relation"
+]
+},
+{
+"level": "schedule",
+"key": "min/Functions",
+"origin": "schedule:min/Functions",
+"wins": {
+"full": 1.0,
+"small": 2.1
+}
+},
+{
+"name": "O02:witness[size]",
+"kind": "witness template",
+"definition": "{(1/2\u00b7n, 1/2\u00b7n) -> red; (1/2\u00b7n, 1/2\u00b7n + 1) -> red; (1/2\u00b7n + 1, 1/2\u00b7n) -> red; (1/2\u00b7n + 1, 1/2\u00b7n + 1) -> red}",
+"default": "white",
+"sizes": [
+2,
+4
+],
+"type": "Func(size, Set(positions))",
+"origin": "O02:witness[size]",
+"level": 1,
+"procedure": "witness template"
+},
+{
+"level": "verb",
+"name": "scale a named witness template",
+"origin": "witness naming of O02:witness[size]",
+"composition": "collect optimal small objects . compare (anti-unify, coordinates affine in the size) . name . restrict(size := N) . evaluate . describe the scores",
+"uses": 1
+},
+{
+"level": "trace",
+"origin": "trace:O02",
+"key": "min/Functions",
+"steps": [
+"direct",
+"families",
+"build",
+"witness naming",
+"necessary information"
+],
+"paid": "witness naming",
+"supported_by": [
+"witness naming"
+],
+"indispensable": [
+"witness naming"
+]
+},
+{
+"level": "schedule",
+"key": "count/Permutations",
+"origin": "schedule:count/Permutations",
+"wins": {
+"full": 1.0,
+"small": 2.1
+}
+},
+{
+"name": "O03:n",
+"formula": "(-1)*a(n) + (-1)*a(n-1) + (1)*(n * a(n-1)) + (-1)*a(n-2) + (1)*(n * a(n-2)) = 0",
+"terms": {
+"0": "1",
+"1": "0",
+"2": "1",
+"3": "2",
+"4": "9",
+"5": "44",
+"6": "265",
+"7": "1854",
+"8": "14833",
+"9": "133496",
+"10": "1334961",
+"11": "14684570",
+"12": "176214841",
+"13": "2290792932",
+"14": "32071101049",
+"15": "481066515734",
+"16": "7697064251745",
+"17": "130850092279664",
+"18": "2355301661033953",
+"19": "44750731559645106",
+"20": "895014631192902121",
+"21": "18795307255050944540",
+"22": "413496759611120779881",
+"23": "9510425471055777937262",
+"24": "228250211305338670494289",
+"25": "5706255282633466762357224",
+"26": "148362637348470135821287825",
+"27": "4005791208408693667174771274",
+"28": "112162153835443422680893595673",
+"29": "3252702461227859257745914274516",
+"30": "97581073836835777732377428235481",
+"31": "3025013288941909109703700275299910",
+"32": "96800425246141091510518408809597121",
+"33": "3194414033122656019847107490716704992",
+"34": "108610077126170304674801654684367969729",
+"35": "3801352699415960663618057913952878940514",
+"36": "136848697178974583890250084902303641858505",
+"37": "5063401795622059603939253141385234748764684",
+"38": "192409268233638264949691619372638920453057993",
+"39": "7503961461111892333037973155532917897669261726"
+},
+"kind": "named sequence",
+"definition": "the sequence fixed by (-1)*a(n) + (-1)*a(n-1) + (1)*(n * a(n-1)) + (-1)*a(n-2) + (1)*(n * a(n-2)) = 0 and its first terms"
+},
+{
+"level": "name",
+"name": "process: swap two entries",
+"kind": "process",
+"definition": "x -> x with the entries at positions i and j exchanged",
+"origin": "the type of the objects in O03",
+"evidence": null,
+"type": "Op(object -> object)",
+"facts": 0,
+"size": 1,
+"score": -1,
+"uses": 1
+},
+{
+"level": "name",
+"name": "process: rotate",
+"kind": "process",
+"definition": "x -> (x2, ..., xn, x1)",
+"origin": "the type of the objects in O03",
+"evidence": null,
+"type": "Op(object -> object)",
+"facts": 0,
+"size": 1,
+"score": -1,
+"uses": 1
+},
+{
+"level": "name",
+"name": "O03: summary q14",
+"kind": "sufficient summary",
+"definition": "the number of the entries as (place, value) where the two coordinates are equal",
+"origin": "O03",
+"evidence": "answer constant on all 15 fibres over 864 objects (sizes [4, 5, 6])",
+"type": "Func(object, value)",
+"facts": 57,
+"size": 2,
+"score": 55,
+"uses": 0,
+"payload": {
+"recipe": [
+3,
+[
+[
+72103,
+0,
+0,
+0,
+0
+]
+],
+0,
+0
+],
+"param": "n"
+}
+},
+{
+"level": "name",
+"name": "O03: summary q25",
+"kind": "sufficient summary",
+"definition": "the coordinate sum of the entries as (place, value) where the two coordinates are equal",
+"origin": "O03",
+"evidence": "answer constant on all 43 fibres over 864 objects (sizes [4, 5, 6])",
+"type": "Func(object, value)",
+"facts": 20,
+"size": 3,
+"score": 17,
+"uses": 0,
+"payload": {
+"recipe": [
+3,
+[
+[
+418359,
+0,
+0,
+0,
+0
+]
+],
+1,
+0
+],
+"param": "n"
+}
+},
+{
+"level": "name",
+"name": "O03: summary q80",
+"kind": "sufficient summary",
+"definition": "the smallest coordinate among the entries as (place, value) where the two coordinates are equal",
+"origin": "O03",
+"evidence": "answer constant on all 18 fibres over 864 objects (sizes [4, 5, 6])",
+"type": "Func(object, value)",
+"facts": 48,
+"size": 3,
+"score": 45,
+"uses": 0,
+"payload": {
+"recipe": [
+3,
+[
+[
+650439,
+0,
+0,
+0,
+0
+]
+],
+3,
+0
+],
+"param": "n"
+}
+},
+{
+"level": "trace",
+"origin": "trace:O03",
+"key": "count/Permutations",
+"steps": [
+"direct",
+"verbs relation",
+"necessary information"
+],
+"paid": "verbs relation",
+"supported_by": [
+"verbs relation"
+],
+"indispensable": [
+"verbs relation"
+]
+},
+{
+"level": "procedure",
+"name": "procedure: direct -> verbs relation",
+"origin": "procedure: direct -> verbs relation",
+"steps": [
+"direct",
+"verbs relation"
+],
+"instances": [
+"O01",
+"O03",
+"O04",
+"O05",
+"O10",
+"O13",
+"O17"
+],
+"type": "Op(Problem -> Answer)"
+},
+{
+"level": "name",
+"name": "procedure: direct -> verbs relation",
+"kind": "procedure",
+"definition": "direct -> verbs relation",
+"origin": "the engine's own traces",
+"evidence": null,
+"type": "Op(Problem -> Answer)",
+"facts": 2,
+"size": 2,
+"score": 0,
+"uses": 0
+},
+{
+"name": "O04:n",
+"formula": "(-1)*a(n) + (1)*a(n-1) + (1)*a(n-2) = 0",
+"terms": {
+"0": "1",
+"1": "2",
+"2": "3",
+"3": "5",
+"4": "8",
+"5": "13",
+"6": "21",
+"7": "34",
+"8": "55",
+"9": "89",
+"10": "144",
+"11": "233",
+"12": "377",
+"13": "610",
+"14": "987",
+"15": "1597",
+"16": "2584",
+"17": "4181",
+"18": "6765",
+"19": "10946",
+"20": "17711",
+"21": "28657",
+"22": "46368",
+"23": "75025",
+"24": "121393",
+"25": "196418",
+"26": "317811",
+"27": "514229",
+"28": "832040",
+"29": "1346269",
+"30": "2178309",
+"31": "3524578",
+"32": "5702887",
+"33": "9227465",
+"34": "14930352",
+"35": "24157817",
+"36": "39088169",
+"37": "63245986",
+"38": "102334155",
+"39": "165580141"
+},
+"kind": "named sequence",
+"definition": "the sequence fixed by (-1)*a(n) + (1)*a(n-1) + (1)*a(n-2) = 0 and its first terms"
+},
+{
+"procedure": "forbidden family",
+"origin": "O04:forbidden[a]",
+"definition": "forbidden configurations: assignments of a in the ground set violating ~member((a + 1), S)",
+"payoff": 0,
+"template": [
+"not",
+[
+"not",
+[
+"member",
+[
+"add",
+[
+"var",
+[
+"lit",
+"a"
+]
+],
+[
+"const",
+1
+]
+],
+[
+"var",
+[
+"lit",
+"S"
+]
+]
+]
+]
+],
+"index": [
+"a"
+],
+"composition": "lift(a from S to the ground set) . collect(violating assignments) . restrict(to minimal sets)",
+"level": 1,
+"promotion": {
+"learn_seconds": 0.322,
+"facts_learned": 39,
+"generate_seconds": 0.0,
+"instances": 39,
+"promoted": true
+},
+"type": "Rel(a: ground)",
+"cost_seconds": 0.322,
+"saved_seconds": 0.966,
+"misfits": 9,
+"uses": 3
+},
+{
+"procedure": "forbidden family",
+"origin": "O04:forbidden[a]",
+"definition": "forbidden configurations: assignments of a in the ground set violating ~member((a + 1), S)",
+"payoff": 0,
+"template": [
+"not",
+[
+"not",
+[
+"member",
+[
+"add",
+[
+"var",
+[
+"lit",
+"a"
+]
+],
+[
+"const",
+1
+]
+],
+[
+"var",
+[
+"lit",
+"S"
+]
+]
+]
+]
+],
+"index": [
+"a"
+],
+"composition": "lift(a from S to the ground set) . collect(violating assignments) . restrict(to minimal sets)",
+"level": 1,
+"promotion": {
+"learn_seconds": 0.327,
+"facts_learned": 39,
+"generate_seconds": 0.0,
+"instances": 39,
+"promoted": true
+},
+"type": "Rel(a: ground)",
+"cost_seconds": 0.327,
+"saved_seconds": 0.981,
+"misfits": 9,
+"uses": 3
+},
+{
+"procedure": "forbidden family",
+"origin": "O04:forbidden[a]",
+"definition": "forbidden configurations: assignments of a in the ground set violating ~member((a + 1), S)",
+"payoff": 0,
+"template": [
+"not",
+[
+"not",
+[
+"member",
+[
+"add",
+[
+"var",
+[
+"lit",
+"a"
+]
+],
+[
+"const",
+1
+]
+],
+[
+"var",
+[
+"lit",
+"S"
+]
+]
+]
+]
+],
+"index": [
+"a"
+],
+"composition": "lift(a from S to the ground set) . collect(violating assignments) . restrict(to minimal sets)",
+"level": 1,
+"promotion": {
+"learn_seconds": 0.33,
+"facts_learned": 39,
+"generate_seconds": 0.0,
+"instances": 39,
+"promoted": true
+},
+"type": "Rel(a: ground)",
+"cost_seconds": 0.33,
+"saved_seconds": 0.99,
+"misfits": 9,
+"uses": 3
+},
+{
+"level": "trace",
+"origin": "trace:O04",
+"key": "count/Subsets",
+"steps": [
+"direct",
+"verbs relation",
+"probing",
+"naming",
+"necessary information"
+],
+"paid": "verbs relation",
+"supported_by": [
+"verbs relation"
+],
+"indispensable": [
+"verbs relation"
+]
+},
+{
+"name": "O05:cols",
+"formula": "(-1)*a(n) + (1)*a(n-1) + (1)*a(n-2) = 0",
+"terms": {
+"0": "1",
+"1": "1",
+"2": "2",
+"3": "3",
+"4": "5",
+"5": "8",
+"6": "13",
+"7": "21",
+"8": "34",
+"9": "55",
+"10": "89",
+"11": "144",
+"12": "233",
+"13": "377",
+"14": "610",
+"15": "987",
+"16": "1597",
+"17": "2584",
+"18": "4181",
+"19": "6765",
+"20": "10946",
+"21": "17711",
+"22": "28657",
+"23": "46368",
+"24": "75025",
+"25": "121393",
+"26": "196418",
+"27": "317811",
+"28": "514229",
+"29": "832040",
+"30": "1346269",
+"31": "2178309",
+"32": "3524578",
+"33": "5702887",
+"34": "9227465",
+"35": "14930352",
+"36": "24157817",
+"37": "39088169",
+"38": "63245986",
+"39": "102334155"
+},
+"kind": "named sequence",
+"definition": "the sequence fixed by (-1)*a(n) + (1)*a(n-1) + (1)*a(n-2) = 0 and its first terms"
+},
+{
+"level": "trace",
+"origin": "trace:O05",
+"key": "count/Subsets",
+"steps": [
+"direct",
+"verbs relation",
+"necessary information"
+],
+"paid": "verbs relation",
+"supported_by": [
+"verbs relation"
+],
+"indispensable": [
+"verbs relation"
+]
+},
+{
+"level": "schedule",
+"key": "count/Tuples",
+"origin": "schedule:count/Tuples",
+"wins": {
+"full": 1.0,
+"small": 3.5
+}
+},
+{
+"level": "name",
+"name": "O06: condition ((pr[0] + pr[1]) = total)",
+"kind": "indispensable condition",
+"definition": "((pr[0] + pr[1]) = total)",
+"origin": "O06",
+"evidence": null,
+"type": "Bool",
+"facts": 1,
+"size": 1,
+"score": 0,
+"uses": 0
+},
+{
+"level": "name",
+"name": "O06: condition forall(k in integers(0, pr[0]): (((pr[0] // (10 ^ k)) = 0) |",
+"kind": "redundant condition",
+"definition": "forall(k in integers(0, pr[0]): (((pr[0] // (10 ^ k)) = 0) | (((pr[0] // (10 ^ k)) % 10) != 0)))",
+"origin": "O06",
+"evidence": null,
+"type": "Bool",
+"facts": 0,
+"size": 1,
+"score": -1,
+"uses": 0
+},
+{
+"level": "name",
+"name": "O06: condition forall(k in integers(0, pr[1]): (((pr[1] // (10 ^ k)) = 0) |",
+"kind": "redundant condition",
+"definition": "forall(k in integers(0, pr[1]): (((pr[1] // (10 ^ k)) = 0) | (((pr[1] // (10 ^ k)) % 10) != 0)))",
+"origin": "O06",
+"evidence": null,
+"type": "Bool",
+"facts": 0,
+"size": 1,
+"score": -1,
+"uses": 0
+},
+{
+"level": "trace",
+"origin": "trace:O06",
+"key": "count/Tuples",
+"steps": [
+"direct",
+"necessary information"
+],
+"paid": "direct",
+"supported_by": [
+"direct"
+],
+"indispensable": [
+"direct"
+]
+},
+{
+"level": "schedule",
+"key": "sum/Integers",
+"origin": "schedule:sum/Integers",
+"wins": {
+"full": 1.0,
+"small": 1.7
+}
+},
+{
+"level": "trace",
+"origin": "trace:O07",
+"key": "sum/Integers",
+"steps": [
+"direct"
+],
+"paid": null,
+"supported_by": [
+"families"
+],
+"indispensable": [
+"families"
+]
+},
+{
+"level": "schedule",
+"key": "count/Sequences",
+"origin": "schedule:count/Sequences",
+"wins": {
+"full": 1.0,
+"small": 2.1
+}
+},
+{
+"name": "O10:pairs",
+"formula": "(-1/4)*a(n) + (-1/4)*(n * a(n)) + (-1/2)*a(n-1) + (1)*(n * a(n-1)) = 0",
+"terms": {
+"0": "1",
+"1": "1",
+"2": "2",
+"3": "5",
+"4": "14",
+"5": "42",
+"6": "132",
+"7": "429",
+"8": "1430",
+"9": "4862",
+"10": "16796",
+"11": "58786",
+"12": "208012",
+"13": "742900",
+"14": "2674440",
+"15": "9694845",
+"16": "35357670",
+"17": "129644790",
+"18": "477638700",
+"19": "1767263190",
+"20": "6564120420",
+"21": "24466267020",
+"22": "91482563640",
+"23": "343059613650",
+"24": "1289904147324",
+"25": "4861946401452",
+"26": "18367353072152",
+"27": "69533550916004",
+"28": "263747951750360",
+"29": "1002242216651368",
+"30": "3814986502092304",
+"31": "14544636039226909",
+"32": "55534064877048198",
+"33": "212336130412243110",
+"34": "812944042149730764",
+"35": "3116285494907301262",
+"36": "11959798385860453492",
+"37": "45950804324621742364",
+"38": "176733862787006701400",
+"39": "680425371729975800390"
+},
+"kind": "named sequence",
+"definition": "the sequence fixed by (-1/4)*a(n) + (-1/4)*(n * a(n)) + (-1/2)*a(n-1) + (1)*(n * a(n-1)) = 0 and its first terms"
+},
+{
+"level": "name",
+"name": "process: change one entry",
+"kind": "process",
+"definition": "x -> x with one entry replaced by another symbol",
+"origin": "the type of the objects in O10",
+"evidence": null,
+"type": "Op(object -> object)",
+"facts": 0,
+"size": 1,
+"score": -1,
+"uses": 0
+},
+{
+"level": "name",
+"name": "O10: condition (count(i in integers(0, ((2 * pairs) - 1)): (x[i] = '(')) = ",
+"kind": "indispensable condition",
+"definition": "(count(i in integers(0, ((2 * pairs) - 1)): (x[i] = '(')) = pairs)",
+"origin": "O10",
+"evidence": null,
+"type": "Bool",
+"facts": 1,
+"size": 1,
+"score": 0,
+"uses": 0
+},
+{
+"level": "name",
+"name": "O10: condition forall(j in integers(0, ((2 * pairs) - 1)): (count(i in inte",
+"kind": "indispensable condition",
+"definition": "forall(j in integers(0, ((2 * pairs) - 1)): (count(i in integers(0, j): (x[i] = ')')) <= count(i in integers(0, j): (x[i",
+"origin": "O10",
+"evidence": null,
+"type": "Bool",
+"facts": 1,
+"size": 1,
+"score": 0,
+"uses": 0
+},
+{
+"level": "name",
+"name": "O10~drop[forall(j in integers(0, ((2 * pairs) - 1]: summary q12",
+"kind": "sufficient summary",
+"definition": "the number of the positions holding (",
+"origin": "O10~drop[forall(j in integers(0, ((2 * pairs) - 1]",
+"evidence": "variant of O10; constant on 21 fibres",
+"type": "Func(object, value)",
+"facts": 16,
+"size": 1,
+"score": 15,
+"uses": 0,
+"payload": {
+"recipe": [
+0,
+[],
+0,
+0
+],
+"param": "pairs"
+}
+},
+{
+"level": "name",
+"name": "O10~drop[forall(j in integers(0, ((2 * pairs) - 1]: summary q6",
+"kind": "sufficient summary",
+"definition": "the number of the positions holding )",
+"origin": "O10~drop[forall(j in integers(0, ((2 * pairs) - 1]",
+"evidence": "variant of O10; constant on 21 fibres",
+"type": "Func(object, value)",
+"facts": 16,
+"size": 1,
+"score": 15,
+"uses": 0,
+"payload": {
+"recipe": [
+1,
+[],
+0,
+0
+],
+"param": "pairs"
+}
+},
+{
+"level": "name",
+"name": "O10: monovariant q12 under rotate",
+"kind": "monovariant",
+"definition": "the coordinate sum of the positions holding ( under rotate",
+"origin": "O10",
+"evidence": "60 sampled moves",
+"type": "Func(object, value)",
+"facts": 3,
+"size": 2,
+"score": 1,
+"uses": 0,
+"payload": {
+"recipe": [
+0,
+[],
+1,
+0
+]
+}
+},
+{
+"level": "name",
+"name": "O10: monovariant q22 under rotate",
+"kind": "monovariant",
+"definition": "the largest coordinate among the positions holding ( under rotate",
+"origin": "O10",
+"evidence": "60 sampled moves",
+"type": "Func(object, value)",
+"facts": 3,
+"size": 2,
+"score": 1,
+"uses": 0,
+"payload": {
+"recipe": [
+0,
+[],
+2,
+0
+]
+}
+},
+{
+"level": "name",
+"name": "O10: invariant q14 under rotate",
+"kind": "invariant",
+"definition": "the coordinate sum of the positions holding (, mod 3 under rotate",
+"origin": "O10",
+"evidence": "60 sampled moves",
+"type": "Func(object, value)",
+"facts": 3,
+"size": 3,
+"score": 0,
+"uses": 0,
+"payload": {
+"recipe": [
+0,
+[],
+1,
+3
+]
+}
+},
+{
+"level": "name",
+"name": "O10: invariant q27 under rotate",
+"kind": "invariant",
+"definition": "the coordinate sum of the positions holding ), mod 3 under rotate",
+"origin": "O10",
+"evidence": "60 sampled moves",
+"type": "Func(object, value)",
+"facts": 3,
+"size": 3,
+"score": 0,
+"uses": 0,
+"payload": {
+"recipe": [
+1,
+[],
+1,
+3
+]
+}
+},
+{
+"level": "trace",
+"origin": "trace:O10",
+"key": "count/Sequences",
+"steps": [
+"direct",
+"verbs relation",
+"necessary information"
+],
+"paid": "verbs relation",
+"supported_by": [
+"verbs relation"
+],
+"indispensable": [
+"verbs relation"
+]
+},
+{
+"level": "trace",
+"origin": "trace:O11",
+"key": "min/Integers",
+"steps": [
+"direct",
+"necessary information"
+],
+"paid": "direct",
+"supported_by": [
+"direct"
+],
+"indispensable": [
+"direct"
+]
+},
+{
+"name": "O13:vertices",
+"formula": "(1)*a(n) + (-1/2)*(n * a(n)) + (-1)*a(n-1) + (1/2)*(n * a(n-1)) + (-2)*a(n-2) + (1)*(n * a(n-2)) = 0",
+"terms": {
+"0": "1",
+"1": "0",
+"2": "6",
+"3": "6",
+"4": "18",
+"5": "30",
+"6": "66",
+"7": "126",
+"8": "258",
+"9": "510",
+"10": "1026",
+"11": "2046",
+"12": "4098",
+"13": "8190",
+"14": "16386",
+"15": "32766",
+"16": "65538",
+"17": "131070",
+"18": "262146",
+"19": "524286",
+"20": "1048578",
+"21": "2097150",
+"22": "4194306",
+"23": "8388606",
+"24": "16777218",
+"25": "33554430",
+"26": "67108866",
+"27": "134217726",
+"28": "268435458",
+"29": "536870910",
+"30": "1073741826",
+"31": "2147483646",
+"32": "4294967298",
+"33": "8589934590",
+"34": "17179869186",
+"35": "34359738366",
+"36": "68719476738",
+"37": "137438953470",
+"38": "274877906946",
+"39": "549755813886"
+},
+"kind": "named sequence",
+"definition": "the sequence fixed by (1)*a(n) + (-1/2)*(n * a(n)) + (-1)*a(n-1) + (1/2)*(n * a(n-1)) + (-2)*a(n-2) + (1)*(n * a(n-2)) = 0 and its first terms"
+},
+{
+"level": "trace",
+"origin": "trace:O13",
+"key": "count/Functions",
+"steps": [
+"direct",
+"verbs relation",
+"families",
+"build",
+"necessary information"
+],
+"paid": "verbs relation",
+"supported_by": [
+"verbs relation"
+],
+"indispensable": [
+"verbs relation"
+]
+},
+{
+"level": "schedule",
+"key": "max/Subsets",
+"origin": "schedule:max/Subsets",
+"wins": {
+"full": 4.6,
+"small": 1.0
+}
+},
+{
+"level": "certificate",
+"origin": "O15:witness[N]",
+"why": "Witness naming: no template (coordinates polynomial in the size, or a predicate on coordinates) fits the witnesses (recorded as a naming certificate)"
+},
+{
+"level": "certificate",
+"origin": "O15:witness[factor]",
+"why": "Witness naming: fewer than two sizes could be solved exhaustively"
+},
+{
+"procedure": "forbidden family",
+"origin": "O15:forbidden[a]",
+"definition": "forbidden configurations: assignments of a in the ground set violating ~member((factor * a), S)",
+"payoff": 0,
+"template": [
+"not",
+[
+"not",
+[
+"member",
+[
+"mul",
+[
+"param",
+[
+"lit",
+"factor"
+]
+],
+[
+"var",
+[
+"lit",
+"a"
+]
+]
+],
+[
+"var",
+[
+"lit",
+"S"
+]
+]
+]
+]
+],
+"index": [
+"a"
+],
+"composition": "lift(a from S to the ground set) . collect(violating assignments) . restrict(to minimal sets)",
+"level": 1,
+"promotion": {
+"learn_seconds": 3.886,
+"facts_learned": 50,
+"generate_seconds": 0.0,
+"instances": 50,
+"promoted": true
+},
+"type": "Rel(a: ground)",
+"cost_seconds": 3.886,
+"saved_seconds": 0.0,
+"misfits": 3
+},
+{
+"procedure": "forbidden family",
+"origin": "O15:forbidden[a]",
+"definition": "forbidden configurations: assignments of a in the ground set violating ~member((factor * a), S)",
+"payoff": 0,
+"template": [
+"not",
+[
+"not",
+[
+"member",
+[
+"mul",
+[
+"param",
+[
+"lit",
+"factor"
+]
+],
+[
+"var",
+[
+"lit",
+"a"
+]
+]
+],
+[
+"var",
+[
+"lit",
+"S"
+]
+]
+]
+]
+],
+"index": [
+"a"
+],
+"composition": "lift(a from S to the ground set) . collect(violating assignments) . restrict(to minimal sets)",
+"level": 1,
+"promotion": {
+"learn_seconds": 3.742,
+"facts_learned": 50,
+"generate_seconds": 0.001,
+"instances": 50,
+"promoted": true
+},
+"type": "Rel(a: ground)",
+"cost_seconds": 3.743,
+"saved_seconds": 0.0,
+"misfits": 3
+},
+{
+"procedure": "forbidden family",
+"origin": "O15:forbidden[a]",
+"definition": "forbidden configurations: assignments of a in the ground set violating ~member((factor * a), S)",
+"payoff": 0,
+"template": [
+"not",
+[
+"not",
+[
+"member",
+[
+"mul",
+[
+"param",
+[
+"lit",
+"factor"
+]
+],
+[
+"var",
+[
+"lit",
+"a"
+]
+]
+],
+[
+"var",
+[
+"lit",
+"S"
+]
+]
+]
+]
+],
+"index": [
+"a"
+],
+"composition": "lift(a from S to the ground set) . collect(violating assignments) . restrict(to minimal sets)",
+"level": 1,
+"promotion": {
+"learn_seconds": 3.762,
+"facts_learned": 50,
+"generate_seconds": 0.001,
+"instances": 50,
+"promoted": true
+},
+"type": "Rel(a: ground)",
+"cost_seconds": 3.763,
+"saved_seconds": 0.0,
+"misfits": 2
+},
+{
+"level": "trace",
+"origin": "trace:O15",
+"key": "max/Subsets",
+"steps": [
+"direct",
+"families",
+"build",
+"witness naming",
+"local search",
+"probing",
+"naming",
+"cegar",
+"necessary information"
+],
+"paid": "cegar",
+"supported_by": [
+"cegar"
+],
+"indispensable": [
+"cegar"
+]
+},
+{
+"level": "procedure",
+"name": "procedure: direct -> families -> build -> local search -> naming -> cegar",
+"origin": "procedure: direct -> families -> build -> local search -> naming -> cegar",
+"steps": [
+"direct",
+"families",
+"build",
+"local search",
+"naming",
+"cegar"
+],
+"instances": [
+"C09",
+"O15",
+"O16"
+],
+"type": "Op(Problem -> Answer)"
+},
+{
+"level": "name",
+"name": "procedure: direct -> families -> build -> local search -> naming -> cegar",
+"kind": "procedure",
+"definition": "direct -> families -> build -> local search -> naming -> cegar",
+"origin": "the engine's own traces",
+"evidence": null,
+"type": "Op(Problem -> Answer)",
+"facts": 2,
+"size": 6,
+"score": -4,
+"uses": 0
+},
+{
+"name": "O16:N",
+"formula": "(-3/4)*a(n) + (1/8)*(n * a(n)) + (-1/8)*a(n-1) + (-1/8)*a(n-2) + (5/8)*a(n-3) + (-1/8)*(n * a(n-3)) + (1)*1 = 0",
+"terms": {
+"0": "0",
+"1": "1",
+"2": "1",
+"3": "2",
+"4": "3",
+"5": "3",
+"6": "3",
+"7": "4",
+"8": "4",
+"9": "4",
+"10": "5",
+"11": "5",
+"12": "5",
+"13": "6",
+"14": "6",
+"15": "6",
+"16": "7",
+"17": "7",
+"18": "7",
+"19": "8",
+"20": "8",
+"21": "8",
+"22": "9",
+"23": "9",
+"24": "9",
+"25": "10",
+"26": "10",
+"27": "10",
+"28": "11",
+"29": "11",
+"30": "11",
+"31": "12",
+"32": "12",
+"33": "12",
+"34": "13",
+"35": "13",
+"36": "13",
+"37": "14",
+"38": "14",
+"39": "14"
+},
+"kind": "named sequence",
+"definition": "the sequence fixed by (-3/4)*a(n) + (1/8)*(n * a(n)) + (-1/8)*a(n-1) + (-1/8)*a(n-2) + (5/8)*a(n-3) + (-1/8)*(n * a(n-3)) + (1)*1 = 0 and its first terms"
+},
+{
+"level": "certificate",
+"origin": "O16:witness[N]",
+"why": "Witness naming: no template (coordinates polynomial in the size, or a predicate on coordinates) fits the witnesses (recorded as a naming certificate)"
+},
+{
+"level": "certificate",
+"origin": "O16:witness[m]",
+"why": "Witness naming: fewer than two sizes could be solved exhaustively"
+},
+{
+"procedure": "forbidden family",
+"origin": "O16:forbidden[a,b]",
+"definition": "forbidden configurations: assignments of a, b in the ground set violating ((a = b) | (((a + b) % m) != 0))",
+"payoff": 0,
+"template": [
+"not",
+[
+"or",
+[
+"eq",
+[
+"var",
+[
+"lit",
+"a"
+]
+],
+[
+"var",
+[
+"lit",
+"b"
+]
+]
+],
+[
+"ne",
+[
+"mod",
+[
+"add",
+[
+"var",
+[
+"lit",
+"a"
+]
+],
+[
+"var",
+[
+"lit",
+"b"
+]
+]
+],
+[
+"param",
+[
+"lit",
+"m"
+]
+]
+],
+[
+"const",
+0
+]
+]
+]
+],
+"index": [
+"a",
+"b"
+],
+"composition": "lift(a, b from S to the ground set) . collect(violating assignments) . restrict(to minimal sets)",
+"level": 1,
+"promotion": {
+"learn_seconds": 2.073,
+"facts_learned": 175,
+"generate_seconds": 0.005,
+"instances": 175,
+"promoted": true
+},
+"type": "Rel(a, b: ground)",
+"cost_seconds": 2.078,
+"saved_seconds": 0.0
+},
+{
+"procedure": "forbidden family",
+"origin": "O16:forbidden[a,b]",
+"definition": "forbidden configurations: assignments of a, b in the ground set violating ((a = b) | (((a + b) % m) != 0))",
+"payoff": 0,
+"template": [
+"not",
+[
+"or",
+[
+"eq",
+[
+"var",
+[
+"lit",
+"a"
+]
+],
+[
+"var",
+[
+"lit",
+"b"
+]
+]
+],
+[
+"ne",
+[
+"mod",
+[
+"add",
+[
+"var",
+[
+"lit",
+"a"
+]
+],
+[
+"var",
+[
+"lit",
+"b"
+]
+]
+],
+[
+"param",
+[
+"lit",
+"m"
+]
+]
+],
+[
+"const",
+0
+]
+]
+]
+],
+"index": [
+"a",
+"b"
+],
+"composition": "lift(a, b from S to the ground set) . collect(violating assignments) . restrict(to minimal sets)",
+"level": 1,
+"promotion": {
+"learn_seconds": 2.088,
+"facts_learned": 175,
+"generate_seconds": 0.006,
+"instances": 175,
+"promoted": true
+},
+"type": "Rel(a, b: ground)",
+"cost_seconds": 2.094,
+"saved_seconds": 0.0
+},
+{
+"procedure": "forbidden family",
+"origin": "O16:forbidden[a,b]",
+"definition": "forbidden configurations: assignments of a, b in the ground set violating ((a = b) | (((a + b) % m) != 0))",
+"payoff": 0,
+"template": [
+"not",
+[
+"or",
+[
+"eq",
+[
+"var",
+[
+"lit",
+"a"
+]
+],
+[
+"var",
+[
+"lit",
+"b"
+]
+]
+],
+[
+"ne",
+[
+"mod",
+[
+"add",
+[
+"var",
+[
+"lit",
+"a"
+]
+],
+[
+"var",
+[
+"lit",
+"b"
+]
+]
+],
+[
+"param",
+[
+"lit",
+"m"
+]
+]
+],
+[
+"const",
+0
+]
+]
+]
+],
+"index": [
+"a",
+"b"
+],
+"composition": "lift(a, b from S to the ground set) . collect(violating assignments) . restrict(to minimal sets)",
+"level": 1,
+"promotion": {
+"learn_seconds": 2.01,
+"facts_learned": 175,
+"generate_seconds": 0.004,
+"instances": 175,
+"promoted": true
+},
+"type": "Rel(a, b: ground)",
+"cost_seconds": 2.014,
+"saved_seconds": 0.0
+},
+{
+"level": "trace",
+"origin": "trace:O16",
+"key": "max/Subsets",
+"steps": [
+"direct",
+"families",
+"build",
+"verbs relation",
+"witness naming",
+"local search",
+"probing",
+"naming",
+"cegar",
+"necessary information"
+],
+"paid": "cegar",
+"supported_by": [
+"cegar",
+"local search"
+],
+"indispensable": []
+},
+{
+"level": "schedule",
+"key": "count/Integers",
+"origin": "schedule:count/Integers",
+"wins": {
+"full": 1.0,
+"small": 2.1
+}
+},
+{
+"name": "O17:limit",
+"formula": "(-1)*a(n) + (-1)*a(n-1) + (-1)*a(n-2) + (-2)*1 + (1)*(n * 1) = 0",
+"terms": {
+"0": "0",
+"1": "0",
+"2": "0",
+"3": "1",
+"4": "1",
+"5": "1",
+"6": "2",
+"7": "2",
+"8": "2",
+"9": "3",
+"10": "3",
+"11": "3",
+"12": "4",
+"13": "4",
+"14": "4",
+"15": "5",
+"16": "5",
+"17": "5",
+"18": "6",
+"19": "6",
+"20": "6",
+"21": "7",
+"22": "7",
+"23": "7",
+"24": "8",
+"25": "8",
+"26": "8",
+"27": "9",
+"28": "9",
+"29": "9",
+"30": "10",
+"31": "10",
+"32": "10",
+"33": "11",
+"34": "11",
+"35": "11",
+"36": "12",
+"37": "12",
+"38": "12",
+"39": "13"
+},
+"kind": "named sequence",
+"definition": "the sequence fixed by (-1)*a(n) + (-1)*a(n-1) + (-1)*a(n-2) + (-2)*1 + (1)*(n * 1) = 0 and its first terms"
+},
+{
+"level": "trace",
+"origin": "trace:O17",
+"key": "count/Integers",
+"steps": [
+"direct",
+"verbs relation",
+"necessary information"
+],
+"paid": "verbs relation",
+"supported_by": [
+"verbs relation"
+],
+"indispensable": [
+"verbs relation"
+]
+},
+{
+"level": "name",
+"name": "O18: condition (t[0] <= t[1])",
+"kind": "indispensable condition",
+"definition": "(t[0] <= t[1])",
+"origin": "O18",
+"evidence": null,
+"type": "Bool",
+"facts": 1,
+"size": 1,
+"score": 0,
+"uses": 0
+},
+{
+"level": "name",
+"name": "O18: condition (t[1] <= t[2])",
+"kind": "indispensable condition",
+"definition": "(t[1] <= t[2])",
+"origin": "O18",
+"evidence": null,
+"type": "Bool",
+"facts": 1,
+"size": 1,
+"score": 0,
+"uses": 0
+},
+{
+"level": "name",
+"name": "O18: condition (((t[0] + t[1]) + t[2]) = perimeter)",
+"kind": "indispensable condition",
+"definition": "(((t[0] + t[1]) + t[2]) = perimeter)",
+"origin": "O18",
+"evidence": null,
+"type": "Bool",
+"facts": 1,
+"size": 1,
+"score": 0,
+"uses": 0
+},
+{
+"level": "name",
+"name": "O18: condition (t[2] < (t[0] + t[1]))",
+"kind": "indispensable condition",
+"definition": "(t[2] < (t[0] + t[1]))",
+"origin": "O18",
+"evidence": null,
+"type": "Bool",
+"facts": 1,
+"size": 1,
+"score": 0,
+"uses": 0
+},
+{
+"level": "trace",
+"origin": "trace:O18",
+"key": "count/Tuples",
+"steps": [
+"direct",
+"necessary information"
+],
+"paid": "direct",
+"supported_by": [
+"direct"
+],
+"indispensable": [
+"direct"
+]
+}
+]

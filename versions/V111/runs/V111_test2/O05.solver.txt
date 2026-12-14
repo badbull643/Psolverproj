@@ -1,0 +1,39 @@
+EVIDENCE REPORT for O05
+Question kind: count; constants: {'rows': 2, 'cols': 30}
+Direct evaluation did not finish in 2.001 s
+Small cases, varying cols (others actual): 0: 1, 1: 1, 2: 2, 3: 3, 4: 5, 5: 8, 6: 13, 7: 21
+  Named sequence O05:cols: defined by its relation; stored with 40 terms
+  Description: relation from verbs: (-1)*a(n) + (1)*a(n-1) + (1)*a(n-2) = 0 (checked on 3 terms it was not fitted to)
+  Prediction at cols = 30: 1346269
+Small cases, varying cols (others small): 0: 1, 1: 1, 2: 2, 3: 3, 4: 5, 5: 8, 6: 13, 7: 21
+  Description: relation from verbs: (-1)*a(n) + (1)*a(n-1) + (1)*a(n-2) = 0 (checked on 3 terms it was not fitted to)
+  Prediction at cols = 30: 1346269
+Full-size stage stopped at the end of its time window.
+Direct evaluation did not finish in 2.002 s
+Full-size stage stopped at the end of its time window.
+Direct evaluation did not finish in 2.002 s
+Full-size stage stopped at the end of its time window.
+Direct evaluation did not finish in 2.003 s
+Direct evaluation did not finish in 2.002 s
+Direct evaluation did not finish in 2.002 s
+Direct evaluation did not finish in 2.002 s
+Direct evaluation did not finish in 2.003 s
+Direct evaluation did not finish in 2.002 s
+Direct evaluation did not finish in 2.002 s
+Direct evaluation did not finish in 2.002 s
+Direct evaluation did not finish in 2.002 s
+Direct evaluation did not finish in 2.002 s
+Direct evaluation did not finish in 2.001 s
+Direct evaluation did not finish in 2.002 s
+Direct evaluation did not finish in 2.002 s
+Direct evaluation did not finish in 2.002 s
+Direct evaluation did not finish in 2.002 s
+Direct evaluation did not finish in 0.824 s
+Time allocation (V111): direct 36.9 s, gain 0.00; small[rows|others_actual] 12.6 s, gain 0.10; small[rows|others_small] 0.1 s, gain 0.30; small[cols|others_actual] 3.5 s, gain 3.80; small[cols|others_small] 3.1 s, gain 0.80; full 0.2 s, gain 0.00. Slices chosen by the planner 0, by the V94 rule 34; planner CPU 7.07 s
+  Control arm (V77): full did not beat the plain route at equal cost (levels 0 against 3); record 1 won, 6 not
+Ideas named from necessary information:
+  Necessary information: no small case with enough objects and more than one answer
+Route record (count/Subsets): {'full': 1.0, 'small': 2.1}
+Self-record: the answer was supported by ['verbs relation']; indispensable step: verbs relation
+Self-record: operations that have never paid in 6+ attempts (given less time): necessary information
+ANSWER: 1346269   [evidence: pattern; relation from verbs in cols, 3 held-out checks: (-1)*a(n) + (1)*a(n-1) + (1)*a(n-2) = 0]

@@ -1,0 +1,50 @@
+EVIDENCE REPORT for O03
+Question kind: count; constants: {'n': 10}
+Direct evaluation did not finish in 2.002 s
+Small cases, varying n (others actual): 0: 1, 1: 0, 2: 1, 3: 2, 4: 9, 5: 44, 6: 265, 7: 1854, 8: 14833, 9: 133496
+  Named sequence O03:n: defined by its relation; stored with 40 terms
+  Description: relation from verbs: (-1)*a(n) + (-1)*a(n-1) + (1)*(n * a(n-1)) + (-1)*a(n-2) + (1)*(n * a(n-2)) = 0 (checked on 2 terms it was not fitted to)
+  Prediction at n = 10: 1334961
+Direct evaluation did not finish in 2.678 s
+Direct evaluation did not finish in 2.545 s
+Direct evaluation did not finish in 2.419 s
+Direct evaluation did not finish in 2.296 s
+Direct evaluation did not finish in 2.181 s
+Full-size stage stopped at the end of its time window.
+Full-size stage stopped at the end of its time window.
+Full-size stage stopped at the end of its time window.
+Direct evaluation did not finish in 2.062 s
+Direct evaluation did not finish in 2.002 s
+Direct evaluation did not finish in 2.002 s
+Direct evaluation did not finish in 2.002 s
+Direct evaluation did not finish in 2.002 s
+Direct evaluation did not finish in 2.001 s
+Direct evaluation did not finish in 2.002 s
+Direct evaluation did not finish in 2.002 s
+Direct evaluation did not finish in 2.002 s
+Direct evaluation did not finish in 2.002 s
+Direct evaluation did not finish in 2.002 s
+Direct evaluation did not finish in 2.001 s
+Direct evaluation did not finish in 2.003 s
+Direct evaluation did not finish in 2.001 s
+Direct evaluation did not finish in 2.002 s
+Direct evaluation did not finish in 2.002 s
+Direct evaluation did not finish in 2.001 s
+Direct evaluation did not finish in 2.003 s
+Direct evaluation did not finish in 2.002 s
+Direct evaluation did not finish in 2.001 s
+Direct evaluation did not finish in 1.06 s
+Time allocation (V111): direct 55.3 s, gain 0.00; small[n|others_actual] 0.9 s, gain 4.00; full 0.2 s, gain 0.00. Slices chosen by the planner 5, by the V94 rule 26; planner CPU 0.04 s
+  Planner against the V94 rule (planner CPU charged): 0.386 against 0.000 evidence per second; record 3 of 5
+  Control arm (V77): full did not beat the plain route at equal cost (levels 0 against 3); record 1 won, 4 not
+Ideas named from necessary information:
+  Necessary information: "q14" (the number of the entries as (place, value) where the two coordinates are equal) is a sufficient summary on every small case (sizes [4, 5, 6]): the answer is constant on each of its 15 fibres over 864 objects
+  Necessary information: "q25" (the coordinate sum of the entries as (place, value) where the two coordinates are equal) is a sufficient summary on every small case (sizes [4, 5, 6]): the answer is constant on each of its 43 fibres over 864 objects
+  Necessary information: "q80" (the smallest coordinate among the entries as (place, value) where the two coordinates are equal) is a sufficient summary on every small case (sizes [4, 5, 6]): the answer is constant on each of its 18 fibres over 864 objects
+  Two constants: table of (size, summary value) for sizes [1, 2, 3, 4, 5, 6, 7, 8]; 0 of 1 columns described and named
+Route record (count/Permutations): {'full': 1.0, 'small': 1.5}
+Self-record: the answer was supported by ['verbs relation']; indispensable step: verbs relation
+Self-application: named "procedure: direct -> verbs relation" from the traces of O01 and O03
+ANSWER: 1334961   [evidence: pattern; relation from verbs in n, 2 held-out checks: (-1)*a(n) + (-1)*a(n-1) + (1)*(n * a(n-1)) + (-1)*a(n-2) + (1)*(n * a(n-2)) = 0]
+Named in this run (ranked by compression): summary q14 [sufficient summary, score 55]; summary q80 [sufficient summary, score 45]; summary q25 [sufficient summary, score 17]
+

@@ -1,0 +1,465 @@
+[
+{
+"level": "schedule",
+"key": "min/Subsets",
+"origin": "schedule:min/Subsets",
+"wins": {
+"full": 3.4,
+"small": 1.0
+}
+},
+{
+"level": "ops",
+"origin": "ops",
+"record": {
+"necessary information": {
+"attempts": 2,
+"payoffs": 0,
+"demoted": false,
+"unsupporting": 2
+},
+"direct": {
+"attempts": 3,
+"payoffs": 0,
+"demoted": false
+},
+"verbs relation": {
+"attempts": 1,
+"payoffs": 1,
+"demoted": false
+},
+"witness naming": {
+"attempts": 1,
+"payoffs": 0,
+"demoted": false,
+"unsupporting": 1
+},
+"build": {
+"attempts": 2,
+"payoffs": 0,
+"demoted": false,
+"unsupporting": 2
+},
+"planner vs V94": {
+"attempts": 3,
+"payoffs": 0,
+"demoted": false
+},
+"witness vs plain": {
+"attempts": 1,
+"payoffs": 0,
+"demoted": false,
+"losses": 1
+},
+"full vs plain": {
+"attempts": 2,
+"payoffs": 1,
+"demoted": false,
+"losses": 1
+},
+"families": {
+"attempts": 2,
+"payoffs": 0,
+"demoted": false,
+"unsupporting": 1
+},
+"local search": {
+"attempts": 1,
+"payoffs": 0,
+"demoted": false,
+"unsupporting": 1
+},
+"naming": {
+"attempts": 1,
+"payoffs": 0,
+"demoted": false,
+"unsupporting": 1
+},
+"cegar": {
+"attempts": 1,
+"payoffs": 1,
+"demoted": false
+}
+}
+},
+{
+"level": "certificate",
+"origin": "C09:witness[board]",
+"why": "Witness naming: no template (coordinates polynomial in the size, or a predicate on coordinates) fits the witnesses (recorded as a naming certificate)"
+},
+{
+"procedure": "requirement family",
+"origin": "C09:requires[sq]",
+"definition": "T(sq) = {e in ground : (member(sq, singleton(e)) | exists(q in singleton(e): (((q[0] = sq[0]) | (q[1] = sq[1])) | (abs((q[0] - sq[0])) = abs((q[1] - sq[1]))))))}",
+"payoff": 0,
+"template": [
+"or",
+[
+"member",
+[
+"var",
+[
+"lit",
+"sq"
+]
+],
+[
+"singleton",
+[
+"var",
+[
+"lit",
+"__e"
+]
+]
+]
+],
+[
+"exists",
+[
+"var",
+[
+"lit",
+"q"
+]
+],
+[
+"singleton",
+[
+"var",
+[
+"lit",
+"__e"
+]
+]
+],
+[
+"or",
+[
+"or",
+[
+"eq",
+[
+"index",
+[
+"var",
+[
+"lit",
+"q"
+]
+],
+[
+"const",
+0
+]
+],
+[
+"index",
+[
+"var",
+[
+"lit",
+"sq"
+]
+],
+[
+"const",
+0
+]
+]
+],
+[
+"eq",
+[
+"index",
+[
+"var",
+[
+"lit",
+"q"
+]
+],
+[
+"const",
+1
+]
+],
+[
+"index",
+[
+"var",
+[
+"lit",
+"sq"
+]
+],
+[
+"const",
+1
+]
+]
+]
+],
+[
+"eq",
+[
+"abs",
+[
+"sub",
+[
+"index",
+[
+"var",
+[
+"lit",
+"q"
+]
+],
+[
+"const",
+0
+]
+],
+[
+"index",
+[
+"var",
+[
+"lit",
+"sq"
+]
+],
+[
+"const",
+0
+]
+]
+]
+],
+[
+"abs",
+[
+"sub",
+[
+"index",
+[
+"var",
+[
+"lit",
+"q"
+]
+],
+[
+"const",
+1
+]
+],
+[
+"index",
+[
+"var",
+[
+"lit",
+"sq"
+]
+],
+[
+"const",
+1
+]
+]
+]
+]
+]
+]
+]
+],
+"index": "sq",
+"composition": "restrict(sq := i) . collect(e in ground) . transform(S -> {e}) applied to the clause",
+"level": 1,
+"promotion": {
+"learn_seconds": 0.472,
+"facts_learned": 6,
+"generate_seconds": 0.011,
+"instances": 64,
+"promoted": true
+},
+"type": "Func(sq: ground, Set(ground))",
+"cost_seconds": 0.483,
+"saved_seconds": 0.944,
+"uses": 2
+},
+{
+"level": "name",
+"name": "process: add one element",
+"kind": "process",
+"definition": "S -> S + {e}",
+"origin": "the type of the objects in C09",
+"evidence": null,
+"type": "Op(object -> object)",
+"facts": 0,
+"size": 1,
+"score": -1,
+"uses": 0
+},
+{
+"level": "name",
+"name": "process: remove one element",
+"kind": "process",
+"definition": "S -> S - {e}",
+"origin": "the type of the objects in C09",
+"evidence": null,
+"type": "Op(object -> object)",
+"facts": 0,
+"size": 1,
+"score": -1,
+"uses": 0
+},
+{
+"level": "name",
+"name": "process: exchange one element",
+"kind": "process",
+"definition": "S -> S - {a} + {b}",
+"origin": "the type of the objects in C09",
+"evidence": null,
+"type": "Op(object -> object)",
+"facts": 0,
+"size": 1,
+"score": -1,
+"uses": 0
+},
+{
+"level": "trace",
+"origin": "trace:C09",
+"key": "min/Subsets",
+"steps": [
+"direct",
+"witness naming",
+"families",
+"build",
+"local search",
+"naming",
+"cegar",
+"necessary information"
+],
+"paid": "cegar",
+"supported_by": [
+"cegar",
+"families"
+],
+"indispensable": []
+},
+{
+"level": "schedule",
+"key": "sum/Integers",
+"origin": "schedule:sum/Integers",
+"wins": {
+"full": 1.0,
+"small": 1.7
+}
+},
+{
+"level": "trace",
+"origin": "trace:O07",
+"key": "sum/Integers",
+"steps": [
+"direct"
+],
+"paid": null,
+"supported_by": [
+"families"
+],
+"indispensable": [
+"families"
+]
+},
+{
+"level": "schedule",
+"key": "count/Functions",
+"origin": "schedule:count/Functions",
+"wins": {
+"full": 1.0,
+"small": 2.1
+}
+},
+{
+"name": "O13:vertices",
+"formula": "(1)*a(n) + (-1/2)*(n * a(n)) + (-1)*a(n-1) + (1/2)*(n * a(n-1)) + (-2)*a(n-2) + (1)*(n * a(n-2)) = 0",
+"terms": {
+"0": "1",
+"1": "0",
+"2": "6",
+"3": "6",
+"4": "18",
+"5": "30",
+"6": "66",
+"7": "126",
+"8": "258",
+"9": "510",
+"10": "1026",
+"11": "2046",
+"12": "4098",
+"13": "8190",
+"14": "16386",
+"15": "32766",
+"16": "65538",
+"17": "131070",
+"18": "262146",
+"19": "524286",
+"20": "1048578",
+"21": "2097150",
+"22": "4194306",
+"23": "8388606",
+"24": "16777218",
+"25": "33554430",
+"26": "67108866",
+"27": "134217726",
+"28": "268435458",
+"29": "536870910",
+"30": "1073741826",
+"31": "2147483646",
+"32": "4294967298",
+"33": "8589934590",
+"34": "17179869186",
+"35": "34359738366",
+"36": "68719476738",
+"37": "137438953470",
+"38": "274877906946",
+"39": "549755813886"
+},
+"kind": "named sequence",
+"definition": "the sequence fixed by (1)*a(n) + (-1/2)*(n * a(n)) + (-1)*a(n-1) + (1/2)*(n * a(n-1)) + (-2)*a(n-2) + (1)*(n * a(n-2)) = 0 and its first terms"
+},
+{
+"level": "name",
+"name": "process: recolour one point",
+"kind": "process",
+"definition": "f -> f with the value at one point changed",
+"origin": "the type of the objects in O13",
+"evidence": null,
+"type": "Op(object -> object)",
+"facts": 0,
+"size": 1,
+"score": -1,
+"uses": 0
+},
+{
+"level": "trace",
+"origin": "trace:O13",
+"key": "count/Functions",
+"steps": [
+"direct",
+"verbs relation",
+"families",
+"build",
+"necessary information"
+],
+"paid": "verbs relation",
+"supported_by": [
+"verbs relation"
+],
+"indispensable": [
+"verbs relation"
+]
+}
+]

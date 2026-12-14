@@ -1,0 +1,13 @@
+EVIDENCE REPORT for O07
+Question kind: sum; constants: {'b': 19, 'c': 99}
+Direct evaluation did not finish in 2.002 s; searched up to 1396737, found [1, 9, 10, 18]
+Direct evaluation did not finish in 5.079 s; searched up to 3753985, found [1, 9, 10, 18]
+Direct evaluation did not finish in 9.14 s; searched up to 6610945, found [1, 9, 10, 18]
+Direct evaluation did not finish in 8.002 s; searched up to 5883905, found [1, 9, 10, 18]
+Direct evaluation did not finish in 8.001 s; searched up to 5709825, found [1, 9, 10, 18]
+Direct evaluation did not finish in 2.539 s; searched up to 1759233, found [1, 9, 10, 18]
+Time allocation (V111): direct 34.8 s, gain 1.00; small[b|others_actual] 0.0 s, gain 0.00; small[b|others_small] 0.0 s, gain 0.00; small[c|others_actual] 0.0 s, gain 0.00; small[c|others_small] 21.0 s, gain 0.00. Slices chosen by the planner 6, by the V94 rule 3; planner CPU 1.23 s
+  Planner against the V94 rule (planner CPU charged): 0.000 against 0.080 evidence per second; record 0 of 2
+Route record (sum/Integers): {'full': 1.0, 'small': 1.5}
+Self-record: the answer was supported by ['families']; indispensable step: families
+ANSWER: 38   [evidence: partial; all solutions up to 1759233 (the search did not finish)]

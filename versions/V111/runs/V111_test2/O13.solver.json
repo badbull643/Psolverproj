@@ -1,0 +1,90 @@
+{
+ "problem": "O13",
+ "kind": "count",
+ "params": {
+  "vertices": 20,
+  "colours": 3
+ },
+ "budget": 60.0,
+ "stages": {
+  "direct": {
+   "status": "timeout",
+   "count_so_far": "0",
+   "checked": "86017",
+   "seconds": "0.628"
+  },
+  "small_cases": {
+   "vertices | others_actual": {
+    "values": {
+     "0": "1",
+     "1": "0",
+     "2": "6",
+     "3": "6",
+     "4": "18",
+     "5": "30",
+     "6": "66",
+     "7": "126",
+     "8": "258",
+     "9": "510",
+     "10": "1026",
+     "11": "2046",
+     "12": "4098",
+     "13": "8190"
+    },
+    "skipped": [],
+    "description": {
+     "family": "relation from verbs",
+     "formula": "(1)*a(n) + (-1/2)*(n * a(n)) + (-1)*a(n-1) + (1/2)*(n * a(n-1)) + (-2)*a(n-2) + (1)*(n * a(n-2)) = 0",
+     "heldout": 6
+    },
+    "prediction": "1048578"
+   },
+   "colours | others_small": {
+    "values": {
+     "0": "0",
+     "1": "0",
+     "2": "0",
+     "3": "6"
+    },
+    "skipped": [],
+    "build": {
+     "witness_certificates": [],
+     "attempts": [],
+     "result": "not enough terms to build and still hold out 2 (4)"
+    }
+   },
+   "vertices | others_small": {
+    "values": {
+     "0": "1",
+     "1": "0",
+     "2": "6",
+     "3": "6",
+     "4": "18",
+     "5": "30",
+     "6": "66",
+     "7": "126",
+     "8": "258",
+     "9": "510",
+     "10": "1026",
+     "11": "2046",
+     "12": "4098",
+     "13": "8190"
+    },
+    "skipped": [],
+    "description": {
+     "family": "relation from verbs",
+     "formula": "(1)*a(n) + (-1/2)*(n * a(n)) + (-1)*a(n-1) + (1/2)*(n * a(n-1)) + (-2)*a(n-2) + (1)*(n * a(n-2)) = 0",
+     "heldout": 6
+    },
+    "prediction": "1048578"
+   }
+  },
+  "full_size": {
+   "monotone": null
+  }
+ },
+ "answer": 1048578,
+ "strength": "pattern",
+ "how": "relation from verbs in vertices, 6 held-out checks: (1)*a(n) + (-1/2)*(n * a(n)) + (-1)*a(n-1) + (1/2)*(n * a(n-1)) + (-2)*a(n-2) + (1)*(n * a(n-2)) = 0",
+ "seconds": 56.6
+}

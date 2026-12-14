@@ -1,0 +1,47 @@
+{
+ "problem": "O10",
+ "kind": "count",
+ "params": {
+  "pairs": 15
+ },
+ "budget": 60.0,
+ "stages": {
+  "direct": {
+   "status": "timeout",
+   "count_so_far": "147",
+   "checked": "184321",
+   "seconds": "0.671"
+  },
+  "small_cases": {
+   "pairs | others_actual": {
+    "values": {
+     "0": "1",
+     "1": "1",
+     "2": "2",
+     "3": "5",
+     "4": "14",
+     "5": "42",
+     "6": "132",
+     "7": "429",
+     "8": "1430",
+     "9": "4862",
+     "10": "16796"
+    },
+    "skipped": [],
+    "description": {
+     "family": "relation from verbs",
+     "formula": "(-1/4)*a(n) + (-1/4)*(n * a(n)) + (-1/2)*a(n-1) + (1)*(n * a(n-1)) = 0",
+     "heldout": 6
+    },
+    "prediction": "9694845"
+   }
+  },
+  "full_size": {
+   "monotone": null
+  }
+ },
+ "answer": 9694845,
+ "strength": "pattern",
+ "how": "relation from verbs in pairs, 6 held-out checks: (-1/4)*a(n) + (-1/4)*(n * a(n)) + (-1/2)*a(n-1) + (1)*(n * a(n-1)) = 0",
+ "seconds": 57.1
+}

@@ -1,0 +1,71 @@
+EVIDENCE REPORT for O16
+Question kind: max; constants: {'N': 50, 'm': 7}
+Direct evaluation did not finish in 2.002 s; best so far 5
+Small cases, varying N (others actual): 0: 0, 1: 1, 2: 2, 3: 3, 4: 3, 5: 3, 6: 3, 7: 4, 8: 5, 9: 6, 10: 7, 11: 7, 12: 7, 13: 7, 14: 7, 15: 8, 16: 9, 17: 10, 18: 10, 19: 10, 20: 10
+  No description in the library fits. Certificates: 
+  Witness: {'alternating_parity': False}
+  Obligation: find a construction T from the grammar such that T(data) is described by a library family; accept only if it predicts the held-out terms
+  Build result: no construction in the grammar (depth 2) fits and predicts the held-out terms
+Small cases, varying N (others actual): 0: 0, 1: 1, 2: 2, 3: 3, 4: 3, 5: 3, 6: 3, 7: 4, 8: 5, 9: 6, 10: 7, 11: 7, 12: 7, 13: 7, 14: 7, 15: 8, 16: 9, 17: 10, 18: 10, 19: 10, 20: 10, 21: 10
+  No description in the library fits. Certificates: 
+  Witness: {'alternating_parity': False}
+  Obligation: find a construction T from the grammar such that T(data) is described by a library family; accept only if it predicts the held-out terms
+  Build result: no construction in the grammar (depth 2) fits and predicts the held-out terms
+Small cases, varying N (others small): 0: 0, 1: 1, 2: 1, 3: 2, 4: 3, 5: 3, 6: 3, 7: 4, 8: 4, 9: 4, 10: 5, 11: 5, 12: 5, 13: 6, 14: 6, 15: 6, 16: 7, 17: 7, 18: 7, 19: 8, 20: 8
+  Named sequence O16:N: defined by its relation; stored with 40 terms
+  Description: relation from verbs: (-3/4)*a(n) + (1/8)*(n * a(n)) + (-1/8)*a(n-1) + (-1/8)*a(n-2) + (5/8)*a(n-3) + (-1/8)*(n * a(n-3)) + (1)*1 = 0 (checked on 8 terms it was not fitted to)
+Small cases, varying N (others small): 0: 0, 1: 1, 2: 1, 3: 2, 4: 3, 5: 3, 6: 3, 7: 4, 8: 4, 9: 4, 10: 5, 11: 5, 12: 5, 13: 6, 14: 6, 15: 6, 16: 7, 17: 7, 18: 7, 19: 8, 20: 8, 21: 8
+  Description: relation from verbs: (-3/4)*a(n) + (1/8)*(n * a(n)) + (-1/8)*a(n-1) + (-1/8)*a(n-2) + (5/8)*a(n-3) + (-1/8)*(n * a(n-3)) + (1)*1 = 0 (checked on 9 terms it was not fitted to)
+Small cases, varying m (others small): 1: 1, 2: 2, 3: 2, 4: 2, 5: 2, 6: 3, 7: 3
+  No description in the library fits. Certificates: 
+  Witness: None
+  Obligation: None
+  Build result: not enough terms to build and still hold out 2 (7)
+Witness naming: optimal objects collected at sizes 1 (1 optimal, value 1), 2 (1 optimal, value 2), 3 (1 optimal, value 3), 4 (2 optimal, value 3), 5 (4 optimal, value 3), 6 (8 optimal, value 3), 7 (8 optimal, value 4), 8 (4 optimal, value 5), 9 (2 optimal, value 6), 10 (1 optimal, value 7), 11 (2 optimal, value 7), 12 (4 optimal, value 7), 13 (8 optimal, value 7), 14 (16 optimal, value 7), 15 (8 optimal, value 8), 16 (4 optimal, value 9), 17 (2 optimal, value 10)
+Witness naming: no template (coordinates polynomial in the size, or a predicate on coordinates) fits the witnesses (recorded as a naming certificate)
+Witness naming: fewer than two sizes could be solved exhaustively
+Quick local search: 23
+Probing: 175 minimal forbidden sets of sizes [2] (complete up to size 4); they explain the condition on samples
+Naming: named O16:forbidden[a,b]: all 60 learned forbidden sets are covered; 115 more predicted and certified
+Named object O16:forbidden[a,b] (forbidden family) from the probed sets: forbidden configurations: assignments of a, b in the ground set violating ((a = b) | (((a + b) % m) != 0)); evidence {'learned': 60, 'predicted': 115, 'certified': 115}
+Naming: reused procedure "forbidden family" from O04:forbidden[a]: 175 forbidden sets, 175 certified against this problem
+The condition is monotone (subsets of valid sets stayed valid on every sample). Learning constraints from failed candidates: 1 rounds, 175 constraints, status optimal
+Exact optimum: 23 (example [1, 2, 4, 8, 9, 11, 15, 16, 18, 22, 23, 25, 29, 30, 32, 36, 37, 39, 43, 44, 46, 49, 50])
+Full-size stage stopped at the end of its time window.
+Quick local search: 19
+Probing: 175 minimal forbidden sets of sizes [2] (complete up to size 4); they explain the condition on samples
+Naming: named O16:forbidden[a,b]: all 60 learned forbidden sets are covered; 115 more predicted and certified
+Named object O16:forbidden[a,b] (forbidden family) from the probed sets: forbidden configurations: assignments of a, b in the ground set violating ((a = b) | (((a + b) % m) != 0)); evidence {'learned': 60, 'predicted': 115, 'certified': 115}
+Naming: reused procedure "forbidden family" from O04:forbidden[a]: 175 forbidden sets, 175 certified against this problem
+The condition is monotone (subsets of valid sets stayed valid on every sample). Learning constraints from failed candidates: 1 rounds, 175 constraints, status optimal
+Exact optimum: 23 (example [1, 4, 5, 8, 11, 12, 15, 18, 19, 22, 25, 26, 29, 32, 33, 36, 39, 40, 43, 46, 47, 49, 50])
+Full-size stage stopped at the end of its time window.
+Quick local search: 22
+Probing: 175 minimal forbidden sets of sizes [2] (complete up to size 4); they explain the condition on samples
+Naming: named O16:forbidden[a,b]: all 60 learned forbidden sets are covered; 115 more predicted and certified
+Named object O16:forbidden[a,b] (forbidden family) from the probed sets: forbidden configurations: assignments of a, b in the ground set violating ((a = b) | (((a + b) % m) != 0)); evidence {'learned': 60, 'predicted': 115, 'certified': 115}
+Naming: reused procedure "forbidden family" from O04:forbidden[a]: 175 forbidden sets, 175 certified against this problem
+The condition is monotone (subsets of valid sets stayed valid on every sample). Learning constraints from failed candidates: 1 rounds, 175 constraints, status optimal
+Exact optimum: 23 (example [1, 2, 4, 8, 9, 11, 15, 16, 18, 22, 23, 25, 29, 30, 32, 36, 37, 39, 43, 44, 46, 49, 50])
+Full-size stage stopped at the end of its time window.
+Direct evaluation did not finish in 2.002 s; best so far 5
+Direct evaluation did not finish in 2.002 s; best so far 5
+Direct evaluation did not finish in 2.002 s; best so far 5
+Direct evaluation did not finish in 2.002 s; best so far 5
+Direct evaluation did not finish in 2.001 s; best so far 5
+Direct evaluation did not finish in 2.002 s; best so far 5
+Direct evaluation did not finish in 2.001 s; best so far 5
+Direct evaluation did not finish in 2.001 s; best so far 5
+Direct evaluation did not finish in 2.002 s; best so far 5
+Direct evaluation did not finish in 1.894 s; best so far 5
+Time allocation (V111): direct 21.9 s, gain 1.00; small[N|others_actual] 12.4 s, gain 2.20; small[N|others_small] 10.9 s, gain 2.20; small[m|others_actual] 3.0 s, gain 0.00; small[m|others_small] 0.1 s, gain 0.70; witness 0.7 s, gain 0.00; full 7.4 s, gain 3.00. Slices chosen by the planner 0, by the V94 rule 23; planner CPU 0.00 s
+  witness: the plain route is estimated to need 5 s of 48 s, so the escalation was weighted down (estimated, V20)
+  Control arm (V77): witness did not beat the plain route at equal cost (levels 0 against 1); record 1 won, 3 not
+  Control arm (V77): full won the plain route at equal cost (levels 4 against 1); record 3 won, 8 not
+Ideas named from necessary information:
+  Necessary information: no quantity in the grammar (or pair) is sufficient on sizes [3, 4, 5]; least ambiguity 3 conflicting fibres, for "q5" (certificate of insufficiency)
+Route record (max/Subsets): {'full': 3.8, 'small': 1.0}
+Self-record: the answer was supported by ['cegar', 'local search']; no single step was indispensable
+Self-record: operations that have never paid in 6+ attempts (given less time): necessary information
+ANSWER: 23   [evidence: exact-structure; exact: no better set satisfies the constraints learned from failures (assumes the monotonicity seen on samples)]
+

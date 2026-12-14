@@ -1,0 +1,313 @@
+{
+ "problem": "O15",
+ "kind": "max",
+ "params": {
+  "N": 100,
+  "factor": 2
+ },
+ "budget": 60.0,
+ "stages": {
+  "direct": {
+   "status": "timeout",
+   "value": "4",
+   "witness": "[1, 3, 4, 5]",
+   "checked": "194561",
+   "exhausted": "False",
+   "seconds": "0.898"
+  },
+  "small_cases": {
+   "N | others_actual": {
+    "values": {
+     "0": "0",
+     "1": "1",
+     "2": "1",
+     "3": "2",
+     "4": "3",
+     "5": "4",
+     "6": "4",
+     "7": "5",
+     "8": "5",
+     "9": "6",
+     "10": "6",
+     "11": "7",
+     "12": "8",
+     "13": "9",
+     "14": "9",
+     "15": "10",
+     "16": "11",
+     "17": "12",
+     "18": "12",
+     "19": "13",
+     "20": "14",
+     "21": "15"
+    },
+    "skipped": [],
+    "build": {
+     "witness_certificates": [],
+     "attempts": [
+      "divide by 2^n then drop the first 1 terms: no family describes the result",
+      "divide by 2^n then drop the first 2 terms: no family describes the result",
+      "divide by 2^n then ratios a(n) / a(n-1): no family describes the result",
+      "divide by 2^n then divide by n!: no family describes the result",
+      "divide by 2^n then divide by 3^n: no family describes the result",
+      "divide by 3^n then differences a(n) - a(n-1): no family describes the result",
+      "divide by 3^n then partial sums: no family describes the result",
+      "divide by 3^n then drop the first 1 terms: no family describes the result",
+      "divide by 3^n then drop the first 2 terms: no family describes the result",
+      "divide by 3^n then ratios a(n) / a(n-1): no family describes the result",
+      "divide by 3^n then divide by n!: no family describes the result",
+      "divide by 3^n then divide by 2^n: no family describes the result"
+     ],
+     "witness": {
+      "alternating_parity": false
+     },
+     "obligation": "find a construction T from the grammar such that T(data) is described by a library family; accept only if it predicts the held-out terms",
+     "result": "no construction in the grammar (depth 2) fits and predicts the held-out terms"
+    }
+   },
+   "N | others_small": {
+    "values": {
+     "0": "0",
+     "1": "1",
+     "2": "1",
+     "3": "2",
+     "4": "3",
+     "5": "4",
+     "6": "4",
+     "7": "5",
+     "8": "5",
+     "9": "6",
+     "10": "6",
+     "11": "7",
+     "12": "8",
+     "13": "9",
+     "14": "9",
+     "15": "10",
+     "16": "11",
+     "17": "12",
+     "18": "12",
+     "19": "13",
+     "20": "14",
+     "21": "15"
+    },
+    "skipped": [],
+    "build": {
+     "witness_certificates": [],
+     "attempts": [
+      "divide by 2^n then drop the first 1 terms: no family describes the result",
+      "divide by 2^n then drop the first 2 terms: no family describes the result",
+      "divide by 2^n then ratios a(n) / a(n-1): no family describes the result",
+      "divide by 2^n then divide by n!: no family describes the result",
+      "divide by 2^n then divide by 3^n: no family describes the result",
+      "divide by 3^n then differences a(n) - a(n-1): no family describes the result",
+      "divide by 3^n then partial sums: no family describes the result",
+      "divide by 3^n then drop the first 1 terms: no family describes the result",
+      "divide by 3^n then drop the first 2 terms: no family describes the result",
+      "divide by 3^n then ratios a(n) / a(n-1): no family describes the result",
+      "divide by 3^n then divide by n!: no family describes the result",
+      "divide by 3^n then divide by 2^n: no family describes the result"
+     ],
+     "witness": {
+      "alternating_parity": false
+     },
+     "obligation": "find a construction T from the grammar such that T(data) is described by a library family; accept only if it predicts the held-out terms",
+     "result": "no construction in the grammar (depth 2) fits and predicts the held-out terms"
+    }
+   }
+  },
+  "full_size": {
+   "quick_local_search": {
+    "value": "66"
+   },
+   "monotone": "down",
+   "probes": 564945,
+   "forbidden_sets": 50,
+   "explains": true,
+   "cegar": {
+    "status": "optimal",
+    "value": "67",
+    "witness": "[1, 3, 4, 5, 7, 9, 11, 13, 15, 16, 17, 19, 20, 21, 23, 24, 25, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 8 ...",
+    "rounds": "1",
+    "cuts": "50",
+    "named": "None"
+   }
+  }
+ },
+ "named_objects": [
+  {
+   "name": "O15:forbidden[a]",
+   "kind": "forbidden family",
+   "definition": "forbidden configurations: assignments of a in the ground set violating ~member((factor * a), S)",
+   "evidence": {
+    "learned": 50,
+    "predicted": 0,
+    "certified": 0
+   },
+   "procedure": "forbidden family",
+   "status": "named from probing",
+   "template": [
+    "not",
+    [
+     "not",
+     [
+      "member",
+      [
+       "mul",
+       [
+        "param",
+        [
+         "lit",
+         "factor"
+        ]
+       ],
+       [
+        "var",
+        [
+         "lit",
+         "a"
+        ]
+       ]
+      ],
+      [
+       "var",
+       [
+        "lit",
+        "S"
+       ]
+      ]
+     ]
+    ]
+   ],
+   "index": [
+    "a"
+   ],
+   "composition": "lift(a from S to the ground set) . collect(violating assignments) . restrict(to minimal sets)",
+   "promotion": {
+    "learn_seconds": 3.886,
+    "facts_learned": 50,
+    "generate_seconds": 0.0,
+    "instances": 50,
+    "promoted": true
+   },
+   "type": "Rel(a: ground)"
+  },
+  {
+   "name": "O15:forbidden[a]",
+   "kind": "forbidden family",
+   "definition": "forbidden configurations: assignments of a in the ground set violating ~member((factor * a), S)",
+   "evidence": {
+    "learned": 50,
+    "predicted": 0,
+    "certified": 0
+   },
+   "procedure": "forbidden family",
+   "status": "named from probing",
+   "template": [
+    "not",
+    [
+     "not",
+     [
+      "member",
+      [
+       "mul",
+       [
+        "param",
+        [
+         "lit",
+         "factor"
+        ]
+       ],
+       [
+        "var",
+        [
+         "lit",
+         "a"
+        ]
+       ]
+      ],
+      [
+       "var",
+       [
+        "lit",
+        "S"
+       ]
+      ]
+     ]
+    ]
+   ],
+   "index": [
+    "a"
+   ],
+   "composition": "lift(a from S to the ground set) . collect(violating assignments) . restrict(to minimal sets)",
+   "promotion": {
+    "learn_seconds": 3.742,
+    "facts_learned": 50,
+    "generate_seconds": 0.001,
+    "instances": 50,
+    "promoted": true
+   },
+   "type": "Rel(a: ground)"
+  },
+  {
+   "name": "O15:forbidden[a]",
+   "kind": "forbidden family",
+   "definition": "forbidden configurations: assignments of a in the ground set violating ~member((factor * a), S)",
+   "evidence": {
+    "learned": 50,
+    "predicted": 0,
+    "certified": 0
+   },
+   "procedure": "forbidden family",
+   "status": "named from probing",
+   "template": [
+    "not",
+    [
+     "not",
+     [
+      "member",
+      [
+       "mul",
+       [
+        "param",
+        [
+         "lit",
+         "factor"
+        ]
+       ],
+       [
+        "var",
+        [
+         "lit",
+         "a"
+        ]
+       ]
+      ],
+      [
+       "var",
+       [
+        "lit",
+        "S"
+       ]
+      ]
+     ]
+    ]
+   ],
+   "index": [
+    "a"
+   ],
+   "composition": "lift(a from S to the ground set) . collect(violating assignments) . restrict(to minimal sets)",
+   "promotion": {
+    "learn_seconds": 3.762,
+    "facts_learned": 50,
+    "generate_seconds": 0.001,
+    "instances": 50,
+    "promoted": true
+   },
+   "type": "Rel(a: ground)"
+  }
+ ],
+ "answer": 67,
+ "strength": "exact-structure",
+ "how": "exact: no better set satisfies the constraints learned from failures (assumes the monotonicity seen on samples)",
+ "seconds": 57.6
+}

@@ -1,0 +1,38 @@
+EVIDENCE REPORT for O04
+Question kind: count; constants: {'n': 40}
+Direct evaluation did not finish in 2.001 s
+Small cases, varying n (others actual): 0: 1, 1: 2, 2: 3, 3: 5, 4: 8, 5: 13, 6: 21, 7: 34, 8: 55, 9: 89, 10: 144, 11: 233, 12: 377, 13: 610, 14: 987, 15: 1597, 16: 2584, 17: 4181, 18: 6765, 19: 10946, 20: 17711, 21: 28657, 22: 46368
+  Named sequence O04:n: defined by its relation; stored with 40 terms
+  Description: relation from verbs: (-1)*a(n) + (1)*a(n-1) + (1)*a(n-2) = 0 (checked on 18 terms it was not fitted to)
+  Prediction at n = 40: 267914296
+Direct evaluation did not finish in 2.118 s
+Probing: 39 minimal forbidden sets of sizes [2] (complete up to size 4); they explain the condition on samples
+Naming: named O04:forbidden[a]: all 39 learned forbidden sets are covered; 0 more predicted and certified
+Named object O04:forbidden[a] (forbidden family) from the probed sets: forbidden configurations: assignments of a in the ground set violating ~member((a + 1), S); evidence {'learned': 39, 'predicted': 0, 'certified': 0}
+Full-size stage stopped at the end of its time window.
+Probing: 39 minimal forbidden sets of sizes [2] (complete up to size 4); they explain the condition on samples
+Naming: named O04:forbidden[a]: all 39 learned forbidden sets are covered; 0 more predicted and certified
+Named object O04:forbidden[a] (forbidden family) from the probed sets: forbidden configurations: assignments of a in the ground set violating ~member((a + 1), S); evidence {'learned': 39, 'predicted': 0, 'certified': 0}
+Full-size stage stopped at the end of its time window.
+Direct evaluation did not finish in 2.002 s
+Probing: 39 minimal forbidden sets of sizes [2] (complete up to size 4); they explain the condition on samples
+Naming: named O04:forbidden[a]: all 39 learned forbidden sets are covered; 0 more predicted and certified
+Named object O04:forbidden[a] (forbidden family) from the probed sets: forbidden configurations: assignments of a in the ground set violating ~member((a + 1), S); evidence {'learned': 39, 'predicted': 0, 'certified': 0}
+Full-size stage stopped at the end of its time window.
+Direct evaluation did not finish in 2.002 s
+Direct evaluation did not finish in 2.002 s
+Direct evaluation did not finish in 2.001 s
+Direct evaluation did not finish in 2.004 s
+Direct evaluation did not finish in 2.001 s
+Direct evaluation did not finish in 2.002 s
+Direct evaluation did not finish in 2.002 s
+Direct evaluation did not finish in 0.502 s
+Time allocation (V111): direct 20.7 s, gain 0.00; small[n|others_actual] 12.1 s, gain 5.30; full 23.8 s, gain 0.00. Slices chosen by the planner 2, by the V94 rule 15; planner CPU 0.03 s
+  Planner against the V94 rule (planner CPU charged): 0.373 against 0.000 evidence per second; record 4 of 6
+  Control arm (V77): full did not beat the plain route at equal cost (levels 0 against 3); record 1 won, 5 not
+Ideas named from necessary information:
+  Necessary information: no quantity in the grammar (or pair) is sufficient on sizes [3, 4, 5]; least ambiguity 3 conflicting fibres, for "q3" (certificate of insufficiency)
+Route record (count/Subsets): {'full': 1.0, 'small': 1.5}
+Self-record: the answer was supported by ['verbs relation']; indispensable step: verbs relation
+Self-record: operations that have never paid in 6+ attempts (given less time): necessary information
+ANSWER: 267914296   [evidence: pattern; relation from verbs in n, 18 held-out checks: (-1)*a(n) + (1)*a(n-1) + (1)*a(n-2) = 0]
