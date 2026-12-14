@@ -1,0 +1,56 @@
+{
+ "problem": "C06",
+ "kind": "max",
+ "params": {
+  "size": 7
+ },
+ "budget": 90.0,
+ "stages": {
+  "direct": {
+   "status": "timeout",
+   "value": "6",
+   "witness": "[(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6)]",
+   "checked": "2897921",
+   "exhausted": "False",
+   "seconds": "18.001"
+  },
+  "full_size": {
+   "quick_local_search": {
+    "value": "18"
+   },
+   "monotone": "down",
+   "probes": 231525,
+   "forbidden_sets": 441,
+   "explains": true,
+   "cegar": {
+    "status": "timeout",
+    "rounds": "8",
+    "cuts": "441",
+    "value": "21",
+    "witness": "[(1, 1), (1, 4), (1, 6), (2, 3), (2, 4), (2, 5), (3, 1), (3, 3), (3, 7), (4, 5), (4, 6), (4, 7), (5, 2), (5, 4), (5, 7), (6, 2), (6, 3), (6, 6), (7, 1), (7, 2), (7, 5)]",
+    "named": "None"
+   }
+  },
+  "small_cases": {
+   "size | others_actual": {
+    "values": {
+     "0": "0",
+     "1": "1",
+     "2": "3",
+     "3": "6",
+     "4": "9"
+    },
+    "skipped": [],
+    "build": {
+     "witness_certificates": [],
+     "attempts": [],
+     "result": "not enough terms to build and still hold out 2 (5)"
+    }
+   }
+  }
+ },
+ "answer": 21,
+ "strength": "search",
+ "how": "best valid set found while learning constraints (optimality not proved)",
+ "seconds": 78.0
+}

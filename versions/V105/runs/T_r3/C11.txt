@@ -1,0 +1,23 @@
+EVIDENCE REPORT for C11
+Question kind: min; constants: {'length': 6, 'differ': 1}
+Direct evaluation did not finish in 18.002 s
+Quick local search: 14
+Level 2: C11:requires[w] and C09:requires[sq] share the template setof(_b0 in _f2: hole(?0)); named "family of sets defined by a relation R(x, i)", now with instances ['C09:requires[sq]', 'C11:requires[w]']
+Naming: reused procedure "requirement family" from C09:requires[sq]: 64 requirements indexed by w, 64 certified against this problem
+The condition is monotone (supersets of valid sets stayed valid on every sample). Learning constraints from failed candidates: 8 rounds, 64 constraints, status timeout
+Best valid set while learning: 12 (optimality not proved)
+Local search: best 16 (example [('0', '0', '0', '0', '1', '0'), ('0', '0', '1', '1', '0', '0'), ('0', '0', '1', '1', '1', '0'), ('0', '0', '1', '1', '1', '1'), ('0', '1', '0', '0', '0', '0'), ('0', '1', '0', '1', '1', '1'), ('0', ' ...)
+Full-size stage stopped at the end of its time window.
+Small cases, varying length (others actual): 0: 1, 1: 1, 2: 2, 3: 2, 4: 4
+  No description in the library fits. Certificates: no polynomial of degree 0 fits (5 terms); no polynomial of degree 1 fits (5 terms); no polynomial of degree 2 fits (5 terms); no quasi-polynomial of degree <= 2 with period 2 fits
+  Witness: None
+  Obligation: None
+  Build result: not enough terms to build and still hold out 2 (5)
+Small cases, varying length (others small): 0: 1, 1: 1, 2: 2, 3: 2, 4: 4
+  No description in the library fits. Certificates: no polynomial of degree 0 fits (5 terms); no polynomial of degree 1 fits (5 terms); no polynomial of degree 2 fits (5 terms); no quasi-polynomial of degree <= 2 with period 2 fits
+  Witness: None
+  Obligation: None
+  Build result: not enough terms to build and still hold out 2 (5)
+Schedule (min/Subsets): full stage first with 79% of the time, from the record {'full': 3.8, 'small': 1.0}
+ANSWER: 12   [evidence: search; best valid set found while learning constraints (optimality not proved)]
+

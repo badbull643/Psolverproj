@@ -1,0 +1,65 @@
+{
+ "problem": "O04",
+ "kind": "count",
+ "params": {
+  "n": 40
+ },
+ "budget": 90.0,
+ "stages": {
+  "direct": {
+   "status": "timeout",
+   "count_so_far": "4820324",
+   "checked": "12906497",
+   "seconds": "18.002"
+  },
+  "full_size": {
+   "monotone": "down",
+   "probes": 75301,
+   "forbidden_sets": 39,
+   "explains": true,
+   "exact": {
+    "status": "feasible",
+    "value": "1000000"
+   }
+  },
+  "small_cases": {
+   "n | others_actual": {
+    "values": {
+     "0": "1",
+     "1": "2",
+     "2": "3",
+     "3": "5",
+     "4": "8",
+     "5": "13",
+     "6": "21",
+     "7": "34",
+     "8": "55",
+     "9": "89",
+     "10": "144",
+     "11": "233",
+     "12": "377",
+     "13": "610",
+     "14": "987",
+     "15": "1597",
+     "16": "2584",
+     "17": "4181",
+     "18": "6765",
+     "19": "10946",
+     "20": "17711",
+     "21": "28657"
+    },
+    "skipped": [],
+    "description": {
+     "family": "relation from verbs",
+     "formula": "(-1)*a(n) + (1)*a(n-1) + (1)*a(n-2) = 0",
+     "heldout": 16
+    },
+    "prediction": "267914296"
+   }
+  }
+ },
+ "answer": 267914296,
+ "strength": "pattern",
+ "how": "relation from verbs in n, 16 held-out checks: (-1)*a(n) + (1)*a(n-1) + (1)*a(n-2) = 0",
+ "seconds": 58.1
+}

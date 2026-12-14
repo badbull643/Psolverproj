@@ -1,0 +1,28 @@
+{
+ "problem": "O06",
+ "kind": "count",
+ "params": {
+  "total": 1000
+ },
+ "budget": 90.0,
+ "stages": {
+  "direct": {
+   "status": "timeout",
+   "value": "90",
+   "checked": "313345",
+   "last": "[560, 305]",
+   "last_hit": "[559, 441]",
+   "exhausted": "False",
+   "seconds": "18.002",
+   "partial_count": "90"
+  },
+  "small_cases": {},
+  "full_size": {
+   "monotone": null
+  }
+ },
+ "answer": 90,
+ "strength": "partial",
+ "how": "count over an infinite space, as far as the search got ([560, 305]); last solution at [559, 441]",
+ "seconds": 27.1
+}

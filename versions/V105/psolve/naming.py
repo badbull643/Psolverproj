@@ -19,6 +19,7 @@ Nothing here refers to a particular problem: the templates are read from the pro
 """
 import itertools, time
 from . import terms as TM
+from . import termverbs as V
 
 def _subterms_with_binder(t, op):
     for x in TM.walk(t):
@@ -52,7 +53,9 @@ def anchors_down(spec):
 def template_up(spec, P, ground, v, D, body):
     """T(i) = {e in ground : clause(i, {e})}: the elements that alone satisfy the clause at index i."""
     S = spec.var_name; e = TM.var('__e')
-    clause = TM.substitute(body, S, TM.Node('singleton', e))
+    # composition of verbs: transform (S -> {e}), then collect (e over the ground set), indexed by restrict (v := i)
+    clause = V.transform(body, S, TM.Node('singleton', e)).term
+    family = V.collect(e, TM.Node('const', tuple(ground)), clause).term
     f = TM.compile_term(clause)
     Dval = TM.compile_term(D)(dict(P))
     idx = list(Dval)
@@ -63,6 +66,7 @@ def template_up(spec, P, ground, v, D, body):
             if f(env): out.append(g)
         return frozenset(out)
     defin = f'T({v}) = {{e in ground : {TM.show(clause).replace("__e", "e")}}}'
+    T.template = TM.to_data(clause); T.composition = f'restrict({v} := i) . collect(e in ground) . transform({S} -> {{e}}) applied to the clause'
     return idx, T, defin
 
 def family_down(spec, P, ground, vars_, body, deadline):
@@ -72,7 +76,9 @@ def family_down(spec, P, ground, vars_, body, deadline):
     members = [m.args[0] for m in TM.walk(body) if m.op == 'member' and m.args[1].op == 'var' and m.args[1].args[0] == S]
     mfs = [TM.compile_term(m) for m in members]
     # evaluate the body with S = whole ground set: violations at that point are exactly the configurations
-    full = frozenset(ground); bf = TM.compile_term(body)
+    full = frozenset(ground)
+    lifted = V.lift(body, S, TM.Node('const', tuple(ground))).term      # verb: lift quantifiers over S to the ground set
+    bf = TM.compile_term(body)
     found = set()
     for combo in itertools.product(ground, repeat=len(vars_)):
         if time.time() > deadline: return None
@@ -90,6 +96,7 @@ def family_down(spec, P, ground, vars_, body, deadline):
                 except Exception: pass
             found.add(frozenset(F))
     defin = f'forbidden configurations: assignments of {", ".join(vars_)} in the ground set violating {TM.show(body)}'
+    family_down.template = TM.to_data(TM.Not(body)); family_down.composition = f'lift({", ".join(vars_)} from {S} to the ground set) . collect(violating assignments) . restrict(to minimal sets)'
     return found, defin
 
 def name_family(spec, P, S, cuts, ok, deadline, log):
@@ -120,6 +127,7 @@ def name_family(spec, P, S, cuts, ok, deadline, log):
             name = f'{spec.name}:requires[{v}]'
             log.append(f'named {name}: all {len(reqs)} learned requirements are instances; {len(unseen)} unseen instances predicted and certified')
             return dict(name=name, kind='requirement family', index=v, definition=defin,
+                        template=T.template, composition=T.composition,
                         instances=[('at_least_one', table[i]) for i in idx if table[i]],
                         evidence=dict(learned=len(reqs), matched=len(reqs), predicted=len(unseen), certified=len(unseen)))
     if forb:
@@ -138,6 +146,7 @@ def name_family(spec, P, S, cuts, ok, deadline, log):
             name = f'{spec.name}:forbidden[{",".join(vars_)}]'
             log.append(f'named {name}: all {len(forb)} learned forbidden sets are covered; {len(unseen)} more predicted and certified')
             return dict(name=name, kind='forbidden family', index=vars_, definition=defin,
+                        template=family_down.template, composition=family_down.composition,
                         instances=[('not_all', F) for F in minimal],
                         evidence=dict(learned=len(forb), predicted=len(unseen), certified=len(unseen)))
     return None
@@ -166,6 +175,7 @@ def apply_procedure(spec, P, S, proc, ok, deadline, log, sample=None):
                        f'{len(checks)} certified against this problem')
             return dict(name=f'{spec.name}:requires[{v}]', kind='requirement family', index=v, definition=defin,
                         instances=[('at_least_one', R) for R in inst], reused_from=proc['origin'],
+                        template=T.template, composition=T.composition,
                         evidence=dict(learned=0, predicted=len(inst), certified=len(checks)))
     if proc['procedure'] == 'forbidden family':
         for vars_, body in anchors_down(spec):

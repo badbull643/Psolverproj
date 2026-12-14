@@ -1,0 +1,65 @@
+{
+ "problem": "O05",
+ "kind": "count",
+ "params": {
+  "rows": 2,
+  "cols": 30
+ },
+ "budget": 90.0,
+ "stages": {
+  "direct": {
+   "status": "timeout",
+   "count_so_far": "0",
+   "checked": "7583745",
+   "seconds": "18.002"
+  },
+  "small_cases": {
+   "cols | others_actual": {
+    "values": {
+     "0": "1",
+     "1": "1",
+     "2": "2",
+     "3": "3",
+     "4": "5",
+     "5": "8",
+     "6": "13",
+     "7": "21"
+    },
+    "skipped": [],
+    "description": {
+     "family": "linear recurrence",
+     "formula": "a(n) = (1)a(n-1) + (1)a(n-2)",
+     "heldout": 3
+    },
+    "prediction": "1346269"
+   },
+   "cols | others_small": {
+    "values": {
+     "0": "1",
+     "1": "1",
+     "2": "2",
+     "3": "3",
+     "4": "5",
+     "5": "8",
+     "6": "13",
+     "7": "21"
+    },
+    "skipped": [],
+    "description": {
+     "family": "linear recurrence",
+     "formula": "a(n) = (1)a(n-1) + (1)a(n-2)",
+     "heldout": 3
+    },
+    "prediction": "1346269"
+   }
+  },
+  "full_size": {
+   "monotone": null,
+   "probes": 0
+  }
+ },
+ "answer": 1346269,
+ "strength": "pattern",
+ "how": "linear recurrence in cols, 3 held-out checks: a(n) = (1)a(n-1) + (1)a(n-2)",
+ "seconds": 38.3
+}

@@ -91,7 +91,8 @@ def fam_recurrence(ks, a, maxorder=4):
                 return vals[v]
             f = 'a(n) = ' + ' + '.join(f'({co[j - 1]})a(n-{j})' for j in range(1, r + 1)) + (f' + ({co[r]})' if co[r] else '')
             out.append(Desc('linear recurrence', f, R, 2 * r + 1, 2 * r + 1, len(a) - 2 * r - 1)); break
-        cert.append(f'no linear recurrence of order {r} with constant term fits')
+        if co is not None:                 # audit fix: a singular system says nothing, so it is not a certificate
+            cert.append(f'no linear recurrence of order {r} with constant term fits')
     return out, cert
 
 def fam_quasi(ks, a):
@@ -121,18 +122,26 @@ def fam_quasi(ks, a):
 
 def fam_hypergeometric(ks, a):
     if len(ks) < 9 or any(x == 0 for x in a): return [], ['hypergeometric: too few terms or a zero term']
-    rows = [[a[i] * Fr(ks[i]) ** e for e in range(3)] + [-a[i - 1] * Fr(ks[i]) ** e for e in range(3)] for i in range(1, len(ks))]
-    ns = nullspace(rows)
-    if len(ns) != 1: return [], ['no hypergeometric term with quadratic ratio fits']
-    q, p = ns[0][:3], ns[0][3:]
-    def H(v, q=q, p=p, ks=ks, a=a):
-        vals = dict(zip(ks, a)); k = ks[-1]
-        if v in vals: return vals[v]
-        while k < v:
-            k += 1; Q = sum(q[e] * k ** e for e in range(3)); P = sum(p[e] * k ** e for e in range(3)); vals[k] = P * vals[k - 1] / Q
-        return vals[v]
-    f = f'a(n)/a(n-1) = ({p[0]} + {p[1]}n + {p[2]}n^2)/({q[0]} + {q[1]}n + {q[2]}n^2)'
-    return [Desc('hypergeometric', f, H, 7, 6, len(ks) - 7)], []
+    # ratio a(n)/a(n-1) = P(n)/Q(n) with deg <= d, smallest d first (audit fix: a null space of dimension > 1 means the
+    # degree is larger than needed, so a smaller degree is tried; it is never read as a certificate of no fit)
+    for d in range(0, 3):
+        rows = [[a[i] * Fr(ks[i]) ** e for e in range(d + 1)] + [-a[i - 1] * Fr(ks[i]) ** e for e in range(d + 1)]
+                for i in range(1, len(ks))]
+        ns = nullspace(rows)
+        if len(ns) != 1: continue
+        q, p = ns[0][:d + 1], ns[0][d + 1:]
+        if all(x == 0 for x in q): continue
+        def H(v, q=q, p=p, ks=ks, a=a, d=d):
+            vals = dict(zip(ks, a)); k = ks[-1]
+            if v in vals: return vals[v]
+            while k < v:
+                k += 1; Q = sum(q[e] * k ** e for e in range(d + 1)); P = sum(p[e] * k ** e for e in range(d + 1))
+                vals[k] = P * vals[k - 1] / Q
+            return vals[v]
+        f = 'a(n)/a(n-1) = (' + ' + '.join(f'{p[e]}n^{e}' for e in range(d + 1)) + ')/(' + ' + '.join(f'{q[e]}n^{e}' for e in range(d + 1)) + ')'
+        fitted = 2 * d + 1
+        return [Desc('hypergeometric', f, H, fitted + 1, fitted, len(ks) - 1 - fitted)], []
+    return [], []
 
 NUMERIC_FAMILIES = [fam_polynomial, fam_recurrence, fam_quasi, fam_hypergeometric]
 
@@ -140,10 +149,12 @@ def describe_numeric(seq):
     """Return (descriptions sorted by simplicity, certificates of the families that cannot describe the data)."""
     ks, a = run_of(seq)
     if len(ks) < 4: return [], [f'only {len(ks)} consecutive terms']
+    # audit fix (degenerate zeros): a run that is almost all zero carries too little information to extrapolate
+    if sum(1 for x in a if x != 0) < 4: return [], []
     descs, certs = [], []
     for fam in NUMERIC_FAMILIES:
         d, c = fam(ks, a); descs += d; certs += c
-    descs = [d for d in descs if d.heldout >= 2]
+    descs = [d for d in descs if d.heldout >= 3]      # audit fix (thin held-out): at least three unfitted checks
     return sorted(descs, key=lambda d: (d.complexity, -d.heldout)), certs
 
 # ---------------------------------------------------------------- yes/no sequences

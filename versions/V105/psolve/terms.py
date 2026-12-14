@@ -364,3 +364,21 @@ def fast(t):
     def g(env): return f(*[env[v] for v in fv], *[env[p] for p in ps])
     g.source = src
     return g
+
+# ---------------------------------------------------------------- plain-data form (for the library file and between processes)
+def to_data(t):
+    if not isinstance(t, Node): return ['lit', repr(t)]
+    if t.op == 'const':
+        v = t.args[0]
+        if callable(v): return ['const', 'fn:' + getattr(v, '__name__', 'f')]
+        try:
+            import json; json.dumps(v); return ['const', v]
+        except Exception: return ['const', repr(v)]
+    return [t.op] + [to_data(x) if isinstance(x, Node) else ['lit', x if isinstance(x, (int, str)) else repr(x)] for x in t.args]
+
+def from_data(d):
+    op = d[0]
+    if op == 'lit': return d[1]
+    if op == 'const': return Node('const', tuple(d[1]) if isinstance(d[1], list) else d[1])
+    if op in ('param', 'var'): return Node(op, d[1] if not isinstance(d[1], list) else from_data(d[1]))
+    return Node(op, *[from_data(x) for x in d[1:]])

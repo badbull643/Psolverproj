@@ -167,15 +167,16 @@ def _nullspace(rows):
     from .describe import nullspace
     return nullspace(rows)
 
-def basis_terms(max_shift, max_power):
+def basis_terms(max_shift, max_power, constant_part=True):
     """Verb-built pieces: shift(a, s) combined with n repeatedly (n^j * a(n-s)), and n^j * 1 for the constant part."""
     out = []
     for s in range(0, max_shift + 1):
         x = A if s == 0 else shift(A, s)
         for j in range(0, max_power + 1):
             out.append((x if j == 0 else _pow_n(x, j)))
-    for j in range(0, max_power + 1):
-        out.append(ONE if j == 0 else _pow_n(ONE, j))
+    if constant_part:
+        for j in range(0, max_power + 1):
+            out.append(ONE if j == 0 else _pow_n(ONE, j))
     return out
 
 def _pow_n(x, j):
@@ -189,14 +190,16 @@ def describe_by_linear_relation(seq, deadline, hold=2, max_shift=4, max_power=2)
     ks = sorted(k for k, v in seq.items() if v is not None and not isinstance(v, bool))
     if len(ks) < 6 + hold: return None
     a = {k: Fr(seq[k]) for k in ks}; vis_ks = ks[:-hold]; vis = {k: a[k] for k in vis_ks}
+    if sum(1 for k in ks if a[k] != 0) < 4: return None             # almost all zero: too little information
     for s in range(1, max_shift + 1):
-        for j in range(0, max_power + 1):
+        for j, cp in [(j, cp) for j in range(0, max_power + 1) for cp in (False, True)]:   # smaller piece sets first
             if time.time() > deadline: return None
-            pieces = [B for B in basis_terms(s, j)]
+            pieces = [B for B in basis_terms(s, j, cp)]
             rows = []
             for k in vis_ks:
-                try: rows.append([ev(B, vis, k) for B in pieces])
-                except (KeyError, ZeroDivisionError): pass
+                try: row = [ev(B, vis, k) for B in pieces]
+                except (KeyError, ZeroDivisionError): continue
+                if any(x != 0 for x in row): rows.append(row)                   # all-zero rows are not equations
             if len(rows) < len(pieces) + 2: continue                 # more equations than unknowns, with a margin
             ns = _nullspace(rows)
             if len(ns) != 1: continue                                # a unique relation (up to scale)

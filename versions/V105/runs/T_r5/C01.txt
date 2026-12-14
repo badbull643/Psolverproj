@@ -1,0 +1,19 @@
+EVIDENCE REPORT for C01
+Question kind: max; constants: {'size': 8}
+Direct evaluation did not finish in 18.002 s; best so far 5
+Quick local search: 11
+Probing: 1544 minimal forbidden sets of sizes [3] (complete up to size 4); they explain the condition on samples
+Naming: named C01:forbidden[a,b,c]: all 60 learned forbidden sets are covered; 1484 more predicted and certified
+Named object C01:forbidden[a,b,c] (forbidden family) from the probed sets: forbidden configurations: assignments of a, b, c in the ground set violating ((((a = b) | (b = c)) | (a = c)) | ~(((b[0] - a[0]) * (c[1] - a[1])) = ((c[0] - a[0]) * (b[1] - a[1])))); evidence {'learned': 60, 'predicted': 1484, 'certified': 1484}
+The condition is monotone (subsets of valid sets stayed valid on every sample). Learning constraints from failed candidates: 7 rounds, 1544 constraints, status timeout
+Best valid set while learning: 16 (optimality not proved)
+Local search: best 10 (example [(1, 6), (1, 7), (2, 1), (2, 8), (3, 4), (6, 2), (6, 5), (7, 7), (8, 3), (8, 8)])
+Full-size stage stopped at the end of its time window.
+Small cases, varying size (others actual): 0: 0, 1: 1, 2: 4, 3: 6, 4: 8
+  No description in the library fits. Certificates: no polynomial of degree 0 fits (5 terms); no polynomial of degree 1 fits (5 terms); no polynomial of degree 2 fits (5 terms); no quasi-polynomial of degree <= 2 with period 2 fits
+  Witness: None
+  Obligation: None
+  Build result: not enough terms to build and still hold out 2 (5)
+Schedule (max/Subsets): full stage first with 75% of the time, from the record {'full': 3.0, 'small': 1.0}
+ANSWER: 16   [evidence: search; best valid set found while learning constraints (optimality not proved)]
+

@@ -1,0 +1,29 @@
+{
+ "problem": "O06",
+ "kind": "count",
+ "params": {
+  "total": 1000
+ },
+ "budget": 90.0,
+ "stages": {
+  "direct": {
+   "status": "timeout",
+   "value": "97",
+   "checked": "317441",
+   "last": "[472, 564]",
+   "last_hit": "[436, 564]",
+   "exhausted": "False",
+   "seconds": "18.001",
+   "partial_count": "97"
+  },
+  "small_cases": {},
+  "full_size": {
+   "monotone": null
+  }
+ },
+ "answer": 97,
+ "strength": "partial",
+ "how": "count over an infinite space, as far as the search got ([472, 564]); last solution at [436, 564]",
+ "seconds": 27.1,
+ "correct": false
+}

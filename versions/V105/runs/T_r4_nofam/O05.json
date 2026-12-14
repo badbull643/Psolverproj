@@ -1,0 +1,113 @@
+{
+ "problem": "O05",
+ "kind": "count",
+ "params": {
+  "rows": 2,
+  "cols": 30
+ },
+ "budget": 90.0,
+ "stages": {
+  "direct": {
+   "status": "timeout",
+   "count_so_far": "0",
+   "checked": "7747585",
+   "seconds": "18.002"
+  },
+  "small_cases": {
+   "cols | others_actual": {
+    "values": {
+     "0": "1",
+     "1": "1",
+     "2": "2",
+     "3": "3",
+     "4": "5",
+     "5": "8",
+     "6": "13",
+     "7": "21"
+    },
+    "skipped": [],
+    "build": {
+     "witness_certificates": [],
+     "attempts": [
+      "drop the first 2 terms then divide by 3^n: no family describes the result",
+      "drop the first 2 terms then differences a(n) - a(n-1): no family describes the result",
+      "drop the first 2 terms then partial sums: no family describes the result",
+      "drop the first 2 terms then drop the first 1 terms: no family describes the result",
+      "drop the first 2 terms then divide by n!: no family describes the result",
+      "divide by n! then ratios a(n) / a(n-1): no family describes the result",
+      "divide by n! then divide by 2^n: no family describes the result",
+      "divide by n! then divide by 3^n: no family describes the result",
+      "divide by n! then differences a(n) - a(n-1): no family describes the result",
+      "divide by n! then partial sums: no family describes the result",
+      "divide by n! then drop the first 1 terms: no family describes the result",
+      "divide by n! then drop the first 2 terms: no family describes the result"
+     ],
+     "witness": {
+      "ratios": [
+       2.0,
+       1.5,
+       1.6666666666666667,
+       1.6
+      ],
+      "ratio_growing": false,
+      "ratio_settling": true,
+      "alternating_parity": false
+     },
+     "obligation": "find a construction T from the grammar such that T(data) is described by a library family; accept only if it predicts the held-out terms",
+     "result": "no construction in the grammar (depth 2) fits and predicts the held-out terms"
+    }
+   },
+   "cols | others_small": {
+    "values": {
+     "0": "1",
+     "1": "1",
+     "2": "2",
+     "3": "3",
+     "4": "5",
+     "5": "8",
+     "6": "13",
+     "7": "21"
+    },
+    "skipped": [],
+    "build": {
+     "witness_certificates": [],
+     "attempts": [
+      "drop the first 2 terms then divide by 3^n: no family describes the result",
+      "drop the first 2 terms then differences a(n) - a(n-1): no family describes the result",
+      "drop the first 2 terms then partial sums: no family describes the result",
+      "drop the first 2 terms then drop the first 1 terms: no family describes the result",
+      "drop the first 2 terms then divide by n!: no family describes the result",
+      "divide by n! then ratios a(n) / a(n-1): no family describes the result",
+      "divide by n! then divide by 2^n: no family describes the result",
+      "divide by n! then divide by 3^n: no family describes the result",
+      "divide by n! then differences a(n) - a(n-1): no family describes the result",
+      "divide by n! then partial sums: no family describes the result",
+      "divide by n! then drop the first 1 terms: no family describes the result",
+      "divide by n! then drop the first 2 terms: no family describes the result"
+     ],
+     "witness": {
+      "ratios": [
+       2.0,
+       1.5,
+       1.6666666666666667,
+       1.6
+      ],
+      "ratio_growing": false,
+      "ratio_settling": true,
+      "alternating_parity": false
+     },
+     "obligation": "find a construction T from the grammar such that T(data) is described by a library family; accept only if it predicts the held-out terms",
+     "result": "no construction in the grammar (depth 2) fits and predicts the held-out terms"
+    }
+   }
+  },
+  "full_size": {
+   "monotone": null,
+   "probes": 0
+  }
+ },
+ "answer": null,
+ "strength": null,
+ "seconds": 37.2,
+ "correct": false
+}

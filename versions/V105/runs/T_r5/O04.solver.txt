@@ -1,0 +1,13 @@
+EVIDENCE REPORT for O04
+Question kind: count; constants: {'n': 40}
+Direct evaluation did not finish in 18.002 s
+Probing: 39 minimal forbidden sets of sizes [2] (complete up to size 4); they explain the condition on samples
+Naming: named O04:forbidden[a]: all 39 learned forbidden sets are covered; 0 more predicted and certified
+Named object O04:forbidden[a] (forbidden family) from the probed sets: forbidden configurations: assignments of a in the ground set violating ~member((a + 1), S); evidence {'learned': 39, 'predicted': 0, 'certified': 0}
+Full-size stage stopped at the end of its time window.
+Small cases, varying n (others actual): 0: 1, 1: 2, 2: 3, 3: 5, 4: 8, 5: 13, 6: 21, 7: 34, 8: 55, 9: 89, 10: 144, 11: 233, 12: 377, 13: 610, 14: 987, 15: 1597, 16: 2584, 17: 4181, 18: 6765, 19: 10946, 20: 17711, 21: 28657
+  Named sequence O04:n: defined by its relation; stored with 40 terms
+  Description: relation from verbs: (-1)*a(n) + (1)*a(n-1) + (1)*a(n-2) = 0 (checked on 17 terms it was not fitted to)
+  Prediction at n = 40: 267914296
+Schedule (count/Subsets): full stage first with 55% of the time, from the record {'full': 1.8, 'small': 1.5}
+ANSWER: 267914296   [evidence: pattern; relation from verbs in n, 17 held-out checks: (-1)*a(n) + (1)*a(n-1) + (1)*a(n-2) = 0]

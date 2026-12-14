@@ -1,0 +1,162 @@
+{
+ "problem": "C08",
+ "kind": "count",
+ "params": {
+  "board": 8,
+  "queens": 8
+ },
+ "budget": 90.0,
+ "stages": {
+  "direct": {
+   "status": "timeout",
+   "count_so_far": "0",
+   "checked": "8654849",
+   "seconds": "18.002"
+  },
+  "small_cases": {
+   "board | others_actual": {
+    "values": {
+     "0": "0",
+     "1": "0",
+     "2": "0",
+     "3": "0",
+     "4": "0",
+     "5": "0"
+    },
+    "skipped": [],
+    "build": {
+     "witness_certificates": [],
+     "attempts": [],
+     "result": "not enough terms to build and still hold out 2 (6)"
+    }
+   },
+   "board | others_small": {
+    "values": {
+     "0": "0",
+     "1": "0",
+     "2": "0",
+     "3": "0",
+     "4": "24",
+     "5": "204",
+     "6": "1024",
+     "7": "3628",
+     "8": "10320"
+    },
+    "skipped": [],
+    "build": {
+     "witness_certificates": [
+      "no polynomial of degree 0 fits (9 terms)",
+      "no polynomial of degree 1 fits (9 terms)",
+      "no polynomial of degree 2 fits (9 terms)",
+      "no polynomial of degree 3 fits (9 terms)",
+      "no polynomial of degree 4 fits (9 terms)",
+      "no polynomial of degree 5 fits (9 terms)",
+      "no polynomial of degree 6 fits (9 terms)",
+      "no quasi-polynomial of degree <= 2 with period 2 fits",
+      "no quasi-polynomial of degree <= 2 with period 3 fits",
+      "no quasi-polynomial of degree <= 2 with period 4 fits",
+      "hypergeometric: too few terms or a zero term"
+     ],
+     "attempts": [
+      "divide by 2^n then drop the first 1 terms: no family describes the result",
+      "divide by 2^n then drop the first 2 terms: no family describes the result",
+      "divide by 2^n then ratios a(n) / a(n-1): no family describes the result",
+      "divide by 2^n then divide by n!: no family describes the result",
+      "divide by 2^n then divide by 3^n: no family describes the result",
+      "divide by 3^n then differences a(n) - a(n-1): no family describes the result",
+      "divide by 3^n then partial sums: no family describes the result",
+      "divide by 3^n then drop the first 1 terms: no family describes the result",
+      "divide by 3^n then drop the first 2 terms: no family describes the result",
+      "divide by 3^n then ratios a(n) / a(n-1): no family describes the result",
+      "divide by 3^n then divide by n!: no family describes the result",
+      "divide by 3^n then divide by 2^n: no family describes the result"
+     ],
+     "witness": {
+      "alternating_parity": false
+     },
+     "obligation": "find a construction T from the grammar such that T(data) is described by a library family; accept only if it predicts the held-out terms",
+     "result": "no construction in the grammar (depth 2) fits and predicts the held-out terms"
+    }
+   },
+   "queens | others_actual": {
+    "values": {
+     "0": "1",
+     "1": "64",
+     "2": "1288",
+     "3": "10320",
+     "4": "34568"
+    },
+    "skipped": [],
+    "build": {
+     "witness_certificates": [
+      "no polynomial of degree 0 fits (5 terms)",
+      "no polynomial of degree 1 fits (5 terms)",
+      "no polynomial of degree 2 fits (5 terms)",
+      "no quasi-polynomial of degree <= 2 with period 2 fits",
+      "no quasi-polynomial of degree <= 2 with period 3 fits",
+      "no quasi-polynomial of degree <= 2 with period 4 fits",
+      "hypergeometric: too few terms or a zero term"
+     ],
+     "attempts": [],
+     "result": "not enough terms to build and still hold out 2 (5)"
+    }
+   },
+   "queens | others_small": {
+    "values": {
+     "0": "1",
+     "1": "9",
+     "2": "8",
+     "3": "0",
+     "4": "0",
+     "5": "0",
+     "6": "0",
+     "7": "0",
+     "8": "0"
+    },
+    "skipped": [],
+    "build": {
+     "witness_certificates": [],
+     "attempts": [
+      "divide by 3^n: no family describes the result",
+      "divide by C(2n, n): no family describes the result",
+      "divide by n: no family describes the result",
+      "differences a(n) - a(n-1) then partial sums: no family describes the result",
+      "differences a(n) - a(n-1) then drop the first 1 terms: no family describes the result",
+      "differences a(n) - a(n-1) then drop the first 2 terms: no family describes the result",
+      "differences a(n) - a(n-1) then ratios a(n) / a(n-1): no family describes the result",
+      "differences a(n) - a(n-1) then divide by n!: no family describes the result",
+      "differences a(n) - a(n-1) then divide by 2^n: no family describes the result",
+      "differences a(n) - a(n-1) then divide by 3^n: no family describes the result",
+      "partial sums then differences a(n) - a(n-1): no family describes the result",
+      "partial sums then drop the first 1 terms: accepted (linear recurrence: a(n) = (0)a(n-1) + (18))"
+     ],
+     "witness": {
+      "alternating_parity": false
+     },
+     "obligation": "find a construction T from the grammar such that T(data) is described by a library family; accept only if it predicts the held-out terms",
+     "result": "built"
+    },
+    "description": {
+     "family": "built",
+     "formula": "partial sums then drop the first 1 terms, then linear recurrence: a(n) = (0)a(n-1) + (18)",
+     "heldout": 5
+    }
+   }
+  },
+  "full_size": {
+   "monotone": null,
+   "probes": 46968,
+   "forbidden_sets": 728,
+   "explains": true,
+   "exact": {
+    "status": "done",
+    "value": "92"
+   }
+  }
+ },
+ "answer": 92,
+ "strength": "exact-structure",
+ "how": "exact solver on the structure learned by probing (it explained every sample)",
+ "seconds": 36.1,
+ "correct": true
+}

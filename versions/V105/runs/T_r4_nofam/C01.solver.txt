@@ -1,0 +1,16 @@
+EVIDENCE REPORT for C01
+Question kind: max; constants: {'size': 8}
+Direct evaluation did not finish in 18.002 s; best so far 5
+Quick local search: 11
+Probing: 1544 minimal forbidden sets of sizes [3] (complete up to size 4); they explain the condition on samples
+The condition is monotone (subsets of valid sets stayed valid on every sample). Learning constraints from failed candidates: 7 rounds, 1544 constraints, status timeout
+Best valid set while learning: 16 (optimality not proved)
+Local search: best 12 (example [(1, 4), (1, 8), (2, 1), (3, 3), (3, 4), (4, 6), (4, 8), (5, 1), (6, 2), (7, 7), (8, 5), (8, 7)])
+Full-size stage stopped at the end of its time window.
+Small cases, varying size (others actual): 0: 0, 1: 1, 2: 4, 3: 6, 4: 8
+  No description in the library fits. Certificates: 
+  Witness: None
+  Obligation: None
+  Build result: not enough terms to build and still hold out 2 (5)
+Schedule (max/Subsets): full stage first with 75% of the time, from the record {'full': 3.0, 'small': 1.0}
+ANSWER: 16   [evidence: search; best valid set found while learning constraints (optimality not proved)]

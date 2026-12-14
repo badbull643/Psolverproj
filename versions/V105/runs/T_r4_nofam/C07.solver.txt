@@ -1,0 +1,15 @@
+EVIDENCE REPORT for C07
+Question kind: max; constants: {'N': 30}
+Direct evaluation did not finish in 18.002 s; best so far 7
+Quick local search: 6
+Probing: 2000 minimal forbidden sets of sizes [3, 4] (complete up to size 4); they explain the condition on samples
+The condition is monotone (subsets of valid sets stayed valid on every sample). Learning constraints from failed candidates: 1 rounds, 2000 constraints, status optimal
+Exact optimum: 7 (example [2, 8, 13, 17, 27, 29, 30])
+Full-size stage stopped at the end of its time window.
+Small cases, varying N (others actual): 0: 0, 1: 1, 2: 2, 3: 2, 4: 3, 5: 3, 6: 3, 7: 4, 8: 4, 9: 4, 10: 4, 11: 4, 12: 5, 13: 5, 14: 5, 15: 5, 16: 5, 17: 5
+  No description in the library fits. Certificates: 
+  Witness: {'alternating_parity': False}
+  Obligation: find a construction T from the grammar such that T(data) is described by a library family; accept only if it predicts the held-out terms
+  Build result: no construction in the grammar (depth 2) fits and predicts the held-out terms
+Schedule (max/Subsets): full stage first with 80% of the time, from the record {'full': 5.0, 'small': 1.0}
+ANSWER: 7   [evidence: exact-structure; exact: no better set satisfies the constraints learned from failures (assumes the monotonicity seen on samples)]

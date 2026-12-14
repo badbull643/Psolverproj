@@ -1,0 +1,10 @@
+EVIDENCE REPORT for O10
+Question kind: count; constants: {'pairs': 15}
+Direct evaluation did not finish in 18.002 s
+Small cases, varying pairs (others actual): 0: 1, 1: 1, 2: 2, 3: 5, 4: 14, 5: 42, 6: 132, 7: 429, 8: 1430, 9: 4862
+  Named sequence O10:pairs: defined by its relation; stored with 40 terms
+  Description: relation from verbs: (-1/4)*a(n) + (-1/4)*(n * a(n)) + (-1/2)*a(n-1) + (1)*(n * a(n-1)) = 0 (checked on 5 terms it was not fitted to)
+  Prediction at pairs = 15: 9694845
+Full-size stage stopped at the end of its time window.
+Schedule (count/Sequences): small stage first with 60% of the time, from the record {'full': 1.0, 'small': 1.5}
+ANSWER: 9694845   [evidence: pattern; relation from verbs in pairs, 5 held-out checks: (-1/4)*a(n) + (-1/4)*(n * a(n)) + (-1/2)*a(n-1) + (1)*(n * a(n-1)) = 0]

@@ -1,0 +1,184 @@
+{
+ "problem": "C11",
+ "kind": "min",
+ "params": {
+  "length": 6,
+  "differ": 1
+ },
+ "budget": 90.0,
+ "stages": {
+  "direct": {
+   "status": "timeout",
+   "value": "None",
+   "witness": "None",
+   "checked": "1421313",
+   "exhausted": "False",
+   "seconds": "18.002"
+  },
+  "full_size": {
+   "quick_local_search": {
+    "value": "17"
+   },
+   "monotone": "up",
+   "cegar": {
+    "status": "timeout",
+    "rounds": "8",
+    "cuts": "64",
+    "value": "12",
+    "witness": "[('0', '0', '0', '1', '0', '1'), ('0', '0', '1', '0', '0', '0'), ('0', '0', '1', '1', '1', '0'), ('0', '1', '0', '0', '0', '1'), ('0', '1', '0', '1', '1', '1'), ('0', '1', '1', '0', '1', '0'), ('1', ' ...",
+    "named": "None",
+    "named_reused": "{'name': 'C11:requires[w]', 'kind': 'requirement family', 'index': 'w', 'definition': 'T(w) = {e in ground : exists(c in singleton(e): (count(i in integers(0, (length - 1)): (w[i] != c[i])) <= differ) ..."
+   }
+  },
+  "small_cases": {
+   "length | others_actual": {
+    "values": {
+     "0": "1",
+     "1": "1",
+     "2": "2",
+     "3": "2",
+     "4": "4"
+    },
+    "skipped": [],
+    "build": {
+     "witness_certificates": [],
+     "attempts": [],
+     "result": "not enough terms to build and still hold out 2 (5)"
+    }
+   },
+   "length | others_small": {
+    "values": {
+     "0": "1",
+     "1": "1",
+     "2": "2",
+     "3": "2",
+     "4": "4"
+    },
+    "skipped": [],
+    "build": {
+     "witness_certificates": [],
+     "attempts": [],
+     "result": "not enough terms to build and still hold out 2 (5)"
+    }
+   }
+  }
+ },
+ "named_objects": [
+  {
+   "name": "C11:requires[w]",
+   "kind": "requirement family",
+   "definition": "T(w) = {e in ground : exists(c in singleton(e): (count(i in integers(0, (length - 1)): (w[i] != c[i])) <= differ))}",
+   "evidence": {
+    "learned": 0,
+    "predicted": 64,
+    "certified": 64
+   },
+   "reused_from": "C09:requires[sq]",
+   "procedure": "requirement family",
+   "template": [
+    "exists",
+    [
+     "var",
+     [
+      "lit",
+      "c"
+     ]
+    ],
+    [
+     "singleton",
+     [
+      "var",
+      [
+       "lit",
+       "__e"
+      ]
+     ]
+    ],
+    [
+     "le",
+     [
+      "count",
+      [
+       "var",
+       [
+        "lit",
+        "i"
+       ]
+      ],
+      [
+       "dom_integers",
+       [
+        "const",
+        0
+       ],
+       [
+        "sub",
+        [
+         "param",
+         [
+          "lit",
+          "length"
+         ]
+        ],
+        [
+         "const",
+         1
+        ]
+       ]
+      ],
+      [
+       "ne",
+       [
+        "index",
+        [
+         "var",
+         [
+          "lit",
+          "w"
+         ]
+        ],
+        [
+         "var",
+         [
+          "lit",
+          "i"
+         ]
+        ]
+       ],
+       [
+        "index",
+        [
+         "var",
+         [
+          "lit",
+          "c"
+         ]
+        ],
+        [
+         "var",
+         [
+          "lit",
+          "i"
+         ]
+        ]
+       ]
+      ]
+     ],
+     [
+      "param",
+      [
+       "lit",
+       "differ"
+      ]
+     ]
+    ]
+   ],
+   "index": "w",
+   "composition": "restrict(w := i) . collect(e in ground) . transform(S -> {e}) applied to the clause"
+  }
+ ],
+ "answer": 12,
+ "strength": "search",
+ "how": "best valid set found while learning constraints (optimality not proved)",
+ "seconds": 83.1
+}

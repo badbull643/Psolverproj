@@ -1,0 +1,42 @@
+{
+ "problem": "C04",
+ "kind": "max",
+ "params": {
+  "dim": 4,
+  "mod": 3
+ },
+ "budget": 90.0,
+ "stages": {
+  "direct": {
+   "status": "timeout",
+   "value": "4",
+   "witness": "[(0, 0, 0, 0), (0, 0, 0, 1), (0, 0, 1, 0), (0, 0, 1, 1)]",
+   "checked": "628737",
+   "exhausted": "False",
+   "seconds": "18.001"
+  },
+  "full_size": {
+   "quick_local_search": {
+    "value": "15"
+   },
+   "monotone": "down",
+   "probes": 495173,
+   "forbidden_sets": 1080,
+   "explains": true,
+   "cegar": {
+    "status": "timeout",
+    "rounds": "7",
+    "cuts": "1080",
+    "value": "20",
+    "witness": "[(0, 0, 0, 0), (0, 0, 2, 1), (0, 0, 2, 2), (0, 1, 0, 2), (0, 1, 1, 0), (0, 1, 1, 1), (0, 2, 1, 1), (0, 2, 2, 1), (1, 0, 0, 0), (1, 0, 0, 1), (1, 0, 2, 2), (1, 2, 0, 0), (1, 2, 2, 1), (1, 2, 2, 2), (2, ...",
+    "named": "None"
+   }
+  },
+  "small_cases": {}
+ },
+ "answer": 20,
+ "strength": "search",
+ "how": "best valid set found while learning constraints (optimality not proved)",
+ "seconds": 82.7,
+ "correct": true
+}

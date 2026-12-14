@@ -1,0 +1,13 @@
+EVIDENCE REPORT for C04
+Question kind: max; constants: {'dim': 4, 'mod': 3}
+Direct evaluation did not finish in 18.002 s; best so far 4
+Quick local search: 14
+Probing: 1080 minimal forbidden sets of sizes [3] (complete up to size 4); they explain the condition on samples
+Naming: named C04:forbidden[x,y,z]: all 60 learned forbidden sets are covered; 1020 more predicted and certified
+Named object C04:forbidden[x,y,z] (forbidden family) from the probed sets: forbidden configurations: assignments of x, y, z in the ground set violating ((((x = y) | (y = z)) | (x = z)) | ~forall(t in integers(0, (dim - 1)): ((((x[t] + y[t]) + z[t]) % mod) = 0))); evidence {'learned': 60, 'predicted': 1020, 'certified': 1020}
+The condition is monotone (subsets of valid sets stayed valid on every sample). Learning constraints from failed candidates: 7 rounds, 1080 constraints, status timeout
+Best valid set while learning: 20 (optimality not proved)
+Local search: best 15 (example [(0, 0, 1, 2), (0, 2, 0, 0), (0, 2, 1, 2), (1, 0, 1, 1), (1, 0, 1, 2), (1, 1, 0, 1), (1, 2, 0, 1), (1, 2, 0, 2), (1, 2, 1, 1), (1, 2, 1, 2), (2, 0, 0, 0), (2, 0, 0, 1), (2, 0, 2, 2), (2, 1, 0, 0), (2, ...)
+Full-size stage stopped at the end of its time window.
+Schedule (max/Subsets): full stage first with 77% of the time, from the record {'full': 3.4, 'small': 1.0}
+ANSWER: 20   [evidence: search; best valid set found while learning constraints (optimality not proved)]

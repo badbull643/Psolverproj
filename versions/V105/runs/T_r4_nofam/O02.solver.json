@@ -1,0 +1,33 @@
+{
+ "problem": "O02",
+ "kind": "min",
+ "params": {
+  "size": 2026
+ },
+ "budget": 90.0,
+ "stages": {
+  "direct": {
+   "status": "timeout",
+   "seconds": "18.044"
+  },
+  "small_cases": {
+   "size | others_actual": {
+    "values": {
+     "0": "None",
+     "1": "1",
+     "2": "1",
+     "3": "4"
+    },
+    "skipped": [],
+    "build": {
+     "witness_certificates": [],
+     "attempts": [],
+     "result": "not enough terms to build and still hold out 2 (3)"
+    }
+   }
+  }
+ },
+ "answer": null,
+ "strength": null,
+ "seconds": 89.3
+}

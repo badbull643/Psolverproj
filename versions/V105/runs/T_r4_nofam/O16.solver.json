@@ -1,0 +1,140 @@
+{
+ "problem": "O16",
+ "kind": "max",
+ "params": {
+  "N": 50,
+  "m": 7
+ },
+ "budget": 90.0,
+ "stages": {
+  "direct": {
+   "status": "timeout",
+   "value": "6",
+   "witness": "[1, 2, 3, 7, 8, 9]",
+   "checked": "7118849",
+   "exhausted": "False",
+   "seconds": "18.001"
+  },
+  "full_size": {
+   "quick_local_search": {
+    "value": "23"
+   },
+   "monotone": "down",
+   "probes": 102327,
+   "forbidden_sets": 175,
+   "explains": true,
+   "cegar": {
+    "status": "optimal",
+    "value": "23",
+    "witness": "[1, 3, 5, 8, 10, 12, 15, 17, 19, 22, 24, 26, 29, 31, 33, 36, 38, 40, 43, 45, 47, 49, 50]",
+    "rounds": "1",
+    "cuts": "175",
+    "named": "None"
+   }
+  },
+  "small_cases": {
+   "N | others_actual": {
+    "values": {
+     "0": "0",
+     "1": "1",
+     "2": "2",
+     "3": "3",
+     "4": "3",
+     "5": "3",
+     "6": "3",
+     "7": "4",
+     "8": "5",
+     "9": "6",
+     "10": "7",
+     "11": "7",
+     "12": "7",
+     "13": "7",
+     "14": "7",
+     "15": "8",
+     "16": "9",
+     "17": "10",
+     "18": "10",
+     "19": "10",
+     "20": "10"
+    },
+    "skipped": [],
+    "build": {
+     "witness_certificates": [],
+     "attempts": [
+      "divide by 2^n then drop the first 1 terms: no family describes the result",
+      "divide by 2^n then drop the first 2 terms: no family describes the result",
+      "divide by 2^n then ratios a(n) / a(n-1): no family describes the result",
+      "divide by 2^n then divide by n!: no family describes the result",
+      "divide by 2^n then divide by 3^n: no family describes the result",
+      "divide by 3^n then differences a(n) - a(n-1): no family describes the result",
+      "divide by 3^n then partial sums: no family describes the result",
+      "divide by 3^n then drop the first 1 terms: no family describes the result",
+      "divide by 3^n then drop the first 2 terms: no family describes the result",
+      "divide by 3^n then ratios a(n) / a(n-1): no family describes the result",
+      "divide by 3^n then divide by n!: no family describes the result",
+      "divide by 3^n then divide by 2^n: no family describes the result"
+     ],
+     "witness": {
+      "alternating_parity": false
+     },
+     "obligation": "find a construction T from the grammar such that T(data) is described by a library family; accept only if it predicts the held-out terms",
+     "result": "no construction in the grammar (depth 2) fits and predicts the held-out terms"
+    }
+   },
+   "N | others_small": {
+    "values": {
+     "0": "0",
+     "1": "1",
+     "2": "1",
+     "3": "2",
+     "4": "3",
+     "5": "3",
+     "6": "3",
+     "7": "4",
+     "8": "4",
+     "9": "4",
+     "10": "5",
+     "11": "5",
+     "12": "5",
+     "13": "6",
+     "14": "6",
+     "15": "6",
+     "16": "7",
+     "17": "7",
+     "18": "7",
+     "19": "8",
+     "20": "8"
+    },
+    "skipped": [],
+    "description": {
+     "family": "relation from verbs",
+     "formula": "(-3/4)*a(n) + (1/8)*(n * a(n)) + (-1/8)*a(n-1) + (-1/8)*a(n-2) + (5/8)*a(n-3) + (-1/8)*(n * a(n-3)) + (1)*1 = 0",
+     "heldout": 8
+    }
+   },
+   "m | others_small": {
+    "values": {
+     "1": "1",
+     "2": "2",
+     "3": "2",
+     "4": "2",
+     "5": "2",
+     "6": "3",
+     "7": "3"
+    },
+    "skipped": [
+     0
+    ],
+    "build": {
+     "witness_certificates": [],
+     "attempts": [],
+     "result": "not enough terms to build and still hold out 2 (7)"
+    }
+   }
+  }
+ },
+ "answer": 23,
+ "strength": "exact-structure",
+ "how": "exact: no better set satisfies the constraints learned from failures (assumes the monotonicity seen on samples)",
+ "seconds": 56.0
+}

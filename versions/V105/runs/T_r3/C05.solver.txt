@@ -1,0 +1,15 @@
+EVIDENCE REPORT for C05
+Question kind: max; constants: {'size': 7}
+Direct evaluation did not finish in 18.002 s; best so far 6
+Quick local search: 26
+Probing: 91 minimal forbidden sets of sizes [3] (complete up to size 4); they explain the condition on samples
+The condition is monotone (subsets of valid sets stayed valid on every sample). Learning constraints from failed candidates: 6 rounds, 91 constraints, status optimal
+Exact optimum: 29 (example [(1, 2), (1, 4), (1, 6), (2, 2), (2, 3), (2, 4), (2, 5), (3, 1), (3, 5), (3, 6), (3, 7), (4, 1), (4, 4), (4, 7), (5, 1), (5, 3), (5, 4), (5, 6), (5, 7), (6, 1), (6, 2), (6, 4), (6, 5), (6, 7), (7, 2), ...)
+Full-size stage stopped at the end of its time window.
+Small cases, varying size (others actual): 0: 0, 1: 1, 2: 3, 3: 7, 4: 11
+  No description in the library fits. Certificates: no polynomial of degree 0 fits (5 terms); no polynomial of degree 1 fits (5 terms); no polynomial of degree 2 fits (5 terms); no quasi-polynomial of degree <= 2 with period 2 fits
+  Witness: None
+  Obligation: None
+  Build result: not enough terms to build and still hold out 2 (5)
+Schedule (max/Subsets): full stage first with 79% of the time, from the record {'full': 3.8, 'small': 1.0}
+ANSWER: 29   [evidence: exact-structure; exact: no better set satisfies the constraints learned from failures (assumes the monotonicity seen on samples)]

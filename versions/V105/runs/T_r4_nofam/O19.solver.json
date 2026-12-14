@@ -1,0 +1,31 @@
+{
+ "problem": "O19",
+ "kind": "all",
+ "params": {
+  "limit": 1000
+ },
+ "budget": 90.0,
+ "stages": {
+  "direct": {
+   "status": "done",
+   "value": "[1, 3, 9, 27, 81, 171, 243, 513, 729]",
+   "found": "[1, 3, 9, 27, 81, 171, 243, 513, 729]",
+   "exhausted": "True",
+   "seconds": "0.044"
+  }
+ },
+ "answer": [
+  1,
+  3,
+  9,
+  27,
+  81,
+  171,
+  243,
+  513,
+  729
+ ],
+ "strength": "exhaustive",
+ "how": "evaluated exhaustively at the stated size",
+ "seconds": 0.0
+}

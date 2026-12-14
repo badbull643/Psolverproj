@@ -117,6 +117,16 @@ def solve(path, budget=600.0, library_path=None, seed=0):
                         if lr:
                             text, pred, npieces, checks = lr
                             ds = [Desc('relation from verbs', text, pred, npieces, npieces, checks)]
+                            # naming a sequence: the relation is its definition; its terms become usable by later builds
+                            nm = f'{spec.name}:{p}'
+                            if not any(e.get('name') == nm for e in library):
+                                ks0 = min(seq)
+                                try:
+                                    terms = {n: str(pred(n)) for n in range(ks0, ks0 + 40)}
+                                    library.append(dict(name=nm, formula=text, terms=terms, kind='named sequence',
+                                                        definition=f'the sequence fixed by {text} and its first terms'))
+                                    lines.append(f'  Named sequence {nm}: defined by its relation; stored with 40 terms')
+                                except Exception: pass
                     if not ds and os.environ.get('PSOLVE_FAMILIES', '1') == '1':
                         ds, certs = (describe_bool(seq) if isbool else describe_numeric(seq))
                     blog = None
@@ -154,18 +164,47 @@ def solve(path, budget=600.0, library_path=None, seed=0):
             if tag == 'cand': cands.append(x)
             elif tag == 'line': lines.append(x)
             elif tag == 'st': rec['stages']['full_size'] = x
+            elif tag == 'misfit':
+                for e in library:
+                    if e.get('origin') == x: e['misfits'] = e.get('misfits', 0) + 1
             elif tag == 'named':
                 rec.setdefault('named_objects', []).append(x)
                 if x.get('procedure') and not x.get('reused_from'):     # store the procedure that paid, with its origin
-                    library.append(dict(procedure=x['procedure'], origin=x['name'], definition=x['definition'],
-                                        payoff=1 if x.get('status') == 'optimal' else 0))
+                    entry = dict(procedure=x['procedure'], origin=x['name'], definition=x['definition'],
+                                 payoff=1 if x.get('status') == 'optimal' else 0, template=x.get('template'),
+                                 index=x.get('index'), composition=x.get('composition'), level=1)
+                    lines.extend(abstract_level2(entry, library))
+                    library.append(entry)
                 elif x.get('reused_from'):
                     for e in library:
                         if e.get('origin') == x['reused_from']: e['uses'] = e.get('uses', 0) + 1
-    try: subset_opt = spec.kind in ('max', 'min') and isinstance(spec.space(P), Subsets)
-    except Exception: subset_opt = False
-    if subset_opt: full_stage(end(0.75)); small_stage(end(0.95))
-    else: small_stage(end(0.6)); full_stage(end(0.97))
+                    # the reused procedure produced this problem's own named family: record it, and compare (level 2)
+                    if not any(e.get('origin') == x['name'] for e in library):
+                        entry = dict(procedure=x['procedure'], origin=x['name'], definition=x['definition'], payoff=0,
+                                     template=x.get('template'), index=x.get('index'), composition=x.get('composition'),
+                                     level=1, built_by=x['reused_from'])
+                        lines.extend(abstract_level2(entry, library))
+                        library.append(entry)
+    try: space_kind = type(spec.space(P)).__name__
+    except Exception: space_kind = '?'
+    # self-application: the order of the two stages and their time shares come from the engine's own record of which
+    # stage produced the answers it kept on earlier problems of the same kind and space (prior: one win each way,
+    # tilted by the V104 default so that an empty record reproduces V104's schedule).
+    key = f'{spec.kind}/{space_kind}'
+    sched = next((e for e in library if e.get('level') == 'schedule' and e.get('key') == key), None)
+    if sched is None:
+        default_full = spec.kind in ('max', 'min') and space_kind == 'Subsets'
+        sched = dict(level='schedule', key=key, origin='schedule:' + key,
+                     wins={'full': 3.0 if default_full else 1.0, 'small': 1.0 if default_full else 1.5})
+        library.append(sched)
+    w = sched['wins']; first = 'full' if w['full'] > w['small'] else 'small'
+    share = min(0.8, max(0.5, w[first] / (w['full'] + w['small'])))
+    marks = {}
+    def run_stage(which, until):
+        n0 = len(cands); (full_stage if which == 'full' else small_stage)(until); marks[which] = (n0, len(cands))
+    if first == 'full': run_stage('full', end(share)); run_stage('small', end(0.95))
+    else: run_stage('small', end(share)); run_stage('full', end(0.97))
+    lines.append(f'Schedule ({key}): {first} stage first with {share:.0%} of the time, from the record {w}')
 
     # 5 · answer
     if cands:
@@ -181,6 +220,9 @@ def solve(path, budget=600.0, library_path=None, seed=0):
             best = next(c for c in same if str(norm(c[1])) == top)
             if len(cnt) > 1: lines.append(f'Note: the patterns disagree: {dict(cnt)}')
         rec.update(answer=norm(best[1]), strength=best[0], how=best[2])
+        bi = next(i for i, c in enumerate(cands) if c is best)
+        for which, (a, b) in marks.items():          # credit the stage that produced the kept answer, by its strength
+            if a <= bi < b: w[which] = round(w[which] + STRENGTH[best[0]] / max(STRENGTH.values()), 3)
         lines.append(f'ANSWER: {short(best[1])}   [evidence: {best[0]}; {best[2]}]')
     else:
         rec.update(answer=None, strength=None); lines.append('ANSWER: none found')
@@ -189,6 +231,33 @@ def solve(path, budget=600.0, library_path=None, seed=0):
     if library_path:
         json.dump(library, open(library_path, 'w', encoding='utf-8'), indent=0)
     return rec, '\n'.join(lines)
+
+def abstract_level2(entry, library):
+    """Level 2: compare a newly named family with the named families of other problems (anti-unification after
+    simplification). A shared template with holes becomes a named level-2 object listing its instances."""
+    from . import termverbs as V, terms as TM
+    out = []
+    if entry.get('template') is None or entry.get('procedure') != 'requirement family': return out
+    try: mine = V.family_term(entry['index'], 'ground', entry['template'])
+    except Exception: return out
+    for other in [e for e in library if e.get('level') == 1 and e.get('procedure') == entry['procedure'] and e.get('template')]:
+        if other['origin'].split(':')[0] == entry['origin'].split(':')[0]: continue
+        try:
+            theirs = V.family_term(other['index'], 'ground', other['template'])
+            T, holes, frac = V.compare(mine, theirs, free_a=(entry['index'], '__e', 'ground'), free_b=(other['index'], '__e', 'ground'))
+        except Exception: continue
+        if T.op == 'hole': continue                      # nothing shared at the top: no common abstraction
+        shape = TM.show(T)
+        l2 = next((e for e in library if e.get('level') == 2 and e.get('shape') == shape), None)
+        if l2 is None:
+            l2 = dict(level=2, shape=shape, procedure=entry['procedure'], instances=[other['origin']],
+                      name='family of sets defined by a relation R(x, i)' if len(holes) == 1 else f'abstract family ({len(holes)} holes)',
+                      origin='level2:' + shape)
+            library.append(l2)
+        if entry['origin'] not in l2['instances']: l2['instances'].append(entry['origin'])
+        out.append(f'Level 2: {entry["origin"]} and {other["origin"]} share the template {shape}; '
+                   f'named "{l2["name"]}", now with instances {l2["instances"]}')
+    return out
 
 def _try_ok(spec, x, P):
     try: return bool(spec.holds(frozenset(x), P))
@@ -227,6 +296,16 @@ def _full_stage_body(spec, P, win_end, rng, emit, library=()):
             st['forbidden_sets'] = len(forb); st['explains'] = good
             emit('line', f'Probing: {len(forb)} minimal forbidden sets of sizes {sorted({len(f) for f in forb})} '
                          f'(complete up to size {info.get("max_size_probed")}); they {"explain" if good else "do not fully explain"} the condition on samples')
+            if good and getattr(spec, 'term', None) is not None:      # name what probing found, as for learned facts
+                from .naming import name_family
+                plog = []
+                nm = name_family(spec, P, S, [('not_all', F) for F in forb[:60]], lambda x: _try_ok(spec, x, P), win_at(0.55), plog)
+                for l in plog: emit('line', 'Naming: ' + l)
+                if nm:
+                    emit('line', f'Named object {nm["name"]} ({nm["kind"]}) from the probed sets: {nm["definition"]}; evidence {nm["evidence"]}')
+                    emit('named', dict(name=nm['name'], kind=nm['kind'], definition=nm['definition'], evidence=nm['evidence'],
+                                       procedure=nm['kind'], status='named from probing', template=nm.get('template'),
+                                       index=nm.get('index'), composition=nm.get('composition')))
             if good and (kind in ('count', 'exists') or not subset_free):
                 res = cpsat(spec, P, S, forb, kind, max(1, win_at(0.95) - time.time()), sis)
                 st['exact'] = {k: short(v) for k, v in res.items()}
@@ -247,13 +326,18 @@ def _full_stage_body(spec, P, win_end, rng, emit, library=()):
         if getattr(spec, 'term', None) is not None:
             from .naming import apply_procedure
             want = 'requirement family' if direction == 'up' else 'forbidden family'
-            for proc in sorted([e for e in library if e.get('procedure') == want], key=lambda e: -e.get('payoff', 0)):
+            # procedures ordered by their own record: proofs they enabled and uses, less the times they did not fit
+            procs = [e for e in library if e.get('procedure') == want and e.get('level') == 1 and not e.get('built_by')]
+            for proc in sorted(procs, key=lambda e: -(2 * e.get('payoff', 0) + e.get('uses', 0) - e.get('misfits', 0))):
                 reused = apply_procedure(spec, P, S, proc, lambda x: _try_ok(spec, x, P), win_at(0.4), name_log)
                 if reused: break
+                emit('misfit', proc['origin'])
         if reused:
             seed = seed + [c for c in reused['instances'] if c not in set(seed)]
             emit('named', dict(name=reused['name'], kind=reused['kind'], definition=reused['definition'],
-                               evidence=reused['evidence'], reused_from=reused['reused_from']))
+                               evidence=reused['evidence'], reused_from=reused['reused_from'],
+                               procedure=reused['kind'], template=reused.get('template'), index=reused.get('index'),
+                               composition=reused.get('composition')))
             hook = None
         res = cegar(spec, P, S, kind, direction, win_at(0.92), rng, seed_cuts=seed, incumbent=incumbent, on_cuts=hook)
         if reused and res.get('named') is None: res['named_reused'] = reused
@@ -263,7 +347,8 @@ def _full_stage_body(spec, P, win_end, rng, emit, library=()):
             emit('line', f'Named object {nm["name"]} ({nm["kind"]}): {nm["definition"]}; evidence {nm["evidence"]}. '
                          f'It was used as an operation that generated all {len(nm["instances"])} constraints at once.')
             emit('named', dict(name=nm['name'], kind=nm['kind'], definition=nm['definition'], evidence=nm['evidence'],
-                               procedure=nm['kind'], rounds=res.get('rounds'), status=res.get('status')))
+                               procedure=nm['kind'], rounds=res.get('rounds'), status=res.get('status'),
+                               template=nm.get('template'), index=nm.get('index'), composition=nm.get('composition')))
         st['cegar'] = {k: short(v) for k, v in res.items()}
         emit('line', f'The condition is monotone ({"subsets" if direction == "down" else "supersets"} of valid sets stayed valid on every sample). '
                      f'Learning constraints from failed candidates: {res.get("rounds")} rounds, {res.get("cuts")} constraints, status {res.get("status")}')

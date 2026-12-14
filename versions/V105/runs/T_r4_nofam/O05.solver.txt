@@ -1,0 +1,16 @@
+EVIDENCE REPORT for O05
+Question kind: count; constants: {'rows': 2, 'cols': 30}
+Direct evaluation did not finish in 18.002 s
+Small cases, varying cols (others actual): 0: 1, 1: 1, 2: 2, 3: 3, 4: 5, 5: 8, 6: 13, 7: 21
+  No description in the library fits. Certificates: 
+  Witness: {'ratios': [2.0, 1.5, 1.6666666666666667, 1.6], 'ratio_growing': False, 'ratio_settling': True, 'alternating_parity': False}
+  Obligation: find a construction T from the grammar such that T(data) is described by a library family; accept only if it predicts the held-out terms
+  Build result: no construction in the grammar (depth 2) fits and predicts the held-out terms
+Small cases, varying cols (others small): 0: 1, 1: 1, 2: 2, 3: 3, 4: 5, 5: 8, 6: 13, 7: 21
+  No description in the library fits. Certificates: 
+  Witness: {'ratios': [2.0, 1.5, 1.6666666666666667, 1.6], 'ratio_growing': False, 'ratio_settling': True, 'alternating_parity': False}
+  Obligation: find a construction T from the grammar such that T(data) is described by a library family; accept only if it predicts the held-out terms
+  Build result: no construction in the grammar (depth 2) fits and predicts the held-out terms
+Full-size stage stopped at the end of its time window.
+Schedule (count/Subsets): small stage first with 54% of the time, from the record {'full': 1.8, 'small': 2.1}
+ANSWER: none found

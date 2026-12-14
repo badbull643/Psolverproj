@@ -1,0 +1,11 @@
+EVIDENCE REPORT for O10
+Question kind: count; constants: {'pairs': 15}
+Direct evaluation did not finish in 18.002 s
+Small cases, varying pairs (others actual): 0: 1, 1: 1, 2: 2, 3: 5, 4: 14, 5: 42, 6: 132, 7: 429, 8: 1430, 9: 4862
+  No description in the library fits. Certificates: no polynomial of degree 0 fits (10 terms); no polynomial of degree 1 fits (10 terms); no polynomial of degree 2 fits (10 terms); no polynomial of degree 3 fits (10 terms)
+  Witness: {'ratios': [2.8, 3.0, 3.142857142857143, 3.25], 'ratio_growing': True, 'ratio_settling': True, 'alternating_parity': False}
+  Obligation: find a construction T from the grammar such that T(data) is described by a library family; accept only if it predicts the held-out terms
+  Build result: no construction in the grammar (depth 2) fits and predicts the held-out terms
+Full-size stage stopped at the end of its time window.
+Schedule (count/Sequences): small stage first with 60% of the time, from the record {'full': 1.0, 'small': 1.5}
+ANSWER: none found
