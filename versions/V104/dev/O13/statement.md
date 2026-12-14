@@ -1,0 +1,1 @@
+The vertices of a 20-gon are labelled 1 to 20 in order around it. Each vertex is coloured with one of 3 colours so that any two vertices joined by a side of the 20-gon get different colours. How many such colourings are there?

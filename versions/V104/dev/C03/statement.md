@@ -1,0 +1,1 @@
+Does there exist a 12 x 12 Costas array, that is, an arrangement of 12 dots in a 12 x 12 grid with exactly one dot in each row and each column, such that the displacement vectors between all pairs of dots are different?

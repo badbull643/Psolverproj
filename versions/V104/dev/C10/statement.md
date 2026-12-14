@@ -1,0 +1,1 @@
+Take a 5-cycle with vertices v1, v2, v3, v4, v5. Add five new vertices u1, ..., u5, joining each ui to the two neighbours of vi on the cycle, and add one more vertex w joined to all of u1, ..., u5. What is the smallest number of colours needed to colour the vertices of this graph so that every two joined vertices have different colours?

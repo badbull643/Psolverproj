@@ -1,0 +1,1 @@
+A Golomb ruler with 8 marks is a set of 8 integers whose pairwise differences are all different. What is the smallest possible difference between the largest and the smallest mark of a Golomb ruler with 8 marks?

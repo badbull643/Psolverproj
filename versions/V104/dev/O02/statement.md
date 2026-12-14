@@ -1,0 +1,1 @@
+Every cell of a 2026 x 2026 board is coloured red or white, and at least one cell is red. Find the largest integer M with this property: whatever the colouring, the board contains a rectangle made of whole cells, with sides along the grid lines, that has at least M cells and contains an odd number of red cells.

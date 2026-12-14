@@ -1,0 +1,1 @@
+Two players take turns removing 1, 2 or 4 stones from a single pile. A player who cannot make a move loses. For how many values of n with 1 <= n <= 100 does the second player have a winning strategy when the pile starts with n stones?

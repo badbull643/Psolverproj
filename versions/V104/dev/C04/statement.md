@@ -1,0 +1,1 @@
+What is the largest number of points in the set of all 4-tuples with entries 0, 1, 2 (arithmetic mod 3) such that no three different chosen points x, y, z satisfy x + y + z = 0 mod 3 in every coordinate?

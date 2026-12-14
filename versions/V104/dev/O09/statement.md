@@ -1,0 +1,1 @@
+2026 people stand in a circle, numbered 1 to 2026 clockwise. Going clockwise and starting with person 2, every second person still in the circle is removed (so 2, 4, 6, ... go first), and this continues around and around the circle until only one person is left. What is the number of that person?

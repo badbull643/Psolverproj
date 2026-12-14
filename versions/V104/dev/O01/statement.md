@@ -1,0 +1,1 @@
+Each of the numbers 1, 2, ..., 26 is coloured red or blue, with at least two numbers coloured red. A colouring is called snug if the largest red number minus the smallest red number equals the number of red numbers. How many snug colourings are there?
