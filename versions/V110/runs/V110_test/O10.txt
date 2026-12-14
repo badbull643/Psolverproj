@@ -1,0 +1,22 @@
+EVIDENCE REPORT for O10
+Question kind: count; constants: {'pairs': 15}
+Direct evaluation did not finish in 8.729 s
+Small cases, varying pairs (others actual): 0: 1, 1: 1, 2: 2, 3: 5, 4: 14, 5: 42, 6: 132, 7: 429, 8: 1430, 9: 4862
+  Named sequence O10:pairs: defined by its relation; stored with 40 terms
+  Description: relation from verbs: (-1/4)*a(n) + (-1/4)*(n * a(n)) + (-1/2)*a(n-1) + (1)*(n * a(n-1)) = 0 (checked on 5 terms it was not fitted to)
+  Prediction at pairs = 15: 9694845
+Full-size stage stopped at the end of its time window.
+Ideas named from necessary information:
+  Necessary information: no quantity in the grammar (or pair) is sufficient on sizes [2, 3, 4]; least ambiguity 3 conflicting fibres, for "q2" (certificate of insufficiency)
+  Necessary information: 2 of 2 conditions (top level and inside quantifiers) are indispensable on sizes [1, 2, 3]
+  Curriculum: 2 variants (one condition dropped each) analysed; 2 summaries named on them
+  Named monovariant: "q12" (the coordinate sum of the positions holding () is never decreased by the named process "rotate" (x -> (x2, ..., xn, x1)) on 60 sampled moves
+  Named monovariant: "q22" (the largest coordinate among the positions holding () is never decreased by the named process "rotate" (x -> (x2, ..., xn, x1)) on 60 sampled moves
+  Named invariant: "q14" (the coordinate sum of the positions holding (, mod 3) is unchanged by the named process "rotate" (x -> (x2, ..., xn, x1)) on 60 sampled moves
+  Named invariant: "q27" (the coordinate sum of the positions holding ), mod 3) is unchanged by the named process "rotate" (x -> (x2, ..., xn, x1)) on 60 sampled moves
+Schedule (count/Sequences): small stage first with 60% of the time, from the record {'full': 1.0, 'small': 1.5}
+Self-record: the answer was supported by ['verbs relation']; indispensable step: verbs relation
+Self-record: operations that have never paid in 6+ attempts (given less time): necessary information
+ANSWER: 9694845   [evidence: pattern; relation from verbs in pairs, 5 held-out checks: (-1/4)*a(n) + (-1/4)*(n * a(n)) + (-1/2)*a(n-1) + (1)*(n * a(n-1)) = 0]
+Named in this run (ranked by compression): monovariant q12 under rotate [monovariant, score 1]; monovariant q22 under rotate [monovariant, score 1]; condition (count(i in integers(0, ((2 * pairs) - 1)): (x[i] = '(')) =  [indispensable condition, score 0]; condition forall(j in integers(0, ((2 * pairs) - 1)): (count(i in inte [indispensable condition, score 0]; invariant q14 under rotate [invariant, score 0]; invariant q27 under rotate [invariant, score 0]
+

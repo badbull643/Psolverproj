@@ -1,0 +1,15 @@
+EVIDENCE REPORT for O17
+Question kind: count; constants: {'limit': 100}
+Direct evaluation did not finish in 7.502 s
+Small cases, varying limit (others actual): 0: 0, 1: 0, 2: 0, 3: 1, 4: 1, 5: 1, 6: 2, 7: 2, 8: 2, 9: 3, 10: 3, 11: 3, 12: 4, 13: 4, 14: 4, 15: 5, 16: 5, 17: 5, 18: 6, 19: 6, 20: 6, 21: 7, 22: 7, 23: 7, 24: 8, 25: 8, 26: 8, 27: 9, 28: 9, 29: 9, 30: 10, 31: 10, 32: 10, 33: 11
+  Named sequence O17:limit: defined by its relation; stored with 40 terms
+  Description: relation from verbs: (-1)*a(n) + (-1)*a(n-1) + (-1)*a(n-2) + (-2)*1 + (1)*(n * 1) = 0 (checked on 24 terms it was not fitted to)
+  Prediction at limit = 100: 33
+Full-size stage stopped at the end of its time window.
+Ideas named from necessary information:
+  Necessary information: no quantities are defined for these objects
+Schedule (count/Integers): small stage first with 60% of the time, from the record {'full': 1.0, 'small': 1.5}
+Self-record: the answer was supported by ['verbs relation']; indispensable step: verbs relation
+Self-record: operations that have never paid in 6+ attempts (given less time): necessary information
+ANSWER: 33   [evidence: pattern; relation from verbs in limit, 24 held-out checks: (-1)*a(n) + (-1)*a(n-1) + (-1)*a(n-2) + (-2)*1 + (1)*(n * 1) = 0]
+

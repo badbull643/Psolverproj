@@ -1,0 +1,18 @@
+EVIDENCE REPORT for O05
+Question kind: count; constants: {'rows': 2, 'cols': 30}
+Direct evaluation did not finish in 9.002 s
+Small cases, varying cols (others actual): 0: 1, 1: 1, 2: 2, 3: 3, 4: 5, 5: 8, 6: 13, 7: 21
+  Named sequence O05:cols: defined by its relation; stored with 40 terms
+  Description: relation from verbs: (-1)*a(n) + (1)*a(n-1) + (1)*a(n-2) = 0 (checked on 3 terms it was not fitted to)
+  Prediction at cols = 30: 1346269
+Small cases, varying cols (others small): 0: 1, 1: 1, 2: 2, 3: 3, 4: 5, 5: 8, 6: 13
+  Description: relation from verbs: (-1)*a(n) + (1)*a(n-1) + (1)*a(n-2) = 0 (checked on 2 terms it was not fitted to)
+  Prediction at cols = 30: 1346269
+Full-size stage stopped at the end of its time window.
+Ideas named from necessary information:
+  Necessary information: no small case with enough objects and more than one answer
+Schedule (count/Subsets): small stage first with 68% of the time, from the record {'full': 1.0, 'small': 2.1}
+Self-record: the answer was supported by ['verbs relation']; indispensable step: verbs relation
+Self-record: operations that have never paid in 6+ attempts (given less time): necessary information
+ANSWER: 1346269   [evidence: pattern; relation from verbs in cols, 3 held-out checks: (-1)*a(n) + (1)*a(n-1) + (1)*a(n-2) = 0]
+

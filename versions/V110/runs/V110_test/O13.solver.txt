@@ -1,0 +1,22 @@
+EVIDENCE REPORT for O13
+Question kind: count; constants: {'vertices': 20, 'colours': 3}
+Direct evaluation did not finish in 9.233 s
+Small cases, varying vertices (others actual): 0: 1, 1: 0, 2: 6, 3: 6, 4: 18, 5: 30, 6: 66, 7: 126, 8: 258, 9: 510, 10: 1026, 11: 2046, 12: 4098
+  Named sequence O13:vertices: defined by its relation; stored with 40 terms
+  Description: relation from verbs: (1)*a(n) + (-1/2)*(n * a(n)) + (-1)*a(n-1) + (1/2)*(n * a(n-1)) + (-2)*a(n-2) + (1)*(n * a(n-2)) = 0 (checked on 5 terms it was not fitted to)
+  Prediction at vertices = 20: 1048578
+Small cases, varying vertices (others small): 0: 1, 1: 0, 2: 6, 3: 6, 4: 18, 5: 30, 6: 66, 7: 126, 8: 258, 9: 510, 10: 1026, 11: 2046, 12: 4098
+  Description: relation from verbs: (1)*a(n) + (-1/2)*(n * a(n)) + (-1)*a(n-1) + (1/2)*(n * a(n-1)) + (-2)*a(n-2) + (1)*(n * a(n-2)) = 0 (checked on 5 terms it was not fitted to)
+  Prediction at vertices = 20: 1048578
+Small cases, varying colours (others small): 0: 0, 1: 0, 2: 0, 3: 6
+  No description in the library fits. Certificates: 
+  Witness: None
+  Obligation: None
+  Build result: not enough terms to build and still hold out 2 (4)
+Full-size stage stopped at the end of its time window.
+Ideas named from necessary information:
+  Necessary information: no quantity in the grammar (or pair) is sufficient on sizes [2, 3, 4]; least ambiguity 3 conflicting fibres, for "q5" (certificate of insufficiency)
+Schedule (count/Functions): small stage first with 68% of the time, from the record {'full': 1.0, 'small': 2.1}
+Self-record: the answer was supported by ['verbs relation']; indispensable step: verbs relation
+Self-record: operations that have never paid in 6+ attempts (given less time): necessary information
+ANSWER: 1048578   [evidence: pattern; relation from verbs in vertices, 5 held-out checks: (1)*a(n) + (-1/2)*(n * a(n)) + (-1)*a(n-1) + (1/2)*(n * a(n-1)) + (-2)*a(n-2) + (1)*(n * a(n-2)) = 0]

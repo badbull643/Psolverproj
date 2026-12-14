@@ -1,0 +1,11 @@
+EVIDENCE REPORT for O03
+Question kind: count; constants: {'n': 10}
+Direct evaluation at the stated size finished in 7.391 s: 1334961
+Ideas named from necessary information:
+  Necessary information: "q14" (the number of the entries as (place, value) where the two coordinates are equal) is a sufficient summary on every small case (sizes [4, 5, 6]): the answer is constant on each of its 15 fibres over 864 objects
+  Necessary information: "q25" (the coordinate sum of the entries as (place, value) where the two coordinates are equal) is a sufficient summary on every small case (sizes [4, 5, 6]): the answer is constant on each of its 43 fibres over 864 objects
+  Necessary information: "q80" (the smallest coordinate among the entries as (place, value) where the two coordinates are equal) is a sufficient summary on every small case (sizes [4, 5, 6]): the answer is constant on each of its 18 fibres over 864 objects
+Schedule (count/Permutations): small stage first with 60% of the time, from the record {'full': 1.0, 'small': 1.5}
+Self-record: the answer was supported by ['direct']; indispensable step: direct
+ANSWER: 1334961   [evidence: exhaustive; evaluated exhaustively at the stated size]
+Named in this run (ranked by compression): summary q14 [sufficient summary, score 55]; summary q80 [sufficient summary, score 45]; summary q25 [sufficient summary, score 17]
