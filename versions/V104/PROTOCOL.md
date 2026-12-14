@@ -1,0 +1,118 @@
+# V104 · protocol (DRAFT, not frozen)
+
+**Charter goals:** G1 (one general core and one problem format) and G2 (Qwen + solver against Qwen alone).
+**Status:** draft for Daniel's review. Nothing here is frozen until Daniel approves it and the commit hash is recorded in §9.
+
+## 1 · The question
+
+Can one domain-free solver, given only Qwen's encoding of a plain-language problem, raise the number of problems Qwen answers correctly? The problems are olympiad-style maths and combinatorial search, which neither Qwen nor the solver has seen. Nobody may help during the run.
+
+## 2 · Fixed setting
+
+| Item | Value |
+|---|---|
+| Reasoner | `qwen2.5:7b` through Ollama, model ID `845dbda0ea48`, on Daniel's machine |
+| Machine | Intel i9-9900K, 32 GB RAM, GTX 1080 (8 GB) |
+| Where it runs | Daniel's Windows machine, started by Daniel with one command. Ollama is local, and Claude's workspace cannot reach it, so Claude cannot run or steer the test. |
+| Budget | **10 minutes wall clock per problem per arm** (open choice A) |
+| Qwen sampling | fixed temperature, seeds and context length, recorded in `config.json` at the freeze |
+
+## 3 · The single problem format
+
+Qwen encodes every problem as a short Python file with a fixed skeleton. It is the same skeleton for every domain:
+
+```python
+PARAMS = {"n": 26}            # every constant in the statement, named
+KIND = "count"                # count | max | min | value | exists | all
+OBJECTS = subsets(range(1, n + 1))   # built from the typed constructors below
+def ok(x, n): ...             # the constraint, as written in the statement
+def score(x, n): ...          # only for max / min
+```
+
+- **Typed constructors** (a small fixed library): `integers`, `tuples`, `subsets`, `sequences`, `permutations`, `functions`, `colourings`, `graphs`, `grids`, `points`.
+- **Why typed objects:** the type tells the solver which general operations apply (symmetries of the ground set, neighbouring objects, restricting the size) without anyone writing features for a problem.
+- **Why literal constants:** every number in `PARAMS` can be varied, so small cases come for free.
+- **Self-repair:** a spec that fails to run is sent back to Qwen with the error message, up to a fixed number of tries. This is part of the frozen loop, so it does not count as intervention.
+
+## 4 · The solver core (built on the development suite only)
+
+One loop for every problem:
+
+1. **Small cases.** Evaluate the spec at shrunk parameters, varying one parameter or two together. Invalid combinations are skipped, not counted as time-outs. These are the two design faults found in the BMO1 run.
+2. **Describe.** Fit the results with the library of descriptions:
+   - closed forms and binomial forms;
+   - recurrences and quasi-polynomials;
+   - predicates (for which sizes something holds);
+   - patterns in the optimal objects.
+3. **When nothing fits, certify why and build.** The data that no description separates become a **failure witness**: for example, the sizes where a property holds against the sizes where it fails. The witness implies an **obligation**: a description must separate them. The core then constructs candidate descriptions from the operation grammar, aimed at that obligation:
+   - combine, restrict, compose, reverse, group, count, compare.
+
+   It accepts a candidate only if the candidate also holds on small cases it was not built from. **This is the step the BMO1 run lacked.**
+4. **Full size.** For optimisation:
+   - find the symmetries of small instances automatically and search within symmetric families;
+   - extend patterns from small optima;
+   - run local search on the typed objects;
+   - feed the best of these into a strong general search.
+5. **Library.** Named descriptions and constructions persist from problem to problem within a run, in a fixed problem order. The library is emptied between arms.
+6. **Evidence for Qwen.** A plain-text summary:
+   - the small-case table;
+   - the description found, and what certifies it;
+   - the conjectured answer and how strong the evidence is;
+   - constructions found;
+   - what failed.
+
+Carried over from earlier versions:
+- the witness → obligation idea and certified elimination (V76, V98–V99);
+- payoff-based time sharing (V94);
+- naming by a defining relation (V103);
+- varying constants and naming sequences, with the BMO1 faults fixed (olympiad engine).
+
+## 5 · Arms
+
+| Arm | What it is | Counted as autonomous? |
+|---|---|---|
+| **A · Qwen alone** | Qwen answers directly: several samples, then a majority vote, within the budget | baseline |
+| **B · Qwen + solver** | Qwen writes the spec, the solver runs, Qwen answers using the evidence | **yes, the main test** |
+| **C · Solver on reference specs** | Specs written by Claude after the run; separates encoding errors from solving errors | **no, a labelled control** |
+
+The primary measure is B against A: correct answers, compared problem by problem.
+
+## 6 · Problem sets
+
+- **Development suite:** about 30 problems, used only for building and debugging, and never for claims (open choice B):
+  - about 20 olympiad problems with a final answer, from contests before 2024;
+  - about 10 combinatorial problems with known optima, stated in plain language.
+- **Held-out set:** about 20–30 problems chosen by Daniel, ideally from contests after September 2024 (Qwen 2.5's release), each with a final answer or a checkable objective.
+  - Daniel gives them **only after the freeze**, as plain-text files in `versions/V104/heldout/`.
+  - Claude does not read them before the run, and never attempts them.
+
+## 7 · Scoring
+
+- **Final answers:** exact match after normalising forms, against the official answer.
+- **Optimisation:** the answer must be valid according to an independent checker, and its value is reported against the best known value.
+  - The checkers are written after the run; they check answers and do not produce them.
+- **Report:**
+  - per-problem results for every arm;
+  - B against A, paired;
+  - cost (time, tokens, solver work);
+  - where each idea came from;
+  - the full NOT IMPLEMENTED list.
+
+## 8 · Rules (from the charter)
+
+- **No intervention during the run.** A crash voids the run. The fix goes into a new frozen version, and the run starts again from the beginning.
+- **Claude does not see the held-out problems before the freeze,** and never solves them.
+- **Everything is committed unchanged:** prompts, specs written by Qwen, solver logs and answers.
+
+## 9 · Freeze record
+
+To be filled in when Daniel approves:
+- freeze commit;
+- `config.json` hash;
+- the date the held-out problems were supplied.
+
+## Open choices for Daniel
+
+- **A · Budget:** 10 minutes per problem per arm. For 25 held-out problems that is about 8–9 hours for both arms. Fewer minutes or fewer problems would shorten it.
+- **B · Development suite:** may Claude choose it from public past contests and known combinatorial problems, with Daniel able to swap any?
+- **C · Python:** a Python 3.10+ install on Windows, which the run needs.
