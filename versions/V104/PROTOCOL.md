@@ -121,10 +121,9 @@ Agreed by Daniel: no batches, so improvements stay quick.
 
 ## 9 · Freeze record
 
-To be filled in when Daniel approves:
-- freeze commit;
-- `config.json` hash;
-- the date the held-out problems were supplied.
+- **Frozen on 14 December 2026, at Daniel's request,** as the baseline for V105. The code is that of commit `998305b4a646`, copied to `engines/psolve_V104/` with `SHA256SUMS.txt`, and tagged `V104`.
+- **Frozen without the three correctness fixes found in the development audit.** These were the false hypergeometric certificate, extrapolating patterns that are zero only because the condition is impossible at small sizes, and the minimum number of held-out checks. They are left for V105, so that the baseline is exactly the code that produced the development results.
+- **No held-out problem has been run or read.** No development baseline has been run on the Qwen track either; plumbing test 1 found three harness bugs, which are fixed.
 
 ## Open choices for Daniel
 
