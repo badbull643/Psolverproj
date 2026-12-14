@@ -1,0 +1,11 @@
+EVIDENCE REPORT for O11
+Question kind: min; constants: {'divisor': 1001}
+Direct evaluation at the stated size finished in 0.087 s: 60 (example: 60)
+Time allocation (V111): direct 0.1 s, gain 5.00; small[divisor|others_actual] 0.0 s, gain 0.00; full 0.0 s, gain 0.00. Slices chosen by the planner 0, by the V94 rule 1; planner CPU 0.00 s; 58 s left over, given to discovery
+Ideas named from necessary information:
+  Necessary information: no small case with enough objects and more than one answer
+Route record (min/Integers): {'full': 1.0, 'small': 2.5}
+Self-record: the answer was supported by ['direct']; indispensable step: direct
+Self-record: operations that have never paid in 6+ attempts (given less time): necessary information
+ANSWER: 60   [evidence: exhaustive; evaluated exhaustively at the stated size]
+

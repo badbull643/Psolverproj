@@ -1,0 +1,55 @@
+{
+ "problem": "O01",
+ "kind": "count",
+ "params": {
+  "top": 26,
+  "at_least_red": 2
+ },
+ "budget": 60.0,
+ "stages": {
+  "direct": {
+   "status": "timeout",
+   "count_so_far": "152",
+   "checked": "188417",
+   "seconds": "3.422"
+  },
+  "small_cases": {
+   "top | others_actual": {
+    "values": {
+     "0": "0",
+     "1": "0",
+     "2": "0",
+     "3": "1",
+     "4": "4",
+     "5": "10",
+     "6": "20",
+     "7": "35",
+     "8": "56",
+     "9": "84",
+     "10": "120",
+     "11": "165",
+     "12": "220",
+     "13": "286",
+     "14": "364",
+     "15": "455",
+     "16": "560",
+     "17": "680",
+     "18": "816",
+     "19": "969"
+    },
+    "skipped": [],
+    "description": {
+     "family": "relation from verbs",
+     "formula": "(3)*a(n) + (-1)*(n * a(n)) + (1)*(n * a(n-1)) = 0",
+     "heldout": 13
+    },
+    "prediction": "2600"
+   }
+  }
+ },
+ "answer": 2600,
+ "strength": "pattern",
+ "how": "relation from verbs in top, 13 held-out checks: (3)*a(n) + (-1)*(n * a(n)) + (1)*(n * a(n-1)) = 0",
+ "seconds": 28.2,
+ "correct": true
+}

@@ -1,0 +1,22 @@
+EVIDENCE REPORT for O10
+Question kind: count; constants: {'pairs': 15}
+Small cases, varying pairs (others actual): 0: 1, 1: 1, 2: 2, 3: 5, 4: 14, 5: 42, 6: 132, 7: 429, 8: 1430, 9: 4862, 10: 16796
+  Named sequence O10:pairs: defined by its relation; stored with 40 terms
+  Description: relation from verbs: (-1/4)*a(n) + (-1/4)*(n * a(n)) + (-1/2)*a(n-1) + (1)*(n * a(n-1)) = 0 (checked on 6 terms it was not fitted to)
+  Prediction at pairs = 15: 9694845
+  No task is predicted to pay in the time left: the rest goes to discovery
+Time allocation (V111): direct 0.0 s, gain 0.00; small[pairs|others_actual] 8.0 s, gain 4.10; full 0.0 s, gain 0.00. Slices chosen by the planner 0, by the V94 rule 1; planner CPU 0.01 s; 50 s left over, given to discovery
+Ideas named from necessary information:
+  Necessary information: no quantity in the grammar (or pair) is sufficient on sizes [2, 3, 4]; least ambiguity 3 conflicting fibres, for "q2" (certificate of insufficiency)
+  Necessary information: 2 of 2 conditions (top level and inside quantifiers) are indispensable on sizes [1, 2, 3]
+  Curriculum: 2 variants (one condition dropped each) analysed; 2 summaries named on them
+  Named monovariant: "q15" (the coordinate sum of the positions holding () is never decreased by the named process "rotate" (x -> (x2, ..., xn, x1)) on 60 sampled moves
+  Named monovariant: "q5" (the largest coordinate among the positions holding () is never decreased by the named process "rotate" (x -> (x2, ..., xn, x1)) on 60 sampled moves
+  Named invariant: "q13" (the number of the positions holding ( where coordinate 0 is 0 mod 2, mod 2) is unchanged by the named process "rotate" (x -> (x2, ..., xn, x1)) on 60 sampled moves
+  Named invariant: "q3" (the coordinate sum of the positions holding ), mod 3) is unchanged by the named process "rotate" (x -> (x2, ..., xn, x1)) on 60 sampled moves
+Route record (count/Sequences): {'full': 1.0, 'small': 1.5}
+Self-record: the answer was supported by ['verbs relation']; indispensable step: verbs relation
+Self-record: operations that have never paid in 6+ attempts (given less time): necessary information
+ANSWER: 9694845   [evidence: pattern; relation from verbs in pairs, 6 held-out checks: (-1/4)*a(n) + (-1/4)*(n * a(n)) + (-1/2)*a(n-1) + (1)*(n * a(n-1)) = 0]
+Named in this run (ranked by compression): condition (count(i in integers(0, ((2 * pairs) - 1)): (x[i] = '(')) =  [indispensable condition, score -2]; condition forall(j in integers(0, ((2 * pairs) - 1)): (count(i in inte [indispensable condition, score -2]; monovariant q15 under rotate [monovariant, score -3]; invariant q13 under rotate [invariant, score -4]
+

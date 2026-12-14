@@ -1,0 +1,9 @@
+EVIDENCE REPORT for C10
+Question kind: min; constants: {'cycle': 5}
+Direct evaluation at the stated size finished in 0.823 s: 4 (example: 4)
+Time allocation (V111): direct 0.8 s, gain 5.00; small[cycle|others_actual] 0.0 s, gain 0.00; full 0.0 s, gain 0.00. Slices chosen by the planner 0, by the V94 rule 1; planner CPU 0.00 s; 57 s left over, given to discovery
+Ideas named from necessary information:
+  Necessary information: no small case with enough objects and more than one answer
+Route record (min/Integers): {'full': 1.0, 'small': 1.5}
+Self-record: the answer was supported by ['direct']; indispensable step: direct
+ANSWER: 4   [evidence: exhaustive; evaluated exhaustively at the stated size]

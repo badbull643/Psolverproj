@@ -1,0 +1,19 @@
+EVIDENCE REPORT for O01
+Question kind: count; constants: {'top': 26, 'at_least_red': 2}
+Direct evaluation did not finish in 2.002 s
+Small cases, varying top (others actual): 0: 0, 1: 0, 2: 0, 3: 1, 4: 4, 5: 10, 6: 20, 7: 35, 8: 56, 9: 84, 10: 120, 11: 165, 12: 220, 13: 286, 14: 364, 15: 455, 16: 560, 17: 680, 18: 816, 19: 969
+  Named sequence O01:top: defined by its relation; stored with 40 terms
+  Description: relation from verbs: (3)*a(n) + (-1)*(n * a(n)) + (1)*(n * a(n-1)) = 0 (checked on 13 terms it was not fitted to)
+  Prediction at top = 26: 2600
+Direct evaluation did not finish in 3.422 s
+  No task is predicted to pay in the time left: the rest goes to discovery
+Time allocation (V111): direct 5.4 s, gain 0.00; small[top|others_actual] 13.3 s, gain 5.00; small[top|others_small] 0.0 s, gain 0.00; small[at_least_red|others_actual] 9.0 s, gain 0.00; small[at_least_red|others_small] 0.0 s, gain 0.00; full 0.0 s, gain 0.00. Slices chosen by the planner 3, by the V94 rule 2; planner CPU 8.55 s; 30 s left over, given to discovery
+  Planner against the V94 rule (planner CPU charged): 0.000 against 0.326 evidence per second; record 0 of 3
+Ideas named from necessary information:
+  Necessary information: no quantity in the grammar (or pair) is sufficient on sizes [3, 4, 5]; least ambiguity 3 conflicting fibres, for "q1" (certificate of insufficiency)
+  Necessary information: 1 of 1 conditions (top level and inside quantifiers) are indispensable on sizes [1, 2, 3]
+  Curriculum: 2 variants (one condition dropped each) analysed; 0 summaries named on them
+Route record (count/Functions): {'full': 1.0, 'small': 1.5}
+Self-record: the answer was supported by ['verbs relation']; indispensable step: verbs relation
+ANSWER: 2600   [evidence: pattern; relation from verbs in top, 13 held-out checks: (3)*a(n) + (-1)*(n * a(n)) + (1)*(n * a(n-1)) = 0]
+Named in this run (ranked by compression): condition ((maximum(i in setof(i in integers(1, top): (c[i] = 'red')): [indispensable condition, score -2]

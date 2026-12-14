@@ -1,0 +1,646 @@
+{
+ "problem": "C09",
+ "kind": "min",
+ "params": {
+  "board": 8
+ },
+ "budget": 60.0,
+ "stages": {
+  "small_cases": {
+   "board | others_actual": {
+    "values": {
+     "0": "0",
+     "1": "1",
+     "2": "1",
+     "3": "1",
+     "4": "2"
+    },
+    "skipped": [],
+    "build": {
+     "witness_certificates": [],
+     "attempts": [],
+     "result": "not enough terms to build and still hold out 2 (5)"
+    }
+   }
+  },
+  "full_size": {
+   "quick_local_search": {
+    "value": "6"
+   },
+   "monotone": "up",
+   "cegar": {
+    "status": "timeout",
+    "rounds": "5",
+    "cuts": "64",
+    "value": "5",
+    "witness": "[(1, 8), (2, 4), (3, 2), (6, 5), (7, 5)]",
+    "named": "None",
+    "named_reused": "{'name': 'C09:requires[sq]', 'kind': 'requirement family', 'index': 'sq', 'definition': 'T(sq) = {e in ground : (member(sq, singleton(e)) | exists(q in singleton(e): (((q[0] = sq[0]) | (q[1] = sq[1])) ..."
+   }
+  }
+ },
+ "named_objects": [
+  {
+   "name": "C09:requires[sq]",
+   "kind": "requirement family",
+   "definition": "T(sq) = {e in ground : (member(sq, singleton(e)) | exists(q in singleton(e): (((q[0] = sq[0]) | (q[1] = sq[1])) | (abs((q[0] - sq[0])) = abs((q[1] - sq[1]))))))}",
+   "evidence": {
+    "learned": 7,
+    "matched": 7,
+    "predicted": 57,
+    "certified": 57
+   },
+   "procedure": "requirement family",
+   "rounds": 2,
+   "status": "timeout",
+   "template": [
+    "or",
+    [
+     "member",
+     [
+      "var",
+      [
+       "lit",
+       "sq"
+      ]
+     ],
+     [
+      "singleton",
+      [
+       "var",
+       [
+        "lit",
+        "__e"
+       ]
+      ]
+     ]
+    ],
+    [
+     "exists",
+     [
+      "var",
+      [
+       "lit",
+       "q"
+      ]
+     ],
+     [
+      "singleton",
+      [
+       "var",
+       [
+        "lit",
+        "__e"
+       ]
+      ]
+     ],
+     [
+      "or",
+      [
+       "or",
+       [
+        "eq",
+        [
+         "index",
+         [
+          "var",
+          [
+           "lit",
+           "q"
+          ]
+         ],
+         [
+          "const",
+          0
+         ]
+        ],
+        [
+         "index",
+         [
+          "var",
+          [
+           "lit",
+           "sq"
+          ]
+         ],
+         [
+          "const",
+          0
+         ]
+        ]
+       ],
+       [
+        "eq",
+        [
+         "index",
+         [
+          "var",
+          [
+           "lit",
+           "q"
+          ]
+         ],
+         [
+          "const",
+          1
+         ]
+        ],
+        [
+         "index",
+         [
+          "var",
+          [
+           "lit",
+           "sq"
+          ]
+         ],
+         [
+          "const",
+          1
+         ]
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "abs",
+        [
+         "sub",
+         [
+          "index",
+          [
+           "var",
+           [
+            "lit",
+            "q"
+           ]
+          ],
+          [
+           "const",
+           0
+          ]
+         ],
+         [
+          "index",
+          [
+           "var",
+           [
+            "lit",
+            "sq"
+           ]
+          ],
+          [
+           "const",
+           0
+          ]
+         ]
+        ]
+       ],
+       [
+        "abs",
+        [
+         "sub",
+         [
+          "index",
+          [
+           "var",
+           [
+            "lit",
+            "q"
+           ]
+          ],
+          [
+           "const",
+           1
+          ]
+         ],
+         [
+          "index",
+          [
+           "var",
+           [
+            "lit",
+            "sq"
+           ]
+          ],
+          [
+           "const",
+           1
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   "index": "sq",
+   "composition": "restrict(sq := i) . collect(e in ground) . transform(S -> {e}) applied to the clause",
+   "promotion": {
+    "learn_seconds": 0.886,
+    "facts_learned": 7,
+    "generate_seconds": 0.015,
+    "instances": 64,
+    "promoted": true
+   },
+   "type": "Func(sq: ground, Set(ground))"
+  },
+  {
+   "name": "C09:requires[sq]",
+   "kind": "requirement family",
+   "definition": "T(sq) = {e in ground : (member(sq, singleton(e)) | exists(q in singleton(e): (((q[0] = sq[0]) | (q[1] = sq[1])) | (abs((q[0] - sq[0])) = abs((q[1] - sq[1]))))))}",
+   "evidence": {
+    "learned": 0,
+    "predicted": 64,
+    "certified": 64
+   },
+   "reused_from": "C09:requires[sq]",
+   "procedure": "requirement family",
+   "template": [
+    "or",
+    [
+     "member",
+     [
+      "var",
+      [
+       "lit",
+       "sq"
+      ]
+     ],
+     [
+      "singleton",
+      [
+       "var",
+       [
+        "lit",
+        "__e"
+       ]
+      ]
+     ]
+    ],
+    [
+     "exists",
+     [
+      "var",
+      [
+       "lit",
+       "q"
+      ]
+     ],
+     [
+      "singleton",
+      [
+       "var",
+       [
+        "lit",
+        "__e"
+       ]
+      ]
+     ],
+     [
+      "or",
+      [
+       "or",
+       [
+        "eq",
+        [
+         "index",
+         [
+          "var",
+          [
+           "lit",
+           "q"
+          ]
+         ],
+         [
+          "const",
+          0
+         ]
+        ],
+        [
+         "index",
+         [
+          "var",
+          [
+           "lit",
+           "sq"
+          ]
+         ],
+         [
+          "const",
+          0
+         ]
+        ]
+       ],
+       [
+        "eq",
+        [
+         "index",
+         [
+          "var",
+          [
+           "lit",
+           "q"
+          ]
+         ],
+         [
+          "const",
+          1
+         ]
+        ],
+        [
+         "index",
+         [
+          "var",
+          [
+           "lit",
+           "sq"
+          ]
+         ],
+         [
+          "const",
+          1
+         ]
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "abs",
+        [
+         "sub",
+         [
+          "index",
+          [
+           "var",
+           [
+            "lit",
+            "q"
+           ]
+          ],
+          [
+           "const",
+           0
+          ]
+         ],
+         [
+          "index",
+          [
+           "var",
+           [
+            "lit",
+            "sq"
+           ]
+          ],
+          [
+           "const",
+           0
+          ]
+         ]
+        ]
+       ],
+       [
+        "abs",
+        [
+         "sub",
+         [
+          "index",
+          [
+           "var",
+           [
+            "lit",
+            "q"
+           ]
+          ],
+          [
+           "const",
+           1
+          ]
+         ],
+         [
+          "index",
+          [
+           "var",
+           [
+            "lit",
+            "sq"
+           ]
+          ],
+          [
+           "const",
+           1
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   "index": "sq",
+   "composition": "restrict(sq := i) . collect(e in ground) . transform(S -> {e}) applied to the clause"
+  },
+  {
+   "name": "C09:requires[sq]",
+   "kind": "requirement family",
+   "definition": "T(sq) = {e in ground : (member(sq, singleton(e)) | exists(q in singleton(e): (((q[0] = sq[0]) | (q[1] = sq[1])) | (abs((q[0] - sq[0])) = abs((q[1] - sq[1]))))))}",
+   "evidence": {
+    "learned": 0,
+    "predicted": 64,
+    "certified": 64
+   },
+   "reused_from": "C09:requires[sq]",
+   "procedure": "requirement family",
+   "template": [
+    "or",
+    [
+     "member",
+     [
+      "var",
+      [
+       "lit",
+       "sq"
+      ]
+     ],
+     [
+      "singleton",
+      [
+       "var",
+       [
+        "lit",
+        "__e"
+       ]
+      ]
+     ]
+    ],
+    [
+     "exists",
+     [
+      "var",
+      [
+       "lit",
+       "q"
+      ]
+     ],
+     [
+      "singleton",
+      [
+       "var",
+       [
+        "lit",
+        "__e"
+       ]
+      ]
+     ],
+     [
+      "or",
+      [
+       "or",
+       [
+        "eq",
+        [
+         "index",
+         [
+          "var",
+          [
+           "lit",
+           "q"
+          ]
+         ],
+         [
+          "const",
+          0
+         ]
+        ],
+        [
+         "index",
+         [
+          "var",
+          [
+           "lit",
+           "sq"
+          ]
+         ],
+         [
+          "const",
+          0
+         ]
+        ]
+       ],
+       [
+        "eq",
+        [
+         "index",
+         [
+          "var",
+          [
+           "lit",
+           "q"
+          ]
+         ],
+         [
+          "const",
+          1
+         ]
+        ],
+        [
+         "index",
+         [
+          "var",
+          [
+           "lit",
+           "sq"
+          ]
+         ],
+         [
+          "const",
+          1
+         ]
+        ]
+       ]
+      ],
+      [
+       "eq",
+       [
+        "abs",
+        [
+         "sub",
+         [
+          "index",
+          [
+           "var",
+           [
+            "lit",
+            "q"
+           ]
+          ],
+          [
+           "const",
+           0
+          ]
+         ],
+         [
+          "index",
+          [
+           "var",
+           [
+            "lit",
+            "sq"
+           ]
+          ],
+          [
+           "const",
+           0
+          ]
+         ]
+        ]
+       ],
+       [
+        "abs",
+        [
+         "sub",
+         [
+          "index",
+          [
+           "var",
+           [
+            "lit",
+            "q"
+           ]
+          ],
+          [
+           "const",
+           1
+          ]
+         ],
+         [
+          "index",
+          [
+           "var",
+           [
+            "lit",
+            "sq"
+           ]
+          ],
+          [
+           "const",
+           1
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   "index": "sq",
+   "composition": "restrict(sq := i) . collect(e in ground) . transform(S -> {e}) applied to the clause"
+  }
+ ],
+ "answer": 5,
+ "strength": "search",
+ "how": "best valid set found while learning constraints (optimality not proved)",
+ "seconds": 49.8
+}
