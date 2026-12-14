@@ -1,0 +1,104 @@
+{
+ "problem": "C07",
+ "kind": "max",
+ "params": {
+  "N": 30
+ },
+ "budget": 90.0,
+ "stages": {
+  "direct": {
+   "status": "timeout",
+   "value": "7",
+   "witness": "[1, 2, 4, 9, 13, 23, 29]",
+   "checked": "5965825",
+   "exhausted": "False",
+   "seconds": "18.002"
+  },
+  "full_size": {
+   "quick_local_search": {
+    "value": "6"
+   },
+   "monotone": "down",
+   "probes": 4525,
+   "forbidden_sets": 210,
+   "explains": false,
+   "cegar": {
+    "status": "timeout",
+    "rounds": "100",
+    "cuts": "672",
+    "value": "6",
+    "witness": "[1, 5, 12, 20, 25, 26]"
+   }
+  },
+  "small_cases": {
+   "N | others_actual": {
+    "values": {
+     "0": "0",
+     "1": "1",
+     "2": "2",
+     "3": "2",
+     "4": "3",
+     "5": "3",
+     "6": "3",
+     "7": "4",
+     "8": "4",
+     "9": "4",
+     "10": "4",
+     "11": "4",
+     "12": "5",
+     "13": "5",
+     "14": "5",
+     "15": "5",
+     "16": "5",
+     "17": "5",
+     "18": "6",
+     "19": "6"
+    },
+    "skipped": [],
+    "build": {
+     "witness_certificates": [
+      "no polynomial of degree 0 fits (20 terms)",
+      "no polynomial of degree 1 fits (20 terms)",
+      "no polynomial of degree 2 fits (20 terms)",
+      "no polynomial of degree 3 fits (20 terms)",
+      "no polynomial of degree 4 fits (20 terms)",
+      "no polynomial of degree 5 fits (20 terms)",
+      "no polynomial of degree 6 fits (20 terms)",
+      "no linear recurrence of order 1 with constant term fits",
+      "no linear recurrence of order 2 with constant term fits",
+      "no linear recurrence of order 3 with constant term fits",
+      "no linear recurrence of order 4 with constant term fits",
+      "no quasi-polynomial of degree <= 2 with period 2 fits",
+      "no quasi-polynomial of degree <= 2 with period 3 fits",
+      "no quasi-polynomial of degree <= 2 with period 4 fits",
+      "hypergeometric: too few terms or a zero term"
+     ],
+     "attempts": [
+      "divide by 2^n then drop the first 1 terms: no family describes the result",
+      "divide by 2^n then drop the first 2 terms: no family describes the result",
+      "divide by 2^n then ratios a(n) / a(n-1): no family describes the result",
+      "divide by 2^n then divide by n!: no family describes the result",
+      "divide by 2^n then divide by 3^n: no family describes the result",
+      "divide by 3^n then differences a(n) - a(n-1): no family describes the result",
+      "divide by 3^n then partial sums: no family describes the result",
+      "divide by 3^n then drop the first 1 terms: no family describes the result",
+      "divide by 3^n then drop the first 2 terms: no family describes the result",
+      "divide by 3^n then ratios a(n) / a(n-1): no family describes the result",
+      "divide by 3^n then divide by n!: no family describes the result",
+      "divide by 3^n then divide by 2^n: no family describes the result"
+     ],
+     "witness": {
+      "alternating_parity": false
+     },
+     "obligation": "find a construction T from the grammar such that T(data) is described by a library family; accept only if it predicts the held-out terms",
+     "result": "no construction in the grammar (depth 2) fits and predicts the held-out terms"
+    }
+   }
+  }
+ },
+ "answer": 6,
+ "strength": "search",
+ "how": "local search on the typed objects",
+ "seconds": 76.9,
+ "correct": false
+}

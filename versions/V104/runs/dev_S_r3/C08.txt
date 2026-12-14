@@ -1,0 +1,27 @@
+EVIDENCE REPORT for C08
+Question kind: count; constants: {'board': 8, 'queens': 8}
+Direct evaluation did not finish in 18.002 s
+Small cases, varying board (others actual): 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0
+  Description: polynomial: 0 (checked on 5 terms it was not fitted to)
+  Prediction at board = 8: 0
+Small cases, varying board (others small): 0: 0, 1: 0, 2: 0, 3: 0, 4: 24, 5: 204, 6: 1024, 7: 3628, 8: 10320
+  No description in the library fits. Certificates: no polynomial of degree 0 fits (9 terms); no polynomial of degree 1 fits (9 terms); no polynomial of degree 2 fits (9 terms); no polynomial of degree 3 fits (9 terms)
+  Witness: {'alternating_parity': False}
+  Obligation: find a construction T from the grammar such that T(data) is described by a library family; accept only if it predicts the held-out terms
+  Build result: no construction in the grammar (depth 2) fits and predicts the held-out terms
+Small cases, varying queens (others actual): 0: 1, 1: 64, 2: 1288, 3: 10320, 4: 34568
+  No description in the library fits. Certificates: no polynomial of degree 0 fits (5 terms); no polynomial of degree 1 fits (5 terms); no polynomial of degree 2 fits (5 terms); no quasi-polynomial of degree <= 2 with period 2 fits
+  Witness: None
+  Obligation: None
+  Build result: not enough terms to build and still hold out 2 (5)
+Small cases, varying queens (others small): 0: 1, 1: 9, 2: 8, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0
+  No description in the library fits. Certificates: no polynomial of degree 0 fits (9 terms); no polynomial of degree 1 fits (9 terms); no polynomial of degree 2 fits (9 terms); no polynomial of degree 3 fits (9 terms)
+  Witness: {'alternating_parity': False}
+  Obligation: find a construction T from the grammar such that T(data) is described by a library family; accept only if it predicts the held-out terms
+  Build result: built -> partial sums then drop the first 1 terms, then linear recurrence: a(n) = (0)a(n-1) + (18)
+  Description: built: partial sums then drop the first 1 terms, then linear recurrence: a(n) = (0)a(n-1) + (18) (checked on 5 terms it was not fitted to)
+Probing: 728 minimal forbidden sets of sizes [2] (complete up to size 3); they explain the condition on samples
+Exact solve on the learned structure: 92
+Full-size stage stopped at the end of its time window.
+ANSWER: 92   [evidence: exact-structure; exact solver on the structure learned by probing (it explained every sample)]
+

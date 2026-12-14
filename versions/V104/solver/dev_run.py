@@ -3,7 +3,22 @@ Usage: python dev_run.py ENCODINGS_DIR DEV_DIR OUT_DIR [--budget 60] [--only O01
 Answers are read only here, after the solver has finished, and only for scoring."""
 import argparse, json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from psolve.run import solve
+import subprocess
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+def solve_guarded(enc, budget, lib, outdir, pid):
+    """Run the solver as its own command, killed if it overruns its budget by more than a minute."""
+    out = os.path.join(outdir, pid + '.solver.json')
+    cmd = [sys.executable, '-m', 'psolve.run', enc, '--budget', str(budget), '--library', lib, '--out', out]
+    try:
+        subprocess.run(cmd, cwd=HERE, timeout=budget + 60, capture_output=True)
+    except subprocess.TimeoutExpired:
+        pass
+    if os.path.exists(out):
+        rec = json.load(open(out)); text = open(os.path.splitext(out)[0] + '.txt').read()
+        return rec, text
+    return dict(problem=pid, answer=None, strength=None, killed=True, seconds=budget + 60), 'The solver was stopped by the watchdog.'
+
 
 def same(a, b):
     if isinstance(b, bool) or isinstance(a, bool): return a is b or a == b
@@ -21,7 +36,7 @@ def main():
     if os.path.exists(lib): os.remove(lib)
     rows = []
     for pid in ids:
-        rec, text = solve(os.path.join(a.enc, pid + '.py'), a.budget, lib)
+        rec, text = solve_guarded(os.path.join(a.enc, pid + '.py'), a.budget, lib, a.out, pid)
         truth = json.load(open(os.path.join(a.dev, pid, 'answer.json')))['answer']
         rec['correct'] = same(rec.get('answer'), truth)
         json.dump(rec, open(os.path.join(a.out, pid + '.json'), 'w'), indent=1, default=str)

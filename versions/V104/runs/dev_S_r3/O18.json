@@ -1,0 +1,29 @@
+{
+ "problem": "O18",
+ "kind": "count",
+ "params": {
+  "perimeter": 100
+ },
+ "budget": 90.0,
+ "stages": {
+  "direct": {
+   "status": "timeout",
+   "value": "208",
+   "checked": "1744897",
+   "last": "[71, 27, 121]",
+   "last_hit": "[25, 26, 49]",
+   "exhausted": "False",
+   "seconds": "18.001",
+   "partial_count": "208"
+  },
+  "small_cases": {},
+  "full_size": {
+   "monotone": null
+  }
+ },
+ "answer": 208,
+ "strength": "partial",
+ "how": "count over an infinite space, as far as the search got ([71, 27, 121]); last solution at [25, 26, 49]",
+ "seconds": 27.0,
+ "correct": true
+}

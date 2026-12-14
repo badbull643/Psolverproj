@@ -53,7 +53,7 @@ def _work(spec, P, send):
     raise ValueError(k)
 
 def _serve(path, conn):
-    from .spec import Spec
+    from .spec import Spec   # importing spec also lifts the integer-printing limit in this process
     spec = Spec(path)
     while True:
         try: P = conn.recv()

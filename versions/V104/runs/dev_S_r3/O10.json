@@ -1,0 +1,84 @@
+{
+ "problem": "O10",
+ "kind": "count",
+ "params": {
+  "pairs": 15
+ },
+ "budget": 90.0,
+ "stages": {
+  "direct": {
+   "status": "timeout",
+   "count_so_far": "1222925",
+   "checked": "32798721",
+   "seconds": "18.002"
+  },
+  "small_cases": {
+   "pairs | others_actual": {
+    "values": {
+     "0": "1",
+     "1": "1",
+     "2": "2",
+     "3": "5",
+     "4": "14",
+     "5": "42",
+     "6": "132",
+     "7": "429",
+     "8": "1430",
+     "9": "4862",
+     "10": "16796",
+     "11": "58786"
+    },
+    "skipped": [],
+    "build": {
+     "witness_certificates": [
+      "no polynomial of degree 0 fits (12 terms)",
+      "no polynomial of degree 1 fits (12 terms)",
+      "no polynomial of degree 2 fits (12 terms)",
+      "no polynomial of degree 3 fits (12 terms)",
+      "no polynomial of degree 4 fits (12 terms)",
+      "no polynomial of degree 5 fits (12 terms)",
+      "no polynomial of degree 6 fits (12 terms)",
+      "no linear recurrence of order 1 with constant term fits",
+      "no linear recurrence of order 2 with constant term fits",
+      "no linear recurrence of order 3 with constant term fits",
+      "no linear recurrence of order 4 with constant term fits",
+      "no quasi-polynomial of degree <= 2 with period 2 fits",
+      "no quasi-polynomial of degree <= 2 with period 3 fits",
+      "no quasi-polynomial of degree <= 2 with period 4 fits",
+      "no hypergeometric term with quadratic ratio fits"
+     ],
+     "attempts": [
+      "divide by n!: accepted (hypergeometric: a(n)/a(n-1) = (-1/2 + 1n + 0n^2)/(0 + 1/4n + 1/4n^2))"
+     ],
+     "witness": {
+      "ratios": [
+       3.142857142857143,
+       3.25,
+       3.3333333333333335,
+       3.4
+      ],
+      "ratio_growing": true,
+      "ratio_settling": true,
+      "alternating_parity": false
+     },
+     "obligation": "find a construction T from the grammar such that T(data) is described by a library family; accept only if it predicts the held-out terms",
+     "result": "built"
+    },
+    "description": {
+     "family": "built",
+     "formula": "divide by n!, then hypergeometric: a(n)/a(n-1) = (-1/2 + 1n + 0n^2)/(0 + 1/4n + 1/4n^2)",
+     "heldout": 5
+    },
+    "prediction": "9694845"
+   }
+  },
+  "full_size": {
+   "monotone": null
+  }
+ },
+ "answer": 9694845,
+ "strength": "pattern",
+ "how": "built in pairs, 5 held-out checks: divide by n!, then hypergeometric: a(n)/a(n-1) = (-1/2 + 1n + 0n^2)/(0 + 1/4n + 1/4n^2)",
+ "seconds": 26.6,
+ "correct": true
+}

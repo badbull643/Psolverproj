@@ -87,6 +87,7 @@ def solve(path, budget=600.0, library_path=None, seed=0):
         if spec.kind == 'count' and r.get('partial_count') is not None:
             cands.append(('partial', r['partial_count'], f'count over an infinite space, as far as the search got ({short(r.get("last"), 60)}); last solution at {short(r.get("last_hit"), 60)}'))
             msg += f'; counted {r["partial_count"]} so far, searched to {short(r.get("last"), 60)}, last solution at {short(r.get("last_hit"), 60)}'
+            msg += ' (a partial count: it is the answer only if no solutions lie beyond the searched range, which the solver has not proved)'
         if spec.kind in ('max', 'min') and r.get('value') is not None:
             cands.append(('partial', r['value'], 'best found before the direct search was stopped'))
             msg += f'; best so far {short(r["value"])}'
@@ -173,65 +174,66 @@ def solve(path, budget=600.0, library_path=None, seed=0):
     return rec, '\n'.join(lines)
 
 def _full_stage_body(spec, P, win_end, rng, emit):
-    """Stage 4, run inside its own process so that no call into the encoding can run past the deadline."""
+    """Stage 4, run inside its own process so that no call into the encoding can run past the deadline.
+    The operations cooperate: local search supplies a valid set, probing supplies constraints, and the learning
+    loop starts from both."""
     win_start = time.time()
     win_at = lambda f: win_start + (win_end - win_start) * f
-    found_exact = [False]
-    _emit = emit
-    def emit(tag, x):
-        if tag == 'cand' and x[0] == 'exact-structure': found_exact[0] = True
-        _emit(tag, x)
-# 4 · full size: structure, exact solve, local search
-    if not False and spec.kind in ('max', 'min', 'count', 'exists'):
-        try: S = spec.space(P)
-        except Exception as e: S = None; emit('line', f'Could not build the objects at full size: {e!r}')
-        st = {}
-        if isinstance(S, Subsets) and S.k is None and spec.kind in ('max', 'min') and size_is_score(spec, P, S, rng):
-            direction = monotonicity(spec, P, S, rng, win_at(0.1))
-            st['monotone'] = direction
-            if (spec.kind, direction) in (('max', 'down'), ('min', 'up')):
-                res = cegar(spec, P, S, spec.kind, direction, win_at(0.7), rng)
-                st['cegar'] = {k: short(v) for k, v in res.items()}
-                emit('line', f'The condition is monotone ({"subsets" if direction == "down" else "supersets"} of valid sets were valid on every sample). '
-                             f'Learning constraints from failed candidates: {res.get("rounds")} rounds, {res.get("cuts")} learned constraints, status {res.get("status")}')
-                if res.get('status') == 'optimal':
-                    emit('cand', ('exact-structure', res['value'], 'exact: no better set satisfies the constraints learned from failures (assumes the monotonicity seen on samples)'))
-                    emit('line', f'Exact optimum: {res["value"]} (example {short(res["witness"])})')
-                elif res.get('value') is not None:
-                    emit('cand', ('search', res['value'], 'best valid set found while learning constraints (optimality not proved)'))
-                    emit('line', f'Best valid set while learning: {res["value"]} (optimality not proved)')
-        if isinstance(S, Subsets) and not found_exact[0]:
-            info = learn_forbidden(spec, P, S, win_at(0.55), rng=rng)
-            forb = info.get('forbidden')
-            st['probes'] = info.get('probes'); st['note'] = info.get('note')
-            if forb is not None:
-                good, cex = explain_check(spec, P, S, forb, win_at(0.6), rng)
-                sizes = sorted({len(f) for f in forb})
-                st['forbidden_sets'] = len(forb); st['sizes'] = sizes; st['explains'] = good
-                emit('line', f'Structure: {len(forb)} minimal forbidden sets of sizes {sizes} found by probing the condition; '
-                             f'explanation {"holds on all samples" if good else "fails, counterexample " + short(cex)}')
-                if good:
-                    sis = size_is_score(spec, P, S, rng) if spec.kind in ('max', 'min') else True
-                    res = cpsat(spec, P, S, forb, spec.kind, max(1, win_end - time.time()), sis)
-                    st['exact'] = {k: short(v) for k, v in res.items()}
-                    if res.get('status') in ('optimal', 'done') and res.get('value') is not None:
-                        emit('cand', ('exact-structure', res['value'], 'exact solver on the learned structure'))
-                        emit('line', f'Exact solve on the learned structure: {short(res["value"])} ({res["status"]})')
-                    elif res.get('value') is not None:
-                        emit('cand', ('search', res['value'], f'exact solver stopped early (bound {res.get("bound")})'))
-                        emit('line', f'Exact solve stopped early: best {res["value"]}, bound {res.get("bound")}')
-                    else:
-                        emit('line', f'Exact solve: {res.get("status")} {res.get("note", "")}')
-        if spec.kind in ('max', 'min') and S is not None and not found_exact[0]:
-            ls = local_search(spec, P, S, spec.kind, win_end, rng)
-            st['local_search'] = dict(value=short(ls['value']), restarts=ls['restarts'])
-            if ls['value'] is not None:
-                emit('cand', ('search', ls['value'], 'local search on the typed objects'))
-                emit('line', f'Local search: best {short(ls["value"])} (example {short(ls["witness"])})')
-        emit('st', st)
-
-
-
+    st = {}
+    try: S = spec.space(P)
+    except Exception as e:
+        emit('line', f'Could not build the objects at full size: {e!r}'); return
+    kind = spec.kind
+    subset_free = isinstance(S, Subsets) and S.k is None
+    sis = size_is_score(spec, P, S, rng) if kind in ('max', 'min') else True
+    incumbent = None
+    # (a) a quick local search, for a valid set to start from
+    if kind in ('max', 'min'):
+        ls = local_search(spec, P, S, kind, win_at(0.15), rng)
+        st['quick_local_search'] = dict(value=short(ls['value']))
+        if ls['value'] is not None:
+            incumbent = ls['witness']; emit('cand', ('search', ls['value'], 'local search on the typed objects'))
+            emit('line', f'Quick local search: {short(ls["value"])}')
+    # (b) direction of the condition, and probing of small sets for forbidden configurations
+    direction = monotonicity(spec, P, S, rng, win_at(0.2)) if subset_free else None
+    st['monotone'] = direction
+    forb = None
+    if isinstance(S, Subsets) and (direction == 'down' or kind in ('count', 'exists') or S.k is not None):
+        info = learn_forbidden(spec, P, S, win_at(0.45), max_size=4, rng=rng)
+        forb = info.get('forbidden'); st['probes'] = info.get('probes')
+        if forb is not None:
+            good, cex = explain_check(spec, P, S, forb, win_at(0.5), rng)
+            st['forbidden_sets'] = len(forb); st['explains'] = good
+            emit('line', f'Probing: {len(forb)} minimal forbidden sets of sizes {sorted({len(f) for f in forb})} '
+                         f'(complete up to size {info.get("max_size_probed")}); they {"explain" if good else "do not fully explain"} the condition on samples')
+            if good and (kind in ('count', 'exists') or not subset_free):
+                res = cpsat(spec, P, S, forb, kind, max(1, win_at(0.95) - time.time()), sis)
+                st['exact'] = {k: short(v) for k, v in res.items()}
+                if res.get('status') in ('optimal', 'done') and res.get('value') is not None:
+                    emit('cand', ('exact-structure', res['value'], 'exact solver on the structure learned by probing (it explained every sample)'))
+                    emit('line', f'Exact solve on the learned structure: {short(res["value"])}')
+                    emit('st', st); return
+    # (c) learn the rest of the constraints from failed candidates, starting from the probed ones and the incumbent
+    if subset_free and kind in ('max', 'min') and sis and (kind, direction) in (('max', 'down'), ('min', 'up')):
+        seed = [('not_all', f) for f in (forb or [])] if direction == 'down' else []
+        res = cegar(spec, P, S, kind, direction, win_at(0.92), rng, seed_cuts=seed, incumbent=incumbent)
+        st['cegar'] = {k: short(v) for k, v in res.items()}
+        emit('line', f'The condition is monotone ({"subsets" if direction == "down" else "supersets"} of valid sets stayed valid on every sample). '
+                     f'Learning constraints from failed candidates: {res.get("rounds")} rounds, {res.get("cuts")} constraints, status {res.get("status")}')
+        if res.get('status') == 'optimal':
+            emit('cand', ('exact-structure', res['value'], 'exact: no better set satisfies the constraints learned from failures (assumes the monotonicity seen on samples)'))
+            emit('line', f'Exact optimum: {res["value"]} (example {short(res["witness"])})')
+            emit('st', st); return
+        if res.get('value') is not None:
+            emit('cand', ('search', res['value'], 'best valid set found while learning constraints (optimality not proved)'))
+            emit('line', f'Best valid set while learning: {res["value"]} (optimality not proved)')
+    # (d) whatever time is left: more local search
+    if kind in ('max', 'min'):
+        ls = local_search(spec, P, S, kind, win_end - 0.5, rng)
+        if ls['value'] is not None:
+            emit('cand', ('search', ls['value'], 'local search on the typed objects'))
+            emit('line', f'Local search: best {short(ls["value"])} (example {short(ls["witness"])})')
+    emit('st', st)
 
 def _full_child(path, P, win_end, seed, conn):
     try:

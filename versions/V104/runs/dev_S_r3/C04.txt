@@ -1,0 +1,11 @@
+EVIDENCE REPORT for C04
+Question kind: max; constants: {'dim': 4, 'mod': 3}
+Direct evaluation did not finish in 18.001 s; best so far 5
+Quick local search: 15
+Probing: 1080 minimal forbidden sets of sizes [3] (complete up to size 3); they explain the condition on samples
+The condition is monotone (subsets of valid sets stayed valid on every sample). Learning constraints from failed candidates: 8 rounds, 1080 constraints, status timeout
+Best valid set while learning: 20 (optimality not proved)
+Local search: best 14 (example [(0, 0, 1, 0), (0, 0, 2, 0), (0, 1, 1, 2), (0, 2, 0, 0), (0, 2, 0, 2), (0, 2, 1, 2), (1, 0, 0, 0), (1, 0, 0, 1), (1, 0, 2, 0), (1, 1, 0, 1), (1, 1, 2, 1), (1, 1, 2, 2), (1, 2, 0, 0), (2, 2, 1, 0)])
+Full-size stage stopped at the end of its time window.
+ANSWER: 20   [evidence: search; best valid set found while learning constraints (optimality not proved)]
+

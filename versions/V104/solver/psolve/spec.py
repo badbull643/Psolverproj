@@ -9,7 +9,8 @@ An encoding is a Python file defining:
   value(**PARAMS)         -> the answer, for KIND 'value' (a direct literal computation)
   OUTSIDE = 'reason'      optional: the translator could not write the problem literally in this format
 """
-import os
+import os, sys
+if hasattr(sys, 'set_int_max_str_digits'): sys.set_int_max_str_digits(0)   # literal encodings may print huge integers
 from .spaces import VOCABULARY, Space
 
 KINDS = ('count', 'max', 'min', 'exists', 'all', 'sum', 'value')

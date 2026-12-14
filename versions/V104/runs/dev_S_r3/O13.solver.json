@@ -1,0 +1,97 @@
+{
+ "problem": "O13",
+ "kind": "count",
+ "params": {
+  "vertices": 20,
+  "colours": 3
+ },
+ "budget": 90.0,
+ "stages": {
+  "direct": {
+   "status": "timeout",
+   "count_so_far": "0",
+   "checked": "12580865",
+   "seconds": "18.002"
+  },
+  "small_cases": {
+   "vertices | others_actual": {
+    "values": {
+     "0": "1",
+     "1": "0",
+     "2": "6",
+     "3": "6",
+     "4": "18",
+     "5": "30",
+     "6": "66",
+     "7": "126",
+     "8": "258",
+     "9": "510",
+     "10": "1026",
+     "11": "2046",
+     "12": "4098",
+     "13": "8190"
+    },
+    "skipped": [],
+    "description": {
+     "family": "linear recurrence",
+     "formula": "a(n) = (1)a(n-1) + (2)a(n-2) + (0)a(n-3)",
+     "heldout": 7
+    },
+    "prediction": "1048578"
+   },
+   "vertices | others_small": {
+    "values": {
+     "0": "1",
+     "1": "0",
+     "2": "6",
+     "3": "6",
+     "4": "18",
+     "5": "30",
+     "6": "66",
+     "7": "126",
+     "8": "258",
+     "9": "510",
+     "10": "1026",
+     "11": "2046",
+     "12": "4098",
+     "13": "8190"
+    },
+    "skipped": [],
+    "description": {
+     "family": "linear recurrence",
+     "formula": "a(n) = (1)a(n-1) + (2)a(n-2) + (0)a(n-3)",
+     "heldout": 7
+    },
+    "prediction": "1048578"
+   },
+   "colours | others_small": {
+    "values": {
+     "0": "0",
+     "1": "0",
+     "2": "0",
+     "3": "6"
+    },
+    "skipped": [],
+    "build": {
+     "witness_certificates": [
+      "no polynomial of degree 0 fits (4 terms)",
+      "no polynomial of degree 1 fits (4 terms)",
+      "no quasi-polynomial of degree <= 2 with period 2 fits",
+      "no quasi-polynomial of degree <= 2 with period 3 fits",
+      "no quasi-polynomial of degree <= 2 with period 4 fits",
+      "hypergeometric: too few terms or a zero term"
+     ],
+     "attempts": [],
+     "result": "not enough terms to build and still hold out 2 (4)"
+    }
+   }
+  },
+  "full_size": {
+   "monotone": null
+  }
+ },
+ "answer": 1048578,
+ "strength": "pattern",
+ "how": "linear recurrence in vertices, 7 held-out checks: a(n) = (1)a(n-1) + (2)a(n-2) + (0)a(n-3)",
+ "seconds": 38.7
+}

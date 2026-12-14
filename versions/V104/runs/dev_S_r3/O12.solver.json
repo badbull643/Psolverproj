@@ -1,0 +1,28 @@
+{
+ "problem": "O12",
+ "kind": "count",
+ "params": {
+  "N": 2025
+ },
+ "budget": 90.0,
+ "stages": {
+  "direct": {
+   "status": "timeout",
+   "value": "12",
+   "checked": "335873",
+   "last": "[290, -26]",
+   "last_hit": "[-45, 0]",
+   "exhausted": "False",
+   "seconds": "18.001",
+   "partial_count": "12"
+  },
+  "small_cases": {},
+  "full_size": {
+   "monotone": null
+  }
+ },
+ "answer": 12,
+ "strength": "partial",
+ "how": "count over an infinite space, as far as the search got ([290, -26]); last solution at [-45, 0]",
+ "seconds": 27.1
+}

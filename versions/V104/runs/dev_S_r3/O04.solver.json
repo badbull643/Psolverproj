@@ -1,0 +1,66 @@
+{
+ "problem": "O04",
+ "kind": "count",
+ "params": {
+  "n": 40
+ },
+ "budget": 90.0,
+ "stages": {
+  "direct": {
+   "status": "timeout",
+   "count_so_far": "7455031",
+   "checked": "23277569",
+   "seconds": "18.002"
+  },
+  "small_cases": {
+   "n | others_actual": {
+    "values": {
+     "0": "1",
+     "1": "2",
+     "2": "3",
+     "3": "5",
+     "4": "8",
+     "5": "13",
+     "6": "21",
+     "7": "34",
+     "8": "55",
+     "9": "89",
+     "10": "144",
+     "11": "233",
+     "12": "377",
+     "13": "610",
+     "14": "987",
+     "15": "1597",
+     "16": "2584",
+     "17": "4181",
+     "18": "6765",
+     "19": "10946",
+     "20": "17711",
+     "21": "28657",
+     "22": "46368"
+    },
+    "skipped": [],
+    "description": {
+     "family": "linear recurrence",
+     "formula": "a(n) = (1)a(n-1) + (1)a(n-2)",
+     "heldout": 18
+    },
+    "prediction": "267914296"
+   }
+  },
+  "full_size": {
+   "monotone": "down",
+   "probes": 9256,
+   "forbidden_sets": 39,
+   "explains": true,
+   "exact": {
+    "status": "feasible",
+    "value": "1000000"
+   }
+  }
+ },
+ "answer": 267914296,
+ "strength": "pattern",
+ "how": "linear recurrence in n, 18 held-out checks: a(n) = (1)a(n-1) + (1)a(n-2)",
+ "seconds": 56.2
+}

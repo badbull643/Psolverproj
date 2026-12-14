@@ -86,7 +86,6 @@ def arm_A(q, cfg, statement, budget, log):
 
 def arm_B(q, cfg, statement, budget, log, workdir, library):
     from psolve.spec import Spec
-    from psolve.run import solve
     t0 = time.time(); left = lambda: budget - (time.time() - t0)
     guide = open(os.path.join(HERE, 'FORMAT_GUIDE.md')).read()
     examples = ''.join(f'\nExample problem:\n{open(os.path.join(HERE, "examples", e + ".md")).read()}\nExample encoding:\n```python\n'
@@ -111,9 +110,17 @@ def arm_B(q, cfg, statement, budget, log, workdir, library):
         msgs += [{'role': 'assistant', 'content': txt}, {'role': 'user', 'content': f'The encoding failed to load: {problem}\nFix it and reply with the corrected encoding only.'}]
     evidence = 'The solver could not run: no valid encoding was produced.'
     if enc_path:
-        rec, evidence = solve(enc_path, max(10, left() * cfg['arm_B']['solver_share']), library)
-        json.dump(rec, open(os.path.join(workdir, 'solver.json'), 'w'), indent=1, default=str)
-        log.append(dict(step='solver', seconds=rec.get('seconds'), answer=rec.get('answer'), strength=rec.get('strength')))
+        import subprocess
+        sb = max(10, left() * cfg['arm_B']['solver_share']); out = os.path.join(workdir, 'solver.json')
+        cmd = [sys.executable, '-m', 'psolve.run', enc_path, '--budget', str(int(sb)), '--library', library, '--out', out]
+        try: subprocess.run(cmd, cwd=os.path.join(HERE, '..', 'solver'), timeout=sb + 60, capture_output=True)
+        except subprocess.TimeoutExpired: pass
+        if os.path.exists(out):
+            rec = json.load(open(out)); evidence = open(os.path.splitext(out)[0] + '.txt', encoding='utf-8').read()
+            log.append(dict(step='solver', seconds=rec.get('seconds'), answer=rec.get('answer'), strength=rec.get('strength')))
+        else:
+            evidence = 'The solver was stopped by its watchdog before reporting.'
+            log.append(dict(step='solver', killed=True))
     open(os.path.join(workdir, 'evidence.txt'), 'w', encoding='utf-8').write(evidence + '\n')
     prompt = (f'Problem:\n{statement}\n\nA computer solver worked on this problem from an encoding of it. Its evidence report follows. '
               f'The report can be wrong if the encoding misread the problem, so check it against the problem.\n\n{evidence}')

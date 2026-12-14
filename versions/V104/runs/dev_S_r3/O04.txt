@@ -1,0 +1,10 @@
+EVIDENCE REPORT for O04
+Question kind: count; constants: {'n': 40}
+Direct evaluation did not finish in 18.002 s
+Small cases, varying n (others actual): 0: 1, 1: 2, 2: 3, 3: 5, 4: 8, 5: 13, 6: 21, 7: 34, 8: 55, 9: 89, 10: 144, 11: 233, 12: 377, 13: 610, 14: 987, 15: 1597, 16: 2584, 17: 4181, 18: 6765, 19: 10946, 20: 17711, 21: 28657, 22: 46368
+  Description: linear recurrence: a(n) = (1)a(n-1) + (1)a(n-2) (checked on 18 terms it was not fitted to)
+  Prediction at n = 40: 267914296
+Probing: 39 minimal forbidden sets of sizes [2] (complete up to size 3); they explain the condition on samples
+Full-size stage stopped at the end of its time window.
+ANSWER: 267914296   [evidence: pattern; linear recurrence in n, 18 held-out checks: a(n) = (1)a(n-1) + (1)a(n-2)]
+
