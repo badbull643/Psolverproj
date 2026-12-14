@@ -109,7 +109,16 @@ def solve(path, budget=600.0, library_path=None, seed=0):
                     lines.append(f'Small cases, varying {p} ({mode.replace("_", " ")}): ' +
                                  ', '.join(f'{k}: {short(v, 30)}' for k, v in sorted(seq.items())))
                     isbool = all(isinstance(v, bool) for v in seq.values())
-                    ds, certs = (describe_bool(seq) if isbool else describe_numeric(seq))
+                    ds, certs = [], []
+                    if not isbool:          # first: a defining relation built from verbs (no hand-written families)
+                        from .verbs import describe_by_linear_relation
+                        from .describe import Desc
+                        lr = describe_by_linear_relation(seq, min(win_end, time.time() + 10))
+                        if lr:
+                            text, pred, npieces, checks = lr
+                            ds = [Desc('relation from verbs', text, pred, npieces, npieces, checks)]
+                    if not ds and os.environ.get('PSOLVE_FAMILIES', '1') == '1':
+                        ds, certs = (describe_bool(seq) if isbool else describe_numeric(seq))
                     blog = None
                     if not ds:
                         lines.append(f'  No description in the library fits. Certificates: ' + '; '.join(certs[:4]))

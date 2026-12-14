@@ -21,8 +21,25 @@ Anchor in the condition term, match the learned facts, predict the unseen instan
 - **Transport:** C09 at 10 x 10 reused the stored procedure from 8 x 8, generating and certifying 100 requirements before any failure. It found 5, the known value, without proving optimality.
 - **Across problems:** C11 (covering code) reused C09's procedure on a condition of the same shape, generating and certifying 64 Hamming-ball requirements immediately. It found 12, the optimum, without proving it.
 
+### V105b, first part · descriptions rebuilt from verbs (`psolve/verbs.py`)
+**Ablation recovery,** using the small-case sequences V104 computed, with every hand-coded description family removed.
+
+**Verbs plus "is it constant?"** (compositions tried in order of size) rebuilt:
+- O01, a double partial sum, which is C(n, 3);
+- O04, the Fibonacci recurrence a(n) - (a(n-1) + a(n-2)) = 0;
+- O05, the same recurrence in another form;
+- O17, a(n) - a(n-3) = 1.
+
+All four predictions are right. This route is slow: up to 50 s.
+
+**Verb-built pieces with exact linear algebra:** shifts of the sequence times powers of n, and a null space to find a vanishing combination. In milliseconds it rebuilt O01, O04, O10 (Catalan, the case where V104's family gave a false certificate), O13 and O17, all with the right predictions. This one mechanism stands in for four hand-coded V104 families: polynomial, recurrence, quasi-polynomial and hypergeometric. O05 has too few terms (8) for the safety margin.
+
+**In the solver** (`run.py`), the verb relation is now the first description step. The old families are a fallback that can be switched off with `PSOLVE_FAMILIES=0` for ablation runs. With them off, O13 is right from verbs alone. O10 and O05 had too few small cases in a 60 s test run alongside another job.
+
+**Still hand-set here:** the shift and power limits (4 and 2), and the held-out margin.
+
 ## Still to do
-1. **V105b:** typed verbs, with V104's operations rebuilt as compositions of them.
+1. **V105b, the rest:** typed verbs for objects other than sequences (sets, conditions), and witness-directed composition instead of size order.
 2. **Naming sequences.**
 3. **Level-2 abstraction:** cover sets, lines and Hamming balls recognised as one kind of object.
 4. **Self-application.**
