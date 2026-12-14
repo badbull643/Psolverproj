@@ -53,6 +53,7 @@ Set by Daniel. The engine should be as general as possible, so as little as poss
 - **Everything else is constructed by the engine** from the core and its failures, then named, stored with its origin, and reused. That covers description families, transforms, features, search strategies, and objects promoted to operations.
 - **Settings count as hardcoding too:** time shares, stage order, thresholds and similar. Where possible they adapt to what pays, rather than being fixed.
 - **Each version should shrink the built-in list,** or explain why it could not. The check is the ablation-recovery test: remove a built-in item and see whether the engine rebuilds an equivalent from its failures.
+- **Not an absolute (Daniel, 2026-12-14):** if a problem genuinely needs a built-in item, adding it is fine. It must be declared in `HARDCODED.md`, with the reason it is needed.
 
 ## 3 · How a problem flows
 
@@ -139,6 +140,7 @@ After three versions with held-out results, compare Qwen + solver with Qwen alon
   - olympiad-style maths and combinatorial search as the domains;
   - success means reasoner + solver beats the reasoner without it.
 
+- **2026-12-14:** Daniel clarified §2c: the built-in list is not an absolute; needed items are fine if declared.
 - **2026-12-14:** Daniel added §2c: no hardcoding beyond a declared minimal core; the built-in list should shrink with each version.
 - **2026-12-14:** Daniel added §6b: development and theory research also happen whenever needed, not only testing.
 - **2026-12-14:** Daniel added the solver-only track (§2b): solver tests without Qwen, where the only step is a literal translation into the input format.

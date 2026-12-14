@@ -1,0 +1,27 @@
+EVIDENCE REPORT for O16
+Question kind: max; constants: {'N': 50, 'm': 7}
+Direct evaluation did not finish in 12.002 s; best so far 6
+Quick local search: 23
+Probing: 175 minimal forbidden sets of sizes [2] (complete up to size 4); they explain the condition on samples
+Naming: named O16:forbidden[a,b]: all 60 learned forbidden sets are covered; 115 more predicted and certified
+Named object O16:forbidden[a,b] (forbidden family) from the probed sets: forbidden configurations: assignments of a, b in the ground set violating ((a = b) | (((a + b) % m) != 0)); evidence {'learned': 60, 'predicted': 115, 'certified': 115}
+Naming: reused procedure "forbidden family" from O15:forbidden[a]: 175 forbidden sets, 175 certified against this problem
+The condition is monotone (subsets of valid sets stayed valid on every sample). Learning constraints from failed candidates: 1 rounds, 175 constraints, status optimal
+Exact optimum: 23 (example [1, 3, 5, 8, 10, 12, 15, 17, 19, 22, 24, 26, 29, 31, 33, 36, 38, 40, 43, 45, 47, 49, 50])
+Full-size stage stopped at the end of its time window.
+Small cases, varying N (others actual): 0: 0, 1: 1, 2: 2, 3: 3, 4: 3, 5: 3, 6: 3, 7: 4, 8: 5, 9: 6, 10: 7, 11: 7, 12: 7, 13: 7, 14: 7, 15: 8, 16: 9, 17: 10, 18: 10, 19: 10, 20: 10
+  No description in the library fits. Certificates: no polynomial of degree 0 fits (21 terms); no polynomial of degree 1 fits (21 terms); no polynomial of degree 2 fits (21 terms); no polynomial of degree 3 fits (21 terms)
+  Witness: {'alternating_parity': False}
+  Obligation: find a construction T from the grammar such that T(data) is described by a library family; accept only if it predicts the held-out terms
+  Build result: no construction in the grammar (depth 2) fits and predicts the held-out terms
+Small cases, varying N (others small): 0: 0, 1: 1, 2: 1, 3: 2, 4: 3, 5: 3, 6: 3, 7: 4, 8: 4, 9: 4, 10: 5, 11: 5, 12: 5, 13: 6, 14: 6, 15: 6, 16: 7, 17: 7, 18: 7, 19: 8, 20: 8
+  Named sequence O16:N: defined by its relation; stored with 40 terms
+  Description: relation from verbs: (-3/4)*a(n) + (1/8)*(n * a(n)) + (-1/8)*a(n-1) + (-1/8)*a(n-2) + (5/8)*a(n-3) + (-1/8)*(n * a(n-3)) + (1)*1 = 0 (checked on 8 terms it was not fitted to)
+Small cases, varying m (others small): 1: 1, 2: 2, 3: 2, 4: 2, 5: 2, 6: 3, 7: 3
+  No description in the library fits. Certificates: no polynomial of degree 0 fits (7 terms); no polynomial of degree 1 fits (7 terms); no polynomial of degree 2 fits (7 terms); no polynomial of degree 3 fits (7 terms)
+  Witness: None
+  Obligation: None
+  Build result: not enough terms to build and still hold out 2 (7)
+Schedule (max/Subsets): full stage first with 79% of the time, from the record {'full': 3.8, 'small': 1.0}
+ANSWER: 23   [evidence: exact-structure; exact: no better set satisfies the constraints learned from failures (assumes the monotonicity seen on samples)]
+
