@@ -1,0 +1,7 @@
+{
+ "description":"Compare exact V138 reserved runner to V139 implementation variants preserving canonical outputs. Profile before changing code; freeze same eight task families including two new structural variants for engineering throughput (three rotated paired runs, fresh per-run caches). Compare CPU and wall time, probe counts, structural work counters, exact archive/branch replay. No transfer-based fitting or default change.",
+ "families":["named_chain","late_guard","delayed_guard","guard_chain","paired_guard","joint_wrong","waiting_guard","distributed_guard"],
+ "partitions":["E139A","E139B"],"repeats":3,"timing_partition":"E139Time",
+ "modes":["legacy","shared","cached","combined"],
+ "checks":["legacy_record_exact","invalidation","trace_alias_isolation","archive_validation","actual_CPU","bounded_cache"]
+}
