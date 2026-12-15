@@ -1,0 +1,14 @@
+{
+  "description":"Predeclared exposed controls for partial bindings, proof-cost scheduling, and plan distillation. Fitting uses only the specified training contexts.",
+  "cases":[
+    {"id":"hidden_middle","expected_steps":3,"v129":"no_plan_in_grammar","intermediate":"derived from named premises"},
+    {"id":"recursive_hidden_middle","expected_steps":5,"intermediate":"produced by another certified definition"},
+    {"id":"joint_shared","expected_joint_steps":3,"expected_separate_steps":4},
+    {"id":"wrong_middle","expected":"no_proof"},
+    {"id":"missing_sort","expected":"no_proof"},
+    {"id":"cycle","expected":"no_proof"},
+    {"id":"budget","expected":"unresolved_budget"},
+    {"id":"quantified_leaf","expected_steps":3},
+    {"id":"distillation","training_examples":2,"expected_steps":3,"transfer":"fresh names and labels","generation2":true}
+  ]
+}
