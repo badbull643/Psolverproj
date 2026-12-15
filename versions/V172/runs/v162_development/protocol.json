@@ -1,0 +1,27 @@
+{
+ "controls": [
+  "coupled35",
+  "random160",
+  "random161",
+  "random162 (new holdout)"
+ ],
+ "cost": {
+  "cold_source_probes": 1,
+  "node_weight": 32,
+  "pilot_nodes": 128,
+  "work_cap": 8000000
+ },
+ "literal_cases": {
+  "cap3": "checked prior representation",
+  "grid6": "cold",
+  "grid7": "cold",
+  "interval29": "checked prior representation"
+ },
+ "notes": "Shared policy, no target optimum; root greedy vertex offers and conflict checks additional charged proxies; representation reported separately.",
+ "policy": {
+  "initial_nodes": 32,
+  "initial_restarts": 64,
+  "restart_cap": 1024
+ },
+ "root_node_cap": 100000
+}
