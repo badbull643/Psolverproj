@@ -1,0 +1,570 @@
+[
+ {
+  "id": "05",
+  "indices": [
+   14
+  ],
+  "features": [
+   [
+    "op",
+    "pair",
+    [
+     "arg",
+     0
+    ],
+    [
+     "arg",
+     1
+    ]
+   ]
+  ],
+  "interface": {
+   "status": "feasible",
+   "fibers": 25,
+   "collision_pairs": 0,
+   "witness": null,
+   "mandatory_extension": true,
+   "forbidden_restriction": false,
+   "optional_fibers": 5,
+   "strict_deficit": 0
+  },
+  "stats": {
+   "reason": "cost limit",
+   "paid_trials": 45516,
+   "trial_cap": 150000,
+   "trials": 45516,
+   "forward_candidate": 33694,
+   "probe_groups": 86,
+   "probe_candidate": 11822,
+   "primitive_row_evaluations": 1137750,
+   "contract_row_checks": 9343,
+   "depth": 5,
+   "per_cost": {
+    "0": 6,
+    "1": 139,
+    "2": 262,
+    "3": 1700,
+    "4": 7103,
+    "5": 36306
+   },
+   "registers": 5920,
+   "production_count": 16
+  },
+  "certificate": null,
+  "elapsed": 0.3160235619998275,
+  "status": "unresolved"
+ },
+ {
+  "id": "14",
+  "indices": [
+   15,
+   71
+  ],
+  "features": [
+   [
+    "op",
+    "pair",
+    [
+     "arg",
+     0
+    ],
+    [
+     "arg",
+     1
+    ]
+   ],
+   [
+    "op",
+    "add",
+    [
+     "arg",
+     2
+    ],
+    [
+     "arg",
+     3
+    ]
+   ]
+  ],
+  "interface": {
+   "status": "feasible",
+   "fibers": 45,
+   "collision_pairs": 0,
+   "witness": null,
+   "mandatory_extension": false,
+   "forbidden_restriction": false,
+   "optional_fibers": 9,
+   "strict_deficit": 0
+  },
+  "stats": {
+   "reason": "paid trial cap",
+   "paid_trials": 150000,
+   "trial_cap": 150000,
+   "trials": 150000,
+   "forward_candidate": 105267,
+   "probe_groups": 130,
+   "probe_candidate": 44733,
+   "truncated_probe_groups": 34,
+   "primitive_row_evaluations": 6749685,
+   "contract_row_checks": 41761,
+   "depth": 5,
+   "per_cost": {
+    "0": 7,
+    "1": 212,
+    "2": 1193,
+    "3": 9447,
+    "4": 68426,
+    "5": 70715
+   },
+   "registers": 24339,
+   "production_count": 16
+  },
+  "certificate": null,
+  "elapsed": 1.7923669699994207,
+  "status": "unresolved"
+ },
+ {
+  "id": "15",
+  "indices": [
+   14,
+   71
+  ],
+  "features": [
+   [
+    "op",
+    "pair",
+    [
+     "arg",
+     0
+    ],
+    [
+     "arg",
+     1
+    ]
+   ],
+   [
+    "op",
+    "lt",
+    [
+     "arg",
+     2
+    ],
+    [
+     "const",
+     "int",
+     0
+    ]
+   ]
+  ],
+  "interface": {
+   "status": "feasible",
+   "fibers": 50,
+   "collision_pairs": 0,
+   "witness": null,
+   "mandatory_extension": true,
+   "forbidden_restriction": true,
+   "optional_fibers": 1,
+   "strict_deficit": 0
+  },
+  "stats": {
+   "reason": "found",
+   "paid_trials": 25207,
+   "trial_cap": 150000,
+   "trials": 25207,
+   "forward_candidate": 4390,
+   "probe_groups": 111,
+   "probe_candidate": 20817,
+   "truncated_probe_groups": 10,
+   "primitive_row_evaluations": 1260000,
+   "contract_row_checks": 17863,
+   "depth": 4,
+   "per_cost": {
+    "0": 7,
+    "1": 206,
+    "2": 771,
+    "3": 5064,
+    "4": 7575,
+    "5": 11584
+   },
+   "registers": 797,
+   "production_count": 16
+  },
+  "certificate": {
+   "kind": "v180_cut",
+   "task_digest": "0e74ad1af085cc1672007e25c9aafb0d863f26255e296f92b676bbaff924348c",
+   "features": [
+    [
+     "op",
+     "pair",
+     [
+      "arg",
+      0
+     ],
+     [
+      "arg",
+      1
+     ]
+    ],
+    [
+     "op",
+     "lt",
+     [
+      "arg",
+      2
+     ],
+     [
+      "const",
+      "int",
+      0
+     ]
+    ]
+   ],
+   "feature_types": [
+    "pair",
+    "bool"
+   ],
+   "interface": {
+    "status": "feasible",
+    "fibers": 50,
+    "collision_pairs": 0,
+    "witness": null,
+    "mandatory_extension": true,
+    "forbidden_restriction": true,
+    "optional_fibers": 1,
+    "strict_deficit": 0
+   },
+   "separator": [
+    "op",
+    "le",
+    [
+     "op",
+     "if_i",
+     [
+      "arg",
+      1
+     ],
+     [
+      "const",
+      "int",
+      0
+     ],
+     [
+      "const",
+      "int",
+      1
+     ]
+    ],
+    [
+     "op",
+     "mul",
+     [
+      "op",
+      "first",
+      [
+       "arg",
+       0
+      ]
+     ],
+     [
+      "op",
+      "second",
+      [
+       "arg",
+       0
+      ]
+     ]
+    ]
+   ],
+   "expansion": [
+    "op",
+    "le",
+    [
+     "op",
+     "if_i",
+     [
+      "op",
+      "lt",
+      [
+       "arg",
+       2
+      ],
+      [
+       "const",
+       "int",
+       0
+      ]
+     ],
+     [
+      "const",
+      "int",
+      0
+     ],
+     [
+      "const",
+      "int",
+      1
+     ]
+    ],
+    [
+     "op",
+     "mul",
+     [
+      "op",
+      "first",
+      [
+       "op",
+       "pair",
+       [
+        "arg",
+        0
+       ],
+       [
+        "arg",
+        1
+       ]
+      ]
+     ],
+     [
+      "op",
+      "second",
+      [
+       "op",
+       "pair",
+       [
+        "arg",
+        0
+       ],
+       [
+        "arg",
+        1
+       ]
+      ]
+     ]
+    ]
+   ],
+   "feature_cost": 2,
+   "separator_cost": 5,
+   "expanded_cost": 8,
+   "rows": 75
+  },
+  "elapsed": 0.19395886100028292,
+  "status": "certified_cut"
+ },
+ {
+  "id": "17",
+  "indices": [
+   82
+  ],
+  "features": [
+   [
+    "op",
+    "pair",
+    [
+     "arg",
+     0
+    ],
+    [
+     "op",
+     "mul",
+     [
+      "arg",
+      0
+     ],
+     [
+      "arg",
+      1
+     ]
+    ]
+   ]
+  ],
+  "interface": {
+   "status": "feasible",
+   "fibers": 10,
+   "collision_pairs": 0,
+   "witness": null,
+   "mandatory_extension": false,
+   "forbidden_restriction": false,
+   "optional_fibers": 3,
+   "strict_deficit": 0
+  },
+  "stats": {
+   "reason": "found",
+   "paid_trials": 8818,
+   "trial_cap": 150000,
+   "trials": 8818,
+   "forward_candidate": 1562,
+   "probe_groups": 69,
+   "probe_candidate": 7256,
+   "primitive_row_evaluations": 88120,
+   "contract_row_checks": 3262,
+   "depth": 4,
+   "per_cost": {
+    "0": 6,
+    "1": 139,
+    "2": 262,
+    "3": 1841,
+    "4": 1810,
+    "5": 4760
+   },
+   "registers": 263,
+   "production_count": 16
+  },
+  "certificate": {
+   "kind": "v180_cut",
+   "task_digest": "0f6931e075699d1c0856bb331801e25dcb2fb94a7c105f310c1654a28da7d2c6",
+   "features": [
+    [
+     "op",
+     "pair",
+     [
+      "arg",
+      0
+     ],
+     [
+      "op",
+      "mul",
+      [
+       "arg",
+       0
+      ],
+      [
+       "arg",
+       1
+      ]
+     ]
+    ]
+   ],
+   "feature_types": [
+    "pair"
+   ],
+   "interface": {
+    "status": "feasible",
+    "fibers": 10,
+    "collision_pairs": 0,
+    "witness": null,
+    "mandatory_extension": false,
+    "forbidden_restriction": false,
+    "optional_fibers": 3,
+    "strict_deficit": 0
+   },
+   "separator": [
+    "op",
+    "eq_i",
+    [
+     "op",
+     "first",
+     [
+      "arg",
+      0
+     ]
+    ],
+    [
+     "op",
+     "mul",
+     [
+      "op",
+      "second",
+      [
+       "arg",
+       0
+      ]
+     ],
+     [
+      "op",
+      "second",
+      [
+       "arg",
+       0
+      ]
+     ]
+    ]
+   ],
+   "expansion": [
+    "op",
+    "eq_i",
+    [
+     "op",
+     "first",
+     [
+      "op",
+      "pair",
+      [
+       "arg",
+       0
+      ],
+      [
+       "op",
+       "mul",
+       [
+        "arg",
+        0
+       ],
+       [
+        "arg",
+        1
+       ]
+      ]
+     ]
+    ],
+    [
+     "op",
+     "mul",
+     [
+      "op",
+      "second",
+      [
+       "op",
+       "pair",
+       [
+        "arg",
+        0
+       ],
+       [
+        "op",
+        "mul",
+        [
+         "arg",
+         0
+        ],
+        [
+         "arg",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      "op",
+      "second",
+      [
+       "op",
+       "pair",
+       [
+        "arg",
+        0
+       ],
+       [
+        "op",
+        "mul",
+        [
+         "arg",
+         0
+        ],
+        [
+         "arg",
+         1
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   "feature_cost": 2,
+   "separator_cost": 5,
+   "expanded_cost": 11,
+   "rows": 12
+  },
+  "elapsed": 0.04846428000018932,
+  "status": "certified_cut"
+ }
+]
