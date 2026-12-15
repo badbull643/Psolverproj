@@ -1,0 +1,896 @@
+{
+ "baseline_modules": 105,
+ "baseline_not_static_entry_reachable": [
+  "decision_relevance",
+  "economic_task_fusion",
+  "fork",
+  "infolevels",
+  "laws",
+  "learned_task_fusion",
+  "name_acquisition",
+  "opportunity",
+  "region_population",
+  "reservation",
+  "state_preferences",
+  "task_opportunities"
+ ],
+ "baseline_static_entry_reachability": 93,
+ "graph": {
+  "action_learning": [
+   "agenda",
+   "decision",
+   "definitions",
+   "evaluate",
+   "joint_learning",
+   "proofopt",
+   "reasoning",
+   "spaces",
+   "strategy",
+   "synthesis",
+   "terms"
+  ],
+  "adaptive_bounds": [
+   "bound_composition",
+   "projection",
+   "reasoning",
+   "task_population",
+   "terms"
+  ],
+  "additive_states": [
+   "projection",
+   "reasoning",
+   "residual_count",
+   "terms"
+  ],
+  "agenda": [
+   "action_learning",
+   "definitions",
+   "dispatch",
+   "egraph",
+   "evaluate",
+   "incremental",
+   "lemmas",
+   "macros",
+   "obligations",
+   "planning",
+   "procedures",
+   "proofopt",
+   "reasoning",
+   "spaces",
+   "strategy",
+   "synthesis",
+   "terms"
+  ],
+  "agenda_curriculum": [
+   "agenda",
+   "curriculum",
+   "definitions",
+   "evaluate",
+   "proofopt",
+   "reasoning",
+   "spaces",
+   "synthesis",
+   "terms"
+  ],
+  "bound_composition": [
+   "projection",
+   "reasoning",
+   "resumable_optimization",
+   "task_population",
+   "terms"
+  ],
+  "boundproof": [
+   "reasoning",
+   "unbsearch"
+  ],
+  "budget_naming": [
+   "compose_agenda",
+   "reasoning"
+  ],
+  "build": [
+   "describe"
+  ],
+  "compose_agenda": [
+   "composition",
+   "projection",
+   "reasoning",
+   "terms"
+  ],
+  "composition": [
+   "projection",
+   "reasoning",
+   "terms",
+   "termverbs"
+  ],
+  "compositional_objects": [
+   "compose_agenda",
+   "reasoning",
+   "structural_identity",
+   "task_population"
+  ],
+  "concepts": [
+   "spaces",
+   "symmetry",
+   "terms"
+  ],
+  "conditional_decomposition": [
+   "bound_composition",
+   "costed_bounds",
+   "evidence_allocation",
+   "projection",
+   "proof_obligations",
+   "recursive_bounds",
+   "scoped_preferences",
+   "terms"
+  ],
+  "conjecture": [],
+  "construct": [
+   "concepts",
+   "conjecture",
+   "general",
+   "partition",
+   "spaces",
+   "symmetry",
+   "terms",
+   "verbs"
+  ],
+  "contracts": [
+   "definitions",
+   "equivalence",
+   "evaluate",
+   "lemmas",
+   "obligations",
+   "procedures",
+   "reasoning",
+   "spaces",
+   "terms"
+  ],
+  "costed_bounds": [
+   "adaptive_bounds",
+   "bound_composition",
+   "projection",
+   "recursive_bounds",
+   "resumable_optimization",
+   "task_population",
+   "terms"
+  ],
+  "curriculum": [
+   "agenda",
+   "contracts",
+   "definitions",
+   "distill",
+   "evaluate",
+   "obligations",
+   "planning",
+   "procedures",
+   "proofopt",
+   "reasoning",
+   "spaces",
+   "synthesis",
+   "terms"
+  ],
+  "decision": [
+   "action_learning",
+   "agenda",
+   "evaluate",
+   "joint_learning",
+   "obligations",
+   "proofopt",
+   "reasoning",
+   "spaces",
+   "strategy",
+   "synthesis",
+   "terms"
+  ],
+  "decision_relevance": [
+   "preference_learning",
+   "terms",
+   "trajectory_preferences"
+  ],
+  "definitions": [
+   "egraph",
+   "equivalence",
+   "evaluate",
+   "incremental",
+   "lemmas",
+   "obligations",
+   "procedures",
+   "proofopt",
+   "reasoning",
+   "spaces",
+   "terms"
+  ],
+  "dependency_factorization": [
+   "reasoning",
+   "shared_evaluator",
+   "task_population",
+   "terms"
+  ],
+  "describe": [],
+  "dispatch": [
+   "definitions",
+   "reasoning",
+   "spaces",
+   "terms"
+  ],
+  "distill": [
+   "agenda",
+   "contracts",
+   "definitions",
+   "evaluate",
+   "obligations",
+   "planning",
+   "procedures",
+   "proofopt",
+   "reasoning",
+   "spaces",
+   "terms"
+  ],
+  "economic_task_fusion": [
+   "lane_task_fusion",
+   "lane_tasks",
+   "learned_task_fusion",
+   "reasoning",
+   "symbolic_control",
+   "task_population"
+  ],
+  "egraph": [
+   "equivalence",
+   "evaluate",
+   "lemmas",
+   "obligations",
+   "reasoning",
+   "spaces",
+   "terms"
+  ],
+  "equivalence": [
+   "evaluate",
+   "lemmas",
+   "obligations",
+   "reasoning",
+   "spaces",
+   "synthesis",
+   "terms"
+  ],
+  "evaluate": [
+   "spec",
+   "termops",
+   "terms",
+   "unbsearch"
+  ],
+  "evaluator_lane_population": [
+   "evaluator_population",
+   "lane_tasks",
+   "reference_lane_population",
+   "task_names"
+  ],
+  "evaluator_population": [
+   "reasoning",
+   "reference_population",
+   "shared_evaluator",
+   "task_capabilities",
+   "task_population",
+   "terms"
+  ],
+  "evidence_allocation": [
+   "bound_composition",
+   "costed_bounds",
+   "projection",
+   "recursive_bounds",
+   "task_population"
+  ],
+  "factor_learning": [
+   "dependency_factorization",
+   "reasoning",
+   "region_learning",
+   "shared_evaluator",
+   "spaces",
+   "task_population",
+   "terms"
+  ],
+  "factor_population": [
+   "evaluator_lane_population",
+   "evaluator_population",
+   "factor_learning"
+  ],
+  "fork": [
+   "action_learning",
+   "agenda",
+   "decision",
+   "dispatch",
+   "evaluate",
+   "incremental",
+   "joint_learning",
+   "proofopt",
+   "reasoning",
+   "spaces",
+   "strategy",
+   "terms"
+  ],
+  "general": [
+   "concepts",
+   "partition",
+   "spaces",
+   "terms",
+   "verbs"
+  ],
+  "general_integration": [
+   "additive_states",
+   "integration",
+   "projection",
+   "real_witness",
+   "reasoning",
+   "residual_count",
+   "resumable_optimization",
+   "spec",
+   "terms"
+  ],
+  "incremental": [],
+  "incremental_conditional": [
+   "bound_composition",
+   "conditional_decomposition",
+   "costed_bounds",
+   "evidence_allocation",
+   "projection",
+   "proof_obligations",
+   "recursive_bounds"
+  ],
+  "infolevels": [],
+  "information": [
+   "egraph",
+   "equivalence",
+   "lemmas",
+   "obligations",
+   "reasoning",
+   "spaces",
+   "terms"
+  ],
+  "integration": [
+   "bound_composition",
+   "costed_bounds",
+   "incremental_conditional",
+   "projection",
+   "proof_first",
+   "reasoning",
+   "recursive_bounds",
+   "spec",
+   "task_capabilities",
+   "task_population",
+   "terms"
+  ],
+  "joint_learning": [
+   "action_learning",
+   "agenda",
+   "evaluate",
+   "reasoning",
+   "spaces",
+   "strategy",
+   "synthesis",
+   "terms"
+  ],
+  "lane_task_fusion": [
+   "compose_agenda",
+   "lane_tasks",
+   "reasoning",
+   "symbolic_control",
+   "task_population",
+   "terms"
+  ],
+  "lane_tasks": [
+   "budget_naming",
+   "compose_agenda",
+   "reasoning",
+   "symbolic_control",
+   "task_capabilities",
+   "task_population",
+   "terms"
+  ],
+  "laws": [],
+  "learned_task_fusion": [
+   "compose_agenda",
+   "lane_task_fusion",
+   "lane_tasks",
+   "reasoning",
+   "symbolic_control",
+   "task_names",
+   "task_population",
+   "terms"
+  ],
+  "lemmas": [
+   "evaluate",
+   "obligations",
+   "reasoning",
+   "spaces",
+   "synthesis",
+   "terms"
+  ],
+  "macros": [
+   "obligations",
+   "reasoning",
+   "spaces",
+   "terms"
+  ],
+  "name_acquisition": [
+   "compose_agenda",
+   "evaluate",
+   "reasoning",
+   "symbolic_control",
+   "terms"
+  ],
+  "naming": [
+   "terms",
+   "termverbs"
+  ],
+  "narrow": [
+   "spaces",
+   "terms"
+  ],
+  "obligations": [
+   "boundproof",
+   "equivalence",
+   "lemmas",
+   "reasoning",
+   "spaces",
+   "terms"
+  ],
+  "opportunity": [
+   "action_learning",
+   "agenda",
+   "decision",
+   "evaluate",
+   "fork",
+   "obligations",
+   "proofopt",
+   "reasoning",
+   "spaces",
+   "strategy",
+   "terms"
+  ],
+  "outcome_learning": [
+   "bound_composition",
+   "evidence_allocation",
+   "preference_learning",
+   "reasoning",
+   "recursive_bounds",
+   "task_population",
+   "terms"
+  ],
+  "partition": [
+   "conjecture",
+   "spaces",
+   "terms"
+  ],
+  "planning": [
+   "definitions",
+   "egraph",
+   "equivalence",
+   "evaluate",
+   "lemmas",
+   "macros",
+   "obligations",
+   "procedures",
+   "proofopt",
+   "reasoning",
+   "spaces",
+   "synthesis",
+   "terms"
+  ],
+  "preference_learning": [
+   "evidence_allocation",
+   "reasoning",
+   "task_population",
+   "terms"
+  ],
+  "procedures": [
+   "egraph",
+   "equivalence",
+   "evaluate",
+   "lemmas",
+   "macros",
+   "obligations",
+   "proofopt",
+   "reasoning",
+   "spaces",
+   "synthesis",
+   "terms"
+  ],
+  "projection": [
+   "reasoning",
+   "spaces",
+   "terms"
+  ],
+  "proof_activation": [
+   "compose_agenda",
+   "reasoning",
+   "symbolic_control",
+   "terms"
+  ],
+  "proof_first": [
+   "budget_naming",
+   "compose_agenda",
+   "factor_population",
+   "lane_tasks",
+   "projection",
+   "reasoning",
+   "symbolic_control",
+   "task_population",
+   "terms"
+  ],
+  "proof_obligations": [
+   "bound_composition",
+   "costed_bounds",
+   "evidence_allocation",
+   "projection",
+   "reachability",
+   "recursive_bounds",
+   "scoped_preferences",
+   "terms"
+  ],
+  "proofopt": [
+   "egraph",
+   "evaluate",
+   "lemmas",
+   "obligations",
+   "reasoning",
+   "scoped",
+   "spaces",
+   "synthesis",
+   "terms"
+  ],
+  "reachability": [
+   "bound_composition",
+   "preference_learning",
+   "projection",
+   "terms",
+   "trajectory_preferences"
+  ],
+  "real_witness": [
+   "projection",
+   "reasoning",
+   "residual_count",
+   "terms"
+  ],
+  "reasoning": [
+   "terms"
+  ],
+  "recursive_bounds": [
+   "adaptive_bounds",
+   "bound_composition",
+   "projection",
+   "reasoning",
+   "resumable_optimization",
+   "task_population",
+   "terms"
+  ],
+  "reference_evidence": [
+   "reasoning",
+   "structural_identity",
+   "task_population",
+   "work_evidence"
+  ],
+  "reference_lane_population": [
+   "lane_tasks",
+   "reasoning",
+   "reference_population",
+   "structural_task_evidence",
+   "symbolic_control",
+   "task_names",
+   "task_population"
+  ],
+  "reference_population": [
+   "compositional_objects",
+   "reasoning",
+   "structural_identity",
+   "task_capabilities",
+   "task_population"
+  ],
+  "reformulate": [
+   "concepts",
+   "spaces",
+   "terms",
+   "verbs",
+   "witness"
+  ],
+  "region_learning": [
+   "reasoning",
+   "reference_population",
+   "shared_evaluator",
+   "spaces",
+   "task_population",
+   "terms"
+  ],
+  "region_population": [
+   "evaluator_lane_population",
+   "evaluator_population",
+   "region_learning"
+  ],
+  "reservation": [
+   "decision",
+   "fork",
+   "opportunity",
+   "reasoning",
+   "strategy",
+   "terms"
+  ],
+  "residual_count": [
+   "dependency_factorization",
+   "projection",
+   "reasoning",
+   "spaces",
+   "terms"
+  ],
+  "resumable_optimization": [
+   "compose_agenda",
+   "projection",
+   "reasoning",
+   "terms"
+  ],
+  "run": [
+   "build",
+   "concepts",
+   "conjecture",
+   "construct",
+   "describe",
+   "evaluate",
+   "general",
+   "general_integration",
+   "naming",
+   "partition",
+   "reformulate",
+   "scheduler",
+   "spaces",
+   "spec",
+   "structure",
+   "symmetry",
+   "terms",
+   "termverbs",
+   "unbounded",
+   "unbsearch",
+   "verbs",
+   "witness",
+   "witnesses"
+  ],
+  "scheduler": [
+   "spec"
+  ],
+  "scoped": [
+   "egraph",
+   "equivalence",
+   "information",
+   "lemmas",
+   "macros",
+   "obligations",
+   "reasoning",
+   "spaces",
+   "synthesis",
+   "terms"
+  ],
+  "scoped_preferences": [
+   "evidence_allocation",
+   "outcome_learning",
+   "preference_learning",
+   "reasoning",
+   "task_population",
+   "terms",
+   "typed_preferences"
+  ],
+  "shared_evaluator": [
+   "compositional_objects",
+   "reasoning",
+   "spaces",
+   "structural_identity",
+   "task_population",
+   "terms",
+   "unbsearch"
+  ],
+  "shared_task_evidence": [
+   "compose_agenda",
+   "lane_task_fusion",
+   "lane_tasks",
+   "reasoning",
+   "symbolic_control",
+   "task_names",
+   "task_population",
+   "terms",
+   "work_evidence"
+  ],
+  "spaces": [],
+  "spec": [
+   "narrow",
+   "spaces",
+   "terms"
+  ],
+  "state_preferences": [
+   "outcome_learning",
+   "preference_learning",
+   "reasoning",
+   "scoped_preferences",
+   "task_population",
+   "terms",
+   "typed_preferences"
+  ],
+  "strategy": [
+   "agenda",
+   "definitions",
+   "evaluate",
+   "obligations",
+   "procedures",
+   "proofopt",
+   "reasoning",
+   "spaces",
+   "synthesis",
+   "terms"
+  ],
+  "structural_identity": [],
+  "structural_task_evidence": [
+   "lane_tasks",
+   "reference_evidence",
+   "shared_task_evidence",
+   "structural_identity",
+   "task_names",
+   "task_population"
+  ],
+  "structure": [
+   "spaces"
+  ],
+  "symbolic_control": [
+   "budget_naming",
+   "compose_agenda",
+   "evaluate",
+   "reasoning",
+   "terms"
+  ],
+  "symmetry": [
+   "spaces"
+  ],
+  "synthesis": [
+   "action_learning",
+   "agenda",
+   "boundproof",
+   "definitions",
+   "egraph",
+   "equivalence",
+   "evaluate",
+   "information",
+   "lemmas",
+   "macros",
+   "obligations",
+   "planning",
+   "procedures",
+   "proofopt",
+   "reasoning",
+   "scoped",
+   "spaces",
+   "strategy",
+   "terms"
+  ],
+  "task_capabilities": [
+   "budget_naming",
+   "compose_agenda",
+   "projection",
+   "proof_activation",
+   "reasoning",
+   "resumable_optimization",
+   "symbolic_control",
+   "task_population",
+   "terms"
+  ],
+  "task_names": [
+   "compose_agenda",
+   "reasoning",
+   "symbolic_control",
+   "terms"
+  ],
+  "task_opportunities": [
+   "compose_agenda",
+   "lane_tasks",
+   "reasoning",
+   "task_names",
+   "task_population",
+   "terms"
+  ],
+  "task_population": [
+   "compose_agenda",
+   "reasoning",
+   "terms"
+  ],
+  "termops": [
+   "obligations",
+   "reasoning",
+   "spaces",
+   "synthesis",
+   "terms",
+   "unbsearch"
+  ],
+  "terms": [
+   "action_learning",
+   "agenda",
+   "agenda_curriculum",
+   "contracts",
+   "curriculum",
+   "decision",
+   "definitions",
+   "distill",
+   "egraph",
+   "equivalence",
+   "information",
+   "joint_learning",
+   "lemmas",
+   "macros",
+   "planning",
+   "procedures",
+   "proofopt",
+   "scoped",
+   "spaces",
+   "strategy",
+   "synthesis",
+   "termops",
+   "unbsearch"
+  ],
+  "termverbs": [
+   "terms"
+  ],
+  "trajectory_preferences": [
+   "outcome_learning",
+   "preference_learning",
+   "reasoning",
+   "scoped_preferences",
+   "task_population",
+   "terms",
+   "typed_preferences"
+  ],
+  "typed_preferences": [
+   "evidence_allocation",
+   "outcome_learning",
+   "preference_learning",
+   "reasoning",
+   "task_population",
+   "terms"
+  ],
+  "unbounded": [
+   "narrow",
+   "spaces",
+   "symmetry",
+   "terms"
+  ],
+  "unbsearch": [
+   "terms",
+   "unbounded"
+  ],
+  "verbs": [
+   "describe"
+  ],
+  "witness": [
+   "spaces"
+  ],
+  "witnesses": [],
+  "work_evidence": [
+   "reasoning",
+   "task_population",
+   "terms"
+  ]
+ },
+ "modules": 109,
+ "new_relative_to_v175": [
+  "additive_states",
+  "general_integration",
+  "real_witness",
+  "residual_count"
+ ],
+ "not_static_entry_reachable": [
+  "decision_relevance",
+  "economic_task_fusion",
+  "fork",
+  "infolevels",
+  "laws",
+  "learned_task_fusion",
+  "name_acquisition",
+  "opportunity",
+  "region_population",
+  "reservation",
+  "state_preferences",
+  "task_opportunities"
+ ],
+ "static_potential_entry_reachability": 97,
+ "warning": "AST import reachability, not proof of invocation, correctness, or runtime coverage; training and experimental policy modules intentionally not all activated."
+}
