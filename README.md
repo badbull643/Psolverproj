@@ -92,3 +92,7 @@ suite and challenge verification. From `versions/V162`:
 V162's original development worktree passed 473 tests. See the status
 report for costs, controls and autonomy limitations. The source-import commits
 are retrospective, not historical pre-test freeze commits.
+
+## Opt-in research checkpoint — V163 (15 December 2026)
+
+[V163](versions/V163/STATUS.md) reconstructs an internal evidence-choice procedure from finite observed preferences using ordinary T. Its acquired two-component exact-rational rule matched V162's 69 encountered choices on exposed development transfers, with a recorded rounding divergence and no bound or work-proxy improvement. It is not a blind or G2 result. The V162 source and historical record remain intact. See the [frozen protocol](versions/V163/V163_PROTOCOL.md), [summary](versions/V163/runs/v163_development/summary.json), and [replay instructions](versions/V163/STATUS.md). The full V163 raw run is in `versions/V163/runs/v163_development.tar.gz`. Full inherited archive verification and regression replay remain required before merging this opt-in checkpoint.
