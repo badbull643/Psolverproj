@@ -1,0 +1,442 @@
+[
+  {
+    "id": "N1",
+    "domain": "Number theory",
+    "difficulty": "easy",
+    "statement": "Count integers from 1 to 193 inclusive divisible by 7 or 11.",
+    "params": {
+      "lo": 1,
+      "hi": 193,
+      "m": 7,
+      "k": 11,
+      "z": 0
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  },
+  {
+    "id": "N2",
+    "domain": "Number theory",
+    "difficulty": "medium",
+    "statement": "Count ordered pairs x,y, each in 1 through 210, whose product has remainder 8 modulo 41.",
+    "params": {
+      "lo": 1,
+      "hi": 210,
+      "m": 41,
+      "r": 8
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  },
+  {
+    "id": "N3",
+    "domain": "Number theory",
+    "difficulty": "hard",
+    "statement": "Count positive integers x at most 75,000,000 whose cube has remainder 1 modulo 91.",
+    "params": {
+      "lo": 1,
+      "hi": 75000000,
+      "pow": 3,
+      "m": 91,
+      "r": 1
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  },
+  {
+    "id": "N4",
+    "domain": "Number theory",
+    "difficulty": "hard",
+    "statement": "Count ordered pairs x,y in 1 through 80,000 such that 113 divides x+y and 17 divides xy.",
+    "params": {
+      "lo": 1,
+      "hi": 80000,
+      "m": 113,
+      "k": 17,
+      "z": 0
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  },
+  {
+    "id": "A1",
+    "domain": "Algebra",
+    "difficulty": "easy",
+    "statement": "Count integer roots in [-40,40] of x squared - 9x = 22.",
+    "params": {
+      "lo": -40,
+      "hi": 40,
+      "a": -9,
+      "b": 22,
+      "pow": 2
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  },
+  {
+    "id": "A2",
+    "domain": "Algebra",
+    "difficulty": "medium",
+    "statement": "Count ordered pairs of integers x,y in [-100,100] with xy=180.",
+    "params": {
+      "lo": -100,
+      "hi": 100,
+      "p": 180
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  },
+  {
+    "id": "A3",
+    "domain": "Algebra",
+    "difficulty": "hard",
+    "statement": "Find the exact minimum of x to the fourth minus 14x squared plus 9 for real x in [-30,30].",
+    "params": {
+      "lo": -30,
+      "hi": 30,
+      "pow4": 4,
+      "pow2": 2,
+      "a": 14,
+      "b": 9
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  },
+  {
+    "id": "A4",
+    "domain": "Algebra",
+    "difficulty": "hard",
+    "statement": "Count distinct real roots in [-10,10] of x to the sixth minus 13x to the fourth plus 36x squared = 0.",
+    "params": {
+      "lo": -10,
+      "hi": 10,
+      "pow6": 6,
+      "pow4": 4,
+      "pow2": 2,
+      "a": 13,
+      "b": 36,
+      "z": 0
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  },
+  {
+    "id": "C1",
+    "domain": "Combinatorics",
+    "difficulty": "easy",
+    "statement": "Count three-element subsets of 1 through 14 whose elements sum to 21.",
+    "params": {
+      "lo": 1,
+      "hi": 14,
+      "k": 3,
+      "t": 21
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  },
+  {
+    "id": "C2",
+    "domain": "Combinatorics",
+    "difficulty": "medium",
+    "statement": "Find the largest cardinality of a subset of 1 through 36 in which no two distinct elements sum to 31.",
+    "params": {
+      "lo": 1,
+      "hi": 36,
+      "t": 31
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  },
+  {
+    "id": "C3",
+    "domain": "Combinatorics",
+    "difficulty": "hard",
+    "statement": "Find the largest cardinality of a subset of 1 through 60 containing no three distinct elements x,y,z satisfying x+y=z.",
+    "params": {
+      "lo": 1,
+      "hi": 60
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  },
+  {
+    "id": "C4",
+    "domain": "Combinatorics",
+    "difficulty": "hard",
+    "statement": "Count permutations of 1 through 14 in which consecutive entries differ in absolute value by at least 4.",
+    "params": {
+      "lo": 1,
+      "hi": 14,
+      "d": 4
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  },
+  {
+    "id": "G1",
+    "domain": "Geometry",
+    "difficulty": "easy",
+    "statement": "Count integer-coordinate points in the box [-10,10] in each coordinate satisfying (x-2) squared plus (y+1) squared <= 49.",
+    "params": {
+      "lo": -10,
+      "hi": 10,
+      "a": 2,
+      "b": 1,
+      "r2": 49,
+      "pow": 2
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  },
+  {
+    "id": "G2",
+    "domain": "Geometry",
+    "difficulty": "medium",
+    "statement": "Find the largest subset of the 0..6 by 0..6 lattice grid in which any distinct pair has squared distance at least 5.",
+    "params": {
+      "lo": 0,
+      "hi": 6,
+      "d2": 5,
+      "pow": 2
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  },
+  {
+    "id": "G3",
+    "domain": "Geometry",
+    "difficulty": "hard",
+    "statement": "Find the largest subset of lattice points in the 0..9 by 0..9 grid in which no distinct pair has squared distance 1 or 5.",
+    "params": {
+      "lo": 0,
+      "hi": 9,
+      "a": 1,
+      "b": 5,
+      "pow": 2
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  },
+  {
+    "id": "G4",
+    "domain": "Geometry",
+    "difficulty": "hard",
+    "statement": "Find the exact maximum of 2x+3y for real x,y in [-7,7] satisfying x squared plus y squared <=49.",
+    "params": {
+      "lo": -7,
+      "hi": 7,
+      "a": 2,
+      "b": 3,
+      "r2": 49,
+      "pow": 2
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  },
+  {
+    "id": "H1",
+    "domain": "Graph theory",
+    "difficulty": "easy",
+    "statement": "Count proper 3-colourings of the cycle on vertices 0..7 with consecutive edges and the edge joining 0 and 7. Colours are 0,1,2.",
+    "params": {
+      "lo": 0,
+      "hi": 7,
+      "k": 3,
+      "a": 1
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  },
+  {
+    "id": "H2",
+    "domain": "Graph theory",
+    "difficulty": "medium",
+    "statement": "Find the maximum independent-set cardinality on vertices 0..52: two distinct vertices are adjacent if their absolute difference is 1, 5 or 8.",
+    "params": {
+      "lo": 0,
+      "hi": 52,
+      "a": 1,
+      "b": 5,
+      "c": 8
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  },
+  {
+    "id": "H3",
+    "domain": "Graph theory",
+    "difficulty": "hard",
+    "statement": "Find the maximum independent-set cardinality on vertices 0..109: two distinct vertices are adjacent if their absolute difference is 1, 9, 21 or 109.",
+    "params": {
+      "lo": 0,
+      "hi": 109,
+      "a": 1,
+      "b": 9,
+      "c": 21,
+      "d": 109
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  },
+  {
+    "id": "H4",
+    "domain": "Graph theory",
+    "difficulty": "hard",
+    "statement": "Find the maximum independent-set cardinality on vertices 0..115: two distinct vertices are adjacent when their difference is divisible by 11 or their absolute difference is 17.",
+    "params": {
+      "lo": 0,
+      "hi": 115,
+      "m": 11,
+      "d": 17,
+      "z": 0
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  },
+  {
+    "id": "L1",
+    "domain": "Logic/constraints",
+    "difficulty": "easy",
+    "statement": "Does there exist a binary assignment to variables x[0]..x[8] such that x[0]+x[1]+x[2]=2 and x[2]=x[5]?",
+    "params": {
+      "lo": 0,
+      "hi": 1,
+      "n": 9,
+      "a": 0,
+      "b": 1,
+      "c": 2,
+      "d": 5,
+      "t": 2
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  },
+  {
+    "id": "L2",
+    "domain": "Logic/constraints",
+    "difficulty": "medium",
+    "statement": "Count 13-digit strings in digits 0,1,2 in which consecutive digits differ and the total digit sum is 16.",
+    "params": {
+      "lo": 0,
+      "hi": 2,
+      "n": 13,
+      "t": 16,
+      "a": 1
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  },
+  {
+    "id": "L3",
+    "domain": "Logic/constraints",
+    "difficulty": "hard",
+    "statement": "Count assignments to 42 Boolean variables with values 0 or 1 such that two entries at distance 1 or 4 are never both 1.",
+    "params": {
+      "lo": 0,
+      "hi": 1,
+      "n": 42,
+      "a": 1,
+      "b": 4
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  },
+  {
+    "id": "L4",
+    "domain": "Logic/constraints",
+    "difficulty": "hard",
+    "statement": "Determine whether every real x,y in [-10,10] satisfying x squared plus y squared <=16 also satisfies x+y<=5.",
+    "params": {
+      "lo": -10,
+      "hi": 10,
+      "r2": 16,
+      "pow": 2,
+      "t": 5
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  },
+  {
+    "id": "S1",
+    "domain": "Scheduling/resources",
+    "difficulty": "easy",
+    "statement": "Find the smallest number m in 1..10 of labelled machines needed for 10 labelled unit jobs, with at most 4 jobs per machine.",
+    "params": {
+      "lo": 1,
+      "hi": 10,
+      "k": 4
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  },
+  {
+    "id": "S2",
+    "domain": "Scheduling/resources",
+    "difficulty": "medium",
+    "statement": "Meetings indexed 0..49 cannot both be attended when distinct indices differ by less than 5. Find the maximum number attended.",
+    "params": {
+      "lo": 0,
+      "hi": 49,
+      "d": 5
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  },
+  {
+    "id": "S3",
+    "domain": "Scheduling/resources",
+    "difficulty": "hard",
+    "statement": "Meetings indexed 0..109 cannot both be attended when their distinct indices have absolute difference 2 or 11. Maximise the number attended.",
+    "params": {
+      "lo": 0,
+      "hi": 109,
+      "a": 2,
+      "b": 11
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  },
+  {
+    "id": "S4",
+    "domain": "Scheduling/resources",
+    "difficulty": "hard",
+    "statement": "Count assignments of 27 labelled unit jobs to three labelled machines 0,1,2, each receiving at most 10 jobs.",
+    "params": {
+      "lo": 0,
+      "hi": 2,
+      "n": 27,
+      "cap": 10
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  },
+  {
+    "id": "D1",
+    "domain": "Discrete optimisation",
+    "difficulty": "easy",
+    "statement": "Minimise the sum of squares of three integers in 0..25 whose sum equals 23.",
+    "params": {
+      "lo": 0,
+      "hi": 25,
+      "t": 23,
+      "pow": 2
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  },
+  {
+    "id": "D2",
+    "domain": "Discrete optimisation",
+    "difficulty": "medium",
+    "statement": "Select a largest subset of integers 0..55 with no two distinct elements whose difference is divisible by 8 or whose absolute difference is 1.",
+    "params": {
+      "lo": 0,
+      "hi": 55,
+      "m": 8,
+      "a": 1,
+      "z": 0
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  },
+  {
+    "id": "D3",
+    "domain": "Discrete optimisation",
+    "difficulty": "hard",
+    "statement": "Select a largest subset of integers 0..127 with no distinct pair whose absolute difference is 7, 13 or 20.",
+    "params": {
+      "lo": 0,
+      "hi": 127,
+      "a": 7,
+      "b": 13,
+      "c": 20
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  },
+  {
+    "id": "D4",
+    "domain": "Discrete optimisation",
+    "difficulty": "hard",
+    "statement": "Pick a subset of items 1..50, each item i has weight (i modulo 17)+1 and value (i squared modulo 37)+1. Maximise value with total weight <=140.",
+    "params": {
+      "lo": 1,
+      "hi": 50,
+      "wm": 17,
+      "vm": 37,
+      "one": 1,
+      "pow": 2,
+      "cap": 140
+    },
+    "source": "Fresh synthetic V175 statement authored after source freeze 2026-12-15"
+  }
+]

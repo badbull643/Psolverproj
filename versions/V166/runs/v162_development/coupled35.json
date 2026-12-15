@@ -1,0 +1,389 @@
+{
+ "certificate": {
+  "kind": "finite_evidence_v1",
+  "nodes": {
+   "dag_46a5e79232164942712254715e77c1e429879287ca7b5dab2bb5758393437241": {
+    "covers": [],
+    "edges": [
+     3,
+     6,
+     12,
+     24,
+     48,
+     65,
+     96,
+     129,
+     384,
+     768,
+     1536,
+     3072,
+     6144,
+     8320,
+     12288,
+     16512,
+     49152,
+     98304,
+     196608,
+     393216,
+     786432,
+     1064960,
+     1572864,
+     2113536,
+     6291456,
+     12582912,
+     25165824,
+     50331648,
+     100663296,
+     136314880,
+     201326592,
+     268435457,
+     270532608,
+     805306368,
+     1610612736,
+     3221225472,
+     6442450944,
+     12884901888,
+     17448304640,
+     25769803776
+    ],
+    "kind": "recursive_local_v1",
+    "limit": 32,
+    "name": "dag_46a5e79232164942712254715e77c1e429879287ca7b5dab2bb5758393437241",
+    "result": {
+     "best_mask": 11362718997,
+     "expanded": 31,
+     "open_nodes": 0,
+     "proved_relaxation": true,
+     "relaxation_lower": 15,
+     "seen": 51,
+     "upper": 15
+    },
+    "size": 35
+   },
+   "dag_8c85ac10168775151a8b30d37f9ffdceb1bf4ffd91f696778222a187cad0e7b8": {
+    "covers": [],
+    "edges": [
+     3,
+     6,
+     12,
+     24,
+     48,
+     65,
+     96,
+     129,
+     384,
+     768,
+     1536,
+     3072,
+     6144,
+     8320,
+     12288,
+     16512,
+     49152,
+     98304,
+     196608,
+     393216,
+     786432,
+     1064960,
+     1572864,
+     2113536,
+     6291456,
+     12582912,
+     25165824,
+     50331648,
+     100663296,
+     136314880,
+     201326592,
+     268435457,
+     270532608,
+     805306368,
+     1610612736,
+     3221225472,
+     6442450944,
+     12884901888,
+     17448304640,
+     25769803776
+    ],
+    "kind": "recursive_local_v1",
+    "limit": 0,
+    "name": "dag_8c85ac10168775151a8b30d37f9ffdceb1bf4ffd91f696778222a187cad0e7b8",
+    "result": {
+     "upper": 35
+    },
+    "size": 35
+   }
+  },
+  "root": "dag_46a5e79232164942712254715e77c1e429879287ca7b5dab2bb5758393437241",
+  "witness": {
+   "binding": {
+    "digest": "05be300cb0a5f4d35b311f3eef79ad1fef480c0ff072bfe9bfb948bdb8e936a5",
+    "kind": "conflicts"
+   },
+   "kind": "finite_feasible_v1",
+   "lower": 15,
+   "mask": 11362718997
+  }
+ },
+ "conflicts": 40,
+ "ground": 35,
+ "joint_decisions": [],
+ "label": "coupled35",
+ "seconds": 0.010996701999829384,
+ "stats": {
+  "cost": {
+   "cold_source_probes": 1,
+   "node_weight": 32,
+   "pilot_nodes": 128,
+   "work_cap": 192000
+  },
+  "decisions": [],
+  "events": [
+   {
+    "branch": null,
+    "event": "checkpoint",
+    "paid": 0,
+    "task": "f49c335cf285291df64a2f8a4a575492206321a09bd834c3112faa3261c3594e",
+    "upper": 35
+   },
+   {
+    "event": "branch_quantum",
+    "lower": 15,
+    "paid": 2152,
+    "provisional_upper": 15,
+    "reserved": 2112,
+    "spent": 31,
+    "status": "done",
+    "task": "353f4dac4891aee8499524fceb0c724a4ea88e73c0bfb98be52eab7ebf282566",
+    "work": 31
+   },
+   {
+    "branch": "353f4dac4891aee8499524fceb0c724a4ea88e73c0bfb98be52eab7ebf282566",
+    "event": "checkpoint",
+    "paid": 4264,
+    "task": "fbebc77dc70f580c0455623aab7ae10fa5ea99ead9194d292c78244599884170",
+    "upper": 15
+   }
+  ],
+  "feedback": {},
+  "jobs": 1,
+  "paid": 4264,
+  "usage": {
+   "root_greedy_offers": 2240,
+   "root_witness_checks": 40,
+   "search_nodes": 31
+  },
+  "verification": {
+   "replay_nodes": 31,
+   "verified_nodes": 2
+  }
+ },
+ "verified": {
+  "exact": true,
+  "lower": 15,
+  "replay": {
+   "replay_nodes": 31,
+   "verified_nodes": 1
+  },
+  "upper": 15
+ },
+ "witness": [
+  "frozenset",
+  [
+   [
+    "tuple",
+    [
+     [
+      "int",
+      0
+     ],
+     [
+      "int",
+      0
+     ]
+    ]
+   ],
+   [
+    "tuple",
+    [
+     [
+      "int",
+      0
+     ],
+     [
+      "int",
+      2
+     ]
+    ]
+   ],
+   [
+    "tuple",
+    [
+     [
+      "int",
+      0
+     ],
+     [
+      "int",
+      4
+     ]
+    ]
+   ],
+   [
+    "tuple",
+    [
+     [
+      "int",
+      1
+     ],
+     [
+      "int",
+      1
+     ]
+    ]
+   ],
+   [
+    "tuple",
+    [
+     [
+      "int",
+      1
+     ],
+     [
+      "int",
+      3
+     ]
+    ]
+   ],
+   [
+    "tuple",
+    [
+     [
+      "int",
+      1
+     ],
+     [
+      "int",
+      5
+     ]
+    ]
+   ],
+   [
+    "tuple",
+    [
+     [
+      "int",
+      2
+     ],
+     [
+      "int",
+      0
+     ]
+    ]
+   ],
+   [
+    "tuple",
+    [
+     [
+      "int",
+      2
+     ],
+     [
+      "int",
+      2
+     ]
+    ]
+   ],
+   [
+    "tuple",
+    [
+     [
+      "int",
+      2
+     ],
+     [
+      "int",
+      4
+     ]
+    ]
+   ],
+   [
+    "tuple",
+    [
+     [
+      "int",
+      3
+     ],
+     [
+      "int",
+      1
+     ]
+    ]
+   ],
+   [
+    "tuple",
+    [
+     [
+      "int",
+      3
+     ],
+     [
+      "int",
+      3
+     ]
+    ]
+   ],
+   [
+    "tuple",
+    [
+     [
+      "int",
+      3
+     ],
+     [
+      "int",
+      5
+     ]
+    ]
+   ],
+   [
+    "tuple",
+    [
+     [
+      "int",
+      4
+     ],
+     [
+      "int",
+      1
+     ]
+    ]
+   ],
+   [
+    "tuple",
+    [
+     [
+      "int",
+      4
+     ],
+     [
+      "int",
+      3
+     ]
+    ]
+   ],
+   [
+    "tuple",
+    [
+     [
+      "int",
+      4
+     ],
+     [
+      "int",
+      5
+     ]
+    ]
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "description":"Predeclared exposed decision-state experiments. Capture first eligible competing obligation at expansion >=2; compare incumbent and deterministic structural alternative under identical short continuation caps. Fit only on training; select on validation.",
+ "base_fixture":"tests/fixtures/v133_adaptive_strategy.json",
+ "families":["named_chain","scaled_chain","four_named","shared_scaled","independent_named","fork_named","three_shared","joint_wrong","wide_wrong"],
+ "partitions":{"train":["DA","DB"],"validation":["DV"],"transfer":["DT","DU"]},
+ "additional_transfer":["joint_shared","two_independent_scaled","nested_named_chain","late_guard"],
+ "limits":{"depth":4,"trials":1024,"states":256,"nodes":512,"solutions":1,"leaf_trials":128,"leaf_depth":2,"max_premises":3},
+ "quota":{"trials":128,"guard_trials":128,"states":96,"nodes":64,"expansions":48},
+ "min_pop":2,
+ "candidates":["incumbent","always","gated_coarse","gated_context"],
+ "support":2,
+ "controls":["exact_frontier","prefix_reconstruction","bounded_continuation","isolation","unknown_abstention","tamper","legacy_replay","normal_synthesis","composition","metacost"]
+}

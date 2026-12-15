@@ -1,0 +1,81 @@
+{
+ "alternatives": 2,
+ "arms": [
+  "V168",
+  "candidate",
+  "uniform",
+  "V166",
+  "V163",
+  "extra_budget_V166"
+ ],
+ "budget_control": "V166 cap = standard cap + quotient/remainder allocation of full NEW train+validation paid proxy; search cap=floor(work_cap/64); external replay/meta CPU excluded",
+ "candidate_cap": 4,
+ "capture": 4,
+ "continuation": "fixed V163 prefix/suffix; first nontrivial root opportunity in each encumbered-budget quarter, full verified restarts charged",
+ "heldout_contrasts": [
+  "fresh168d",
+  "fresh168e"
+ ],
+ "learner": "dimension-compatible V165 scalar keys; one depth-one state threshold; >=2 cases BOTH sides at one horizon; gap, work, missed strict, ties, constant first, syntax size, enumeration indices",
+ "local_limit": 1000,
+ "new_cases": {
+  "fresh168a": {
+   "pair_probability": 0.06,
+   "seed": 1681,
+   "triple_probability": 0.012,
+   "vertices": 45
+  },
+  "fresh168b": {
+   "pair_probability": 0.1,
+   "seed": 1682,
+   "triple_probability": 0.009,
+   "vertices": 50
+  },
+  "fresh168c": {
+   "pair_probability": 0.08,
+   "seed": 1683,
+   "triple_probability": 0.02,
+   "vertices": 38
+  },
+  "fresh168d": {
+   "pair_probability": 0.075,
+   "seed": 1684,
+   "triple_probability": 0.014,
+   "vertices": 44
+  },
+  "fresh168e": {
+   "pair_probability": 0.09,
+   "seed": 1685,
+   "triple_probability": 0.01,
+   "vertices": 52
+  }
+ },
+ "note": "Old tasks exposed; fresh deterministic synthetic cases generated after source freeze. Contrast after all live arms. No blind G1/G2.",
+ "quantum": 256,
+ "training": [
+  "grid6",
+  "interval29",
+  "random160",
+  "hyper164",
+  "mixed165"
+ ],
+ "training_caps": [
+  192000
+ ],
+ "transfer": [
+  "grid7",
+  "cap3",
+  "random161",
+  "random162",
+  "mixed166",
+  "fresh168d",
+  "fresh168e"
+ ],
+ "validation": [
+  "fresh168a",
+  "fresh168b",
+  "fresh168c"
+ ],
+ "validation_gate": "frozen candidate nonconstant; >=2 crossing validation cases; strictly lower aggregate loss; no case gap-loss regression; otherwise same-data uniform; never refit",
+ "work_cap": 192000
+}

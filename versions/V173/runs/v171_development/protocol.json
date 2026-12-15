@@ -1,0 +1,32 @@
+{
+ "arms": [
+  "V166",
+  "V171"
+ ],
+ "audit": "independent checker for each certificate; verify trace bounds with explicit feasible witnesses and disjoint packs; replay first seed middle cap at all sizes/families on both main arms; selected inherited regressions",
+ "caps": [
+  64000,
+  192000,
+  576000
+ ],
+ "families": [
+  "random",
+  "connected",
+  "decomposable"
+ ],
+ "families_definition": "random expected pair degree 6 and triple incidence 4; connected cyclic pair/three-edge structure with seeded offset; decomposable interleaved 12-vertex connected blocks, alternating two seeded patterns; no hints passed to solver",
+ "limitations": "synthetic exploratory matrix, two replicates middle cap, one elsewhere; positional reuse only; metadata op counter and wall/CPU, not all Python operations equal proxy; no blind G1/G2 or full archive verifier.",
+ "metric": "checked interval gap (absolute and /n), exact closures, lower/upper separately; paid proxy incl construction and internal replay, search nodes, table entries/reuses, actual wall/CPU, external replay separately; no significance claim",
+ "older_control": "V163 at 192000 only",
+ "pairing": "same generated conflict relation, cap, root search limit, worker caps, frozen V163/V166 names; fresh runtime each arm; V171 preflight+route control only; no fit",
+ "second_seed_cap": 192000,
+ "seeds": [
+  17101,
+  17102
+ ],
+ "sizes": [
+  36,
+  60,
+  84
+ ]
+}

@@ -1,0 +1,62 @@
+{
+  "quantum": 128,
+  "max_cost": 12,
+  "register_cap": 2500,
+  "agenda_cap": 40000,
+  "pause_policy": {
+    "patience": 8,
+    "fairness": 1,
+    "min_trials": 512
+  },
+  "assignment_cap": 600000,
+  "restarts": 32,
+  "seed": 0,
+  "solve_cap": 3000,
+  "description": "Frozen before implementation: four new 2-instance cohorts, exact lane-by-lane parity to old V143 RR/adaptive/primitive, task-level transport proof separation and deterministic policy query; compare equal cumulative trial budgets and actual proof work. No target program or supports.",
+  "arms": [
+    "primitive",
+    "intermediate",
+    "hierarchical"
+  ],
+  "cap": 2305,
+  "first_cap": 769,
+  "resume_cap": 4097,
+  "max_objects": 512,
+  "max_steps": 2048,
+  "max_depth": 3,
+  "modes": [
+    "primitive",
+    "round_robin",
+    "adaptive"
+  ],
+  "groups": [
+    {
+      "id": "triple_offset",
+      "sizes": [
+        6,
+        7
+      ]
+    },
+    {
+      "id": "cover_mirror",
+      "sizes": [
+        6,
+        7
+      ]
+    },
+    {
+      "id": "exclude_residue",
+      "sizes": [
+        6,
+        7
+      ]
+    },
+    {
+      "id": "mixed_quad_shift",
+      "sizes": [
+        5,
+        6
+      ]
+    }
+  ]
+}

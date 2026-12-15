@@ -1,0 +1,654 @@
+[
+  {
+    "id": "N1",
+    "domain": "Number theory",
+    "difficulty": "easy",
+    "statement": "Count integers x from 1 through 180 whose remainder on division by 7 is 3.",
+    "params": {
+      "lo": 1,
+      "hi": 180,
+      "m": 7,
+      "r": 3
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "N2",
+    "domain": "Number theory",
+    "difficulty": "easy",
+    "statement": "Find the smallest integer from 1 through 400 with remainders 4 modulo 11 and 9 modulo 17.",
+    "params": {
+      "lo": 1,
+      "hi": 400,
+      "m": 11,
+      "r": 4,
+      "k": 17,
+      "t": 9
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "N3",
+    "domain": "Number theory",
+    "difficulty": "medium",
+    "statement": "Count ordered pairs x,y, both in 1 through 240, with xy congruent to 6 modulo 35.",
+    "params": {
+      "lo": 1,
+      "hi": 240,
+      "m": 35,
+      "r": 6
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "N4",
+    "domain": "Number theory",
+    "difficulty": "medium",
+    "statement": "How many positive divisors does 9240 have? Count integers from 1 through 9240 that divide it.",
+    "params": {
+      "lo": 1,
+      "n": 9240,
+      "zero": 0
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "N5",
+    "domain": "Number theory",
+    "difficulty": "hard",
+    "statement": "Count integers x from 1 through 50,000,000 for which x squared has remainder 4 modulo 77.",
+    "params": {
+      "lo": 1,
+      "hi": 50000000,
+      "m": 77,
+      "r": 4,
+      "power": 2
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "N6",
+    "domain": "Number theory",
+    "difficulty": "hard",
+    "statement": "Count ordered pairs x,y in 1 through 100,000 with x+y divisible by 127 and xy divisible by 19.",
+    "params": {
+      "lo": 1,
+      "hi": 100000,
+      "m": 127,
+      "k": 19,
+      "zero": 0
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "A1",
+    "domain": "Algebra",
+    "difficulty": "easy",
+    "statement": "Count integer roots x in [-50,50] of x squared plus 7x = 18.",
+    "params": {
+      "lo": -50,
+      "hi": 50,
+      "pow": 2,
+      "a": 7,
+      "b": 18
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "A2",
+    "domain": "Algebra",
+    "difficulty": "easy",
+    "statement": "Find the maximum of -3x squared + 137x + 6 over integers 0 through 80.",
+    "params": {
+      "lo": 0,
+      "hi": 80,
+      "a": -3,
+      "b": 137,
+      "c": 6,
+      "pow": 2
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "A3",
+    "domain": "Algebra",
+    "difficulty": "medium",
+    "statement": "Count ordered integer pairs x,y in [-120,120] satisfying x squared + 3y squared = 3876.",
+    "params": {
+      "lo": -120,
+      "hi": 120,
+      "a": 3,
+      "b": 3876,
+      "pow": 2
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "A4",
+    "domain": "Algebra",
+    "difficulty": "medium",
+    "statement": "Find the minimum of (x-y) squared + (x+2y-31) squared over integer x,y in [-100,100].",
+    "params": {
+      "lo": -100,
+      "hi": 100,
+      "a": 2,
+      "b": 31,
+      "pow": 2
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "A5",
+    "domain": "Algebra",
+    "difficulty": "hard",
+    "statement": "Find the exact minimum of x to the fourth - 10x squared + 13 over real x in [-20,20].",
+    "params": {
+      "lo": -20,
+      "hi": 20,
+      "a": 10,
+      "b": 13,
+      "pow4": 4,
+      "pow2": 2
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "A6",
+    "domain": "Algebra",
+    "difficulty": "hard",
+    "statement": "Count distinct real roots in [-10,10] of x to the fifth - 7x cubed + 6x = 0.",
+    "params": {
+      "lo": -10,
+      "hi": 10,
+      "a": 7,
+      "b": 6,
+      "pow5": 5,
+      "pow3": 3,
+      "zero": 0
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "C1",
+    "domain": "Combinatorics",
+    "difficulty": "easy",
+    "statement": "Count binary strings of length 10 with exactly four ones.",
+    "params": {
+      "lo": 0,
+      "hi": 1,
+      "n": 10,
+      "k": 4
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "C2",
+    "domain": "Combinatorics",
+    "difficulty": "easy",
+    "statement": "Count subsets of size 4 of integers 1 through 12 whose sum equals 27.",
+    "params": {
+      "lo": 1,
+      "hi": 12,
+      "k": 4,
+      "t": 27
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "C3",
+    "domain": "Combinatorics",
+    "difficulty": "medium",
+    "statement": "Count binary strings of length 24 with no two consecutive ones.",
+    "params": {
+      "lo": 0,
+      "hi": 1,
+      "n": 24
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "C4",
+    "domain": "Combinatorics",
+    "difficulty": "medium",
+    "statement": "Find the maximum cardinality of a subset of 1 through 28 in which no two distinct members sum to 25.",
+    "params": {
+      "lo": 1,
+      "hi": 28,
+      "t": 25
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "C5",
+    "domain": "Combinatorics",
+    "difficulty": "hard",
+    "statement": "Count permutations of 1 through 15 in which consecutive entries differ in absolute value by at least 3.",
+    "params": {
+      "lo": 1,
+      "hi": 15,
+      "d": 3
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "C6",
+    "domain": "Combinatorics",
+    "difficulty": "hard",
+    "statement": "Find the largest cardinality of a subset of 1 through 54 containing no three distinct elements x,y,z satisfying x+y=z.",
+    "params": {
+      "lo": 1,
+      "hi": 54
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "G1",
+    "domain": "Geometry",
+    "difficulty": "easy",
+    "statement": "Count integer-coordinate points (x,y) with each coordinate in [-9,9] that lie in the closed disk x squared+y squared <= 64.",
+    "params": {
+      "lo": -9,
+      "hi": 9,
+      "r2": 64,
+      "pow": 2
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "G2",
+    "domain": "Geometry",
+    "difficulty": "easy",
+    "statement": "Count ordered pairs of distinct lattice points in the 0..5 by 0..5 grid whose squared distance equals 5.",
+    "params": {
+      "lo": 0,
+      "hi": 5,
+      "d2": 5,
+      "pow": 2
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "G3",
+    "domain": "Geometry",
+    "difficulty": "medium",
+    "statement": "Count integer lattice points in the box 0..500 in each coordinate satisfying x+2y<=401 and 3x+y<=619.",
+    "params": {
+      "lo": 0,
+      "hi": 500,
+      "a": 2,
+      "b": 401,
+      "c": 3,
+      "d": 619
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "G4",
+    "domain": "Geometry",
+    "difficulty": "medium",
+    "statement": "Find the maximum number of points in a 0..5 by 0..5 lattice grid such that any distinct pair has squared distance at least 5.",
+    "params": {
+      "lo": 0,
+      "hi": 5,
+      "d2": 5,
+      "pow": 2
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "G5",
+    "domain": "Geometry",
+    "difficulty": "hard",
+    "statement": "Find the exact maximum of x+y over real points (x,y) in the closed disk x squared+y squared <= 25 and the coordinate box [-5,5] in each dimension.",
+    "params": {
+      "lo": -5,
+      "hi": 5,
+      "r2": 25,
+      "pow": 2
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "G6",
+    "domain": "Geometry",
+    "difficulty": "hard",
+    "statement": "Find the largest subset of lattice points in the 0..7 by 0..7 grid such that no distinct pair has squared distance exactly 1 or 5.",
+    "params": {
+      "lo": 0,
+      "hi": 7,
+      "a": 1,
+      "b": 5,
+      "pow": 2
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "H1",
+    "domain": "Graph theory",
+    "difficulty": "easy",
+    "statement": "On vertices 0..8, two different vertices are adjacent if their absolute difference is 1 or 8. Find the maximum independent set cardinality.",
+    "params": {
+      "lo": 0,
+      "hi": 8,
+      "a": 1,
+      "b": 8
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "H2",
+    "domain": "Graph theory",
+    "difficulty": "easy",
+    "statement": "Count proper 3-colourings of the cycle with vertices 0..6, edges between consecutive vertices and between 0 and 6. Colours are 0,1,2.",
+    "params": {
+      "lo": 0,
+      "hi": 6,
+      "k": 3,
+      "a": 1
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "H3",
+    "domain": "Graph theory",
+    "difficulty": "medium",
+    "statement": "Find the independent set cardinality maximum on vertices 0..44 with edges between different vertices whose absolute difference is 1, 4 or 9.",
+    "params": {
+      "lo": 0,
+      "hi": 44,
+      "a": 1,
+      "b": 4,
+      "c": 9
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "H4",
+    "domain": "Graph theory",
+    "difficulty": "medium",
+    "statement": "Count proper 3-colourings (colours 0,1,2) of the path on vertices 0..16 where consecutive vertices must differ.",
+    "params": {
+      "lo": 0,
+      "hi": 16,
+      "k": 3,
+      "a": 1
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "H5",
+    "domain": "Graph theory",
+    "difficulty": "hard",
+    "statement": "Find the maximum independent set cardinality on vertices 0..89; distinct vertices are adjacent when their absolute difference is 1, 7, 17 or 89.",
+    "params": {
+      "lo": 0,
+      "hi": 89,
+      "a": 1,
+      "b": 7,
+      "c": 17,
+      "d": 89
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "H6",
+    "domain": "Graph theory",
+    "difficulty": "hard",
+    "statement": "Find the maximum independent set cardinality on an 0..95 vertex graph: distinct vertices are adjacent if their difference is divisible by 9, or their absolute difference equals 17.",
+    "params": {
+      "lo": 0,
+      "hi": 95,
+      "m": 9,
+      "d": 17,
+      "zero": 0
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "L1",
+    "domain": "Logic/constraints",
+    "difficulty": "easy",
+    "statement": "Count assignments to 8 Boolean variables x[0]..x[7] (values 0 or 1) with x[0]=1 and x[3]=x[5].",
+    "params": {
+      "lo": 0,
+      "hi": 1,
+      "n": 8,
+      "a": 0,
+      "b": 3,
+      "c": 5
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "L2",
+    "domain": "Logic/constraints",
+    "difficulty": "easy",
+    "statement": "Is there a binary assignment to 7 variables, each 0 or 1, satisfying x[0]+x[1]+x[2]=2 and x[2]+x[3]=0?",
+    "params": {
+      "lo": 0,
+      "hi": 1,
+      "n": 7,
+      "a": 0,
+      "b": 1,
+      "c": 2,
+      "d": 3,
+      "t": 2,
+      "z": 0
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "L3",
+    "domain": "Logic/constraints",
+    "difficulty": "medium",
+    "statement": "Count 18-variable Boolean assignments (0/1) such that each consecutive triple contains exactly one 1.",
+    "params": {
+      "lo": 0,
+      "hi": 1,
+      "n": 18,
+      "a": 1,
+      "b": 2
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "L4",
+    "domain": "Logic/constraints",
+    "difficulty": "medium",
+    "statement": "Count 12-digit strings of digits 0,1,2 such that every consecutive pair has different digits and the total digit sum is 13.",
+    "params": {
+      "lo": 0,
+      "hi": 2,
+      "n": 12,
+      "t": 13,
+      "a": 1
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "L5",
+    "domain": "Logic/constraints",
+    "difficulty": "hard",
+    "statement": "Count 38-variable Boolean assignments (0/1) such that any two entries at distance 1 or 3 are not both 1.",
+    "params": {
+      "lo": 0,
+      "hi": 1,
+      "n": 38,
+      "a": 1,
+      "b": 3
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "L6",
+    "domain": "Logic/constraints",
+    "difficulty": "hard",
+    "statement": "Determine whether every assignment of real x,y in [-10,10] satisfying x squared+y squared<=9 satisfies x+y<=5.",
+    "params": {
+      "lo": -10,
+      "hi": 10,
+      "r2": 9,
+      "pow": 2,
+      "t": 5
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "S1",
+    "domain": "Scheduling/resources",
+    "difficulty": "easy",
+    "statement": "Count assignments of 8 labelled jobs to machines 0,1 such that exactly 4 jobs use machine 1.",
+    "params": {
+      "lo": 0,
+      "hi": 1,
+      "n": 8,
+      "k": 4
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "S2",
+    "domain": "Scheduling/resources",
+    "difficulty": "easy",
+    "statement": "Find the smallest number of machines indexed 1..m needed to assign 9 labelled unit jobs, if each machine can receive at most 3 jobs; consider m from 1 through 9.",
+    "params": {
+      "lo": 1,
+      "hi": 9,
+      "k": 3
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "S3",
+    "domain": "Scheduling/resources",
+    "difficulty": "medium",
+    "statement": "Jobs are indexed 1..16, each has processing time equal to its index. Choose a subset for one machine with time capacity 70. Maximise the number of chosen jobs.",
+    "params": {
+      "lo": 1,
+      "hi": 16,
+      "cap": 70
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "S4",
+    "domain": "Scheduling/resources",
+    "difficulty": "medium",
+    "statement": "Meetings indexed 0..39 cannot both be attended when their distinct indices differ by less than 4. Maximise the number attended.",
+    "params": {
+      "lo": 0,
+      "hi": 39,
+      "d": 4
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "S5",
+    "domain": "Scheduling/resources",
+    "difficulty": "hard",
+    "statement": "Meetings indexed 0..99 cannot both be attended when their distinct indices have absolute difference 2 or 13. Maximise the number attended.",
+    "params": {
+      "lo": 0,
+      "hi": 99,
+      "a": 2,
+      "b": 13
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "S6",
+    "domain": "Scheduling/resources",
+    "difficulty": "hard",
+    "statement": "Count assignments of 25 labelled unit jobs to three labelled machines 0,1,2, each receiving at most 9 jobs.",
+    "params": {
+      "lo": 0,
+      "hi": 2,
+      "n": 25,
+      "cap": 9
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "D1",
+    "domain": "Discrete optimisation",
+    "difficulty": "easy",
+    "statement": "Choose a subset of 1..12 with total sum at most 30. Maximise its total sum.",
+    "params": {
+      "lo": 1,
+      "hi": 12,
+      "cap": 30
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "D2",
+    "domain": "Discrete optimisation",
+    "difficulty": "easy",
+    "statement": "Minimise the sum of squares of three integers in 0..20 whose sum is 17.",
+    "params": {
+      "lo": 0,
+      "hi": 20,
+      "t": 17,
+      "pow": 2
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "D3",
+    "domain": "Discrete optimisation",
+    "difficulty": "medium",
+    "statement": "For a subset of 1..22, each item i has weight i and value (i squared modulo 17)+1. Maximise total value subject to total weight at most 75.",
+    "params": {
+      "lo": 1,
+      "hi": 22,
+      "cap": 75,
+      "m": 17,
+      "one": 1,
+      "pow": 2
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "D4",
+    "domain": "Discrete optimisation",
+    "difficulty": "medium",
+    "statement": "Choose the largest subset of the 0..47 integers with no two distinct selected elements whose difference is divisible by 6.",
+    "params": {
+      "lo": 0,
+      "hi": 47,
+      "m": 6,
+      "z": 0
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "D5",
+    "domain": "Discrete optimisation",
+    "difficulty": "hard",
+    "statement": "Choose the largest subset of 0..119 containing no distinct pair with absolute difference 6 or 11 or 19.",
+    "params": {
+      "lo": 0,
+      "hi": 119,
+      "a": 6,
+      "b": 11,
+      "c": 19
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  },
+  {
+    "id": "D6",
+    "domain": "Discrete optimisation",
+    "difficulty": "hard",
+    "statement": "Pick a subset of items 1..45, item i has weight (i modulo 13)+1 and value (i squared modulo 31)+1. Maximise value under weight capacity 112.",
+    "params": {
+      "lo": 1,
+      "hi": 45,
+      "wm": 13,
+      "vm": 31,
+      "one": 1,
+      "pow": 2,
+      "cap": 112
+    },
+    "source": "New synthetic statement authored 2026-12-15 for this frozen audit"
+  }
+]

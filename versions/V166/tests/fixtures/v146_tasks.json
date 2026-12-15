@@ -1,0 +1,175 @@
+{
+  "quantum": 128,
+  "max_cost": 12,
+  "register_cap": 2500,
+  "agenda_cap": 40000,
+  "pause_policy": {
+    "patience": 8,
+    "fairness": 1,
+    "min_trials": 512
+  },
+  "assignment_cap": 600000,
+  "restarts": 32,
+  "seed": 0,
+  "description": "Frozen prior to implementation. New source encodings, exact matched direct execution control, emitted task populations, no target schedule or source representation supplied. Scheduling goal is maximum number of mutually nonconflicting ready tasks under exclusive resource claims. Compare with literal enumeration and greedy feasible schedule; no claim of wall-speed improvement.",
+  "representation_cap": 2304,
+  "meta_representation_cap": 1152,
+  "solve_cap": 3000,
+  "solve_quantum": 300,
+  "max_objects": 64,
+  "max_depth": 2,
+  "max_steps": 512,
+  "external": [
+    {
+      "encoding": "offset_triples",
+      "N": 6
+    },
+    {
+      "encoding": "offset_triples",
+      "N": 7
+    },
+    {
+      "encoding": "cover_double",
+      "N": 6
+    },
+    {
+      "encoding": "cover_double",
+      "N": 7
+    },
+    {
+      "encoding": "exists_gap",
+      "N": 6
+    }
+  ],
+  "meta_cases": [
+    {
+      "id": "resource_cycle",
+      "claims": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "resource_star",
+      "claims": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ]
+    },
+    {
+      "id": "resource_overlap",
+      "claims": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          3,
+          7
+        ]
+      ]
+    },
+    {
+      "id": "resource_disjoint",
+      "claims": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ]
+    }
+  ]
+}

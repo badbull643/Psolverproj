@@ -1,0 +1,4 @@
+grid6 {'lower': 12, 'upper': 12, 'exact': True, 'replay': {'replay_entries': 64, 'verified_nodes': 2, 'cache_hits': 11}} paid 37920 nodes 512 root_greedy 18432 batches [(64, 0, 0), (128, 1, 0), (256, 2, 1)] secs 0.35
+grid6 literal independently checked {'upper': 12, 'lower': 12, 'exact': True, 'verified_replay': {'replay_entries': 64, 'verified_nodes': 2, 'cache_hits': 11}, 'literal_assignments': 46656, 'minimal_conflicts': 372} total 9.98
+grid7 {'lower': 14, 'upper': 14, 'exact': True, 'replay': {'replay_entries': 128, 'verified_nodes': 2, 'cache_hits': 13}} paid 125856 nodes 2048 root_greedy 50176 batches [(64, 0, 0), (128, 1, 0), (256, 2, 0), (256, 3, 0), (256, 4, 1)] secs 1.02
+grid7 literal independently checked {'upper': 14, 'lower': 14, 'exact': True, 'verified_replay': {'replay_entries': 128, 'verified_nodes': 2, 'cache_hits': 13}, 'literal_assignments': 117649, 'minimal_conflicts': 824} total 12.07

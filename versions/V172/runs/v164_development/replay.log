@@ -1,0 +1,68 @@
+grid6 policy 12 12 paid 113172 nodes 2759 secs 0.528
+grid6 forced -2@0 12 12 paid 113172 nodes 2759 secs 0.521
+grid6 forced -1@0 12 12 paid 114376 nodes 2785 secs 0.539
+grid6 forced 1@0 12 12 paid 113172 nodes 2759 secs 0.519
+grid6 forced -1@1 12 12 paid 113172 nodes 2759 secs 0.541
+interval29 policy 11 13 paid 191972 nodes 2736 secs 0.33
+interval29 forced -2@0 11 13 paid 191972 nodes 2736 secs 0.353
+interval29 forced 0@0 11 13 paid 191968 nodes 2707 secs 0.326
+interval29 forced -2@1 11 13 paid 191972 nodes 2736 secs 0.332
+interval29 forced -1@1 11 13 paid 191996 nodes 2896 secs 0.288
+random160 policy 16 23 paid 191956 nodes 2875 secs 0.685
+random160 forced -2@0 17 23 paid 191994 nodes 2811 secs 0.664
+random160 forced 2@0 16 23 paid 191982 nodes 2866 secs 0.63
+random160 forced 3@0 18 24 paid 191956 nodes 2943 secs 0.47
+random160 forced -2@1 17 23 paid 191994 nodes 2811 secs 0.665
+random160 forced 2@1 16 23 paid 191956 nodes 2893 secs 0.626
+random160 forced 3@1 18 24 paid 191946 nodes 2971 secs 0.468
+{
+ "checked_certificates": 30,
+ "checked_decisions": 452,
+ "composed_candidates": 6400,
+ "postrun_renaming": {
+  "original_action_and_renamed_action": {
+   "V163": [
+    0,
+    0
+   ],
+   "V164": [
+    -2,
+    0
+   ]
+  },
+  "original_rows": [
+   [
+    -2,
+    0,
+    1,
+    9
+   ],
+   [
+    0,
+    1,
+    162,
+    8
+   ]
+  ],
+  "renamed_rows": [
+   [
+    0,
+    0,
+    1,
+    9
+   ],
+   [
+    -2,
+    1,
+    162,
+    8
+   ]
+  ]
+ },
+ "prefix_replay_external_proxy": 952224,
+ "prefix_replay_proxy": 2870728,
+ "prefix_replayed_runs": 17,
+ "strict_labels": 18,
+ "ties": 7,
+ "wall_seconds": 15.540585365999505
+}
