@@ -1,0 +1,214 @@
+# V105 · everything built in by hand (charter §2c); V106 additions at the end
+
+Written by Claude. This lists every item that Claude chose and the engine did not construct. Each entry is marked
+against the V104 list (`versions/V104/HARDCODED.md`):
+
+- **removed** means the item is gone, or the engine now derives it.
+- **kept** means it is unchanged.
+- **new** means V105 added it.
+
+The charter asks for the list to shrink. The honest count is below: V105 removes or demotes several V104 items, and
+it adds new ones, mostly the search limits of the new mechanisms.
+
+## Core (arguably necessary)
+- **The problem format.** Changed: it is now one closed term in a small typed language, made of domains, binders,
+  arithmetic, comparison and logic (see `FORMAT_GUIDE_T.md`). The old `KIND` / `ok` / `score` fields are read off the
+  term and are no longer separate choices. The `opaque` escape hatch stays for steps the language cannot express.
+- **Typed domains.** Kept: integers, cells/points, subsets, sequences, tuples, permutations, functions, colourings.
+- **Evaluation.** Kept: it runs in time-capped worker processes. Terms are compiled to Python with memoised invariant sets.
+- **Exact rational arithmetic, null spaces, CP-SAT.** Kept.
+- **Constancy.** New, and the only built-in relation: a description is "this verb-built quantity is constant".
+
+## V104 items removed or demoted
+- **The four numeric description families.** Demoted: they are now a fallback that runs only after the verb
+  relations. `PSOLVE_FAMILIES=0` switches them off for ablation, and with them off the verbs alone rebuild O01, O04, O10,
+  O13 and O17. The families have not been deleted, because deleting them still costs answers on O05 and O10 at 60 s.
+- **The stage order and time shares.** Removed as fixed settings. The engine now decides them from its own record of
+  which stage produced the answers it kept (§ self-application in `DESIGN.md`). The V104 values survive only as the
+  prior for a key with no record.
+- **The fixed constraint vocabulary of the learning loop.** Partly removed: named families (requirement and forbidden)
+  are constructed from the problem's own condition term, not chosen from a list.
+
+## New built-in items
+**Verbs** (`verbs.py`, `termverbs.py`):
+- On sequences: shift, difference, ratio, plus, times, partial sum, partial product.
+- On terms: restrict, transform, collect, lift, combine, name, compare (anti-unification), and simplify (three
+  one-point rules: `member(x,{e})` becomes `x = e`, and `exists`/`forall` over a singleton substitute the element).
+- Limits on relation search: shifts up to 4, powers of n up to 2, relation size up to 7, and 2 held-out terms plus a
+  margin of 2 equations.
+
+**Naming** (`naming.py`):
+- Two anchor shapes in a condition term: a `forall` over the ground set (requirement family) and a negated pattern
+  over chosen elements (forbidden family).
+- Naming is tried after 6 learned facts.
+- Prediction is certified on every predicted instance.
+
+**Library and abstraction** (`run.py`):
+- Procedures are stored with origin, payoff, uses and misfits, and tried in the order 2·payoff + uses − misfits.
+- Level 2 compares only requirement families, and only across different problems.
+- A shared template whose top is a hole is not named.
+
+**Schedule prior:** full-size stage first with a 3 : 1 weight for optimisation over subsets, otherwise small cases
+first with a 1.5 : 1 weight. Shares are clamped to 50–80 %.
+
+**Audit fixes** (V104 audit):
+- Several hypergeometric fits are no longer read as a certificate of no fit.
+- A singular recurrence system is no longer a certificate.
+- Sequences with fewer than 4 non-zero terms are not extrapolated.
+- A description needs at least 3 held-out checks (V104 needed 2).
+
+## Kept from V104 unchanged
+Everything else in the V104 list:
+- the yes/no predicates and features;
+- the build transforms and their priorities;
+- the local-search moves and counts;
+- the probing limit of 4;
+- the 60-sample monotonicity test;
+- the explanation check sizes;
+- the learning-loop limits;
+- the small-case limits;
+- the evidence ranking;
+- the Qwen harness settings.
+
+## Count
+- V104 list: about 25 distinct choices.
+- V105: 3 removed (stage order, time shares, fixed constraint vocabulary), 1 demoted to fallback (the four families),
+  and about 9 new (the verb sets, the relation limits, the anchor shapes, the naming threshold, the library ordering,
+  the level-2 rules, the schedule prior and clamp, the simplify rules, the stricter held-out rule).
+
+The list did not shrink in V105. The new items are smaller and more general than the ones they replace or demote,
+but they are still choices. The next targets are these:
+- delete the four families outright, once the verbs cover O05 and O10;
+- derive the anchor shapes from compare, by anti-unifying conditions;
+- let the schedule record set the clamp too.
+# V106 · built-in additions (declared, charter §2c as clarified by Daniel: allowed where a problem needs them)
+
+| Item | Why it is needed | Notes |
+|---|---|---|
+| Interval rules for + − × (by constants), and for `=`, `<=`, `<` | O06, O18: unbounded searches with bounded solutions | exact |
+| Ordering by score for inner max/min over fixed domains | O02 small cases | exact; changes speed only |
+| Translation invariance test (150 samples) | C02 | sample-checked; labelled in the evidence |
+| Closure under subsets test (300 samples) and level ordering | C02 | sample-checked; labelled |
+| Domains `reals(lo, hi)` and finite sets of unbounded integers | C02, O14 | core extension |
+| Rational grids with mesh 1/d, d in {1, 2, 3, 4, 6, 8} | O14 | settings |
+| Polynomial arithmetic, elimination of linear equalities, exact PSD test for quadratics | O14 proof | proves only gaps of degree ≤ 2 |
+
+# V107 · built-in additions (declared)
+
+| Item | Why it is needed | Notes |
+|---|---|---|
+| Witness representation: the cells off the most common value, or a set's elements; coordinates affine in the size | O02 | the shape of a template |
+| Witness search limits: up to 200,000 objects per size, 6 witnesses per size, 4,000 combinations, 14 template sizes | O02 | settings |
+| The ratio-growth test that orders relation pieces | witness-directed composition | a setting |
+| The promotion inequality (generating time < learning time per fact × instances) | promotion rule | a setting |
+| Demotion after 6 attempts with no payoff (half time) | self-application | a setting |
+| The trace pattern rule (longest common subsequence up to the step that paid) | procedure naming | a setting |
+
+# V108 · built-in additions (declared)
+
+| Item | Why it is needed | Notes |
+|---|---|---|
+| Dovetailing: an initial budget of 64 steps, doubling each round; 64 more outer cases per round (unbounded outer) | nested unbounded searches (held-out S1) | evaluation order only |
+| The divisibility bound (X = 0 or M² ≤ X²) and the Fujiwara root bound | H2 | exact |
+| The stop rule for terms that do not decrease (64 observations) | H1 | sample-checked; labelled |
+
+# V109 · built-in additions (declared)
+
+| Item | Why it is needed | Notes |
+|---|---|---|
+| Named processes per object type (swap, rotate, change one entry, recolour, add/remove/exchange) | naming processes; invariants | read off the type |
+| The quantity grammar: parts, filters (coordinate residues mod 2 or 3), aggregates (count, coordinate sum), reductions (mod 2, mod 3) | sufficient summaries; invariants | the main new built-in |
+| Sufficiency thresholds: up to 20,000 objects per size, 3 sizes, fibres ≤ objects/4, pairs from the 12 best singles | necessary information | settings |
+| The concept stage's time: 6% of the budget, at most 20 s | | setting |
+
+# V110 · changes to the built-in list
+
+- **Removed (now derived or off by default):**
+  - the four numeric families (verb relations cover them);
+  - the fixed quantity grammar (replaced by random composition from the problem's constants);
+  - the fixed direct-evaluation share;
+  - literal-only matching of anchor shapes (now up to negation).
+- **Added (declared):**
+
+| Item | Why it is needed | Notes |
+|---|---|---|
+| Parts of objects per type (what an object is made of) | quantities | core |
+| Random atoms: residues, equalities, comparisons of coordinates; aggregates count, sum, max, min | generated quantities | the shapes are built in; the moduli come from the problem |
+| Predicate-template atoms, including "a coordinate in {n/2, n/2+1}" | witness templates | **written with O02 in view**: a disclosed risk of overfitting |
+| Normal-form rules (commutativity, flips, double negation, constant folding) | compare up to equivalence | |
+| Conjecture limits: up to 3 named sequences, plus 1 and n, 2 held-out terms | conjectures | settings |
+| Curriculum: 3 drop-one-condition variants | curriculum | setting |
+
+# V111 · changes to the built-in list
+
+- **Removed:**
+  - the fixed stage order and shares;
+  - the fixed 3 s cap per small case;
+  - the fixed direct share;
+  - the fixed discovery time.
+- **Added (declared):**
+
+| Item | Notes |
+|---|---|
+| The evidence scale 0–5, and the progress signals (0.1 for a new small case, 0.05 for a new partial answer) | the scale of value |
+| Slices of remaining/20 (at least 2 s), at most 12 per plan | setting |
+| The V94 constants (0.15 bonus, 3% chance, 3 tries) | from V94 |
+| Escalation down-weighting of 0.3 under the V20 estimate | setting |
+| Discovery share from 3 to 12 % | setting |
+| The monotonicity check on 300 samples for ordering by score | labelled in the evidence |
+
+# V112 · built-in additions (declared)
+
+| Item | Why it is needed | Notes |
+|---|---|---|
+| The information-level test (all bijections; 60 sampled functions; 30 order-preserving injections) | information levels | measurement |
+| Reading interaction from binders over the set (count, exists, forall, member, card) | counting by parts | which term forms are read |
+| Three-valued evaluation rules (intervals for counts; Kleene connectives) | counting by parts | standard |
+| Local type = the 3×3 neighbourhood pattern of a grid position | multiplicative conjecture | **added after K1's answer was known: a disclosed overfitting risk** |
+| Evidence standard: unique fit, informative sizes ≥ unknowns + 2, at most 4 types per prime | multiplicative conjecture | tightened twice after a false fit |
+| Plan horizon: 12 slices covering all the time left | scheduler | setting |
+
+# V113 · built-in additions (declared)
+
+| Item | Notes |
+|---|---|
+| Witness rules (`general.RULES`): seven report patterns with boost, escalate and eliminate factors | the patterns are written by hand; eliminations require a certificate |
+| Candidate maps of the ground set: the 8 board symmetries and the reflection of an integer range | read off the type |
+| Window sizes 2–4; exact small optima only up to 70,000 objects; heredity from 30 valid samples | settings |
+| Rival relations: shifts 1–4 and powers 0–2; up to 4 rivals and 4 resolving cases | settings |
+| Continuous optimisation: SLSQP, 12 starts, feasibility tolerance 1e-4, curvature step 1e-4 | the adapter |
+| Law adapter: exponents limited to denominator 6; candidate powers {1, 1/2, 2, −1, −2, 1/3} | the adapter |
+| Periods up to 2,000 for the quotient move (60 samples) | setting |
+| Residual-class cap of 2,000,000 | the certificate threshold |
+
+# V114 · built-in additions (declared)
+
+| Item | Notes |
+|---|---|
+| The obligation table (`witnesses.OBLIGATIONS`): 7 obligations, their required witness kinds and their constructions | declared core; the links between them are learned |
+| Witness emission points and thresholds (smooth counts: primes below 1000; near split: spectral gap below 0.05 or several components) | settings |
+| Keys for grouping positions: local type, parities with border, interaction degree, parities | **"parities with border" was written with K1 in view: a disclosed overfitting risk** |
+| Separator candidates: highest degree, top third of degrees, all-odd positions | the last is a parity class |
+| Symmetry detection on an instance of size 6 when the stated instance has more than 400 elements | setting |
+
+## V115 additions (operations on the problem's own term, `psolve/termops.py`)
+
+| Item | Notes |
+|---|---|
+| The reduction's shape: an `exists` over sets drawn from an unbounded integer range, with the body read as known members, universal blocks and residual conditions | declared core; the operations themselves (substitution, setting variables equal) are the term language's own |
+| Specialisation symbols: the known members plus at most two fresh elements | setting; three fresh elements is the original condition, which is handled by counterexample cuts |
+| Limits come only from the existing Bounder (interval reasoning; the divisibility bound, H2) | nothing new about divisibility, primes or any particular operation |
+| 64-bit vectorised filtering is used only when a float pass shows every intermediate value is below 2^52; otherwise values are checked one at a time | exactness guard |
+| CP-SAT: 400 rounds of cuts at most, 200 cuts per round | settings |
+
+**Disclosure:** V115 was designed after reading the official solution to M1 (held-out S4), which is now a
+development problem. The operations are general: the reduction knows nothing about divisibility. But the choice of
+what to build was made with M1 in view.
+
+## V116 additions (declared, development)
+- `reasoning.py`: three explicit primitive/derived rule definitions, portable literal fragment and replay rules (substitution, single universal elimination, composed elimination). These are supplied, not learned. An operation sequence is data; its generation is still supplied.
+- Exact polynomial reader and rational root-bound algorithm; power cap 64 is an engineering resource guard, and unsupported terms yield no proof. Replaces approximate root computation; no new problem-specific divisor identity. Direct nonzero-constant/linear divisor bound is the generic absolute-value inequality.
+- Integer magnitude envelope with 2^62 safety margin and range chunks of 65,536; exact scalar fallback. Small finite enumeration when OR-Tools missing, capped at 100,000 combinations; cap yields unknown, never impossibility.
+- Symbolic evidence retained at most 40 distinct selected instantiations per evaluation (reporting cap, not a search elimination). Existing two fresh elements, CP-SAT rounds and cuts remain.
+- Unsupported literal or explicitly unbounded nested quantifier inside the set reduction makes it abstain; this is a conservative restriction, not a general semantic type system.
+- No new hand-selected feature, winning substitution or problem-specific formula. The M1-shaped tests are exposed development controls, not evidence of autonomous discovery.
