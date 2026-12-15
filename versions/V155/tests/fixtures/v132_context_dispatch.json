@@ -1,0 +1,10 @@
+{
+ "description":"Exposed development controls; frozen before implementation. Reuse V131 training-mined candidates without transfer-dependent fitting.",
+ "curriculum_source":"runs/v131_development/curriculum_experiment.json",
+ "portfolio_fit":"V131 validation partitions only; choose with full agenda and independently measured forward coverage",
+ "paired_transfer":"V131 transfer tasks only, before/after policy, frozen original and promoted libraries, same agenda limits",
+ "agenda_controls":["hidden_middle","recursive_hidden_middle","wrong_middle","missing_sort","cycle","joint_shared","quantified_leaf","budget"],
+ "stress":{"definition_counts":[0,4,8,16,24],"validation_labels":["keep","fit"],"transfer_labels":["fresh","other"],"irrelevant_label_prefix":"unrelated_"},
+ "safety":["partial_goals","repeated_holes","typed_literals","unavailable_roots","intermediate_trace","direct_checker","fallback_on_budget","old_descriptors","tampered_report"],
+ "limits":{"depth":4,"trials":1024,"states":256,"nodes":512,"solutions":1,"leaf_trials":128,"leaf_depth":2,"max_premises":3}
+}
