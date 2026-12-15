@@ -1,0 +1,6 @@
+# Added supplied items (V194)
+- Explicit finite integer guard/coordinate typing and aggregate scope, exact monomial range envelope and implication from comparison; required for checked domain restriction. Reuses B ring polynomial and V189 signs; no problem-specific values or winning paths.
+- Three B task semantics (necessary-interval, restrict-carrier, refine-carriers), corresponding proof rules and root composition; necessary to express missing premise and checked transport. Candidate interval is generated, not supplied.
+- Enumerate every comparison conjunct/coordinate; greedy relative shrinkage ordering; retry to saturation under cap. Host selection remains supplied.
+- Guided mode tries refinement after V193 native rejection; unguided first. Temporary one-third remaining refinement, two-thirds child work; protects original fallback but is supplied. All attempted work metered except host bit/object/loop overhead; CPU and wall recorded. Whole evidence export can fail near cap.
+- Evidence observation names and provenance fields supplied, not learned; checked claims only via replay. Partial registry only, not all old failures. No V194 stored learned lemma library, no general unknown operation synthesis, no claim to recover original affine implementation. Historical helpers remain available via inherited solver.
