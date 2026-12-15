@@ -1,0 +1,27 @@
+{
+ "model": "qwen2.5:7b",
+ "model_digest_prefix": "845dbda0ea48",
+ "ollama_url": "http://localhost:11434",
+ "options": {
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "num_ctx": 8192,
+  "num_predict": 2048
+ },
+ "seed": 104,
+ "budget_seconds": 600,
+ "arm_A": {
+  "max_samples": 16
+ },
+ "arm_B": {
+  "examples": [
+   "O03",
+   "O11",
+   "C05"
+  ],
+  "encode_tries": 3,
+  "solver_share": 0.6,
+  "answer_samples": 3,
+  "solver_runs": 2
+ }
+}
