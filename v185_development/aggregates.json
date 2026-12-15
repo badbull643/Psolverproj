@@ -1,0 +1,190 @@
+{
+ "aggregates": {
+  "cut_fresh/integrated": {
+   "correct": 22,
+   "cpu": 13.100921,
+   "named": 0,
+   "paid": 97405,
+   "replay_errors": 0,
+   "total": 24,
+   "verified_correct": 22,
+   "wall": 13.908851128000606,
+   "wrong_claim": 0
+  },
+  "cut_fresh/v184": {
+   "correct": 22,
+   "cpu": 12.784960000000002,
+   "named": 0,
+   "paid": 79822,
+   "replay_errors": 0,
+   "total": 24,
+   "verified_correct": 22,
+   "wall": 13.761353759005942,
+   "wrong_claim": 0
+  },
+  "cut_regression/integrated": {
+   "correct": 24,
+   "cpu": 11.470997000000002,
+   "named": 0,
+   "paid": 22041,
+   "replay_errors": 0,
+   "total": 24,
+   "verified_correct": 24,
+   "wall": 12.418624312998872,
+   "wrong_claim": 0
+  },
+  "cut_regression/v184": {
+   "correct": 24,
+   "cpu": 11.193999000000002,
+   "named": 0,
+   "paid": 11933,
+   "replay_errors": 0,
+   "total": 24,
+   "verified_correct": 24,
+   "wall": 12.008803166001599,
+   "wrong_claim": 0
+  },
+  "new_design/construct-empty": {
+   "correct": 9,
+   "cpu": 7.241581,
+   "named": 0,
+   "paid": 110033,
+   "replay_errors": 0,
+   "total": 12,
+   "verified_correct": 9,
+   "wall": 7.856446224001047,
+   "wrong_claim": 0
+  },
+  "new_design/integrated": {
+   "correct": 9,
+   "cpu": 7.901613,
+   "named": 0,
+   "paid": 110033,
+   "replay_errors": 0,
+   "total": 12,
+   "verified_correct": 9,
+   "wall": 8.476370784997926,
+   "wrong_claim": 0
+  },
+  "new_evaluate/inherited": {
+   "correct": 15,
+   "cpu": 21.579224,
+   "named": 0,
+   "paid": 0,
+   "replay_errors": 0,
+   "total": 16,
+   "verified_correct": 12,
+   "wall": 22.55869815699225,
+   "wrong_claim": 0
+  },
+  "new_evaluate/integrated": {
+   "correct": 15,
+   "cpu": 17.007594,
+   "named": 0,
+   "paid": 731277,
+   "replay_errors": 0,
+   "total": 16,
+   "verified_correct": 13,
+   "wall": 18.35453246599718,
+   "wrong_claim": 0
+  },
+  "regression_exposed/inherited": {
+   "correct": 41,
+   "cpu": 92.62380999999999,
+   "named": 0,
+   "paid": 0,
+   "replay_errors": 0,
+   "total": 48,
+   "verified_correct": 39,
+   "wall": 85.58480793300077,
+   "wrong_claim": 0
+  },
+  "regression_exposed/integrated": {
+   "correct": 39,
+   "cpu": 102.93371799999998,
+   "named": 0,
+   "paid": 3961070,
+   "replay_errors": 0,
+   "total": 48,
+   "verified_correct": 38,
+   "wall": 102.79477197500273,
+   "wrong_claim": 0
+  },
+  "regression_fresh/inherited": {
+   "correct": 25,
+   "cpu": 62.901697000000006,
+   "named": 0,
+   "paid": 0,
+   "replay_errors": 0,
+   "total": 32,
+   "verified_correct": 25,
+   "wall": 62.61740181900677,
+   "wrong_claim": 0
+  },
+  "regression_fresh/integrated": {
+   "correct": 25,
+   "cpu": 81.55961800000001,
+   "named": 0,
+   "paid": 3183103,
+   "replay_errors": 0,
+   "total": 32,
+   "verified_correct": 25,
+   "wall": 79.77668078200259,
+   "wrong_claim": 0
+  }
+ },
+ "paired": {
+  "regression_exposed": {
+   "base": "inherited",
+   "candidate": "integrated",
+   "gains": [],
+   "losses": [
+    "D5",
+    "G3"
+   ]
+  },
+  "regression_fresh": {
+   "base": "inherited",
+   "candidate": "integrated",
+   "gains": [],
+   "losses": []
+  },
+  "cut_regression": {
+   "base": "v184",
+   "candidate": "integrated",
+   "gains": [],
+   "losses": []
+  },
+  "cut_fresh": {
+   "base": "v184",
+   "candidate": "integrated",
+   "gains": [],
+   "losses": []
+  },
+  "new_evaluate": {
+   "base": "inherited",
+   "candidate": "integrated",
+   "gains": [],
+   "losses": []
+  },
+  "new_design": {
+   "base": "construct-empty",
+   "candidate": "integrated",
+   "gains": [],
+   "losses": []
+  }
+ },
+ "training": {
+  "catalogue_digest": "3206254e97b8405fae9ecc958e4cfe3a5722e90b97ff134e2c0f8714b4241192",
+  "definitions": 50,
+  "known_paid": 570576,
+  "observations": 48,
+  "tasks": 24,
+  "worker_wall": 26.960400695994394
+ },
+ "route_counts": {
+  "residual": 39,
+  "inherited": 40,
+  "construct-empty": 55
+ }
+}

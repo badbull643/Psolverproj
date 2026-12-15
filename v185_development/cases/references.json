@@ -1,0 +1,1477 @@
+{
+ "new_evaluate": {
+  "01": {
+   "answer": 57,
+   "exact": true,
+   "method": "integer enumeration"
+  },
+  "02": {
+   "answer": 294,
+   "exact": true,
+   "method": "integer enumeration"
+  },
+  "03": {
+   "answer": 48,
+   "exact": true,
+   "method": "triple enumeration"
+  },
+  "04": {
+   "answer": 6020,
+   "exact": true,
+   "method": "nested integer enumeration"
+  },
+  "05": {
+   "answer": 816,
+   "exact": true,
+   "method": "independent suffix recurrence"
+  },
+  "06": {
+   "answer": 1050,
+   "exact": true,
+   "method": "explicit function enumeration"
+  },
+  "07": {
+   "answer": 32,
+   "exact": true,
+   "method": "permutation enumeration"
+  },
+  "08": {
+   "answer": 506,
+   "exact": true,
+   "method": "explicit subset enumeration"
+  },
+  "09": {
+   "answer": 53,
+   "exact": true,
+   "method": "combination enumeration"
+  },
+  "10": {
+   "answer": 8,
+   "exact": true,
+   "method": "independent bitmask subset enumeration"
+  },
+  "11": {
+   "answer": 510,
+   "exact": true,
+   "method": "cycle coloring enumeration"
+  },
+  "12": {
+   "answer": 8,
+   "exact": true,
+   "method": "independent cell subset enumeration"
+  },
+  "13": {
+   "answer": "761/280",
+   "exact": true,
+   "method": "exact rational sum"
+  },
+  "14": {
+   "answer": false,
+   "exact": true,
+   "method": "integer enumeration"
+  },
+  "15": {
+   "answer": false,
+   "exact": true,
+   "method": "rational counterexample x=0"
+  },
+  "16": {
+   "answer": 2,
+   "exact": true,
+   "method": "complete square (x\u00b2-3)\u00b2+2, equality at \u00b1sqrt(3) within interval"
+  }
+ },
+ "regression_exposed": {
+  "A1": {
+   "answer": 2,
+   "exact": true,
+   "method": "symbolic polynomial roots",
+   "seconds": 0.04640617600011865
+  },
+  "A2": {
+   "answer": 1570,
+   "exact": true,
+   "method": "independent integer enumeration",
+   "seconds": 1.5542000028290204e-05
+  },
+  "A3": {
+   "answer": 0,
+   "exact": true,
+   "method": "integer square check",
+   "seconds": 5.4543000032936106e-05
+  },
+  "A4": {
+   "answer": 1,
+   "exact": true,
+   "method": "independent integer enumeration",
+   "seconds": 0.004793461999952342
+  },
+  "A5": {
+   "answer": -12,
+   "exact": true,
+   "method": "derivative roots and endpoints",
+   "seconds": 0.013054519999968761
+  },
+  "A6": {
+   "answer": 5,
+   "exact": true,
+   "method": "exact symbolic distinct real root count",
+   "seconds": 0.0015804550000666495
+  },
+  "C1": {
+   "answer": 210,
+   "exact": true,
+   "method": "binomial coefficient",
+   "seconds": 2.78760001037881e-05
+  },
+  "C2": {
+   "answer": 31,
+   "exact": true,
+   "method": "independent combination enumeration",
+   "seconds": 4.9346999958288507e-05
+  },
+  "C3": {
+   "answer": 121393,
+   "exact": true,
+   "method": "binary suffix dynamic programming",
+   "seconds": 6.017000009705953e-05
+  },
+  "C4": {
+   "answer": 16,
+   "dual_bound": -16.0,
+   "exact": true,
+   "method": "independent SciPy HiGHS binary ILP (optimal; witness checked)",
+   "seconds": 0.02663229599988881,
+   "witness": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    25,
+    26,
+    27,
+    28
+   ]
+  },
+  "C5": {
+   "answer": 19521035238,
+   "exact": true,
+   "method": "Hamilton path subset DP",
+   "seconds": 0.5759781340000245
+  },
+  "C6": {
+   "answer": 28,
+   "exact": true,
+   "method": "pair partition below largest selected element; explicit attaining upper-half witness",
+   "seconds": 0.0007798149999871384,
+   "witness": [
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54
+   ]
+  },
+  "D1": {
+   "answer": 30,
+   "exact": true,
+   "method": "0/1 knapsack DP",
+   "seconds": 3.243999981350498e-05
+  },
+  "D2": {
+   "answer": 97,
+   "exact": true,
+   "method": "independent tuple enumeration",
+   "seconds": 0.0006879089999074495
+  },
+  "D3": {
+   "answer": 129,
+   "exact": true,
+   "method": "0/1 knapsack DP",
+   "seconds": 0.00010995799993906985
+  },
+  "D4": {
+   "answer": 6,
+   "exact": true,
+   "method": "residue clique partition; consecutive representatives attain bound",
+   "seconds": 4.159000127401669e-06
+  },
+  "D5": {
+   "answer": 50,
+   "dual_bound": -50.00000000000005,
+   "exact": true,
+   "method": "independent SciPy HiGHS binary ILP (optimal; witness checked)",
+   "seconds": 1.836713083999939,
+   "witness": [
+    0,
+    1,
+    4,
+    5,
+    8,
+    9,
+    13,
+    17,
+    18,
+    21,
+    22,
+    25,
+    26,
+    30,
+    34,
+    35,
+    38,
+    39,
+    42,
+    43,
+    47,
+    51,
+    52,
+    55,
+    56,
+    59,
+    60,
+    64,
+    68,
+    69,
+    72,
+    73,
+    77,
+    81,
+    82,
+    85,
+    86,
+    89,
+    90,
+    94,
+    98,
+    99,
+    102,
+    103,
+    107,
+    111,
+    112,
+    115,
+    116,
+    119
+   ]
+  },
+  "D6": {
+   "answer": 401,
+   "exact": true,
+   "method": "0/1 knapsack DP",
+   "seconds": 0.000526081000089107
+  },
+  "G1": {
+   "answer": 197,
+   "exact": true,
+   "method": "independent integer lattice enumeration",
+   "seconds": 3.0769999966651085e-05
+  },
+  "G2": {
+   "answer": 160,
+   "exact": true,
+   "method": "independent ordered lattice pair enumeration",
+   "seconds": 0.0004985660000329517
+  },
+  "G3": {
+   "answer": 29097,
+   "exact": true,
+   "method": "count integer y range for each x",
+   "seconds": 0.00018037499989986827
+  },
+  "G4": {
+   "answer": 8,
+   "dual_bound": -8.0,
+   "exact": true,
+   "method": "independent SciPy HiGHS binary ILP (optimal; witness checked)",
+   "seconds": 0.029388331000063772,
+   "witness": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     4
+    ]
+   ]
+  },
+  "G5": {
+   "answer": "5*sqrt(2)",
+   "exact": true,
+   "method": "Cauchy-Schwarz bound; equal coordinates attain it within box",
+   "seconds": 0.002482503999999608
+  },
+  "G6": {
+   "answer": 32,
+   "exact": true,
+   "method": "checkerboard feasible; partition grid into adjacent pairs gives matching upper bound",
+   "seconds": 0.0009698939998088463,
+   "witness": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     7
+    ]
+   ]
+  },
+  "H1": {
+   "answer": 4,
+   "dual_bound": -4.0,
+   "exact": true,
+   "method": "independent SciPy HiGHS binary ILP (optimal; witness checked)",
+   "seconds": 0.006747881000137568,
+   "witness": [
+    1,
+    3,
+    5,
+    8
+   ]
+  },
+  "H2": {
+   "answer": 126,
+   "exact": true,
+   "method": "cycle chromatic polynomial",
+   "seconds": 2.6609000087773893e-05
+  },
+  "H3": {
+   "answer": 18,
+   "dual_bound": -18.0,
+   "exact": true,
+   "method": "independent SciPy HiGHS binary ILP (optimal; witness checked)",
+   "seconds": 0.03925247999995918,
+   "witness": [
+    0,
+    2,
+    5,
+    7,
+    10,
+    12,
+    15,
+    17,
+    20,
+    22,
+    25,
+    28,
+    30,
+    33,
+    36,
+    38,
+    41,
+    43
+   ]
+  },
+  "H4": {
+   "answer": 196608,
+   "exact": true,
+   "method": "path colourings formula",
+   "seconds": 0.00023598600000696024
+  },
+  "H5": {
+   "answer": 45,
+   "exact": true,
+   "method": "pair matching from consecutive edges; even vertices attain upper",
+   "seconds": 0.0003178929998739477,
+   "witness": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64,
+    66,
+    68,
+    70,
+    72,
+    74,
+    76,
+    78,
+    80,
+    82,
+    84,
+    86,
+    88
+   ]
+  },
+  "H6": {
+   "answer": 9,
+   "exact": true,
+   "method": "residue classes are cliques; one from each class is feasible",
+   "seconds": 0.00019588999998632062,
+   "witness": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "L1": {
+   "answer": 64,
+   "exact": true,
+   "method": "one fixed variable and one equality eliminate two free bits",
+   "seconds": 4.689999968832126e-06
+  },
+  "L2": {
+   "answer": true,
+   "exact": true,
+   "method": "independent Boolean enumeration",
+   "seconds": 4.987099987374677e-05
+  },
+  "L3": {
+   "answer": 3,
+   "exact": true,
+   "method": "independent Boolean enumeration",
+   "seconds": 0.18286181099983878
+  },
+  "L4": {
+   "answer": 1198,
+   "exact": true,
+   "method": "digit DP by last digit and sum",
+   "seconds": 0.0002770700000382931
+  },
+  "L5": {
+   "answer": 9259217,
+   "exact": true,
+   "method": "binary suffix DP",
+   "seconds": 0.00046899200015104725
+  },
+  "L6": {
+   "answer": true,
+   "exact": true,
+   "method": "Cauchy-Schwarz bounds x+y",
+   "seconds": 5.9750000218627974e-06
+  },
+  "N1": {
+   "answer": 26,
+   "exact": true,
+   "method": "residue class count",
+   "seconds": 1.8697000086831395e-05
+  },
+  "N2": {
+   "answer": 26,
+   "exact": true,
+   "method": "independent ascending enumeration",
+   "seconds": 1.0020999980042689e-05
+  },
+  "N3": {
+   "answer": 1122,
+   "exact": true,
+   "method": "residue-class product counts",
+   "seconds": 6.481500008703733e-05
+  },
+  "N4": {
+   "answer": 64,
+   "exact": true,
+   "method": "prime factorization divisor formula",
+   "seconds": 3.3389999998689746e-05
+  },
+  "N5": {
+   "answer": 2597402,
+   "exact": true,
+   "method": "periodic residue count",
+   "seconds": 4.9239999952988e-05
+  },
+  "N6": {
+   "answer": 8070109,
+   "exact": true,
+   "method": "joint residue class counts",
+   "seconds": 0.0016305679998822598
+  },
+  "S1": {
+   "answer": 70,
+   "exact": true,
+   "method": "choose jobs on machine 1",
+   "seconds": 9.214000101565034e-06
+  },
+  "S2": {
+   "answer": 3,
+   "exact": true,
+   "method": "capacity counting lower bound and partition into batches",
+   "seconds": 6.878000021970365e-06
+  },
+  "S3": {
+   "answer": 11,
+   "exact": true,
+   "method": "0/1 knapsack DP",
+   "seconds": 7.834400003048358e-05
+  },
+  "S4": {
+   "answer": 10,
+   "exact": true,
+   "method": "partition into consecutive groups, equally spaced feasible witness",
+   "seconds": 4.914000101052807e-06
+  },
+  "S5": {
+   "answer": 48,
+   "dual_bound": -48.00000000000001,
+   "exact": true,
+   "method": "independent SciPy HiGHS binary ILP (optimal; witness checked)",
+   "seconds": 0.223946074999958,
+   "witness": [
+    0,
+    1,
+    4,
+    5,
+    8,
+    9,
+    12,
+    15,
+    16,
+    19,
+    20,
+    23,
+    24,
+    27,
+    30,
+    31,
+    34,
+    35,
+    38,
+    39,
+    42,
+    45,
+    46,
+    49,
+    50,
+    53,
+    54,
+    57,
+    60,
+    61,
+    64,
+    65,
+    68,
+    69,
+    72,
+    75,
+    76,
+    79,
+    80,
+    83,
+    84,
+    87,
+    90,
+    91,
+    94,
+    95,
+    98,
+    99
+   ]
+  },
+  "S6": {
+   "answer": 148994166750,
+   "exact": true,
+   "method": "multinomial occupancy enumeration",
+   "seconds": 2.559199992901995e-05
+  }
+ },
+ "regression_fresh": {
+  "A1": {
+   "answer": 2,
+   "exact": true,
+   "method": "symbolic polynomial roots",
+   "seconds": 0.04098395599999094
+  },
+  "A2": {
+   "answer": 32,
+   "exact": true,
+   "method": "independent ordered integer pair enumeration",
+   "seconds": 0.0020138679999490705
+  },
+  "A3": {
+   "answer": -40,
+   "exact": true,
+   "method": "derivative roots and endpoints",
+   "seconds": 0.017786226999987775
+  },
+  "A4": {
+   "answer": 5,
+   "exact": true,
+   "method": "square-free polynomial exact real root count",
+   "seconds": 0.0013549870000133524
+  },
+  "C1": {
+   "answer": 21,
+   "exact": true,
+   "method": "independent combination enumeration",
+   "seconds": 4.156099998908758e-05
+  },
+  "C2": {
+   "answer": 21,
+   "dual_bound": -21.0,
+   "exact": true,
+   "method": "independent SciPy HiGHS binary ILP (optimal; witness checked)",
+   "seconds": 0.02468850399998246,
+   "witness": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36
+   ]
+  },
+  "C3": {
+   "answer": 31,
+   "exact": true,
+   "method": "pair partition below largest selected element; explicit attaining upper-half witness",
+   "seconds": 0.0009077740000975609,
+   "witness": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60
+   ]
+  },
+  "C4": {
+   "answer": 99133496,
+   "exact": true,
+   "method": "Hamilton path subset DP",
+   "seconds": 0.20651783000005253
+  },
+  "D1": {
+   "answer": 177,
+   "exact": true,
+   "method": "independent tuple enumeration",
+   "seconds": 0.0012325220000093395
+  },
+  "D2": {
+   "answer": 8,
+   "dual_bound": -8.0,
+   "exact": true,
+   "method": "independent SciPy HiGHS binary ILP (optimal; witness checked)",
+   "seconds": 0.005433992000007493,
+   "witness": [
+    1,
+    7,
+    10,
+    16,
+    30,
+    36,
+    45,
+    51
+   ]
+  },
+  "D3": {
+   "answer": 43,
+   "dual_bound": -43.0,
+   "exact": true,
+   "method": "independent SciPy HiGHS binary ILP (optimal; witness checked)",
+   "seconds": 0.008975482999971973,
+   "witness": [
+    0,
+    1,
+    3,
+    4,
+    6,
+    9,
+    12,
+    15,
+    18,
+    27,
+    30,
+    33,
+    36,
+    39,
+    42,
+    45,
+    48,
+    51,
+    54,
+    57,
+    60,
+    63,
+    66,
+    69,
+    72,
+    75,
+    78,
+    81,
+    84,
+    87,
+    90,
+    93,
+    96,
+    99,
+    108,
+    111,
+    114,
+    117,
+    120,
+    122,
+    123,
+    125,
+    126
+   ]
+  },
+  "D4": {
+   "answer": 540,
+   "exact": true,
+   "method": "0/1 knapsack DP",
+   "seconds": 0.0006495720000430083
+  },
+  "G1": {
+   "answer": 149,
+   "exact": true,
+   "method": "independent lattice enumeration",
+   "seconds": 6.153399999675457e-05
+  },
+  "G2": {
+   "answer": 10,
+   "dual_bound": -10.0,
+   "exact": true,
+   "method": "independent SciPy HiGHS binary ILP (optimal; witness checked)",
+   "seconds": 0.09643067100000735,
+   "witness": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     4
+    ]
+   ]
+  },
+  "G3": {
+   "answer": 50,
+   "exact": true,
+   "method": "checkerboard feasible; partition grid into adjacent pairs gives matching upper bound",
+   "seconds": 0.0017943579999837311,
+   "witness": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     5,
+     9
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     9,
+     7
+    ],
+    [
+     9,
+     9
+    ]
+   ]
+  },
+  "G4": {
+   "answer": "7*sqrt(13)",
+   "exact": true,
+   "method": "exact weighted Cauchy-Schwarz bound and attaining feasible point",
+   "seconds": 0.0026399079999919195
+  },
+  "H1": {
+   "answer": 258,
+   "exact": true,
+   "method": "cycle chromatic polynomial",
+   "seconds": 9.78900004611205e-06
+  },
+  "H2": {
+   "answer": 18,
+   "dual_bound": -18.000000000000004,
+   "exact": true,
+   "method": "independent SciPy HiGHS binary ILP (optimal; witness checked)",
+   "seconds": 0.2136722740000323,
+   "witness": [
+    0,
+    2,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    28,
+    30,
+    34,
+    37,
+    40,
+    43,
+    46,
+    49,
+    52
+   ]
+  },
+  "H3": {
+   "answer": 55,
+   "exact": true,
+   "method": "pair matching from consecutive edges; even vertices attain upper",
+   "seconds": 0.00016150999999808846,
+   "witness": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64,
+    66,
+    68,
+    70,
+    72,
+    74,
+    76,
+    78,
+    80,
+    82,
+    84,
+    86,
+    88,
+    90,
+    92,
+    94,
+    96,
+    98,
+    100,
+    102,
+    104,
+    106,
+    108
+   ]
+  },
+  "H4": {
+   "answer": 11,
+   "exact": true,
+   "method": "residue classes are cliques; one from each class is feasible",
+   "seconds": 2.2720999936609587e-05,
+   "witness": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "L1": {
+   "answer": true,
+   "exact": true,
+   "method": "independent Boolean enumeration",
+   "seconds": 3.891400001521106e-05
+  },
+  "L2": {
+   "answer": 666,
+   "exact": true,
+   "method": "digit DP by last digit and sum",
+   "seconds": 0.00025343400000110705
+  },
+  "L3": {
+   "answer": 36218929,
+   "exact": true,
+   "method": "binary suffix DP",
+   "seconds": 0.0002699839999422693
+  },
+  "L4": {
+   "answer": false,
+   "exact": true,
+   "method": "Cauchy-Schwarz and equal-coordinate attaining point in box; if bound exceeds threshold use that counterexample",
+   "seconds": 0.0002481809999608231
+  },
+  "N1": {
+   "answer": 42,
+   "exact": true,
+   "method": "independent interval enumeration",
+   "seconds": 1.9382999994377315e-05
+  },
+  "N2": {
+   "answer": 1052,
+   "exact": true,
+   "method": "residue-class product counts",
+   "seconds": 8.817799994176312e-05
+  },
+  "N3": {
+   "answer": 7417582,
+   "exact": true,
+   "method": "exact periodic residue-class counts",
+   "seconds": 3.0133999985082482e-05
+  },
+  "N4": {
+   "answer": 6466057,
+   "exact": true,
+   "method": "joint residue class counts",
+   "seconds": 0.0008762049999404553
+  },
+  "S1": {
+   "answer": 3,
+   "exact": true,
+   "method": "capacity counting lower bound and partition into batches",
+   "seconds": 9.664000003795081e-06
+  },
+  "S2": {
+   "answer": 10,
+   "exact": true,
+   "method": "partition into consecutive groups, equally spaced feasible witness",
+   "seconds": 0.00013108600001032755
+  },
+  "S3": {
+   "answer": 52,
+   "dual_bound": -52.0,
+   "exact": true,
+   "method": "independent SciPy HiGHS binary ILP (optimal; witness checked)",
+   "seconds": 0.2511375029999954,
+   "witness": [
+    0,
+    1,
+    4,
+    5,
+    9,
+    10,
+    13,
+    14,
+    17,
+    18,
+    22,
+    23,
+    26,
+    27,
+    30,
+    31,
+    35,
+    36,
+    39,
+    40,
+    43,
+    44,
+    48,
+    49,
+    52,
+    53,
+    56,
+    57,
+    61,
+    62,
+    65,
+    66,
+    69,
+    70,
+    74,
+    75,
+    78,
+    79,
+    82,
+    83,
+    87,
+    88,
+    91,
+    92,
+    95,
+    96,
+    100,
+    101,
+    104,
+    105,
+    108,
+    109
+   ]
+  },
+  "S4": {
+   "answer": 1950596573640,
+   "exact": true,
+   "method": "multinomial occupancy enumeration",
+   "seconds": 6.156899996767606e-05
+  }
+ }
+}
