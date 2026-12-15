@@ -1,0 +1,416 @@
+# V116: conditional symbolic operations as objects
+
+## Rule and scope
+Given a universally quantified statement `forall x in D: P`, a term `t` with an admissible value in D, and a capture-avoiding substitution, the universal statement and `member(t,D)` entail `P[x:=t]`. In a nested quantifier, each later membership premise uses its domain after the preceding substitutions. This is ordinary universal elimination, not a novelty claim. A repeated elimination composes these implications; only the original statement and the membership premises remain undischarged. Proof data must never be confused with unconditional truth.
+
+A `Procedure` stores a sequence of operation objects and arguments. Replay executes the declared rule for each step. A substitution result alone is a term, not a proved assertion. The codec is restricted to exact supported values; unsupported or opaque terms cannot be falsely reconstructed. `same` is structural comparison, not semantic equivalence. The replay checker trusts the small rule implementation (including substitution), and is not an independent proof assistant.
+
+## V115 set reduction
+When S is nonempty and a member t is proved by the source conjunct `member(t,S)`, universal instantiation using t or fresh elements assumed members of S yields necessary conditions. Cardinality and pair restrictions may safely eliminate candidates satisfying none of these conditions. All final positive candidates must satisfy the original body. The conditional derivation does not itself prove finite cardinality, the correctness of a solver's infeasibility result or the outer minimum. An empty set is dealt with by directly evaluating its original condition.
+
+## Exact bound
+For nonzero dividend X and nonzero divisor M, `X % M == 0` entails `|M| <= |X|`. For nonzero polynomials X and G=M²−X² with G of positive degree and positive leading coefficient, x strictly above both absolute-root bounds cannot have X(x)=0 and must have G(x)>0. Therefore no such integer x can satisfy the divisibility constraint. If X is identically zero this inference is invalid; abstain. If X is a constant nonzero value and M is affine nonconstant, solve `−|X| <= M <= |X|` for the maximal x directly. All coefficients are exact rationals. Fujiwara bound computed conservatively with integer ceilings of rational roots. A finite upper bound on a predicate does not make the predicate universally true on an infinite domain.
+
+## Next theoretical issue
+Apply necessary information to the operation space itself: given an obligation `Q`, a candidate representation/operation family and a counterexample, seek a constructive requirement met by all successful candidates. Keep the declared scope and cost. In a bounded family a complete obstruction may rule it out, whereas a timeout or lack of one fit only justifies escalation. V76's interval witnesses and V70's distinguishing examples are the starting point; this is not a new claimed universal construction theorem.
+
+# V117: obligation-driven search on the symbolic representation
+
+Let B(S,theta) be the original feasibility condition and S a subset of an integer domain with a finite lower endpoint. To make enumeration possible we pose the obligation
+
+    find L in Z such that B(S,theta), e in S |- e <= L
+
+where e is fresh in B, the domain, and all bound/parameter names. The condition is universally quantified over admissible S and the arbitrary e. Theta denotes the exact numeric environment; the current arithmetic bound is conditional on those values. A proof can be sound when no S exists; it does not prove existence. When S is empty the condition is vacuous and the original evaluator decides directly. When S has positive cardinality, an e-independent conclusion derived under e in S is necessary for the set.
+
+The proof state is a graph of facts. Initially its only facts are B and e in S. The implemented rules eliminate conjunctions, remove display-only names, or specialize a universal using a separately established matching membership premise. Source and every membership premise must link to earlier facts. Each derived term is deduplicated structurally. No operation creates an arbitrary assumption; in particular arbitrary substitution is not an inference. A certificate extracts a dependency DAG for a unary comparison. Its exact arithmetic witness records the selected conjunction path and coefficients.
+
+For the divisibility case X nonzero, modulo by M nonzero with zero remainder implies |M| <= |X|. If G=M^2-X^2 has positive degree and positive leading coefficient, choose L >= both absolute root bounds; above L, G is positive and X is nonzero, contradicting divisibility. The checker verifies each Fujiwara coefficient inequality directly using rationals, rather than re-running the limit generator. The affine rules solve the inequality exactly. An identically zero X yields no certificate. These declared arithmetic rules are not learned.
+
+Selection is represented as an ordinary minimum over finite rows (L, length, index), whose members are the certificates found by forward search. This is not global minimum proof synthesis, because the forward search supplies the rows and deduplicates by first reached fact. Length is a tie-breaker within those rows only.
+
+A necessity experiment removes one rule or prohibits one derived fact and runs the same obligation with a specified bound target. In a saturated closure of the restricted admitted grammar, failure to recover a certificate meeting that target establishes a dependency relative to that grammar. An alternative certificate is a constructive refutation of such necessity. Truncation, budget exhaustion or unsupported syntax cannot establish general mathematical necessity. For a concrete proposed bound, the ordinary finite evaluator searches for an original-condition witness set with a larger member. Such a set refutes that bound; failure to find one on a finite region does not establish it.
+
+The open question is to represent action generation, proof obligations on the actions and search strategy in the engine's own language, permitting prior necessary-information and cost mechanisms to operate on the proof space. V117 supports the first experiments; it does not solve that general question.
+
+# V118: program construction as an existential problem
+
+Let I be a context (V117's feasibility body and arbitrary-member assumption), G a declared action grammar, and Q a return obligation. A state contains the facts established from I by a legal prefix. Each action schema defines a finite ordinary set-of query for legal operand indices. The proof kernel executes the corresponding rule and checks every linked premise. The new bounded dependent path domain enumerates prefixes of length at most d lazily. The self-posed term is
+
+    exists p in legal_programs(I,G,d): Q(p).
+
+It uses the same witness evaluator as an ordinary existential problem. No forward closure is used to generate the list of complete proof candidates. The search returns a witness path; independently replay it and extract the relevant dependency graph. Proof return requires a verified linked derivation and, for bound goals, an independently checked arithmetic witness.
+
+The path enumerator is a supplied generic breadth-first traversal. Under these specific rules, exact structural equality of fact sets induces a quotient: all future valid actions and the existence of a fact or bound satisfying Q depend only on the established fact set. Action indices are local references, not semantic distinctions. A repeated derived fact is unnecessary. Therefore the first checked successful state has minimum number of action applications among reachable prefixes in this grammar and uniform cost, provided the search was not truncated earlier. This says nothing about global minimum proofs, wall-time cost, or grammars allowing history-dependent actions. Different valid bounds may require different lengths; a stronger target constrains the construction itself.
+
+Each witness program contains concrete operation premises. Extract any membership premise established by earlier steps and formulate a new fact goal for that premise, under the same I. The same construction query can recover its subproof. This is limited application of the construction mechanism to its own required information. Not a derivation of a full new logical grammar.
+
+A proposed upper bound L is refuted by a concrete valid S and e in S with e>L. If an upper-bound certificate proves all admissible members <=L and a countermodel to L-1 attains L at the same parameter values, then L is the least possible integer upper bound for that exact context. This combines constructive proof and a witness, not observation of the absence of larger values. If a stricter return goal fails or a finite probe finds nothing, preserve the proved bound but leave tightness unresolved.
+
+A program template is an ordered sequence of rule names and operand positions, rather than a numeric conclusion. Renaming or changing parameters may preserve its shape, but transport is successful only when replay in the new context establishes every premise and meets the new return condition. Samples of successful transfers do not prove general invariance. The grammar and arithmetic primitives remain declared; the next question is how to construct justified additional schemas and lemmas from these objects, with explicit scope and cost.
+
+# V119: proof-derived operations
+
+Given a verified finite primitive proof DAG, select a connected one-sink fragment. Its boundary contains exactly the prior facts used as premises by selected steps but not produced within the fragment. Assign boundary facts operand registers, remap selected steps topologically, and retain the last conclusion as the return. The resulting object is a partial operation from a tuple of proved statements to another proved statement. Its validity for an invocation is constructive: every internal rule has the required earlier premises, and the primitive trace is replayed under the actual context. No new inference rule is trusted simply because it appeared in training.
+
+Static type conditions are induced by how boundary registers occur as source/membership premises. Direct input-domain equalities are induced by universal elimination. If a later universal's domain depends on earlier instantiation, only the exact residual program-legality check establishes applicability. Thus a tag-based summary may be insufficient, and the engine can experimentally expose indistinguishable inputs under that summary with different legality. A generated ordinary set-of query enumerates operand tuples satisfying the inferred shape constraints and exact legality. The final certificate still expands to the primitive kernel, independent of this query.
+
+The learned operation emits one visible conclusion to the proof-state search; intermediate statements are local to that operation. Its internal proof is retained in the expanded certificate. Consequently a shortest action path in the augmented grammar measures number of actions in a new description language, not primitive proof size or wall time. With k primitive instructions and r distinct observed proof contexts, count one occurrence per context; an illustrative unit-call description cost is rk without a definition versus k+r with one definition and r calls. Positive saving rk-(k+r) is a promotion criterion under this model only. Overlapping candidates need not yield additive savings; evaluate real matching and replay costs separately.
+
+A conditional fact goal can now use explicitly supplied arbitrary portable statement premises rather than requiring an upper-bound context. These premises are still assumptions, not proved truths; the fact proof is a linked conditional derivation. The bound proof context remains restricted to integer subsets, and the exact arithmetic witness remains required for bounds.
+
+A learned action's contract and code may be serialized and placed in subsequent grammars. Applicability is not tied to the original fact indices, variable names, or numeric parameter values; its operands must be established in the new state and its entire effect checked. Learning from expanded certificates permits further mining without introducing circular or recursive unproved definitions. V119's grammar extension is therefore conservative: every successful new action has a finite primitive proof. General lemma schemas and their proof of scope, richer transformation rules, actual cost-sensitive promotion and learned search policy remain research tasks.
+
+# V120: proof-generating mathematical abstractions
+
+A procedure is a map from established fact registers to a return register. A lemma differs: it is a quantified statement `P_1(h),...,P_n(h) => Q(h)` in a mathematical vocabulary, where each hole h is universally quantified over a declared sort (here exact rational values). Joint anti-unification replaces varying numeric subterms of whole verified sequents by holes while preserving common syntax and repeated occurrences. Checking examples supplies no universal proof; a candidate must have an independently checkable certificate. Premise order is aligned in a bounded search rather than assumed invariant under arbitrary renaming and reordering.
+
+For each ordered comparison P, write r(P)=rhs-lhs as a rational polynomial; P entails r(P)>=0, or r(P)>0 for strict comparison. The algebraic certificate is an identity
+
+    r(Q) = s + sum_i m_i*r(P_i),
+
+where s is a nonnegative rational constant and each multiplier m_i is a nonnegative constant polynomial or a positive rational multiple of an explicitly assumed polynomial residual. For a strict conclusion, either s>0 or a term has both strict factors. The verifier normalizes every expression to sparse exact rational coefficients and verifies the identity and sign facts. This is a sufficient, not complete, entailment calculus. No finite grid result can substitute for it.
+
+A failed candidate may have a target residual divisible by a premise residual. If r(Q)=k*r(P) but k is not declared nonnegative, the exact quotient exposes a missing hypothesis. For a weak comparison, k>=0 suffices; for a strict comparison relying on strict P, k>0 suffices. The bounded ordinary existential evaluator can find actual counterexamples to the unguarded candidate; repair is only accepted after exact certificate verification and support by both source examples. More generally, removing any premise and finding a counterexample under the remaining premises refutes redundancy for that theorem. Failure of the chosen calculus or finite probe leaves necessity/validity unresolved.
+
+The instance checker matches all established premise expressions simultaneously, binds repeated holes to identical numeric subterms, requires explicit rational sort information for each free atom, substitutes into the conclusion and proof multipliers, and verifies the instantiated identity. In particular, x in the integer subset of a bound obligation entails numeric type for x; an arbitrary untyped term or unrelated parameter receives no such assumption. The instance is saved as an ordinary proof-program step with all premise references and exact arithmetic evidence. It can be checked without the catalog and without running lemma discovery. In a mixed proof V119 macros expand into logical kernel steps, while V120 algebra steps are checked by the new declared ring rule.
+
+Because a proof found with learned actions is again a checked program, it provides another explicit observation. For example a<=b, b<=c, 0<=k entails k*a<=k*c in two learned actions, then the next abstraction proves the same theorem directly using the identity k(c-a)=k(b-a)+k(c-b). This is a feedback loop over verified mathematical knowledge, not unvalidated recursive axiom invention. The catalog is finite and explicit; fact-set search still uses the ordinary existential dependent-path evaluator. Depth, state count and per-step proof checks are separate from a true cost-optimal learning objective.
+
+# V121: certified equivalent representations and cost on the proof space
+
+For exact rational-polynomial equalities define r(E)=rhs-lhs. A certificate for equation Q under equality premises P_i is the identity r(Q)=sum m_i*r(P_i) with polynomial multipliers m_i. No sign restriction is necessary because each r(P_i)=0. The case of zero premises checks r(Q)=0 identically. This is a sufficient fragment of ideal-membership proofs, not a complete polynomial ideal solver. The exact polynomial normalizer and typed metavariable abstraction are shared with V120 inequality schemes. The generation algorithms are supplied and untrusted by replay.
+
+If an established comparison F contains expression s at a selected numeric subtree path and a proved equality s=t, replacing precisely that occurrence preserves the comparison. A rewrite must check syntax at the path, the equality identity or linked equality fact, and exact-rational typing of every numeric atom used. It records typed dependencies, not arbitrary free-variable substitution. Only binder-free numeric comparison contexts are admitted here. Membership in an integer domain entails the member's numeric sort by declared typed-domain semantics; the interpreter enforces exact integer-valued membership. This permits the information needed to apply an earlier learned inequality to be constructed by the same proof engine and linked in the proof.
+
+An equality scheme can be used in either direction if its destination and certificate holes are bound by the source and its explicit hypotheses. For a syntax tree cost c(t)=number of nodes, an orientation has a uniform sufficient decreasing-cost certificate when its destination has strictly fewer nodes in the hole-as-single-node tree and does not increase the occurrence multiplicity of any hole. Replacing a hole by any valid expression contributes the difference c(expression)-1 at each occurrence, so the strict inequality persists under substitutions. Neutral and expanding valid equivalences remain possible in an exploratory grammar, with bounded paths. Immediate monotone reduction is not complete for finding cheaper forms.
+
+To optimize representation of t, the grammar requests a proof of t=t. Every reachable proved equality t=u is a candidate representation of t. Define the score of a state as the least node count of a typed right-hand representation in that state, or an out-of-range sentinel if none; the score depends only on the reached fact set. The ordinary term minimum over the bounded dependent path domain gives the least such score when traversal completes. The ordinary existential evaluator then finds a state attaining the score, and the proof is replayed into a checked equality of original and chosen form. A truncated search yields no certified optimum. This distinguishes output cost, number of search actions and actual runtime; the chosen score is not a bound on total reasoning cost.
+
+A new learned equation may compress an optimizer-produced proof sequence, as the identity a*b+a*0=a*b arises from factoring plus removal of additive zero. The new equation is independently checked using exact coefficient identity, and its next invocation is an ordinary proof-producing action. The same construction also improves applicability of prior rules: a syntactic mismatch x*x+0 versus x*x would obstruct a learned transitivity step; a verified representation change removes the obstacle without altering the original premise's truth. This is a first bridge toward equivalence classes of facts/expressions with shared proof explanations. Current search still uses exact structural fact sets; no semantic quotient across equivalent terms is claimed yet.
+
+# V122: proof-carrying equivalent expression classes
+
+For a typed exact-rational expression language, define a finite equivalence graph of expression witnesses, each operator e-node keyed by operator and the current classes of its children. Proven equality facts union classes. If two operator e-nodes have equal signatures after a child union, their witness expressions are congruent: reconstruct the equality by reflexivity and linked replacements of each corresponding child using earlier equality explanations. A fixed partition is maintained by rebuilding. Union-find is an implementation of the partition, not proof evidence; each union has an independently replayed equality fact. An explanation forest records those union witnesses. Paths compose by symmetry/transitivity with exact V121 polynomial certificates. All concrete proof steps reference only prior facts, even if the e-class graph has cyclic edges.
+
+A learned pattern matches a class when an e-node in it matches its operator and each child class matches the corresponding subpattern. Repeated holes bind the same class ID, not necessarily the same concrete syntax. To invoke a V121 rule, choose concrete terms from the bound classes, reconstruct the pattern instance and establish its congruence to the matched class. Equality guards are similarly matched to proven same-class endpoints and their explanations included in the instance proof. The exact certificate establishes the resulting equality before the union. This differs from freely treating semantically similar sampled values as equal.
+
+Given a finite graph, a candidate representation can be described by a chosen e-node and recursively selected child representations. Define its node cost as 1 plus the sum of child costs, work as a supplied local operator weight plus child work, and dependency information as union of the child's sets of free numeric symbols (an atom contributes its own singleton). These are monotone under corresponding componentwise improvements. A candidate dominates another if it uses a subset of the symbols and no larger size or work. Bounded relaxation retains nondominated recorded choices; concrete proof admissibility/size checks and finite frontiers constrain completeness. Cyclic class structure need not yield a cyclic term: extraction composes finite choices with positive node cost. The ordinary minimum term over recorded frontier rows selects an objective, and an ordinary existential query produces a minimizing row. With available symbol set A, keep rows whose dependency set is a subset of A. Such a dependency report concerns evaluation of a certified representation under the context; it does not prove semantic necessity of the remaining symbols.
+
+To prove the selected representation, first explain equality from the requested witness to the selected e-node's witness, then recursively explain each chosen child and replace it at the corresponding position. Shared proof subproblems can be reused in the proof DAG; compressing an outer search action is not identical to minimizing kernel steps. The graph state, rule matcher, extraction and optimization need not be trusted for mathematical correctness: exported partitions can be verified against all union equality links, and selected proof programs independently replay using the previous kernel. Budget-limited graph candidates still may have checked proof, but the recorded minimum is not a global optimum.
+
+In the ordinary fact solver, an explicit shared-normalization action constructs a local explanation under the exact reached facts, then expands that proof into the main linked derivation. Only established numeric comparisons can be changed and declared type evidence is retained. The outer program search still uses structural facts and previous actions, without claiming a global equivalence-aware semantic quotient. It can use a newly exposed representation to satisfy earlier lemma applicability, and the certified output is itself an observation for existing lemma learning. This realizes a local feedback loop while leaving the larger shared-symbolic-information representation as the next research goal.
+
+# V123: proof-carrying classes of symbolic information
+
+For one reached state with established facts F and exact numeric type evidence,
+build one expression e-graph seeded by the admitted comparison operands (and any
+explicitly requested comparison operands). For a comparison R(s,t), define
+its information-class key as (R, [s], [t]), where the brackets are *proven*
+expression classes. Every relation tag and ordered operand is retained. Only
+members of F belong to the fact buckets. A request seeds terms, not the truth of
+a proposition; non-numeric/bound propositions remain structural. A class
+partition is a sound sufficient equivalence relation, not a decision procedure
+for semantic equivalence.
+
+If a lemma pattern R(p,q) matches a bucket via canonical e-nodes, its holes bind
+classes. Repeated holes must be bound consistently across all premises. Choose
+concrete terms from the bound classes, reconstruct the exact required premise
+and verify its class membership. For each differing operand, obtain a checked
+equality explanation and perform a checked congruence replacement in the
+established source comparison. The ordinary exact arithmetic certificate
+is then instantiated on the lifted premises. A conclusion requested in an
+equivalent syntax may be transported in the same action, again using checked
+equalities. Exact structural matches within each matched bucket are considered
+as alternatives so canonical representatives do not force needless transport.
+
+The cost of a local candidate is the number of kernel steps in its replayed
+dependency slice. A finite ordinary action domain exposes all recorded
+alternatives, including exact conclusions, action kinds, lemma identities,
+source indices and costs. An ordinary minimum and corresponding existential
+witness select the cheapest recorded construction of a target. This is local
+cost over admitted concrete candidates, not global minimum proof cost; alias
+selection, class explanation paths, and bounded rewrite directions limit the
+space. Outer breadth-first synthesis still uses exact structural fact keys.
+A proof action can bundle several kernel steps.
+
+Conclusion patterns can be matched against requested classes in reverse.
+A route exposes its instantiated premises, each classified as established
+(with a proof), missing from the current comparison partition, or unbound.
+Fully bound routes must instantiate a valid theorem and reconstruct its
+conclusion in the requested class; missing inputs are conditional proof goals,
+not global necessity claims. Ordinary requirement queries expose the routes
+and minimum missing-input counts among fully bound routes. A missing premise
+can itself become an ordinary proof-program synthesis goal. Neither a missing
+guard nor absence of a matched route establishes falsity.
+
+No V123 rule is needed by proof replay. Each selected action expands into V121
+typed algebra, equations and linked replacements; independently replayed
+logical introductions and explicit type links are preserved. A snapshot
+verifier reconstructs comparison classes from the checked V122 graph partition
+and the original context facts. Scope, numeric sort and relation tags are
+unchanged. Learning can consume the final expanded proof and promote a
+newly certified scheme (including a combined representation/lemma route).
+
+# V124: a carried information state
+
+Let the root obligation have premises F0. The state carries a primitive proof
+DAG D, a vector V of visible proof-register IDs, a certified expression
+equivalence graph E, a typed comparison partition over V, pending untyped
+comparisons and registered requests. The first |F0| visible registers are
+the root assumptions. All other visible and internal proof registers are
+consequences of F0 by the old kernel. Expression classes carry linked
+equality proofs in D. Numeric sort declarations remain fixed; a newly
+visible integer membership may admit previously opaque comparisons.
+
+A transition extends D by primitive steps with earlier references.
+An exact step fingerprint includes operation, source, arguments and all
+premise IDs; identical fingerprints reuse an already checked fact register.
+The selected result is appended to V. The expression graph is inherited
+alongside D: add typed comparison operands and checked equalities newly
+made available, close congruence, and saturate only on a dirty graph.
+Every graph edge still has a verified equality in D. Candidate actions
+are computed on a fork; their speculative proofs and merges are discarded
+except for the selected program and its dependencies on acceptance.
+Forks copy the mutable data structures and share immutable term/step records.
+
+An independent snapshot checker replays D and constructs the equivalence
+partition from equality witnesses. It then recomputes visible fact classes,
+opaque facts, root dependency sets, sliced proof lengths and request statuses.
+A request seeds typed expressions, not a proposition. Request class
+availability is distinguished from an exact visible proof result. The
+portable action and route domains reconstruct a reached scope by replaying
+a selected legal path; the candidate requirements and their proofs refer
+to the original root context. The term language can quantify over these
+objects using ordinary set-of, minimum and existential queries.
+
+Same visible facts do not imply equal states: proof histories can differ in
+root dependencies, represented e-nodes and bounded future applicability.
+V124 accordingly retains distinct histories in the outer path domain. It
+does not yet prove a semantic state quotient, nor store all unselected proof
+alternatives. Proof optimization must account for shared DAG dependencies
+rather than merely sum independent local costs.
+
+## V125: optimize verified derivations
+
+Let an independently replayed primitive archive induce hyperedges
+(parents, rule, arguments, result) over exact syntactic propositions.
+Each root is labeled by its original premise index. A derivation node
+contains the chosen parent derivation IDs; identical nodes are shared.
+A candidate carries the union of its nonroot node IDs and root IDs.
+The cost of a tuple of goals is the union of these sets, with optional
+positive integer weights on the nonroot nodes. In particular, the sum of
+independently optimal costs can exceed the cost of a jointly optimal DAG.
+Do not discard an independently more expensive candidate until its sharing
+potential is known. Terminal dominance compares support inclusion, number
+of steps and weighted work. Every surviving witness is materialized as a
+primitive topological proof and independently replayed.
+
+This is an optimization of represented, acyclic, legal kernel
+derivations in a bounded archive, not a theorem of globally shortest
+proofs, necessary semantic premises, or shortest outer procedure paths.
+An available-root subset restricts candidate construction; failure under
+this restriction does not establish negation. Scope admission keeps
+alternative certificates for selected propositions without admitting
+unrelated speculative results. Ordinary finite-domain min and existential
+queries choose replayable witnesses rather than asserting new axioms.
+
+## V126: from proof instance to procedure
+
+A register procedure consists of a finite number of external premise
+slots, ordered instructions with earlier operand/guard references, and a
+tuple of result registers. A binding supplies actual premise indices
+from a context. Its applicability is an ordinary finite set-of query:
+static root tags first constrain domains; the exact residual executes
+and checks each primitive instruction. Logical code obtains its new
+formula from the existing elimination rule. Numeric instructions contain
+a binder-free polynomial schema and a certificate checked over holes;
+matching premises (and selected rewrite occurrences) binds these holes,
+preserving equality of repeated occurrences. Concrete sort evidence
+remains required. Applicability means the constructor executes; the
+desired return conclusion is a separate checked obligation.
+
+A source proof DAG is sliced backwards from one or several results and
+abstracted to such a register procedure; no source sample alone
+licenses a new rule. Execution materializes an original-context
+primitive DAG and verifies it. Compose by wiring result slots of one
+definition to premise slots of another and remapping internal registers.
+Exact identical instructions with identical operands and guards compute
+the same conclusion, so their outputs may share a register. Remove
+instructions outside the result dependency closure. The optimized
+definition preserves the ordered returns on bindings where the original
+is legal; dead-check elimination may enlarge its applicability. The
+ordinary minimum over enumerated rewrites tests structural instruction
+cost, not equivalence across arbitrary alternative programs or all
+possible proofs.
+
+The ordinary proof path search can take prior procedure definitions
+as actions, reify a selected successful expanded proof and abstract it
+into a new definition. This closes one finite construction/abstraction/
+optimization/reuse loop without trusting any learned theorem axiom.
+
+## V127: contracts as objects of procedure synthesis
+
+Let C = (I,O) be a tuple of typed binder-free input patterns and a tuple
+of required output patterns. All output holes occur in I. Numeric
+holes range over syntactically matching supported exact-ring
+expressions, with explicit concrete sort declarations; label holes
+range over matching strings. In a symbolic register state initialized by
+I, an instruction derives another pattern by a checked logical
+elimination or a polynomial certificate checked over the holes. Repeated
+holes enforce structural equality. Rewriting is allowed only at a known
+proper numeric subtree. Abstract execution with exact ordered return O
+provides a contract certificate, independent of any concrete sample or
+search path. The concrete checker remains authoritative on each
+instantiated result, including resource/representation bounds.
+
+Definition synthesis searches productive finite abstract instruction
+paths, stopping at first satisfaction of the contract. Candidate
+definitions are pruned and checked anew, then compared on all declared
+case contracts. The ordinary term language can minimize steps,
+abstract work or root support and maximize case coverage over this
+definition domain. Root support is a dependency set rather than the
+number of syntactic guard inputs. Projecting a contract compacts the
+definition's unused input slots and re-certifies the new return relation.
+Two certified definitions with the same contract have the same
+syntactic return under their legal instances, not a proof of equivalence
+outside the guard nor universal termination under all substitutions.
+
+Over a specified finite case set, a portfolio is a set of certified
+bodies covering all cases. Minimize body count then total abstract work
+and instruction count; reject ambiguous overlapping case returns
+when dispatching. The number of covered contracts is not the cardinality
+of all covered mathematical problems. The direct finite grammar,
+certificate discovery restrictions and resource truncation bound the
+optimization statement. Unreachable abstract results do not establish
+mathematical negation. The engine can now reason about definitions
+without observing a concrete source proof, import earlier procedure
+schemas and package newly searched results as verified guarded actions.
+
+## V128: Search over the contract interface
+
+For example contexts Gamma_i and desired tuples t_i, choose a joint subset
+alignment rho_i and a structural anti-unifier (P,Q) with substitution sigma_i.
+Search for a certified abstract definition d: P -> Q. Require a concrete
+kernel proof of sigma_i(Q) from the corresponding Gamma_i roots. Shared
+holes are determined by identical vectors across the aligned examples.
+Projection eliminates unused root slots before replay. A repair G changes
+the interface to P,G -> Q and establishes only a conditional result
+when sigma_i(G) is absent. A newly proven guard can be appended as a
+checked fact, followed by procedure expansion; composition must replay
+from the unaugmented input context. This is sufficient-contract discovery
+within a finite syntactic grammar, not discovery of weakest preconditions
+or general proof of coverage beyond certified and concretely checked calls.
+
+Scoped fragment represents one bound occurrence via bound_ref(0).
+Universal instantiation is guarded by exact domain membership and concrete
+capture-avoiding substitution. Integer membership evidence for atomic
+holes is carried as explicit proof dependencies in arithmetic operations.
+
+## V129: Backward contract planning
+
+Given a goal Q and a checked contract P_1,...,P_k -> R, match an output R_j
+to Q, then complete the substitution sigma using available original root
+matches. Each sigma(P_i) is an obligation, not a fact. Recursively obtain
+proof references from the same original Gamma. Once all are established,
+expand the guarded definition against those exact references; import and
+replay the resulting primitive steps in Gamma. Record an archive of
+checked inferences. Memoize exact subproblems with ancestor constraints,
+and share root-only leaf proofs across different ancestor sets. Cyclic
+reproof is rejected. Joint proofopt recombination uses only recorded
+inferences and equal syntax, yielding finite ordinary optimization queries
+on steps, information and weighted work. Exhaustion is restricted to the
+planning grammar and recorded archive; budget failures remain unresolved.
+
+## V130: partial symbolic proof planning and distillation
+
+A state contains a finite sequence of goal terms (possibly with internal
+metavariables), branch-local substitution sigma, selected root references
+or certified call recipes, and pending obligation indices. Every new
+contract occurrence is renamed to a fresh namespace. Syntactic sorted
+unification between a requested output and the renamed pattern induces
+input obligations with shared unknowns. A checked derived fact, or a
+second certified output pattern, may further constrain sigma. Only after
+all obligations are grounded does concrete procedure expansion establish
+a result; every proof reference originates from an actual original-context
+kernel derivation. The agenda heuristic orders search; cost optimization
+of the checked proof archive is a separate finite problem. A proof-carrying
+learning step extracts a used-root interface and abstract body from
+verified plans, anti-unifies aligned source interfaces, and certifies the
+body symbolically before independent source/transfer replay. Composing and
+distilling plans using a previously distilled guarded definition yields
+iterated construction without adding any inference axiom.
+
+## V131: learning from recurring proof fragments
+
+For a checked proof DAG with vertices as exact facts, choose a connected
+backward cut ending at a result vertex. Its interface consists of all
+predecessor vertices outside the cut; no external dependency may be
+removed, including arithmetic sort links. Replay the cut as a conditional
+local proof and retain its origin in the full checked DAG. For two cuts
+from distinct source contexts, enumerate boundary alignments, structurally
+anti-unify their interfaces, and certify a body derived directly from a
+source proof. Concrete invocations on both source boundaries must return
+the expected facts. Candidate portfolio selection is a separate ordinary
+finite minimization over recorded validation evaluations: eligibility
+rejects proved or budget-inconclusive negative controls; ranking first
+minimizes uncovered positives, then total work, information, action count,
+and library cost. Fresh transfer evaluates the selected portfolio
+without updating the score. Repeating the process with earlier selected
+certified definitions constitutes a bounded learning curriculum, not
+self-modification of the trusted checker.
+
+## V132: Necessary-condition dispatch as symbolic search control
+
+Let L be the set of checked leaf facts from the available original
+premises. Let D be the ordinary certified definitions. Starting with
+tags(L) union the direct-checker tags, close over the rule
+(tags(inputs(d)) \subseteq R \implies tags(trace(d)) \subseteq R).
+The finite tag fixed point overapproximates every fact that subsequent
+agenda compilation can import: a concrete definition requires the input
+facts before invocation and its entire checked instantiated trace has
+the certified statement tags. Include all intermediate trace statements.
+Scoped/legacy/logical calls are performed in the preceding leaf
+catalogue, not future speculative sources. Thus a tag not producible
+by this closure or direct checker has a fixed available inventory.
+
+Rigid path constraints are necessary conditions for V130 syntactic
+unification. A wildcard at any ancestor imposes no descendant
+constraint; absent indexed tokens are not mismatches. A joint
+unification failure against every recorded terminal-fact assignment
+is a necessary-condition rejection. Guard search exhaustion is not
+failure and must pass through. The guard does not commit a binding,
+modify the proof state or establish a new premise. Actual checked
+steps and original-context proof DAGs retain the sole logical authority.
+The search is bounded and may still miss a plan.
+
+The resource-aware portfolio is an ordinary finite domain of measured
+agenda alternatives. Its minimum ranks eligible portfolios by positive
+coverage, checked proof work and information, charged probes, expanded
+states, index work and library complexity. This optimizes recorded
+first-witness strategy behavior; it does not claim a global proof or
+runtime minimum. Search cost observations must be reproduced rather
+than certified by the mathematical proof kernel. Agenda activation,
+forward availability and certification are independent distinctions.
+
+## V133: The solver's strategy as a finite symbolic optimization object
+
+A strategy is a checked agenda configuration and ordering heuristic.
+A policy maps a finite structural context key to a preferred strategy,
+with a learned global default. Counterfactual evidence is collected
+by running each strategy under a common resource envelope. For a
+reduced preferred grammar, a bounded pilot cannot certify failure of
+the full grammar; on a miss, the full grammar must be attempted.
+Unused pilot resource capacity is reclaimed, with guard and main trials
+charged conservatively against the common per-stage trial cap. Each
+attempt is a separate checked original-context archive.
+
+Training observations induce best recorded routes per repeated
+context class. The finite space of fitted and fixed candidate policies
+is evaluated on separate validation tasks, and an ordinary minimum
+and existential witness selects a policy. Open searches are charged an
+envelope upper bound and excluded from completed expansion/index tie
+breaks, so early budget exhaustion alone cannot improve the objective.
+The learned policy is empirical search control, not mathematical
+inference or a theorem of optimality beyond the measured finite space.
+Concrete proof validity is independently established by the unchanged
+kernel irrespective of the selected resource policy.
