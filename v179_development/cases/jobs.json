@@ -1,0 +1,146 @@
+[
+ {
+  "id": "01",
+  "description": "Nonnegative part of a signed number",
+  "phase": "acquisition",
+  "input": "cases/01.json"
+ },
+ {
+  "id": "02",
+  "description": "Nonpositive part of a signed number",
+  "phase": "acquisition",
+  "input": "cases/02.json"
+ },
+ {
+  "id": "03",
+  "description": "Exactly one of two truth values holds",
+  "phase": "acquisition",
+  "input": "cases/03.json"
+ },
+ {
+  "id": "04",
+  "description": "Pair consists of total and signed difference",
+  "phase": "acquisition",
+  "input": "cases/04.json"
+ },
+ {
+  "id": "05",
+  "description": "Nonnegative part of a signed difference",
+  "phase": "transfer",
+  "input": "cases/05.json"
+ },
+ {
+  "id": "06",
+  "description": "Decompose signed value into two one-sided summands, one zero",
+  "phase": "transfer",
+  "input": "cases/06.json"
+ },
+ {
+  "id": "07",
+  "description": "A nonnegative value dominating x but not exceeding its square plus one",
+  "phase": "relational",
+  "input": "cases/07.json"
+ },
+ {
+  "id": "08",
+  "description": "Nonnegative square root of the input square",
+  "phase": "transfer",
+  "input": "cases/08.json"
+ },
+ {
+  "id": "09",
+  "description": "Two signed inputs belong to the same nonnegative/negative side",
+  "phase": "transfer",
+  "input": "cases/09.json"
+ },
+ {
+  "id": "10",
+  "description": "Conditional pair reversal when first coordinate is negative",
+  "phase": "transfer",
+  "input": "cases/10.json"
+ },
+ {
+  "id": "11",
+  "description": "Odd number of three Boolean inputs are true",
+  "phase": "transfer",
+  "input": "cases/11.json"
+ },
+ {
+  "id": "12",
+  "description": "Pair of total and signed difference of two coordinates",
+  "phase": "transfer",
+  "input": "cases/12.json"
+ },
+ {
+  "id": "13",
+  "description": "Independent multiplication",
+  "phase": "control",
+  "input": "cases/13.json"
+ },
+ {
+  "id": "14",
+  "description": "Cut through only first of two signed inputs",
+  "phase": "transfer",
+  "input": "cases/14.json"
+ },
+ {
+  "id": "15",
+  "description": "Cut through only pair-valued input",
+  "phase": "transfer",
+  "input": "cases/15.json"
+ },
+ {
+  "id": "16",
+  "description": "Select endpoint of no larger squared magnitude",
+  "phase": "relational",
+  "input": "cases/16.json"
+ },
+ {
+  "id": "17",
+  "description": "Coordinate total exceeds independent threshold",
+  "phase": "transfer",
+  "input": "cases/17.json"
+ },
+ {
+  "id": "18",
+  "description": "Nonnegative sum of magnitudes of two signed inputs",
+  "phase": "transfer",
+  "input": "cases/18.json"
+ },
+ {
+  "id": "19",
+  "description": "Two independent pairs of integers have equal total",
+  "phase": "transfer",
+  "input": "cases/19.json"
+ },
+ {
+  "id": "20",
+  "description": "Extract membership from named conjunction",
+  "phase": "acquisition",
+  "input": "cases/20.json"
+ },
+ {
+  "id": "21",
+  "description": "Extract inequality through nested records",
+  "phase": "transfer",
+  "input": "cases/21.json"
+ },
+ {
+  "id": "22",
+  "description": "Contradictory integer relation",
+  "phase": "negative",
+  "input": "cases/22.json"
+ },
+ {
+  "id": "23",
+  "description": "Cut whose alternative violates conclusion",
+  "phase": "negative",
+  "input": "cases/23.json"
+ },
+ {
+  "id": "24",
+  "description": "Unrelated symbolic target",
+  "phase": "negative",
+  "input": "cases/24.json"
+ }
+]

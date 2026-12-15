@@ -1,0 +1,74 @@
+{
+ "condition": [
+  "term",
+  "and",
+  [
+   [
+    "term",
+    "lt",
+    [
+     [
+      "term",
+      "var",
+      [
+       [
+        "str",
+        "x0"
+       ]
+      ]
+     ],
+     [
+      "term",
+      "var",
+      [
+       [
+        "str",
+        "result"
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "term",
+    "le",
+    [
+     [
+      "term",
+      "var",
+      [
+       [
+        "str",
+        "result"
+       ]
+      ]
+     ],
+     [
+      "term",
+      "var",
+      [
+       [
+        "str",
+        "x0"
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ ],
+ "inputs": [
+  {
+   "type": "int",
+   "values": [
+    -5,
+    -2,
+    0,
+    1,
+    4
+   ]
+  }
+ ],
+ "kind": "design",
+ "output": "int"
+}
