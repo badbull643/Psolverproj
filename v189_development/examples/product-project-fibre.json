@@ -1,0 +1,528 @@
+{
+  "case_id": "v189_composition/02",
+  "input": {
+    "kind": "evaluate",
+    "parameters": {},
+    "schema": "psolver-v185",
+    "term": [
+      "term",
+      "total",
+      [
+        [
+          "term",
+          "var",
+          [
+            [
+              "str",
+              "q"
+            ]
+          ]
+        ],
+        [
+          "term",
+          "dom_tuples",
+          [
+            [
+              "term",
+              "dom_integers",
+              [
+                [
+                  "term",
+                  "const",
+                  [
+                    [
+                      "int",
+                      1
+                    ]
+                  ]
+                ],
+                [
+                  "term",
+                  "const",
+                  [
+                    [
+                      "int",
+                      100000000
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "term",
+              "dom_integers",
+              [
+                [
+                  "term",
+                  "neg",
+                  [
+                    [
+                      "term",
+                      "const",
+                      [
+                        [
+                          "int",
+                          1000000
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "term",
+                  "const",
+                  [
+                    [
+                      "int",
+                      1000000
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "term",
+          "add",
+          [
+            [
+              "term",
+              "pow",
+              [
+                [
+                  "term",
+                  "index",
+                  [
+                    [
+                      "term",
+                      "var",
+                      [
+                        [
+                          "str",
+                          "q"
+                        ]
+                      ]
+                    ],
+                    [
+                      "term",
+                      "const",
+                      [
+                        [
+                          "int",
+                          0
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "term",
+                  "const",
+                  [
+                    [
+                      "int",
+                      2
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "term",
+              "mul",
+              [
+                [
+                  "term",
+                  "const",
+                  [
+                    [
+                      "int",
+                      2
+                    ]
+                  ]
+                ],
+                [
+                  "term",
+                  "index",
+                  [
+                    [
+                      "term",
+                      "var",
+                      [
+                        [
+                          "str",
+                          "q"
+                        ]
+                      ]
+                    ],
+                    [
+                      "term",
+                      "const",
+                      [
+                        [
+                          "int",
+                          1
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "term",
+          "and",
+          [
+            [
+              "term",
+              "and",
+              [
+                [
+                  "term",
+                  "eq",
+                  [
+                    [
+                      "term",
+                      "mod",
+                      [
+                        [
+                          "term",
+                          "index",
+                          [
+                            [
+                              "term",
+                              "var",
+                              [
+                                [
+                                  "str",
+                                  "q"
+                                ]
+                              ]
+                            ],
+                            [
+                              "term",
+                              "const",
+                              [
+                                [
+                                  "int",
+                                  0
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "term",
+                          "const",
+                          [
+                            [
+                              "int",
+                              11
+                            ]
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "term",
+                      "const",
+                      [
+                        [
+                          "int",
+                          3
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "term",
+                  "le",
+                  [
+                    [
+                      "term",
+                      "pow",
+                      [
+                        [
+                          "term",
+                          "index",
+                          [
+                            [
+                              "term",
+                              "var",
+                              [
+                                [
+                                  "str",
+                                  "q"
+                                ]
+                              ]
+                            ],
+                            [
+                              "term",
+                              "const",
+                              [
+                                [
+                                  "int",
+                                  1
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "term",
+                          "const",
+                          [
+                            [
+                              "int",
+                              2
+                            ]
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "term",
+                      "const",
+                      [
+                        [
+                          "int",
+                          10000
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "term",
+              "eq",
+              [
+                [
+                  "term",
+                  "mod",
+                  [
+                    [
+                      "term",
+                      "index",
+                      [
+                        [
+                          "term",
+                          "var",
+                          [
+                            [
+                              "str",
+                              "q"
+                            ]
+                          ]
+                        ],
+                        [
+                          "term",
+                          "const",
+                          [
+                            [
+                              "int",
+                              1
+                            ]
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "term",
+                      "const",
+                      [
+                        [
+                          "int",
+                          7
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "term",
+                  "const",
+                  [
+                    [
+                      "int",
+                      1
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  "mode": "empty",
+  "result": {
+    "answer": 878787786515152613636361,
+    "certificate": {
+      "kind": "v189_composition",
+      "program": {
+        "body": {
+          "children": [
+            {
+              "mass": {
+                "body": {
+                  "op": "network",
+                  "proof": {
+                    "materials": [
+                      {
+                        "op": "fibre",
+                        "slot": 2
+                      },
+                      {
+                        "op": "table"
+                      }
+                    ],
+                    "reductions": [
+                      {
+                        "joins": [
+                          [
+                            0,
+                            1
+                          ]
+                        ],
+                        "slot": 0
+                      }
+                    ]
+                  }
+                },
+                "op": "project",
+                "trace": [
+                  {
+                    "coordinates": [
+                      [
+                        11,
+                        2
+                      ]
+                    ],
+                    "demands": [
+                      11
+                    ],
+                    "full_cycles": 9090909,
+                    "modulus": 11,
+                    "objective_endpoint": false,
+                    "op": "congruence_carrier",
+                    "range": [
+                      1,
+                      100000001
+                    ],
+                    "remainder": 1,
+                    "source": 0
+                  }
+                ]
+              },
+              "total": {
+                "op": "fibre",
+                "slot": 0
+              }
+            },
+            {
+              "mass": {
+                "op": "fibre",
+                "slot": 1
+              },
+              "total": {
+                "op": "fibre",
+                "slot": 1
+              }
+            }
+          ],
+          "op": "product"
+        },
+        "op": "lower"
+      },
+      "task_digest": "5520d4a58aa635fe4a55fc53d330b7741abe169d7712059055c5cb057fa71a55",
+      "value": [
+        "int",
+        878787786515152613636361
+      ]
+    },
+    "chosen": "composed",
+    "elapsed": 0.01392809400022088,
+    "observations": [
+      {
+        "arity": 1,
+        "dense": 11,
+        "relative_slot": 0,
+        "root": "eq",
+        "rows": 1
+      }
+    ],
+    "paid": 1175,
+    "replay_paid": 1083,
+    "stats": {
+      "fibre": 3,
+      "local_fibre": 1,
+      "local_table": 1,
+      "network": 1,
+      "peak_rows": 11,
+      "pieces": 3,
+      "product": 1,
+      "project": 1,
+      "projected_coordinates": 1,
+      "rows": 3,
+      "template_calls": 0
+    },
+    "status": "certified_exact",
+    "structure": {
+      "depth": 4,
+      "operations": {
+        "fibre": 3,
+        "lower": 1,
+        "network": 1,
+        "product": 1,
+        "project": 1
+      }
+    },
+    "task_digest": "5520d4a58aa635fe4a55fc53d330b7741abe169d7712059055c5cb057fa71a55",
+    "total_paid": 2258,
+    "verified": true
+  },
+  "score": {
+    "answer": 878787786515152613636361,
+    "checked": true,
+    "chosen": "composed",
+    "cohort": "v189_composition",
+    "correct": true,
+    "cpu": 0.447443,
+    "depth": 4,
+    "exit": 0,
+    "failure": null,
+    "id": "02",
+    "merged": null,
+    "mode": "empty",
+    "operations": {
+      "fibre": 3,
+      "lower": 1,
+      "network": 1,
+      "product": 1,
+      "project": 1
+    },
+    "paid": 2258,
+    "proposal_failure": null,
+    "proposal_paid": 1175,
+    "reference": 878787786515152613636361,
+    "replay_error": null,
+    "stage": null,
+    "states": null,
+    "status": "certified_exact",
+    "template_calls": 0,
+    "training_overlap": false,
+    "transformation": null,
+    "verified": true,
+    "wall": 0.4600179950002712,
+    "watchdog": false
+  },
+  "statement": "Sum x^2+2y over x in 1..10^8 and y in -10^6..10^6, x%11=3, y^2<=10000 and y%7=1.",
+  "work_cap": 300000
+}

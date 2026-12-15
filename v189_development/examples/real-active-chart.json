@@ -1,0 +1,550 @@
+{
+  "case_id": "v189_breadth/12",
+  "input": {
+    "kind": "evaluate",
+    "parameters": {},
+    "schema": "psolver-v185",
+    "term": [
+      "term",
+      "maximum",
+      [
+        [
+          "term",
+          "var",
+          [
+            [
+              "str",
+              "q"
+            ]
+          ]
+        ],
+        [
+          "term",
+          "dom_tuples",
+          [
+            [
+              "term",
+              "dom_reals",
+              [
+                [
+                  "term",
+                  "neg",
+                  [
+                    [
+                      "term",
+                      "const",
+                      [
+                        [
+                          "int",
+                          5
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "term",
+                  "const",
+                  [
+                    [
+                      "int",
+                      5
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "term",
+              "dom_reals",
+              [
+                [
+                  "term",
+                  "neg",
+                  [
+                    [
+                      "term",
+                      "const",
+                      [
+                        [
+                          "int",
+                          5
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "term",
+                  "const",
+                  [
+                    [
+                      "int",
+                      5
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "term",
+              "dom_reals",
+              [
+                [
+                  "term",
+                  "neg",
+                  [
+                    [
+                      "term",
+                      "const",
+                      [
+                        [
+                          "int",
+                          5
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "term",
+                  "const",
+                  [
+                    [
+                      "int",
+                      5
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "term",
+          "add",
+          [
+            [
+              "term",
+              "add",
+              [
+                [
+                  "term",
+                  "index",
+                  [
+                    [
+                      "term",
+                      "var",
+                      [
+                        [
+                          "str",
+                          "q"
+                        ]
+                      ]
+                    ],
+                    [
+                      "term",
+                      "const",
+                      [
+                        [
+                          "int",
+                          0
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "term",
+                  "index",
+                  [
+                    [
+                      "term",
+                      "var",
+                      [
+                        [
+                          "str",
+                          "q"
+                        ]
+                      ]
+                    ],
+                    [
+                      "term",
+                      "const",
+                      [
+                        [
+                          "int",
+                          1
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "term",
+              "index",
+              [
+                [
+                  "term",
+                  "var",
+                  [
+                    [
+                      "str",
+                      "q"
+                    ]
+                  ]
+                ],
+                [
+                  "term",
+                  "const",
+                  [
+                    [
+                      "int",
+                      2
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "term",
+          "and",
+          [
+            [
+              "term",
+              "and",
+              [
+                [
+                  "term",
+                  "le",
+                  [
+                    [
+                      "term",
+                      "add",
+                      [
+                        [
+                          "term",
+                          "add",
+                          [
+                            [
+                              "term",
+                              "pow",
+                              [
+                                [
+                                  "term",
+                                  "index",
+                                  [
+                                    [
+                                      "term",
+                                      "var",
+                                      [
+                                        [
+                                          "str",
+                                          "q"
+                                        ]
+                                      ]
+                                    ],
+                                    [
+                                      "term",
+                                      "const",
+                                      [
+                                        [
+                                          "int",
+                                          0
+                                        ]
+                                      ]
+                                    ]
+                                  ]
+                                ],
+                                [
+                                  "term",
+                                  "const",
+                                  [
+                                    [
+                                      "int",
+                                      2
+                                    ]
+                                  ]
+                                ]
+                              ]
+                            ],
+                            [
+                              "term",
+                              "pow",
+                              [
+                                [
+                                  "term",
+                                  "index",
+                                  [
+                                    [
+                                      "term",
+                                      "var",
+                                      [
+                                        [
+                                          "str",
+                                          "q"
+                                        ]
+                                      ]
+                                    ],
+                                    [
+                                      "term",
+                                      "const",
+                                      [
+                                        [
+                                          "int",
+                                          1
+                                        ]
+                                      ]
+                                    ]
+                                  ]
+                                ],
+                                [
+                                  "term",
+                                  "const",
+                                  [
+                                    [
+                                      "int",
+                                      2
+                                    ]
+                                  ]
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "term",
+                          "pow",
+                          [
+                            [
+                              "term",
+                              "index",
+                              [
+                                [
+                                  "term",
+                                  "var",
+                                  [
+                                    [
+                                      "str",
+                                      "q"
+                                    ]
+                                  ]
+                                ],
+                                [
+                                  "term",
+                                  "const",
+                                  [
+                                    [
+                                      "int",
+                                      2
+                                    ]
+                                  ]
+                                ]
+                              ]
+                            ],
+                            [
+                              "term",
+                              "const",
+                              [
+                                [
+                                  "int",
+                                  2
+                                ]
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "term",
+                      "const",
+                      [
+                        [
+                          "int",
+                          25
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "term",
+                  "le",
+                  [
+                    [
+                      "term",
+                      "index",
+                      [
+                        [
+                          "term",
+                          "var",
+                          [
+                            [
+                              "str",
+                              "q"
+                            ]
+                          ]
+                        ],
+                        [
+                          "term",
+                          "const",
+                          [
+                            [
+                              "int",
+                              0
+                            ]
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "term",
+                      "const",
+                      [
+                        [
+                          "int",
+                          1
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "term",
+              "le",
+              [
+                [
+                  "term",
+                  "index",
+                  [
+                    [
+                      "term",
+                      "var",
+                      [
+                        [
+                          "str",
+                          "q"
+                        ]
+                      ]
+                    ],
+                    [
+                      "term",
+                      "const",
+                      [
+                        [
+                          "int",
+                          1
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "term",
+                  "const",
+                  [
+                    [
+                      "int",
+                      1
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  "mode": "empty",
+  "result": {
+    "answer": "2 + sqrt(23)",
+    "certificate": {
+      "kind": "v189_composition",
+      "program": {
+        "op": "chart",
+        "proof": {
+          "center": [
+            "1",
+            "1",
+            "0"
+          ],
+          "direction": [
+            "0",
+            "0",
+            "1"
+          ],
+          "linear": [
+            7,
+            8
+          ],
+          "quadratic": 6,
+          "radicand": "23"
+        }
+      },
+      "task_digest": "f148b52bcf59653878fdaec01dc281ab04806d716e78021f063c64853376f59b",
+      "value": [
+        "str",
+        "2 + sqrt(23)"
+      ]
+    },
+    "chosen": "composed",
+    "elapsed": 1.51318923000008,
+    "observations": [],
+    "paid": 1919,
+    "replay_paid": 116,
+    "stats": {
+      "chart": 1
+    },
+    "status": "certified_exact",
+    "structure": {
+      "depth": 1,
+      "operations": {
+        "chart": 1
+      }
+    },
+    "task_digest": "f148b52bcf59653878fdaec01dc281ab04806d716e78021f063c64853376f59b",
+    "total_paid": 2035,
+    "verified": true
+  },
+  "score": {
+    "answer": "2 + sqrt(23)",
+    "checked": true,
+    "chosen": "composed",
+    "cohort": "v189_breadth",
+    "correct": true,
+    "cpu": 2.011523,
+    "depth": 1,
+    "exit": 0,
+    "failure": null,
+    "id": "12",
+    "merged": null,
+    "mode": "empty",
+    "operations": {
+      "chart": 1
+    },
+    "paid": 2035,
+    "proposal_failure": null,
+    "proposal_paid": 1919,
+    "reference": "2 + sqrt(23)",
+    "replay_error": null,
+    "stage": null,
+    "states": null,
+    "status": "certified_exact",
+    "template_calls": 0,
+    "training_overlap": false,
+    "transformation": null,
+    "verified": true,
+    "wall": 2.0255929709996963,
+    "watchdog": false
+  },
+  "statement": "Maximise x+y+z in [-5,5]^3 with x^2+y^2+z^2<=25, x<=1 and y<=1.",
+  "work_cap": 300000
+}

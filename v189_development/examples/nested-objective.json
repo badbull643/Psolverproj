@@ -1,0 +1,415 @@
+{
+  "case_id": "regression_exposed/S2",
+  "input": {
+    "kind": "evaluate",
+    "parameters": {
+      "hi": 9,
+      "k": 3,
+      "lo": 1
+    },
+    "schema": "psolver-v185",
+    "term": [
+      "term",
+      "minimum",
+      [
+        [
+          "term",
+          "var",
+          [
+            [
+              "str",
+              "u"
+            ]
+          ]
+        ],
+        [
+          "term",
+          "dom_integers",
+          [
+            [
+              "term",
+              "param",
+              [
+                [
+                  "str",
+                  "lo"
+                ]
+              ]
+            ],
+            [
+              "term",
+              "param",
+              [
+                [
+                  "str",
+                  "hi"
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "term",
+          "var",
+          [
+            [
+              "str",
+              "u"
+            ]
+          ]
+        ],
+        [
+          "term",
+          "exists",
+          [
+            [
+              "term",
+              "var",
+              [
+                [
+                  "str",
+                  "q"
+                ]
+              ]
+            ],
+            [
+              "term",
+              "dom_functions",
+              [
+                [
+                  "term",
+                  "dom_integers",
+                  [
+                    [
+                      "term",
+                      "param",
+                      [
+                        [
+                          "str",
+                          "lo"
+                        ]
+                      ]
+                    ],
+                    [
+                      "term",
+                      "param",
+                      [
+                        [
+                          "str",
+                          "hi"
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "term",
+                  "dom_integers",
+                  [
+                    [
+                      "term",
+                      "param",
+                      [
+                        [
+                          "str",
+                          "lo"
+                        ]
+                      ]
+                    ],
+                    [
+                      "term",
+                      "var",
+                      [
+                        [
+                          "str",
+                          "u"
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "term",
+              "forall",
+              [
+                [
+                  "term",
+                  "var",
+                  [
+                    [
+                      "str",
+                      "v"
+                    ]
+                  ]
+                ],
+                [
+                  "term",
+                  "dom_integers",
+                  [
+                    [
+                      "term",
+                      "param",
+                      [
+                        [
+                          "str",
+                          "lo"
+                        ]
+                      ]
+                    ],
+                    [
+                      "term",
+                      "var",
+                      [
+                        [
+                          "str",
+                          "u"
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "term",
+                  "le",
+                  [
+                    [
+                      "term",
+                      "count",
+                      [
+                        [
+                          "term",
+                          "var",
+                          [
+                            [
+                              "str",
+                              "i"
+                            ]
+                          ]
+                        ],
+                        [
+                          "term",
+                          "dom_integers",
+                          [
+                            [
+                              "term",
+                              "param",
+                              [
+                                [
+                                  "str",
+                                  "lo"
+                                ]
+                              ]
+                            ],
+                            [
+                              "term",
+                              "param",
+                              [
+                                [
+                                  "str",
+                                  "hi"
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "term",
+                          "eq",
+                          [
+                            [
+                              "term",
+                              "index",
+                              [
+                                [
+                                  "term",
+                                  "var",
+                                  [
+                                    [
+                                      "str",
+                                      "q"
+                                    ]
+                                  ]
+                                ],
+                                [
+                                  "term",
+                                  "var",
+                                  [
+                                    [
+                                      "str",
+                                      "i"
+                                    ]
+                                  ]
+                                ]
+                              ]
+                            ],
+                            [
+                              "term",
+                              "var",
+                              [
+                                [
+                                  "str",
+                                  "v"
+                                ]
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "term",
+                      "param",
+                      [
+                        [
+                          "str",
+                          "k"
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  "mode": "empty",
+  "result": {
+    "answer": 3,
+    "certificate": {
+      "kind": "v189_composition",
+      "program": {
+        "children": [
+          {
+            "body": {
+              "mode": "recurrence",
+              "op": "statistic",
+              "order": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            },
+            "op": "lower"
+          },
+          {
+            "body": {
+              "mode": "dual",
+              "op": "statistic",
+              "terms": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            "op": "lower"
+          },
+          {
+            "body": {
+              "mode": "witness",
+              "op": "statistic",
+              "values": [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1,
+                2,
+                2,
+                2
+              ]
+            },
+            "op": "lower"
+          }
+        ],
+        "op": "aggregate"
+      },
+      "task_digest": "aeda67efffaede3ad93c70aaa30d07af15d94942b68dd7bfe680ab445f0e649a",
+      "value": [
+        "int",
+        3
+      ]
+    },
+    "chosen": "composed",
+    "elapsed": 0.016077353000127914,
+    "observations": [],
+    "paid": 2609,
+    "replay_paid": 1693,
+    "stats": {
+      "aggregate_rows": 3,
+      "counters": 4,
+      "dual": 1,
+      "frontier_regions": 9,
+      "region_summaries": 11,
+      "relations": 0,
+      "requests": 20,
+      "states": 9,
+      "table_reuse": 51,
+      "variables": 18,
+      "witness": 1
+    },
+    "status": "certified_exact",
+    "structure": {
+      "depth": 3,
+      "operations": {
+        "aggregate": 1,
+        "lower": 3,
+        "statistic": 3
+      }
+    },
+    "task_digest": "aeda67efffaede3ad93c70aaa30d07af15d94942b68dd7bfe680ab445f0e649a",
+    "total_paid": 4302,
+    "verified": true
+  },
+  "score": {
+    "answer": 3,
+    "checked": true,
+    "chosen": "composed",
+    "cohort": "regression_exposed",
+    "correct": true,
+    "cpu": 0.29106699999999996,
+    "depth": 3,
+    "exit": 0,
+    "failure": null,
+    "id": "S2",
+    "merged": null,
+    "mode": "empty",
+    "operations": {
+      "aggregate": 1,
+      "lower": 3,
+      "statistic": 3
+    },
+    "paid": 4302,
+    "proposal_failure": null,
+    "proposal_paid": 2609,
+    "reference": 3,
+    "replay_error": null,
+    "stage": null,
+    "states": 9,
+    "status": "certified_exact",
+    "template_calls": 0,
+    "training_overlap": true,
+    "transformation": null,
+    "verified": true,
+    "wall": 0.30584496199981004,
+    "watchdog": false
+  },
+  "statement": "Find the smallest number of machines indexed 1..m needed to assign 9 labelled unit jobs, if each machine can receive at most 3 jobs; consider m from 1 through 9.",
+  "work_cap": 300000
+}
