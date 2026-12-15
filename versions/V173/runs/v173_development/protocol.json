@@ -1,0 +1,44 @@
+{
+ "ablations": "V173_full and V173_always first seed middle cap four <=3 planted families",
+ "arms": [
+  "V172",
+  "V173"
+ ],
+ "audit": "all certificates independently checked; V173 initial witnesses, packs, exact acquisition menus and monotone intervals replayed; 36 first-seed middle-cap V172/V173 reruns and scoped tests",
+ "caps": [
+  64000,
+  192000,
+  576000
+ ],
+ "fairness": "same caps and inherited workers; V172 charges original conditional discovery, V173 new planning/check/scheduler and table witness recovery charged, inherited metadata and local heuristic costs unchanged; CPU and wall observed not equal hard CPU limits; compare middle/high budgets",
+ "families": [
+  "width1_repeat",
+  "width2_heterogeneous",
+  "width3_permuted",
+  "width3_heterogeneous",
+  "width4_repeat",
+  "random_connected"
+ ],
+ "generator": "fresh balanced connected blocks <=12, width1 repeated/width2 heterogeneous/width3 repeated globally permuted/width3 heterogeneous/width4 repeated; pair+triple attachment per separator per block, full separator conflict when width>1; random connected cycle plus pair/triple density; no hints; width4 negative control is planted, not certified minimum width",
+ "limitations": "36 distinct synthetic graphs, 2 seeds middle cap and first at other caps; repeated horizons not independent, no fit or promotion, no hard CPU budget, blind/G2/historical verifier outside scope",
+ "older_control": "V171 at middle cap",
+ "second_seed_cap": 192000,
+ "seeds": [
+  17301,
+  17302
+ ],
+ "sizes": [
+  48,
+  84,
+  120
+ ],
+ "solver_limits": {
+  "fallback_hold": "quarter post-check work if all uncertain tables unaffordable",
+  "max_local": 128,
+  "meta_planning": "min(cap//2,80000)",
+  "permutation_cap": 64,
+  "separator_width": 3,
+  "split_candidates": 6,
+  "table_entries": 131072
+ }
+}
