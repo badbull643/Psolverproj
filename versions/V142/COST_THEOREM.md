@@ -1,0 +1,60 @@
+# A cost theorem in the engine's description language (V111; Strand A, first instance)
+
+**The setting.**
+- A *description* of a small-case sequence a(n) is a verb relation: sum_i c_i · B_i(a)(n) = 0, with exact rational
+  coefficients.
+- Its pieces B_i are shifts a(n − s) for s ≤ S, times powers n^j for j ≤ J, together with the powers n^j themselves.
+- A description with p pieces is accepted only if:
+  - its coefficient null space is one-dimensional on the visible terms;
+  - there are at least p equations (one more than the p − 1 that the null space needs);
+  - it predicts h held-out terms.
+
+**The witness.** A certificate: every relation with at most p pieces fails on the visible terms. Either no non-zero
+null vector exists, or the held-out terms are mispredicted.
+
+**Proposition.** Given that certificate, any accepted description needs at least p + 1 pieces. With the largest shift
+s ≥ 1 that such a relation uses, accepting it requires at least (p + 1) + s + h terms of the sequence. So the cost of
+the next step up is at least
+
+    C_next ≥ sum over the sizes n_1, ..., n_k of c(n),   with k = (p + 1) + s + h − (terms already held),
+
+where c(n) is the cost of one small case of size n.
+
+**Proof.**
+1. *Pieces.* A relation with p + 1 pieces has p + 1 unknown coefficients and one scaling freedom, so a unique
+   description needs p independent equations. Acceptance needs at least p + 1 equations.
+2. *Equations.* Each equation is the relation at one n, and it uses a(n − s), so the first s terms give no equation.
+   p + 1 equations therefore need p + 1 + s visible terms.
+3. *Held-out terms.* h more terms must lie beyond the visible ones.
+4. *Cost.* Every term is one small case, and the small cases are disjoint evaluations. Their costs add.
+
+**Use in V111.**
+- **Where it is used:** the small-case task sets its target number of terms with `terms_needed` after each failed
+  description. The scheduler predicts c(n) by a geometric fit to the measured times (a timeout counts as a lower
+  bound).
+- **What it yields:** the predicted C_next is the threshold in the task's gain table. If C_next is more than the time
+  left, the task is predicted unable to pay, and the time goes elsewhere.
+- **Status:** the inequality is proved. The fitted c(n) is an estimate, so decisions based on it are labelled as
+  estimated.
+
+**Limits.**
+- **Model-bound:** it holds only for this description language.
+- **Not a general theorem:** the Strand A question (a witness bounding the cost of the next step in general) stays
+  open.
+
+### V142: construction vs execution vs acquisition
+For a surface expression with named calls, count unique surface action
+nodes separately from unique primitive action nodes of its expansion.
+A named fragment may lower the former while leaving the latter and
+ordinary certificate work unchanged. Neither construction metric alone
+bounds actual compute or search size: the action alphabet also affects
+the branching and observational quotient. In experiments, compare
+first attainment of a common fully expanded quality score, and record
+the entire cost/trial/wall/queue-bounded continuation separately.
+Acquisition (previous discovery, mining, verification), search,
+execution, proof verification and repeated solving must not be silently
+combined or omitted. Exact local certificate reuse avoids repeated
+proof preparation after the first paid miss only; unrelated contexts
+still pay verification. The 3-to-1 verification count is a finite
+mechanical result for three equal-key requests, not a general wall-time
+theorem. No global completeness or optimal name-selection theorem.

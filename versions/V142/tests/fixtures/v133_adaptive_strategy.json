@@ -1,0 +1,12 @@
+{
+ "description":"Predeclared exposed development families. Distinct symbols and labels for each partition; no transfer measurements used in fitting or validation.",
+ "seed_library":"runs/v131_development/curriculum_library.json",
+ "families":["raw_chain","raw_equation","named_leaf","named_chain","scaled_chain","mixed_guard","wrong_middle","missing_sort","quantified_leaf","conjunction_leaf"],
+ "partitions":{"train":["A","B"],"validation":["V"],"transfer":["T","U"]},
+ "additional_transfer":["long_raw_chain","nested_named_chain","late_guard","unseen_boolean_root","joint_shared"],
+ "strategies":["full","lean","leaf","direct","macro"],
+ "feature_maps":["global","goal","roots","context","support"],
+ "staging":{"first_fraction":4,"fallback":"full","solutions":1},
+ "limits":{"depth":4,"trials":1024,"states":256,"nodes":512,"solutions":1,"leaf_trials":128,"leaf_depth":2,"max_premises":3},
+ "controls":["forced_fallback","unseen_feature","partition_overlap","budget_open","available_roots","tampered_policy","tampered_measurement","normal_synthesis","historical_descriptor","joint_targets"]
+}
