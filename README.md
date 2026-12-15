@@ -144,3 +144,15 @@ Complete V171 raw experiment archive published with user approval at `versions/V
 ## Opt-in research checkpoint — V174 (15 December 2026)
 
 [V174](versions/V174/STATUS.md) audits cross-domain generality on 48 fresh authored literal problems spanning 8 domains and 3 intended difficulties. Frozen source unchanged from V173; V171/V172/V173 general CLI shared, correct 28/27/28 of 48; V173 16/16 easy, 10/16 medium, 2/16 hard, 11 wrong objective/approximate answers, 8 abstentions, 1 shared candidate-selection crash. All 48 parsed and independently referenced; 10/48 admit existing cardinal maximum projection, each native controller 6/10 exact, all 30 intervals contain reference and all original witnesses/replays pass. Four native exact closures missed by general CLI; retrospective union 32/48 is not an achieved integrated result. No G2/blind/published problem claim or equal hard CPU budget. Next: checked route admission/evidence arbitration in the general core before additional isolated conditional optimisation. [Protocol](versions/V174/V174_PROTOCOL.md), [statements and literal encodings](versions/V174/cases), [summary](versions/V174/runs/v174_development/summary.json), [references](versions/V174/runs/v174_development/references.json), [complete user-approved archive in two checksum-protected parts](versions/V174/runs/v174_archive_parts/README.md), SHA-256 `2eeec0e2163f7a5b3022f5feae80f993415054ce11d615f2fc1c0c3edd53e4af`. No promotion/merge; full historical verification outstanding.
+
+
+## Opt-in research checkpoint — V175 (15 December 2026)
+
+V175 integrates the existing certified optimisation route into the general solver, with conservative evidence labels and replayable bounds. In 160 paired runs over 80 literal problems (48 exposed V174 cases and 32 fresh authored cases), correct exact answers under the same conservative criteria rose from 33/80 to 44/80; correct numerical values including tentative candidates rose from 40/80 to 54/80. All 21 emitted certificates replayed; two hard search-quality regressions remain. This is not a blind benchmark or a default-engine promotion.
+
+- [V175 research report](versions/V175/STATUS.md)
+- [Machine-readable results](versions/V175/runs/v175_development/summary.json)
+- [Complete raw experiment archive and reconstruction instructions](versions/V175/runs/v175_archive_parts/README.md)
+- [Frozen engine](engines/psolve_V175)
+
+Archive SHA-256: `9b3a80af896fdedcf1ac13f81c298e300cc58159ec4ec685dcd002a4909454f9`.
