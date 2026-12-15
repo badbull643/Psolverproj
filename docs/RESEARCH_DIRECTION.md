@@ -386,3 +386,16 @@ Earlier text is unchanged.
   - P1 solved, but the reasoning was the model's, not the engine's;
   - P2–P6, with a frozen general engine and literal encodings: no answers and no key ideas.
 - **Next (V104, in a new chat):** one domain-free core (witness → obligation → constructed operation → cost → library) with thin adapters. Tested on a frozen mixed set, with unseen olympiad problems and no hand-chosen features. See `NEW_CHAT_HANDOVER.md`.
+
+## V116–V162 addendum · retrospective import
+
+The source checkpoints from V116 through V162 and the V161 challenge are
+preserved in `versions/`. V162 introduces competing lower-bound witness,
+upper-bound proof and recursive-cover acquisition tasks, with reservation
+release and adaptive quanta. See [the import record](V116_V162_IMPORT.md) and
+[the V162 report](../versions/V162/STATUS.md). Development tests: the four
+exposed challenge cases finished exact (12, 14, 9, 11); the negative controls
+remain unresolved. Representation is fresh for the two grid cases and checked
+reuse for the others. The next step is persistent task populations, representation
+offers and learned feedback priors. The frozen evaluation boundary and G2
+amplification goal are unchanged.
