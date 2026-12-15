@@ -1,0 +1,811 @@
+{
+ "capabilities": {
+  "construct-empty": {
+   "definition": "Open typed construction, adaptive work allocation, no existing definitions",
+   "input": "construct",
+   "output": "checked construction",
+   "type": "capability"
+  },
+  "construct-reuse": {
+   "definition": "Same open construction with the frozen typed object catalogue",
+   "input": "construct",
+   "output": "checked construction",
+   "type": "capability"
+  },
+  "inherited": {
+   "definition": "V177/V176 general entry: searched state programs, checked modular quotient, projection, rational witness and legacy claims",
+   "input": "evaluate",
+   "output": "evidence",
+   "type": "capability"
+  },
+  "residual": {
+   "definition": "Symbolic residual transition DAG from literal terms; replay before exact admission",
+   "input": "evaluate",
+   "output": "checked scalar",
+   "type": "capability"
+  }
+ },
+ "kind": "v185_observed_capability_returns",
+ "observations": [
+  {
+   "elapsed": 0.27081915400049184,
+   "features": {
+    "question:evaluate": 1,
+    "term:add": 1,
+    "term:count": 1,
+    "term:dom_integers": 1,
+    "term:eq": 1,
+    "term:mul": 1,
+    "term:param": 5,
+    "term:pow": 1,
+    "term:var": 3
+   },
+   "route": "residual",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.46769387100175663,
+   "features": {
+    "question:evaluate": 1,
+    "term:add": 1,
+    "term:count": 1,
+    "term:dom_integers": 1,
+    "term:eq": 1,
+    "term:mul": 1,
+    "term:param": 5,
+    "term:pow": 1,
+    "term:var": 3
+   },
+   "route": "inherited",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.27491396900040854,
+   "features": {
+    "question:evaluate": 1,
+    "term:add": 1,
+    "term:const": 1,
+    "term:dom_reals": 1,
+    "term:minimum": 1,
+    "term:mul": 1,
+    "term:param": 6,
+    "term:pow": 2,
+    "term:sub": 1,
+    "term:var": 3
+   },
+   "route": "residual",
+   "verified": 0
+  },
+  {
+   "elapsed": 2.822859571000663,
+   "features": {
+    "question:evaluate": 1,
+    "term:add": 1,
+    "term:const": 1,
+    "term:dom_reals": 1,
+    "term:minimum": 1,
+    "term:mul": 1,
+    "term:param": 6,
+    "term:pow": 2,
+    "term:sub": 1,
+    "term:var": 3
+   },
+   "route": "inherited",
+   "verified": 0
+  },
+  {
+   "elapsed": 0.2699102930000663,
+   "features": {
+    "question:evaluate": 1,
+    "term:add": 1,
+    "term:and": 1,
+    "term:const": 3,
+    "term:count": 1,
+    "term:dom_integers": 2,
+    "term:dom_sequences": 1,
+    "term:eq": 2,
+    "term:forall": 1,
+    "term:index": 2,
+    "term:not": 1,
+    "term:param": 6,
+    "term:sub": 1,
+    "term:var": 6
+   },
+   "route": "residual",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.4733414479997009,
+   "features": {
+    "question:evaluate": 1,
+    "term:add": 1,
+    "term:and": 1,
+    "term:const": 3,
+    "term:count": 1,
+    "term:dom_integers": 2,
+    "term:dom_sequences": 1,
+    "term:eq": 2,
+    "term:forall": 1,
+    "term:index": 2,
+    "term:not": 1,
+    "term:param": 6,
+    "term:sub": 1,
+    "term:var": 6
+   },
+   "route": "inherited",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.31715132600038487,
+   "features": {
+    "question:evaluate": 1,
+    "term:const": 3,
+    "term:dom_integers": 1,
+    "term:dom_subsets": 1,
+    "term:le": 1,
+    "term:maximum": 1,
+    "term:param": 3,
+    "term:total": 2,
+    "term:var": 7
+   },
+   "route": "residual",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.36708210699907795,
+   "features": {
+    "question:evaluate": 1,
+    "term:const": 3,
+    "term:dom_integers": 1,
+    "term:dom_subsets": 1,
+    "term:le": 1,
+    "term:maximum": 1,
+    "term:param": 3,
+    "term:total": 2,
+    "term:var": 7
+   },
+   "route": "inherited",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.5168345229994884,
+   "features": {
+    "question:evaluate": 1,
+    "term:abs": 3,
+    "term:and": 2,
+    "term:card": 1,
+    "term:const": 1,
+    "term:dom_integers": 1,
+    "term:dom_subsets": 1,
+    "term:eq": 1,
+    "term:forall": 2,
+    "term:maximum": 1,
+    "term:ne": 3,
+    "term:or": 1,
+    "term:param": 5,
+    "term:sub": 3,
+    "term:var": 14
+   },
+   "route": "residual",
+   "verified": 0
+  },
+  {
+   "elapsed": 3.1540955929995107,
+   "features": {
+    "question:evaluate": 1,
+    "term:abs": 3,
+    "term:and": 2,
+    "term:card": 1,
+    "term:const": 1,
+    "term:dom_integers": 1,
+    "term:dom_subsets": 1,
+    "term:eq": 1,
+    "term:forall": 2,
+    "term:maximum": 1,
+    "term:ne": 3,
+    "term:or": 1,
+    "term:param": 5,
+    "term:sub": 3,
+    "term:var": 14
+   },
+   "route": "inherited",
+   "verified": 0
+  },
+  {
+   "elapsed": 0.41699568100011675,
+   "features": {
+    "question:evaluate": 1,
+    "term:add": 2,
+    "term:and": 1,
+    "term:const": 4,
+    "term:count": 1,
+    "term:dom_integers": 2,
+    "term:dom_tuples": 1,
+    "term:index": 4,
+    "term:le": 2,
+    "term:mul": 2,
+    "term:param": 8,
+    "term:var": 5
+   },
+   "route": "residual",
+   "verified": 0
+  },
+  {
+   "elapsed": 1.6240738830001646,
+   "features": {
+    "question:evaluate": 1,
+    "term:add": 2,
+    "term:and": 1,
+    "term:const": 4,
+    "term:count": 1,
+    "term:dom_integers": 2,
+    "term:dom_tuples": 1,
+    "term:index": 4,
+    "term:le": 2,
+    "term:mul": 2,
+    "term:param": 8,
+    "term:var": 5
+   },
+   "route": "inherited",
+   "verified": 0
+  },
+  {
+   "elapsed": 0.3163179780003702,
+   "features": {
+    "question:evaluate": 1,
+    "term:abs": 2,
+    "term:and": 1,
+    "term:card": 1,
+    "term:const": 1,
+    "term:dom_integers": 1,
+    "term:dom_subsets": 1,
+    "term:eq": 1,
+    "term:forall": 2,
+    "term:maximum": 1,
+    "term:ne": 2,
+    "term:or": 1,
+    "term:param": 4,
+    "term:sub": 2,
+    "term:var": 12
+   },
+   "route": "residual",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.36693095699956757,
+   "features": {
+    "question:evaluate": 1,
+    "term:abs": 2,
+    "term:and": 1,
+    "term:card": 1,
+    "term:const": 1,
+    "term:dom_integers": 1,
+    "term:dom_subsets": 1,
+    "term:eq": 1,
+    "term:forall": 2,
+    "term:maximum": 1,
+    "term:ne": 2,
+    "term:or": 1,
+    "term:param": 4,
+    "term:sub": 2,
+    "term:var": 12
+   },
+   "route": "inherited",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.4189853159987251,
+   "features": {
+    "question:evaluate": 1,
+    "term:abs": 4,
+    "term:and": 3,
+    "term:card": 1,
+    "term:const": 1,
+    "term:dom_integers": 1,
+    "term:dom_subsets": 1,
+    "term:eq": 1,
+    "term:forall": 2,
+    "term:maximum": 1,
+    "term:ne": 4,
+    "term:or": 1,
+    "term:param": 6,
+    "term:sub": 4,
+    "term:var": 16
+   },
+   "route": "residual",
+   "verified": 0
+  },
+  {
+   "elapsed": 0.520903485999952,
+   "features": {
+    "question:evaluate": 1,
+    "term:abs": 4,
+    "term:and": 3,
+    "term:card": 1,
+    "term:const": 1,
+    "term:dom_integers": 1,
+    "term:dom_subsets": 1,
+    "term:eq": 1,
+    "term:forall": 2,
+    "term:maximum": 1,
+    "term:ne": 4,
+    "term:or": 1,
+    "term:param": 6,
+    "term:sub": 4,
+    "term:var": 16
+   },
+   "route": "inherited",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.26650648700160673,
+   "features": {
+    "question:evaluate": 1,
+    "term:add": 4,
+    "term:const": 2,
+    "term:count": 1,
+    "term:dom_integers": 2,
+    "term:dom_sequences": 1,
+    "term:eq": 1,
+    "term:forall": 1,
+    "term:index": 3,
+    "term:param": 8,
+    "term:sub": 2,
+    "term:var": 8
+   },
+   "route": "residual",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.41802798900062044,
+   "features": {
+    "question:evaluate": 1,
+    "term:add": 4,
+    "term:const": 2,
+    "term:count": 1,
+    "term:dom_integers": 2,
+    "term:dom_sequences": 1,
+    "term:eq": 1,
+    "term:forall": 1,
+    "term:index": 3,
+    "term:param": 8,
+    "term:sub": 2,
+    "term:var": 8
+   },
+   "route": "inherited",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.21599324000089837,
+   "features": {
+    "question:evaluate": 1,
+    "term:count": 1,
+    "term:dom_integers": 1,
+    "term:eq": 1,
+    "term:mod": 1,
+    "term:param": 4,
+    "term:var": 2
+   },
+   "route": "residual",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.31885528699967836,
+   "features": {
+    "question:evaluate": 1,
+    "term:count": 1,
+    "term:dom_integers": 1,
+    "term:eq": 1,
+    "term:mod": 1,
+    "term:param": 4,
+    "term:var": 2
+   },
+   "route": "inherited",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.26743087700015167,
+   "features": {
+    "question:evaluate": 1,
+    "term:count": 1,
+    "term:dom_integers": 1,
+    "term:eq": 1,
+    "term:mod": 1,
+    "term:param": 5,
+    "term:pow": 1,
+    "term:var": 2
+   },
+   "route": "residual",
+   "verified": 0
+  },
+  {
+   "elapsed": 0.3164895059999253,
+   "features": {
+    "question:evaluate": 1,
+    "term:count": 1,
+    "term:dom_integers": 1,
+    "term:eq": 1,
+    "term:mod": 1,
+    "term:param": 5,
+    "term:pow": 1,
+    "term:var": 2
+   },
+   "route": "inherited",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.3666243530005886,
+   "features": {
+    "question:evaluate": 1,
+    "term:card": 1,
+    "term:const": 2,
+    "term:dom_integers": 1,
+    "term:dom_subsets": 1,
+    "term:le": 1,
+    "term:maximum": 1,
+    "term:param": 3,
+    "term:total": 1,
+    "term:var": 5
+   },
+   "route": "residual",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.36681048600075883,
+   "features": {
+    "question:evaluate": 1,
+    "term:card": 1,
+    "term:const": 2,
+    "term:dom_integers": 1,
+    "term:dom_subsets": 1,
+    "term:le": 1,
+    "term:maximum": 1,
+    "term:param": 3,
+    "term:total": 1,
+    "term:var": 5
+   },
+   "route": "inherited",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.2308784739998373,
+   "features": {
+    "question:construct": 1,
+    "term:and": 2,
+    "term:const": 5,
+    "term:eq": 1,
+    "term:le": 2,
+    "term:lt": 2,
+    "term:var": 5
+   },
+   "route": "construct-empty",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.21718997900097747,
+   "features": {
+    "question:construct": 1,
+    "term:and": 2,
+    "term:const": 5,
+    "term:eq": 1,
+    "term:le": 2,
+    "term:lt": 2,
+    "term:var": 5
+   },
+   "route": "construct-reuse",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.2180671149999398,
+   "features": {
+    "question:construct": 1,
+    "term:and": 2,
+    "term:const": 5,
+    "term:eq": 2,
+    "term:le": 3,
+    "term:var": 5
+   },
+   "route": "construct-empty",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.2169125559994427,
+   "features": {
+    "question:construct": 1,
+    "term:and": 2,
+    "term:const": 5,
+    "term:eq": 2,
+    "term:le": 3,
+    "term:var": 5
+   },
+   "route": "construct-reuse",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.21616041800007224,
+   "features": {
+    "question:construct": 1,
+    "term:add": 3,
+    "term:and": 1,
+    "term:const": 4,
+    "term:eq": 1,
+    "term:le": 2,
+    "term:lt": 1,
+    "term:var": 7
+   },
+   "route": "construct-empty",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.21644719600044482,
+   "features": {
+    "question:construct": 1,
+    "term:add": 3,
+    "term:and": 1,
+    "term:const": 4,
+    "term:eq": 1,
+    "term:le": 2,
+    "term:lt": 1,
+    "term:var": 7
+   },
+   "route": "construct-reuse",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.2165539939996961,
+   "features": {
+    "question:construct": 1,
+    "term:and": 1,
+    "term:const": 4,
+    "term:eq": 1,
+    "term:le": 1,
+    "term:lt": 2,
+    "term:sub": 3,
+    "term:var": 7
+   },
+   "route": "construct-empty",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.21693688300001668,
+   "features": {
+    "question:construct": 1,
+    "term:and": 1,
+    "term:const": 4,
+    "term:eq": 1,
+    "term:le": 1,
+    "term:lt": 2,
+    "term:sub": 3,
+    "term:var": 7
+   },
+   "route": "construct-reuse",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.21644816199841443,
+   "features": {
+    "question:construct": 1,
+    "term:add": 6,
+    "term:const": 3,
+    "term:eq": 1,
+    "term:le": 2,
+    "term:mul": 3,
+    "term:var": 12
+   },
+   "route": "construct-empty",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.21676913400006015,
+   "features": {
+    "question:construct": 1,
+    "term:add": 6,
+    "term:const": 3,
+    "term:eq": 1,
+    "term:le": 2,
+    "term:mul": 3,
+    "term:var": 12
+   },
+   "route": "construct-reuse",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.21631045100002666,
+   "features": {
+    "question:construct": 1,
+    "term:const": 3,
+    "term:eq": 1,
+    "term:le": 2,
+    "term:mul": 6,
+    "term:sub": 3,
+    "term:var": 12
+   },
+   "route": "construct-empty",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.2168494119996467,
+   "features": {
+    "question:construct": 1,
+    "term:const": 3,
+    "term:eq": 1,
+    "term:le": 2,
+    "term:mul": 6,
+    "term:sub": 3,
+    "term:var": 12
+   },
+   "route": "construct-reuse",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.21888529300122173,
+   "features": {
+    "question:construct": 1,
+    "term:add": 3,
+    "term:and": 1,
+    "term:const": 7,
+    "term:eq": 1,
+    "term:le": 1,
+    "term:lt": 2,
+    "term:mul": 3,
+    "term:var": 7
+   },
+   "route": "construct-empty",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.21691457300039474,
+   "features": {
+    "question:construct": 1,
+    "term:add": 3,
+    "term:and": 1,
+    "term:const": 7,
+    "term:eq": 1,
+    "term:le": 1,
+    "term:lt": 2,
+    "term:mul": 3,
+    "term:var": 7
+   },
+   "route": "construct-reuse",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.21660935300133133,
+   "features": {
+    "question:construct": 1,
+    "term:add": 3,
+    "term:eq": 1,
+    "term:le": 1,
+    "term:lt": 1,
+    "term:mul": 3,
+    "term:var": 12
+   },
+   "route": "construct-empty",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.36726346899922646,
+   "features": {
+    "question:construct": 1,
+    "term:add": 3,
+    "term:eq": 1,
+    "term:le": 1,
+    "term:lt": 1,
+    "term:mul": 3,
+    "term:var": 12
+   },
+   "route": "construct-reuse",
+   "verified": 0
+  },
+  {
+   "elapsed": 0.2165119830006006,
+   "features": {
+    "question:construct": 1,
+    "term:add": 3,
+    "term:const": 3,
+    "term:eq": 1,
+    "term:le": 2,
+    "term:sub": 3,
+    "term:var": 9
+   },
+   "route": "construct-empty",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.21746057099881,
+   "features": {
+    "question:construct": 1,
+    "term:add": 3,
+    "term:const": 3,
+    "term:eq": 1,
+    "term:le": 2,
+    "term:sub": 3,
+    "term:var": 9
+   },
+   "route": "construct-reuse",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.36855831100001524,
+   "features": {
+    "question:construct": 1,
+    "term:add": 3,
+    "term:const": 3,
+    "term:eq": 1,
+    "term:le": 1,
+    "term:lt": 1,
+    "term:mul": 3,
+    "term:var": 9
+   },
+   "route": "construct-empty",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.26766534600028535,
+   "features": {
+    "question:construct": 1,
+    "term:add": 3,
+    "term:const": 3,
+    "term:eq": 1,
+    "term:le": 1,
+    "term:lt": 1,
+    "term:mul": 3,
+    "term:var": 9
+   },
+   "route": "construct-reuse",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.2671635359984066,
+   "features": {
+    "question:construct": 1,
+    "term:and": 3,
+    "term:eq": 1,
+    "term:le": 3,
+    "term:lt": 2,
+    "term:var": 12
+   },
+   "route": "construct-empty",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.21679976800078293,
+   "features": {
+    "question:construct": 1,
+    "term:and": 3,
+    "term:eq": 1,
+    "term:le": 3,
+    "term:lt": 2,
+    "term:var": 12
+   },
+   "route": "construct-reuse",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.2163255939994997,
+   "features": {
+    "question:construct": 1,
+    "term:add": 6,
+    "term:eq": 1,
+    "term:le": 1,
+    "term:lt": 1,
+    "term:var": 12
+   },
+   "route": "construct-empty",
+   "verified": 1
+  },
+  {
+   "elapsed": 0.41697911999835924,
+   "features": {
+    "question:construct": 1,
+    "term:add": 6,
+    "term:eq": 1,
+    "term:le": 1,
+    "term:lt": 1,
+    "term:var": 12
+   },
+   "route": "construct-reuse",
+   "verified": 0
+  }
+ ]
+}
