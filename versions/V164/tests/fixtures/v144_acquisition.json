@@ -1,0 +1,19 @@
+{
+ "description":"Frozen before implementation: V143 seven prior groups only for calibration; replay their checked prefixes, collect missing terminal/intermediate prefixes. New encoding groups fully held out. Select optional named lanes using ordinary finite portfolio optimization; always preserve an independent primitive lane. No expected supports or target goal supplied.",
+ "prior_groups":["prior_universal","prior_coverage","triple_progression","cover_residue","avoid_fibers","choose_fiber","any_pair"],
+ "heldout_groups":[
+  {"id":"pair_shell","rows":[{"encoding":"pair_shell","parameters":{"N":5}},{"encoding":"pair_shell","parameters":{"N":6}}]},
+  {"id":"quad_balance","rows":[{"encoding":"quad_balance","parameters":{"N":4}},{"encoding":"quad_balance","parameters":{"N":5}}]},
+  {"id":"cover_cycle","rows":[{"encoding":"cover_cycle","parameters":{"N":5}},{"encoding":"cover_cycle","parameters":{"N":6}}]},
+  {"id":"avoid_windows","rows":[{"encoding":"avoid_windows","parameters":{"N":5}},{"encoding":"avoid_windows","parameters":{"N":6}}]},
+  {"id":"choose_exclusion","rows":[{"encoding":"choose_exclusion","parameters":{"N":5}},{"encoding":"choose_exclusion","parameters":{"N":6}}]},
+  {"id":"exists_relation","rows":[{"encoding":"exists_relation","parameters":{"N":5}},{"encoding":"exists_relation","parameters":{"N":6}}]}
+ ],
+ "quantum":128,"trial_cap":4096,"pilot_trial_cap":3072,"wall_seconds":75,"max_cost":12,"register_cap":2500,"agenda_cap":40000,
+ "portfolios":[["primitive"],["primitive","intermediate"],["primitive","terminal"],["primitive","hierarchical"],["primitive","intermediate","hierarchical"]],
+ "feature_modes":["coarse","arity","syntax"],"activation_fees":[0,128,512],
+ "pause_policy":{"patience":8,"fairness":1,"min_trials":512},
+ "modes":["primitive_pause","named_pause","terminal_pause","round_robin","selected"],
+ "assignment_cap":600000,"solve_cap":3000,"count_cap":100000,"restarts":32,"seed":0,
+ "stress":{"encoding":"triple_progression","N":30,"node_budgets":[3000,12000,48000],"larger_N":36,"larger_node_budget":12000}
+}

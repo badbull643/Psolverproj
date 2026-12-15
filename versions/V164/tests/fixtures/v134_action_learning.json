@@ -1,0 +1,12 @@
+{
+ "description":"Exposed development task variants, frozen before implementation. Learn only from checked training search lineages. No validation or transfer traces used for fitting rewards.",
+ "base_fixture":"tests/fixtures/v133_adaptive_strategy.json",
+ "extra_families":["wide_named","wide_scaled","joint_named","four_named","wide_wrong"],
+ "extra_partitions":{"train":["LA","LB"],"validation":["LV"],"transfer":["LT","LU"]},
+ "train_priorities":["primitive","actions"],
+ "features":["coarse","context"],
+ "candidates":["baseline","neutral","action_coarse","action_context","joint_coarse","joint_context","strong_context"],
+ "explore_every":4,
+ "limits":{"depth":4,"trials":1024,"states":256,"nodes":512,"solutions":1,"leaf_trials":128,"leaf_depth":2,"max_premises":3},
+ "controls":["trace_equivalence","credit_censoring","fair_frontier","root_availability","counter_tamper","unknown_context","invalid_profile","normal_synthesis","joint_goals","budget_open","v133_composition"]
+}
