@@ -1,5 +1,14 @@
-# Start here — Psolver continuation
-Latest continuation: **V194** on branch **psolver-v194-failure-obligations**. Next proposed version V195: native B capability contracts, partially bound proof obligations and retained competing proof offers, not another special-purpose solver.
-Read [V194 handover](v194_development/HANDOVER.md), [results](v194_development/RESULTS.md), [theory](v194_development/THEORY.md), [archive reintegration](v194_development/ARCHIVE_REINTEGRATION.md). The full self-contained archive is v194_complete.tar.xz (SHA-256 30576ea1c8a1beff18f64d90292c69c5d5899f591b46dccc4beddb5d47e5966d). Source/harness/input/library/results manifests verified from a fresh extraction. V193 preserved on its own branch.
-**Key lesson from the researcher: continually search and read the Git archives before and during new work.** Use actual existing source, theory, certificates and negative results. No claim of universal competence. G1 is active; preserve the autonomy/evaluation boundary.
-V194: 498 runs, 142 tests, 15/16 vs 11/16 fresh; 215/224 exposed in each arm with one gain and one loss. Guiding by failure did not beat unconditional attempt. The important regression demonstrates that a checked cheaper restricted fibre proof may not be found by a cold inherited scheduler. See handover and post-primary diagnostics; reuse V123/V128/V130/V190/V132 before designing the next B integration.
+# Continue Psolver G1 after V195
+Read v195_development/HANDOVER.md, RESULTS.md, THEORY.md, HARDCODED.md,
+ARCHIVE_REINTEGRATION.md, PROTOCOL.md and diagnostics/ADMISSION_FAILURES.md.
+Read relevant original historic sources and negative results during
+research, not just these summaries. V195 is a capability integration,
+not default promotion: recovered V188 breadth 16 but lost three exposed
+cases due expensive admission before retained execution, and serial
+beat retained. V194 remains better default. 550 runs, 513 checked exact
+answers, no false certificate/replay/exit/watchdog failures. V196 focus:
+conservative capability admission and shared agenda economics; reuse
+V132/V190/V184, then V128/V131 guarded contract learning and proof fragment
+mining. Full reproducible v195_complete.tar.xz contains unchanged inherited
+source, all new source/inputs/controls, full raw records, tests, replays,
+manifests and negative results. See REPRODUCE.md.
