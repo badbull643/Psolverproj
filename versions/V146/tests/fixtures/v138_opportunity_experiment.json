@@ -1,0 +1,12 @@
+{
+ "description":"Prospective exposed experiment: rolling eligible pops, up to six sites at pop 2..24 and up to two distinct alternatives per site. Diagnose fixed and adaptive pilots independently against the incumbent. Train conservative route gains only on complete equal-cost proofs, with two distinct winning contexts and no observed loss/incomparable. Validate prior policy, no purchase, structural controls and learned scan variants; transfer untouched by training and selection.",
+ "base_fixture":"tests/fixtures/v133_adaptive_strategy.json",
+ "families":["named_chain","scaled_chain","shared_scaled","independent_named","three_shared","joint_wrong","wide_wrong","late_guard","delayed_guard","paired_guard","guard_chain","paired_wrong"],
+ "partitions":{"train":["OA","OB"],"validation":["OV"],"transfer":["OT","OU"]},
+ "additional_transfer":["nested_named_chain","two_independent_scaled","quantified_leaf","triple_guard","decoy_guard"],
+ "limits":{"depth":4,"trials":1024,"states":256,"nodes":512,"solutions":1,"leaf_trials":128,"leaf_depth":2,"max_premises":3},
+ "quota":{"trials":128,"guard_trials":128,"states":96,"nodes":64,"expansions":48},
+ "max_sites":6,"max_pop":24,"max_alternatives":2,"max_purchases":2,"window":6,"support":2,
+ "modes":["skip","v137","screen_fixed","screen_adaptive","screen_reuse","learned_fixed","learned_adaptive","learned_reuse"],
+ "controls":["rolling_scan","multiple_alternatives","defer_unadmitted","exact_prefix_isolation","adaptive_horizon","aggregate_caps","checked_only_merge","ordinary_minimum_witness","independent_replay"]
+}

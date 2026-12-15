@@ -1,0 +1,8 @@
+{
+  "description":"Exposed, predeclared train/validation/transfer partitions. Mining sees only training proofs; portfolio choice sees validation goals; transfer is evaluated after promotion.",
+  "rounds":[
+    {"round":1,"train":["scaled_named_chain_A","scaled_named_chain_B"],"validation":["named_chain_V","scaled_chain_V","wrong_middle_V","missing_guard_V","missing_sort_V"],"transfer":["named_chain_T","scaled_chain_T","wrong_middle_T","missing_guard_T","missing_sort_T"],"expected":{"baseline_coverage":0,"selected_coverage":2,"selected_size":2,"interior_fragment_steps":3}},
+    {"round":2,"train":["three_named_A","three_named_B"],"validation":["three_named_V","wrong_three_V"],"transfer":["three_named_T","wrong_three_T"],"expected":{"baseline_coverage":0,"selected_coverage":1,"selected_size":1,"previous_definition_used":true}}
+  ],
+  "controls":["tampered_cut","tampered_boundary","tampered_certificate","partition_overlap","bounded_candidate_search","negative_transfer","ordinary_agenda_transfer"]
+}
