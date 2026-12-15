@@ -1,0 +1,159 @@
+[
+ {
+  "case": "fresh/L3",
+  "value": 36218929,
+  "details": {
+   "method": "manually supplied last-m interface; restrict/group/collect/repeat",
+   "max_states": 8
+  },
+  "seconds": 0.0021561230000770593
+ },
+ {
+  "case": "exposed/L5",
+  "value": 9259217,
+  "details": {
+   "method": "manually supplied last-m interface; restrict/group/collect/repeat",
+   "max_states": 5
+  },
+  "seconds": 0.005834793000076388
+ },
+ {
+  "case": "fresh/C4",
+  "value": 99133496,
+  "details": {
+   "method": "manually supplied used set and last value; restrict/group/count/repeat",
+   "max_states": 22008
+  },
+  "seconds": 0.8796495539997977
+ },
+ {
+  "case": "exposed/C5",
+  "value": 19521035238,
+  "details": {
+   "method": "manually supplied used set and last value; restrict/group/count/repeat",
+   "max_states": 51480
+  },
+  "seconds": 1.788054374000012
+ },
+ {
+  "case": "fresh/S4",
+  "value": 1950596573640,
+  "details": {
+   "method": "manually supplied counts per assigned value; collect/group/repeat"
+  },
+  "seconds": 0.004444433000116987
+ },
+ {
+  "case": "exposed/S6",
+  "value": 148994166750,
+  "details": {
+   "method": "manually supplied counts per assigned value; collect/group/repeat"
+  },
+  "seconds": 0.002883523000036803
+ },
+ {
+  "case": "fresh/D4",
+  "value": 540,
+  "details": {
+   "method": "manually supplied additive weight interface; compare/group/combine/repeat"
+  },
+  "seconds": 0.0038955369998348033
+ },
+ {
+  "case": "exposed/D6",
+  "value": 401,
+  "details": {
+   "method": "manually supplied additive weight interface; compare/group/combine/repeat"
+  },
+  "seconds": 0.0023034600001210492
+ },
+ {
+  "case": "fresh/A3",
+  "value": -40,
+  "details": {
+   "method": "manual completion of square, coefficient identity replay",
+   "real_axiom": "nonnegative squares; nonnegative real has a real square root",
+   "witness_squared": "7",
+   "not_engine_certificate": true
+  },
+  "seconds": 0.0012001149998468463
+ },
+ {
+  "case": "exposed/A5",
+  "value": -12,
+  "details": {
+   "method": "manual completion of square, coefficient identity replay",
+   "real_axiom": "nonnegative squares; nonnegative real has a real square root",
+   "witness_squared": "5",
+   "not_engine_certificate": true
+  },
+  "seconds": 0.0008147730000018782
+ },
+ {
+  "case": "fresh/A4",
+  "value": 5,
+  "details": {
+   "method": "manual structural substitution t=x^2; coefficient identity replay and factor enumeration",
+   "positive_squared_roots": [
+    4,
+    9
+   ],
+   "real_axiom": "zero product; positive real square roots exist and \u00b1 roots are distinct",
+   "not_engine_certificate": true
+  },
+  "seconds": 0.00155429900019044
+ },
+ {
+  "case": "exposed/A6",
+  "value": 5,
+  "details": {
+   "method": "manual structural substitution t=x^2; coefficient identity replay and factor enumeration",
+   "positive_squared_roots": [
+    1,
+    6
+   ],
+   "real_axiom": "zero product; positive real square roots exist and \u00b1 roots are distinct",
+   "not_engine_certificate": true
+  },
+  "seconds": 0.0008686539999871457
+ },
+ {
+  "case": "fresh/G4",
+  "value": "7*sqrt(13)",
+  "details": {
+   "method": "manual sum-of-squares identity and attainable proportional vector",
+   "real_axiom": "square root existence; equality at scaled vector",
+   "not_engine_certificate": true
+  },
+  "seconds": 0.0010930790001566493
+ },
+ {
+  "case": "exposed/G5",
+  "value": "5*sqrt(2)",
+  "details": {
+   "method": "manual sum-of-squares identity and attainable proportional vector",
+   "real_axiom": "square root existence; equality at scaled vector",
+   "not_engine_certificate": true
+  },
+  "seconds": 0.0016326659999776894
+ },
+ {
+  "case": "fresh/N3",
+  "value": 7417582,
+  "details": {
+   "method": "explicit residue partition; binomial congruence preserves polynomial predicate; count and combine",
+   "period": 91
+  },
+  "seconds": 0.000795305999872653
+ },
+ {
+  "case": "fresh/N4",
+  "value": 6466057,
+  "details": {
+   "method": "manually supplied complete joint residue partition, periodic polynomial congruence; group/collect/combine",
+   "period": 1921,
+   "residue_pairs": 3690241
+  },
+  "seconds": 0.3094163450000451
+ }
+]

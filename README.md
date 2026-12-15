@@ -156,3 +156,16 @@ V175 integrates the existing certified optimisation route into the general solve
 - [Frozen engine](engines/psolve_V175)
 
 Archive SHA-256: `9b3a80af896fdedcf1ac13f81c298e300cc58159ec4ec685dcd002a4909454f9`.
+
+
+## Opt-in research checkpoint — V176 (15 December 2026)
+
+One general solver entry now composes finite residual-state counting, additive counting/optimisation, rational real decision witnesses, the inherited V175 certified cardinality route and resumable checked projection checkpoints. No new elementary term operators; supplied composition algorithms and guarded routing are new. In 160 paired six-second requested runs on 80 now-exposed problems, correct exact results rose from 42 to 55 (replayable exact 11 to 38), with observed CPU 234.1 to 152.2s. 14 old failures remained without exact answers at both 30s and 120s V175 requests; the integrated scale run certified a 128-variable count at a 30s request. One easy exact regression, loose retained checkpoints, and real proof closure remain open. No blind or universal scalability claim, and not default promotion.
+
+- [V176 report](versions/V176/STATUS.md)
+- [Machine-readable paired and budget scores](versions/V176/runs/v176_development/summary.json)
+- [Replay results](versions/V176/runs/v176_development/replay_summary.json)
+- [Complete raw archive and reconstruction](versions/V176/runs/v176_archive_parts/README.md)
+- [Frozen engine](engines/psolve_V176)
+
+Archive SHA-256: `a286ae6d2eed01f71409ae1fb0efff958fa9bca76fc0ccecf12e62ee9dfd902e`. 232 CLI runs and 2,016 internal checksummed files.

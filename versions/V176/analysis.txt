@@ -1,0 +1,81 @@
+exposed V175 {'runs': 48, 'references_exact': 48, 'exact_match': 28, 'wrong_exact': 0, 'raw_match': 32, 'wrong_raw': 4, 'status': {'legacy_exact_claim': 21, 'tentative_pattern': 2, 'no_result': 11, 'unverified_candidate': 3, 'certified_exact': 7, 'certified_interval': 3, 'timeout': 1}, 'native': {'not_admitted': 36, 'checked': 10, 'timeout': 1}, 'intervals': 10, 'intervals_cover': 10, 'intervals_conflict': 0, 'native_paid': 637583, 'cpu': 129.701, 'wall': 174.223, 'over_6s': 12, 'legacy_errors': 0, 'routes': {None: 48}}
+exposed V176 {'runs': 48, 'references_exact': 48, 'exact_match': 36, 'wrong_exact': 0, 'raw_match': 40, 'wrong_raw': 4, 'status': {'legacy_exact_claim': 12, 'tentative_pattern': 2, 'no_result': 4, 'unverified_candidate': 1, 'certified_exact': 24, 'certified_interval': 5}, 'native': {'not_admitted': 18, 'checked': 29, 'timeout': 1}, 'intervals': 12, 'intervals_cover': 12, 'intervals_conflict': 0, 'native_paid': 829543, 'cpu': 79.944, 'wall': 113.189, 'over_6s': 7, 'legacy_errors': 0, 'routes': {'legacy': 17, 'residual': 13, 'additive': 5, 'maximum': 11, 'projection_checkpoint': 1, 'real_witness': 1}}
+fresh V175 {'runs': 32, 'references_exact': 32, 'exact_match': 14, 'wrong_exact': 0, 'raw_match': 20, 'wrong_raw': 5, 'status': {'legacy_exact_claim': 10, 'tentative_pattern': 1, 'no_result': 7, 'unverified_candidate': 5, 'certified_exact': 4, 'certified_interval': 5}, 'native': {'not_admitted': 21, 'checked': 9, 'timeout': 2}, 'intervals': 9, 'intervals_cover': 9, 'intervals_conflict': 0, 'native_paid': 1099639, 'cpu': 104.377, 'wall': 149.869, 'over_6s': 13, 'legacy_errors': 0, 'routes': {None: 32}}
+fresh V176 {'runs': 32, 'references_exact': 32, 'exact_match': 19, 'wrong_exact': 0, 'raw_match': 24, 'wrong_raw': 4, 'status': {'legacy_exact_claim': 5, 'tentative_pattern': 1, 'no_result': 4, 'unverified_candidate': 4, 'certified_exact': 14, 'certified_interval': 4}, 'native': {'not_admitted': 11, 'checked': 18, 'timeout': 3}, 'intervals': 8, 'intervals_cover': 8, 'intervals_conflict': 0, 'native_paid': 715698, 'cpu': 72.244, 'wall': 114.93, 'over_6s': 9, 'legacy_errors': 0, 'routes': {'legacy': 11, 'additive': 2, 'maximum': 10, 'projection_checkpoint': 1, 'residual': 7, 'real_witness': 1}}
+all V175 {'runs': 80, 'references_exact': 80, 'exact_match': 42, 'wrong_exact': 0, 'raw_match': 52, 'wrong_raw': 9, 'status': {'legacy_exact_claim': 31, 'tentative_pattern': 3, 'no_result': 18, 'unverified_candidate': 8, 'certified_exact': 11, 'certified_interval': 8, 'timeout': 1}, 'native': {'not_admitted': 57, 'checked': 19, 'timeout': 3}, 'intervals': 19, 'intervals_cover': 19, 'intervals_conflict': 0, 'native_paid': 1737222, 'cpu': 234.077, 'wall': 324.092, 'over_6s': 25, 'legacy_errors': 0, 'routes': {None: 80}}
+all V176 {'runs': 80, 'references_exact': 80, 'exact_match': 55, 'wrong_exact': 0, 'raw_match': 64, 'wrong_raw': 8, 'status': {'legacy_exact_claim': 17, 'tentative_pattern': 3, 'no_result': 8, 'unverified_candidate': 5, 'certified_exact': 38, 'certified_interval': 9}, 'native': {'not_admitted': 29, 'checked': 47, 'timeout': 4}, 'intervals': 20, 'intervals_cover': 20, 'intervals_conflict': 0, 'native_paid': 1545241, 'cpu': 152.188, 'wall': 228.12, 'over_6s': 16, 'legacy_errors': 0, 'routes': {'legacy': 28, 'residual': 20, 'additive': 7, 'maximum': 21, 'projection_checkpoint': 2, 'real_witness': 2}}
+difficulty easy [('V175', 24, 24), ('V176', 23, 23)]
+difficulty medium [('V175', 12, 18), ('V176', 18, 23)]
+difficulty hard [('V175', 6, 10), ('V176', 14, 18)]
+domain Number theory [('V175', 6, 8), ('V176', 6, 8)]
+domain Algebra [('V175', 6, 6), ('V176', 6, 6)]
+domain Combinatorics [('V175', 5, 5), ('V176', 7, 7)]
+domain Geometry [('V175', 6, 8), ('V176', 6, 8)]
+domain Graph theory [('V175', 6, 9), ('V176', 7, 10)]
+domain Logic/constraints [('V175', 3, 3), ('V176', 9, 9)]
+domain Scheduling/resources [('V175', 6, 8), ('V176', 7, 9)]
+domain Discrete optimisation [('V175', 4, 5), ('V176', 7, 7)]
+('exposed', 'C3') old None no_result new 121393 certified_exact ref 121393 route residual checked None interval None wall 0.717
+('exposed', 'C6') old None no_result new 0 certified_interval ref 28 route projection_checkpoint checked None interval [0, 53] wall 7.025
+('exposed', 'H4') old None no_result new 196608 certified_exact ref 196608 route residual checked None interval None wall 0.654
+('exposed', 'L3') old None no_result new 3 certified_exact ref 3 route residual checked None interval None wall 0.613
+('exposed', 'L4') old None no_result new 1198 certified_exact ref 1198 route residual checked None interval None wall 0.559
+('exposed', 'L5') old None no_result new 9259217 certified_exact ref 9259217 route residual checked None interval None wall 2.671
+('exposed', 'S6') old None no_result new 148994166750 certified_exact ref 148994166750 route residual checked None interval None wall 1.04
+('exposed', 'D3') old 108 unverified_candidate new 129 certified_exact ref 129 route additive checked None interval None wall 0.73
+('exposed', 'D6') old 318 unverified_candidate new 401 certified_exact ref 401 route additive checked None interval None wall 0.735
+('fresh', 'C3') old 13 unverified_candidate new 0 certified_interval ref 31 route projection_checkpoint checked None interval [0, 59] wall 9.866
+('fresh', 'C4') old None no_result new 99133496 certified_exact ref 99133496 route residual checked None interval None wall 3.138
+('fresh', 'L2') old None no_result new 666 certified_exact ref 666 route residual checked None interval None wall 0.875
+('fresh', 'L3') old None no_result new 36218929 certified_exact ref 36218929 route residual checked None interval None wall 3.768
+('fresh', 'L4') old None no_result new False certified_exact ref False route real_witness checked None interval None wall 0.67
+('fresh', 'S1') old 3 legacy_exact_claim new None no_result ref 3 route legacy not_admitted no eligible checked composition interval None wall 7.746
+('fresh', 'S4') old None no_result new 1950596573640 certified_exact ref 1950596573640 route residual checked None interval None wall 0.867
+('fresh', 'D2') old 8 certified_interval new 6 unverified_candidate ref 8 route maximum timeout worker wall share exhausted interval None wall 7.991
+('fresh', 'D4') old 441 unverified_candidate new 540 certified_exact ref 540 route additive checked None interval None wall 0.761
+LADDER 30 {'runs': 14, 'references_exact': 14, 'exact_match': 0, 'wrong_exact': 0, 'raw_match': 3, 'wrong_raw': 5, 'status': {'tentative_pattern': 1, 'no_result': 6, 'unverified_candidate': 3, 'certified_interval': 4}, 'native': {'not_admitted': 10, 'checked': 4}, 'intervals': 4, 'intervals_cover': 4, 'intervals_conflict': 0, 'native_paid': 767914, 'cpu': 328.588, 'wall': 260.785, 'over_6s': 10, 'legacy_errors': 0}
+fresh N3 tentative_pattern 7417582 None 7417582 0.303
+fresh N4 no_result None None 6466057 30.184
+fresh A3 unverified_candidate -39.999965853825024 None -40 25.477
+fresh A4 no_result None None 5 3.356
+fresh C3 certified_interval 30 [30, 42] 31 30.468
+fresh C4 no_result None None 99133496 13.926
+fresh G4 unverified_candidate 201/8 None 7*sqrt(13) 0.617
+fresh H4 certified_interval 11 [11, 55] 11 30.232
+fresh L3 no_result None None 36218929 20.432
+fresh L4 no_result None None False 0.917
+fresh S4 no_result None None 1950596573640 11.962
+fresh D3 certified_interval 37 [37, 62] 43 31.237
+fresh D4 unverified_candidate 425 None 540 30.067
+exposed C6 certified_interval 28 [28, 37] 28 31.605
+LADDER 120 {'runs': 14, 'references_exact': 14, 'exact_match': 0, 'wrong_exact': 0, 'raw_match': 3, 'wrong_raw': 5, 'status': {'tentative_pattern': 1, 'no_result': 6, 'unverified_candidate': 3, 'certified_interval': 4}, 'native': {'not_admitted': 10, 'checked': 4}, 'intervals': 4, 'intervals_cover': 4, 'intervals_conflict': 0, 'native_paid': 767914, 'cpu': 1519.004, 'wall': 959.102, 'over_6s': 10, 'legacy_errors': 0}
+fresh N3 tentative_pattern 7417582 None 7417582 0.304
+fresh N4 no_result None None 6466057 113.279
+fresh A3 unverified_candidate -39.9999853127015 None -40 77.681
+fresh A4 no_result None None 5 3.578
+fresh C3 certified_interval 30 [30, 42] 31 93.136
+fresh C4 no_result None None 99133496 38.843
+fresh G4 unverified_candidate 201/8 None 7*sqrt(13) 1.109
+fresh H4 certified_interval 11 [11, 55] 11 119.351
+fresh L3 no_result None None 36218929 91.438
+fresh L4 no_result None None False 1.26
+fresh S4 no_result None None 1950596573640 96.579
+fresh D3 certified_interval 37 [37, 62] 43 116.755
+fresh D4 unverified_candidate 479 None 540 111.713
+exposed C6 certified_interval 28 [28, 37] 28 94.076
+EXPLICIT fresh/L3 36218929 True
+EXPLICIT exposed/L5 9259217 True
+EXPLICIT fresh/C4 99133496 True
+EXPLICIT exposed/C5 19521035238 True
+EXPLICIT fresh/S4 1950596573640 True
+EXPLICIT exposed/S6 148994166750 True
+EXPLICIT fresh/D4 540 True
+EXPLICIT exposed/D6 401 True
+EXPLICIT fresh/A3 -40 True
+EXPLICIT exposed/A5 -12 True
+EXPLICIT fresh/A4 5 True
+EXPLICIT exposed/A6 5 True
+EXPLICIT fresh/G4 7*sqrt(13) True
+EXPLICIT exposed/G5 5*sqrt(2) True
+EXPLICIT fresh/N3 7417582 True
+EXPLICIT fresh/N4 6466057 True
