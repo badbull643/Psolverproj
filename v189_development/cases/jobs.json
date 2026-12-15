@@ -1,0 +1,2442 @@
+[
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "A1",
+  "input": "cases/regression_exposed/A1.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count integer roots x in [-50,50] of x squared plus 7x = 18.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "A2",
+  "input": "cases/regression_exposed/A2.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Find the maximum of -3x squared + 137x + 6 over integers 0 through 80.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "A3",
+  "input": "cases/regression_exposed/A3.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count ordered integer pairs x,y in [-120,120] satisfying x squared + 3y squared = 3876.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "A4",
+  "input": "cases/regression_exposed/A4.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Find the minimum of (x-y) squared + (x+2y-31) squared over integer x,y in [-100,100].",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "A5",
+  "input": "cases/regression_exposed/A5.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Find the exact minimum of x to the fourth - 10x squared + 13 over real x in [-20,20].",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "A6",
+  "input": "cases/regression_exposed/A6.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count distinct real roots in [-10,10] of x to the fifth - 7x cubed + 6x = 0.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "C1",
+  "input": "cases/regression_exposed/C1.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count binary strings of length 10 with exactly four ones.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "C2",
+  "input": "cases/regression_exposed/C2.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count subsets of size 4 of integers 1 through 12 whose sum equals 27.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "C3",
+  "input": "cases/regression_exposed/C3.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count binary strings of length 24 with no two consecutive ones.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "C4",
+  "input": "cases/regression_exposed/C4.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Find the maximum cardinality of a subset of 1 through 28 in which no two distinct members sum to 25.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "C5",
+  "input": "cases/regression_exposed/C5.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count permutations of 1 through 15 in which consecutive entries differ in absolute value by at least 3.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "C6",
+  "input": "cases/regression_exposed/C6.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Find the largest cardinality of a subset of 1 through 54 containing no three distinct elements x,y,z satisfying x+y=z.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "D1",
+  "input": "cases/regression_exposed/D1.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Choose a subset of 1..12 with total sum at most 30. Maximise its total sum.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "D2",
+  "input": "cases/regression_exposed/D2.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Minimise the sum of squares of three integers in 0..20 whose sum is 17.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "D3",
+  "input": "cases/regression_exposed/D3.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "For a subset of 1..22, each item i has weight i and value (i squared modulo 17)+1. Maximise total value subject to total weight at most 75.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "D4",
+  "input": "cases/regression_exposed/D4.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Choose the largest subset of the 0..47 integers with no two distinct selected elements whose difference is divisible by 6.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "D5",
+  "input": "cases/regression_exposed/D5.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Choose the largest subset of 0..119 containing no distinct pair with absolute difference 6 or 11 or 19.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "D6",
+  "input": "cases/regression_exposed/D6.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Pick a subset of items 1..45, item i has weight (i modulo 13)+1 and value (i squared modulo 31)+1. Maximise value under weight capacity 112.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "G1",
+  "input": "cases/regression_exposed/G1.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count integer-coordinate points (x,y) with each coordinate in [-9,9] that lie in the closed disk x squared+y squared <= 64.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "G2",
+  "input": "cases/regression_exposed/G2.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count ordered pairs of distinct lattice points in the 0..5 by 0..5 grid whose squared distance equals 5.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "G3",
+  "input": "cases/regression_exposed/G3.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count integer lattice points in the box 0..500 in each coordinate satisfying x+2y<=401 and 3x+y<=619.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "G4",
+  "input": "cases/regression_exposed/G4.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Find the maximum number of points in a 0..5 by 0..5 lattice grid such that any distinct pair has squared distance at least 5.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "G5",
+  "input": "cases/regression_exposed/G5.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Find the exact maximum of x+y over real points (x,y) in the closed disk x squared+y squared <= 25 and the coordinate box [-5,5] in each dimension.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "G6",
+  "input": "cases/regression_exposed/G6.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Find the largest subset of lattice points in the 0..7 by 0..7 grid such that no distinct pair has squared distance exactly 1 or 5.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "H1",
+  "input": "cases/regression_exposed/H1.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "On vertices 0..8, two different vertices are adjacent if their absolute difference is 1 or 8. Find the maximum independent set cardinality.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "H2",
+  "input": "cases/regression_exposed/H2.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count proper 3-colourings of the cycle with vertices 0..6, edges between consecutive vertices and between 0 and 6. Colours are 0,1,2.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "H3",
+  "input": "cases/regression_exposed/H3.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Find the independent set cardinality maximum on vertices 0..44 with edges between different vertices whose absolute difference is 1, 4 or 9.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "H4",
+  "input": "cases/regression_exposed/H4.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count proper 3-colourings (colours 0,1,2) of the path on vertices 0..16 where consecutive vertices must differ.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "H5",
+  "input": "cases/regression_exposed/H5.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Find the maximum independent set cardinality on vertices 0..89; distinct vertices are adjacent when their absolute difference is 1, 7, 17 or 89.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "H6",
+  "input": "cases/regression_exposed/H6.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Find the maximum independent set cardinality on an 0..95 vertex graph: distinct vertices are adjacent if their difference is divisible by 9, or their absolute difference equals 17.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "L1",
+  "input": "cases/regression_exposed/L1.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count assignments to 8 Boolean variables x[0]..x[7] (values 0 or 1) with x[0]=1 and x[3]=x[5].",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "L2",
+  "input": "cases/regression_exposed/L2.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Is there a binary assignment to 7 variables, each 0 or 1, satisfying x[0]+x[1]+x[2]=2 and x[2]+x[3]=0?",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "L3",
+  "input": "cases/regression_exposed/L3.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count 18-variable Boolean assignments (0/1) such that each consecutive triple contains exactly one 1.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "L4",
+  "input": "cases/regression_exposed/L4.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count 12-digit strings of digits 0,1,2 such that every consecutive pair has different digits and the total digit sum is 13.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "L5",
+  "input": "cases/regression_exposed/L5.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count 38-variable Boolean assignments (0/1) such that any two entries at distance 1 or 3 are not both 1.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "L6",
+  "input": "cases/regression_exposed/L6.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Determine whether every assignment of real x,y in [-10,10] satisfying x squared+y squared<=9 satisfies x+y<=5.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "N1",
+  "input": "cases/regression_exposed/N1.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count integers x from 1 through 180 whose remainder on division by 7 is 3.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "N2",
+  "input": "cases/regression_exposed/N2.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Find the smallest integer from 1 through 400 with remainders 4 modulo 11 and 9 modulo 17.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "N3",
+  "input": "cases/regression_exposed/N3.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count ordered pairs x,y, both in 1 through 240, with xy congruent to 6 modulo 35.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "N4",
+  "input": "cases/regression_exposed/N4.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "How many positive divisors does 9240 have? Count integers from 1 through 9240 that divide it.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "N5",
+  "input": "cases/regression_exposed/N5.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count integers x from 1 through 50,000,000 for which x squared has remainder 4 modulo 77.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "N6",
+  "input": "cases/regression_exposed/N6.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count ordered pairs x,y in 1 through 100,000 with x+y divisible by 127 and xy divisible by 19.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "S1",
+  "input": "cases/regression_exposed/S1.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count assignments of 8 labelled jobs to machines 0,1 such that exactly 4 jobs use machine 1.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "S2",
+  "input": "cases/regression_exposed/S2.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Find the smallest number of machines indexed 1..m needed to assign 9 labelled unit jobs, if each machine can receive at most 3 jobs; consider m from 1 through 9.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "S3",
+  "input": "cases/regression_exposed/S3.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Jobs are indexed 1..16, each has processing time equal to its index. Choose a subset for one machine with time capacity 70. Maximise the number of chosen jobs.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "S4",
+  "input": "cases/regression_exposed/S4.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Meetings indexed 0..39 cannot both be attended when their distinct indices differ by less than 4. Maximise the number attended.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "S5",
+  "input": "cases/regression_exposed/S5.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Meetings indexed 0..99 cannot both be attended when their distinct indices have absolute difference 2 or 13. Maximise the number attended.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "S6",
+  "input": "cases/regression_exposed/S6.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count assignments of 25 labelled unit jobs to three labelled machines 0,1,2, each receiving at most 9 jobs.",
+  "training_overlap": true
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "A1",
+  "input": "cases/regression_fresh/A1.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count integer roots in [-40,40] of x squared - 9x = 22.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "A2",
+  "input": "cases/regression_fresh/A2.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count ordered pairs of integers x,y in [-100,100] with xy=180.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "A3",
+  "input": "cases/regression_fresh/A3.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Find the exact minimum of x to the fourth minus 14x squared plus 9 for real x in [-30,30].",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "A4",
+  "input": "cases/regression_fresh/A4.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count distinct real roots in [-10,10] of x to the sixth minus 13x to the fourth plus 36x squared = 0.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "C1",
+  "input": "cases/regression_fresh/C1.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count three-element subsets of 1 through 14 whose elements sum to 21.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "C2",
+  "input": "cases/regression_fresh/C2.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Find the largest cardinality of a subset of 1 through 36 in which no two distinct elements sum to 31.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "C3",
+  "input": "cases/regression_fresh/C3.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Find the largest cardinality of a subset of 1 through 60 containing no three distinct elements x,y,z satisfying x+y=z.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "C4",
+  "input": "cases/regression_fresh/C4.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count permutations of 1 through 14 in which consecutive entries differ in absolute value by at least 4.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "D1",
+  "input": "cases/regression_fresh/D1.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Minimise the sum of squares of three integers in 0..25 whose sum equals 23.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "D2",
+  "input": "cases/regression_fresh/D2.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Select a largest subset of integers 0..55 with no two distinct elements whose difference is divisible by 8 or whose absolute difference is 1.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "D3",
+  "input": "cases/regression_fresh/D3.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Select a largest subset of integers 0..127 with no distinct pair whose absolute difference is 7, 13 or 20.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "D4",
+  "input": "cases/regression_fresh/D4.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Pick a subset of items 1..50, each item i has weight (i modulo 17)+1 and value (i squared modulo 37)+1. Maximise value with total weight <=140.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "G1",
+  "input": "cases/regression_fresh/G1.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count integer-coordinate points in the box [-10,10] in each coordinate satisfying (x-2) squared plus (y+1) squared <= 49.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "G2",
+  "input": "cases/regression_fresh/G2.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Find the largest subset of the 0..6 by 0..6 lattice grid in which any distinct pair has squared distance at least 5.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "G3",
+  "input": "cases/regression_fresh/G3.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Find the largest subset of lattice points in the 0..9 by 0..9 grid in which no distinct pair has squared distance 1 or 5.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "G4",
+  "input": "cases/regression_fresh/G4.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Find the exact maximum of 2x+3y for real x,y in [-7,7] satisfying x squared plus y squared <=49.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "H1",
+  "input": "cases/regression_fresh/H1.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count proper 3-colourings of the cycle on vertices 0..7 with consecutive edges and the edge joining 0 and 7. Colours are 0,1,2.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "H2",
+  "input": "cases/regression_fresh/H2.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Find the maximum independent-set cardinality on vertices 0..52: two distinct vertices are adjacent if their absolute difference is 1, 5 or 8.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "H3",
+  "input": "cases/regression_fresh/H3.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Find the maximum independent-set cardinality on vertices 0..109: two distinct vertices are adjacent if their absolute difference is 1, 9, 21 or 109.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "H4",
+  "input": "cases/regression_fresh/H4.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Find the maximum independent-set cardinality on vertices 0..115: two distinct vertices are adjacent when their difference is divisible by 11 or their absolute difference is 17.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "L1",
+  "input": "cases/regression_fresh/L1.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Does there exist a binary assignment to variables x[0]..x[8] such that x[0]+x[1]+x[2]=2 and x[2]=x[5]?",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "L2",
+  "input": "cases/regression_fresh/L2.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count 13-digit strings in digits 0,1,2 in which consecutive digits differ and the total digit sum is 16.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "L3",
+  "input": "cases/regression_fresh/L3.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count assignments to 42 Boolean variables with values 0 or 1 such that two entries at distance 1 or 4 are never both 1.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "L4",
+  "input": "cases/regression_fresh/L4.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Determine whether every real x,y in [-10,10] satisfying x squared plus y squared <=16 also satisfies x+y<=5.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "N1",
+  "input": "cases/regression_fresh/N1.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count integers from 1 to 193 inclusive divisible by 7 or 11.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "N2",
+  "input": "cases/regression_fresh/N2.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count ordered pairs x,y, each in 1 through 210, whose product has remainder 8 modulo 41.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "N3",
+  "input": "cases/regression_fresh/N3.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count positive integers x at most 75,000,000 whose cube has remainder 1 modulo 91.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "N4",
+  "input": "cases/regression_fresh/N4.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count ordered pairs x,y in 1 through 80,000 such that 113 divides x+y and 17 divides xy.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "S1",
+  "input": "cases/regression_fresh/S1.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Find the smallest number m in 1..10 of labelled machines needed for 10 labelled unit jobs, with at most 4 jobs per machine.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "S2",
+  "input": "cases/regression_fresh/S2.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Meetings indexed 0..49 cannot both be attended when distinct indices differ by less than 5. Find the maximum number attended.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "S3",
+  "input": "cases/regression_fresh/S3.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Meetings indexed 0..109 cannot both be attended when their distinct indices have absolute difference 2 or 11. Maximise the number attended.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "S4",
+  "input": "cases/regression_fresh/S4.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count assignments of 27 labelled unit jobs to three labelled machines 0,1,2, each receiving at most 10 jobs.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "new_evaluate",
+  "expected": null,
+  "id": "01",
+  "input": "cases/new_evaluate/01.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count integers from -150 through 220 whose squared value leaves remainder 4 modulo 13.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "new_evaluate",
+  "expected": null,
+  "id": "02",
+  "input": "cases/new_evaluate/02.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Find the smallest integer from 40 through 1000 leaving remainders 5 modulo 17 and 9 modulo 19.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "new_evaluate",
+  "expected": null,
+  "id": "03",
+  "input": "cases/new_evaluate/03.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count ordered triples of integers from -3 to 5 with sum 4 and sum of squares at most 30.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "new_evaluate",
+  "expected": null,
+  "id": "04",
+  "input": "cases/new_evaluate/04.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Sum x*y over all integers x from 1 to 14 and all integers y from 1 to x.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "new_evaluate",
+  "expected": null,
+  "id": "05",
+  "input": "cases/new_evaluate/05.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count binary sequences of length 22 with no three consecutive ones and no two consecutive zeros.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "new_evaluate",
+  "expected": null,
+  "id": "06",
+  "input": "cases/new_evaluate/06.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count functions from the integers 1 through 7 to 0 through 2 for which each output is used at least once and at most three times.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "new_evaluate",
+  "expected": null,
+  "id": "07",
+  "input": "cases/new_evaluate/07.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count permutations of integers 1 through 7 whose neighboring entries differ by at least 3.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "new_evaluate",
+  "expected": null,
+  "id": "08",
+  "input": "cases/new_evaluate/08.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Choose a subset of integers 1 through 16 with total at most 36; maximize the sum of their squares.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "new_evaluate",
+  "expected": null,
+  "id": "09",
+  "input": "cases/new_evaluate/09.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "How many 4-element subsets of 1 through 14 have sum 29?",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "new_evaluate",
+  "expected": null,
+  "id": "10",
+  "input": "cases/new_evaluate/10.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Choose as many integers from 1 through 18 as possible so no distinct chosen numbers differ by 2 or 5.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "new_evaluate",
+  "expected": null,
+  "id": "11",
+  "input": "cases/new_evaluate/11.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "How many ways can the vertices numbered 0 through 8 of a 9-cycle be colored with three colors, with adjacent vertices distinct?",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "new_evaluate",
+  "expected": null,
+  "id": "12",
+  "input": "cases/new_evaluate/12.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "On a 4 by 4 board, maximize the number of selected cells with no two sharing a side.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "new_evaluate",
+  "expected": null,
+  "id": "13",
+  "input": "cases/new_evaluate/13.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Compute the exact sum of reciprocals of integers from 1 through 8.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "new_evaluate",
+  "expected": null,
+  "id": "14",
+  "input": "cases/new_evaluate/14.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Is there an integer from 2 through 20 whose square is 1 more than 3 times the integer?",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "new_evaluate",
+  "expected": null,
+  "id": "15",
+  "input": "cases/new_evaluate/15.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "For all real x between -3 and 3, does x squared exceed or equal x+2?",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "new_evaluate",
+  "expected": null,
+  "id": "16",
+  "input": "cases/new_evaluate/16.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Find the minimum of x to the fourth power minus 6 times x squared plus 11 on the real interval [-5,5].",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "new_design",
+  "expected": "construction",
+  "id": "01",
+  "input": "cases/new_design/01.json",
+  "modes": [
+   "compatibility"
+  ],
+  "statement": "Construct an integer between the two supplied integers, equal to the lower one whenever they differ.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "new_design",
+  "expected": "construction",
+  "id": "02",
+  "input": "cases/new_design/02.json",
+  "modes": [
+   "compatibility"
+  ],
+  "statement": "Construct an integer whose square equals the square of the input, and which is nonnegative.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "new_design",
+  "expected": "construction",
+  "id": "03",
+  "input": "cases/new_design/03.json",
+  "modes": [
+   "compatibility"
+  ],
+  "statement": "Construct an integer equal to the first input squared plus the second input.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "new_design",
+  "expected": "construction",
+  "id": "04",
+  "input": "cases/new_design/04.json",
+  "modes": [
+   "compatibility"
+  ],
+  "statement": "Construct the middle value of three supplied integers, allowing equality.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "new_design",
+  "expected": "construction",
+  "id": "05",
+  "input": "cases/new_design/05.json",
+  "modes": [
+   "compatibility"
+  ],
+  "statement": "Construct a Boolean indicating whether the two supplied integers have different strict signs (positive versus negative).",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "new_design",
+  "expected": "construction",
+  "id": "06",
+  "input": "cases/new_design/06.json",
+  "modes": [
+   "compatibility"
+  ],
+  "statement": "Construct a Boolean that is true exactly when the supplied pair has equal components or their sum is positive.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "new_design",
+  "expected": "construction",
+  "id": "07",
+  "input": "cases/new_design/07.json",
+  "modes": [
+   "compatibility"
+  ],
+  "statement": "Construct a Boolean agreeing with the first flag if the second flag is false, and with its negation if the second is true.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "new_design",
+  "expected": "construction",
+  "id": "08",
+  "input": "cases/new_design/08.json",
+  "modes": [
+   "compatibility"
+  ],
+  "statement": "Construct a pair whose first component is the sum of two integers and whose second is their difference.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "new_design",
+  "expected": "construction",
+  "id": "09",
+  "input": "cases/new_design/09.json",
+  "modes": [
+   "compatibility"
+  ],
+  "statement": "Construct a pair with the same two components as the given pair in reverse order.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "new_design",
+  "expected": "construction",
+  "id": "10",
+  "input": "cases/new_design/10.json",
+  "modes": [
+   "compatibility"
+  ],
+  "statement": "Construct an ordered pair containing both input integers in nondescending order.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "new_design",
+  "expected": "construction",
+  "id": "11",
+  "input": "cases/new_design/11.json",
+  "modes": [
+   "compatibility"
+  ],
+  "statement": "Construct an integer that is 1 when the input is odd and 0 when it is even.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "new_design",
+  "expected": "construction",
+  "id": "12",
+  "input": "cases/new_design/12.json",
+  "modes": [
+   "compatibility"
+  ],
+  "statement": "Construct an integer equal to the absolute difference of two integers.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "fresh_transfer",
+  "expected": null,
+  "id": "01",
+  "input": "cases/fresh_transfer/01.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count ternary sequences of length 45 with neighboring values differing in absolute value by exactly 1.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "fresh_transfer",
+  "expected": null,
+  "id": "02",
+  "input": "cases/fresh_transfer/02.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count binary sequences of length 40 in which two ones are never separated by a distance of 1 or 3 positions.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "fresh_transfer",
+  "expected": null,
+  "id": "03",
+  "input": "cases/fresh_transfer/03.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Sum the sum of squared symbols across all length-24 ternary sequences with unequal neighbors.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "fresh_transfer",
+  "expected": null,
+  "id": "04",
+  "input": "cases/fresh_transfer/04.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Maximise weighted ones in a length-38 binary sequence, weight at i equal to 1+i modulo 7, no two ones at distance 1 or 4.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "fresh_transfer",
+  "expected": null,
+  "id": "05",
+  "input": "cases/fresh_transfer/05.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count length-16 ternary sequences with sum 16 and unequal adjacent values.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "fresh_transfer",
+  "expected": null,
+  "id": "06",
+  "input": "cases/fresh_transfer/06.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count length-30 ternary sequences with 8 zeros, 10 ones, and 12 twos.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "fresh_transfer",
+  "expected": null,
+  "id": "07",
+  "input": "cases/fresh_transfer/07.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count length-24 ternary sequences where each of 12 consecutive nonoverlapping pairs has product at most 1.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "fresh_transfer",
+  "expected": null,
+  "id": "08",
+  "input": "cases/fresh_transfer/08.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count length-45 binary sequences where each of 15 successive nonoverlapping triples contains exactly two ones.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "fresh_transfer",
+  "expected": null,
+  "id": "09",
+  "input": "cases/fresh_transfer/09.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count proper three-colourings of a ladder with 14 rungs (28 vertices), horizontal edges on both rails and each rung.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "fresh_transfer",
+  "expected": null,
+  "id": "10",
+  "input": "cases/fresh_transfer/10.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Maximise weight sum of a subset of 1 through 28 (weight i modulo 5 plus one), no chosen pair differs by 3 or 7.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "fresh_breadth",
+  "expected": null,
+  "id": "11",
+  "input": "cases/fresh_breadth/11.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Sum x*y over 1<=y<=x<=35 with (x+y) modulo 4 equal to 1.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "fresh_breadth",
+  "expected": null,
+  "id": "12",
+  "input": "cases/fresh_breadth/12.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Compute the exact sum of (x+1)/(x squared+1) for x=1 through 15.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "fresh_breadth",
+  "expected": null,
+  "id": "13",
+  "input": "cases/fresh_breadth/13.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count ordered integer pairs from -70 through 70 with x squared+2y squared=162 and (x-y) modulo 3 equal to 1.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "fresh_breadth",
+  "expected": null,
+  "id": "14",
+  "input": "cases/fresh_breadth/14.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count permutations of 0 through 6 such that every neighboring sum is not divisible by 3.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "fresh_breadth",
+  "expected": null,
+  "id": "15",
+  "input": "cases/fresh_breadth/15.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "How many 5-element subsets of a 5x5 board share no row or column?",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "fresh_breadth",
+  "expected": null,
+  "id": "16",
+  "input": "cases/fresh_breadth/16.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Minimise (a-b)^2+(c-d)^2+a^2+d^2 for a,b,c,d in 0 through 13 with a+b+c+d=25.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "fresh_breadth",
+  "expected": null,
+  "id": "17",
+  "input": "cases/fresh_breadth/17.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count 11-element subsets of 1 through 24 whose sum equals 130.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "fresh_breadth",
+  "expected": null,
+  "id": "18",
+  "input": "cases/fresh_breadth/18.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Find the minimum of (x squared-7) squared+4 over real x in [-5,5].",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "fresh_breadth",
+  "expected": null,
+  "id": "19",
+  "input": "cases/fresh_breadth/19.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count the distinct real roots of x to the fourth minus 5x squared plus 4 in [-5,5].",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "fresh_breadth",
+  "expected": null,
+  "id": "20",
+  "input": "cases/fresh_breadth/20.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count integers from 1 to 2,000,000 for which x squared+x is divisible by 37.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v187_symbolic",
+  "expected": null,
+  "id": "01",
+  "input": "cases/v187_symbolic/01.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count x from 1 through 10^12 for which x squared plus 3x plus 2 is divisible by 101.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v187_symbolic",
+  "expected": null,
+  "id": "02",
+  "input": "cases/v187_symbolic/02.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count x from -10^10 through 10^10 with remainder 5 modulo 12 and square plus one remainder 10 modulo 25.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v187_symbolic",
+  "expected": null,
+  "id": "03",
+  "input": "cases/v187_symbolic/03.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count ordered pairs x,y each 1 through 250000 whose sum is divisible by 7 and product remainder 3 modulo 11.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v187_symbolic",
+  "expected": null,
+  "id": "04",
+  "input": "cases/v187_symbolic/04.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Find the smallest integer in [-10^12,10^12] whose remainders modulo 17 and 23 are 4 and 19 respectively.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v187_symbolic",
+  "expected": null,
+  "id": "05",
+  "input": "cases/v187_symbolic/05.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Sum (x cubed+1) modulo 17 for x from -100000000 to 100000000 whenever x modulo 13 equals 2.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v187_symbolic",
+  "expected": null,
+  "id": "06",
+  "input": "cases/v187_symbolic/06.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count distinct real roots of (x squared-3)(x squared-5)(x-1) in [-3,3].",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v187_symbolic",
+  "expected": null,
+  "id": "07",
+  "input": "cases/v187_symbolic/07.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Maximise 9-(x squared-5) squared over real x in [-4,4] with x nonnegative.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v187_symbolic",
+  "expected": null,
+  "id": "08",
+  "input": "cases/v187_symbolic/08.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Is it true for all real x,y in [-9,9] that x squared+y squared<=16 implies x+y<=6?",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v187_breadth",
+  "expected": null,
+  "id": "09",
+  "input": "cases/v187_breadth/09.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count ordered integer pairs x,y from 0 through 1500 with x+2y<=1200, 3x+y<=1600, and x+y divisible by 7.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v187_breadth",
+  "expected": null,
+  "id": "10",
+  "input": "cases/v187_breadth/10.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count length-28 ternary strings with unequal neighbors and total digit sum 23.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v187_breadth",
+  "expected": null,
+  "id": "11",
+  "input": "cases/v187_breadth/11.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Maximise weight of a subset of 1..35, weight 1+i modulo 6, with no pair of selected elements at distance 2 or 6.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v187_breadth",
+  "expected": null,
+  "id": "12",
+  "input": "cases/v187_breadth/12.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count permutations of 0 through 9 with neighboring entries differing by at least 2.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v187_breadth",
+  "expected": null,
+  "id": "13",
+  "input": "cases/v187_breadth/13.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Sum x*y for 1<=y<=x<=70 with x-y divisible by 9.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v187_breadth",
+  "expected": null,
+  "id": "14",
+  "input": "cases/v187_breadth/14.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Minimise a squared + 2b squared + 3c squared for a,b,c in 0..80 with a+b+c=73.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v187_breadth",
+  "expected": null,
+  "id": "15",
+  "input": "cases/v187_breadth/15.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count 6-element subsets of a 6 by 6 board with no shared row or column.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v187_breadth",
+  "expected": null,
+  "id": "16",
+  "input": "cases/v187_breadth/16.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Do there exist real x,y,z in [-5,5] with x squared+y squared+z squared<=9 and x+y+z>5?",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v188_representation",
+  "expected": null,
+  "id": "01",
+  "input": "cases/v188_representation/01.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Sum x cubed minus 4x plus 9 for x in [-10^9,10^9], with x%13=4 and x%9=2 and x>=-1234567.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v188_representation",
+  "expected": null,
+  "id": "02",
+  "input": "cases/v188_representation/02.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count x from -10^9 to 10^9 and y from -20 to 20 with (x*y+3)%17=4 and 2x+y<=123456.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v188_representation",
+  "expected": null,
+  "id": "03",
+  "input": "cases/v188_representation/03.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count x in [1,10^9], y in [-500,500], 3x-2y<120000003 and (x+2y)%11=7 and x>=2y.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v188_representation",
+  "expected": null,
+  "id": "04",
+  "input": "cases/v188_representation/04.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Minimise 7x-4y for x in [-10^10,10^10] and y in [1,80] with x+2y>=-12345, x%19=3 and (x-y)%8=1.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v188_representation",
+  "expected": null,
+  "id": "05",
+  "input": "cases/v188_representation/05.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count triples x in [1,10^8], y,z in [1,15] with x*y+z<=10000007 and (x+y*z)%23=7.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v188_representation",
+  "expected": null,
+  "id": "06",
+  "input": "cases/v188_representation/06.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count length 36 strings over 0,1,2,3 with successive digits different, digit sum 42 and exactly eight occurrences of 3.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v188_representation",
+  "expected": null,
+  "id": "07",
+  "input": "cases/v188_representation/07.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count length 23 ternary strings, each digit differs from the one two places later, and weighted digit sum sum((1+i%2)*q[i]) equals 30.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v188_representation",
+  "expected": null,
+  "id": "08",
+  "input": "cases/v188_representation/08.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count permutations of 0 through 10 with adjacent entries differing by 3 or more.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v188_breadth",
+  "expected": null,
+  "id": "09",
+  "input": "cases/v188_breadth/09.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Maximise weight 1+i%7 of a subset of 1..55 with no pair at distance 2,5,9.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v188_breadth",
+  "expected": null,
+  "id": "10",
+  "input": "cases/v188_breadth/10.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Maximise weighted sum (i%5+1)*q[i] of a length 30 binary string with no three consecutive ones and no pair of ones at distance 4.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v188_breadth",
+  "expected": null,
+  "id": "11",
+  "input": "cases/v188_breadth/11.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count 11-element subsets of 0..33 with no adjacent elements and exactly four selected multiples of 3.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v188_breadth",
+  "expected": null,
+  "id": "12",
+  "input": "cases/v188_breadth/12.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Maximise 3x-2y on [-12,12]^2 with 2(x-1)^2+(x-1)(y+2)+3(y+2)^2<=16.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v188_breadth",
+  "expected": null,
+  "id": "13",
+  "input": "cases/v188_breadth/13.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Minimise x+2y-3z on [-10,10]^3 where 3x^2+2xy+3y^2+2z^2<=25.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v188_breadth",
+  "expected": null,
+  "id": "14",
+  "input": "cases/v188_breadth/14.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Maximise x+y on [-5,5]^2 subject to x^2+y^2<=25 and x<=1.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v188_breadth",
+  "expected": null,
+  "id": "15",
+  "input": "cases/v188_breadth/15.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Smallest m from 1 through 12 such that 12 labelled jobs can be assigned to m labelled machines, each receiving at most 5 jobs.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v188_breadth",
+  "expected": null,
+  "id": "16",
+  "input": "cases/v188_breadth/16.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count ordered pairs x,y from -300 to 300 with x^2+y^2<=40000, xy divisible by 13 and x-y divisible by 5.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v189_composition",
+  "expected": null,
+  "id": "01",
+  "input": "cases/v189_composition/01.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count x,y in 1..100000 and z in 1..10^10 with x+y divisible by 127, xy divisible by 19, z squared<=10^12 and z%23=5.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v189_composition",
+  "expected": null,
+  "id": "02",
+  "input": "cases/v189_composition/02.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Sum x^2+2y over x in 1..10^8 and y in -10^6..10^6, x%11=3, y^2<=10000 and y%7=1.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v189_composition",
+  "expected": null,
+  "id": "03",
+  "input": "cases/v189_composition/03.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Smallest m in 1..10 such that nine labelled jobs of weight 1+j%3 can be assigned to m machines, each load at most 7.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v189_composition",
+  "expected": null,
+  "id": "04",
+  "input": "cases/v189_composition/04.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count m in 1..8 admitting assignment of 11 labelled jobs to m machines with capacity 4 per machine.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v189_composition",
+  "expected": null,
+  "id": "05",
+  "input": "cases/v189_composition/05.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count x in 1..50 for which some y in 1..x satisfies y^2+y=x.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v189_composition",
+  "expected": null,
+  "id": "06",
+  "input": "cases/v189_composition/06.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count x in [-10^7,10^7], y in [-40,40] with x^2+3y^2<=10^10, x%37=4 and y!=2.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v189_composition",
+  "expected": null,
+  "id": "07",
+  "input": "cases/v189_composition/07.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Maximise -(x-1234567)^4+17(x-1234567) on [-10^9,10^9] with x%5=2.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v189_composition",
+  "expected": null,
+  "id": "08",
+  "input": "cases/v189_composition/08.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count four coordinates a,b,c,d in [1,20000] with (a+b)%17=3, ab%5=0, (c+d)%13=2, cd%7=1.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v189_breadth",
+  "expected": null,
+  "id": "09",
+  "input": "cases/v189_breadth/09.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Largest subset of 1..18 with no three distinct terms forming an arithmetic progression.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v189_breadth",
+  "expected": null,
+  "id": "10",
+  "input": "cases/v189_breadth/10.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count length-28 strings on 0..3 with adjacent unequal digits, total digit sum 35, exactly five digits equal to 3.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v189_breadth",
+  "expected": null,
+  "id": "11",
+  "input": "cases/v189_breadth/11.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count permutations of 0..11 with adjacent entries differing by at least 3.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v189_breadth",
+  "expected": null,
+  "id": "12",
+  "input": "cases/v189_breadth/12.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Maximise x+y+z in [-5,5]^3 with x^2+y^2+z^2<=25, x<=1 and y<=1.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v189_breadth",
+  "expected": null,
+  "id": "13",
+  "input": "cases/v189_breadth/13.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Maximise x+2y+3z in [-5,5]^3 with x^2+y^2+z^2<=25, x=y and y<=1.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v189_breadth",
+  "expected": null,
+  "id": "14",
+  "input": "cases/v189_breadth/14.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Maximise x+y in [-10,10]^2 subject to x^2+y^2<=25 and (x-4)^2+y^2<=9.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v189_breadth",
+  "expected": null,
+  "id": "15",
+  "input": "cases/v189_breadth/15.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Count m in 1..20 such that at least five x in 1..m satisfy x^2%7=2.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v189_breadth",
+  "expected": null,
+  "id": "16",
+  "input": "cases/v189_breadth/16.json",
+  "modes": [
+   "baseline",
+   "empty",
+   "learned"
+  ],
+  "statement": "Maximise weight 1+i%5 on a subset of 1..90 with no pair at distances 2,5,7.",
+  "training_overlap": false
+ }
+]
