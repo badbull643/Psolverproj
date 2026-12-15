@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/abb108313f5c/v166/tests/v166_experiment.py", line 176, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/scratch/abb108313f5c/v166/tests/v166_experiment.py", line 160, in main
+    save('protocol',PROTOCOL);ns=names();prior=ns['V163'];m=train(prior);save('measured_preferences',m)
+                                                            ^^^^^^^^^^^^
+  File "/workspace/scratch/abb108313f5c/v166/tests/v166_experiment.py", line 115, in train
+    data=spec(label);base=run(label,'measure',prior,prior,data,capture=PROTOCOL['capture'],measuring=True)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/abb108313f5c/v166/tests/v166_experiment.py", line 82, in run
+    mode,d=data;rt=Runtime();b=budget();cost=C.Cost(PROTOCOL['work_cap']);bind=binding(mode,d,name)
+                                                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/abb108313f5c/v166/tests/v166_experiment.py", line 56, in binding
+    return Q.digest((mode,identity,tuple(sorted(vars(budget()).items())),PROTOCOL['work_cap'],name['name']))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/abb108313f5c/v166/psolve/task_population.py", line 25, in digest
+    return sha256(A.canonical(R.encode(x)).encode()).hexdigest()
+                              ^^^^^^^^^^^
+  File "/workspace/scratch/abb108313f5c/v166/psolve/reasoning.py", line 23, in encode
+    if type(value) is tuple: return ['tuple', [encode(a) for a in value]]
+                                               ^^^^^^^^^
+  File "/workspace/scratch/abb108313f5c/v166/psolve/reasoning.py", line 23, in encode
+    if type(value) is tuple: return ['tuple', [encode(a) for a in value]]
+                                               ^^^^^^^^^
+  File "/workspace/scratch/abb108313f5c/v166/psolve/reasoning.py", line 26, in encode
+    raise TypeError(f'not a portable proof value: {type(value).__name__}')
+TypeError: not a portable proof value: list
