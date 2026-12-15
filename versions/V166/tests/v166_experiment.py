@@ -51,7 +51,7 @@ class Measure(O.InterventionController):
 
 def binding(mode,data,name):
     if mode=='source':
-        t,p,g=data;identity=(R.encode(t),tuple(sorted(p.items())),g)
+        t,p,g=data;identity=(t,tuple(sorted(p.items())),g)
     else:identity=data[:2]
     return Q.digest((mode,identity,tuple(sorted(vars(budget()).items())),PROTOCOL['work_cap'],name['name']))
 def check(mode,data,cert):
