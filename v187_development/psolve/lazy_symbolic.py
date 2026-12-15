@@ -9,8 +9,15 @@ from . import residual_unified as U,terms as T,reasoning as R,program_kernel as 
 class Expr(U.Expr):
     def __init__(self,m):
         super().__init__(m);self.lowered={};self.free={};self.static_code={};self.literals={};self.opcache={};self.slot_nodes={}
+    @staticmethod
+    def literal_key(v):
+        # Preserve type recursively, including bool/int inside tuples and
+        # frozensets; Python equality alone is not structural identity.
+        if type(v) is tuple:return (tuple,tuple(Expr.literal_key(x) for x in v))
+        if type(v) is frozenset:return (frozenset,frozenset(Expr.literal_key(x) for x in v))
+        return (type(v),v)
     def lit(self,v):
-        key=(type(v),v)
+        key=self.literal_key(v)
         try:
             if key in self.literals:return self.literals[key]
         except TypeError:raise U.Unsupported('nonportable literal')

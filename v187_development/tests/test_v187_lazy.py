@@ -60,6 +60,12 @@ class LazyPrograms(unittest.TestCase):
   self.check('exists(q,tuples(reals(-8,8),reals(-8,8)),q[0]*q[0]+q[1]*q[1]<16 and q[0]+q[1]>5)',True)
   r=P.solve(self.query('count(x,reals(-1,1),x*x>=0)'));self.assertFalse(r['verified'])
   r=P.solve(self.query('maximum(x,reals(0,1),x,x<1)'));self.assertFalse(r['verified'])
+ def test_nested_literal_identity(self):
+  from psolve import lazy_symbolic as S,residual_unified as U
+  e=S.Expr(U.Meter(1000,time.monotonic()+1))
+  a=e.lit((True,(False,)));b=e.lit((1,(0,)))
+  self.assertNotEqual(a,b);self.assertIs(type(e.value(a)[0]),bool);self.assertIs(type(e.value(b)[0]),int)
+  self.assertNotEqual(e.lit(frozenset((True,))),e.lit(frozenset((1,))))
  def test_budget(self):
   r=P.solve(self.query('count(x,integers(1,1000000000),x*x%127==3)'),100,2)
   self.assertFalse(r['verified']);self.assertLessEqual(r['total_paid'],100)
