@@ -1,0 +1,46 @@
+{
+ "ablations": "V171_component_only first seed middle cap all families; V172_positional first seed middle cap four planted-separator families",
+ "arms": [
+  "V171",
+  "V172"
+ ],
+ "audit": "all certificates individually independently verified, all conditional branch/relabel tables checked; rerun first-seed middle-cap V171/V172 all 15 cells, exact relevant traces, standard regression subset",
+ "caps": [
+  64000,
+  192000,
+  576000
+ ],
+ "fairness": "same cap and inherited workers across all arms, V172 incremental planning including failures and structural checker charged in same proxy, pre-existing unmetered V171 metadata and inherited heuristic costs unchanged; internal table verification charged, external independent replay separate; wall and process CPU separately",
+ "families": [
+  "width1_repeat",
+  "width2_repeat",
+  "width3_permuted",
+  "width2_heterogeneous",
+  "random_connected"
+ ],
+ "generator": "balanced connected blocks <=12, separator width 1/2/3 with a pair and triple attachment per separator per block, separator pair/triple conflict when width>1, identical block+attachment pattern by size except heterogeneous, fully relabeled width3; random connected cycle plus pair/triple density; no oracle hints to solver",
+ "limitations": "two seeds at middle cap, first at others; repeated graph horizons not independent; synthetic planted separators; 120 inside existing hard 128 bound, no unlimited-size claim; no training, no G2 or blind benchmark",
+ "older_cap": 192000,
+ "older_controls": [
+  "V163",
+  "V166"
+ ],
+ "second_seed_cap": 192000,
+ "seeds": [
+  17201,
+  17202
+ ],
+ "sizes": [
+  48,
+  84,
+  120
+ ],
+ "solver_limits": {
+  "max_local": 128,
+  "meta_planning": "min(cap//2,80000)",
+  "permutation_cap": 64,
+  "search_nodes": "cap//64",
+  "separator_width": 3,
+  "table_entries": 131072
+ }
+}
