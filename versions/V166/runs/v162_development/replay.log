@@ -1,0 +1,12 @@
+grid6 12 12 literal and DAG replay checked
+grid7 14 14 literal and DAG replay checked
+cap3 9 9 literal and DAG replay checked
+interval29 11 11 literal and DAG replay checked
+coupled35 {'exact': True, 'lower': 15, 'replay': {'replay_nodes': 31, 'verified_nodes': 1}, 'upper': 15}
+random160 {'exact': False, 'lower': 16, 'replay': {'replay_nodes': 2875, 'verified_nodes': 1}, 'upper': 23}
+random161 {'exact': False, 'lower': 17, 'replay': {'replay_nodes': 2885, 'verified_nodes': 1}, 'upper': 23}
+random162 {'exact': False, 'lower': 16, 'replay': {'replay_nodes': 2859, 'verified_nodes': 1}, 'upper': 18}
+ablation grid6 0 11 12
+ablation grid6 1024 12 12
+ablation grid7 0 13 14
+ablation grid7 1024 14 14
