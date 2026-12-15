@@ -1,0 +1,146 @@
+[
+ {
+  "id": "01",
+  "description": "One coordinate and independent guard",
+  "phase": "direct",
+  "input": "cases/01.json"
+ },
+ {
+  "id": "02",
+  "description": "Two-sided interval and guard",
+  "phase": "direct",
+  "input": "cases/02.json"
+ },
+ {
+  "id": "03",
+  "description": "Difference compared at shifted boundary",
+  "phase": "linear",
+  "input": "cases/03.json"
+ },
+ {
+  "id": "04",
+  "description": "Shifted total with excluded sign",
+  "phase": "linear",
+  "input": "cases/04.json"
+ },
+ {
+  "id": "05",
+  "description": "Squared signed difference",
+  "phase": "nonlinear",
+  "input": "cases/05.json"
+ },
+ {
+  "id": "06",
+  "description": "Product with negative threshold",
+  "phase": "nonlinear",
+  "input": "cases/06.json"
+ },
+ {
+  "id": "07",
+  "description": "Squared norm compared to independent threshold",
+  "phase": "nonlinear",
+  "input": "cases/07.json"
+ },
+ {
+  "id": "08",
+  "description": "Two products compared",
+  "phase": "interaction",
+  "input": "cases/08.json"
+ },
+ {
+  "id": "09",
+  "description": "Three-term shifted sum",
+  "phase": "interaction",
+  "input": "cases/09.json"
+ },
+ {
+  "id": "10",
+  "description": "Sum and product interaction",
+  "phase": "interaction",
+  "input": "cases/10.json"
+ },
+ {
+  "id": "11",
+  "description": "Comparative chain",
+  "phase": "interaction",
+  "input": "cases/11.json"
+ },
+ {
+  "id": "12",
+  "description": "Four-input cross comparison",
+  "phase": "interaction",
+  "input": "cases/12.json"
+ },
+ {
+  "id": "13",
+  "description": "Disjunctive signs and Boolean guard",
+  "phase": "boolean",
+  "input": "cases/13.json"
+ },
+ {
+  "id": "14",
+  "description": "Two conditional alternatives",
+  "phase": "boolean",
+  "input": "cases/14.json"
+ },
+ {
+  "id": "15",
+  "description": "Pair difference guard",
+  "phase": "pair",
+  "input": "cases/15.json"
+ },
+ {
+  "id": "16",
+  "description": "Pair endpoints across two variables",
+  "phase": "pair",
+  "input": "cases/16.json"
+ },
+ {
+  "id": "17",
+  "description": "Pair product over integer threshold",
+  "phase": "pair",
+  "input": "cases/17.json"
+ },
+ {
+  "id": "18",
+  "description": "Strict middle within one coordinate",
+  "phase": "strict",
+  "input": "cases/18.json"
+ },
+ {
+  "id": "19",
+  "description": "Empty antecedent, guarded disjunction",
+  "phase": "strict",
+  "input": "cases/19.json"
+ },
+ {
+  "id": "20",
+  "description": "Universal conclusion with Boolean selector",
+  "phase": "strict",
+  "input": "cases/20.json"
+ },
+ {
+  "id": "21",
+  "description": "Alternative outside shifted conclusion",
+  "phase": "negative",
+  "input": "cases/21.json"
+ },
+ {
+  "id": "22",
+  "description": "Antecedent outside comparison",
+  "phase": "negative",
+  "input": "cases/22.json"
+ },
+ {
+  "id": "23",
+  "description": "Exactly one strict middle point",
+  "phase": "negative",
+  "input": "cases/23.json"
+ },
+ {
+  "id": "24",
+  "description": "No strict middle points",
+  "phase": "negative",
+  "input": "cases/24.json"
+ }
+]

@@ -1,0 +1,155 @@
+{
+ "alternative": [
+  "term",
+  "and",
+  [
+   [
+    "term",
+    "var",
+    [
+     [
+      "str",
+      "x0"
+     ]
+    ]
+   ],
+   [
+    "term",
+    "not",
+    [
+     [
+      "term",
+      "var",
+      [
+       [
+        "str",
+        "x1"
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ ],
+ "antecedent": [
+  "term",
+  "and",
+  [
+   [
+    "term",
+    "or",
+    [
+     [
+      "term",
+      "var",
+      [
+       [
+        "str",
+        "x0"
+       ]
+      ]
+     ],
+     [
+      "term",
+      "var",
+      [
+       [
+        "str",
+        "x1"
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "term",
+    "and",
+    [
+     [
+      "term",
+      "var",
+      [
+       [
+        "str",
+        "x2"
+       ]
+      ]
+     ],
+     [
+      "term",
+      "not",
+      [
+       [
+        "term",
+        "var",
+        [
+         [
+          "str",
+          "x3"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ ],
+ "conclusion": [
+  "term",
+  "or",
+  [
+   [
+    "term",
+    "var",
+    [
+     [
+      "str",
+      "x0"
+     ]
+    ]
+   ],
+   [
+    "term",
+    "var",
+    [
+     [
+      "str",
+      "x1"
+     ]
+    ]
+   ]
+  ]
+ ],
+ "inputs": [
+  {
+   "type": "bool",
+   "values": [
+    false,
+    true
+   ]
+  },
+  {
+   "type": "bool",
+   "values": [
+    false,
+    true
+   ]
+  },
+  {
+   "type": "bool",
+   "values": [
+    false,
+    true
+   ]
+  },
+  {
+   "type": "bool",
+   "values": [
+    false,
+    true
+   ]
+  }
+ ],
+ "kind": "auto_cut"
+}
