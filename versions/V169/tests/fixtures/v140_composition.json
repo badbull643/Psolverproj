@@ -1,0 +1,11 @@
+{
+ "description":"Frozen before implementation. Search over ordinary collection, mapping, reduction and quantification components. Train only on small finite feasibility truth tables, not known forbidden sets or C04. Score on validation-free representation work/size with ordinary minimum. Transfer unchanged V139 ten cases plus independent membership-dependent and objective controls. C02, C11, O12 and nested subset-dependent existential remain abstention controls. The normal form extension is an explicitly engineered finite-local-dependency composition; not fit on transfer outcomes.",
+ "train":[{"encoding":"directed_gap","parameters":{"N":6}},{"encoding":"repeat_unary","parameters":{"N":5}},{"encoding":"redundant","parameters":{"N":5}}],
+ "validation":[{"encoding":"directed_gap","parameters":{"N":8}},{"encoding":"repeat_unary","parameters":{"N":8}},{"encoding":"C01","parameters":{"size":3}}],
+ "prior_fixture":"tests/fixtures/v139_projection_extension.json",
+ "new_transfer":[{"encoding":"C05","parameters":{"size":3}},{"encoding":"C05","parameters":{"size":4}},{"encoding":"C05","parameters":{"size":7}},{"encoding":"C06","parameters":{"size":3}},{"encoding":"C06","parameters":{"size":4}},{"encoding":"C06","parameters":{"size":7}},{"encoding":"signed","parameters":{"N":7,"K":3}},{"encoding":"ambient","parameters":{"N":6}},{"encoding":"weighted","parameters":{"N":7,"K":3}}],
+ "unsupported":["C02","C11","O12","unsupported_nested"],
+ "assignment_cap":600000,"local_pattern_cap":2000000,"literal_cap":65536,"relation_check_cap":4096,
+ "search_cap":3000,"count_cap":100000,"restarts":32,"seed":0,
+ "search_grammar":{"select":["true","false","all"],"map":["identity","image_all","image_first","image_last"],"reduce":["identity","minimal","maximal"],"outer":["forall","exists"],"inner":["forall","exists"],"membership":["present","absent"],"negate":[false,true]}
+}
