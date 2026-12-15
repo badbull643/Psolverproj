@@ -1,0 +1,81 @@
+{
+ "accepted": false,
+ "candidate": [
+  0,
+  0,
+  0,
+  0
+ ],
+ "per_case": {
+  "fresh168a": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "fresh168b": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    3,
+    0,
+    2,
+    0
+   ]
+  ],
+  "fresh168c": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "reasons": [
+  "insufficient_validation_crossings"
+ ],
+ "support": {
+  "crossing_cases": [
+   "fresh168b"
+  ],
+  "leaf_cases": [
+   [
+    "fresh168b"
+   ],
+   [
+    "fresh168a",
+    "fresh168b",
+    "fresh168c"
+   ]
+  ],
+  "leaf_pairs": [
+   3,
+   11
+  ]
+ },
+ "uniform": [
+  3,
+  0,
+  2,
+  0
+ ]
+}
