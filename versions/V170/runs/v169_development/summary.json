@@ -1,0 +1,1356 @@
+{
+ "acquisition": {
+  "band": {
+   "allocated": 3456000,
+   "cost": {
+    "duplicated_prefix_proxy": 109832,
+    "entire_restart_proxy": 3008391,
+    "external_replay_proxy": 1338448,
+    "fingerprint_bytes": 54575739,
+    "fingerprint_seconds": 0.4581373359999361,
+    "interventions": 12,
+    "run_seconds": 8.723325647999957,
+    "runs": 18,
+    "term_tasks": 135,
+    "verify_seconds": 3.920751469000038
+   },
+   "direct_comparisons": 0,
+   "direct_strict": 0,
+   "direct_winners": {},
+   "disagreement_menus": 0,
+   "limit": 3456000,
+   "meta_seconds": 0.263964647000023,
+   "meta_transitions": 121,
+   "mode": "band",
+   "observed_crossing": [],
+   "observed_menus": 66,
+   "slots": 18,
+   "stop": "budget_exhausted",
+   "validation_gate": {
+    "accepted": false,
+    "candidate": [
+     0,
+     49356,
+     2,
+     0
+    ],
+    "per_case": {
+     "fresh169a": [
+      [
+       0,
+       49120,
+       1,
+       0
+      ],
+      [
+       0,
+       49120,
+       1,
+       0
+      ]
+     ],
+     "fresh169b": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "fresh169c": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "fresh169d": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "fresh169f": [
+      [
+       0,
+       236,
+       1,
+       0
+      ],
+      [
+       0,
+       236,
+       1,
+       0
+      ]
+     ]
+    },
+    "reasons": [
+     "insufficient_validation_crossings",
+     "no_strict_validation_loss_improvement"
+    ],
+    "support": {
+     "crossing_cases": [],
+     "leaf_cases": [
+      [],
+      [
+       "fresh169a",
+       "fresh169b",
+       "fresh169c",
+       "fresh169d",
+       "fresh169f"
+      ]
+     ],
+     "leaf_pairs": [
+      0,
+      6
+     ]
+    },
+    "uniform": [
+     0,
+     49356,
+     2,
+     0
+    ]
+   },
+   "wall_seconds": 13.00181770100005
+  },
+  "target": {
+   "allocated": 1152000,
+   "cost": {
+    "duplicated_prefix_proxy": 0,
+    "entire_restart_proxy": 886354,
+    "external_replay_proxy": 415712,
+    "fingerprint_bytes": 52757659,
+    "fingerprint_seconds": 0.5924724189999893,
+    "interventions": 0,
+    "run_seconds": 3.953715612999872,
+    "runs": 6,
+    "term_tasks": 35,
+    "verify_seconds": 1.3646978450000233
+   },
+   "direct_comparisons": 0,
+   "direct_strict": 0,
+   "direct_winners": {},
+   "disagreement_menus": 0,
+   "limit": 3456000,
+   "meta_seconds": 0.3809156110000913,
+   "meta_transitions": 102,
+   "mode": "target",
+   "observed_crossing": [],
+   "observed_menus": 66,
+   "slots": 6,
+   "stop": "plans_exhausted",
+   "validation_gate": {
+    "accepted": false,
+    "candidate": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "per_case": {},
+    "reasons": [
+     "insufficient_validation_crossings",
+     "no_strict_validation_loss_improvement"
+    ],
+    "support": {
+     "crossing_cases": [],
+     "leaf_cases": [
+      [],
+      []
+     ],
+     "leaf_pairs": [
+      0,
+      0
+     ]
+    },
+    "uniform": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "wall_seconds": 5.721386243999973
+  }
+ },
+ "transfer": {
+  "fresh169g": {
+   "V163": {
+    "branches": {
+     "other": 16
+    },
+    "cap": 192000,
+    "decisions": 16,
+    "external_replay_proxy": 86976,
+    "fallback": 0,
+    "nodes": 2718,
+    "paid": 191947,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 16138,
+     "term": 10
+    },
+    "search_cap": 3000,
+    "seconds": 0.3094664479999665,
+    "term_tasks": 10,
+    "verified": {
+     "certificate": true,
+     "exact": false,
+     "lower": 18,
+     "replay": {
+      "replay_nodes": 2718,
+      "verified_nodes": 1
+     },
+     "upper": 19
+    },
+    "verify_seconds": 0.15671085999997558
+   },
+   "V166": {
+    "branches": {
+     "other": 16
+    },
+    "cap": 192000,
+    "decisions": 16,
+    "external_replay_proxy": 66496,
+    "fallback": 1,
+    "nodes": 2102,
+    "paid": 181141,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 43325,
+     "recursive_bound": 1078,
+     "term": 15
+    },
+    "search_cap": 3000,
+    "seconds": 0.31369873299991013,
+    "term_tasks": 15,
+    "verified": {
+     "certificate": true,
+     "exact": true,
+     "lower": 19,
+     "replay": {
+      "replay_entries": 256,
+      "replay_nodes": 2070,
+      "verified_nodes": 3
+     },
+     "upper": 19
+    },
+    "verify_seconds": 0.09486307099996338
+   },
+   "candidate": {
+    "branches": {
+     "other": 1,
+     "right": 15
+    },
+    "cap": 192000,
+    "decisions": 16,
+    "external_replay_proxy": 66496,
+    "fallback": 1,
+    "nodes": 2102,
+    "paid": 181141,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 43325,
+     "recursive_bound": 1078,
+     "term": 30
+    },
+    "search_cap": 3000,
+    "seconds": 0.3303369269999621,
+    "term_tasks": 30,
+    "verified": {
+     "certificate": true,
+     "exact": true,
+     "lower": 19,
+     "replay": {
+      "replay_entries": 256,
+      "replay_nodes": 2070,
+      "verified_nodes": 3
+     },
+     "upper": 19
+    },
+    "verify_seconds": 0.08825692599998547
+   },
+   "extra_band": {
+    "branches": {
+     "other": 16
+    },
+    "cap": 768000,
+    "decisions": 16,
+    "external_replay_proxy": 66496,
+    "fallback": 1,
+    "nodes": 2102,
+    "paid": 181141,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 43325,
+     "recursive_bound": 1078,
+     "term": 15
+    },
+    "search_cap": 12000,
+    "seconds": 0.3116980039999362,
+    "term_tasks": 15,
+    "verified": {
+     "certificate": true,
+     "exact": true,
+     "lower": 19,
+     "replay": {
+      "replay_entries": 256,
+      "replay_nodes": 2070,
+      "verified_nodes": 3
+     },
+     "upper": 19
+    },
+    "verify_seconds": 0.0952544609999677
+   },
+   "extra_target": {
+    "branches": {
+     "other": 16
+    },
+    "cap": 384000,
+    "decisions": 16,
+    "external_replay_proxy": 66496,
+    "fallback": 1,
+    "nodes": 2102,
+    "paid": 181141,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 43325,
+     "recursive_bound": 1078,
+     "term": 15
+    },
+    "search_cap": 6000,
+    "seconds": 0.31150351300004786,
+    "term_tasks": 15,
+    "verified": {
+     "certificate": true,
+     "exact": true,
+     "lower": 19,
+     "replay": {
+      "replay_entries": 256,
+      "replay_nodes": 2070,
+      "verified_nodes": 3
+     },
+     "upper": 19
+    },
+    "verify_seconds": 0.09032039000010172
+   },
+   "uniform": {
+    "branches": {
+     "left": 15,
+     "other": 1
+    },
+    "cap": 192000,
+    "decisions": 16,
+    "external_replay_proxy": 66496,
+    "fallback": 1,
+    "nodes": 2102,
+    "paid": 181141,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 43325,
+     "recursive_bound": 1078,
+     "term": 15
+    },
+    "search_cap": 3000,
+    "seconds": 0.30496038900002986,
+    "term_tasks": 15,
+    "verified": {
+     "certificate": true,
+     "exact": true,
+     "lower": 19,
+     "replay": {
+      "replay_entries": 256,
+      "replay_nodes": 2070,
+      "verified_nodes": 3
+     },
+     "upper": 19
+    },
+    "verify_seconds": 0.0869410150000931
+   }
+  },
+  "fresh169h": {
+   "V163": {
+    "branches": {
+     "other": 13
+    },
+    "cap": 192000,
+    "decisions": 13,
+    "external_replay_proxy": 92320,
+    "fallback": 0,
+    "nodes": 2885,
+    "paid": 191938,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 2885,
+     "term": 7
+    },
+    "search_cap": 3000,
+    "seconds": 0.70850085699999,
+    "term_tasks": 7,
+    "verified": {
+     "certificate": true,
+     "exact": false,
+     "lower": 13,
+     "replay": {
+      "replay_nodes": 2885,
+      "verified_nodes": 1
+     },
+     "upper": 20
+    },
+    "verify_seconds": 0.32706231700001354
+   },
+   "V166": {
+    "branches": {
+     "other": 13
+    },
+    "cap": 192000,
+    "decisions": 13,
+    "external_replay_proxy": 32000,
+    "fallback": 0,
+    "nodes": 2162,
+    "paid": 186438,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 49129,
+     "recursive_bound": 2003,
+     "term": 12
+    },
+    "search_cap": 3000,
+    "seconds": 0.3499750180000092,
+    "term_tasks": 12,
+    "verified": {
+     "certificate": true,
+     "exact": false,
+     "lower": 15,
+     "replay": {
+      "replay_nodes": 1000,
+      "verified_nodes": 3
+     },
+     "upper": 22
+    },
+    "verify_seconds": 0.032392987000093854
+   },
+   "candidate": {
+    "branches": {
+     "left": 1,
+     "other": 2,
+     "right": 10
+    },
+    "cap": 192000,
+    "decisions": 13,
+    "external_replay_proxy": 32000,
+    "fallback": 0,
+    "nodes": 2162,
+    "paid": 186438,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 49129,
+     "recursive_bound": 2003,
+     "term": 23
+    },
+    "search_cap": 3000,
+    "seconds": 0.3600634239999181,
+    "term_tasks": 23,
+    "verified": {
+     "certificate": true,
+     "exact": false,
+     "lower": 15,
+     "replay": {
+      "replay_nodes": 1000,
+      "verified_nodes": 3
+     },
+     "upper": 22
+    },
+    "verify_seconds": 0.03475874399998702
+   },
+   "extra_band": {
+    "branches": {
+     "other": 48
+    },
+    "cap": 768000,
+    "decisions": 48,
+    "external_replay_proxy": 318624,
+    "fallback": 0,
+    "nodes": 10992,
+    "paid": 767979,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 57959,
+     "recursive_bound": 2003,
+     "term": 17
+    },
+    "search_cap": 12000,
+    "seconds": 2.2268940669999893,
+    "term_tasks": 17,
+    "verified": {
+     "certificate": true,
+     "exact": false,
+     "lower": 15,
+     "replay": {
+      "replay_nodes": 9957,
+      "verified_nodes": 3
+     },
+     "upper": 19
+    },
+    "verify_seconds": 0.984482187000026
+   },
+   "extra_target": {
+    "branches": {
+     "other": 25
+    },
+    "cap": 384000,
+    "decisions": 25,
+    "external_replay_proxy": 130208,
+    "fallback": 0,
+    "nodes": 5104,
+    "paid": 383994,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 52071,
+     "recursive_bound": 2003,
+     "term": 16
+    },
+    "search_cap": 6000,
+    "seconds": 1.0551052920000075,
+    "term_tasks": 16,
+    "verified": {
+     "certificate": true,
+     "exact": false,
+     "lower": 15,
+     "replay": {
+      "replay_nodes": 4069,
+      "verified_nodes": 3
+     },
+     "upper": 20
+    },
+    "verify_seconds": 0.4101184140000669
+   },
+   "uniform": {
+    "branches": {
+     "left": 11,
+     "other": 2
+    },
+    "cap": 192000,
+    "decisions": 13,
+    "external_replay_proxy": 32000,
+    "fallback": 0,
+    "nodes": 2162,
+    "paid": 186438,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 49129,
+     "recursive_bound": 2003,
+     "term": 12
+    },
+    "search_cap": 3000,
+    "seconds": 0.33372703300005924,
+    "term_tasks": 12,
+    "verified": {
+     "certificate": true,
+     "exact": false,
+     "lower": 15,
+     "replay": {
+      "replay_nodes": 1000,
+      "verified_nodes": 3
+     },
+     "upper": 22
+    },
+    "verify_seconds": 0.03609691400004067
+   }
+  },
+  "fresh169i": {
+   "V163": {
+    "branches": {
+     "other": 13
+    },
+    "cap": 192000,
+    "decisions": 13,
+    "external_replay_proxy": 92480,
+    "fallback": 0,
+    "nodes": 2890,
+    "paid": 191956,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 2890,
+     "term": 6
+    },
+    "search_cap": 3000,
+    "seconds": 0.6712102090000371,
+    "term_tasks": 6,
+    "verified": {
+     "certificate": true,
+     "exact": false,
+     "lower": 18,
+     "replay": {
+      "replay_nodes": 2890,
+      "verified_nodes": 1
+     },
+     "upper": 23
+    },
+    "verify_seconds": 0.3130198300000302
+   },
+   "V166": {
+    "branches": {
+     "other": 16
+    },
+    "cap": 192000,
+    "decisions": 16,
+    "external_replay_proxy": 46080,
+    "fallback": 0,
+    "nodes": 2054,
+    "paid": 191962,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 56522,
+     "recursive_bound": 614,
+     "term": 14
+    },
+    "search_cap": 3000,
+    "seconds": 0.5428367640000715,
+    "term_tasks": 14,
+    "verified": {
+     "certificate": true,
+     "exact": false,
+     "lower": 19,
+     "replay": {
+      "replay_nodes": 1440,
+      "verified_nodes": 1
+     },
+     "upper": 24
+    },
+    "verify_seconds": 0.1746189250000043
+   },
+   "candidate": {
+    "branches": {
+     "other": 1,
+     "right": 15
+    },
+    "cap": 192000,
+    "decisions": 16,
+    "external_replay_proxy": 46080,
+    "fallback": 0,
+    "nodes": 2054,
+    "paid": 191962,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 56522,
+     "recursive_bound": 614,
+     "term": 29
+    },
+    "search_cap": 3000,
+    "seconds": 0.5357866819999799,
+    "term_tasks": 29,
+    "verified": {
+     "certificate": true,
+     "exact": false,
+     "lower": 19,
+     "replay": {
+      "replay_nodes": 1440,
+      "verified_nodes": 1
+     },
+     "upper": 24
+    },
+    "verify_seconds": 0.1740228889999571
+   },
+   "extra_band": {
+    "branches": {
+     "other": 51
+    },
+    "cap": 768000,
+    "decisions": 51,
+    "external_replay_proxy": 329504,
+    "fallback": 0,
+    "nodes": 10911,
+    "paid": 767980,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 65379,
+     "recursive_bound": 614,
+     "term": 16
+    },
+    "search_cap": 12000,
+    "seconds": 2.3848006169999962,
+    "term_tasks": 16,
+    "verified": {
+     "certificate": true,
+     "exact": false,
+     "lower": 19,
+     "replay": {
+      "replay_nodes": 10297,
+      "verified_nodes": 1
+     },
+     "upper": 22
+    },
+    "verify_seconds": 1.1309627150000097
+   },
+   "extra_target": {
+    "branches": {
+     "other": 28
+    },
+    "cap": 384000,
+    "decisions": 28,
+    "external_replay_proxy": 140512,
+    "fallback": 0,
+    "nodes": 5005,
+    "paid": 383970,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 59473,
+     "recursive_bound": 614,
+     "term": 15
+    },
+    "search_cap": 6000,
+    "seconds": 1.1043028069999536,
+    "term_tasks": 15,
+    "verified": {
+     "certificate": true,
+     "exact": false,
+     "lower": 19,
+     "replay": {
+      "replay_nodes": 4391,
+      "verified_nodes": 1
+     },
+     "upper": 23
+    },
+    "verify_seconds": 0.45289860499997303
+   },
+   "uniform": {
+    "branches": {
+     "left": 15,
+     "other": 1
+    },
+    "cap": 192000,
+    "decisions": 16,
+    "external_replay_proxy": 46080,
+    "fallback": 0,
+    "nodes": 2054,
+    "paid": 191962,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 56522,
+     "recursive_bound": 614,
+     "term": 14
+    },
+    "search_cap": 3000,
+    "seconds": 0.5849799080000366,
+    "term_tasks": 14,
+    "verified": {
+     "certificate": true,
+     "exact": false,
+     "lower": 19,
+     "replay": {
+      "replay_nodes": 1440,
+      "verified_nodes": 1
+     },
+     "upper": 24
+    },
+    "verify_seconds": 0.18316647000006014
+   }
+  },
+  "fresh169j": {
+   "V163": {
+    "branches": {
+     "other": 15
+    },
+    "cap": 192000,
+    "decisions": 15,
+    "external_replay_proxy": 90464,
+    "fallback": 0,
+    "nodes": 2827,
+    "paid": 191968,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 9807,
+     "term": 7
+    },
+    "search_cap": 3000,
+    "seconds": 0.2021220719999519,
+    "term_tasks": 7,
+    "verified": {
+     "certificate": true,
+     "exact": false,
+     "lower": 16,
+     "replay": {
+      "replay_nodes": 2827,
+      "verified_nodes": 1
+     },
+     "upper": 17
+    },
+    "verify_seconds": 0.09267014500005644
+   },
+   "V166": {
+    "branches": {
+     "other": 9
+    },
+    "cap": 192000,
+    "decisions": 9,
+    "external_replay_proxy": 26440,
+    "fallback": 0,
+    "nodes": 858,
+    "paid": 73984,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 16582,
+     "recursive_bound": 354,
+     "term": 9
+    },
+    "search_cap": 3000,
+    "seconds": 0.17328909999991993,
+    "term_tasks": 9,
+    "verified": {
+     "certificate": true,
+     "exact": true,
+     "lower": 17,
+     "replay": {
+      "replay_entries": 8,
+      "replay_nodes": 826,
+      "verified_nodes": 3
+     },
+     "upper": 17
+    },
+    "verify_seconds": 0.03992055599997002
+   },
+   "candidate": {
+    "branches": {
+     "other": 1,
+     "right": 8
+    },
+    "cap": 192000,
+    "decisions": 9,
+    "external_replay_proxy": 26440,
+    "fallback": 0,
+    "nodes": 858,
+    "paid": 73984,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 16582,
+     "recursive_bound": 354,
+     "term": 17
+    },
+    "search_cap": 3000,
+    "seconds": 0.15677815699996245,
+    "term_tasks": 17,
+    "verified": {
+     "certificate": true,
+     "exact": true,
+     "lower": 17,
+     "replay": {
+      "replay_entries": 8,
+      "replay_nodes": 826,
+      "verified_nodes": 3
+     },
+     "upper": 17
+    },
+    "verify_seconds": 0.03375999200000024
+   },
+   "extra_band": {
+    "branches": {
+     "other": 9
+    },
+    "cap": 768000,
+    "decisions": 9,
+    "external_replay_proxy": 26440,
+    "fallback": 0,
+    "nodes": 858,
+    "paid": 73984,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 16582,
+     "recursive_bound": 354,
+     "term": 9
+    },
+    "search_cap": 12000,
+    "seconds": 0.1427723289999676,
+    "term_tasks": 9,
+    "verified": {
+     "certificate": true,
+     "exact": true,
+     "lower": 17,
+     "replay": {
+      "replay_entries": 8,
+      "replay_nodes": 826,
+      "verified_nodes": 3
+     },
+     "upper": 17
+    },
+    "verify_seconds": 0.03757287600001291
+   },
+   "extra_target": {
+    "branches": {
+     "other": 9
+    },
+    "cap": 384000,
+    "decisions": 9,
+    "external_replay_proxy": 26440,
+    "fallback": 0,
+    "nodes": 858,
+    "paid": 73984,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 16582,
+     "recursive_bound": 354,
+     "term": 9
+    },
+    "search_cap": 6000,
+    "seconds": 0.14622367499998745,
+    "term_tasks": 9,
+    "verified": {
+     "certificate": true,
+     "exact": true,
+     "lower": 17,
+     "replay": {
+      "replay_entries": 8,
+      "replay_nodes": 826,
+      "verified_nodes": 3
+     },
+     "upper": 17
+    },
+    "verify_seconds": 0.03404654099995241
+   },
+   "uniform": {
+    "branches": {
+     "left": 8,
+     "other": 1
+    },
+    "cap": 192000,
+    "decisions": 9,
+    "external_replay_proxy": 26440,
+    "fallback": 0,
+    "nodes": 858,
+    "paid": 73984,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 16582,
+     "recursive_bound": 354,
+     "term": 9
+    },
+    "search_cap": 3000,
+    "seconds": 0.14193326199995226,
+    "term_tasks": 9,
+    "verified": {
+     "certificate": true,
+     "exact": true,
+     "lower": 17,
+     "replay": {
+      "replay_entries": 8,
+      "replay_nodes": 826,
+      "verified_nodes": 3
+     },
+     "upper": 17
+    },
+    "verify_seconds": 0.03319473099998049
+   }
+  },
+  "grid7": {
+   "V163": {
+    "branches": {
+     "other": 19
+    },
+    "cap": 192000,
+    "decisions": 19,
+    "external_replay_proxy": 128,
+    "fallback": 0,
+    "nodes": 2585,
+    "paid": 148808,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 53745,
+     "recursive_bound": 128,
+     "term": 11
+    },
+    "search_cap": 3000,
+    "seconds": 2.528690079999933,
+    "term_tasks": 11,
+    "verified": {
+     "certificate": true,
+     "exact": true,
+     "lower": 14,
+     "replay": {
+      "cache_hits": 13,
+      "replay_entries": 128,
+      "verified_nodes": 2
+     },
+     "upper": 14
+    },
+    "verify_seconds": 0.009623803999943448
+   },
+   "V166": {
+    "branches": {
+     "other": 14
+    },
+    "cap": 192000,
+    "decisions": 14,
+    "external_replay_proxy": 58210,
+    "fallback": 1,
+    "nodes": 1309,
+    "paid": 188180,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 55262,
+     "recursive_bound": 26129,
+     "term": 15
+    },
+    "search_cap": 3000,
+    "seconds": 1.1996204220000095,
+    "term_tasks": 15,
+    "verified": {
+     "certificate": true,
+     "exact": true,
+     "lower": 14,
+     "replay": {
+      "cache_hits": 13,
+      "replay_entries": 24962,
+      "replay_nodes": 1039,
+      "verified_nodes": 12
+     },
+     "upper": 14
+    },
+    "verify_seconds": 0.2617902120000508
+   },
+   "candidate": {
+    "branches": {
+     "left": 1,
+     "right": 18
+    },
+    "cap": 192000,
+    "decisions": 19,
+    "external_replay_proxy": 128,
+    "fallback": 1,
+    "nodes": 2758,
+    "paid": 154344,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 53918,
+     "recursive_bound": 128,
+     "term": 31
+    },
+    "search_cap": 3000,
+    "seconds": 2.647627692999947,
+    "term_tasks": 31,
+    "verified": {
+     "certificate": true,
+     "exact": true,
+     "lower": 14,
+     "replay": {
+      "cache_hits": 13,
+      "replay_entries": 128,
+      "verified_nodes": 2
+     },
+     "upper": 14
+    },
+    "verify_seconds": 0.008209877000012966
+   },
+   "extra_band": {
+    "branches": {
+     "other": 12
+    },
+    "cap": 768000,
+    "decisions": 12,
+    "external_replay_proxy": 73832,
+    "fallback": 0,
+    "nodes": 2327,
+    "paid": 214392,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 55152,
+     "recursive_bound": 10879,
+     "term": 12
+    },
+    "search_cap": 12000,
+    "seconds": 1.3386993350000012,
+    "term_tasks": 12,
+    "verified": {
+     "certificate": true,
+     "exact": true,
+     "lower": 14,
+     "replay": {
+      "cache_hits": 15,
+      "replay_entries": 8584,
+      "replay_nodes": 2039,
+      "verified_nodes": 10
+     },
+     "upper": 14
+    },
+    "verify_seconds": 0.2129384969999819
+   },
+   "extra_target": {
+    "branches": {
+     "other": 12
+    },
+    "cap": 384000,
+    "decisions": 12,
+    "external_replay_proxy": 73832,
+    "fallback": 0,
+    "nodes": 2327,
+    "paid": 214392,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 55152,
+     "recursive_bound": 10879,
+     "term": 12
+    },
+    "search_cap": 6000,
+    "seconds": 1.3842129399999976,
+    "term_tasks": 12,
+    "verified": {
+     "certificate": true,
+     "exact": true,
+     "lower": 14,
+     "replay": {
+      "cache_hits": 15,
+      "replay_entries": 8584,
+      "replay_nodes": 2039,
+      "verified_nodes": 10
+     },
+     "upper": 14
+    },
+    "verify_seconds": 0.43135714499999267
+   },
+   "uniform": {
+    "branches": {
+     "left": 12,
+     "other": 2
+    },
+    "cap": 192000,
+    "decisions": 14,
+    "external_replay_proxy": 58210,
+    "fallback": 1,
+    "nodes": 1309,
+    "paid": 188180,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 55262,
+     "recursive_bound": 26129,
+     "term": 15
+    },
+    "search_cap": 3000,
+    "seconds": 1.0122997760000203,
+    "term_tasks": 15,
+    "verified": {
+     "certificate": true,
+     "exact": true,
+     "lower": 14,
+     "replay": {
+      "cache_hits": 13,
+      "replay_entries": 24962,
+      "replay_nodes": 1039,
+      "verified_nodes": 12
+     },
+     "upper": 14
+    },
+    "verify_seconds": 0.15114342499998656
+   }
+  },
+  "random161": {
+   "V163": {
+    "branches": {
+     "other": 13
+    },
+    "cap": 192000,
+    "decisions": 13,
+    "external_replay_proxy": 92320,
+    "fallback": 0,
+    "nodes": 2885,
+    "paid": 191968,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 2885,
+     "term": 7
+    },
+    "search_cap": 3000,
+    "seconds": 0.6279016140000522,
+    "term_tasks": 7,
+    "verified": {
+     "certificate": true,
+     "exact": false,
+     "lower": 17,
+     "replay": {
+      "replay_nodes": 2885,
+      "verified_nodes": 1
+     },
+     "upper": 23
+    },
+    "verify_seconds": 0.2943426220000447
+   },
+   "V166": {
+    "branches": {
+     "other": 18
+    },
+    "cap": 192000,
+    "decisions": 18,
+    "external_replay_proxy": 12768,
+    "fallback": 0,
+    "nodes": 1989,
+    "paid": 149136,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 59267,
+     "recursive_bound": 674,
+     "term": 15
+    },
+    "search_cap": 3000,
+    "seconds": 0.37629554299996926,
+    "term_tasks": 15,
+    "verified": {
+     "certificate": true,
+     "exact": false,
+     "lower": 17,
+     "replay": {
+      "replay_nodes": 399,
+      "verified_nodes": 3
+     },
+     "upper": 23
+    },
+    "verify_seconds": 0.01250780800000939
+   },
+   "candidate": {
+    "branches": {
+     "left": 4,
+     "right": 11
+    },
+    "cap": 192000,
+    "decisions": 15,
+    "external_replay_proxy": 63904,
+    "fallback": 0,
+    "nodes": 1997,
+    "paid": 192000,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 59949,
+     "term": 27
+    },
+    "search_cap": 3000,
+    "seconds": 0.5515363380000053,
+    "term_tasks": 27,
+    "verified": {
+     "certificate": true,
+     "exact": false,
+     "lower": 17,
+     "replay": {
+      "replay_nodes": 1997,
+      "verified_nodes": 1
+     },
+     "upper": 24
+    },
+    "verify_seconds": 0.2145875700000488
+   },
+   "extra_band": {
+    "branches": {
+     "other": 52
+    },
+    "cap": 768000,
+    "decisions": 52,
+    "external_replay_proxy": 337216,
+    "fallback": 0,
+    "nodes": 10845,
+    "paid": 767984,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 68123,
+     "recursive_bound": 674,
+     "term": 17
+    },
+    "search_cap": 12000,
+    "seconds": 1.9517684550000922,
+    "term_tasks": 17,
+    "verified": {
+     "certificate": true,
+     "exact": false,
+     "lower": 17,
+     "replay": {
+      "replay_nodes": 10538,
+      "verified_nodes": 3
+     },
+     "upper": 21
+    },
+    "verify_seconds": 0.8671627149999495
+   },
+   "extra_target": {
+    "branches": {
+     "other": 29
+    },
+    "cap": 384000,
+    "decisions": 29,
+    "external_replay_proxy": 12768,
+    "fallback": 0,
+    "nodes": 4943,
+    "paid": 246656,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 62221,
+     "recursive_bound": 674,
+     "term": 15
+    },
+    "search_cap": 6000,
+    "seconds": 0.6706315590000713,
+    "term_tasks": 15,
+    "verified": {
+     "certificate": true,
+     "exact": false,
+     "lower": 17,
+     "replay": {
+      "replay_nodes": 399,
+      "verified_nodes": 3
+     },
+     "upper": 23
+    },
+    "verify_seconds": 0.013714824999965458
+   },
+   "uniform": {
+    "branches": {
+     "left": 16,
+     "other": 2
+    },
+    "cap": 192000,
+    "decisions": 18,
+    "external_replay_proxy": 12768,
+    "fallback": 0,
+    "nodes": 1989,
+    "paid": 149136,
+    "population_work": {
+     "evidence_checkpoint": 0,
+     "evidence_lane": 59267,
+     "recursive_bound": 674,
+     "term": 15
+    },
+    "search_cap": 3000,
+    "seconds": 0.3588346439998986,
+    "term_tasks": 15,
+    "verified": {
+     "certificate": true,
+     "exact": false,
+     "lower": 17,
+     "replay": {
+      "replay_nodes": 399,
+      "verified_nodes": 3
+     },
+     "upper": 23
+    },
+    "verify_seconds": 0.013570006000009016
+   }
+  }
+ }
+}

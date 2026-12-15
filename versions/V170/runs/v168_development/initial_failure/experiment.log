@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/abb108313f5c/v168/tests/v168_experiment.py", line 169, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/scratch/abb108313f5c/v168/tests/v168_experiment.py", line 143, in main
+    m=measure('train',PROTOCOL['training'],PROTOCOL['training_caps'],prior,scoped);save('measured_preferences',m)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/abb108313f5c/v168/tests/v168_experiment.py", line 105, in measure
+    base=run(case,'measure',prior,prior,scoped,d,cap,capture=PROTOCOL['capture'],measuring=True)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/abb108313f5c/v168/tests/v168_experiment.py", line 75, in run
+    t=time.monotonic();cert=D.drain(c.optimize(d[0],d[1],b.search_nodes));sec=time.monotonic()-t
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/abb108313f5c/v168/psolve/recursive_bounds.py", line 350, in drain
+    try:next(gen)
+        ^^^^^^^^^
+  File "/workspace/scratch/abb108313f5c/v168/psolve/evidence_allocation.py", line 173, in optimize
+    if k not in candidate_cache:candidate_cache[k]=self.candidate_info(c,g)
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/abb108313f5c/v168/psolve/costed_bounds.py", line 77, in candidate_info
+    k=D.identity(len(vs),es);u,cost=self.predict(len(vs),es)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/abb108313f5c/v168/psolve/costed_bounds.py", line 59, in predict
+    prior=self.feedback[self.band(n)]
+                        ^^^^^^^^^^^^
+TypeError: Measure.band() takes 1 positional argument but 2 were given
