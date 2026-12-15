@@ -72,7 +72,7 @@ Provenance: Daniel's ideas motivate distinction of necessary information, typed 
 
 ## Replay and artifacts
 
-The complete raw `runs/v166_development.tar.gz` (328 KiB) is retained in the experimental workspace, with SHA-256 manifest inside. Its direct GitHub upload was rejected by the security reviewer; explicit user approval is pending. This checkpoint includes source, protocol, aggregate status, replay code and the small named result definition, NOT the full raw run (or raw measurements/logs). The initial pre-task failure log is in the frozen lineage. Full audit of the preserved raw archive requires obtaining that archive. With the raw archive placed in `versions/V166/runs/`:
+The complete raw `runs/v166_development.tar.gz` (328 KiB) is included in this version, with SHA-256 manifest inside. The initial upload was blocked pending explicit user authorization; Daniel authorized the archive upload, and the publication-only commit now includes the untouched archive. Its Git blob ID matches the local archive exactly. No experiment was rerun or altered for this update. The initial pre-task failure log remains in the frozen lineage. From `versions/V166`:
 
 ```
 tar -xzf runs/v166_development.tar.gz
@@ -82,7 +82,7 @@ PYTHONPATH=.:tests python tests/v166_replay.py --prefix-replay
 PYTHONPATH=.:tests python -m unittest -v test_scoped_preferences
 ```
 
-Full primary rerun: fresh copy, `PYTHONPATH=.:tests python tests/v166_experiment.py`. Historical fixture restore required for full suite. Raw output archive SHA-256: `f760a97c7498356663ee54628b062a328ea9cccdcee08dab8df8f9d355405277`. Do not treat this hash as evidence of remote archive publication.
+Full primary rerun: fresh copy, `PYTHONPATH=.:tests python tests/v166_experiment.py`. Historical fixture restore required for full suite. Raw output archive SHA-256: `f760a97c7498356663ee54628b062a328ea9cccdcee08dab8df8f9d355405277`. Git blob ID: `8c4d359c299912855ff19aff5d001d53d6eefc63`.
 
 ## Next (V167) — discovering state-dependent applicability and value of missing information
 
