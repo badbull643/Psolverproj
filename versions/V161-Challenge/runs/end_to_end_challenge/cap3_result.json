@@ -1,0 +1,927 @@
+{
+ "conflicts": 117,
+ "direct_baseline_afterwards": [
+  {
+   "actual": 3000,
+   "cap": 3000,
+   "lower": 9,
+   "seconds": 0.12048172400000112,
+   "stop": "node_cutoff",
+   "upper": 13
+  },
+  {
+   "actual": 100000,
+   "cap": 100000,
+   "lower": 9,
+   "seconds": 1.856588869999996,
+   "stop": "node_cutoff",
+   "upper": 10
+  }
+ ],
+ "ground": 27,
+ "independent_verification_seconds": 1.995560075999947,
+ "label": "cap3",
+ "nominal_subsets": 134217728,
+ "optimization_seconds": 3.5309047000000646,
+ "proof_task": "071976064970d40e2250d0e0d5a4086d6aaf4ccf4d1d6a5e75a022e46ef8e008",
+ "representation_seconds": 8.096460469000249,
+ "representation_trials": 1536,
+ "result": {
+  "lower": 9,
+  "upper": 9
+ },
+ "root": "dag_46b5ab30ba64523a880fd430407ac56e401a2fe49589dcb9da26de5c893804cf",
+ "route": "synthesized_transport",
+ "source": {
+  "parameters": {
+   "N": 3
+  },
+  "term": [
+   "term",
+   "maximum",
+   [
+    [
+     "term",
+     "var",
+     [
+      [
+       "str",
+       "S"
+      ]
+     ]
+    ],
+    [
+     "term",
+     "dom_subsets",
+     [
+      [
+       "term",
+       "dom_sequences",
+       [
+        [
+         "term",
+         "dom_integers",
+         [
+          [
+           "term",
+           "const",
+           [
+            [
+             "int",
+             0
+            ]
+           ]
+          ],
+          [
+           "term",
+           "const",
+           [
+            [
+             "int",
+             2
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "term",
+         "param",
+         [
+          [
+           "str",
+           "N"
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "term",
+       "const",
+       [
+        [
+         "none"
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "term",
+     "card",
+     [
+      [
+       "term",
+       "var",
+       [
+        [
+         "str",
+         "S"
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "term",
+     "forall",
+     [
+      [
+       "term",
+       "var",
+       [
+        [
+         "str",
+         "a"
+        ]
+       ]
+      ],
+      [
+       "term",
+       "var",
+       [
+        [
+         "str",
+         "S"
+        ]
+       ]
+      ],
+      [
+       "term",
+       "forall",
+       [
+        [
+         "term",
+         "var",
+         [
+          [
+           "str",
+           "b"
+          ]
+         ]
+        ],
+        [
+         "term",
+         "var",
+         [
+          [
+           "str",
+           "S"
+          ]
+         ]
+        ],
+        [
+         "term",
+         "forall",
+         [
+          [
+           "term",
+           "var",
+           [
+            [
+             "str",
+             "c"
+            ]
+           ]
+          ],
+          [
+           "term",
+           "var",
+           [
+            [
+             "str",
+             "S"
+            ]
+           ]
+          ],
+          [
+           "term",
+           "not",
+           [
+            [
+             "term",
+             "and",
+             [
+              [
+               "term",
+               "and",
+               [
+                [
+                 "term",
+                 "and",
+                 [
+                  [
+                   "term",
+                   "ne",
+                   [
+                    [
+                     "term",
+                     "var",
+                     [
+                      [
+                       "str",
+                       "a"
+                      ]
+                     ]
+                    ],
+                    [
+                     "term",
+                     "var",
+                     [
+                      [
+                       "str",
+                       "b"
+                      ]
+                     ]
+                    ]
+                   ]
+                  ],
+                  [
+                   "term",
+                   "ne",
+                   [
+                    [
+                     "term",
+                     "var",
+                     [
+                      [
+                       "str",
+                       "a"
+                      ]
+                     ]
+                    ],
+                    [
+                     "term",
+                     "var",
+                     [
+                      [
+                       "str",
+                       "c"
+                      ]
+                     ]
+                    ]
+                   ]
+                  ]
+                 ]
+                ],
+                [
+                 "term",
+                 "ne",
+                 [
+                  [
+                   "term",
+                   "var",
+                   [
+                    [
+                     "str",
+                     "b"
+                    ]
+                   ]
+                  ],
+                  [
+                   "term",
+                   "var",
+                   [
+                    [
+                     "str",
+                     "c"
+                    ]
+                   ]
+                  ]
+                 ]
+                ]
+               ]
+              ],
+              [
+               "term",
+               "forall",
+               [
+                [
+                 "term",
+                 "var",
+                 [
+                  [
+                   "str",
+                   "i"
+                  ]
+                 ]
+                ],
+                [
+                 "term",
+                 "dom_integers",
+                 [
+                  [
+                   "term",
+                   "const",
+                   [
+                    [
+                     "int",
+                     0
+                    ]
+                   ]
+                  ],
+                  [
+                   "term",
+                   "sub",
+                   [
+                    [
+                     "term",
+                     "param",
+                     [
+                      [
+                       "str",
+                       "N"
+                      ]
+                     ]
+                    ],
+                    [
+                     "term",
+                     "const",
+                     [
+                      [
+                       "int",
+                       1
+                      ]
+                     ]
+                    ]
+                   ]
+                  ]
+                 ]
+                ],
+                [
+                 "term",
+                 "eq",
+                 [
+                  [
+                   "term",
+                   "mod",
+                   [
+                    [
+                     "term",
+                     "add",
+                     [
+                      [
+                       "term",
+                       "add",
+                       [
+                        [
+                         "term",
+                         "index",
+                         [
+                          [
+                           "term",
+                           "var",
+                           [
+                            [
+                             "str",
+                             "a"
+                            ]
+                           ]
+                          ],
+                          [
+                           "term",
+                           "var",
+                           [
+                            [
+                             "str",
+                             "i"
+                            ]
+                           ]
+                          ]
+                         ]
+                        ],
+                        [
+                         "term",
+                         "index",
+                         [
+                          [
+                           "term",
+                           "var",
+                           [
+                            [
+                             "str",
+                             "b"
+                            ]
+                           ]
+                          ],
+                          [
+                           "term",
+                           "var",
+                           [
+                            [
+                             "str",
+                             "i"
+                            ]
+                           ]
+                          ]
+                         ]
+                        ]
+                       ]
+                      ],
+                      [
+                       "term",
+                       "index",
+                       [
+                        [
+                         "term",
+                         "var",
+                         [
+                          [
+                           "str",
+                           "c"
+                          ]
+                         ]
+                        ],
+                        [
+                         "term",
+                         "var",
+                         [
+                          [
+                           "str",
+                           "i"
+                          ]
+                         ]
+                        ]
+                       ]
+                      ]
+                     ]
+                    ],
+                    [
+                     "term",
+                     "const",
+                     [
+                      [
+                       "int",
+                       3
+                      ]
+                     ]
+                    ]
+                   ]
+                  ],
+                  [
+                   "term",
+                   "const",
+                   [
+                    [
+                     "int",
+                     0
+                    ]
+                   ]
+                  ]
+                 ]
+                ]
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ },
+ "stats": {
+  "cost": {
+   "cold_source_probes": 1,
+   "node_weight": 32,
+   "pilot_nodes": 128,
+   "work_cap": 8000000
+  },
+  "decisions": [
+   {
+    "chosen": 0,
+    "context": {
+     "kind": "conflict",
+     "lower": 9,
+     "pilot_upper": 16,
+     "size": 27,
+     "upper": 16
+    },
+    "paid": 4096,
+    "remaining": 7995904,
+    "rows": [
+     [
+      -1,
+      2,
+      8192,
+      16
+     ],
+     [
+      0,
+      4,
+      1024,
+      12
+     ],
+     [
+      1,
+      4,
+      1024,
+      12
+     ],
+     [
+      2,
+      4,
+      1024,
+      12
+     ]
+    ],
+    "task": "ec477b169b892447dac3a23998e17b8e14525273dfe3e08527d5c1e37d4fd298"
+   },
+   {
+    "chosen": -1,
+    "context": {
+     "kind": "conflict",
+     "lower": 9,
+     "pilot_upper": 16,
+     "size": 27,
+     "upper": 12
+    },
+    "paid": 5120,
+    "remaining": 7994880,
+    "rows": [
+     [
+      -1,
+      0,
+      8192,
+      12
+     ]
+    ],
+    "task": "d3cc5bff040d41e65a643cbf5694aa8e5b14e8d60724eb11570dcfb55c543ca8"
+   }
+  ],
+  "events": [
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 4096,
+    "phase": "search",
+    "size": 27,
+    "spent": 128,
+    "status": "pending",
+    "task": "76abc7cca79d3fca04622575518e071fe8158f3fcdd82aea4135f8cccbc54138",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 5120,
+    "phase": "table",
+    "size": 9,
+    "spent": 512,
+    "status": "done",
+    "task": "eaf05ea1d38189b534bcb900ac6965eb5b337a7add788955fc401f01f9b5c41d",
+    "work": 512
+   },
+   {
+    "actual": 12,
+    "estimated_cost": 1024,
+    "event": "acquisition_outcome",
+    "improved": true,
+    "measured_cost": 1024,
+    "predicted": 12,
+    "size": 27
+   },
+   {
+    "event": "pilot_deferred",
+    "size": 27,
+    "spent": 128,
+    "task": "76abc7cca79d3fca04622575518e071fe8158f3fcdd82aea4135f8cccbc54138"
+   },
+   {
+    "dependencies": [
+     "eaf05ea1d38189b534bcb900ac6965eb5b337a7add788955fc401f01f9b5c41d"
+    ],
+    "event": "worker",
+    "paid": 267264,
+    "phase": "search",
+    "size": 27,
+    "spent": 8192,
+    "status": "pending",
+    "task": "f36653cd1d5cb043d5345f43cda4d4f126ec2c4d2d2439a04ef3bf3ddd22d0ea",
+    "work": 8192
+   },
+   {
+    "dependencies": [
+     "eaf05ea1d38189b534bcb900ac6965eb5b337a7add788955fc401f01f9b5c41d"
+    ],
+    "event": "worker",
+    "paid": 529408,
+    "phase": "search",
+    "size": 27,
+    "spent": 16384,
+    "status": "pending",
+    "task": "f36653cd1d5cb043d5345f43cda4d4f126ec2c4d2d2439a04ef3bf3ddd22d0ea",
+    "work": 8192
+   },
+   {
+    "dependencies": [
+     "eaf05ea1d38189b534bcb900ac6965eb5b337a7add788955fc401f01f9b5c41d"
+    ],
+    "event": "worker",
+    "paid": 791552,
+    "phase": "search",
+    "size": 27,
+    "spent": 24576,
+    "status": "pending",
+    "task": "f36653cd1d5cb043d5345f43cda4d4f126ec2c4d2d2439a04ef3bf3ddd22d0ea",
+    "work": 8192
+   },
+   {
+    "dependencies": [
+     "eaf05ea1d38189b534bcb900ac6965eb5b337a7add788955fc401f01f9b5c41d"
+    ],
+    "event": "worker",
+    "paid": 1053696,
+    "phase": "search",
+    "size": 27,
+    "spent": 32768,
+    "status": "pending",
+    "task": "f36653cd1d5cb043d5345f43cda4d4f126ec2c4d2d2439a04ef3bf3ddd22d0ea",
+    "work": 8192
+   },
+   {
+    "dependencies": [
+     "eaf05ea1d38189b534bcb900ac6965eb5b337a7add788955fc401f01f9b5c41d"
+    ],
+    "event": "worker",
+    "paid": 1315840,
+    "phase": "search",
+    "size": 27,
+    "spent": 40960,
+    "status": "pending",
+    "task": "f36653cd1d5cb043d5345f43cda4d4f126ec2c4d2d2439a04ef3bf3ddd22d0ea",
+    "work": 8192
+   },
+   {
+    "dependencies": [
+     "eaf05ea1d38189b534bcb900ac6965eb5b337a7add788955fc401f01f9b5c41d"
+    ],
+    "event": "worker",
+    "paid": 1577984,
+    "phase": "search",
+    "size": 27,
+    "spent": 49152,
+    "status": "pending",
+    "task": "f36653cd1d5cb043d5345f43cda4d4f126ec2c4d2d2439a04ef3bf3ddd22d0ea",
+    "work": 8192
+   },
+   {
+    "dependencies": [
+     "eaf05ea1d38189b534bcb900ac6965eb5b337a7add788955fc401f01f9b5c41d"
+    ],
+    "event": "worker",
+    "paid": 1840128,
+    "phase": "search",
+    "size": 27,
+    "spent": 57344,
+    "status": "pending",
+    "task": "f36653cd1d5cb043d5345f43cda4d4f126ec2c4d2d2439a04ef3bf3ddd22d0ea",
+    "work": 8192
+   },
+   {
+    "dependencies": [
+     "eaf05ea1d38189b534bcb900ac6965eb5b337a7add788955fc401f01f9b5c41d"
+    ],
+    "event": "worker",
+    "paid": 2102272,
+    "phase": "search",
+    "size": 27,
+    "spent": 65536,
+    "status": "pending",
+    "task": "f36653cd1d5cb043d5345f43cda4d4f126ec2c4d2d2439a04ef3bf3ddd22d0ea",
+    "work": 8192
+   },
+   {
+    "dependencies": [
+     "eaf05ea1d38189b534bcb900ac6965eb5b337a7add788955fc401f01f9b5c41d"
+    ],
+    "event": "worker",
+    "paid": 2364416,
+    "phase": "search",
+    "size": 27,
+    "spent": 73728,
+    "status": "pending",
+    "task": "f36653cd1d5cb043d5345f43cda4d4f126ec2c4d2d2439a04ef3bf3ddd22d0ea",
+    "work": 8192
+   },
+   {
+    "dependencies": [
+     "eaf05ea1d38189b534bcb900ac6965eb5b337a7add788955fc401f01f9b5c41d"
+    ],
+    "event": "worker",
+    "paid": 4863360,
+    "phase": "search",
+    "size": 27,
+    "spent": 75910,
+    "status": "done",
+    "task": "f36653cd1d5cb043d5345f43cda4d4f126ec2c4d2d2439a04ef3bf3ddd22d0ea",
+    "work": 2182
+   }
+  ],
+  "feedback": {
+   "0": [
+    [
+     0,
+     1024
+    ]
+   ],
+   "1": [
+    [
+     0,
+     4863360
+    ]
+   ]
+  },
+  "jobs": 2,
+  "paid": 4863360,
+  "usage": {
+   "induced_blocks": 126,
+   "search_nodes": 76038,
+   "table_entries": 512
+  },
+  "verification": {
+   "cache_hits": 18,
+   "replay_entries": 512,
+   "replay_nodes": 75910,
+   "verified_nodes": 2
+  }
+ },
+ "total_end_to_end_seconds": 13.907019048000166,
+ "verified": {
+  "exact": true,
+  "literal_assignments": 19683,
+  "lower": 9,
+  "minimal_conflicts": 117,
+  "upper": 9,
+  "verified_replay": {
+   "cache_hits": 8,
+   "replay_entries": 512,
+   "replay_nodes": 75910,
+   "verified_nodes": 2
+  }
+ },
+ "witness": [
+  "frozenset",
+  [
+   [
+    "tuple",
+    [
+     [
+      "int",
+      0
+     ],
+     [
+      "int",
+      0
+     ],
+     [
+      "int",
+      0
+     ]
+    ]
+   ],
+   [
+    "tuple",
+    [
+     [
+      "int",
+      0
+     ],
+     [
+      "int",
+      0
+     ],
+     [
+      "int",
+      1
+     ]
+    ]
+   ],
+   [
+    "tuple",
+    [
+     [
+      "int",
+      0
+     ],
+     [
+      "int",
+      1
+     ],
+     [
+      "int",
+      0
+     ]
+    ]
+   ],
+   [
+    "tuple",
+    [
+     [
+      "int",
+      0
+     ],
+     [
+      "int",
+      1
+     ],
+     [
+      "int",
+      2
+     ]
+    ]
+   ],
+   [
+    "tuple",
+    [
+     [
+      "int",
+      1
+     ],
+     [
+      "int",
+      0
+     ],
+     [
+      "int",
+      1
+     ]
+    ]
+   ],
+   [
+    "tuple",
+    [
+     [
+      "int",
+      1
+     ],
+     [
+      "int",
+      1
+     ],
+     [
+      "int",
+      1
+     ]
+    ]
+   ],
+   [
+    "tuple",
+    [
+     [
+      "int",
+      1
+     ],
+     [
+      "int",
+      1
+     ],
+     [
+      "int",
+      2
+     ]
+    ]
+   ],
+   [
+    "tuple",
+    [
+     [
+      "int",
+      1
+     ],
+     [
+      "int",
+      2
+     ],
+     [
+      "int",
+      2
+     ]
+    ]
+   ],
+   [
+    "tuple",
+    [
+     [
+      "int",
+      2
+     ],
+     [
+      "int",
+      0
+     ],
+     [
+      "int",
+      0
+     ]
+    ]
+   ]
+  ]
+ ]
+}
