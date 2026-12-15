@@ -1,0 +1,2126 @@
+{
+ "note": "Post-hoc finite implication diagnostic; not universal or proof of novelty; strictness not tested on replacement grid.",
+ "integer_values": [
+  -5,
+  -2,
+  0,
+  1,
+  5
+ ],
+ "totals": {
+  "regression/v180-raw": {
+   "cuts": 12,
+   "passing": 11,
+   "rows": 1317,
+   "violations": 10
+  },
+  "regression/v180-witness": {
+   "cuts": 11,
+   "passing": 9,
+   "rows": 592,
+   "violations": 12
+  },
+  "regression/v181-direct": {
+   "cuts": 12,
+   "passing": 11,
+   "rows": 1317,
+   "violations": 10
+  },
+  "regression/v181-adaptive": {
+   "cuts": 14,
+   "passing": 12,
+   "rows": 1467,
+   "violations": 12
+  },
+  "regression/v183-debt": {
+   "cuts": 14,
+   "passing": 12,
+   "rows": 1467,
+   "violations": 12
+  },
+  "regression/v184-open": {
+   "cuts": 12,
+   "passing": 11,
+   "rows": 817,
+   "violations": 10
+  },
+  "regression/v184-obligation": {
+   "cuts": 20,
+   "passing": 15,
+   "rows": 3717,
+   "violations": 69
+  },
+  "regression/v184-open-transfer": {
+   "cuts": 10,
+   "passing": 10,
+   "rows": 1042,
+   "violations": 0
+  },
+  "regression/v184-obligation-transfer": {
+   "cuts": 16,
+   "passing": 14,
+   "rows": 2717,
+   "violations": 42
+  },
+  "fresh/v180-raw": {
+   "cuts": 9,
+   "passing": 7,
+   "rows": 1277,
+   "violations": 13
+  },
+  "fresh/v180-witness": {
+   "cuts": 7,
+   "passing": 6,
+   "rows": 377,
+   "violations": 10
+  },
+  "fresh/v181-direct": {
+   "cuts": 9,
+   "passing": 7,
+   "rows": 1277,
+   "violations": 13
+  },
+  "fresh/v181-adaptive": {
+   "cuts": 9,
+   "passing": 8,
+   "rows": 1252,
+   "violations": 10
+  },
+  "fresh/v183-debt": {
+   "cuts": 9,
+   "passing": 7,
+   "rows": 1277,
+   "violations": 13
+  },
+  "fresh/v184-open": {
+   "cuts": 10,
+   "passing": 9,
+   "rows": 1477,
+   "violations": 10
+  },
+  "fresh/v184-obligation": {
+   "cuts": 18,
+   "passing": 16,
+   "rows": 3227,
+   "violations": 3
+  },
+  "fresh/v184-open-transfer": {
+   "cuts": 5,
+   "passing": 5,
+   "rows": 311,
+   "violations": 0
+  },
+  "fresh/v184-obligation-transfer": {
+   "cuts": 14,
+   "passing": 13,
+   "rows": 2302,
+   "violations": 7
+  }
+ },
+ "records": [
+  {
+   "cohort": "regression",
+   "mode": "v180-raw",
+   "id": "01",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v180-witness",
+   "id": "01",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v181-direct",
+   "id": "01",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v181-adaptive",
+   "id": "01",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v183-debt",
+   "id": "01",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-open",
+   "id": "01",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation",
+   "id": "01",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-open-transfer",
+   "id": "01",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation-transfer",
+   "id": "01",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v180-raw",
+   "id": "02",
+   "rows": 25,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v180-witness",
+   "id": "02",
+   "rows": 25,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v181-direct",
+   "id": "02",
+   "rows": 25,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v181-adaptive",
+   "id": "02",
+   "rows": 25,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v183-debt",
+   "id": "02",
+   "rows": 25,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-open",
+   "id": "02",
+   "rows": 25,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation",
+   "id": "02",
+   "rows": 25,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-open-transfer",
+   "id": "02",
+   "rows": 25,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation-transfer",
+   "id": "02",
+   "rows": 25,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v180-raw",
+   "id": "03",
+   "rows": 50,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v180-witness",
+   "id": "03",
+   "rows": 50,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v181-direct",
+   "id": "03",
+   "rows": 50,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v181-adaptive",
+   "id": "03",
+   "rows": 50,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v183-debt",
+   "id": "03",
+   "rows": 50,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-open",
+   "id": "03",
+   "rows": 50,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation",
+   "id": "03",
+   "rows": 50,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-open-transfer",
+   "id": "03",
+   "rows": 50,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation-transfer",
+   "id": "03",
+   "rows": 50,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v180-witness",
+   "id": "04",
+   "rows": 25,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v181-adaptive",
+   "id": "04",
+   "rows": 25,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v183-debt",
+   "id": "04",
+   "rows": 25,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation",
+   "id": "04",
+   "rows": 25,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-open-transfer",
+   "id": "04",
+   "rows": 25,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation-transfer",
+   "id": "04",
+   "rows": 25,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v180-raw",
+   "id": "05",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v181-direct",
+   "id": "05",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v181-adaptive",
+   "id": "05",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v183-debt",
+   "id": "05",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-open",
+   "id": "05",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation",
+   "id": "05",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation-transfer",
+   "id": "05",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation",
+   "id": "06",
+   "rows": 125,
+   "violations": 1,
+   "first": {
+    "row": [
+     -2,
+     0,
+     5
+    ],
+    "A": false,
+    "B": false,
+    "C": false,
+    "L": true
+   }
+  },
+  {
+   "cohort": "regression",
+   "mode": "v180-raw",
+   "id": "07",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v181-direct",
+   "id": "07",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v181-adaptive",
+   "id": "07",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v183-debt",
+   "id": "07",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-open",
+   "id": "07",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation",
+   "id": "07",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-open-transfer",
+   "id": "07",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation-transfer",
+   "id": "07",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v180-raw",
+   "id": "08",
+   "rows": 625,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v181-direct",
+   "id": "08",
+   "rows": 625,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v181-adaptive",
+   "id": "08",
+   "rows": 625,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v183-debt",
+   "id": "08",
+   "rows": 625,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation",
+   "id": "08",
+   "rows": 625,
+   "violations": 1,
+   "first": {
+    "row": [
+     -5,
+     -2,
+     1,
+     0
+    ],
+    "A": false,
+    "B": false,
+    "C": false,
+    "L": true
+   }
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation-transfer",
+   "id": "08",
+   "rows": 625,
+   "violations": 41,
+   "first": {
+    "row": [
+     -5,
+     -2,
+     1,
+     0
+    ],
+    "A": false,
+    "B": false,
+    "C": false,
+    "L": true
+   }
+  },
+  {
+   "cohort": "regression",
+   "mode": "v180-witness",
+   "id": "09",
+   "rows": 125,
+   "violations": 2,
+   "first": {
+    "row": [
+     -2,
+     5,
+     -5
+    ],
+    "A": true,
+    "B": false,
+    "C": true,
+    "L": false
+   }
+  },
+  {
+   "cohort": "regression",
+   "mode": "v181-adaptive",
+   "id": "09",
+   "rows": 125,
+   "violations": 2,
+   "first": {
+    "row": [
+     -2,
+     5,
+     -5
+    ],
+    "A": true,
+    "B": false,
+    "C": true,
+    "L": false
+   }
+  },
+  {
+   "cohort": "regression",
+   "mode": "v183-debt",
+   "id": "09",
+   "rows": 125,
+   "violations": 2,
+   "first": {
+    "row": [
+     -2,
+     5,
+     -5
+    ],
+    "A": true,
+    "B": false,
+    "C": true,
+    "L": false
+   }
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-open",
+   "id": "09",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation",
+   "id": "09",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation-transfer",
+   "id": "09",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v180-raw",
+   "id": "10",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v180-witness",
+   "id": "10",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v181-direct",
+   "id": "10",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v181-adaptive",
+   "id": "10",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v183-debt",
+   "id": "10",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-open",
+   "id": "10",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation",
+   "id": "10",
+   "rows": 125,
+   "violations": 10,
+   "first": {
+    "row": [
+     -2,
+     -5,
+     1
+    ],
+    "A": true,
+    "B": false,
+    "C": true,
+    "L": false
+   }
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation-transfer",
+   "id": "10",
+   "rows": 125,
+   "violations": 1,
+   "first": {
+    "row": [
+     0,
+     1,
+     -2
+    ],
+    "A": true,
+    "B": false,
+    "C": true,
+    "L": false
+   }
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation",
+   "id": "11",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation",
+   "id": "12",
+   "rows": 625,
+   "violations": 42,
+   "first": {
+    "row": [
+     -5,
+     1,
+     -5,
+     -2
+    ],
+    "A": false,
+    "B": false,
+    "C": false,
+    "L": true
+   }
+  },
+  {
+   "cohort": "regression",
+   "mode": "v180-raw",
+   "id": "13",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v180-witness",
+   "id": "13",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v181-direct",
+   "id": "13",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v181-adaptive",
+   "id": "13",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v183-debt",
+   "id": "13",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-open",
+   "id": "13",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation",
+   "id": "13",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-open-transfer",
+   "id": "13",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation-transfer",
+   "id": "13",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v180-raw",
+   "id": "14",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v180-witness",
+   "id": "14",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v181-direct",
+   "id": "14",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v181-adaptive",
+   "id": "14",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v183-debt",
+   "id": "14",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-open",
+   "id": "14",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation",
+   "id": "14",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-open-transfer",
+   "id": "14",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation-transfer",
+   "id": "14",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation",
+   "id": "15",
+   "rows": 125,
+   "violations": 15,
+   "first": {
+    "row": [
+     [
+      0,
+      -5
+     ],
+     -5
+    ],
+    "A": false,
+    "B": false,
+    "C": false,
+    "L": true
+   }
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation",
+   "id": "16",
+   "rows": 625,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation-transfer",
+   "id": "16",
+   "rows": 625,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation",
+   "id": "17",
+   "rows": 625,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-open-transfer",
+   "id": "17",
+   "rows": 625,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation-transfer",
+   "id": "17",
+   "rows": 625,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v180-raw",
+   "id": "18",
+   "rows": 50,
+   "violations": 10,
+   "first": {
+    "row": [
+     [
+      -5,
+      -5
+     ],
+     false
+    ],
+    "A": false,
+    "B": false,
+    "C": false,
+    "L": true
+   }
+  },
+  {
+   "cohort": "regression",
+   "mode": "v180-witness",
+   "id": "18",
+   "rows": 50,
+   "violations": 10,
+   "first": {
+    "row": [
+     [
+      -5,
+      -5
+     ],
+     false
+    ],
+    "A": false,
+    "B": false,
+    "C": false,
+    "L": true
+   }
+  },
+  {
+   "cohort": "regression",
+   "mode": "v181-direct",
+   "id": "18",
+   "rows": 50,
+   "violations": 10,
+   "first": {
+    "row": [
+     [
+      -5,
+      -5
+     ],
+     false
+    ],
+    "A": false,
+    "B": false,
+    "C": false,
+    "L": true
+   }
+  },
+  {
+   "cohort": "regression",
+   "mode": "v181-adaptive",
+   "id": "18",
+   "rows": 50,
+   "violations": 10,
+   "first": {
+    "row": [
+     [
+      -5,
+      -5
+     ],
+     false
+    ],
+    "A": false,
+    "B": false,
+    "C": false,
+    "L": true
+   }
+  },
+  {
+   "cohort": "regression",
+   "mode": "v183-debt",
+   "id": "18",
+   "rows": 50,
+   "violations": 10,
+   "first": {
+    "row": [
+     [
+      -5,
+      -5
+     ],
+     false
+    ],
+    "A": false,
+    "B": false,
+    "C": false,
+    "L": true
+   }
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-open",
+   "id": "18",
+   "rows": 50,
+   "violations": 10,
+   "first": {
+    "row": [
+     [
+      -5,
+      -5
+     ],
+     false
+    ],
+    "A": false,
+    "B": false,
+    "C": false,
+    "L": true
+   }
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation",
+   "id": "18",
+   "rows": 50,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation-transfer",
+   "id": "18",
+   "rows": 50,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v180-raw",
+   "id": "19",
+   "rows": 25,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v180-witness",
+   "id": "19",
+   "rows": 25,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v181-direct",
+   "id": "19",
+   "rows": 25,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v181-adaptive",
+   "id": "19",
+   "rows": 25,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v183-debt",
+   "id": "19",
+   "rows": 25,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-open",
+   "id": "19",
+   "rows": 25,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation",
+   "id": "19",
+   "rows": 25,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-open-transfer",
+   "id": "19",
+   "rows": 25,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation-transfer",
+   "id": "19",
+   "rows": 25,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v180-raw",
+   "id": "20",
+   "rows": 10,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v180-witness",
+   "id": "20",
+   "rows": 10,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v181-direct",
+   "id": "20",
+   "rows": 10,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v181-adaptive",
+   "id": "20",
+   "rows": 10,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v183-debt",
+   "id": "20",
+   "rows": 10,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-open",
+   "id": "20",
+   "rows": 10,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation",
+   "id": "20",
+   "rows": 10,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-open-transfer",
+   "id": "20",
+   "rows": 10,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "regression",
+   "mode": "v184-obligation-transfer",
+   "id": "20",
+   "rows": 10,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v180-raw",
+   "id": "01",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v180-witness",
+   "id": "01",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v181-direct",
+   "id": "01",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v181-adaptive",
+   "id": "01",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v183-debt",
+   "id": "01",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-open",
+   "id": "01",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation",
+   "id": "01",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-open-transfer",
+   "id": "01",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation-transfer",
+   "id": "01",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v180-witness",
+   "id": "02",
+   "rows": 25,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v181-adaptive",
+   "id": "02",
+   "rows": 25,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation",
+   "id": "02",
+   "rows": 25,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-open-transfer",
+   "id": "02",
+   "rows": 25,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation-transfer",
+   "id": "02",
+   "rows": 25,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation",
+   "id": "03",
+   "rows": 625,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation-transfer",
+   "id": "03",
+   "rows": 625,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation",
+   "id": "05",
+   "rows": 50,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation-transfer",
+   "id": "05",
+   "rows": 50,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v180-raw",
+   "id": "06",
+   "rows": 50,
+   "violations": 3,
+   "first": {
+    "row": [
+     [
+      0,
+      1
+     ],
+     true
+    ],
+    "A": true,
+    "B": false,
+    "C": true,
+    "L": false
+   }
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v181-direct",
+   "id": "06",
+   "rows": 50,
+   "violations": 3,
+   "first": {
+    "row": [
+     [
+      0,
+      1
+     ],
+     true
+    ],
+    "A": true,
+    "B": false,
+    "C": true,
+    "L": false
+   }
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v183-debt",
+   "id": "06",
+   "rows": 50,
+   "violations": 3,
+   "first": {
+    "row": [
+     [
+      0,
+      1
+     ],
+     true
+    ],
+    "A": true,
+    "B": false,
+    "C": true,
+    "L": false
+   }
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation",
+   "id": "06",
+   "rows": 50,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation",
+   "id": "07",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v180-raw",
+   "id": "08",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v180-witness",
+   "id": "08",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v181-direct",
+   "id": "08",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v181-adaptive",
+   "id": "08",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v183-debt",
+   "id": "08",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-open",
+   "id": "08",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation",
+   "id": "08",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation-transfer",
+   "id": "08",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation",
+   "id": "09",
+   "rows": 625,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation-transfer",
+   "id": "09",
+   "rows": 625,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v180-raw",
+   "id": "10",
+   "rows": 625,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v181-direct",
+   "id": "10",
+   "rows": 625,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v181-adaptive",
+   "id": "10",
+   "rows": 625,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v183-debt",
+   "id": "10",
+   "rows": 625,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-open",
+   "id": "10",
+   "rows": 625,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation",
+   "id": "10",
+   "rows": 625,
+   "violations": 1,
+   "first": {
+    "row": [
+     -5,
+     1,
+     -2,
+     0
+    ],
+    "A": false,
+    "B": false,
+    "C": false,
+    "L": true
+   }
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation",
+   "id": "11",
+   "rows": 125,
+   "violations": 2,
+   "first": {
+    "row": [
+     -5,
+     5,
+     0
+    ],
+    "A": false,
+    "B": false,
+    "C": false,
+    "L": true
+   }
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v180-raw",
+   "id": "13",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v180-witness",
+   "id": "13",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v181-direct",
+   "id": "13",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v181-adaptive",
+   "id": "13",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v183-debt",
+   "id": "13",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-open",
+   "id": "13",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation",
+   "id": "13",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-open-transfer",
+   "id": "13",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation-transfer",
+   "id": "13",
+   "rows": 16,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-open",
+   "id": "14",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation",
+   "id": "14",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation-transfer",
+   "id": "14",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-open",
+   "id": "15",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation",
+   "id": "15",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation-transfer",
+   "id": "15",
+   "rows": 125,
+   "violations": 7,
+   "first": {
+    "row": [
+     0,
+     1,
+     1
+    ],
+    "A": false,
+    "B": false,
+    "C": false,
+    "L": true
+   }
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v180-raw",
+   "id": "16",
+   "rows": 250,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v181-direct",
+   "id": "16",
+   "rows": 250,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v181-adaptive",
+   "id": "16",
+   "rows": 250,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v183-debt",
+   "id": "16",
+   "rows": 250,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-open",
+   "id": "16",
+   "rows": 250,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation",
+   "id": "16",
+   "rows": 250,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation-transfer",
+   "id": "16",
+   "rows": 250,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation",
+   "id": "17",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation-transfer",
+   "id": "17",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v180-raw",
+   "id": "18",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v180-witness",
+   "id": "18",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v181-direct",
+   "id": "18",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v181-adaptive",
+   "id": "18",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v183-debt",
+   "id": "18",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-open",
+   "id": "18",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation",
+   "id": "18",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-open-transfer",
+   "id": "18",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation-transfer",
+   "id": "18",
+   "rows": 125,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v180-raw",
+   "id": "19",
+   "rows": 20,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v180-witness",
+   "id": "19",
+   "rows": 20,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v181-direct",
+   "id": "19",
+   "rows": 20,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v181-adaptive",
+   "id": "19",
+   "rows": 20,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v183-debt",
+   "id": "19",
+   "rows": 20,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-open",
+   "id": "19",
+   "rows": 20,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation",
+   "id": "19",
+   "rows": 20,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-open-transfer",
+   "id": "19",
+   "rows": 20,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation-transfer",
+   "id": "19",
+   "rows": 20,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v180-raw",
+   "id": "20",
+   "rows": 50,
+   "violations": 10,
+   "first": {
+    "row": [
+     [
+      -5,
+      -5
+     ],
+     false
+    ],
+    "A": false,
+    "B": false,
+    "C": false,
+    "L": true
+   }
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v180-witness",
+   "id": "20",
+   "rows": 50,
+   "violations": 10,
+   "first": {
+    "row": [
+     [
+      -5,
+      -5
+     ],
+     false
+    ],
+    "A": false,
+    "B": false,
+    "C": false,
+    "L": true
+   }
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v181-direct",
+   "id": "20",
+   "rows": 50,
+   "violations": 10,
+   "first": {
+    "row": [
+     [
+      -5,
+      -5
+     ],
+     false
+    ],
+    "A": false,
+    "B": false,
+    "C": false,
+    "L": true
+   }
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v181-adaptive",
+   "id": "20",
+   "rows": 50,
+   "violations": 10,
+   "first": {
+    "row": [
+     [
+      -5,
+      -5
+     ],
+     false
+    ],
+    "A": false,
+    "B": false,
+    "C": false,
+    "L": true
+   }
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v183-debt",
+   "id": "20",
+   "rows": 50,
+   "violations": 10,
+   "first": {
+    "row": [
+     [
+      -5,
+      -5
+     ],
+     false
+    ],
+    "A": false,
+    "B": false,
+    "C": false,
+    "L": true
+   }
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-open",
+   "id": "20",
+   "rows": 50,
+   "violations": 10,
+   "first": {
+    "row": [
+     [
+      -5,
+      -5
+     ],
+     false
+    ],
+    "A": false,
+    "B": false,
+    "C": false,
+    "L": true
+   }
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation",
+   "id": "20",
+   "rows": 50,
+   "violations": 0,
+   "first": null
+  },
+  {
+   "cohort": "fresh",
+   "mode": "v184-obligation-transfer",
+   "id": "20",
+   "rows": 50,
+   "violations": 0,
+   "first": null
+  }
+ ]
+}

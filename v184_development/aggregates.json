@@ -1,0 +1,865 @@
+{
+ "training": {
+  "tasks": 20,
+  "solved": 18,
+  "definitions": 45,
+  "dependent_definitions": 3,
+  "total_paid": 97184,
+  "solve_paid": 93020,
+  "promotion_paid": 4164
+ },
+ "aggregates": {
+  "regression/v180-raw": {
+   "total": 24,
+   "cuts": 12,
+   "obstructions": 4,
+   "failures": 0,
+   "paid": 257582,
+   "cpu": 9.535016,
+   "named_successes": 0,
+   "solved_paid": 17565
+  },
+  "regression/v180-witness": {
+   "total": 24,
+   "cuts": 11,
+   "obstructions": 4,
+   "failures": 0,
+   "paid": 335248,
+   "cpu": 9.885095,
+   "named_successes": 0,
+   "solved_paid": 65231
+  },
+  "regression/v181-direct": {
+   "total": 24,
+   "cuts": 12,
+   "obstructions": 4,
+   "failures": 0,
+   "paid": 254034,
+   "cpu": 10.730998,
+   "named_successes": 0,
+   "solved_paid": 14017
+  },
+  "regression/v181-adaptive": {
+   "total": 24,
+   "cuts": 14,
+   "obstructions": 4,
+   "failures": 0,
+   "paid": 228800,
+   "cpu": 8.908569,
+   "named_successes": 0,
+   "solved_paid": 48783
+  },
+  "regression/v183-debt": {
+   "total": 24,
+   "cuts": 14,
+   "obstructions": 4,
+   "failures": 0,
+   "paid": 229025,
+   "cpu": 8.622190999999999,
+   "named_successes": 0,
+   "solved_paid": 49008
+  },
+  "regression/v184-open": {
+   "total": 24,
+   "cuts": 12,
+   "obstructions": 4,
+   "failures": 0,
+   "paid": 322539,
+   "cpu": 10.828890999999999,
+   "named_successes": 0,
+   "solved_paid": 82522
+  },
+  "regression/v184-obligation": {
+   "total": 24,
+   "cuts": 20,
+   "obstructions": 4,
+   "failures": 0,
+   "paid": 11933,
+   "cpu": 6.720740999999999,
+   "named_successes": 0,
+   "solved_paid": 11916
+  },
+  "regression/v184-open-transfer": {
+   "total": 24,
+   "cuts": 10,
+   "obstructions": 4,
+   "failures": 0,
+   "paid": 373583,
+   "cpu": 8.880927,
+   "named_successes": 8,
+   "solved_paid": 73566
+  },
+  "regression/v184-obligation-transfer": {
+   "total": 24,
+   "cuts": 16,
+   "obstructions": 4,
+   "failures": 0,
+   "paid": 158136,
+   "cpu": 7.856246,
+   "named_successes": 3,
+   "solved_paid": 38119
+  },
+  "fresh/v180-raw": {
+   "total": 24,
+   "cuts": 9,
+   "obstructions": 4,
+   "failures": 0,
+   "paid": 352324,
+   "cpu": 10.791197,
+   "named_successes": 0,
+   "solved_paid": 22310
+  },
+  "fresh/v180-witness": {
+   "total": 24,
+   "cuts": 7,
+   "obstructions": 4,
+   "failures": 0,
+   "paid": 400038,
+   "cpu": 9.311403,
+   "named_successes": 0,
+   "solved_paid": 25024
+  },
+  "fresh/v181-direct": {
+   "total": 24,
+   "cuts": 9,
+   "obstructions": 4,
+   "failures": 0,
+   "paid": 346569,
+   "cpu": 10.422067,
+   "named_successes": 0,
+   "solved_paid": 16555
+  },
+  "fresh/v181-adaptive": {
+   "total": 24,
+   "cuts": 9,
+   "obstructions": 4,
+   "failures": 0,
+   "paid": 387158,
+   "cpu": 10.621580999999999,
+   "named_successes": 0,
+   "solved_paid": 57144
+  },
+  "fresh/v183-debt": {
+   "total": 24,
+   "cuts": 9,
+   "obstructions": 4,
+   "failures": 0,
+   "paid": 359636,
+   "cpu": 10.383807,
+   "named_successes": 0,
+   "solved_paid": 29622
+  },
+  "fresh/v184-open": {
+   "total": 24,
+   "cuts": 10,
+   "obstructions": 4,
+   "failures": 0,
+   "paid": 395414,
+   "cpu": 11.762108999999999,
+   "named_successes": 0,
+   "solved_paid": 95400
+  },
+  "fresh/v184-obligation": {
+   "total": 24,
+   "cuts": 18,
+   "obstructions": 4,
+   "failures": 0,
+   "paid": 79822,
+   "cpu": 7.03233,
+   "named_successes": 0,
+   "solved_paid": 19808
+  },
+  "fresh/v184-open-transfer": {
+   "total": 24,
+   "cuts": 5,
+   "obstructions": 4,
+   "failures": 0,
+   "paid": 453485,
+   "cpu": 9.165818999999999,
+   "named_successes": 2,
+   "solved_paid": 3471
+  },
+  "fresh/v184-obligation-transfer": {
+   "total": 24,
+   "cuts": 14,
+   "obstructions": 4,
+   "failures": 0,
+   "paid": 224478,
+   "cpu": 7.397844999999999,
+   "named_successes": 2,
+   "solved_paid": 44464
+  }
+ },
+ "paired": {
+  "regression/v184-open/v183-debt": {
+   "common": [
+    "01",
+    "02",
+    "03",
+    "05",
+    "07",
+    "09",
+    "10",
+    "13",
+    "14",
+    "18",
+    "19",
+    "20"
+   ],
+   "gained": [],
+   "lost": [
+    "04",
+    "08"
+   ],
+   "common_a_paid": 82522,
+   "common_b_paid": 41079
+  },
+  "regression/v184-obligation/v183-debt": {
+   "common": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "07",
+    "08",
+    "09",
+    "10",
+    "13",
+    "14",
+    "18",
+    "19",
+    "20"
+   ],
+   "gained": [
+    "06",
+    "11",
+    "12",
+    "15",
+    "16",
+    "17"
+   ],
+   "lost": [],
+   "common_a_paid": 3942,
+   "common_b_paid": 49008
+  },
+  "regression/v184-open-transfer/v184-open": {
+   "common": [
+    "01",
+    "02",
+    "03",
+    "07",
+    "13",
+    "14",
+    "19",
+    "20"
+   ],
+   "gained": [
+    "04",
+    "17"
+   ],
+   "lost": [
+    "05",
+    "09",
+    "10",
+    "18"
+   ],
+   "common_a_paid": 49685,
+   "common_b_paid": 4445
+  },
+  "regression/v184-obligation-transfer/v184-obligation": {
+   "common": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "07",
+    "08",
+    "09",
+    "10",
+    "13",
+    "14",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+   ],
+   "gained": [],
+   "lost": [
+    "06",
+    "11",
+    "12",
+    "15"
+   ],
+   "common_a_paid": 38119,
+   "common_b_paid": 4197
+  },
+  "regression/v184-obligation/v184-open": {
+   "common": [
+    "01",
+    "02",
+    "03",
+    "05",
+    "07",
+    "09",
+    "10",
+    "13",
+    "14",
+    "18",
+    "19",
+    "20"
+   ],
+   "gained": [
+    "04",
+    "06",
+    "08",
+    "11",
+    "12",
+    "15",
+    "16",
+    "17"
+   ],
+   "lost": [],
+   "common_a_paid": 2212,
+   "common_b_paid": 82522
+  },
+  "regression/v184-obligation-transfer/v184-open-transfer": {
+   "common": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "07",
+    "13",
+    "14",
+    "17",
+    "19",
+    "20"
+   ],
+   "gained": [
+    "05",
+    "08",
+    "09",
+    "10",
+    "16",
+    "18"
+   ],
+   "lost": [],
+   "common_a_paid": 6424,
+   "common_b_paid": 73566
+  },
+  "fresh/v184-open/v183-debt": {
+   "common": [
+    "01",
+    "08",
+    "10",
+    "13",
+    "16",
+    "18",
+    "19",
+    "20"
+   ],
+   "gained": [
+    "14",
+    "15"
+   ],
+   "lost": [
+    "06"
+   ],
+   "common_a_paid": 50678,
+   "common_b_paid": 22128
+  },
+  "fresh/v184-obligation/v183-debt": {
+   "common": [
+    "01",
+    "06",
+    "08",
+    "10",
+    "13",
+    "16",
+    "18",
+    "19",
+    "20"
+   ],
+   "gained": [
+    "02",
+    "03",
+    "05",
+    "07",
+    "09",
+    "11",
+    "14",
+    "15",
+    "17"
+   ],
+   "lost": [],
+   "common_a_paid": 4085,
+   "common_b_paid": 29622
+  },
+  "fresh/v184-open-transfer/v184-open": {
+   "common": [
+    "01",
+    "13",
+    "18",
+    "19"
+   ],
+   "gained": [
+    "02"
+   ],
+   "lost": [
+    "08",
+    "10",
+    "14",
+    "15",
+    "16",
+    "20"
+   ],
+   "common_a_paid": 2740,
+   "common_b_paid": 311
+  },
+  "fresh/v184-obligation-transfer/v184-obligation": {
+   "common": [
+    "01",
+    "02",
+    "03",
+    "05",
+    "08",
+    "09",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+   ],
+   "gained": [],
+   "lost": [
+    "06",
+    "07",
+    "10",
+    "11"
+   ],
+   "common_a_paid": 44464,
+   "common_b_paid": 11524
+  },
+  "fresh/v184-obligation/v184-open": {
+   "common": [
+    "01",
+    "08",
+    "10",
+    "13",
+    "14",
+    "15",
+    "16",
+    "18",
+    "19",
+    "20"
+   ],
+   "gained": [
+    "02",
+    "03",
+    "05",
+    "06",
+    "07",
+    "09",
+    "11",
+    "17"
+   ],
+   "lost": [],
+   "common_a_paid": 8124,
+   "common_b_paid": 95400
+  },
+  "fresh/v184-obligation-transfer/v184-open-transfer": {
+   "common": [
+    "01",
+    "02",
+    "13",
+    "18",
+    "19"
+   ],
+   "gained": [
+    "03",
+    "05",
+    "08",
+    "09",
+    "14",
+    "15",
+    "16",
+    "17",
+    "20"
+   ],
+   "lost": [],
+   "common_a_paid": 2663,
+   "common_b_paid": 3471
+  }
+ },
+ "extras": {
+  "regression/v180-raw": {
+   "unresolved": 8,
+   "positive_total": 20,
+   "negative_total": 4,
+   "solved_max_primitive_cost": 4,
+   "median_solved_paid": 819.5,
+   "named_ids": [],
+   "reasons": {
+    "certified cut": 12,
+    "paid trial cap": 8,
+    "certified global obstruction": 4
+   }
+  },
+  "regression/v180-witness": {
+   "unresolved": 9,
+   "positive_total": 20,
+   "negative_total": 4,
+   "solved_max_primitive_cost": 7,
+   "median_solved_paid": 3505,
+   "named_ids": [],
+   "reasons": {
+    "certified cut": 11,
+    "paid trial cap": 9,
+    "certified global obstruction": 4
+   }
+  },
+  "regression/v181-direct": {
+   "unresolved": 8,
+   "positive_total": 20,
+   "negative_total": 4,
+   "solved_max_primitive_cost": 4,
+   "median_solved_paid": 989.0,
+   "named_ids": [],
+   "reasons": {
+    "certified cut": 12,
+    "paid cap": 8,
+    "certified global obstruction": 4
+   }
+  },
+  "regression/v181-adaptive": {
+   "unresolved": 6,
+   "positive_total": 20,
+   "negative_total": 4,
+   "solved_max_primitive_cost": 5,
+   "median_solved_paid": 3287.5,
+   "named_ids": [],
+   "reasons": {
+    "certified cut": 14,
+    "paid cap": 6,
+    "certified global obstruction": 4
+   }
+  },
+  "regression/v183-debt": {
+   "unresolved": 6,
+   "positive_total": 20,
+   "negative_total": 4,
+   "solved_max_primitive_cost": 5,
+   "median_solved_paid": 2087.5,
+   "named_ids": [],
+   "reasons": {
+    "certified cut": 14,
+    "paid cap": 6,
+    "certified global obstruction": 4
+   }
+  },
+  "regression/v184-open": {
+   "unresolved": 8,
+   "positive_total": 20,
+   "negative_total": 4,
+   "solved_max_primitive_cost": 4,
+   "median_solved_paid": 1043.0,
+   "named_ids": [],
+   "reasons": {
+    "certified cut": 12,
+    "paid cap": 8,
+    "certified global obstruction": 4
+   }
+  },
+  "regression/v184-obligation": {
+   "unresolved": 0,
+   "positive_total": 20,
+   "negative_total": 4,
+   "solved_max_primitive_cost": 22,
+   "median_solved_paid": 157.5,
+   "named_ids": [],
+   "reasons": {
+    "certified cut": 20,
+    "certified global obstruction": 4
+   }
+  },
+  "regression/v184-open-transfer": {
+   "unresolved": 10,
+   "positive_total": 20,
+   "negative_total": 4,
+   "solved_max_primitive_cost": 22,
+   "median_solved_paid": 1050.5,
+   "named_ids": [
+    "02",
+    "03",
+    "04",
+    "07",
+    "13",
+    "17",
+    "19",
+    "20"
+   ],
+   "reasons": {
+    "certified cut": 10,
+    "paid cap": 10,
+    "certified global obstruction": 4
+   }
+  },
+  "regression/v184-obligation-transfer": {
+   "unresolved": 4,
+   "positive_total": 20,
+   "negative_total": 4,
+   "solved_max_primitive_cost": 22,
+   "median_solved_paid": 518.5,
+   "named_ids": [
+    "08",
+    "10",
+    "17"
+   ],
+   "reasons": {
+    "certified cut": 16,
+    "paid cap": 4,
+    "certified global obstruction": 4
+   }
+  },
+  "fresh/v180-raw": {
+   "unresolved": 11,
+   "positive_total": 20,
+   "negative_total": 4,
+   "solved_max_primitive_cost": 5,
+   "median_solved_paid": 2067,
+   "named_ids": [],
+   "reasons": {
+    "certified cut": 9,
+    "paid trial cap": 11,
+    "certified global obstruction": 4
+   }
+  },
+  "fresh/v180-witness": {
+   "unresolved": 13,
+   "positive_total": 20,
+   "negative_total": 4,
+   "solved_max_primitive_cost": 7,
+   "median_solved_paid": 3854,
+   "named_ids": [],
+   "reasons": {
+    "certified cut": 7,
+    "paid trial cap": 12,
+    "no feasible inspected interface": 1,
+    "certified global obstruction": 4
+   }
+  },
+  "fresh/v181-direct": {
+   "unresolved": 11,
+   "positive_total": 20,
+   "negative_total": 4,
+   "solved_max_primitive_cost": 5,
+   "median_solved_paid": 1737,
+   "named_ids": [],
+   "reasons": {
+    "certified cut": 9,
+    "paid cap": 11,
+    "certified global obstruction": 4
+   }
+  },
+  "fresh/v181-adaptive": {
+   "unresolved": 11,
+   "positive_total": 20,
+   "negative_total": 4,
+   "solved_max_primitive_cost": 6,
+   "median_solved_paid": 3322,
+   "named_ids": [],
+   "reasons": {
+    "certified cut": 9,
+    "paid cap": 11,
+    "certified global obstruction": 4
+   }
+  },
+  "fresh/v183-debt": {
+   "unresolved": 11,
+   "positive_total": 20,
+   "negative_total": 4,
+   "solved_max_primitive_cost": 5,
+   "median_solved_paid": 2632,
+   "named_ids": [],
+   "reasons": {
+    "certified cut": 9,
+    "paid cap": 11,
+    "certified global obstruction": 4
+   }
+  },
+  "fresh/v184-open": {
+   "unresolved": 10,
+   "positive_total": 20,
+   "negative_total": 4,
+   "solved_max_primitive_cost": 4,
+   "median_solved_paid": 5139.0,
+   "named_ids": [],
+   "reasons": {
+    "certified cut": 10,
+    "paid cap": 10,
+    "certified global obstruction": 4
+   }
+  },
+  "fresh/v184-obligation": {
+   "unresolved": 2,
+   "positive_total": 20,
+   "negative_total": 4,
+   "solved_max_primitive_cost": 13,
+   "median_solved_paid": 175.0,
+   "named_ids": [],
+   "reasons": {
+    "certified cut": 18,
+    "paid cap": 2,
+    "certified global obstruction": 4
+   }
+  },
+  "fresh/v184-open-transfer": {
+   "unresolved": 15,
+   "positive_total": 20,
+   "negative_total": 4,
+   "solved_max_primitive_cost": 13,
+   "median_solved_paid": 696,
+   "named_ids": [
+    "02",
+    "18"
+   ],
+   "reasons": {
+    "certified cut": 5,
+    "paid cap": 15,
+    "certified global obstruction": 4
+   }
+  },
+  "fresh/v184-obligation-transfer": {
+   "unresolved": 6,
+   "positive_total": 20,
+   "negative_total": 4,
+   "solved_max_primitive_cost": 13,
+   "median_solved_paid": 553.0,
+   "named_ids": [
+    "02",
+    "15"
+   ],
+   "reasons": {
+    "certified cut": 14,
+    "paid cap": 6,
+    "certified global obstruction": 4
+   }
+  }
+ },
+ "posthoc": {
+  "regression/v180-raw": {
+   "cuts": 12,
+   "passing": 11,
+   "rows": 1317,
+   "violations": 10
+  },
+  "regression/v180-witness": {
+   "cuts": 11,
+   "passing": 9,
+   "rows": 592,
+   "violations": 12
+  },
+  "regression/v181-direct": {
+   "cuts": 12,
+   "passing": 11,
+   "rows": 1317,
+   "violations": 10
+  },
+  "regression/v181-adaptive": {
+   "cuts": 14,
+   "passing": 12,
+   "rows": 1467,
+   "violations": 12
+  },
+  "regression/v183-debt": {
+   "cuts": 14,
+   "passing": 12,
+   "rows": 1467,
+   "violations": 12
+  },
+  "regression/v184-open": {
+   "cuts": 12,
+   "passing": 11,
+   "rows": 817,
+   "violations": 10
+  },
+  "regression/v184-obligation": {
+   "cuts": 20,
+   "passing": 15,
+   "rows": 3717,
+   "violations": 69
+  },
+  "regression/v184-open-transfer": {
+   "cuts": 10,
+   "passing": 10,
+   "rows": 1042,
+   "violations": 0
+  },
+  "regression/v184-obligation-transfer": {
+   "cuts": 16,
+   "passing": 14,
+   "rows": 2717,
+   "violations": 42
+  },
+  "fresh/v180-raw": {
+   "cuts": 9,
+   "passing": 7,
+   "rows": 1277,
+   "violations": 13
+  },
+  "fresh/v180-witness": {
+   "cuts": 7,
+   "passing": 6,
+   "rows": 377,
+   "violations": 10
+  },
+  "fresh/v181-direct": {
+   "cuts": 9,
+   "passing": 7,
+   "rows": 1277,
+   "violations": 13
+  },
+  "fresh/v181-adaptive": {
+   "cuts": 9,
+   "passing": 8,
+   "rows": 1252,
+   "violations": 10
+  },
+  "fresh/v183-debt": {
+   "cuts": 9,
+   "passing": 7,
+   "rows": 1277,
+   "violations": 13
+  },
+  "fresh/v184-open": {
+   "cuts": 10,
+   "passing": 9,
+   "rows": 1477,
+   "violations": 10
+  },
+  "fresh/v184-obligation": {
+   "cuts": 18,
+   "passing": 16,
+   "rows": 3227,
+   "violations": 3
+  },
+  "fresh/v184-open-transfer": {
+   "cuts": 5,
+   "passing": 5,
+   "rows": 311,
+   "violations": 0
+  },
+  "fresh/v184-obligation-transfer": {
+   "cuts": 14,
+   "passing": 13,
+   "rows": 2302,
+   "violations": 7
+  }
+ }
+}
