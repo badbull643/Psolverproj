@@ -1,0 +1,13 @@
+{
+ "description":"Freeze before implementation: use only previously certified V141 programs for mining. Test budget ladders on new parameter instances, independently certify and transfer. No reference support sets or expected winning expression supplied.",
+ "universal_search":[{"encoding":"directed_gap","parameters":{"N":7}},{"encoding":"repeat_unary","parameters":{"N":6}},{"encoding":"redundant","parameters":{"N":6}}],
+ "fiber_search":[{"encoding":"cover_interval","parameters":{"N":6}},{"encoding":"cover_directed","parameters":{"N":6}}],
+ "universal_transfer":[{"encoding":"C04","parameters":{"dim":3,"mod":3}},{"encoding":"C04","parameters":{"dim":4,"mod":3}}],
+ "fiber_transfer":[{"encoding":"C11","parameters":{"length":4,"differ":1}},{"encoding":"C11","parameters":{"length":6,"differ":1}}],
+ "depths":[2,4,6,8,10,12],
+ "trial_ladder":[100,500,1500,5000,12000],
+ "max_cost":12,"trial_cap":12000,"register_cap":2500,"agenda_cap":40000,"wall_seconds":90,
+ "assignment_cap":600000,"check_cap":65536,"ordinary_equivalence_cap":4096,
+ "fragment_min":3,"fragment_max":5,"support_min":2,"library_cap":2,"fragment_arity_cap":3,
+ "solve_budgets":[300,1000,3000],"count_cap":100000,"restarts":32,"seed":0
+}
