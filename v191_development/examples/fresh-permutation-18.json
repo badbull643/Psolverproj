@@ -1,0 +1,235 @@
+{
+ "agenda_stats": {
+  "accepted_program": 1,
+  "cancelled": 41,
+  "checked_memo_hits": 0,
+  "completed_candidate": 6,
+  "failed_candidate": 2,
+  "open_hole": 1,
+  "open_obligation": 2,
+  "proposed": 49,
+  "resumed": 15,
+  "solved_obligation": 1,
+  "started": 9,
+  "suspended": 15
+ },
+ "answer": 100150978723568,
+ "certificate": {
+  "kind": "v191_discovery",
+  "program": {
+   "body": {
+    "op": "inference",
+    "proof": {
+     "input": "finite_goal",
+     "learned": true,
+     "steps": [
+      {
+       "arg": null,
+       "rule": "path_relation"
+      },
+      {
+       "arg": null,
+       "rule": "forbidden_events"
+      },
+      {
+       "arg": null,
+       "rule": "indicator_complement"
+      },
+      {
+       "arg": null,
+       "rule": "contract_paths"
+      },
+      {
+       "arg": {
+        "expr": [
+         "rank"
+        ],
+        "parameter": 1
+       },
+       "rule": "frontier_profile"
+      },
+      {
+       "arg": null,
+       "rule": "factorial_pairing"
+      }
+     ]
+    }
+   },
+   "op": "lower"
+  },
+  "task_digest": "4f6d5813ac22dc8039875a9364faeb33d21b4cf28413822f9d888bc7bcf95446",
+  "value": [
+   "int",
+   100150978723568
+  ]
+ },
+ "cohort": "v191_fresh",
+ "id": "01",
+ "input": "cases/v191_fresh/01.json",
+ "mode": "learned",
+ "paid": 19280,
+ "process": {
+  "command": [
+   "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+   "-m",
+   "psolve.discovery_engine",
+   "problem.json",
+   "--catalogue",
+   "templates.json",
+   "--library",
+   "library.json",
+   "--seconds",
+   "6",
+   "--cap",
+   "300000",
+   "--out",
+   "answer.json"
+  ],
+  "cpu": 2.0916279999999996,
+  "exit": 0,
+  "rss_kib": 55400,
+  "wall": 2.104777837000256,
+  "watchdog": false
+ },
+ "statement": "Count permutations of 0..17 with every adjacent difference at least three.",
+ "trace_prefix": [
+  {
+   "event": "open_obligation",
+   "kind": "closed",
+   "node": 0,
+   "paid": 0
+  },
+  {
+   "event": "proposed",
+   "job": 1,
+   "node": 0,
+   "paid": 0,
+   "rule": "expand"
+  },
+  {
+   "event": "proposed",
+   "job": 2,
+   "node": 0,
+   "paid": 2,
+   "rule": "legacy"
+  },
+  {
+   "event": "started",
+   "job": 1,
+   "node": 0,
+   "paid": 2,
+   "rule": "expand"
+  },
+  {
+   "event": "completed_candidate",
+   "job": 1,
+   "node": 0,
+   "paid": 4,
+   "rule": "expand"
+  },
+  {
+   "event": "proposed",
+   "job": 3,
+   "node": 0,
+   "paid": 4,
+   "rule": "lower"
+  },
+  {
+   "event": "started",
+   "job": 3,
+   "node": 0,
+   "paid": 4,
+   "rule": "lower"
+  },
+  {
+   "event": "open_hole",
+   "job": 3,
+   "node": 0,
+   "paid": 814,
+   "rule": "lower"
+  },
+  {
+   "event": "open_obligation",
+   "kind": "finite",
+   "node": 4,
+   "paid": 814
+  },
+  {
+   "event": "proposed",
+   "job": 5,
+   "node": 4,
+   "paid": 814,
+   "rule": "expand"
+  },
+  {
+   "event": "started",
+   "job": 5,
+   "node": 4,
+   "paid": 814,
+   "rule": "expand"
+  },
+  {
+   "event": "completed_candidate",
+   "job": 5,
+   "node": 4,
+   "paid": 1240,
+   "rule": "expand"
+  },
+  {
+   "event": "proposed",
+   "job": 6,
+   "node": 4,
+   "paid": 1240,
+   "rule": "product"
+  },
+  {
+   "event": "proposed",
+   "job": 7,
+   "node": 4,
+   "paid": 1240,
+   "rule": "project"
+  },
+  {
+   "event": "proposed",
+   "job": 8,
+   "node": 4,
+   "paid": 1240,
+   "rule": "fibre"
+  },
+  {
+   "event": "proposed",
+   "job": 9,
+   "node": 4,
+   "paid": 1240,
+   "rule": "fibre"
+  },
+  {
+   "event": "proposed",
+   "job": 10,
+   "node": 4,
+   "paid": 1240,
+   "rule": "fibre"
+  },
+  {
+   "event": "proposed",
+   "job": 11,
+   "node": 4,
+   "paid": 1240,
+   "rule": "fibre"
+  },
+  {
+   "event": "proposed",
+   "job": 12,
+   "node": 4,
+   "paid": 1240,
+   "rule": "fibre"
+  },
+  {
+   "event": "proposed",
+   "job": 13,
+   "node": 4,
+   "paid": 1240,
+   "rule": "fibre"
+  }
+ ]
+}

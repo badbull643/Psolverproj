@@ -1,0 +1,268 @@
+{
+ "agenda_stats": {
+  "accepted_program": 1,
+  "cancelled": 2,
+  "completed_candidate": 3,
+  "failed_candidate": 1,
+  "open_obligation": 1,
+  "proposed": 6,
+  "started": 4
+ },
+ "answer": "-4 + sqrt(-53 + 8*sqrt(62)) + sqrt(62)",
+ "certificate": {
+  "kind": "v191_discovery",
+  "program": {
+   "op": "inference",
+   "proof": {
+    "input": "real_goal",
+    "learned": true,
+    "steps": [
+     {
+      "arg": null,
+      "rule": "polynomial_denotation"
+     },
+     {
+      "arg": [
+       4,
+       5
+      ],
+      "rule": "active_equalities"
+     },
+     {
+      "arg": [
+       [
+        "add",
+        [
+         "q",
+         -4,
+         1
+        ],
+        [
+         "pow",
+         [
+          "q",
+          62,
+          1
+         ],
+         [
+          "q",
+          1,
+          2
+         ]
+        ]
+       ],
+       [
+        "pow",
+        [
+         "add",
+         [
+          "q",
+          -53,
+          1
+         ],
+         [
+          "mul",
+          [
+           "q",
+           8,
+           1
+          ],
+          [
+           "pow",
+           [
+            "q",
+            62,
+            1
+           ],
+           [
+            "q",
+            1,
+            2
+           ]
+          ]
+         ]
+        ],
+        [
+         "q",
+         1,
+         2
+        ]
+       ]
+      ],
+      "rule": "algebraic_intersection"
+     },
+     {
+      "arg": null,
+      "rule": "linear_dual"
+     },
+     {
+      "arg": null,
+      "rule": "support_identity"
+     }
+    ]
+   }
+  },
+  "task_digest": "787b02c702a2d4fb0a9e8a1ef86ac4a9af12bd5cc3aa260ad30f854e0dda10fc",
+  "value": [
+   "str",
+   "-4 + sqrt(-53 + 8*sqrt(62)) + sqrt(62)"
+  ]
+ },
+ "cohort": "v190_fresh",
+ "id": "08",
+ "input": "cases/v190_fresh/08.json",
+ "mode": "learned",
+ "paid": 655,
+ "process": {
+  "command": [
+   "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+   "-m",
+   "psolve.discovery_engine",
+   "problem.json",
+   "--catalogue",
+   "templates.json",
+   "--library",
+   "library.json",
+   "--seconds",
+   "6",
+   "--cap",
+   "300000",
+   "--out",
+   "answer.json"
+  ],
+  "cpu": 6.233258,
+  "exit": 0,
+  "rss_kib": 59364,
+  "wall": 6.253524683000251,
+  "watchdog": false
+ },
+ "statement": "Maximum x+y over intersecting convex quadratics with unequal Hessians.",
+ "trace_prefix": [
+  {
+   "event": "open_obligation",
+   "kind": "closed",
+   "node": 0,
+   "paid": 0
+  },
+  {
+   "event": "proposed",
+   "job": 1,
+   "node": 0,
+   "paid": 0,
+   "rule": "expand"
+  },
+  {
+   "event": "proposed",
+   "job": 2,
+   "node": 0,
+   "paid": 0,
+   "rule": "legacy"
+  },
+  {
+   "event": "started",
+   "job": 1,
+   "node": 0,
+   "paid": 0,
+   "rule": "expand"
+  },
+  {
+   "event": "completed_candidate",
+   "job": 1,
+   "node": 0,
+   "paid": 4,
+   "rule": "expand"
+  },
+  {
+   "event": "proposed",
+   "job": 3,
+   "node": 0,
+   "paid": 4,
+   "rule": "chart"
+  },
+  {
+   "event": "proposed",
+   "job": 4,
+   "node": 0,
+   "paid": 4,
+   "rule": "multi_chart"
+  },
+  {
+   "event": "proposed",
+   "job": 5,
+   "node": 0,
+   "paid": 4,
+   "rule": "infer_real"
+  },
+  {
+   "event": "started",
+   "job": 3,
+   "node": 0,
+   "paid": 4,
+   "rule": "chart"
+  },
+  {
+   "event": "failed_candidate",
+   "job": 3,
+   "node": 0,
+   "paid": 285,
+   "reason": "no certified affine chart",
+   "rule": "chart"
+  },
+  {
+   "event": "started",
+   "job": 5,
+   "node": 0,
+   "paid": 285,
+   "rule": "infer_real"
+  },
+  {
+   "event": "completed_candidate",
+   "job": 5,
+   "node": 0,
+   "paid": 542,
+   "rule": "infer_real"
+  },
+  {
+   "event": "proposed",
+   "job": 6,
+   "node": 0,
+   "paid": 542,
+   "rule": "check"
+  },
+  {
+   "event": "started",
+   "job": 6,
+   "node": 0,
+   "paid": 542,
+   "rule": "check"
+  },
+  {
+   "event": "completed_candidate",
+   "job": 6,
+   "node": 0,
+   "paid": 655,
+   "rule": "check"
+  },
+  {
+   "event": "accepted_program",
+   "job": 6,
+   "node": 0,
+   "paid": 655,
+   "rule": "check"
+  },
+  {
+   "event": "cancelled",
+   "job": 2,
+   "node": 0,
+   "paid": 655,
+   "rule": "legacy"
+  },
+  {
+   "event": "cancelled",
+   "job": 4,
+   "node": 0,
+   "paid": 655,
+   "rule": "multi_chart"
+  }
+ ]
+}

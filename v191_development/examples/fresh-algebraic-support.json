@@ -1,0 +1,220 @@
+{
+ "agenda_stats": {
+  "accepted_program": 1,
+  "cancelled": 2,
+  "completed_candidate": 3,
+  "failed_candidate": 1,
+  "open_obligation": 1,
+  "proposed": 6,
+  "started": 4
+ },
+ "answer": 8,
+ "certificate": {
+  "kind": "v191_discovery",
+  "program": {
+   "op": "inference",
+   "proof": {
+    "input": "real_goal",
+    "learned": true,
+    "steps": [
+     {
+      "arg": null,
+      "rule": "polynomial_denotation"
+     },
+     {
+      "arg": [
+       4,
+       5
+      ],
+      "rule": "active_equalities"
+     },
+     {
+      "arg": [
+       [
+        "q",
+        2,
+        1
+       ],
+       [
+        "q",
+        3,
+        1
+       ]
+      ],
+      "rule": "algebraic_intersection"
+     },
+     {
+      "arg": null,
+      "rule": "linear_dual"
+     },
+     {
+      "arg": null,
+      "rule": "support_identity"
+     }
+    ]
+   }
+  },
+  "task_digest": "86d11cb25eb87c3de1e49565d24208ed720feb53c1c21f1130a473953d8689b0",
+  "value": [
+   "int",
+   8
+  ]
+ },
+ "cohort": "v191_fresh",
+ "id": "08",
+ "input": "cases/v191_fresh/08.json",
+ "mode": "learned",
+ "paid": 674,
+ "process": {
+  "command": [
+   "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+   "-m",
+   "psolve.discovery_engine",
+   "problem.json",
+   "--catalogue",
+   "templates.json",
+   "--library",
+   "library.json",
+   "--seconds",
+   "6",
+   "--cap",
+   "300000",
+   "--out",
+   "answer.json"
+  ],
+  "cpu": 3.0666349999999998,
+  "exit": 0,
+  "rss_kib": 57728,
+  "wall": 3.09637594600008,
+  "watchdog": false
+ },
+ "statement": "Maximise x+2y over two unequal convex quadratics.",
+ "trace_prefix": [
+  {
+   "event": "open_obligation",
+   "kind": "closed",
+   "node": 0,
+   "paid": 0
+  },
+  {
+   "event": "proposed",
+   "job": 1,
+   "node": 0,
+   "paid": 0,
+   "rule": "expand"
+  },
+  {
+   "event": "proposed",
+   "job": 2,
+   "node": 0,
+   "paid": 0,
+   "rule": "legacy"
+  },
+  {
+   "event": "started",
+   "job": 1,
+   "node": 0,
+   "paid": 0,
+   "rule": "expand"
+  },
+  {
+   "event": "completed_candidate",
+   "job": 1,
+   "node": 0,
+   "paid": 4,
+   "rule": "expand"
+  },
+  {
+   "event": "proposed",
+   "job": 3,
+   "node": 0,
+   "paid": 4,
+   "rule": "chart"
+  },
+  {
+   "event": "proposed",
+   "job": 4,
+   "node": 0,
+   "paid": 4,
+   "rule": "multi_chart"
+  },
+  {
+   "event": "proposed",
+   "job": 5,
+   "node": 0,
+   "paid": 4,
+   "rule": "infer_real"
+  },
+  {
+   "event": "started",
+   "job": 3,
+   "node": 0,
+   "paid": 4,
+   "rule": "chart"
+  },
+  {
+   "event": "failed_candidate",
+   "job": 3,
+   "node": 0,
+   "paid": 287,
+   "reason": "no certified affine chart",
+   "rule": "chart"
+  },
+  {
+   "event": "started",
+   "job": 5,
+   "node": 0,
+   "paid": 287,
+   "rule": "infer_real"
+  },
+  {
+   "event": "completed_candidate",
+   "job": 5,
+   "node": 0,
+   "paid": 571,
+   "rule": "infer_real"
+  },
+  {
+   "event": "proposed",
+   "job": 6,
+   "node": 0,
+   "paid": 571,
+   "rule": "check"
+  },
+  {
+   "event": "started",
+   "job": 6,
+   "node": 0,
+   "paid": 571,
+   "rule": "check"
+  },
+  {
+   "event": "completed_candidate",
+   "job": 6,
+   "node": 0,
+   "paid": 674,
+   "rule": "check"
+  },
+  {
+   "event": "accepted_program",
+   "job": 6,
+   "node": 0,
+   "paid": 674,
+   "rule": "check"
+  },
+  {
+   "event": "cancelled",
+   "job": 2,
+   "node": 0,
+   "paid": 674,
+   "rule": "legacy"
+  },
+  {
+   "event": "cancelled",
+   "job": 4,
+   "node": 0,
+   "paid": 674,
+   "rule": "multi_chart"
+  }
+ ]
+}

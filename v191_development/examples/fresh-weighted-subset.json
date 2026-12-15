@@ -1,0 +1,233 @@
+{
+ "agenda_stats": {
+  "abandoned_obligation": 1,
+  "accepted_program": 1,
+  "cancelled": 6,
+  "completed_candidate": 4,
+  "failed_candidate": 1,
+  "open_hole": 1,
+  "open_obligation": 2,
+  "proposed": 11,
+  "resumed": 132,
+  "started": 7,
+  "suspended": 133
+ },
+ "answer": 153,
+ "certificate": {
+  "kind": "v191_discovery",
+  "program": {
+   "op": "inference",
+   "proof": {
+    "input": "subset_goal",
+    "learned": true,
+    "steps": [
+     {
+      "arg": null,
+      "rule": "project_violation_scope"
+     },
+     {
+      "arg": [
+       {
+        "slot": 0
+       },
+       {
+        "slot": 0
+       },
+       {
+        "slot": 0
+       }
+      ],
+      "rule": "ground_clauses"
+     },
+     {
+      "arg": null,
+      "rule": "absorb_supersets"
+     },
+     {
+      "arg": null,
+      "rule": "natural_layout"
+     },
+     {
+      "arg": null,
+      "rule": "maxplus_frontier"
+     }
+    ]
+   }
+  },
+  "task_digest": "efbd77527ed45e563e272670251fc81a52ea9309f6d762221c19731973d136ca",
+  "value": [
+   "int",
+   153
+  ]
+ },
+ "cohort": "v191_fresh",
+ "id": "06",
+ "input": "cases/v191_fresh/06.json",
+ "mode": "learned",
+ "paid": 136294,
+ "process": {
+  "command": [
+   "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+   "-m",
+   "psolve.discovery_engine",
+   "problem.json",
+   "--catalogue",
+   "templates.json",
+   "--library",
+   "library.json",
+   "--seconds",
+   "6",
+   "--cap",
+   "300000",
+   "--out",
+   "answer.json"
+  ],
+  "cpu": 2.778545,
+  "exit": 0,
+  "rss_kib": 54972,
+  "wall": 2.82009764500026,
+  "watchdog": false
+ },
+ "statement": "Maximum weighted subset of 1..95 avoiding pair gap four and triple offsets 0,2,5.",
+ "trace_prefix": [
+  {
+   "event": "open_obligation",
+   "kind": "closed",
+   "node": 0,
+   "paid": 0
+  },
+  {
+   "event": "proposed",
+   "job": 1,
+   "node": 0,
+   "paid": 0,
+   "rule": "expand"
+  },
+  {
+   "event": "proposed",
+   "job": 2,
+   "node": 0,
+   "paid": 2,
+   "rule": "legacy"
+  },
+  {
+   "event": "started",
+   "job": 1,
+   "node": 0,
+   "paid": 2,
+   "rule": "expand"
+  },
+  {
+   "event": "completed_candidate",
+   "job": 1,
+   "node": 0,
+   "paid": 18,
+   "rule": "expand"
+  },
+  {
+   "event": "proposed",
+   "job": 3,
+   "node": 0,
+   "paid": 18,
+   "rule": "infer_subset"
+  },
+  {
+   "event": "proposed",
+   "job": 4,
+   "node": 0,
+   "paid": 18,
+   "rule": "hyper_frontier"
+  },
+  {
+   "event": "proposed",
+   "job": 5,
+   "node": 0,
+   "paid": 18,
+   "rule": "hyper"
+  },
+  {
+   "event": "proposed",
+   "job": 6,
+   "node": 0,
+   "paid": 18,
+   "rule": "aggregate"
+  },
+  {
+   "event": "proposed",
+   "job": 7,
+   "node": 0,
+   "paid": 18,
+   "rule": "lower"
+  },
+  {
+   "event": "proposed",
+   "job": 8,
+   "node": 0,
+   "paid": 18,
+   "rule": "infer_ground"
+  },
+  {
+   "event": "started",
+   "job": 3,
+   "node": 0,
+   "paid": 18,
+   "rule": "infer_subset"
+  },
+  {
+   "event": "suspended",
+   "job": 3,
+   "node": 0,
+   "paid": 1042,
+   "rule": "infer_subset"
+  },
+  {
+   "event": "resumed",
+   "job": 3,
+   "node": 0,
+   "paid": 1042,
+   "rule": "infer_subset"
+  },
+  {
+   "event": "suspended",
+   "job": 3,
+   "node": 0,
+   "paid": 2066,
+   "rule": "infer_subset"
+  },
+  {
+   "event": "resumed",
+   "job": 3,
+   "node": 0,
+   "paid": 2066,
+   "rule": "infer_subset"
+  },
+  {
+   "event": "suspended",
+   "job": 3,
+   "node": 0,
+   "paid": 3090,
+   "rule": "infer_subset"
+  },
+  {
+   "event": "resumed",
+   "job": 3,
+   "node": 0,
+   "paid": 3090,
+   "rule": "infer_subset"
+  },
+  {
+   "event": "suspended",
+   "job": 3,
+   "node": 0,
+   "paid": 4114,
+   "rule": "infer_subset"
+  },
+  {
+   "event": "resumed",
+   "job": 3,
+   "node": 0,
+   "paid": 4114,
+   "rule": "infer_subset"
+  }
+ ]
+}
