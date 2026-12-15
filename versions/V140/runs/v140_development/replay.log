@@ -1,0 +1,21 @@
+frozen recipe search replay 576 10 relation_recipe_c38ec8772ef044d0
+C04 {'dim': 1, 'mod': 3} recipe assignments 27 supports 1 patterns None result (2, 2) literal 2 prior True equiv True cpu 0.004
+C04 {'dim': 2, 'mod': 3} recipe assignments 729 supports 12 patterns None result (4, 4) literal 4 prior True equiv True cpu 0.007
+C04 {'dim': 3, 'mod': 3} recipe assignments 19683 supports 117 patterns None result (9, 13) literal None prior True equiv None cpu 0.1
+C04 {'dim': 4, 'mod': 3} recipe assignments 531441 supports 1080 patterns None result (18, 49) literal None prior True equiv None cpu 2.73
+C01 {'size': 3} recipe assignments 729 supports 8 patterns None result (6, 6) literal 6 prior True equiv True cpu 0.005
+C01 {'size': 5} recipe assignments 15625 supports 152 patterns None result (9, 11) literal None prior True equiv None cpu 0.045
+C08 {'board': 4, 'queens': 4} recipe assignments 256 supports 76 patterns None result (2, 2) literal 2 prior True equiv True cpu 0.006
+C08 {'board': 5, 'queens': 5} recipe assignments 625 supports 160 patterns None result (10, 10) literal 10 prior True equiv None cpu 0.012
+directed_gap {'N': 12} recipe assignments 144 supports 10 patterns None result (6, 6) literal 6 prior True equiv True cpu 0.002
+repeat_unary {'N': 10} recipe assignments 100 supports 3 patterns None result (7, 7) literal 7 prior True equiv True cpu 0.002
+C05 {'size': 3} local assignments 27 supports 5 patterns 5 result (7, 7) literal 7 prior None equiv True cpu 0.002
+C05 {'size': 4} local assignments 64 supports 14 patterns 14 result (11, 11) literal 11 prior None equiv None cpu 0.002
+C05 {'size': 7} local assignments 343 supports 91 patterns 91 result (26, 31) literal None prior None equiv None cpu 0.006
+C06 {'size': 3} local assignments 81 supports 9 patterns 9 result (6, 6) literal 6 prior None equiv True cpu 0.003
+C06 {'size': 4} local assignments 256 supports 36 patterns 36 result (9, 9) literal 9 prior None equiv None cpu 0.004
+C06 {'size': 7} local assignments 2401 supports 441 patterns 441 result (21, 33) literal None prior None equiv None cpu 0.119
+signed {'N': 7, 'K': 3} local assignments 7 supports None patterns 6 result None literal 1 prior None equiv True cpu 0.001
+ambient {'N': 6} local assignments 6 supports None patterns 5 result None literal 3 prior None equiv True cpu 0.001
+weighted {'N': 7, 'K': 3} recipe assignments 49 supports 6 patterns None result None literal 9 prior None equiv True cpu 0.002
+V140 exact replay passed {'prior': 10, 'transfer': 9, 'unsupported': 4, 'existing_instantiation_steps': 5823}

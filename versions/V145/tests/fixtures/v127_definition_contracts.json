@@ -1,0 +1,12 @@
+{
+  "description": "Predeclared exposed abstract contract/search controls, not source-proof observations or blind test data. H0,H1,H2 denote arbitrary exact-ring expression patterns; label values are irrelevant to unname. All declared comparison atoms are typed by the concrete context.",
+  "cases": [
+    {"id":"mixed_contract","contract":"named(H0<=H1), H1<=H2 -> H0<=H2","instruction_bound":2,"expected_steps":2,"transfer":"compound_reordered"},
+    {"id":"independent_vs_shared","contract":"named(named(named(A))), named(named(named(B))), named(named(named(A and B))) -> (A,B)","instruction_bound":5,"expected_steps":5,"expected_support":1,"transfer":"fresh_joint_comparisons"},
+    {"id":"direct_or_wrapped","contract":"two same-interface cases: (A, named(A)) or (named(A), A) -> A","instruction_bound":1,"expected_max_coverage":2,"expected_single_max_coverage":1,"expected_portfolio_size":2,"transfer":"reversed_inputs"},
+    {"id":"work_information_trade","contract":"H0<=H1, H1<=H2, named(named(H0<=H2)) -> H0<=H2","instruction_bound":2,"expected_steps":1,"expected_information":1,"expected_work":2},
+    {"id":"equation_rewrite","contract":"(H0+0<=H1) -> H0<=H1","instruction_bound":1,"expected_steps":1,"transfer":"compound_rewrite"},
+    {"id":"strictness_guard","contract":"H0<=H1, H1<=H2 -> H0<H2","instruction_bound":2,"expected":"no_definition_in_grammar"},
+    {"id":"budget","contract":"same as mixed_contract","instruction_bound":2,"max_states":1,"expected":"unresolved_budget"}
+  ]
+}

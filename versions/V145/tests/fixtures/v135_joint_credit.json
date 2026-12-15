@@ -1,0 +1,11 @@
+{
+ "description":"Exposed predeclared controlled paired search-policy interventions, with structural interaction features; fit only on training, select on validation, measure transfer once. All tasks synthetic.",
+ "base_fixture":"tests/fixtures/v134_action_learning.json",
+ "new_families":["shared_scaled","independent_named","fork_named","joint_wrong","three_shared"],
+ "new_partitions":{"train":["JA","JB"],"validation":["JV"],"transfer":["JT","JU"]},
+ "additional_transfer":["joint_shared","long_raw_chain","nested_named_chain","late_guard","unseen_boolean_root","two_independent_scaled"],
+ "limits":{"depth":4,"trials":1024,"states":256,"nodes":512,"solutions":1,"leaf_trials":128,"leaf_depth":2,"max_premises":3},
+ "interventions":["baseline","action","goal","lineage","joint_only","joint"],
+ "candidates":["baseline","action","goal","lineage","joint_only","joint","gated_coarse","gated_context"],
+ "controls":["same_envelope_pairs","unknown_context_abstain","no_reward_for_open","loss_veto","joint_overlap","legacy_replay","normal_synthesis","composed_strategy","tamper"]
+}

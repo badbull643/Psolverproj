@@ -1,0 +1,116 @@
+# A cost theorem in the engine's description language (V111; Strand A, first instance)
+
+**The setting.**
+- A *description* of a small-case sequence a(n) is a verb relation: sum_i c_i · B_i(a)(n) = 0, with exact rational
+  coefficients.
+- Its pieces B_i are shifts a(n − s) for s ≤ S, times powers n^j for j ≤ J, together with the powers n^j themselves.
+- A description with p pieces is accepted only if:
+  - its coefficient null space is one-dimensional on the visible terms;
+  - there are at least p equations (one more than the p − 1 that the null space needs);
+  - it predicts h held-out terms.
+
+**The witness.** A certificate: every relation with at most p pieces fails on the visible terms. Either no non-zero
+null vector exists, or the held-out terms are mispredicted.
+
+**Proposition.** Given that certificate, any accepted description needs at least p + 1 pieces. With the largest shift
+s ≥ 1 that such a relation uses, accepting it requires at least (p + 1) + s + h terms of the sequence. So the cost of
+the next step up is at least
+
+    C_next ≥ sum over the sizes n_1, ..., n_k of c(n),   with k = (p + 1) + s + h − (terms already held),
+
+where c(n) is the cost of one small case of size n.
+
+**Proof.**
+1. *Pieces.* A relation with p + 1 pieces has p + 1 unknown coefficients and one scaling freedom, so a unique
+   description needs p independent equations. Acceptance needs at least p + 1 equations.
+2. *Equations.* Each equation is the relation at one n, and it uses a(n − s), so the first s terms give no equation.
+   p + 1 equations therefore need p + 1 + s visible terms.
+3. *Held-out terms.* h more terms must lie beyond the visible ones.
+4. *Cost.* Every term is one small case, and the small cases are disjoint evaluations. Their costs add.
+
+**Use in V111.**
+- **Where it is used:** the small-case task sets its target number of terms with `terms_needed` after each failed
+  description. The scheduler predicts c(n) by a geometric fit to the measured times (a timeout counts as a lower
+  bound).
+- **What it yields:** the predicted C_next is the threshold in the task's gain table. If C_next is more than the time
+  left, the task is predicted unable to pay, and the time goes elsewhere.
+- **Status:** the inequality is proved. The fitted c(n) is an estimate, so decisions based on it are labelled as
+  estimated.
+
+**Limits.**
+- **Model-bound:** it holds only for this description language.
+- **Not a general theorem:** the Strand A question (a witness bounding the cost of the next step in general) stays
+  open.
+
+### V142: construction vs execution vs acquisition
+For a surface expression with named calls, count unique surface action
+nodes separately from unique primitive action nodes of its expansion.
+A named fragment may lower the former while leaving the latter and
+ordinary certificate work unchanged. Neither construction metric alone
+bounds actual compute or search size: the action alphabet also affects
+the branching and observational quotient. In experiments, compare
+first attainment of a common fully expanded quality score, and record
+the entire cost/trial/wall/queue-bounded continuation separately.
+Acquisition (previous discovery, mining, verification), search,
+execution, proof verification and repeated solving must not be silently
+combined or omitted. Exact local certificate reuse avoids repeated
+proof preparation after the first paid miss only; unrelated contexts
+still pay verification. The 3-to-1 verification count is a finite
+mechanical result for three equal-key requests, not a general wall-time
+theorem. No global completeness or optimal name-selection theorem.
+
+### V143: control costs
+Separate cost to acquire and replay the prior pilot traces,
+symbolic policy selection, per-lane literal acquisition, search,
+verification, and downstream optimization. Allocated trial count
+sums across all independent lanes; sharing definitions does not
+make their search prefixes free. A paused run is not comparable to
+a fully budgeted control as a pure test of scheduling: compare with
+matched pause controls, quality and first attainment on held-out
+instances. The finite allocation minimum certifies a selected
+ranking and its witness, not future resource optimality.
+
+### V144: acquisition and irreducibility boundaries
+Separate the accumulated discovery cost, reused historical prefix
+work, 33,680 new successful measured pilot trials plus 6,144
+discarded pilot trials, model-selection cost, per-task purchase
+decision, table acquisition, all allocated lane trials, proof and
+solve cost. Ordinal quality rank and heuristic activation fee
+define a decision objective, not a universal computation-cost
+identity. Less setup versus round-robin does not establish savings
+versus a primitive-only lane, nor amortized acquisition benefit.
+Support family irreducibility does not imply irreducibility of
+ordinary symbolic formulae. Generic node-bound search may
+continue to improve without any representation change.
+
+## V145 measured work identity
+
+If fresh searches at increasing ceilings expand n_1,...,n_k nodes,
+the deterministic in-memory retained search expands n_k nodes in
+total across the same checkpoints, provided the conflict family,
+initialization and branch order are identical. Repeated expansions
+avoided = sum(n_i) - n_k; not a CPU/wall-time identity. Stale heap
+pops, setup, proof verification, memory and original witness checks
+are separate costs. Both retained and fresh results recheck witness.
+Gate decision pays independent proof replay/frontier computation;
+table acquisition and allocated trials are tracked, but 398 fewer
+trials and 960 fewer setup entries than the delayed control still
+cost more CPU in this cohort. No equivalence between typed
+construction trials of different lanes, or guarantee of CPU benefit.
+
+## V146 heterogeneous tasks
+
+Exact duplicate descriptor admission reuses the existing record
+within one runtime, not a repeated proof or search (30 duplicate
+submissions across ten external runs). This is structural identity
+including bindings/options/dependencies/claims/depth, not a proof
+of semantic equivalence; host adapter configuration fixed. Work
+ledger counts construction trials, optimisation expanded nodes,
+proof calls and term calls separately. A global transition ceiling
+is not equivalent to CPU or elementary evaluation cost. Meta
+allocation itself consumes representation/proof/solve resources,
+and the actual-order greedy baseline matched all four optimum
+batches without that overhead. A mathematically checked allocation
+does not establish computational benefit. Reified task population
+and explicit symbolic generation enable future work/benefit
+accounting, not automatic optimal scheduling.

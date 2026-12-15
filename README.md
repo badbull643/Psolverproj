@@ -74,3 +74,21 @@ The research is Daniel's, developed in conversations with AI assistants. Where a
 - naming discovered objects as typed definitions.
 
 **Not included:** the complete N176 save point and earlier N-series archives were already unavailable. The surviving N-series sources (N100, N129, N179–N223) are in `versions/N01_quantitative_interface_research/`. Two files that the strategy guide cites, `continuation/N154_certificates/OLYMPIAD_TRANSFER.md` and the `N154E2` folder, are not in any archive.
+
+## Current checkpoint — V162 (15 December 2026)
+
+The [V116–V162 retrospective source import](docs/V116_V162_IMPORT.md)
+adds 48 ordered checkpoints while preserving the pre-existing repository.
+The current engine is [V162](engines/psolve_V162/), with its full source
+snapshot and [status report](versions/V162/STATUS.md) under
+`versions/V162/`. The original complete archives remain separate; the
+current repository includes a compressed subset sufficient for the regression
+suite and challenge verification. From `versions/V162`:
+
+    python fixtures/restore_regression_data.py
+    PYTHONPATH=.:tests python -m unittest discover -s tests -p 'test_*.py'
+    PYTHONPATH=.:tests python tests/v162_verify.py
+
+V162's original development worktree passed 473 tests. See the status
+report for costs, controls and autonomy limitations. The source-import commits
+are retrospective, not historical pre-test freeze commits.

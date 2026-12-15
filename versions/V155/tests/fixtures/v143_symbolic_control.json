@@ -1,0 +1,19 @@
+{
+ "description":"Frozen before control implementation. Prior V141 checked programs only for mining; historical V142 search traces and fresh pilot prefixes on V141 contexts for calibration. New encoding groups hold out all pilot outcomes and source names. Compare same cumulative trial caps, including paid controller probes. No expected goal or support set supplied.",
+ "pilot_groups":[
+  {"id":"prior_universal","rows":[{"encoding":"directed_gap","parameters":{"N":6}},{"encoding":"repeat_unary","parameters":{"N":5}},{"encoding":"redundant","parameters":{"N":5}}]},
+  {"id":"prior_coverage","rows":[{"encoding":"cover_interval","parameters":{"N":5}},{"encoding":"cover_directed","parameters":{"N":5}}]}
+ ],
+ "heldout_groups":[
+  {"id":"triple_progression","rows":[{"encoding":"triple_progression","parameters":{"N":5}},{"encoding":"triple_progression","parameters":{"N":6}}]},
+  {"id":"cover_residue","rows":[{"encoding":"cover_residue","parameters":{"N":5}},{"encoding":"cover_residue","parameters":{"N":6}}]},
+  {"id":"avoid_fibers","rows":[{"encoding":"avoid_fibers","parameters":{"N":5}},{"encoding":"avoid_fibers","parameters":{"N":6}}]},
+  {"id":"choose_fiber","rows":[{"encoding":"choose_fiber","parameters":{"N":5}},{"encoding":"choose_fiber","parameters":{"N":6}}]},
+  {"id":"any_pair","rows":[{"encoding":"any_pair","parameters":{"N":5}},{"encoding":"any_pair","parameters":{"N":6}}]}
+ ],
+ "quantum":128,"trial_cap":4096,"wall_seconds":60,"max_cost":12,"register_cap":2500,"agenda_cap":40000,
+ "pilot_trial_cap":4096,"patience_candidates":[4,8,16],"fairness_candidates":[2,4],"min_trials":512,
+ "fragment_min":3,"fragment_max":5,"arity_cap":3,"support_min":2,"hierarchy_cap":1,
+ "control_arms":["primitive","intermediate","hierarchical"],"modes":["primitive","flat_always","hierarchical","adaptive"],
+ "assignment_cap":600000,"solve_cap":3000,"count_cap":100000,"restarts":32,"seed":0
+}

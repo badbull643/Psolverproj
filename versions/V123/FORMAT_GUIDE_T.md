@@ -1,0 +1,80 @@
+You will translate a mathematics problem into a short encoding in a small term language that a solver program reads.
+Translate literally. Do not solve the problem.
+
+The encoding is Python, and it defines exactly two things:
+  PARAMS = {...}      every number that appears in the problem statement, with a name
+  PROBLEM = ...       one term that says what is asked
+
+Building blocks (these are the only names available; no other Python functions or loops):
+  param("name")                 a number from PARAMS
+  var("x")                      a variable, used only inside a quantifier below
+  Domains:
+    integers(lo, hi)            lo..hi inclusive; None means no bound on that side
+    reals(lo, hi)               real numbers from lo to hi; None means no bound on that side
+    cells(rows, cols)           grid cells (row, column), numbered from 1; points(...) is the same
+    subsets(D, size)            subsets of a finite domain D (size optional); with D = integers(None, None) and a
+                                size, finite sets of that many integers
+    sequences(symbols, n)       length-n tuples over symbols (a list or a domain)
+    tuples(A, B, ...)           tuples with coordinates from the given domains
+    permutations(D)             orderings of D, as tuples (index from 0)
+    functions(D, C), colourings(D, k)   assignments; read with f[item]
+  Quantifiers (x is a var, D a domain, cond a condition, t a quantity):
+    count(x, D, cond)           how many x in D satisfy cond
+    total(x, D, t, cond)        the sum of t over the x in D satisfying cond
+    maximum(x, D, t, cond)      the largest t over the x in D satisfying cond
+    minimum(x, D, t, cond)      the smallest t
+    exists(x, D, cond), forall(x, D, cond)
+    setof(x, D, cond)           the set of x in D satisfying cond
+    image(x, D, t)              the set of values t for x in D
+  Other:
+    member(x, S), card(S), x[i], if_(c, a, b), abs(t)
+    named("label", t)          give any part a name (optional; evaluation is unchanged)
+    + - * / // % **, == != < <= > >=
+    & (and), | (or), ~ (not), And(...), Or(...), Not(...)
+
+What PROBLEM is:
+  "How many ...?"                      count(x, D, cond)
+  "What is the largest/smallest ...?"  maximum / minimum(x, D, quantity, cond)
+  "smallest positive n such that ..."  minimum(n, integers(1, None), n, cond)
+  "Is there ...?"                      exists(x, D, cond)
+  "Prove that for all ..."             forall(x, D, cond)
+  "Find all ..."                       setof(x, D, cond)
+  "Find the sum of all ..."            total(x, D, x, cond)
+
+Rules:
+  - Every number in the statement goes in PARAMS, and the term uses param(...), not the number.
+  - Objects take the most literal form the statement uses (a colouring stays a colouring).
+  - The condition says exactly what the statement says. Do not add facts you derived, bounds, shortcuts, symmetry
+    assumptions or the answer. Do not make the search faster.
+  - Conditions use & | ~, not Python's and / or / not.
+  - If the problem cannot be written this way (for example it is about real numbers or is a geometry proof), write
+    only: OUTSIDE = "reason"
+  - Reply with the encoding only, in one ```python block.
+
+More forms:
+  "a, b real numbers with a + b = 1; largest ab"   maximum(v, tuples(reals(None, None), reals(None, None)), v[0]*v[1], v[0] + v[1] == param("total"))
+  "a set of 5 integers whose pairwise sums are distinct; smallest possible largest element minus smallest"
+        minimum(R, subsets(integers(None, None), param("k")), maximum(a, R, a) - minimum(a, R, a), <condition on R>)
+  "least n > 1 such that n^2 divides 2^n + 1"     minimum(n, integers(2, None), n, (2 ** n + 1) % (n ** 2) == 0)
+
+## V123 symbolic information domains
+
+- `dom_information_actions`: a canonical JSON descriptor of the local fact
+  context, certified lemma/equation libraries, requested comparisons, graph
+  mode and explicit limits. Each row is
+  (index, kind, lemma identity, exact conclusion key, sliced kernel step
+  count, established source indices). Use `information.action_query`,
+  `information.minimum_query`, or an ordinary existential over
+  `information.action_domain`. Recorded alternatives are retained; the outer
+  planner selects a cheapest recorded candidate per exact conclusion.
+- `dom_information_requirements`: a canonical descriptor with a target and
+  the corresponding information context. Each row is
+  (index, lemma identity, missing premise count, unbound premise count,
+  tuple of (status, encoded premise or pattern)). The helpers
+  `requirement_query` and `minimum_missing_query` use ordinary set-of and min
+  terms. A minimum missing count is only over fully bound candidate routes.
+- `Grammar(information=True)` enables shared comparison classes in the
+  existing proof-program domain. A numeric fact goal seeds its requested
+  operands automatically. `PSOLVE_SHARED_INFORMATION=1` enables the mode
+  for the ordinary set reducer along with explicit learned catalogs.
+  Default solver behavior remains unchanged.

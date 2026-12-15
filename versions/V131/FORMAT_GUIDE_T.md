@@ -1,0 +1,252 @@
+You will translate a mathematics problem into a short encoding in a small term language that a solver program reads.
+Translate literally. Do not solve the problem.
+
+The encoding is Python, and it defines exactly two things:
+  PARAMS = {...}      every number that appears in the problem statement, with a name
+  PROBLEM = ...       one term that says what is asked
+
+Building blocks (these are the only names available; no other Python functions or loops):
+  param("name")                 a number from PARAMS
+  var("x")                      a variable, used only inside a quantifier below
+  Domains:
+    integers(lo, hi)            lo..hi inclusive; None means no bound on that side
+    reals(lo, hi)               real numbers from lo to hi; None means no bound on that side
+    cells(rows, cols)           grid cells (row, column), numbered from 1; points(...) is the same
+    subsets(D, size)            subsets of a finite domain D (size optional); with D = integers(None, None) and a
+                                size, finite sets of that many integers
+    sequences(symbols, n)       length-n tuples over symbols (a list or a domain)
+    tuples(A, B, ...)           tuples with coordinates from the given domains
+    permutations(D)             orderings of D, as tuples (index from 0)
+    functions(D, C), colourings(D, k)   assignments; read with f[item]
+  Quantifiers (x is a var, D a domain, cond a condition, t a quantity):
+    count(x, D, cond)           how many x in D satisfy cond
+    total(x, D, t, cond)        the sum of t over the x in D satisfying cond
+    maximum(x, D, t, cond)      the largest t over the x in D satisfying cond
+    minimum(x, D, t, cond)      the smallest t
+    exists(x, D, cond), forall(x, D, cond)
+    setof(x, D, cond)           the set of x in D satisfying cond
+    image(x, D, t)              the set of values t for x in D
+  Other:
+    member(x, S), card(S), x[i], if_(c, a, b), abs(t)
+    named("label", t)          give any part a name (optional; evaluation is unchanged)
+    + - * / // % **, == != < <= > >=
+    & (and), | (or), ~ (not), And(...), Or(...), Not(...)
+
+What PROBLEM is:
+  "How many ...?"                      count(x, D, cond)
+  "What is the largest/smallest ...?"  maximum / minimum(x, D, quantity, cond)
+  "smallest positive n such that ..."  minimum(n, integers(1, None), n, cond)
+  "Is there ...?"                      exists(x, D, cond)
+  "Prove that for all ..."             forall(x, D, cond)
+  "Find all ..."                       setof(x, D, cond)
+  "Find the sum of all ..."            total(x, D, x, cond)
+
+Rules:
+  - Every number in the statement goes in PARAMS, and the term uses param(...), not the number.
+  - Objects take the most literal form the statement uses (a colouring stays a colouring).
+  - The condition says exactly what the statement says. Do not add facts you derived, bounds, shortcuts, symmetry
+    assumptions or the answer. Do not make the search faster.
+  - Conditions use & | ~, not Python's and / or / not.
+  - If the problem cannot be written this way (for example it is about real numbers or is a geometry proof), write
+    only: OUTSIDE = "reason"
+  - Reply with the encoding only, in one ```python block.
+
+More forms:
+  "a, b real numbers with a + b = 1; largest ab"   maximum(v, tuples(reals(None, None), reals(None, None)), v[0]*v[1], v[0] + v[1] == param("total"))
+  "a set of 5 integers whose pairwise sums are distinct; smallest possible largest element minus smallest"
+        minimum(R, subsets(integers(None, None), param("k")), maximum(a, R, a) - minimum(a, R, a), <condition on R>)
+  "least n > 1 such that n^2 divides 2^n + 1"     minimum(n, integers(2, None), n, (2 ** n + 1) % (n ** 2) == 0)
+
+## V123 symbolic information domains
+
+- `dom_information_actions`: a canonical JSON descriptor of the local fact
+  context, certified lemma/equation libraries, requested comparisons, graph
+  mode and explicit limits. Each row is
+  (index, kind, lemma identity, exact conclusion key, sliced kernel step
+  count, established source indices). Use `information.action_query`,
+  `information.minimum_query`, or an ordinary existential over
+  `information.action_domain`. Recorded alternatives are retained; the outer
+  planner selects a cheapest recorded candidate per exact conclusion.
+- `dom_information_requirements`: a canonical descriptor with a target and
+  the corresponding information context. Each row is
+  (index, lemma identity, missing premise count, unbound premise count,
+  tuple of (status, encoded premise or pattern)). The helpers
+  `requirement_query` and `minimum_missing_query` use ordinary set-of and min
+  terms. A minimum missing count is only over fully bound candidate routes.
+- `Grammar(information=True)` enables shared comparison classes in the
+  existing proof-program domain. A numeric fact goal seeds its requested
+  operands automatically. `PSOLVE_SHARED_INFORMATION=1` enables the mode
+  for the ordinary set reducer along with explicit learned catalogs.
+  Default solver behavior remains unchanged.
+
+## V124 scoped state domains
+
+`Grammar(information=True,incremental=True)` enables a branch-local carried
+state. Use `Y.initial(context,grammar)`, `Y.replay_path` and
+`state.scope.snapshot()` to inspect its proof-carrying information.
+
+- `dom_scoped_facts` accepts a portable verified snapshot. Rows:
+  (visible index, exact fact key, class key or empty string, sliced kernel
+  step count, root premise dependency indices, stable proof register).
+  Helpers: `scoped.fact_query`, `scoped.minimum_query`.
+- `dom_scoped_obligations` exposes (request index, exact request key, status)
+  rows. `scoped.open_query` selects requests not yet exact; equivalent class
+  availability is not confused with an exact visible conclusion.
+- `dom_scoped_actions` accepts a root context, incremental grammar and legal
+  action path. Rows are the V123 action row schema, with original-context
+  kernel proof step costs. `scoped.action_query` exposes them.
+- `dom_scoped_routes` additionally takes a target registered as a scope request.
+  Rows contain a conditional lemma route and missing/unbound counts with
+  instantiated premise keys. `scoped.route_query` and
+  `scoped.minimum_missing_query` query the reached scope. Existing proofs
+  in a route refer to root assumptions, not presumed new axioms.
+
+## V125 proof frontier domain
+
+- `proofopt.from_snapshot(snapshot)` extracts a checked primitive proof
+  archive; `proofopt.archive(context,steps)` encodes a root-context archive.
+- `proofopt.frontier_query(archive,targets,available=None,weights=None,
+  limits=Limits())` constructs an ordinary finite set query over
+  `dom_proof_frontier`. `proofopt.optimize` selects a minimum with objective
+  steps, assumptions, or work and an existential certificate witness.
+- `proofopt.verify_bundle` independently verifies the selected joint DAG.
+  `proofopt.programs` returns separately replayable target slices;
+  `proofopt.project_context` produces a verified reduced-premise context
+  and proof for one selected target.
+- `proofopt.collect` and `proofopt.optimize_goal` accept a root context,
+  grammar, and exact targets, with explicit path and archive bounds.
+  Distinguish path collection completeness from optimizer completeness.
+- Enable with `Grammar(information=True,incremental=True,optimize_proofs=True)`
+  or the ordinary reducer's `PSOLVE_PROOF_OPTIMIZATION=1`. The existing
+  proof-program domain returns a checked minimum-step archive witness for
+  a reached target when it improves the historical proof.
+
+## V126 procedure definitions and calls
+
+- `procedures.from_program(program)`, `procedures.from_bundle(bundle)`
+  return (Procedure, original root indices). A portable definition is
+  `Procedure.to_data()`, validated by `Procedure.from_data`. Core schema:
+  arity, encoded instruction tuple, encoded ordered result registers.
+  Instructions have operation, earlier semantic operand registers,
+  earlier numeric-sort evidence registers and portable operand data.
+- `p.applicability()` is a set-of query over
+  `dom_procedure_bindings`, parameter `context_data` is canonical JSON of
+  the exact context. `p.choices(context)` produces actual root operand
+  tuples. `p.expand(context,indices)` returns primitive steps, result
+  indices and replayed facts. `p.programs` returns selected single-target
+  slices, still under the original context.
+- `compose(arity,calls,results)` wires virtual external/result registers;
+  each call is (Procedure, tuple of earlier virtual indices). Calls append
+  only their ordered output registers to the virtual interface.
+  `optimize(p)` returns a selected definition and portable ordinary
+  min/witness query evidence over structural variants.
+- `synthesize_definition(goal,library,env=None,max_depth=4,max_states=512)`
+  searches over the existing procedure library then abstracts and
+  optimizes the proof of its reached goal. Failed construction and failed
+  abstraction are separate statuses. `Learner.observe` and `promote`
+  provide explicit caller-local evidence collection.
+- Use `Grammar(procedures=(p,...))` or `PSOLVE_PROCEDURE_LIBRARY` pointing
+  to a `procedures.Library.to_data()` JSON file. Action tuple:
+  (procedure name, output index, operand indices...). Each selected result
+  expands into kernel steps; nonselected result conclusions are not
+  automatically appended to the visible fact set.
+
+## V127 definition contract and search domain
+
+- `definitions.hole(i)` denotes an exact numeric pattern hole;
+  `definitions.named(i,t)` uses a label hole. `Contract(inputs,outputs)`
+  validates ordered binder-free formula tuples. Portable
+  `Contract.to_data()` / `from_data`. `Contract.bind` checks concrete
+  operands and declared sorts and returns required concrete outputs.
+- `descriptor(contracts,intermediates=(),library=V.Library(()),
+  limits=Limits(),operations=OPS)` encodes the abstract search grammar.
+  `domain(data)` is `dom_procedure_definitions`, finite rows:
+  (canonical core JSON, steps, work, information, coverage,
+  tuple of case indices, tuple of used root slots).
+  `select(data,objective='steps',min_coverage=1,available=None)`
+  uses ordinary min/max and existential witness queries.
+- `certify(contract,procedure)`, `verify_certificate`,
+  `equivalent_on`, `project`, `invoke`, `verify_invocation`.
+  Each selected body carries a portable independently replayable
+  symbolic contract certificate. Concrete proof uses the old primitive
+  kernel. Coverage counts declared cases, not arbitrary instances.
+- `portfolio(data,max_bodies=3,max_trials=20000)` selects an
+  ordinary minimum cover of explicit case contracts; `dispatch`
+  tests concrete guards and picks a matching body, rejecting ambiguous
+  returns. An open/budget status is not a negative proof.
+- `Library.from_certificates` exports a guarded definition catalog;
+  `Grammar(definitions=library.definitions)` or
+  `PSOLVE_DEFINITION_LIBRARY` enables normal synthesis. Action tuple:
+  (definition name, output index, concrete operand indices...).
+  Concrete proof slices are accepted through existing procedure import
+  and replay, so there is no V127 primitive inference rule.
+
+### V128 inferred contract domain
+
+`psolve.contracts.Example(FactContext, outputs)` packages an obligation.
+`descriptor((example1, example2), limits=Limits(), repairs=True)` builds
+the finite search descriptor; `domain(descriptor)` returns the ordinary
+term domain `dom_inferred_contracts`. Rows are
+(record index, missing guards, used inputs, steps, work, example count).
+`select(descriptor, objective="information", max_missing=0)` returns a
+minimum, witnessed selected record and completeness status. Set
+max_missing=1 to consider explicitly conditional contracts.
+`verify_record` checks the aligned projected contract and concrete
+witnesses. `requirements(cert, context, outputs, known)` uses a tuple
+of exact known input indices or None. `discharge` proves comparison
+requirements before invoking, or returns an unresolved result.
+Portability: existing definition library format, additional
+exact_ring_scoped_contract kind. Use PSOLVE_DEFINITION_LIBRARY pointing
+to runs/v128_development/combined_definition_library.json to include
+V127 and V128 definitions.
+
+### V129 planned proof frontier
+
+`planning.descriptor(context, targets, grammar, limits=Limits(), available=None)`
+serializes the root sequent, tuple of targets, guarded definition/legacy
+procedure library and bounded search configuration.
+`planning.domain(data)` is the ordinary finite `dom_planned_proofs`
+term domain. Rows are V125 proofopt frontier rows (id, steps, work,
+information, used root indices, result refs). `planning.select(data,
+objective='steps')` returns a checked archive, call audit, minimum query,
+witness, selected joint bundle and resource status. `verify_report` checks
+archive/call/bundle linkage independently of backward search. For ordinary
+synthesis pass Grammar(planning=True), and optionally plan_direct=False to
+require prior certified definitions/procedures/primitive leaves rather than
+direct target arithmetic. PSOLVE_BACKWARD_PLANNING=1 opts in to the same
+action in the ordinary set reducer.
+
+### V130 agenda and distillation
+
+`agenda.descriptor(context, targets, grammar, limits=Limits(), available=None)`
+declares partial obligation search; `agenda.domain(data)` is the ordinary
+finite dom_agenda_proofs term domain with V125 frontier rows. Use
+`agenda.select(data, objective='steps')` for verified archive, call audit,
+minimum/witness and selected bundle. Grammar(planning=True,agenda=True)
+or PSOLVE_AGENDA_PLANNING=1 enables the ordinary fast plan action.
+`distill.descriptor(((agenda_descriptor, positive_report), ...))`
+authenticates 2-4 distinct positive source plans. `distill.domain(data)`
+is dom_distilled_definitions, rows (candidate id, steps, work, information).
+`distill.select(data)` returns certified selected record; `verify_record`
+returns a guarded definition after checking original source proof evidence,
+alignment, direct abstract certification and concrete replay. Promotion
+requires an explicit D.Library containing the verified definitions.
+
+### V131 proof-fragment learning curriculum
+
+`curriculum.Task(name, context, target, positive=True)` represents a
+partitioned raw fact obligation. `run_round(train, validation, grammar,
+limits=Limits())` constructs proof reports, extracts connected cuts, pairs
+recurrent structures, certifies candidate definitions and selects an
+eligible portfolio. `verify_round(report)` reconstructs the source cut
+and candidate proof audits and checks selection against recorded/
+reproduced validation queries. `transfer(report, tasks)` evaluates a
+disjoint extra partition after selection, including previous/promoted
+forward and agenda strategies. Use `D.Library.from_data(report['promoted'])`
+and `with_definitions(grammar, library.definitions)` for further rounds.
+`portfolio_descriptor(grammar, defs, validation, limits)` declares the
+finite dom_curriculum_portfolios term domain; rows contain index and
+lexicographic score tuple (negative proofs, budget-open negatives,
+uncovered positives, work, information, actions, size, library work).
+Ordinary term minimum/witness queries reject the first two nonzero
+score components. Negative statuses are bounded search observations.

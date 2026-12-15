@@ -1,0 +1,1965 @@
+{
+ "conflicts": 196,
+ "direct_baseline_afterwards": [
+  {
+   "actual": 3000,
+   "cap": 3000,
+   "lower": 11,
+   "seconds": 0.13351817200009464,
+   "stop": "node_cutoff",
+   "upper": 13
+  },
+  {
+   "actual": 17248,
+   "cap": 100000,
+   "lower": 11,
+   "seconds": 0.4714251609998428,
+   "stop": "exhausted",
+   "upper": 11
+  }
+ ],
+ "ground": 29,
+ "independent_verification_seconds": 0.6154242659999909,
+ "label": "interval29",
+ "nominal_subsets": 536870912,
+ "optimization_seconds": 1.0812952490000498,
+ "proof_task": "ea6218e334abbac4a51b7fb419795ba297b0d9ad29ce06588fafb101cd6d526c",
+ "representation_seconds": 51.108249425000395,
+ "representation_trials": 1536,
+ "result": {
+  "lower": 11,
+  "upper": 11
+ },
+ "root": "dag_e50d3b87adda516d82ed0844f24f69818994d919680dfa6d8a57f56dc83f5ace",
+ "route": "synthesized_transport",
+ "source": {
+  "parameters": {
+   "N": 29
+  },
+  "term": [
+   "term",
+   "maximum",
+   [
+    [
+     "term",
+     "var",
+     [
+      [
+       "str",
+       "S"
+      ]
+     ]
+    ],
+    [
+     "term",
+     "dom_subsets",
+     [
+      [
+       "term",
+       "dom_integers",
+       [
+        [
+         "term",
+         "const",
+         [
+          [
+           "int",
+           0
+          ]
+         ]
+        ],
+        [
+         "term",
+         "sub",
+         [
+          [
+           "term",
+           "param",
+           [
+            [
+             "str",
+             "N"
+            ]
+           ]
+          ],
+          [
+           "term",
+           "const",
+           [
+            [
+             "int",
+             1
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "term",
+       "const",
+       [
+        [
+         "none"
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "term",
+     "card",
+     [
+      [
+       "term",
+       "var",
+       [
+        [
+         "str",
+         "S"
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "term",
+     "forall",
+     [
+      [
+       "term",
+       "var",
+       [
+        [
+         "str",
+         "a"
+        ]
+       ]
+      ],
+      [
+       "term",
+       "var",
+       [
+        [
+         "str",
+         "S"
+        ]
+       ]
+      ],
+      [
+       "term",
+       "forall",
+       [
+        [
+         "term",
+         "var",
+         [
+          [
+           "str",
+           "b"
+          ]
+         ]
+        ],
+        [
+         "term",
+         "var",
+         [
+          [
+           "str",
+           "S"
+          ]
+         ]
+        ],
+        [
+         "term",
+         "forall",
+         [
+          [
+           "term",
+           "var",
+           [
+            [
+             "str",
+             "c"
+            ]
+           ]
+          ],
+          [
+           "term",
+           "var",
+           [
+            [
+             "str",
+             "S"
+            ]
+           ]
+          ],
+          [
+           "term",
+           "not",
+           [
+            [
+             "term",
+             "and",
+             [
+              [
+               "term",
+               "and",
+               [
+                [
+                 "term",
+                 "and",
+                 [
+                  [
+                   "term",
+                   "ne",
+                   [
+                    [
+                     "term",
+                     "var",
+                     [
+                      [
+                       "str",
+                       "a"
+                      ]
+                     ]
+                    ],
+                    [
+                     "term",
+                     "var",
+                     [
+                      [
+                       "str",
+                       "b"
+                      ]
+                     ]
+                    ]
+                   ]
+                  ],
+                  [
+                   "term",
+                   "ne",
+                   [
+                    [
+                     "term",
+                     "var",
+                     [
+                      [
+                       "str",
+                       "a"
+                      ]
+                     ]
+                    ],
+                    [
+                     "term",
+                     "var",
+                     [
+                      [
+                       "str",
+                       "c"
+                      ]
+                     ]
+                    ]
+                   ]
+                  ]
+                 ]
+                ],
+                [
+                 "term",
+                 "ne",
+                 [
+                  [
+                   "term",
+                   "var",
+                   [
+                    [
+                     "str",
+                     "b"
+                    ]
+                   ]
+                  ],
+                  [
+                   "term",
+                   "var",
+                   [
+                    [
+                     "str",
+                     "c"
+                    ]
+                   ]
+                  ]
+                 ]
+                ]
+               ]
+              ],
+              [
+               "term",
+               "eq",
+               [
+                [
+                 "term",
+                 "add",
+                 [
+                  [
+                   "term",
+                   "var",
+                   [
+                    [
+                     "str",
+                     "a"
+                    ]
+                   ]
+                  ],
+                  [
+                   "term",
+                   "var",
+                   [
+                    [
+                     "str",
+                     "c"
+                    ]
+                   ]
+                  ]
+                 ]
+                ],
+                [
+                 "term",
+                 "mul",
+                 [
+                  [
+                   "term",
+                   "const",
+                   [
+                    [
+                     "int",
+                     2
+                    ]
+                   ]
+                  ],
+                  [
+                   "term",
+                   "var",
+                   [
+                    [
+                     "str",
+                     "b"
+                    ]
+                   ]
+                  ]
+                 ]
+                ]
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ },
+ "stats": {
+  "cost": {
+   "cold_source_probes": 1,
+   "node_weight": 32,
+   "pilot_nodes": 128,
+   "work_cap": 8000000
+  },
+  "decisions": [
+   {
+    "chosen": -1,
+    "context": {
+     "kind": "conflict",
+     "lower": 11,
+     "pilot_upper": 16,
+     "size": 29,
+     "upper": 16
+    },
+    "paid": 4096,
+    "remaining": 7995904,
+    "rows": [
+     [
+      -1,
+      4,
+      8192,
+      16
+     ]
+    ],
+    "task": "efb1c312ba97ec6a16186e0d7e43fcf9c93e2d8aad48731b8ffe663894dfb052"
+   }
+  ],
+  "events": [
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 4096,
+    "phase": "search",
+    "size": 29,
+    "spent": 128,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 8192,
+    "phase": "search",
+    "size": 29,
+    "spent": 256,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 12288,
+    "phase": "search",
+    "size": 29,
+    "spent": 384,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 16384,
+    "phase": "search",
+    "size": 29,
+    "spent": 512,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 20480,
+    "phase": "search",
+    "size": 29,
+    "spent": 640,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 24576,
+    "phase": "search",
+    "size": 29,
+    "spent": 768,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 28672,
+    "phase": "search",
+    "size": 29,
+    "spent": 896,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 32768,
+    "phase": "search",
+    "size": 29,
+    "spent": 1024,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 36864,
+    "phase": "search",
+    "size": 29,
+    "spent": 1152,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 40960,
+    "phase": "search",
+    "size": 29,
+    "spent": 1280,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 45056,
+    "phase": "search",
+    "size": 29,
+    "spent": 1408,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 49152,
+    "phase": "search",
+    "size": 29,
+    "spent": 1536,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 53248,
+    "phase": "search",
+    "size": 29,
+    "spent": 1664,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 57344,
+    "phase": "search",
+    "size": 29,
+    "spent": 1792,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 61440,
+    "phase": "search",
+    "size": 29,
+    "spent": 1920,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 65536,
+    "phase": "search",
+    "size": 29,
+    "spent": 2048,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 69632,
+    "phase": "search",
+    "size": 29,
+    "spent": 2176,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 73728,
+    "phase": "search",
+    "size": 29,
+    "spent": 2304,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 77824,
+    "phase": "search",
+    "size": 29,
+    "spent": 2432,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 81920,
+    "phase": "search",
+    "size": 29,
+    "spent": 2560,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 86016,
+    "phase": "search",
+    "size": 29,
+    "spent": 2688,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 90112,
+    "phase": "search",
+    "size": 29,
+    "spent": 2816,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 94208,
+    "phase": "search",
+    "size": 29,
+    "spent": 2944,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 98304,
+    "phase": "search",
+    "size": 29,
+    "spent": 3072,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 102400,
+    "phase": "search",
+    "size": 29,
+    "spent": 3200,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 106496,
+    "phase": "search",
+    "size": 29,
+    "spent": 3328,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 110592,
+    "phase": "search",
+    "size": 29,
+    "spent": 3456,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 114688,
+    "phase": "search",
+    "size": 29,
+    "spent": 3584,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 118784,
+    "phase": "search",
+    "size": 29,
+    "spent": 3712,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 122880,
+    "phase": "search",
+    "size": 29,
+    "spent": 3840,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 126976,
+    "phase": "search",
+    "size": 29,
+    "spent": 3968,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 131072,
+    "phase": "search",
+    "size": 29,
+    "spent": 4096,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 135168,
+    "phase": "search",
+    "size": 29,
+    "spent": 4224,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 139264,
+    "phase": "search",
+    "size": 29,
+    "spent": 4352,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 143360,
+    "phase": "search",
+    "size": 29,
+    "spent": 4480,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 147456,
+    "phase": "search",
+    "size": 29,
+    "spent": 4608,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 151552,
+    "phase": "search",
+    "size": 29,
+    "spent": 4736,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 155648,
+    "phase": "search",
+    "size": 29,
+    "spent": 4864,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 159744,
+    "phase": "search",
+    "size": 29,
+    "spent": 4992,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 163840,
+    "phase": "search",
+    "size": 29,
+    "spent": 5120,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 167936,
+    "phase": "search",
+    "size": 29,
+    "spent": 5248,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 172032,
+    "phase": "search",
+    "size": 29,
+    "spent": 5376,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 176128,
+    "phase": "search",
+    "size": 29,
+    "spent": 5504,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 180224,
+    "phase": "search",
+    "size": 29,
+    "spent": 5632,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 184320,
+    "phase": "search",
+    "size": 29,
+    "spent": 5760,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 188416,
+    "phase": "search",
+    "size": 29,
+    "spent": 5888,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 192512,
+    "phase": "search",
+    "size": 29,
+    "spent": 6016,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 196608,
+    "phase": "search",
+    "size": 29,
+    "spent": 6144,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 200704,
+    "phase": "search",
+    "size": 29,
+    "spent": 6272,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 204800,
+    "phase": "search",
+    "size": 29,
+    "spent": 6400,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 208896,
+    "phase": "search",
+    "size": 29,
+    "spent": 6528,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 212992,
+    "phase": "search",
+    "size": 29,
+    "spent": 6656,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 217088,
+    "phase": "search",
+    "size": 29,
+    "spent": 6784,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 221184,
+    "phase": "search",
+    "size": 29,
+    "spent": 6912,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 225280,
+    "phase": "search",
+    "size": 29,
+    "spent": 7040,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 229376,
+    "phase": "search",
+    "size": 29,
+    "spent": 7168,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 233472,
+    "phase": "search",
+    "size": 29,
+    "spent": 7296,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 237568,
+    "phase": "search",
+    "size": 29,
+    "spent": 7424,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 241664,
+    "phase": "search",
+    "size": 29,
+    "spent": 7552,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 245760,
+    "phase": "search",
+    "size": 29,
+    "spent": 7680,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 249856,
+    "phase": "search",
+    "size": 29,
+    "spent": 7808,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 253952,
+    "phase": "search",
+    "size": 29,
+    "spent": 7936,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 258048,
+    "phase": "search",
+    "size": 29,
+    "spent": 8064,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 262144,
+    "phase": "search",
+    "size": 29,
+    "spent": 8192,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 266240,
+    "phase": "search",
+    "size": 29,
+    "spent": 8320,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 270336,
+    "phase": "search",
+    "size": 29,
+    "spent": 8448,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 274432,
+    "phase": "search",
+    "size": 29,
+    "spent": 8576,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 278528,
+    "phase": "search",
+    "size": 29,
+    "spent": 8704,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 282624,
+    "phase": "search",
+    "size": 29,
+    "spent": 8832,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 286720,
+    "phase": "search",
+    "size": 29,
+    "spent": 8960,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 290816,
+    "phase": "search",
+    "size": 29,
+    "spent": 9088,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 294912,
+    "phase": "search",
+    "size": 29,
+    "spent": 9216,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 299008,
+    "phase": "search",
+    "size": 29,
+    "spent": 9344,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 303104,
+    "phase": "search",
+    "size": 29,
+    "spent": 9472,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 307200,
+    "phase": "search",
+    "size": 29,
+    "spent": 9600,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 311296,
+    "phase": "search",
+    "size": 29,
+    "spent": 9728,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 315392,
+    "phase": "search",
+    "size": 29,
+    "spent": 9856,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 319488,
+    "phase": "search",
+    "size": 29,
+    "spent": 9984,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 323584,
+    "phase": "search",
+    "size": 29,
+    "spent": 10112,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 327680,
+    "phase": "search",
+    "size": 29,
+    "spent": 10240,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 331776,
+    "phase": "search",
+    "size": 29,
+    "spent": 10368,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 335872,
+    "phase": "search",
+    "size": 29,
+    "spent": 10496,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 339968,
+    "phase": "search",
+    "size": 29,
+    "spent": 10624,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 344064,
+    "phase": "search",
+    "size": 29,
+    "spent": 10752,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 348160,
+    "phase": "search",
+    "size": 29,
+    "spent": 10880,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 352256,
+    "phase": "search",
+    "size": 29,
+    "spent": 11008,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 356352,
+    "phase": "search",
+    "size": 29,
+    "spent": 11136,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 360448,
+    "phase": "search",
+    "size": 29,
+    "spent": 11264,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 364544,
+    "phase": "search",
+    "size": 29,
+    "spent": 11392,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 368640,
+    "phase": "search",
+    "size": 29,
+    "spent": 11520,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 372736,
+    "phase": "search",
+    "size": 29,
+    "spent": 11648,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 376832,
+    "phase": "search",
+    "size": 29,
+    "spent": 11776,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 380928,
+    "phase": "search",
+    "size": 29,
+    "spent": 11904,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 385024,
+    "phase": "search",
+    "size": 29,
+    "spent": 12032,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 389120,
+    "phase": "search",
+    "size": 29,
+    "spent": 12160,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 393216,
+    "phase": "search",
+    "size": 29,
+    "spent": 12288,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 397312,
+    "phase": "search",
+    "size": 29,
+    "spent": 12416,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 401408,
+    "phase": "search",
+    "size": 29,
+    "spent": 12544,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 405504,
+    "phase": "search",
+    "size": 29,
+    "spent": 12672,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 409600,
+    "phase": "search",
+    "size": 29,
+    "spent": 12800,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 413696,
+    "phase": "search",
+    "size": 29,
+    "spent": 12928,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 417792,
+    "phase": "search",
+    "size": 29,
+    "spent": 13056,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 421888,
+    "phase": "search",
+    "size": 29,
+    "spent": 13184,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 425984,
+    "phase": "search",
+    "size": 29,
+    "spent": 13312,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 430080,
+    "phase": "search",
+    "size": 29,
+    "spent": 13440,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 434176,
+    "phase": "search",
+    "size": 29,
+    "spent": 13568,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 438272,
+    "phase": "search",
+    "size": 29,
+    "spent": 13696,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 442368,
+    "phase": "search",
+    "size": 29,
+    "spent": 13824,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 446464,
+    "phase": "search",
+    "size": 29,
+    "spent": 13952,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 450560,
+    "phase": "search",
+    "size": 29,
+    "spent": 14080,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 454656,
+    "phase": "search",
+    "size": 29,
+    "spent": 14208,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 458752,
+    "phase": "search",
+    "size": 29,
+    "spent": 14336,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 462848,
+    "phase": "search",
+    "size": 29,
+    "spent": 14464,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 466944,
+    "phase": "search",
+    "size": 29,
+    "spent": 14592,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 471040,
+    "phase": "search",
+    "size": 29,
+    "spent": 14720,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 475136,
+    "phase": "search",
+    "size": 29,
+    "spent": 14848,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 479232,
+    "phase": "search",
+    "size": 29,
+    "spent": 14976,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 483328,
+    "phase": "search",
+    "size": 29,
+    "spent": 15104,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 487424,
+    "phase": "search",
+    "size": 29,
+    "spent": 15232,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 491520,
+    "phase": "search",
+    "size": 29,
+    "spent": 15360,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 495616,
+    "phase": "search",
+    "size": 29,
+    "spent": 15488,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 499712,
+    "phase": "search",
+    "size": 29,
+    "spent": 15616,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 503808,
+    "phase": "search",
+    "size": 29,
+    "spent": 15744,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 507904,
+    "phase": "search",
+    "size": 29,
+    "spent": 15872,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 512000,
+    "phase": "search",
+    "size": 29,
+    "spent": 16000,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 516096,
+    "phase": "search",
+    "size": 29,
+    "spent": 16128,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 520192,
+    "phase": "search",
+    "size": 29,
+    "spent": 16256,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 524288,
+    "phase": "search",
+    "size": 29,
+    "spent": 16384,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 528384,
+    "phase": "search",
+    "size": 29,
+    "spent": 16512,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 532480,
+    "phase": "search",
+    "size": 29,
+    "spent": 16640,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 536576,
+    "phase": "search",
+    "size": 29,
+    "spent": 16768,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 540672,
+    "phase": "search",
+    "size": 29,
+    "spent": 16896,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 544768,
+    "phase": "search",
+    "size": 29,
+    "spent": 17024,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 548864,
+    "phase": "search",
+    "size": 29,
+    "spent": 17152,
+    "status": "pending",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 128
+   },
+   {
+    "dependencies": [],
+    "event": "worker",
+    "paid": 1103872,
+    "phase": "search",
+    "size": 29,
+    "spent": 17248,
+    "status": "done",
+    "task": "8724f2eec2fe3f27dc17dbb32de22f588d91b06313e9fc72d0c00cb88086c4e4",
+    "work": 96
+   }
+  ],
+  "feedback": {
+   "0": [],
+   "1": [
+    [
+     1,
+     1103872
+    ]
+   ]
+  },
+  "jobs": 1,
+  "paid": 1103872,
+  "usage": {
+   "induced_blocks": 202,
+   "search_nodes": 17248
+  },
+  "verification": {
+   "replay_nodes": 17248,
+   "verified_nodes": 1
+  }
+ },
+ "total_end_to_end_seconds": 53.18984443299996,
+ "verified": {
+  "exact": true,
+  "literal_assignments": 24389,
+  "lower": 11,
+  "minimal_conflicts": 196,
+  "upper": 11,
+  "verified_replay": {
+   "replay_nodes": 17248,
+   "verified_nodes": 1
+  }
+ },
+ "witness": [
+  "frozenset",
+  [
+   [
+    "int",
+    10
+   ],
+   [
+    "int",
+    12
+   ],
+   [
+    "int",
+    17
+   ],
+   [
+    "int",
+    21
+   ],
+   [
+    "int",
+    23
+   ],
+   [
+    "int",
+    26
+   ],
+   [
+    "int",
+    27
+   ],
+   [
+    "int",
+    2
+   ],
+   [
+    "int",
+    4
+   ],
+   [
+    "int",
+    5
+   ],
+   [
+    "int",
+    9
+   ]
+  ]
+ ]
+}

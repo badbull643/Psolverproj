@@ -1,0 +1,13 @@
+{
+ "description":"Frozen V141 desired evaluation before code. Use typed agenda of independently applicable collection, image, Boolean and quantifier actions, not fixed recipe slots. V140 independent training contexts unchanged. Second corpus covering predicates on unrelated integer neighborhoods; no C11 or known target cover sets for fitting. Distill selected typed action DAG. Guarded finite equivalence certificate; explicit transfer/abstention and cost ablation. C11 dimension six frontier uses a complement transport into existing maximum backend, not a bespoke optimizer.",
+ "universal_train":[{"encoding":"directed_gap","parameters":{"N":6}},{"encoding":"repeat_unary","parameters":{"N":5}},{"encoding":"redundant","parameters":{"N":5}}],
+ "universal_validation":[{"encoding":"directed_gap","parameters":{"N":8}},{"encoding":"repeat_unary","parameters":{"N":8}},{"encoding":"C01","parameters":{"size":3}}],
+ "fiber_train":[{"encoding":"cover_interval","parameters":{"N":5}},{"encoding":"cover_directed","parameters":{"N":5}}],
+ "fiber_validation":[{"encoding":"cover_interval","parameters":{"N":7}},{"encoding":"cover_directed","parameters":{"N":7}}],
+ "fiber_transfer":[{"encoding":"C11","parameters":{"length":2,"differ":1}},{"encoding":"C11","parameters":{"length":3,"differ":1}},{"encoding":"C11","parameters":{"length":4,"differ":1}},{"encoding":"C11","parameters":{"length":6,"differ":1}},{"encoding":"cover_empty","parameters":{"N":4}},{"encoding":"unsupported_nested","parameters":{"N":5}}],
+ "different_quantifier_control":{"encoding":"fiber_universal","parameters":{"N":5}},
+ "unsupported":["C02","C05","C06","O12","signed"], 
+ "max_cost":10,"register_cap":2500,"trial_cap":12000,"agenda_cap":40000,"assignment_cap":600000,
+ "check_cap":65536,"ordinary_equivalence_cap":4096,"search_cap":3000,"count_cap":100000,"restarts":32,"seed":0,
+ "timing_repeats":3,"timing_queries":[1,8,32,128]
+}

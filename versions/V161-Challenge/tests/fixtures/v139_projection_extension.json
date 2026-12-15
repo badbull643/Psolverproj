@@ -1,0 +1,7 @@
+{
+ "description":"Frozen after original C04 failure diagnosis, before projection implementation. Generic finite subset universal-chain syntax to forbidden supports; enumerate ordered assignments including repeated elements, explicit completeness, bounded generic search, replay. No cap-set specific rule. C04 is discovery challenge; transfer existing C01/C08 and distinct literal controls, unrelated C02/C11/O12 kept as unsupported controls (no tuning).",
+ "assignment_cap":600000,"node_cap":3000,"count_cap":100000,"greedy_restarts":32,"seed":0,
+ "challenge":[{"dim":1,"mod":3},{"dim":2,"mod":3},{"dim":3,"mod":3},{"dim":4,"mod":3}],
+ "transfer":[{"encoding":"C01","parameters":{"size":3}},{"encoding":"C01","parameters":{"size":5}},{"encoding":"C08","parameters":{"board":4,"queens":4}},{"encoding":"C08","parameters":{"board":5,"queens":5}},{"encoding":"directed_gap","parameters":{"N":12}},{"encoding":"repeat_unary","parameters":{"N":10}}],
+ "unsupported":["C02","C05","C06","C11","O12"]
+}

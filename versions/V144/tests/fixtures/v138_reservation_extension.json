@@ -1,0 +1,7 @@
+{
+ "description":"Post-primary amendment motivated by observed greedy first-admission limitation; not an independent preregistration of V138. Reuse only primary training diagnostics and fixed gate. For each structural problem context, compare admitted fixed alternatives at each observed site ordinal, require >=2 distinct original training contexts all having positive equal-cost outcomes at that ordinal, select highest worst observed gain then lower maximum total cost, then earliest ordinal using ordinary minimum/witness. Reserve until that ordinal, then resume rolling admission. Unknown class keeps learned_fixed. Evaluate fixed prior, no experiments, primary winner, and reservation on separate new-symbol validation and transfer partitions plus previously unused structural families. No transfer used for fitting.",
+ "validation":"RV",
+ "transfer":["RT","RU"],
+ "additional_transfer":["nested_named_chain","two_independent_scaled","quantified_leaf","triple_guard","decoy_guard","waiting_guard","distributed_guard","noisy_guard_wrong"],
+ "modes":["skip","v137","learned_fixed","reserved_fixed"]
+}

@@ -1,0 +1,12 @@
+{
+  "description": "Predeclared exposed discovery/transfer controls. The learner receives obligation contexts and targets, not selected contract premises. No transfer case is used to fit a contract.",
+  "cases": [
+    {"id":"minimum_support","family":"comparison_chain_and_wrapped_target","expected_information":1,"expected_shortest_instructions":1,"expected_shortest_support":2},
+    {"id":"family_alignment","family":"reordered_comparison_chains_with_distractors","expected_information":2,"transfer":"compound_expressions"},
+    {"id":"guard_repair","family":"nonnegative_multiplier","expected_missing_guards":1,"expected_repair":"0 <= k","reject_without_guard":true},
+    {"id":"strict_guard_repair","family":"strict_transitivity","expected_missing_guards":1,"reject_weak_guard":true},
+    {"id":"quantified_contract","family":"named_universal_and_member","expected_information":2,"expected_instructions":2,"transfer":"alpha_renamed_binder_and_other_domain"},
+    {"id":"linked_sort","family":"universal_integer_member_bound_simplification","expected_information":2,"expected_instructions":2,"reject_noninteger_membership":true},
+    {"id":"unresolved_budget","family":"comparison_chain_and_wrapped_target","max_trials":1,"expected":"unresolved_budget"}
+  ]
+}

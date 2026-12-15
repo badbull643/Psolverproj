@@ -1,0 +1,29 @@
+typed search replay universal 4224 32 composition_05104c7c7584a00e6a64
+typed search replay fiber 3152 35 composition_429ce8e7ea19ea75cadc
+directed_gap {'N': 6} rows 4 literal 4 result ('exact', 4, 4) prior None cpu 0.002
+repeat_unary {'N': 5} rows 1 literal 4 result ('exact', 4, 4) prior None cpu 0.003
+redundant {'N': 5} rows 3 literal 2 result ('exact', 2, 2) prior None cpu 0.003
+cover_interval {'N': 5} rows 3 literal 2 result ('exact', 2, 2) prior None cpu 0.002
+cover_directed {'N': 5} rows 4 literal 3 result ('exact', 3, 3) prior None cpu 0.002
+directed_gap {'N': 8} rows 6 literal 4 result ('exact', 4, 4) prior None cpu 0.002
+repeat_unary {'N': 8} rows 2 literal 6 result ('exact', 6, 6) prior None cpu 0.003
+C01 {'size': 3} rows 8 literal 6 result ('exact', 6, 6) prior None cpu 0.006
+cover_interval {'N': 7} rows 5 literal 3 result ('exact', 3, 3) prior None cpu 0.002
+cover_directed {'N': 7} rows 6 literal 4 result ('exact', 4, 4) prior None cpu 0.002
+C04 {'dim': 1, 'mod': 3} rows 1 literal 2 result ('exact', 2, 2) prior True cpu 0.166
+C04 {'dim': 2, 'mod': 3} rows 12 literal 4 result ('exact', 4, 4) prior True cpu 0.008
+C04 {'dim': 3, 'mod': 3} rows 117 literal not exhausted result ('bounded_unresolved', 9, 13) prior True cpu 0.16
+C04 {'dim': 4, 'mod': 3} rows 1080 literal not exhausted result ('bounded_unresolved', 18, 49) prior True cpu 3.576
+C01 {'size': 3} rows 8 literal 6 result ('exact', 6, 6) prior True cpu 0.006
+C01 {'size': 5} rows 152 literal not exhausted result ('bounded_unresolved', 9, 11) prior True cpu 0.23
+C08 {'board': 4, 'queens': 4} rows 76 literal 2 result ('exact', 2, 2) prior True cpu 0.009
+C08 {'board': 5, 'queens': 5} rows 160 literal 10 result ('exact', 10, 10) prior True cpu 0.017
+directed_gap {'N': 12} rows 10 literal 6 result ('exact', 6, 6) prior True cpu 0.003
+repeat_unary {'N': 10} rows 3 literal 7 result ('exact', 7, 7) prior True cpu 0.002
+C11 {'length': 2, 'differ': 1} rows 4 literal 2 result ('exact', 2, 2) prior None cpu 0.003
+C11 {'length': 3, 'differ': 1} rows 8 literal 2 result ('exact', 2, 2) prior None cpu 0.003
+C11 {'length': 4, 'differ': 1} rows 16 literal 4 result ('exact', 4, 4) prior None cpu 0.005
+C11 {'length': 6, 'differ': 1} rows 64 literal not exhausted result ('bounded_unresolved', 10, 14) prior None cpu 0.18
+cover_empty {'N': 4} rows 1 literal None result ('infeasible_checked', None, None) prior None cpu 0.002
+unsupported_nested {'N': 5} rows 5 literal 1 result None prior None cpu 0.001
+V141 exact replay passed {'training': 5, 'validation': 5, 'prior': 10, 'coverage': 6, 'unsupported': 5, 'negative': 1}

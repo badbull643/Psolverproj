@@ -1,0 +1,116 @@
+{
+  "quantum": 128,
+  "max_cost": 12,
+  "register_cap": 2500,
+  "agenda_cap": 40000,
+  "pause_policy": {
+    "patience": 8,
+    "fairness": 1,
+    "min_trials": 512
+  },
+  "assignment_cap": 600000,
+  "restarts": 32,
+  "seed": 0,
+  "solve_cap": 3000,
+  "description": "V149 frozen: mine generic class/run objectives from earlier atomic task traces and emission events, use ordinary V148 relational grammar. Rank by historical nonoverlapping potential event reductions and measured historical graph CPU per saved event. No retraining on fresh groups. Compare atomic, V148 always-fuse and cost-gated newly learned policy. Horizon sensitivity explicit; primary policy 64 hypothetical workloads. Cost floor: 3 contiguous cached requests (at least 3 atomic integration transitions vs at most 2 fused transitions).",
+  "arms": [
+    "primitive",
+    "intermediate",
+    "hierarchical"
+  ],
+  "cap": 2305,
+  "first_cap": 769,
+  "resume_cap": 4097,
+  "max_objects": 1200,
+  "max_steps": 8192,
+  "max_depth": 3,
+  "modes": [
+    "atomic",
+    "manual",
+    "learned"
+  ],
+  "groups": [
+    {
+      "id": "exclude_affine",
+      "sizes": [
+        6,
+        7
+      ],
+      "tag": "exclude_affine"
+    },
+    {
+      "id": "exclude_pair",
+      "sizes": [
+        6,
+        7
+      ],
+      "tag": "exclude_pair"
+    },
+    {
+      "id": "cover_cross",
+      "sizes": [
+        6,
+        7
+      ],
+      "tag": "cover_cross"
+    },
+    {
+      "id": "triple_band",
+      "sizes": [
+        6,
+        7
+      ],
+      "tag": "triple_band"
+    },
+    {
+      "id": "exclude_residue",
+      "sizes": [
+        5,
+        10
+      ],
+      "tag": "size_transfer"
+    }
+  ],
+  "train_groups": [
+    "triple_offset",
+    "cover_mirror",
+    "exclude_residue",
+    "mixed_quad_shift"
+  ],
+  "train_modes": [
+    "primitive",
+    "round_robin",
+    "adaptive"
+  ],
+  "fusion_window": 32,
+  "search_cost_cap": 3,
+  "search_trial_cap": 12000,
+  "training_sample_cap": 64,
+  "order_diagnostic_max": 4,
+  "horizon": 64,
+  "horizons": [
+    1,
+    4,
+    16,
+    64
+  ],
+  "min_prefix": 3,
+  "min_support": 2,
+  "train_primary": [
+    "exclude_window",
+    "exclude_shift",
+    "cover_shell",
+    "triple_gap"
+  ],
+  "emission_files": [
+    "runs/v146_development/workflow_extension.json",
+    "runs/v146_development/live_extension.json",
+    "runs/v146_development/meta_resource_cycle_primitive.json",
+    "runs/v146_development/meta_resource_disjoint_primitive.json",
+    "runs/v146_development/meta_resource_overlap_primitive.json"
+  ],
+  "calibration_files": [
+    "runs/v148_development/training_domain_atomic.json",
+    "runs/v148_development/training_domain_learned.json"
+  ]
+}

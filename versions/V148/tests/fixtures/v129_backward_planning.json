@@ -1,0 +1,13 @@
+{
+  "description":"Exposed predeclared backward planning controls; each definition is certified before transfer.",
+  "cases":[
+    {"id":"recursive_guards","expected":"proved","forward_depth_one":"no_program_within_depth","minimum_steps":3,"requires":["unname","algebra","algebra"]},
+    {"id":"shared_joint","expected":"proved","joint_steps":3,"separate_steps":4},
+    {"id":"information_tradeoff","expected_steps":1,"expected_information":1,"minimum_information_steps":2},
+    {"id":"missing_guard","expected":"no_plan_in_grammar"},
+    {"id":"cyclic_only","expected":"no_plan_in_grammar","cycle_rejections":true},
+    {"id":"quantified_transfer","expected":"proved","kernel_steps":3},
+    {"id":"prior_procedure_leaf","expected":"proved","kernel_steps":3},
+    {"id":"budget","expected":"unresolved_budget"}
+  ]
+}

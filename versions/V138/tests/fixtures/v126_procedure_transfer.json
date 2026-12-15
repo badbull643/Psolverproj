@@ -1,0 +1,14 @@
+{
+  "description":"Exposed transfer and structural optimization controls frozen before implementation. Training uses the named transitivity proof over a,b,c, a certified +0 rewrite, a quantified integer bound, and V125 joint proof data. No transfer target can be used to derive a definition.",
+  "cases":[
+    {"id":"mixed_reordered", "family":"mixed", "symbols":["p","q","r"], "layout":"reverse_with_distractor", "expected":"proved", "kernel_steps":2},
+    {"id":"mixed_compound_atoms", "family":"mixed", "symbols":["u","v","w"], "layout":"compound", "expected":"proved", "kernel_steps":2},
+    {"id":"mixed_mismatched_middle", "family":"mixed", "symbols":["p","q","r","s"], "layout":"mismatch", "expected":"no_applicable_binding"},
+    {"id":"mixed_missing_sorts", "family":"mixed", "symbols":["p","q","r"], "layout":"no_sorts", "expected":"no_applicable_binding"},
+    {"id":"rewrite_transfer", "family":"rewrite", "symbols":["m","n"], "layout":"different_expression", "expected":"proved", "kernel_steps":1},
+    {"id":"rewrite_wrong_site", "family":"rewrite", "symbols":["m","n"], "layout":"wrong_site", "expected":"no_applicable_binding"},
+    {"id":"quantified_bound", "family":"bound", "bound":11, "size":2, "expected":"proved", "kernel_steps":3},
+    {"id":"joint_transfer", "family":"joint", "symbols":["i","j","k","l"], "layout":"new_labels_with_distractor", "expected":"proved", "joint_kernel_steps":5},
+    {"id":"composition_sharing", "family":"composition", "symbols":["x","y","z"], "layout":"shared_wrapper", "expected":"proved", "raw_steps":5, "optimized_steps":4}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "description":"V155 fixed prefix, checked projection discovery, no fitted performance thresholds. Different source consumers, exact relevant field drift, whole/dynamic/lazy adverse controls.",
+  "warmup":4,
+  "holdout":12,
+  "capacity":4,
+  "factor_cap":512,
+  "path_cap":64,
+  "node_cap":2048,
+  "evidence_cap":512,
+  "key_cap":16384,
+  "projection_bound":4096,
+  "novel_bound":3072,
+  "workflow_rounds":12,
+  "workflow_sources_per_round":3,
+  "workflow_bound":2048,
+  "workflow_warmup":12,
+  "lane_warmup":24,
+  "lane_groups":["old_positive","old_null","fresh_quad_weighted","fresh_quad_parity"],
+  "fresh_group":{"id":"quad_parity_gap","sizes":[5,6],"resume_cap":6145,"templates":true}
+}
