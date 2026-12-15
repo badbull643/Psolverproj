@@ -1,0 +1,146 @@
+[
+ {
+  "id": "01",
+  "description": "Direct signed threshold with two guards",
+  "phase": "direct",
+  "input": "cases/01.json"
+ },
+ {
+  "id": "02",
+  "description": "One coordinate bounded above and below",
+  "phase": "direct",
+  "input": "cases/02.json"
+ },
+ {
+  "id": "03",
+  "description": "Shifted sum under independent condition",
+  "phase": "linear",
+  "input": "cases/03.json"
+ },
+ {
+  "id": "04",
+  "description": "Difference with guarded antecedent",
+  "phase": "linear",
+  "input": "cases/04.json"
+ },
+ {
+  "id": "05",
+  "description": "Squared signed sum",
+  "phase": "nonlinear",
+  "input": "cases/05.json"
+ },
+ {
+  "id": "06",
+  "description": "Difference of squares threshold",
+  "phase": "nonlinear",
+  "input": "cases/06.json"
+ },
+ {
+  "id": "07",
+  "description": "Guarded product of shifted inputs",
+  "phase": "nonlinear",
+  "input": "cases/07.json"
+ },
+ {
+  "id": "08",
+  "description": "Product versus sum on four inputs",
+  "phase": "interaction",
+  "input": "cases/08.json"
+ },
+ {
+  "id": "09",
+  "description": "Shifted mixed signed three-input total",
+  "phase": "interaction",
+  "input": "cases/09.json"
+ },
+ {
+  "id": "10",
+  "description": "Product of sum versus independent coordinate",
+  "phase": "interaction",
+  "input": "cases/10.json"
+ },
+ {
+  "id": "11",
+  "description": "Simultaneous upper and lower comparisons",
+  "phase": "interaction",
+  "input": "cases/11.json"
+ },
+ {
+  "id": "12",
+  "description": "Four independent cross sums",
+  "phase": "interaction",
+  "input": "cases/12.json"
+ },
+ {
+  "id": "13",
+  "description": "Boolean implication with guarded antecedent",
+  "phase": "boolean",
+  "input": "cases/13.json"
+ },
+ {
+  "id": "14",
+  "description": "Boolean disjunction with two guards",
+  "phase": "boolean",
+  "input": "cases/14.json"
+ },
+ {
+  "id": "15",
+  "description": "Pair sum against integer shift",
+  "phase": "pair",
+  "input": "cases/15.json"
+ },
+ {
+  "id": "16",
+  "description": "Coupled pair cross-coordinate comparisons",
+  "phase": "pair",
+  "input": "cases/16.json"
+ },
+ {
+  "id": "17",
+  "description": "Pair difference of squares against integer",
+  "phase": "pair",
+  "input": "cases/17.json"
+ },
+ {
+  "id": "18",
+  "description": "Strict extension within fixed pair domain",
+  "phase": "strict",
+  "input": "cases/18.json"
+ },
+ {
+  "id": "19",
+  "description": "Empty antecedent with nontrivial pair conclusion",
+  "phase": "strict",
+  "input": "cases/19.json"
+ },
+ {
+  "id": "20",
+  "description": "Universal conclusion with guarded pair antecedent",
+  "phase": "strict",
+  "input": "cases/20.json"
+ },
+ {
+  "id": "21",
+  "description": "Alternative contradicts shifted inequality",
+  "phase": "negative",
+  "input": "cases/21.json"
+ },
+ {
+  "id": "22",
+  "description": "Antecedent contradicts pair comparison",
+  "phase": "negative",
+  "input": "cases/22.json"
+ },
+ {
+  "id": "23",
+  "description": "Single row strict gap",
+  "phase": "negative",
+  "input": "cases/23.json"
+ },
+ {
+  "id": "24",
+  "description": "Zero gap under Boolean contract",
+  "phase": "negative",
+  "input": "cases/24.json"
+ }
+]
