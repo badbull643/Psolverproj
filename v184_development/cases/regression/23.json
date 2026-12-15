@@ -1,0 +1,91 @@
+{
+ "alternative": [
+  "term",
+  "eq",
+  [
+   [
+    "term",
+    "var",
+    [
+     [
+      "str",
+      "x0"
+     ]
+    ]
+   ],
+   [
+    "term",
+    "const",
+    [
+     [
+      "int",
+      5
+     ]
+    ]
+   ]
+  ]
+ ],
+ "antecedent": [
+  "term",
+  "eq",
+  [
+   [
+    "term",
+    "var",
+    [
+     [
+      "str",
+      "x0"
+     ]
+    ]
+   ],
+   [
+    "term",
+    "const",
+    [
+     [
+      "int",
+      0
+     ]
+    ]
+   ]
+  ]
+ ],
+ "conclusion": [
+  "term",
+  "le",
+  [
+   [
+    "term",
+    "const",
+    [
+     [
+      "int",
+      0
+     ]
+    ]
+   ],
+   [
+    "term",
+    "var",
+    [
+     [
+      "str",
+      "x0"
+     ]
+    ]
+   ]
+  ]
+ ],
+ "inputs": [
+  {
+   "type": "int",
+   "values": [
+    -4,
+    0,
+    5
+   ]
+  }
+ ],
+ "kind": "auto_cut"
+}

@@ -1,0 +1,338 @@
+[
+ {
+  "id": "01",
+  "description": "Direct negative threshold with unrelated guard",
+  "phase": "direct",
+  "input": "cases/regression/01.json",
+  "cohort": "regression"
+ },
+ {
+  "id": "02",
+  "description": "Asymmetric interval with independent guard",
+  "phase": "direct",
+  "input": "cases/regression/02.json",
+  "cohort": "regression"
+ },
+ {
+  "id": "03",
+  "description": "Shifted difference under Boolean guard",
+  "phase": "linear",
+  "input": "cases/regression/03.json",
+  "cohort": "regression"
+ },
+ {
+  "id": "04",
+  "description": "Squared total with shifted boundary",
+  "phase": "nonlinear",
+  "input": "cases/regression/04.json",
+  "cohort": "regression"
+ },
+ {
+  "id": "05",
+  "description": "Sign of shifted product with guard",
+  "phase": "nonlinear",
+  "input": "cases/regression/05.json",
+  "cohort": "regression"
+ },
+ {
+  "id": "06",
+  "description": "Squared distance against shifted independent coordinate",
+  "phase": "nonlinear",
+  "input": "cases/regression/06.json",
+  "cohort": "regression"
+ },
+ {
+  "id": "07",
+  "description": "Difference of product and independent threshold",
+  "phase": "interaction",
+  "input": "cases/regression/07.json",
+  "cohort": "regression"
+ },
+ {
+  "id": "08",
+  "description": "Four-input difference cross multiplication",
+  "phase": "interaction",
+  "input": "cases/regression/08.json",
+  "cohort": "regression"
+ },
+ {
+  "id": "09",
+  "description": "Three-input signed sum with repeated variable",
+  "phase": "interaction",
+  "input": "cases/regression/09.json",
+  "cohort": "regression"
+ },
+ {
+  "id": "10",
+  "description": "Product of difference with independent coordinate",
+  "phase": "interaction",
+  "input": "cases/regression/10.json",
+  "cohort": "regression"
+ },
+ {
+  "id": "11",
+  "description": "Nested comparison and alternative equality",
+  "phase": "interaction",
+  "input": "cases/regression/11.json",
+  "cohort": "regression"
+ },
+ {
+  "id": "12",
+  "description": "Comparison of pair-product and signed sum",
+  "phase": "interaction",
+  "input": "cases/regression/12.json",
+  "cohort": "regression"
+ },
+ {
+  "id": "13",
+  "description": "Boolean disequality implication",
+  "phase": "boolean",
+  "input": "cases/regression/13.json",
+  "cohort": "regression"
+ },
+ {
+  "id": "14",
+  "description": "Boolean agreement on guard",
+  "phase": "boolean",
+  "input": "cases/regression/14.json",
+  "cohort": "regression"
+ },
+ {
+  "id": "15",
+  "description": "Pair sum compared to shifted threshold",
+  "phase": "pair",
+  "input": "cases/regression/15.json",
+  "cohort": "regression"
+ },
+ {
+  "id": "16",
+  "description": "Pair product with cross coordinate guard",
+  "phase": "pair",
+  "input": "cases/regression/16.json",
+  "cohort": "regression"
+ },
+ {
+  "id": "17",
+  "description": "Two pairs opposing coordinate inequalities",
+  "phase": "pair",
+  "input": "cases/regression/17.json",
+  "cohort": "regression"
+ },
+ {
+  "id": "18",
+  "description": "Strict middle within two pair values",
+  "phase": "strict",
+  "input": "cases/regression/18.json",
+  "cohort": "regression"
+ },
+ {
+  "id": "19",
+  "description": "Empty antecedent and bounded conclusion",
+  "phase": "strict",
+  "input": "cases/regression/19.json",
+  "cohort": "regression"
+ },
+ {
+  "id": "20",
+  "description": "Universal conclusion with masked integer guard",
+  "phase": "strict",
+  "input": "cases/regression/20.json",
+  "cohort": "regression"
+ },
+ {
+  "id": "21",
+  "description": "Alternative violates comparison",
+  "phase": "negative",
+  "input": "cases/regression/21.json",
+  "cohort": "regression"
+ },
+ {
+  "id": "22",
+  "description": "Antecedent violates pair threshold",
+  "phase": "negative",
+  "input": "cases/regression/22.json",
+  "cohort": "regression"
+ },
+ {
+  "id": "23",
+  "description": "Only one middle row",
+  "phase": "negative",
+  "input": "cases/regression/23.json",
+  "cohort": "regression"
+ },
+ {
+  "id": "24",
+  "description": "Empty strict gap on Boolean",
+  "phase": "negative",
+  "input": "cases/regression/24.json",
+  "cohort": "regression"
+ },
+ {
+  "id": "01",
+  "cohort": "fresh",
+  "description": "Mixed sign and guarded magnitude",
+  "phase": "direct",
+  "input": "cases/fresh/01.json"
+ },
+ {
+  "id": "02",
+  "cohort": "fresh",
+  "description": "Absolute sum threshold",
+  "phase": "nonlinear",
+  "input": "cases/fresh/02.json"
+ },
+ {
+  "id": "03",
+  "cohort": "fresh",
+  "description": "Pair endpoint cross comparison",
+  "phase": "pair",
+  "input": "cases/fresh/03.json"
+ },
+ {
+  "id": "04",
+  "cohort": "fresh",
+  "description": "Remainder with independent guard",
+  "phase": "unsupported",
+  "input": "cases/fresh/04.json"
+ },
+ {
+  "id": "05",
+  "cohort": "fresh",
+  "description": "Conditional choice between signed sums",
+  "phase": "conditional",
+  "input": "cases/fresh/05.json"
+ },
+ {
+  "id": "06",
+  "cohort": "fresh",
+  "description": "Pair sum and independent Boolean selector",
+  "phase": "pair",
+  "input": "cases/fresh/06.json"
+ },
+ {
+  "id": "07",
+  "cohort": "fresh",
+  "description": "Difference of squared terms",
+  "phase": "nonlinear",
+  "input": "cases/fresh/07.json"
+ },
+ {
+  "id": "08",
+  "cohort": "fresh",
+  "description": "Boolean conditional with strict guard",
+  "phase": "boolean",
+  "input": "cases/fresh/08.json"
+ },
+ {
+  "id": "09",
+  "cohort": "fresh",
+  "description": "Two pair product comparison",
+  "phase": "pair",
+  "input": "cases/fresh/09.json"
+ },
+ {
+  "id": "10",
+  "cohort": "fresh",
+  "description": "Cross product of shifted differences",
+  "phase": "interaction",
+  "input": "cases/fresh/10.json"
+ },
+ {
+  "id": "11",
+  "cohort": "fresh",
+  "description": "Repeated factor and shifted threshold",
+  "phase": "interaction",
+  "input": "cases/fresh/11.json"
+ },
+ {
+  "id": "12",
+  "cohort": "fresh",
+  "description": "Absolute difference against independent value",
+  "phase": "unsupported",
+  "input": "cases/fresh/12.json"
+ },
+ {
+  "id": "13",
+  "cohort": "fresh",
+  "description": "Boolean agreement and guard",
+  "phase": "boolean",
+  "input": "cases/fresh/13.json"
+ },
+ {
+  "id": "14",
+  "cohort": "fresh",
+  "description": "Pair product with guarded comparison",
+  "phase": "pair",
+  "input": "cases/fresh/14.json"
+ },
+ {
+  "id": "15",
+  "cohort": "fresh",
+  "description": "Integer quotient threshold",
+  "phase": "unsupported",
+  "input": "cases/fresh/15.json"
+ },
+ {
+  "id": "16",
+  "cohort": "fresh",
+  "description": "Integer selector with two independent comparisons",
+  "phase": "conditional",
+  "input": "cases/fresh/16.json"
+ },
+ {
+  "id": "17",
+  "cohort": "fresh",
+  "description": "Nested nonlinear sum and product",
+  "phase": "interaction",
+  "input": "cases/fresh/17.json"
+ },
+ {
+  "id": "18",
+  "cohort": "fresh",
+  "description": "Empty antecedent, composite conclusion",
+  "phase": "strict",
+  "input": "cases/fresh/18.json"
+ },
+ {
+  "id": "19",
+  "cohort": "fresh",
+  "description": "Universal conclusion, nested guard",
+  "phase": "strict",
+  "input": "cases/fresh/19.json"
+ },
+ {
+  "id": "20",
+  "cohort": "fresh",
+  "description": "Two middle points within pair domain",
+  "phase": "strict",
+  "input": "cases/fresh/20.json"
+ },
+ {
+  "id": "21",
+  "cohort": "fresh",
+  "description": "Alternative outside conditional conclusion",
+  "phase": "negative",
+  "input": "cases/fresh/21.json"
+ },
+ {
+  "id": "22",
+  "cohort": "fresh",
+  "description": "Antecedent violates pair-product conclusion",
+  "phase": "negative",
+  "input": "cases/fresh/22.json"
+ },
+ {
+  "id": "23",
+  "cohort": "fresh",
+  "description": "Exactly one strict middle point",
+  "phase": "negative",
+  "input": "cases/fresh/23.json"
+ },
+ {
+  "id": "24",
+  "cohort": "fresh",
+  "description": "No strict middle on Boolean agreement",
+  "phase": "negative",
+  "input": "cases/fresh/24.json"
+ }
+]
