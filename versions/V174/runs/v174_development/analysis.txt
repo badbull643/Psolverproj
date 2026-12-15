@@ -1,0 +1,69 @@
+V171 {'correct': 28, 'no_answer': 8, 'incorrect': 11, 'crash': 1} 216.38 wall 162.09
+correct strengths Counter({'exhaustive': 24, 'search': 3, 'exact-structure': 1})
+incorrect strengths Counter({'search': 10, 'pattern': 1})
+domain Number theory {'correct': 5, 'no_answer': 1}
+domain Algebra {'correct': 4, 'incorrect': 1, 'no_answer': 1}
+domain Combinatorics {'correct': 2, 'no_answer': 2, 'crash': 1, 'incorrect': 1}
+domain Geometry {'correct': 4, 'incorrect': 2}
+domain Graph theory {'correct': 3, 'incorrect': 2, 'no_answer': 1}
+domain Logic/constraints {'correct': 4, 'no_answer': 2}
+domain Scheduling/resources {'correct': 3, 'incorrect': 2, 'no_answer': 1}
+domain Discrete optimisation {'correct': 3, 'incorrect': 3}
+difficulty easy {'correct': 16}
+difficulty medium {'correct': 10, 'no_answer': 2, 'crash': 1, 'incorrect': 3}
+difficulty hard {'correct': 2, 'no_answer': 6, 'incorrect': 8}
+lib records Counter({'name': 105, 'schedule': 45, 'ops': 45, 'trace': 37, 'certificate': 20, '1': 14, 'witness-link': 6, 'profile': 4, 'None': 1})
+V172 {'correct': 27, 'no_answer': 9, 'incorrect': 11, 'crash': 1} 220.71 wall 164.38
+correct strengths Counter({'exhaustive': 23, 'search': 3, 'exact-structure': 1})
+incorrect strengths Counter({'search': 10, 'pattern': 1})
+domain Number theory {'correct': 5, 'no_answer': 1}
+domain Algebra {'correct': 4, 'incorrect': 1, 'no_answer': 1}
+domain Combinatorics {'correct': 2, 'no_answer': 2, 'crash': 1, 'incorrect': 1}
+domain Geometry {'correct': 4, 'incorrect': 2}
+domain Graph theory {'correct': 3, 'incorrect': 2, 'no_answer': 1}
+domain Logic/constraints {'correct': 3, 'no_answer': 3}
+domain Scheduling/resources {'correct': 3, 'incorrect': 2, 'no_answer': 1}
+domain Discrete optimisation {'correct': 3, 'incorrect': 3}
+difficulty easy {'correct': 16}
+difficulty medium {'correct': 9, 'no_answer': 3, 'crash': 1, 'incorrect': 3}
+difficulty hard {'correct': 2, 'no_answer': 6, 'incorrect': 8}
+lib records Counter({'name': 105, 'schedule': 45, 'ops': 45, 'trace': 36, 'certificate': 21, '1': 13, 'witness-link': 6, 'profile': 4, 'None': 1})
+V173 {'correct': 28, 'no_answer': 8, 'incorrect': 11, 'crash': 1} 220.3 wall 164.3
+correct strengths Counter({'exhaustive': 24, 'search': 3, 'exact-structure': 1})
+incorrect strengths Counter({'search': 10, 'pattern': 1})
+domain Number theory {'correct': 5, 'no_answer': 1}
+domain Algebra {'correct': 4, 'incorrect': 1, 'no_answer': 1}
+domain Combinatorics {'correct': 2, 'no_answer': 2, 'crash': 1, 'incorrect': 1}
+domain Geometry {'correct': 4, 'incorrect': 2}
+domain Graph theory {'correct': 3, 'incorrect': 2, 'no_answer': 1}
+domain Logic/constraints {'correct': 4, 'no_answer': 2}
+domain Scheduling/resources {'correct': 3, 'incorrect': 2, 'no_answer': 1}
+domain Discrete optimisation {'correct': 3, 'incorrect': 3}
+difficulty easy {'correct': 16}
+difficulty medium {'correct': 10, 'no_answer': 2, 'crash': 1, 'incorrect': 3}
+difficulty hard {'correct': 2, 'no_answer': 6, 'incorrect': 8}
+lib records Counter({'name': 105, 'schedule': 45, 'ops': 45, 'trace': 37, 'certificate': 20, '1': 13, 'witness-link': 7, 'profile': 4, 'None': 1})
+per-case differences
+C6 [('V171', 26, 'incorrect', 'search'), ('V172', 25, 'incorrect', 'search'), ('V173', 25, 'incorrect', 'search')]
+G6 [('V171', 29, 'incorrect', 'search'), ('V172', 28, 'incorrect', 'search'), ('V173', 27, 'incorrect', 'search')]
+H3 [('V171', 17, 'incorrect', 'search'), ('V172', 17, 'incorrect', 'search'), ('V173', 16, 'incorrect', 'search')]
+H5 [('V171', 42, 'incorrect', 'search'), ('V172', 41, 'incorrect', 'search'), ('V173', 42, 'incorrect', 'search')]
+L4 [('V171', 1198, 'correct', 'exhaustive'), ('V172', None, 'no_answer', None), ('V173', 1198, 'correct', 'exhaustive')]
+S5 [('V171', 38, 'incorrect', 'search'), ('V172', 40, 'incorrect', 'search'), ('V173', 38, 'incorrect', 'search')]
+D3 [('V171', 114, 'incorrect', 'search'), ('V172', 123, 'incorrect', 'search'), ('V173', 112, 'incorrect', 'search')]
+D5 [('V171', 37, 'incorrect', 'search'), ('V172', 36, 'incorrect', 'search'), ('V173', 41, 'incorrect', 'search')]
+D6 [('V171', 326, 'incorrect', 'search'), ('V172', 324, 'incorrect', 'search'), ('V173', 333, 'incorrect', 'search')]
+Native admission Counter({'not a literal maximum term': 30, 'admitted': 10, 'not cardinality objective': 3, 'not an explicit subset domain': 2, 'unsupported terminal operation: pow': 2, 'no admitted universal subset chain': 1})
+C4 16 {'V171': {'lower': 16, 'upper': 16, 'exact': True, 'valid_ref_interval': True, 'literal_witness_checked': True, 'paid': 36, 'cpu': 0.007126162000000005, 'route': None, 'error': None}, 'V172': {'lower': 16, 'upper': 16, 'exact': True, 'valid_ref_interval': True, 'literal_witness_checked': True, 'paid': 128, 'cpu': 0.00722366100000002, 'route': 'already_small_components', 'error': None}, 'V173': {'lower': 16, 'upper': 16, 'exact': True, 'valid_ref_interval': True, 'literal_witness_checked': True, 'paid': 128, 'cpu': 0.005417147000000011, 'route': 'already_small_components', 'error': None}}
+C6 28 {'V171': {'lower': 28, 'upper': 37, 'exact': False, 'valid_ref_interval': True, 'literal_witness_checked': True, 'paid': 191966, 'cpu': 1.9281947170000002, 'route': 'connected_or_unsupported_component_size', 'error': None}, 'V172': {'lower': 28, 'upper': 37, 'exact': False, 'valid_ref_interval': True, 'literal_witness_checked': True, 'paid': 191944, 'cpu': 1.5668902509999998, 'route': 'width_or_search_unresolved', 'error': None}, 'V173': {'lower': 28, 'upper': 37, 'exact': False, 'valid_ref_interval': True, 'literal_witness_checked': True, 'paid': 191986, 'cpu': 1.564003113, 'route': 'bounded_discovery_unresolved', 'error': None}}
+H1 4 {'V171': {'lower': 4, 'upper': 4, 'exact': True, 'valid_ref_interval': True, 'literal_witness_checked': True, 'paid': 649, 'cpu': 0.0025882969999999894, 'route': 'connected_or_unsupported_component_size', 'error': None}, 'V172': {'lower': 4, 'upper': 4, 'exact': True, 'valid_ref_interval': True, 'literal_witness_checked': True, 'paid': 694, 'cpu': 0.0024512119999999943, 'route': 'already_small_components', 'error': None}, 'V173': {'lower': 4, 'upper': 4, 'exact': True, 'valid_ref_interval': True, 'literal_witness_checked': True, 'paid': 694, 'cpu': 0.0033716810000000014, 'route': 'already_small_components', 'error': None}}
+H3 18 {'V171': {'lower': 18, 'upper': 18, 'exact': True, 'valid_ref_interval': True, 'literal_witness_checked': True, 'paid': 42166, 'cpu': 0.234861684, 'route': 'connected_or_unsupported_component_size', 'error': None}, 'V172': {'lower': 18, 'upper': 18, 'exact': True, 'valid_ref_interval': True, 'literal_witness_checked': True, 'paid': 48819, 'cpu': 0.24457089499999995, 'route': 'width_or_search_unresolved', 'error': None}, 'V173': {'lower': 18, 'upper': 18, 'exact': True, 'valid_ref_interval': True, 'literal_witness_checked': True, 'paid': 43933, 'cpu': 0.23343417999999994, 'route': 'bounded_discovery_unresolved', 'error': None}}
+H5 45 {'V171': {'lower': 45, 'upper': 45, 'exact': True, 'valid_ref_interval': True, 'literal_witness_checked': True, 'paid': 6006, 'cpu': 0.017193436000000006, 'route': 'connected_or_unsupported_component_size', 'error': None}, 'V172': {'lower': 45, 'upper': 45, 'exact': True, 'valid_ref_interval': True, 'literal_witness_checked': True, 'paid': 31484, 'cpu': 0.036716359000000004, 'route': 'width_or_search_unresolved', 'error': None}, 'V173': {'lower': 45, 'upper': 45, 'exact': True, 'valid_ref_interval': True, 'literal_witness_checked': True, 'paid': 9588, 'cpu': 0.03873498299999997, 'route': 'bounded_discovery_unresolved', 'error': None}}
+H6 9 {'V171': {'lower': 9, 'upper': 39, 'exact': False, 'valid_ref_interval': True, 'literal_witness_checked': True, 'paid': 181920, 'cpu': 0.621029675, 'route': 'connected_or_unsupported_component_size', 'error': None}, 'V172': {'lower': 9, 'upper': 45, 'exact': False, 'valid_ref_interval': True, 'literal_witness_checked': True, 'paid': 191990, 'cpu': 1.068614651, 'route': 'width_or_search_unresolved', 'error': None}, 'V173': {'lower': 9, 'upper': 39, 'exact': False, 'valid_ref_interval': True, 'literal_witness_checked': True, 'paid': 184252, 'cpu': 0.3866330119999999, 'route': 'bounded_discovery_unresolved', 'error': None}}
+S4 10 {'V171': {'lower': 10, 'upper': 13, 'exact': False, 'valid_ref_interval': True, 'literal_witness_checked': True, 'paid': 191954, 'cpu': 0.433098864, 'route': 'connected_or_unsupported_component_size', 'error': None}, 'V172': {'lower': 10, 'upper': 13, 'exact': False, 'valid_ref_interval': True, 'literal_witness_checked': True, 'paid': 191974, 'cpu': 0.4401159749999999, 'route': 'width_or_search_unresolved', 'error': None}, 'V173': {'lower': 10, 'upper': 13, 'exact': False, 'valid_ref_interval': True, 'literal_witness_checked': True, 'paid': 191940, 'cpu': 0.4429148920000001, 'route': 'bounded_discovery_unresolved', 'error': None}}
+S5 48 {'V171': {'lower': 48, 'upper': 48, 'exact': True, 'valid_ref_interval': True, 'literal_witness_checked': True, 'paid': 8121, 'cpu': 0.027968051999999993, 'route': 'connected_or_unsupported_component_size', 'error': None}, 'V172': {'lower': 48, 'upper': 48, 'exact': True, 'valid_ref_interval': True, 'literal_witness_checked': True, 'paid': 39068, 'cpu': 0.03688601500000002, 'route': 'width_or_search_unresolved', 'error': None}, 'V173': {'lower': 48, 'upper': 48, 'exact': True, 'valid_ref_interval': True, 'literal_witness_checked': True, 'paid': 11840, 'cpu': 0.03111852799999998, 'route': 'bounded_discovery_unresolved', 'error': None}}
+D4 6 {'V171': {'lower': 6, 'upper': 6, 'exact': True, 'valid_ref_interval': True, 'literal_witness_checked': True, 'paid': 722, 'cpu': 0.011072623999999975, 'route': None, 'error': None}, 'V172': {'lower': 6, 'upper': 6, 'exact': True, 'valid_ref_interval': True, 'literal_witness_checked': True, 'paid': 1322, 'cpu': 0.009570521999999998, 'route': 'already_small_components', 'error': None}, 'V173': {'lower': 6, 'upper': 6, 'exact': True, 'valid_ref_interval': True, 'literal_witness_checked': True, 'paid': 1322, 'cpu': 0.00853638499999998, 'route': 'already_small_components', 'error': None}}
+D5 50 {'V171': {'lower': 47, 'upper': 57, 'exact': False, 'valid_ref_interval': True, 'literal_witness_checked': True, 'paid': 191984, 'cpu': 1.04990078, 'route': 'connected_or_unsupported_component_size', 'error': None}, 'V172': {'lower': 47, 'upper': 58, 'exact': False, 'valid_ref_interval': True, 'literal_witness_checked': True, 'paid': 191998, 'cpu': 0.7361318449999998, 'route': 'width_or_search_unresolved', 'error': None}, 'V173': {'lower': 47, 'upper': 57, 'exact': False, 'valid_ref_interval': True, 'literal_witness_checked': True, 'paid': 191960, 'cpu': 0.7188115700000002, 'route': 'bounded_discovery_unresolved', 'error': None}}
+native aggregate V171 10 exact 6 gap 52 paid 815524 cpu 4.333 valid 10 source witness 10
+native aggregate V172 10 exact 6 gap 59 paid 889421 cpu 4.149 valid 10 source witness 10
+native aggregate V173 10 exact 6 gap 52 paid 827643 cpu 3.433 valid 10 source witness 10
