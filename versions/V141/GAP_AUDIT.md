@@ -1,0 +1,335 @@
+# Gap audit: what the notes contain that the engine (V104–V112) left out
+
+**14 December 2026 · Claude, at Daniel's request.**
+
+**Sources read:** `docs/NEW_CHAT_HANDOVER.md`, `docs/RESEARCH_DIRECTION.md` (all addenda V77–V103),
+`RESEARCH_STRATEGY_GUIDE.md` (§4–§6), the V25 master handover, the V100 and V22 reports, and `docs/VERSIONS.md`.
+
+**Already carried over:**
+- the verbs: restrict, compare, combine, collect, transform, reverse, group, repeat, name;
+- naming and the library;
+- payoff-based time sharing (V94, in V111);
+- necessary information (summaries, indispensable conditions);
+- description certificates;
+- small cases and sequence naming;
+- constraint learning with the exact solver.
+
+| Id | Item (source) | Status before V113 |
+|---|---|---|
+| A1 | Witnesses choose among always-available operations, with escalation when the chosen one fails (V76, V91) | only for ordering sequence pieces |
+| A2 | Certified failures eliminate whole operation families; uncertified ones only escalate effort (V65, V98) | only for the old formula families |
+| A3 | Operations generated from certificates (compose + reverse), pruned by the certificate (V99) | missing |
+| A4 | Push a witness to its boundary case (V97) | missing |
+| A5 | Invent the example that resolves uncertainty (V56) | missing |
+| B | Symmetry: automatic finding, orbit languages, exact symmetric solving, subgroup choice, ceilings (V81–V89) | translation only |
+| C | Structure as hints and cuts for one strong solver; automatic window cuts (V85, V93) | missing |
+| D1 | Bridges as level-2 objects with lift and return (V22, V100) | missing |
+| D2 | Thomsen-style certificate that a whole level cannot help (V100) | missing |
+| D3 | Lost-information certificate (V20, V100) | an ambiguity count only, never used |
+| D4 | Rival explanations with abstention (V100) | missing |
+| D5 | Naming functions by a defining relation, including inverses (V103) | sequences only |
+| D6 | Acceptance only on strict improvement of the certified profile (V101) | missing |
+| E1 | Interaction theory: residual equivalence (N147), the guide's top roadmap item | missing |
+| E2 | Representation invariants and admissible recodings (N148) | missing |
+| E3 | Cheap transformation discovery: graph, spectral and residual methods (N150) | missing |
+| E4 | Lower bounds from irreducible interactions (N151) | missing |
+| E5 | A structural profile instead of one difficulty number (guide §5) | missing |
+| F1 | Implications between questions, certified (V79b) | missing |
+| F2 | Ask the question that splits the possibilities most evenly (V82) | missing |
+| F3 | Intermediate questions (V59, V60) | missing |
+| G1 | Continuous optimisation adapter, with saddle witnesses and local repair (V90–V91) | missing |
+| G2 | Orderings and scheduling adapter (V95) | partial (local search only) |
+| G3 | Law discovery adapter: dimensional quotient, transform, combine (V96–V103) | missing |
+| G4 | The quotient move: arithmetic structure hidden by the format (V78–V80) | missing |
+| H1 | The V26 grammar: seven families with legality and return obligations | Separate and Abstract missing |
+| H2 | Derive transformations from what the answer must preserve (V32) | missing |
+| H3 | What can be safely forgotten (V37) | only conditions |
+| H4 | When two variables should be one object (V55) | hole merging only |
+
+What V113 does with each item is recorded in `versions/V113/STATUS.md`.
+
+## V123 update (15 December 2026)
+
+**Closed at state-local scope:** typed comparison-class sharing, lemma
+matching on all canonical e-nodes, checked transport of established operands
+and requested conclusions, exact-witness alternatives, ordinary candidate
+proof-cost and missing-premise queries, verified information snapshots,
+re-use of graph-generated proof programs as fresh learner observations.
+
+**Open:** incremental scope-aware proof store across transitions, semantic
+state quotient with congruent transition/return predicates, arbitrary
+predicate and binder equivalences, global proof-cost optimality, necessary
+semantic information, learned cost/scheduling, countermodels beyond the
+existing finite controls, independent fixed evaluation set, timing
+regressions and broader exact arithmetic. Default behavior stays structural.
+
+## V124 update (15 December 2026)
+
+Closed at branch-local monotone scope: stable kernel proof-register identity,
+carried expression/fact knowledge, exact-step reuse, typed delta admission,
+isolation of speculative and sibling state, ordinary reached-state
+fact/obligation/action/requirement queries, independently verified snapshots,
+fixed separate exposed development cases.
+
+Open: truly persistent shared graph data structures, incremental match
+indexes, alternative proof retention/Pareto dependency optimization,
+sound cost- and resource-preserving state equivalence, nested scopes,
+arbitrary operations and broader expression semantics, learned planning
+and genuinely unseen independent evaluation.
+
+## V125 update (15 December 2026)
+
+Closed within bounded exact-proposition archives: alternate proof
+retention, labeled root-support and weighted-work optimization, true
+joint-DAG cost, independently verified selected and reduced-context
+proofs, ordinary term optimization of those proofs, reuse of earlier
+inference instances with later alternative premise proofs, exact
+operational-state identity in optimization mode.
+
+Open: global proof optimality, semantic necessity of assumed information,
+semantic state equivalence, general binders and arbitrary predicate
+equivalence, reusable parameterized optimized procedure objects,
+learned work and scheduling estimates, persistent shared structures,
+resource-conserving match/optimization indexes, broader unseen evaluation.
+Numerical timeout regression remains; optimization is opt-in.
+
+## V126 update (15 December 2026)
+
+Closed for bounded straight-line register constructors: mixed-rule
+symbolic abstraction from verified primitive DAGs, explicit binding
+and sort applicability constraints, new-context replay, joint outputs,
+call wiring/composition, exact common instruction elimination, ordinary
+structural minimum selection, synthesis over prior procedure calls then
+abstraction of the successful result into a new reusable definition,
+optional normal-solver integration.
+
+Open: arbitrary program body search/equivalence, conditional and recursive
+procedures, broad abstraction including arbitrary binders and unbound
+goal-driven operands, general cost/coverage model, learning schedules,
+persistent shared structures, global proof optimization, semantic
+information necessity, broader unseen transfer evaluation. Current
+structural optimization is a fixed finite transformation family, not
+general self-modification or autonomous recursive improvement.
+
+## V127 update (15 December 2026)
+
+Closed within bounded binder-free exact-ring contract grammar: explicit
+abstract procedure definition space, symbolic return checking without
+concrete source mining, ordinary multiobjective definition selection,
+input support restrictions and re-certified projection, common-contract
+return equivalence, finite case coverage and guarded portfolios,
+ambiguity rejection, import of prior numeric instruction schemas for
+new abstract intermediates, guarded normal-solver action integration.
+
+Open: direct synthesis of contracts rather than supplied cases;
+binder-safe quantified patterns and explicit sort-evidence abstraction;
+arbitrary program and semantic equivalence, totality/cost with
+unbounded inputs, full certificate discovery, global search completeness,
+branching/recursive bodies and learned scheduling; independent unseen
+evaluation and asymptotic performance. V127 retains bounded productive
+first-return definitions and finite case coverage, not universal
+procedure equivalence or autonomous general recursive improvement.
+
+## V128 delta
+
+Closed within explicit finite grammar: discovery of required input
+subsets, alignment and generalization across examples, sufficient guard
+repair with conditional replay, one-level quantified abstract contracts,
+and explicit integer membership sort links. Integrated ordinary forward
+definition application and set-bound reduction. Still open: recursive
+backward scheduling of obligations, minimum joint guard proof costs,
+multi-guard/weakest-precondition discovery, nested binders and
+quantified returns, semantic rather than structural generalization,
+and broad unseen evaluation. See STATUS.md for limits and V129 plan.
+
+## V129 delta
+
+Closed in the restricted grammar: recursively prove fully grounded
+guarded-definition input obligations; reuse legacy procedures and exact
+arithmetic leaves; memoize recursive subproblems and common root proofs;
+reject cycles; optimize joint proof support and work in verified archive;
+integrate backward plans as ordinary proof-producing synthesis actions
+and reducer requests. Open: symbolic holes grounded by derivation rather
+than original root matches; richer scope and binder planning; global
+cost-directed agenda, partial-plan learning and promotion; negative-case
+resource performance (three inherited bounded-negative statuses became
+budget-limited with planning enabled); broad unseen benchmark. No claim
+of global optimality, unrestricted generality or speedup.
+
+## V130 delta
+
+Closed within bounded first-order comparison/named fragment: symbolic
+partial bindings across recursive contract goals, derived intermediate
+matches, cost-ordered agenda, shared leaf catalogue, and direct two-stage
+plan-to-definition distillation with fresh transfer. Still open:
+semantic/narrowing search, partial scoped/domain variables (scoped
+root-call fallback only), larger procedure/contract families, automatic
+sub-DAG selection and promotion curriculum, robust global cost lower
+bounds, broad held-out transfer and consistent negative-case runtime
+improvement. No new kernel rule and no claim of autonomous self-improvement.
+
+## V131 delta
+
+Closed in bounded exposed grammar: automatic mining of connected
+single-output sub-DAGs including intermediate facts, proof-carrying
+boundary extraction, paired recurring families, separate validation
+portfolio optimization with negative gate, disjoint fresh transfer and
+second learning round using the automatically selected first library.
+Open: agenda probe cost actually increases in tested promotions; need
+context-aware dispatch, agenda-effort selection and negative-resource
+improvement. Joint-output fragment learning, semantic matching,
+automatically generated training curriculum, independent broader benchmark,
+and unrestricted symbolic scope remain open.
+
+### V132
+Addressed V131's agenda overhead via conservative context filtering,
+structural dispatch and agenda-specific validation selection: 3085 ->
+1195 charged probes on fixed learned-library transfer controls; no new
+additions selected for either agenda round, despite forward compression.
+All new proofs retain existing kernel verification. Remaining gaps:
+terminal join limitations when tags are producible, bounded incomplete
+search, per-instance cost ranking and fairness, growing indexing and
+certification costs, broader families and autonomous curriculum,
+multi-output/scoped learning. Not a blanket speedup.
+
+### V133
+Implemented learned context routing over five checked agenda strategies,
+ten finite candidate policies, and resource-reserving/reclaiming fallback.
+Preserved 21/21 positive transfer proofs; positive charged probes 467 ->
+270 (best fixed lean 284). Actual all-case 3963 -> 3714; four negatives
+still budget-open. The objective does not reward unresolved cases for
+early exhaustion. Forced reduced-grammar fallback finds a checked proof;
+no natural positive fallback rescue on selected transfer policy. Current
+scope is fixed caller-designed feature/strategy families, per-goal
+selection, bounded context transfer, not online learning, arbitrary
+policy invention, per-subgoal adaptive scheduling or autonomous
+curriculum. Search counter savings do not guarantee elapsed-time savings.
+
+### V134
+Added checked-lineage observation and bounded rule/subgoal utility,
+shared dual-heap exploration and ordinary finite guidance selection.
+Positive transfer probes 1247 -> 951, all 29 positive proofs preserved;
+all cases 6373 -> 5979, six negatives remain budget-open. Neutral
+control equals baseline. Joint shared proof 50 -> 116 is a regression.
+Training traces contain 642 censored accepted offers, excluded from
+reward denominator. Current credit is correlational, not marginal
+causal utility; per-goal policy may disrupt useful bindings, and
+lookup/heap/feature overhead is not modeled by charged probes.
+Remaining work: uncertainty-aware joint-goal policies, counterfactual
+credit, richer diverse tasks, scoped/multi-output symbolic learning,
+autonomous curriculum and online adaptation without kernel changes.
+
+### V135
+Introduced paired bounded control interventions (action-only, goal-only,
+combined lineage, structural joint-goal ordering, structural joint plus
+action guidance, baseline), factorial interaction observations on equal
+checked-cost solutions, and conservative context-specific admission with
+abstention for unseen/unsupported classes. Policy selection is ordinary
+finite minimum/witness; updated policy data is compatible with V133's
+staged routing. No new inference. Remaining gaps include individual
+decision intervention (common precise frontier snapshot), counterfactual
+state resumption, calibrated uncertainty, joint dependency/cost lower
+bounds rather than overlap hints, learning new control features and
+task selection, independent diverse benchmark, negative proof coverage,
+and full accounting of search-control overhead.
+
+### V136
+Added replay-addressed full decision snapshots; exact common-prefix
+reconstruction and one selected pending-goal intervention; branch-local
+proof/caches/queues, bounded continuation resource accounting, explicit
+censored/incomparable outcomes, measured local effect, capture/replay
+experiment price and conditional amortization. Optional single-decision
+profile under ordinary finite policy selection. Primary gate correctly
+learns zero routes and retains V135; no speedup claimed. Remaining:
+cheap actual fork/resumption, multiple decisions and action-order
+interventions, choosing experiment points by information/cost rather
+than supplied first-eligible threshold, robust cheap estimates, online
+budget allocation, active curriculum, broader independent cases.
+
+### V137
+Actual in-process exact-prefix fork/resume, original state isolation,
+checked completed fork adoption, charged fallback within the aggregate
+online caps, single- and two-pilot acquisition, cheap rigid-mask feature
+screen and training-only gate. Exact archived continuation equality,
+small positive net probe result for validation-selected single trial,
+no positive result for ungated pilots. Remaining: persistent rather
+than copied mutable frontier, no portable raw-state trust, measurement
+of full computation including copying and checker, state/site selection,
+multi-decision/action-plan exploration, safe partial branch reuse and
+general acquisition calibration. Synthetic exposed results not an
+independent broad benchmark. Explicit API not default Agenda.
+
+### V138
+Rolling scan of up to six actual popped decision states and at most
+two retained alternatives, independent fixed/adaptive counterfactual
+diagnostics, learned conservative admission and ordinary symbolic
+minimum/witness, max-two paid pilots under shared caps. Exact verified
+primitive DAG suffix import after failure (not state/cache merge).
+Supplementary context-specific ordinal reservation trained using
+primary training data, tested on fresh exposed symbols/variants.
+Primary chosen fixed policy buys first eligible on all six adoptions;
+supplementary reserved policy demonstrably buys later. Adaptive proxy
+can stop productive branches; partial reuse verified only in forced
+controls. Small timing control shows rising CPU despite fewer probes.
+Open: incremental/persistent state, full-cost acquisition, richer
+interventions and sequential scheduling, calibrated information proxy,
+automatic feature and curriculum selection, robust learned partial
+reuse, broader independent task transfer and ordinary runner integration.
+
+### V139
+Opt-in shared state and scope-local exact cache ablations: canonical
+record equality and independent original proof checks on 16 paired
+tasks; selected V138 transfer and forced import controls replayed.
+Only partial persistence (mutable heaps/indexes/ledgers still copied);
+full-cost learned acquisition and general task transfer remain open.
+Combined reserved CPU improved but remains slower than matched
+optimised skip; sharing-only regressed. Explicit finite universal subset
+projection provides complete witnessed forbidden sets without sampled
+completeness inference. Reifies projected ordinary term and semantic
+relation, not a kernel rule or learned representation selector.
+C04 dim3/4 remain open at 9..13 and 18..49; generic upper bound is weak.
+Only two existing transfer encodings plus constructed controls tested;
+C02/C11/O12 outside fitting, correctly abstain. S-dependent universal
+terminals (C05/C06) not yet handled; arbitrary non-hereditary constraints,
+tighter certified bounds, learned representational transformations,
+policy choice/cost and default runner integration remain open.
+
+### V140
+Ordinary composition of product, substitution, collect, image,
+membership and quantification discovered within a supplied 576-recipe
+grammar using 128 original training truth values, selected by ordinary
+minimum/witness, transferred to all ten V139 instances with identical
+support sets, search accounting, lower/upper and witnesses. Separate
+general local-membership composition handles former C05/C06 abstentions
+and signed/ambient controls; noncardinality objective retained. Exact
+finite semantic checks and 5823 existing elementary instantiation steps
+across 19 transfer cases, no new logical rule or term opcode. Retained
+conditional instance evidence not a discharged general proof of
+equivalence. Recipe grammar/control and local dependency construction
+still manually authored, no open-ended operation invention, no
+primitive-kernel proof of semantic theorem, no general treatment of
+alternating/inner subset-dependent quantifier scopes. C04 and size7
+C05/C06 remain bounded; signed constraints correctly avoid monotone
+solver. Future: smaller reusable proof/term obligations, open
+compositional search and learned applicability across more distinct
+tasks; do not extend with a bespoke projection axiom. Default engine
+and total-compute acquisition unchanged.
+
+### V141
+Typed forward term-construction agenda, not fixed recipe slots;
+4224/3152 trials and 10/7 action distilled DAGs, respectively,
+ordinary minimum/witness on exact training truth tables. All ten
+V140 avoidance transfers reproduced exactly; independently learned
+coverage-like composition handles original C11 length2/3/4 exact,
+length6 10..14 unresolved via existing complement maximization.
+General finite quantifier transport checks both inclusion-witness
+directions, source families against literal assignments and signature
+via elementary duality; new semantic proof layer not V130
+proof-kernel discharged theorem. Typed input adapters/catalogue,
+semantic quotient and scoring remain supplied; not yet integrated
+with V130 agenda, unknown alternating and signed scopes abstain
+(V140 local route preserved). Distillation of reachable DAG, not
+autonomous invention of primitives or learned cross-program
+fragment contracts. Measured paid-use gate sees no win at 1–128
+queries; no validation purchases. Need checked incremental proof
+reuse/full solve cost and broader transfer, not new bespoke optimizer.
