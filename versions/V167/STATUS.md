@@ -73,7 +73,7 @@ Provenance: assistant supplied typed state descriptor, unit groups, grammar/dept
 
 ## Replay and artifacts
 
-The complete unchanged raw run archive is `runs/v167_development.tar.gz` (479 KiB, SHA-256 `b5e7a73e525294c635666403982b32ee20dcdf9105bb399a37d19800025ff80c`; local Git blob `8e8201a7f91564c9da28a54896d91d7e6efd79c8`). Internal manifest verified. V167 raw run is retained locally pending explicit upload approval for this artifact. Repository checkpoint includes frozen source, protocol, names, aggregate report and audit code/counts. With the raw archive available in `versions/V167/runs/`, replay from that version:
+The complete unchanged raw run archive is `runs/v167_development.tar.gz` (479 KiB, SHA-256 `b5e7a73e525294c635666403982b32ee20dcdf9105bb399a37d19800025ff80c`; local Git blob `8e8201a7f91564c9da28a54896d91d7e6efd79c8`). Internal manifest verified. V167 complete raw run archive is included in this branch with explicit user approval. Repository checkpoint includes frozen source, protocol, names, aggregate report and audit code/counts. With the raw archive available in `versions/V167/runs/`, replay from that version:
 
 ```
 tar -xzf runs/v167_development.tar.gz
