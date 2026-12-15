@@ -1,0 +1,59 @@
+[
+ {
+  "id": 1,
+  "new": 1,
+  "paid": 5073,
+  "stats": {
+   "checked": 23,
+   "named": 4,
+   "opened": 24,
+   "proposed": 32,
+   "rejected": 9,
+   "strategy_edges": 3,
+   "strategy_expanded": 3,
+   "strategy_learned_uses": 0,
+   "strategy_named": 1,
+   "strategy_steps": 2,
+   "subtask": 23
+  },
+  "term": "total(i,integers(1,40),i**2,i%5==2 and i<=35)"
+ },
+ {
+  "id": 2,
+  "new": 1,
+  "paid": 2059,
+  "stats": {
+   "checked": 20,
+   "named": 2,
+   "opened": 21,
+   "proposed": 27,
+   "rejected": 7,
+   "strategy_edges": 4,
+   "strategy_expanded": 4,
+   "strategy_learned_uses": 0,
+   "strategy_named": 1,
+   "strategy_steps": 3,
+   "subtask": 20
+  },
+  "term": "count(i,integers(-25,40),i%7==3 and i>=-8)"
+ },
+ {
+  "id": 3,
+  "new": 1,
+  "paid": 2342,
+  "stats": {
+   "checked": 25,
+   "named": 2,
+   "opened": 27,
+   "proposed": 37,
+   "rejected": 12,
+   "strategy_edges": 5,
+   "strategy_expanded": 5,
+   "strategy_learned_uses": 0,
+   "strategy_named": 1,
+   "strategy_steps": 4,
+   "subtask": 26
+  },
+  "term": "exists(i,integers(-15,35),i%4==2 and i<19)"
+ }
+]
