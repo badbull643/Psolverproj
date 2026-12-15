@@ -1,0 +1,36 @@
+# V194 — native B restriction obligations (G1), 15 December 2026
+
+**Positive integration, not default promotion.** The solver generates an unknown necessary interval for each candidate restriction, proves that no satisfying values are removed, constructs an equivalent task and calls the same engine recursively. It has not discovered arbitrary mathematical primitives, a general witness-to-operation relation, or a new learning policy.
+
+Source freeze 5c3d0236b2bb716bc3ac4850f2229bd18a0eab18; input freeze a6780934f91f5c6a362873ba16de1966c090bf6f. All 33 uploaded freeze blobs independently compared to local Git object IDs before primary. Extracted V193 archive hash matched and all 135 inherited tests ran successfully. 142 combined tests passed before freeze. All source/harness/library/input SHA-256 checks passed after primary. Four isolated cold workers, same 300k (or inherited) caps, V191/V192/V193 frozen libraries, 6s internal, 10s external and 2 GiB limit. All **498** executions completed; 473 certified answers independently replayed and matched the reference or construction checker, no incorrect certified claims, replay errors, watchdog or exit failures. 25 unresolved records retained. Same-author targeted fresh cases, not independent/blind holdout.
+
+| Cohort | V193 learned | V194 guided | V194 unguided |
+|---|---:|---:|---:|
+| All previously exposed V193 224 jobs | 215/224 | 215/224 | not run (except exposed #15) |
+| V194 fresh 16 | 11/16 | 15/16 | 15/16 |
+| Matched 240 | 226/240 | 230/240 | — |
+
+Fresh cases 01,06,08,09 gained; fresh 12 (disjunctive guard) unresolved in all arms. Prior cohort gain V193 fresh 15; loss V188 breadth 16. Same count hides actual regression. 5 total paired gains and 1 loss. Guided solves 34 cases using its checked restriction chain, 74 chosen restrictions; all 34 child results use existing inherited capability, not a new independent solver. 23 on exposed and 11 on fresh. Fresh guided 192 explicit missing-premise requests, 169 discharged (including valid nonimproving intervals), 126 rejected restriction proposals; these counts are not unique theorems. Newly constructed intervals are specific conditional results with proof provenance, not persistent universal lemma schemes.
+
+| Cohort/metric | V193 | Guided | Unguided (fresh only) |
+|---|---:|---:|---:|
+| Prior aggregate paid | 7,431,989 | 7,096,272 | — |
+| Fresh aggregate paid | 2,450,336 | 680,979 | 675,641 |
+| Fresh CPU seconds | 8.3380 | 7.4040 | 7.2780 |
+| Fresh external replay paid | 414,177 | 125,923 | 125,923 |
+| Matched aggregate paid | 9,882,325 | 7,777,251 | — |
+| Matched CPU seconds | 104.9622 | 104.3884 | — |
+
+Fresh work -72.2%, CPU -11.2%; matched work -21.3%, CPU -0.5% (heterogeneous operation count and single-process measured timings, not complexity theorem). Guided does **not** beat unguided on fresh: same solved cases and same 11 refined paths, guided costs 5,338 extra units, 0.79%. Thus the new checked necessary-information capability is useful; the supplied failure-first scheduling policy is not demonstrated superior. The V193 strategy-disabled exposed arm solves #15 at 24,602, still using inherited solver. No new trainable catalogue. Exposed affine-restriction reconstruction test disables V193 strategy planning, constructs a checked interval and obtains the original answer; this recovers a narrow effect, not all affine strategies or original code.
+
+## Exposed V193 fresh 15
+At the identical 300,000 cap, V193 unresolved; V194 guided certifies 12 at 24,918 paid, fresh independent replay 6,779 paid. It discovers in order y in [-19,19], x in [-33,33], x in [-19,33] using the original equation and inequality as evidence, before calling inherited V191 lower -> fibre(slot=0). No ellipse constants inserted into engine. Historical V193 diagnostic at 600k certified the same answer at 440,000 work; the new comparison uses 300k for both. Pre-freeze first exposed development run (different evidence instrumentation) held separately; not primary.
+
+## Negative findings and post-primary diagnosis
+- V188 breadth 16 (circle with two modular constraints) was solved by unmodified V193 at 235,884, guided unresolved at 300,000. Two correct interval restrictions tighten each coordinate to [-200,200], but the new route costs 193,518 with no answer; subsequent original fallback only has ~97k. Diagnostic same frozen V193 on the narrowed term at 300k remains unresolved; V194 original at 450k also remains unresolved. Thus not merely allocation failure. Replaying the original known fibre instruction on original and narrowed terms independently returns 3725 with 102,803 vs 64,449 paid on slot 0. The narrowed task really admits a cheaper proof, but the inherited agenda did not realize it under the tested cap. Replayed known program is not a fresh solve. This is a search/admission/continuation bottleneck. The next engine should retain applicable original program offers and transfer their checked contracts to representations, share their frontier or compete in one paid agenda, rather than restart a cold child search. V190 and V132 already contain relevant machinery. Original primary records unchanged.
+- Fresh 12 is a disjunction, not a conjunctive support restriction. The solver cannot safely shrink to the intersection. Need general disjoint cover/union obligation and inclusion-exclusion transport, already in V193 and V191; do not hardcode this problem.
+- Fresh 02 mixed cross term: after ten valid but loose hull refinements, 208,717 work vs 221,053 baseline. Restricted interval arithmetic is weak for relational cancellations. Reuse V120/V123/V128 proof-capable comparisons, not a specialized ellipse theorem. Fresh 11 is solved by both but guided costs 6,920 vs 3,900.
+- Engine reifies observed rejected task, explicit open child premise, verified proof and scope; fixed operation contracts, grammar, greedy ratio and budgets remain supplied. The original rejection is an observation, not proof that a domain restriction is necessary. No complete V114 witness registry, V120 lemma synthesis or V130 general partial-plan integration native in B. No universal impossibility from budget exhaustion. Evidence export may exhaust residual cap and is not required for mathematical acceptance.
+
+## Reproduce
+Use the V194 complete archive (or split archive per index) in an empty directory; cd v194_development. Verify source_frozen.sha256, harness_frozen.sha256, library_frozen.sha256, inputs_frozen.sha256, results_frozen.sha256. Tests: PYTHONPATH=. python -m unittest discover -s tests. Exact source versions inherited from v193_complete.tar.xz; bootstrap after hydrating v193 if using Git deltas. For new prospective runs use a clean copy without results_v194 or cases/v194_references.json; run audit/run_v194.py, audit/reference_v194.py, audit/score_v194.py. Do not overwrite frozen primary. Raw subprocess outputs, process metrics, certificates, evidence DAGs, replay records retained in archive. See THEORY, PROTOCOL, HARDCODED, ARCHIVE_REINTEGRATION. User research direction: one general solver, archive-first, structural freedom. Assistant supplied restriction calculus, scope checks, evidence bridge, scheduling and new literal statements. Engine chose concrete interval bounds, proof chain, child solving strategy and checked answer. No G2 or broad mathematical novelty claim.
