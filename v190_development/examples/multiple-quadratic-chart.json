@@ -1,0 +1,634 @@
+{
+ "case_id": "v189_breadth/14",
+ "input": {
+  "kind": "evaluate",
+  "parameters": {},
+  "schema": "psolver-v185",
+  "term": [
+   "term",
+   "maximum",
+   [
+    [
+     "term",
+     "var",
+     [
+      [
+       "str",
+       "q"
+      ]
+     ]
+    ],
+    [
+     "term",
+     "dom_tuples",
+     [
+      [
+       "term",
+       "dom_reals",
+       [
+        [
+         "term",
+         "neg",
+         [
+          [
+           "term",
+           "const",
+           [
+            [
+             "int",
+             10
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "term",
+         "const",
+         [
+          [
+           "int",
+           10
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "term",
+       "dom_reals",
+       [
+        [
+         "term",
+         "neg",
+         [
+          [
+           "term",
+           "const",
+           [
+            [
+             "int",
+             10
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "term",
+         "const",
+         [
+          [
+           "int",
+           10
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "term",
+     "add",
+     [
+      [
+       "term",
+       "index",
+       [
+        [
+         "term",
+         "var",
+         [
+          [
+           "str",
+           "q"
+          ]
+         ]
+        ],
+        [
+         "term",
+         "const",
+         [
+          [
+           "int",
+           0
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "term",
+       "index",
+       [
+        [
+         "term",
+         "var",
+         [
+          [
+           "str",
+           "q"
+          ]
+         ]
+        ],
+        [
+         "term",
+         "const",
+         [
+          [
+           "int",
+           1
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "term",
+     "and",
+     [
+      [
+       "term",
+       "le",
+       [
+        [
+         "term",
+         "add",
+         [
+          [
+           "term",
+           "pow",
+           [
+            [
+             "term",
+             "index",
+             [
+              [
+               "term",
+               "var",
+               [
+                [
+                 "str",
+                 "q"
+                ]
+               ]
+              ],
+              [
+               "term",
+               "const",
+               [
+                [
+                 "int",
+                 0
+                ]
+               ]
+              ]
+             ]
+            ],
+            [
+             "term",
+             "const",
+             [
+              [
+               "int",
+               2
+              ]
+             ]
+            ]
+           ]
+          ],
+          [
+           "term",
+           "pow",
+           [
+            [
+             "term",
+             "index",
+             [
+              [
+               "term",
+               "var",
+               [
+                [
+                 "str",
+                 "q"
+                ]
+               ]
+              ],
+              [
+               "term",
+               "const",
+               [
+                [
+                 "int",
+                 1
+                ]
+               ]
+              ]
+             ]
+            ],
+            [
+             "term",
+             "const",
+             [
+              [
+               "int",
+               2
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "term",
+         "const",
+         [
+          [
+           "int",
+           25
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "term",
+       "le",
+       [
+        [
+         "term",
+         "add",
+         [
+          [
+           "term",
+           "pow",
+           [
+            [
+             "term",
+             "sub",
+             [
+              [
+               "term",
+               "index",
+               [
+                [
+                 "term",
+                 "var",
+                 [
+                  [
+                   "str",
+                   "q"
+                  ]
+                 ]
+                ],
+                [
+                 "term",
+                 "const",
+                 [
+                  [
+                   "int",
+                   0
+                  ]
+                 ]
+                ]
+               ]
+              ],
+              [
+               "term",
+               "const",
+               [
+                [
+                 "int",
+                 4
+                ]
+               ]
+              ]
+             ]
+            ],
+            [
+             "term",
+             "const",
+             [
+              [
+               "int",
+               2
+              ]
+             ]
+            ]
+           ]
+          ],
+          [
+           "term",
+           "pow",
+           [
+            [
+             "term",
+             "index",
+             [
+              [
+               "term",
+               "var",
+               [
+                [
+                 "str",
+                 "q"
+                ]
+               ]
+              ],
+              [
+               "term",
+               "const",
+               [
+                [
+                 "int",
+                 1
+                ]
+               ]
+              ]
+             ]
+            ],
+            [
+             "term",
+             "const",
+             [
+              [
+               "int",
+               2
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "term",
+         "const",
+         [
+          [
+           "int",
+           9
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ },
+ "result": {
+  "agenda": {
+   "counts": {
+    "affine_chart_matrix": 149,
+    "agenda_expand": 1,
+    "chart_candidate": 10,
+    "chart_identity": 2,
+    "chart_witness_guard": 25,
+    "multi_chart_candidate": 1,
+    "obligation_identity": 1,
+    "proof_instruction": 2,
+    "proof_memo": 1,
+    "quadratic_difference": 4,
+    "real_coefficient": 233,
+    "real_polynomial_node": 117,
+    "real_polynomial_power": 36,
+    "rule_instantiation": 2
+   },
+   "errors": {
+    "chart: no certified affine chart": 1
+   },
+   "quantum": 1024,
+   "reuse": true,
+   "rules": {
+    "completed:check": 1,
+    "completed:expand": 1,
+    "completed:multi_chart": 1,
+    "failed:chart": 1,
+    "proposed:chart": 1,
+    "proposed:check": 1,
+    "proposed:expand": 1,
+    "proposed:legacy": 1,
+    "proposed:multi_chart": 1
+   },
+   "stats": {
+    "accepted_program": 1,
+    "cancelled": 1,
+    "completed_candidate": 3,
+    "failed_candidate": 1,
+    "open_obligation": 1,
+    "proposed": 5,
+    "started": 4
+   },
+   "trace": [
+    {
+     "event": "open_obligation",
+     "kind": "closed",
+     "node": 0,
+     "paid": 0
+    },
+    {
+     "event": "proposed",
+     "job": 1,
+     "node": 0,
+     "paid": 0,
+     "rule": "expand"
+    },
+    {
+     "event": "proposed",
+     "job": 2,
+     "node": 0,
+     "paid": 0,
+     "rule": "legacy"
+    },
+    {
+     "event": "started",
+     "job": 1,
+     "node": 0,
+     "paid": 0,
+     "rule": "expand"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 1,
+     "node": 0,
+     "paid": 3,
+     "rule": "expand"
+    },
+    {
+     "event": "proposed",
+     "job": 3,
+     "node": 0,
+     "paid": 3,
+     "rule": "chart"
+    },
+    {
+     "event": "proposed",
+     "job": 4,
+     "node": 0,
+     "paid": 3,
+     "rule": "multi_chart"
+    },
+    {
+     "event": "started",
+     "job": 3,
+     "node": 0,
+     "paid": 3,
+     "rule": "chart"
+    },
+    {
+     "event": "failed_candidate",
+     "job": 3,
+     "node": 0,
+     "paid": 282,
+     "reason": "no certified affine chart",
+     "rule": "chart"
+    },
+    {
+     "event": "started",
+     "job": 4,
+     "node": 0,
+     "paid": 282,
+     "rule": "multi_chart"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 4,
+     "node": 0,
+     "paid": 475,
+     "rule": "multi_chart"
+    },
+    {
+     "event": "proposed",
+     "job": 5,
+     "node": 0,
+     "paid": 475,
+     "rule": "check"
+    },
+    {
+     "event": "started",
+     "job": 5,
+     "node": 0,
+     "paid": 475,
+     "rule": "check"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 5,
+     "node": 0,
+     "paid": 584,
+     "rule": "check"
+    },
+    {
+     "event": "accepted_program",
+     "job": 5,
+     "node": 0,
+     "paid": 584,
+     "rule": "check"
+    },
+    {
+     "event": "cancelled",
+     "job": 2,
+     "node": 0,
+     "paid": 584,
+     "rule": "legacy"
+    }
+   ]
+  },
+  "answer": 7,
+  "certificate": {
+   "kind": "v190_agenda",
+   "program": {
+    "op": "multi_chart",
+    "proof": {
+     "base": 4,
+     "chart": {
+      "center": [
+       "4",
+       "0"
+      ],
+      "direction": [
+       "0",
+       "1"
+      ],
+      "linear": [
+       6
+      ],
+      "quadratic": 4,
+      "radicand": "9"
+     },
+     "others": [
+      5
+     ]
+    }
+   },
+   "task_digest": "9c2578c91c25f25f64080babcf20bc2b42427654b0b88e5ab9194a47e0d70bd8",
+   "value": [
+    "int",
+    7
+   ]
+  },
+  "chosen": "agenda",
+  "elapsed": 1.4447709609999038,
+  "replay_memo_hits": 0,
+  "replay_paid": 109,
+  "status": "certified_exact",
+  "structure": {
+   "depth": 1,
+   "operations": {
+    "multi_chart": 1
+   }
+  },
+  "task_digest": "9c2578c91c25f25f64080babcf20bc2b42427654b0b88e5ab9194a47e0d70bd8",
+  "total_paid": 584,
+  "verified": true
+ },
+ "score": {
+  "agenda_proposed": 5,
+  "agenda_started": 4,
+  "answer": 7,
+  "checked": true,
+  "chosen": "agenda",
+  "cohort": "v189_breadth",
+  "correct": true,
+  "cpu": 2.395394,
+  "depth": 1,
+  "exit": 0,
+  "failure": null,
+  "holes": 0,
+  "id": "14",
+  "memo_hits": 0,
+  "merged": null,
+  "mode": "agenda",
+  "operations": {
+   "multi_chart": 1
+  },
+  "paid": 584,
+  "proposal_failure": null,
+  "proposal_paid": 0,
+  "reference": 7,
+  "replay_error": null,
+  "resumptions": 0,
+  "search_reuse": 0,
+  "shared_open": 0,
+  "solved_obligations": 0,
+  "stage": null,
+  "states": null,
+  "status": "certified_exact",
+  "suspensions": 0,
+  "template_calls": 0,
+  "training_overlap": false,
+  "transformation": null,
+  "verified": true,
+  "wall": 2.405886881000015,
+  "watchdog": false
+ },
+ "statement": "Maximise x+y in [-10,10]^2 subject to x^2+y^2<=25 and (x-4)^2+y^2<=9.",
+ "work_cap": 300000
+}
