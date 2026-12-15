@@ -33,6 +33,7 @@ def run_one(job,mode,prior,root,cap=CAP):
                     pid,stat,usage=os.wait4(p.pid,0)
                     break
                 time.sleep(.015)
+                pid,stat,usage=os.wait4(p.pid,os.WNOHANG)
             p.returncode=os.waitstatus_to_exitcode(stat)
         proc=dict(case=case,mode=mode,elapsed_seconds=time.monotonic()-start,cpu_user=usage.ru_utime,cpu_system=usage.ru_stime,max_rss_kib=usage.ru_maxrss,exit_code=p.returncode,watchdog=watchdog,command=cmd)
         (out/'process.json').write_text(json.dumps(proc,indent=1))
@@ -41,7 +42,7 @@ def run_one(job,mode,prior,root,cap=CAP):
                 shutil.copy2(td/f,out/f)
         # A failed child is retained; the next case receives the last
         # checked catalogue, never a partial unauthorized promotion.
-        if p.returncode==0 and (td/'answer.json').exists():
+        if not watchdog and p.returncode==0 and (td/'answer.json').exists():
             prior=json.loads((td/'catalogue.json').read_text())
             G.validate_catalogue(prior)
         (out/'after.json').write_text(json.dumps(prior,indent=1,sort_keys=True))

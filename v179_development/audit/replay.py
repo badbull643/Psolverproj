@@ -52,7 +52,7 @@ def one(job,mode,path,prior,reference=None):
     proc=read(path/'process.json')
     active=mode not in ('v179-fixed','v179-name')
     expected=copy.deepcopy(before)
-    if proc['exit_code']!=0 or not (path/'answer.json').exists():
+    if proc['exit_code']!=0 or proc['watchdog'] or not (path/'answer.json').exists():
         assert after==prior
         return after,dict(id=job['id'],mode=mode,kind=task['kind'],phase=job.get('phase'),status='process_failure',cpu=proc['cpu_user']+proc['cpu_system'],wall=proc['elapsed_seconds'])
     r=read(path/'answer.json')
