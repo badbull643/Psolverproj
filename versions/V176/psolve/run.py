@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 20117)
-Total output lines: 1157
-
 import sys
 """Solve one encoded problem: python -m psolve.run ENCODING.py [--budget 600] [--library lib.json] [--out result.json]
 
@@ -588,7 +585,14 @@ def _legacy_solve(path, budget=600.0, library_path=None, seed=0):
             nps = spec.numeric_params()
             for p_ in nps:
                 for mode in ('others_actual', 'others_small'):
-                …117 tokens truncated…symmetries
+                    if mode == 'others_small' and len(nps) == 1: continue
+                    tasks.append(SmallT(p_, mode))
+        try: Sx = spec.space(P)
+        except Exception: Sx = None
+        if spec.kind in ('min', 'max') and isinstance(Sx, (Subsets, SP.Functions)):
+            tasks.append(WitnessT())
+            try:                                            # the symmetry detector emits a witness; the obligation acts on it
+                from .symmetry import find_symmetries
                 Pd, Sd = P, Sx
                 gsize = len(Sx.ground) if isinstance(Sx, Subsets) else len(Sx.domain)
                 if gsize > 400 and spec.numeric_params():   # a large instance: detect on a small one of the same family
