@@ -1,0 +1,227 @@
+{
+ "answer": 479306,
+ "certificate": {
+  "kind": "v188_checked_transform",
+  "proof": {
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "task_digest": "a9f45a3d8cdff729895ab3f11cf0be6fbe0027cfe75a7c483936a80b12527e49",
+  "transformation": "residual_statistic",
+  "value": [
+   "int",
+   479306
+  ]
+ },
+ "input": {
+  "kind": "evaluate",
+  "parameters": {},
+  "schema": "psolver-v185",
+  "term": [
+   "term",
+   "count",
+   [
+    [
+     "term",
+     "var",
+     [
+      [
+       "str",
+       "q"
+      ]
+     ]
+    ],
+    [
+     "term",
+     "dom_permutations",
+     [
+      [
+       "term",
+       "dom_integers",
+       [
+        [
+         "term",
+         "const",
+         [
+          [
+           "int",
+           0
+          ]
+         ]
+        ],
+        [
+         "term",
+         "const",
+         [
+          [
+           "int",
+           9
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "term",
+     "forall",
+     [
+      [
+       "term",
+       "var",
+       [
+        [
+         "str",
+         "i"
+        ]
+       ]
+      ],
+      [
+       "term",
+       "dom_integers",
+       [
+        [
+         "term",
+         "const",
+         [
+          [
+           "int",
+           0
+          ]
+         ]
+        ],
+        [
+         "term",
+         "const",
+         [
+          [
+           "int",
+           8
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "term",
+       "le",
+       [
+        [
+         "term",
+         "const",
+         [
+          [
+           "int",
+           2
+          ]
+         ]
+        ],
+        [
+         "term",
+         "abs",
+         [
+          [
+           "term",
+           "sub",
+           [
+            [
+             "term",
+             "index",
+             [
+              [
+               "term",
+               "var",
+               [
+                [
+                 "str",
+                 "q"
+                ]
+               ]
+              ],
+              [
+               "term",
+               "var",
+               [
+                [
+                 "str",
+                 "i"
+                ]
+               ]
+              ]
+             ]
+            ],
+            [
+             "term",
+             "index",
+             [
+              [
+               "term",
+               "var",
+               [
+                [
+                 "str",
+                 "q"
+                ]
+               ]
+              ],
+              [
+               "term",
+               "add",
+               [
+                [
+                 "term",
+                 "var",
+                 [
+                  [
+                   "str",
+                   "i"
+                  ]
+                 ]
+                ],
+                [
+                 "term",
+                 "const",
+                 [
+                  [
+                   "int",
+                   1
+                  ]
+                 ]
+                ]
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ },
+ "paid": 161579,
+ "reference": 479306,
+ "stats": {
+  "counters": 0,
+  "merged": 10200,
+  "relations": 45,
+  "requests": 13979,
+  "states": 3769,
+  "variables": 10
+ }
+}
