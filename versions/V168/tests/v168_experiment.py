@@ -45,12 +45,12 @@ def budget(cap):
     return D.Budget(search_nodes=cap//64,local_limit=PROTOCOL['local_limit'],candidate_cap=PROTOCOL['candidate_cap'],quantum=PROTOCOL['quantum'])
 
 class Measure(O.InterventionController):
-    def band(self):
+    def sampling_band(self):
         return min(3,(4*(self.cost.work_cap-self.remaining()))//self.cost.work_cap)
     def frame(self,rows,context):
         z=super().frame(rows,context);z['remaining']=self.remaining()
         z['state']=list(A.state(rows,context,self.paid(),self.remaining(),self.cost.work_cap))
-        z['band']=self.band()
+        z['band']=self.sampling_band()
         return z
     def decide(self,rows,context):
         if self.intervention is not None:
@@ -60,7 +60,7 @@ class Measure(O.InterventionController):
             return i
         rows=L.validated_rows(rows,4,(2,))
         take=(context.get('kind')=='joint_evidence' and len(rows)>1 and len(self.checkpoints)<self.capture
-              and self.band() not in {f['band'] for f in self.checkpoints})
+              and self.sampling_band() not in {f['band'] for f in self.checkpoints})
         f=self.frame(rows,context) if take else None
         i=L.Controller.decide(self,rows,context)
         if f is not None:self.checkpoints.append(dict(f,chosen=i))
