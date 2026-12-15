@@ -1,0 +1,122 @@
+[
+ {
+  "id": "01",
+  "description": "Construct lower of two values",
+  "phase": "acquisition",
+  "input": "cases/01.json"
+ },
+ {
+  "id": "02",
+  "description": "Construct upper of two values",
+  "phase": "acquisition",
+  "input": "cases/02.json"
+ },
+ {
+  "id": "03",
+  "description": "Nonnegative absolute displacement",
+  "phase": "acquisition",
+  "input": "cases/03.json"
+ },
+ {
+  "id": "04",
+  "description": "Construct a cut eliminating the third argument",
+  "phase": "cut",
+  "input": "cases/04.json"
+ },
+ {
+  "id": "05",
+  "description": "Find lower of three independently varying values",
+  "phase": "transfer",
+  "input": "cases/05.json"
+ },
+ {
+  "id": "06",
+  "description": "Find upper of three independently varying values",
+  "phase": "transfer",
+  "input": "cases/06.json"
+ },
+ {
+  "id": "07",
+  "description": "Decide whether combined signed quantity is positive",
+  "phase": "transfer",
+  "input": "cases/07.json"
+ },
+ {
+  "id": "08",
+  "description": "Largest magnitude among two signed values",
+  "phase": "transfer",
+  "input": "cases/08.json"
+ },
+ {
+  "id": "09",
+  "description": "Lower component of a pair",
+  "phase": "transfer",
+  "input": "cases/09.json"
+ },
+ {
+  "id": "10",
+  "description": "Design an ordering algorithm on a two-element finite input",
+  "phase": "transfer",
+  "input": "cases/10.json"
+ },
+ {
+  "id": "11",
+  "description": "Bound a quantity between two independently varying endpoints",
+  "phase": "transfer",
+  "input": "cases/11.json"
+ },
+ {
+  "id": "12",
+  "description": "An independent easily expressible construction",
+  "phase": "control",
+  "input": "cases/12.json"
+ },
+ {
+  "id": "13",
+  "description": "Extract a symbolic fact from a named conjunction",
+  "phase": "acquisition",
+  "input": "cases/13.json"
+ },
+ {
+  "id": "14",
+  "description": "Derive equality across two nested named conjunctions",
+  "phase": "transfer",
+  "input": "cases/14.json"
+ },
+ {
+  "id": "15",
+  "description": "Derive set membership across three nested named conjunctions",
+  "phase": "transfer",
+  "input": "cases/15.json"
+ },
+ {
+  "id": "16",
+  "description": "Derive an unbounded universal statement across four nesting levels",
+  "phase": "transfer",
+  "input": "cases/16.json"
+ },
+ {
+  "id": "17",
+  "description": "Reject a proof of unrelated symbolic claim",
+  "phase": "negative",
+  "input": "cases/17.json"
+ },
+ {
+  "id": "18",
+  "description": "Cut with no sound intermediate because the alternative violates the conclusion",
+  "phase": "negative",
+  "input": "cases/18.json"
+ },
+ {
+  "id": "19",
+  "description": "Impossible construction: value strictly above and below same input",
+  "phase": "negative",
+  "input": "cases/19.json"
+ },
+ {
+  "id": "20",
+  "description": "Design comparison of pair endpoints against independent threshold",
+  "phase": "transfer",
+  "input": "cases/20.json"
+ }
+]

@@ -1,0 +1,45 @@
+{
+ "archive": "v178_complete.tar.xz",
+ "sha256": "8baee3297efa5f121a80ce1011b897d457747a81dba08675cfb59b372b4fcf40",
+ "bytes": 517964,
+ "parts": [
+  {
+   "path": "raw_archive/part-000",
+   "bytes": 80000,
+   "sha256": "9a7bed927670ea591abb58fec376d36d8485d4598491d4f2eda117c2a65051ad"
+  },
+  {
+   "path": "raw_archive/part-001",
+   "bytes": 80000,
+   "sha256": "05b8fe835aa1788ab83ad15ed5330998c34cb6d81b7cc861c26cd9a63d7f8104"
+  },
+  {
+   "path": "raw_archive/part-002",
+   "bytes": 80000,
+   "sha256": "073102394bfb2bf68868cd757c3f2befecf7acdc996b0e2b8234ea0f7d1edc11"
+  },
+  {
+   "path": "raw_archive/part-003",
+   "bytes": 80000,
+   "sha256": "f5dd95d3e86464c6d59fce5c249518f849e461577575bf76eeb2c025f0c1e900"
+  },
+  {
+   "path": "raw_archive/part-004",
+   "bytes": 80000,
+   "sha256": "3d0347ee2cfabbcfa3b0739da03d758c55a9e71e4c7c98ec4adcece6759693fd"
+  },
+  {
+   "path": "raw_archive/part-005",
+   "bytes": 80000,
+   "sha256": "a4ee2b37a4107bd8230d12f92f588c8ead9942cad2bc9917ab9b8765b511b89b"
+  },
+  {
+   "path": "raw_archive/part-006",
+   "bytes": 37964,
+   "sha256": "8b010f3598d2723ef4dbb529a325da5d1256e0db511b5b21b33a1cba4d76314e"
+  }
+ ],
+ "restore": "Concatenate parts in filename order; verify archive SHA256; tar -xJf; cd v178; sha256sum -c MANIFEST.sha256",
+ "manifest_entries": 1491,
+ "verified_local": true
+}

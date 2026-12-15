@@ -1,0 +1,1980 @@
+{
+ "aggregates": {
+  "fixed": {
+   "total": 20,
+   "certified": 8,
+   "calls_on_success": 0,
+   "catalogue_size": 0,
+   "expressions": 0,
+   "procedures": 0,
+   "trials_total": 267450,
+   "total_wall": 9.720705574998647,
+   "total_cpu": 9.46177,
+   "independent_reference_rows": 230,
+   "extended_rows": 595,
+   "extended_failures": 9
+  },
+  "name": {
+   "total": 20,
+   "certified": 8,
+   "calls_on_success": 0,
+   "catalogue_size": 8,
+   "expressions": 7,
+   "procedures": 1,
+   "trials_total": 267450,
+   "total_wall": 12.231950266999775,
+   "total_cpu": 12.020111,
+   "independent_reference_rows": 230,
+   "extended_rows": 595,
+   "extended_failures": 9
+  },
+  "grow": {
+   "total": 20,
+   "certified": 14,
+   "calls_on_success": 9,
+   "catalogue_size": 13,
+   "expressions": 9,
+   "procedures": 4,
+   "trials_total": 135212,
+   "total_wall": 10.211765456000194,
+   "total_cpu": 9.994444,
+   "independent_reference_rows": 375,
+   "extended_rows": 1050,
+   "extended_failures": 0
+  },
+  "cut": {
+   "total": 20,
+   "certified": 15,
+   "calls_on_success": 11,
+   "catalogue_size": 14,
+   "expressions": 10,
+   "procedures": 4,
+   "trials_total": 160903,
+   "total_wall": 12.458007441999598,
+   "total_cpu": 12.25715,
+   "independent_reference_rows": 500,
+   "extended_rows": 1393,
+   "extended_failures": 0
+  }
+ },
+ "rows": [
+  {
+   "id": "01",
+   "mode": "fixed",
+   "phase": "acquisition",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.4463802689997465,
+   "cpu": 0.425905,
+   "engine_time": 0.031797857000128715,
+   "trials": 1695,
+   "proof_states": null,
+   "grammar_steps": 2,
+   "primitive_steps": 2,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 0,
+   "independent_rows": 25,
+   "extended_grid": {
+    "rows": 49,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "02",
+   "mode": "fixed",
+   "phase": "acquisition",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.3235426659998666,
+   "cpu": 0.310988,
+   "engine_time": 0.012922081000397156,
+   "trials": 1699,
+   "proof_states": null,
+   "grammar_steps": 2,
+   "primitive_steps": 2,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 0,
+   "independent_rows": 25,
+   "extended_grid": {
+    "rows": 49,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "03",
+   "mode": "fixed",
+   "phase": "acquisition",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.343549167999754,
+   "cpu": 0.334507,
+   "engine_time": 0.011169737000273017,
+   "trials": 2029,
+   "proof_states": null,
+   "grammar_steps": 3,
+   "primitive_steps": 3,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 0,
+   "independent_rows": 5,
+   "extended_grid": {
+    "rows": 7,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "04",
+   "mode": "fixed",
+   "phase": "cut",
+   "kind": "cut",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.3505593520003458,
+   "cpu": 0.348139,
+   "engine_time": 0.013664721000168356,
+   "trials": 688,
+   "proof_states": null,
+   "grammar_steps": 2,
+   "primitive_steps": 2,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 0,
+   "independent_rows": 125,
+   "extended_grid": {
+    "rows": 343,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "05",
+   "mode": "fixed",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "unresolved",
+   "reason": "candidate cap",
+   "wall": 0.8926857019996532,
+   "cpu": 0.875956,
+   "engine_time": 0.6216367450001599,
+   "trials": 30000,
+   "proof_states": null,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 0,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "06",
+   "mode": "fixed",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "unresolved",
+   "reason": "candidate cap",
+   "wall": 0.847153721000268,
+   "cpu": 0.8244549999999999,
+   "engine_time": 0.5680123949996414,
+   "trials": 30000,
+   "proof_states": null,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 0,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "07",
+   "mode": "fixed",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.2732685429996309,
+   "cpu": 0.258501,
+   "engine_time": 0.006606007000300451,
+   "trials": 688,
+   "proof_states": null,
+   "grammar_steps": 2,
+   "primitive_steps": 2,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 0,
+   "independent_rows": 20,
+   "extended_grid": {
+    "rows": 49,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "08",
+   "mode": "fixed",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "unresolved",
+   "reason": "candidate cap",
+   "wall": 0.49230539099971793,
+   "cpu": 0.483699,
+   "engine_time": 0.22158710299981976,
+   "trials": 30000,
+   "proof_states": null,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 0,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "09",
+   "mode": "fixed",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.5346996260000196,
+   "cpu": 0.521493,
+   "engine_time": 0.16646173099979933,
+   "trials": 20642,
+   "proof_states": null,
+   "grammar_steps": 5,
+   "primitive_steps": 5,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 0,
+   "independent_rows": 5,
+   "extended_grid": {
+    "rows": 49,
+    "failed": 9,
+    "examples": [
+     [
+      [
+       -19,
+       -7
+      ]
+     ],
+     [
+      [
+       -19,
+       -2
+      ]
+     ],
+     [
+      [
+       -19,
+       0
+      ]
+     ],
+     [
+      [
+       -7,
+       -2
+      ]
+     ],
+     [
+      [
+       -7,
+       0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "mode": "fixed",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "unresolved",
+   "reason": "candidate cap",
+   "wall": 0.5941486510000686,
+   "cpu": 0.588602,
+   "engine_time": 0.2295634990000508,
+   "trials": 30000,
+   "proof_states": null,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 0,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "11",
+   "mode": "fixed",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "unresolved",
+   "reason": "candidate cap",
+   "wall": 0.6228250509998361,
+   "cpu": 0.607733,
+   "engine_time": 0.3083075069998813,
+   "trials": 30000,
+   "proof_states": null,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 0,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "12",
+   "mode": "fixed",
+   "phase": "control",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.26030201099956685,
+   "cpu": 0.25651399999999996,
+   "engine_time": 0.0013878929999009415,
+   "trials": 9,
+   "proof_states": null,
+   "grammar_steps": 1,
+   "primitive_steps": 1,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 0,
+   "independent_rows": 25,
+   "extended_grid": {
+    "rows": 49,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "13",
+   "mode": "fixed",
+   "phase": "acquisition",
+   "kind": "proof",
+   "status": "certified",
+   "reason": "proved_fact",
+   "wall": 0.296185954000066,
+   "cpu": 0.285595,
+   "engine_time": 0.004669066000133171,
+   "trials": null,
+   "proof_states": 3,
+   "grammar_steps": 2,
+   "primitive_steps": 2,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 0,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "14",
+   "mode": "fixed",
+   "phase": "transfer",
+   "kind": "proof",
+   "status": "unresolved",
+   "reason": "no_program_within_depth",
+   "wall": 0.4412343650001276,
+   "cpu": 0.423813,
+   "engine_time": 0.005042419999881531,
+   "trials": null,
+   "proof_states": 4,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 0,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "15",
+   "mode": "fixed",
+   "phase": "transfer",
+   "kind": "proof",
+   "status": "unresolved",
+   "reason": "no_program_within_depth",
+   "wall": 0.39339633700001286,
+   "cpu": 0.37867999999999996,
+   "engine_time": 0.003760946999591397,
+   "trials": null,
+   "proof_states": 4,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 0,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "16",
+   "mode": "fixed",
+   "phase": "transfer",
+   "kind": "proof",
+   "status": "unresolved",
+   "reason": "no_program_within_depth",
+   "wall": 0.33779010399985054,
+   "cpu": 0.329185,
+   "engine_time": 0.004454048999832594,
+   "trials": null,
+   "proof_states": 4,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 0,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "17",
+   "mode": "fixed",
+   "phase": "negative",
+   "kind": "proof",
+   "status": "unresolved",
+   "reason": "no_program_within_depth",
+   "wall": 0.33285246900004495,
+   "cpu": 0.30987899999999996,
+   "engine_time": 0.005440391000320233,
+   "trials": null,
+   "proof_states": 2,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 0,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "18",
+   "mode": "fixed",
+   "phase": "negative",
+   "kind": "cut",
+   "status": "unresolved",
+   "reason": "candidate cap",
+   "wall": 0.6808501159998741,
+   "cpu": 0.665587,
+   "engine_time": 0.3498769960001482,
+   "trials": 30000,
+   "proof_states": null,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 0,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "19",
+   "mode": "fixed",
+   "phase": "negative",
+   "kind": "design",
+   "status": "unresolved",
+   "reason": "candidate cap",
+   "wall": 0.5930495370002973,
+   "cpu": 0.583784,
+   "engine_time": 0.22331403299995145,
+   "trials": 30000,
+   "proof_states": null,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 0,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "20",
+   "mode": "fixed",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "unresolved",
+   "reason": "candidate cap",
+   "wall": 0.6639265419998992,
+   "cpu": 0.648755,
+   "engine_time": 0.30402304300014293,
+   "trials": 30000,
+   "proof_states": null,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 0,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "01",
+   "mode": "name",
+   "phase": "acquisition",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.38368892800008325,
+   "cpu": 0.37299,
+   "engine_time": 0.018874799000059284,
+   "trials": 1695,
+   "proof_states": null,
+   "grammar_steps": 2,
+   "primitive_steps": 2,
+   "used_names": [],
+   "new_names": [
+    "object_643aa3acf7ec8c48d2fed955"
+   ],
+   "catalogue_size": 1,
+   "independent_rows": 25,
+   "extended_grid": {
+    "rows": 49,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "02",
+   "mode": "name",
+   "phase": "acquisition",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.393742962000033,
+   "cpu": 0.388632,
+   "engine_time": 0.033094030000029306,
+   "trials": 1699,
+   "proof_states": null,
+   "grammar_steps": 2,
+   "primitive_steps": 2,
+   "used_names": [],
+   "new_names": [
+    "object_282721a47c76b5d57a9d6f2d"
+   ],
+   "catalogue_size": 2,
+   "independent_rows": 25,
+   "extended_grid": {
+    "rows": 49,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "03",
+   "mode": "name",
+   "phase": "acquisition",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.5013731469998675,
+   "cpu": 0.49211099999999997,
+   "engine_time": 0.025343579000036698,
+   "trials": 2029,
+   "proof_states": null,
+   "grammar_steps": 3,
+   "primitive_steps": 3,
+   "used_names": [],
+   "new_names": [
+    "object_e96ccedaf682bbcdb11fabfc",
+    "object_093f3520175c129a9e4f21a3"
+   ],
+   "catalogue_size": 4,
+   "independent_rows": 5,
+   "extended_grid": {
+    "rows": 7,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "04",
+   "mode": "name",
+   "phase": "cut",
+   "kind": "cut",
+   "status": "certified",
+   "reason": "found",
+   "wall": 1.2752828220000083,
+   "cpu": 1.257117,
+   "engine_time": 0.01452584000026036,
+   "trials": 688,
+   "proof_states": null,
+   "grammar_steps": 2,
+   "primitive_steps": 2,
+   "used_names": [],
+   "new_names": [
+    "object_de4beb9a62e9656cd6a7f887"
+   ],
+   "catalogue_size": 5,
+   "independent_rows": 125,
+   "extended_grid": {
+    "rows": 343,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "05",
+   "mode": "name",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "unresolved",
+   "reason": "candidate cap",
+   "wall": 1.1370619539998188,
+   "cpu": 1.123732,
+   "engine_time": 0.7719619389999934,
+   "trials": 30000,
+   "proof_states": null,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 5,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "06",
+   "mode": "name",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "unresolved",
+   "reason": "candidate cap",
+   "wall": 1.4009173340000416,
+   "cpu": 1.3908,
+   "engine_time": 1.0053577109997605,
+   "trials": 30000,
+   "proof_states": null,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 5,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "07",
+   "mode": "name",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.35286163599994325,
+   "cpu": 0.34204899999999994,
+   "engine_time": 0.013685106000139058,
+   "trials": 688,
+   "proof_states": null,
+   "grammar_steps": 2,
+   "primitive_steps": 2,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 5,
+   "independent_rows": 20,
+   "extended_grid": {
+    "rows": 49,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "08",
+   "mode": "name",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "unresolved",
+   "reason": "candidate cap",
+   "wall": 0.5407949499999631,
+   "cpu": 0.539816,
+   "engine_time": 0.25594890499996836,
+   "trials": 30000,
+   "proof_states": null,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 5,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "09",
+   "mode": "name",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.46534573799999635,
+   "cpu": 0.456474,
+   "engine_time": 0.13089601799993034,
+   "trials": 20642,
+   "proof_states": null,
+   "grammar_steps": 5,
+   "primitive_steps": 5,
+   "used_names": [],
+   "new_names": [
+    "object_5521ecd37557d7660d9a7b56",
+    "object_35c3434aab9bcffca2a3ee83"
+   ],
+   "catalogue_size": 7,
+   "independent_rows": 5,
+   "extended_grid": {
+    "rows": 49,
+    "failed": 9,
+    "examples": [
+     [
+      [
+       -19,
+       -7
+      ]
+     ],
+     [
+      [
+       -19,
+       -2
+      ]
+     ],
+     [
+      [
+       -19,
+       0
+      ]
+     ],
+     [
+      [
+       -7,
+       -2
+      ]
+     ],
+     [
+      [
+       -7,
+       0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "mode": "name",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "unresolved",
+   "reason": "candidate cap",
+   "wall": 0.47785244299984697,
+   "cpu": 0.46801,
+   "engine_time": 0.20756049100009477,
+   "trials": 30000,
+   "proof_states": null,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 7,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "11",
+   "mode": "name",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "unresolved",
+   "reason": "candidate cap",
+   "wall": 0.75423410600024,
+   "cpu": 0.7432589999999999,
+   "engine_time": 0.3845291309999084,
+   "trials": 30000,
+   "proof_states": null,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 7,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "12",
+   "mode": "name",
+   "phase": "control",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.3063636840001891,
+   "cpu": 0.298744,
+   "engine_time": 0.002819822999754251,
+   "trials": 9,
+   "proof_states": null,
+   "grammar_steps": 1,
+   "primitive_steps": 1,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 7,
+   "independent_rows": 25,
+   "extended_grid": {
+    "rows": 49,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "13",
+   "mode": "name",
+   "phase": "acquisition",
+   "kind": "proof",
+   "status": "certified",
+   "reason": "proved_fact",
+   "wall": 0.4501322890000665,
+   "cpu": 0.435909,
+   "engine_time": 0.011608925000018644,
+   "trials": null,
+   "proof_states": 3,
+   "grammar_steps": 2,
+   "primitive_steps": 2,
+   "used_names": [],
+   "new_names": [
+    "procedure_de2036991c0777f7e0a2"
+   ],
+   "catalogue_size": 8,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "14",
+   "mode": "name",
+   "phase": "transfer",
+   "kind": "proof",
+   "status": "unresolved",
+   "reason": "no_program_within_depth",
+   "wall": 0.35519300299984025,
+   "cpu": 0.340488,
+   "engine_time": 0.005461835999994946,
+   "trials": null,
+   "proof_states": 4,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 8,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "15",
+   "mode": "name",
+   "phase": "transfer",
+   "kind": "proof",
+   "status": "unresolved",
+   "reason": "no_program_within_depth",
+   "wall": 0.31115054799965947,
+   "cpu": 0.295327,
+   "engine_time": 0.0038896369997019065,
+   "trials": null,
+   "proof_states": 4,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 8,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "16",
+   "mode": "name",
+   "phase": "transfer",
+   "kind": "proof",
+   "status": "unresolved",
+   "reason": "no_program_within_depth",
+   "wall": 0.39145540900017295,
+   "cpu": 0.385148,
+   "engine_time": 0.005293153999900824,
+   "trials": null,
+   "proof_states": 4,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 8,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "17",
+   "mode": "name",
+   "phase": "negative",
+   "kind": "proof",
+   "status": "unresolved",
+   "reason": "no_program_within_depth",
+   "wall": 0.3261171869999089,
+   "cpu": 0.31210499999999997,
+   "engine_time": 0.0054156090000105905,
+   "trials": null,
+   "proof_states": 2,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 8,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "18",
+   "mode": "name",
+   "phase": "negative",
+   "kind": "cut",
+   "status": "unresolved",
+   "reason": "candidate cap",
+   "wall": 0.8660221679997449,
+   "cpu": 0.853477,
+   "engine_time": 0.3400885619998917,
+   "trials": 30000,
+   "proof_states": null,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 8,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "19",
+   "mode": "name",
+   "phase": "negative",
+   "kind": "design",
+   "status": "unresolved",
+   "reason": "candidate cap",
+   "wall": 0.7808428470002582,
+   "cpu": 0.7682769999999999,
+   "engine_time": 0.2610468159996344,
+   "trials": 30000,
+   "proof_states": null,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 8,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "20",
+   "mode": "name",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "unresolved",
+   "reason": "candidate cap",
+   "wall": 0.7615171120000923,
+   "cpu": 0.7556459999999999,
+   "engine_time": 0.3556598440000016,
+   "trials": 30000,
+   "proof_states": null,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 8,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "01",
+   "mode": "grow",
+   "phase": "acquisition",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.3685106369998721,
+   "cpu": 0.355221,
+   "engine_time": 0.017128532999777235,
+   "trials": 1695,
+   "proof_states": null,
+   "grammar_steps": 2,
+   "primitive_steps": 2,
+   "used_names": [],
+   "new_names": [
+    "object_643aa3acf7ec8c48d2fed955"
+   ],
+   "catalogue_size": 1,
+   "independent_rows": 25,
+   "extended_grid": {
+    "rows": 49,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "02",
+   "mode": "grow",
+   "phase": "acquisition",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.44447169600016423,
+   "cpu": 0.440357,
+   "engine_time": 0.06088804799992431,
+   "trials": 2456,
+   "proof_states": null,
+   "grammar_steps": 2,
+   "primitive_steps": 2,
+   "used_names": [],
+   "new_names": [
+    "object_282721a47c76b5d57a9d6f2d"
+   ],
+   "catalogue_size": 2,
+   "independent_rows": 25,
+   "extended_grid": {
+    "rows": 49,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "03",
+   "mode": "grow",
+   "phase": "acquisition",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.43000914100002774,
+   "cpu": 0.41794099999999995,
+   "engine_time": 0.012120517999846925,
+   "trials": 319,
+   "proof_states": null,
+   "grammar_steps": 2,
+   "primitive_steps": 4,
+   "used_names": [
+    "object_282721a47c76b5d57a9d6f2d"
+   ],
+   "new_names": [
+    "object_c62de2730c6db76758017dce"
+   ],
+   "catalogue_size": 3,
+   "independent_rows": 5,
+   "extended_grid": {
+    "rows": 7,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "04",
+   "mode": "grow",
+   "phase": "cut",
+   "kind": "cut",
+   "status": "unresolved",
+   "reason": "cut constructor withheld by experimental configuration",
+   "wall": 0.34285068500003035,
+   "cpu": 0.32422399999999996,
+   "engine_time": 0.0027140560000589176,
+   "trials": null,
+   "proof_states": null,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 3,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "05",
+   "mode": "grow",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.27451666099977956,
+   "cpu": 0.27000199999999996,
+   "engine_time": 0.011661997999908635,
+   "trials": 396,
+   "proof_states": null,
+   "grammar_steps": 2,
+   "primitive_steps": 6,
+   "used_names": [
+    "object_643aa3acf7ec8c48d2fed955"
+   ],
+   "new_names": [
+    "object_e6c1cb423b6215c86a583a7f"
+   ],
+   "catalogue_size": 4,
+   "independent_rows": 100,
+   "extended_grid": {
+    "rows": 343,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "06",
+   "mode": "grow",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.2972003759996369,
+   "cpu": 0.283665,
+   "engine_time": 0.04192422500000248,
+   "trials": 1488,
+   "proof_states": null,
+   "grammar_steps": 2,
+   "primitive_steps": 6,
+   "used_names": [
+    "object_282721a47c76b5d57a9d6f2d"
+   ],
+   "new_names": [
+    "object_8825865f5efd3aad4732fc2c"
+   ],
+   "catalogue_size": 5,
+   "independent_rows": 100,
+   "extended_grid": {
+    "rows": 343,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "07",
+   "mode": "grow",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.5320479370002431,
+   "cpu": 0.519733,
+   "engine_time": 0.18446457400023064,
+   "trials": 8703,
+   "proof_states": null,
+   "grammar_steps": 2,
+   "primitive_steps": 2,
+   "used_names": [],
+   "new_names": [
+    "object_de4beb9a62e9656cd6a7f887"
+   ],
+   "catalogue_size": 6,
+   "independent_rows": 20,
+   "extended_grid": {
+    "rows": 49,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "08",
+   "mode": "grow",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 1.5688774990003367,
+   "cpu": 1.553988,
+   "engine_time": 1.0008553600000596,
+   "trials": 27846,
+   "proof_states": null,
+   "grammar_steps": 3,
+   "primitive_steps": 18,
+   "used_names": [
+    "object_282721a47c76b5d57a9d6f2d",
+    "object_c62de2730c6db76758017dce"
+   ],
+   "new_names": [
+    "object_6539d7732f8135788362bf84"
+   ],
+   "catalogue_size": 7,
+   "independent_rows": 25,
+   "extended_grid": {
+    "rows": 49,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "09",
+   "mode": "grow",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.2769000749999577,
+   "cpu": 0.26525499999999996,
+   "engine_time": 0.01761903800024811,
+   "trials": 809,
+   "proof_states": null,
+   "grammar_steps": 3,
+   "primitive_steps": 6,
+   "used_names": [
+    "object_643aa3acf7ec8c48d2fed955"
+   ],
+   "new_names": [
+    "object_2057c420a375f0c7ffdb67ec"
+   ],
+   "catalogue_size": 8,
+   "independent_rows": 5,
+   "extended_grid": {
+    "rows": 49,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "10",
+   "mode": "grow",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "unresolved",
+   "reason": "candidate cap",
+   "wall": 0.6754806509998161,
+   "cpu": 0.667404,
+   "engine_time": 0.3912923550001324,
+   "trials": 30000,
+   "proof_states": null,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 8,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "11",
+   "mode": "grow",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.384573532000104,
+   "cpu": 0.376597,
+   "engine_time": 0.05227963500010446,
+   "trials": 1011,
+   "proof_states": null,
+   "grammar_steps": 2,
+   "primitive_steps": 6,
+   "used_names": [
+    "object_282721a47c76b5d57a9d6f2d",
+    "object_643aa3acf7ec8c48d2fed955"
+   ],
+   "new_names": [
+    "object_602262b27548dbd0849490f1"
+   ],
+   "catalogue_size": 9,
+   "independent_rows": 45,
+   "extended_grid": {
+    "rows": 63,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "12",
+   "mode": "grow",
+   "phase": "control",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.3816078079998988,
+   "cpu": 0.360992,
+   "engine_time": 0.031926149999890185,
+   "trials": 489,
+   "proof_states": null,
+   "grammar_steps": 1,
+   "primitive_steps": 1,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 9,
+   "independent_rows": 25,
+   "extended_grid": {
+    "rows": 49,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "13",
+   "mode": "grow",
+   "phase": "acquisition",
+   "kind": "proof",
+   "status": "certified",
+   "reason": "proved_fact",
+   "wall": 0.3826076959999227,
+   "cpu": 0.367913,
+   "engine_time": 0.0068459359999906155,
+   "trials": null,
+   "proof_states": 3,
+   "grammar_steps": 2,
+   "primitive_steps": 2,
+   "used_names": [],
+   "new_names": [
+    "procedure_de2036991c0777f7e0a2"
+   ],
+   "catalogue_size": 10,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "14",
+   "mode": "grow",
+   "phase": "transfer",
+   "kind": "proof",
+   "status": "certified",
+   "reason": "proved_fact",
+   "wall": 0.288786249000168,
+   "cpu": 0.284573,
+   "engine_time": 0.018188127000030363,
+   "trials": null,
+   "proof_states": 4,
+   "grammar_steps": 2,
+   "primitive_steps": 4,
+   "used_names": [
+    "procedure_de2036991c0777f7e0a2"
+   ],
+   "new_names": [
+    "procedure_cb3dbeed0711a760daa1"
+   ],
+   "catalogue_size": 11,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "15",
+   "mode": "grow",
+   "phase": "transfer",
+   "kind": "proof",
+   "status": "certified",
+   "reason": "proved_fact",
+   "wall": 0.469220201999633,
+   "cpu": 0.46445,
+   "engine_time": 0.04567518000021664,
+   "trials": null,
+   "proof_states": 6,
+   "grammar_steps": 2,
+   "primitive_steps": 6,
+   "used_names": [
+    "procedure_cb3dbeed0711a760daa1",
+    "procedure_de2036991c0777f7e0a2"
+   ],
+   "new_names": [
+    "procedure_e44c9f74b8c01e6634d0"
+   ],
+   "catalogue_size": 12,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "16",
+   "mode": "grow",
+   "phase": "transfer",
+   "kind": "proof",
+   "status": "certified",
+   "reason": "proved_fact",
+   "wall": 0.36121537500002887,
+   "cpu": 0.33895,
+   "engine_time": 0.062337650999779726,
+   "trials": null,
+   "proof_states": 8,
+   "grammar_steps": 2,
+   "primitive_steps": 8,
+   "used_names": [
+    "procedure_de2036991c0777f7e0a2",
+    "procedure_e44c9f74b8c01e6634d0"
+   ],
+   "new_names": [
+    "procedure_85373d0b89508f38c023"
+   ],
+   "catalogue_size": 13,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "17",
+   "mode": "grow",
+   "phase": "negative",
+   "kind": "proof",
+   "status": "unresolved",
+   "reason": "no_program_within_depth",
+   "wall": 0.2744370760001402,
+   "cpu": 0.26819099999999996,
+   "engine_time": 0.01948728800016397,
+   "trials": null,
+   "proof_states": 2,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 13,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "18",
+   "mode": "grow",
+   "phase": "negative",
+   "kind": "cut",
+   "status": "unresolved",
+   "reason": "cut constructor withheld by experimental configuration",
+   "wall": 0.5084607930002676,
+   "cpu": 0.504531,
+   "engine_time": 0.013541343999804667,
+   "trials": null,
+   "proof_states": null,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 13,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "19",
+   "mode": "grow",
+   "phase": "negative",
+   "kind": "design",
+   "status": "unresolved",
+   "reason": "candidate cap",
+   "wall": 0.9409833370000342,
+   "cpu": 0.927863,
+   "engine_time": 0.46737572199981514,
+   "trials": 30000,
+   "proof_states": null,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 13,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "20",
+   "mode": "grow",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "unresolved",
+   "reason": "candidate cap",
+   "wall": 1.0090080300001318,
+   "cpu": 1.002594,
+   "engine_time": 0.6218537619997733,
+   "trials": 30000,
+   "proof_states": null,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 13,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "01",
+   "mode": "cut",
+   "phase": "acquisition",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.37174951799988776,
+   "cpu": 0.35178699999999996,
+   "engine_time": 0.015784972999881575,
+   "trials": 1695,
+   "proof_states": null,
+   "grammar_steps": 2,
+   "primitive_steps": 2,
+   "used_names": [],
+   "new_names": [
+    "object_643aa3acf7ec8c48d2fed955"
+   ],
+   "catalogue_size": 1,
+   "independent_rows": 25,
+   "extended_grid": {
+    "rows": 49,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "02",
+   "mode": "cut",
+   "phase": "acquisition",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.46395113000016863,
+   "cpu": 0.457163,
+   "engine_time": 0.030054867999751878,
+   "trials": 2456,
+   "proof_states": null,
+   "grammar_steps": 2,
+   "primitive_steps": 2,
+   "used_names": [],
+   "new_names": [
+    "object_282721a47c76b5d57a9d6f2d"
+   ],
+   "catalogue_size": 2,
+   "independent_rows": 25,
+   "extended_grid": {
+    "rows": 49,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "03",
+   "mode": "cut",
+   "phase": "acquisition",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.48455859099976806,
+   "cpu": 0.476775,
+   "engine_time": 0.00432069299995419,
+   "trials": 319,
+   "proof_states": null,
+   "grammar_steps": 2,
+   "primitive_steps": 4,
+   "used_names": [
+    "object_282721a47c76b5d57a9d6f2d"
+   ],
+   "new_names": [
+    "object_c62de2730c6db76758017dce"
+   ],
+   "catalogue_size": 3,
+   "independent_rows": 5,
+   "extended_grid": {
+    "rows": 7,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "04",
+   "mode": "cut",
+   "phase": "cut",
+   "kind": "cut",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.3541860049999741,
+   "cpu": 0.338589,
+   "engine_time": 0.05554189700023926,
+   "trials": 1866,
+   "proof_states": null,
+   "grammar_steps": 2,
+   "primitive_steps": 3,
+   "used_names": [
+    "object_643aa3acf7ec8c48d2fed955"
+   ],
+   "new_names": [
+    "object_e2f557f7e5836096e5342547"
+   ],
+   "catalogue_size": 4,
+   "independent_rows": 125,
+   "extended_grid": {
+    "rows": 343,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "05",
+   "mode": "cut",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.3204707029999554,
+   "cpu": 0.30518,
+   "engine_time": 0.013416102000064711,
+   "trials": 432,
+   "proof_states": null,
+   "grammar_steps": 2,
+   "primitive_steps": 6,
+   "used_names": [
+    "object_643aa3acf7ec8c48d2fed955"
+   ],
+   "new_names": [
+    "object_e6c1cb423b6215c86a583a7f"
+   ],
+   "catalogue_size": 5,
+   "independent_rows": 100,
+   "extended_grid": {
+    "rows": 343,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "06",
+   "mode": "cut",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.37071797500038883,
+   "cpu": 0.366722,
+   "engine_time": 0.06224688599968431,
+   "trials": 1524,
+   "proof_states": null,
+   "grammar_steps": 2,
+   "primitive_steps": 6,
+   "used_names": [
+    "object_282721a47c76b5d57a9d6f2d"
+   ],
+   "new_names": [
+    "object_8825865f5efd3aad4732fc2c"
+   ],
+   "catalogue_size": 6,
+   "independent_rows": 100,
+   "extended_grid": {
+    "rows": 343,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "07",
+   "mode": "cut",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.2755755289999797,
+   "cpu": 0.27460999999999997,
+   "engine_time": 0.02186424999990777,
+   "trials": 1588,
+   "proof_states": null,
+   "grammar_steps": 2,
+   "primitive_steps": 5,
+   "used_names": [
+    "object_e2f557f7e5836096e5342547"
+   ],
+   "new_names": [
+    "object_08a299bce88466fdac9b9e99"
+   ],
+   "catalogue_size": 7,
+   "independent_rows": 20,
+   "extended_grid": {
+    "rows": 49,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "08",
+   "mode": "cut",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.8255101810000269,
+   "cpu": 0.816441,
+   "engine_time": 0.5173001250000198,
+   "trials": 28620,
+   "proof_states": null,
+   "grammar_steps": 3,
+   "primitive_steps": 18,
+   "used_names": [
+    "object_282721a47c76b5d57a9d6f2d",
+    "object_c62de2730c6db76758017dce"
+   ],
+   "new_names": [
+    "object_6539d7732f8135788362bf84"
+   ],
+   "catalogue_size": 8,
+   "independent_rows": 25,
+   "extended_grid": {
+    "rows": 49,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "09",
+   "mode": "cut",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.2990171639999062,
+   "cpu": 0.28241499999999997,
+   "engine_time": 0.015820931999769527,
+   "trials": 842,
+   "proof_states": null,
+   "grammar_steps": 3,
+   "primitive_steps": 6,
+   "used_names": [
+    "object_643aa3acf7ec8c48d2fed955"
+   ],
+   "new_names": [
+    "object_2057c420a375f0c7ffdb67ec"
+   ],
+   "catalogue_size": 9,
+   "independent_rows": 5,
+   "extended_grid": {
+    "rows": 49,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "10",
+   "mode": "cut",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "unresolved",
+   "reason": "candidate cap",
+   "wall": 0.73989329799997,
+   "cpu": 0.725775,
+   "engine_time": 0.3787548840000454,
+   "trials": 30000,
+   "proof_states": null,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 9,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "11",
+   "mode": "cut",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.9473983410002802,
+   "cpu": 0.935991,
+   "engine_time": 0.08182490599983794,
+   "trials": 1047,
+   "proof_states": null,
+   "grammar_steps": 2,
+   "primitive_steps": 6,
+   "used_names": [
+    "object_282721a47c76b5d57a9d6f2d",
+    "object_643aa3acf7ec8c48d2fed955"
+   ],
+   "new_names": [
+    "object_602262b27548dbd0849490f1"
+   ],
+   "catalogue_size": 10,
+   "independent_rows": 45,
+   "extended_grid": {
+    "rows": 63,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "12",
+   "mode": "cut",
+   "phase": "control",
+   "kind": "design",
+   "status": "certified",
+   "reason": "found",
+   "wall": 0.8646795300001031,
+   "cpu": 0.8488669999999999,
+   "engine_time": 0.03836592200013911,
+   "trials": 514,
+   "proof_states": null,
+   "grammar_steps": 1,
+   "primitive_steps": 1,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 10,
+   "independent_rows": 25,
+   "extended_grid": {
+    "rows": 49,
+    "failed": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "13",
+   "mode": "cut",
+   "phase": "acquisition",
+   "kind": "proof",
+   "status": "certified",
+   "reason": "proved_fact",
+   "wall": 0.4002442249998239,
+   "cpu": 0.397095,
+   "engine_time": 0.007635526999820286,
+   "trials": null,
+   "proof_states": 3,
+   "grammar_steps": 2,
+   "primitive_steps": 2,
+   "used_names": [],
+   "new_names": [
+    "procedure_de2036991c0777f7e0a2"
+   ],
+   "catalogue_size": 11,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "14",
+   "mode": "cut",
+   "phase": "transfer",
+   "kind": "proof",
+   "status": "certified",
+   "reason": "proved_fact",
+   "wall": 0.2594218429999273,
+   "cpu": 0.246275,
+   "engine_time": 0.01716943400015225,
+   "trials": null,
+   "proof_states": 4,
+   "grammar_steps": 2,
+   "primitive_steps": 4,
+   "used_names": [
+    "procedure_de2036991c0777f7e0a2"
+   ],
+   "new_names": [
+    "procedure_cb3dbeed0711a760daa1"
+   ],
+   "catalogue_size": 12,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "15",
+   "mode": "cut",
+   "phase": "transfer",
+   "kind": "proof",
+   "status": "certified",
+   "reason": "proved_fact",
+   "wall": 0.3835226880000846,
+   "cpu": 0.38060299999999997,
+   "engine_time": 0.062315255000157777,
+   "trials": null,
+   "proof_states": 6,
+   "grammar_steps": 2,
+   "primitive_steps": 6,
+   "used_names": [
+    "procedure_cb3dbeed0711a760daa1",
+    "procedure_de2036991c0777f7e0a2"
+   ],
+   "new_names": [
+    "procedure_e44c9f74b8c01e6634d0"
+   ],
+   "catalogue_size": 13,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "16",
+   "mode": "cut",
+   "phase": "transfer",
+   "kind": "proof",
+   "status": "certified",
+   "reason": "proved_fact",
+   "wall": 0.9455787140000211,
+   "cpu": 0.932225,
+   "engine_time": 0.12976208300005965,
+   "trials": null,
+   "proof_states": 8,
+   "grammar_steps": 2,
+   "primitive_steps": 8,
+   "used_names": [
+    "procedure_de2036991c0777f7e0a2",
+    "procedure_e44c9f74b8c01e6634d0"
+   ],
+   "new_names": [
+    "procedure_85373d0b89508f38c023"
+   ],
+   "catalogue_size": 14,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "17",
+   "mode": "cut",
+   "phase": "negative",
+   "kind": "proof",
+   "status": "unresolved",
+   "reason": "no_program_within_depth",
+   "wall": 0.5526662699999179,
+   "cpu": 0.5379989999999999,
+   "engine_time": 0.03236235399981524,
+   "trials": null,
+   "proof_states": 2,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 14,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "18",
+   "mode": "cut",
+   "phase": "negative",
+   "kind": "cut",
+   "status": "unresolved",
+   "reason": "candidate cap",
+   "wall": 1.4363512609997997,
+   "cpu": 1.433046,
+   "engine_time": 1.02740927800005,
+   "trials": 30000,
+   "proof_states": null,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 14,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "19",
+   "mode": "cut",
+   "phase": "negative",
+   "kind": "design",
+   "status": "unresolved",
+   "reason": "candidate cap",
+   "wall": 1.0782864630000404,
+   "cpu": 1.070634,
+   "engine_time": 0.646190648999891,
+   "trials": 30000,
+   "proof_states": null,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 14,
+   "independent_rows": 0,
+   "extended_grid": null
+  },
+  {
+   "id": "20",
+   "mode": "cut",
+   "phase": "transfer",
+   "kind": "design",
+   "status": "unresolved",
+   "reason": "candidate cap",
+   "wall": 1.0842280129995743,
+   "cpu": 1.078958,
+   "engine_time": 0.7094350090001171,
+   "trials": 30000,
+   "proof_states": null,
+   "grammar_steps": null,
+   "primitive_steps": null,
+   "used_names": [],
+   "new_names": [],
+   "catalogue_size": 14,
+   "independent_rows": 0,
+   "extended_grid": null
+  }
+ ]
+}

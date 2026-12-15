@@ -1,0 +1,84 @@
+{
+ "goal": {
+  "context": {
+   "kind": "fact_context",
+   "premises": [
+    "tuple",
+    [
+     [
+      "term",
+      "named",
+      [
+       [
+        "term",
+        "const",
+        [
+         [
+          "str",
+          "given"
+         ]
+        ]
+       ],
+       [
+        "term",
+        "le",
+        [
+         [
+          "term",
+          "var",
+          [
+           [
+            "str",
+            "a"
+           ]
+          ]
+         ],
+         [
+          "term",
+          "var",
+          [
+           [
+            "str",
+            "b"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  "kind": "fact",
+  "target": [
+   "term",
+   "le",
+   [
+    [
+     "term",
+     "var",
+     [
+      [
+       "str",
+       "c"
+      ]
+     ]
+    ],
+    [
+     "term",
+     "var",
+     [
+      [
+       "str",
+       "d"
+      ]
+     ]
+    ]
+   ]
+  ]
+ },
+ "kind": "proof",
+ "max_depth": 2,
+ "max_states": 4096
+}

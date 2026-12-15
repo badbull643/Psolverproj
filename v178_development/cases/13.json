@@ -1,0 +1,116 @@
+{
+ "goal": {
+  "context": {
+   "kind": "fact_context",
+   "premises": [
+    "tuple",
+    [
+     [
+      "term",
+      "named",
+      [
+       [
+        "term",
+        "const",
+        [
+         [
+          "str",
+          "input witness"
+         ]
+        ]
+       ],
+       [
+        "term",
+        "and",
+        [
+         [
+          "term",
+          "le",
+          [
+           [
+            "term",
+            "var",
+            [
+             [
+              "str",
+              "a"
+             ]
+            ]
+           ],
+           [
+            "term",
+            "var",
+            [
+             [
+              "str",
+              "b"
+             ]
+            ]
+           ]
+          ]
+         ],
+         [
+          "term",
+          "le",
+          [
+           [
+            "term",
+            "var",
+            [
+             [
+              "str",
+              "b"
+             ]
+            ]
+           ],
+           [
+            "term",
+            "var",
+            [
+             [
+              "str",
+              "c"
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  "kind": "fact",
+  "target": [
+   "term",
+   "le",
+   [
+    [
+     "term",
+     "var",
+     [
+      [
+       "str",
+       "a"
+      ]
+     ]
+    ],
+    [
+     "term",
+     "var",
+     [
+      [
+       "str",
+       "b"
+      ]
+     ]
+    ]
+   ]
+  ]
+ },
+ "kind": "proof",
+ "max_depth": 2,
+ "max_states": 4096
+}
