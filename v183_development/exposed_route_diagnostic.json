@@ -1,0 +1,417 @@
+[
+ {
+  "case": "05",
+  "features": [
+   [
+    "op",
+    "add",
+    [
+     "arg",
+     0
+    ],
+    [
+     "arg",
+     1
+    ]
+   ]
+  ],
+  "witness_total": 4727,
+  "witness_separator_attempts": [
+   {
+    "indices": [
+     6
+    ],
+    "stats": {
+     "reason": "found",
+     "paid_trials": 2378,
+     "trial_cap": 9217,
+     "trials": 2378,
+     "forward_candidate": 1121,
+     "probe_groups": 52,
+     "probe_candidate": 1257,
+     "truncated_probe_groups": 21,
+     "primitive_row_evaluations": 33208,
+     "contract_row_checks": 1010,
+     "depth": 3,
+     "per_cost": {
+      "0": 6,
+      "1": 210,
+      "2": 1355,
+      "3": 720,
+      "4": 87
+     },
+     "registers": 217,
+     "production_count": 16
+    }
+   }
+  ],
+  "status": "certified_cut",
+  "paid": 4701,
+  "loss": 0,
+  "certificate": {
+   "kind": "v180_cut",
+   "task_digest": "4c0d06982160859398db6ec4c3a5d2a7509a67dadd175a6ba5db4d6a2c47ae09",
+   "features": [
+    [
+     "op",
+     "add",
+     [
+      "arg",
+      0
+     ],
+     [
+      "arg",
+      1
+     ]
+    ]
+   ],
+   "feature_types": [
+    "int"
+   ],
+   "interface": {
+    "status": "feasible",
+    "fibers": 14,
+    "collision_pairs": 0,
+    "witness": null,
+    "mandatory_extension": false,
+    "forbidden_restriction": false,
+    "optional_fibers": 4,
+    "strict_deficit": 0
+   },
+   "separator": [
+    "op",
+    "eq_b",
+    [
+     "op",
+     "le",
+     [
+      "arg",
+      0
+     ],
+     [
+      "const",
+      "int",
+      1
+     ]
+    ],
+    [
+     "op",
+     "lt",
+     [
+      "arg",
+      0
+     ],
+     [
+      "op",
+      "add",
+      [
+       "const",
+       "int",
+       -1
+      ],
+      [
+       "const",
+       "int",
+       -1
+      ]
+     ]
+    ]
+   ],
+   "expansion": [
+    "op",
+    "eq_b",
+    [
+     "op",
+     "le",
+     [
+      "op",
+      "add",
+      [
+       "arg",
+       0
+      ],
+      [
+       "arg",
+       1
+      ]
+     ],
+     [
+      "const",
+      "int",
+      1
+     ]
+    ],
+    [
+     "op",
+     "lt",
+     [
+      "op",
+      "add",
+      [
+       "arg",
+       0
+      ],
+      [
+       "arg",
+       1
+      ]
+     ],
+     [
+      "op",
+      "add",
+      [
+       "const",
+       "int",
+       -1
+      ],
+      [
+       "const",
+       "int",
+       -1
+      ]
+     ]
+    ]
+   ],
+   "feature_cost": 1,
+   "separator_cost": 4,
+   "expanded_cost": 6,
+   "rows": 25
+  },
+  "verification": {
+   "rows": 25,
+   "both_implications": true,
+   "strict": true,
+   "fibers": 14
+  }
+ },
+ {
+  "case": "10",
+  "features": [
+   [
+    "op",
+    "add",
+    [
+     "arg",
+     0
+    ],
+    [
+     "arg",
+     1
+    ]
+   ],
+   [
+    "op",
+    "pair",
+    [
+     "arg",
+     0
+    ],
+    [
+     "arg",
+     2
+    ]
+   ]
+  ],
+  "witness_total": 17427,
+  "witness_separator_attempts": [
+   {
+    "indices": [
+     1,
+     22
+    ],
+    "stats": {
+     "reason": "paid trial cap",
+     "paid_trials": 7493,
+     "trial_cap": 7493,
+     "trials": 7493,
+     "forward_candidate": 5934,
+     "probe_groups": 80,
+     "probe_candidate": 1559,
+     "truncated_probe_groups": 60,
+     "primitive_row_evaluations": 561450,
+     "contract_row_checks": 834,
+     "depth": 3,
+     "per_cost": {
+      "0": 7,
+      "1": 212,
+      "2": 1454,
+      "3": 5233,
+      "4": 363,
+      "5": 224
+     },
+     "registers": 804,
+     "production_count": 16
+    }
+   },
+   {
+    "indices": [
+     7,
+     22
+    ],
+    "stats": {
+     "reason": "found",
+     "paid_trials": 2264,
+     "trial_cap": 7418,
+     "trials": 2264,
+     "forward_candidate": 1246,
+     "probe_groups": 51,
+     "probe_candidate": 1018,
+     "truncated_probe_groups": 30,
+     "primitive_row_evaluations": 169275,
+     "contract_row_checks": 435,
+     "depth": 3,
+     "per_cost": {
+      "0": 7,
+      "1": 212,
+      "2": 1450,
+      "3": 541,
+      "4": 54
+     },
+     "registers": 274,
+     "production_count": 16
+    }
+   }
+  ],
+  "status": "certified_cut",
+  "paid": 5114,
+  "loss": 0,
+  "certificate": {
+   "kind": "v180_cut",
+   "task_digest": "feeca4e233d26b01736ebc113a1685e845f9227140f9409cf400da8379aedbbd",
+   "features": [
+    [
+     "op",
+     "add",
+     [
+      "arg",
+      0
+     ],
+     [
+      "arg",
+      1
+     ]
+    ],
+    [
+     "op",
+     "pair",
+     [
+      "arg",
+      0
+     ],
+     [
+      "arg",
+      2
+     ]
+    ]
+   ],
+   "feature_types": [
+    "int",
+    "pair"
+   ],
+   "interface": {
+    "status": "feasible",
+    "fibers": 75,
+    "collision_pairs": 0,
+    "witness": null,
+    "mandatory_extension": false,
+    "forbidden_restriction": false,
+    "optional_fibers": 5,
+    "strict_deficit": 0
+   },
+   "separator": [
+    "op",
+    "eq_b",
+    [
+     "op",
+     "lt",
+     [
+      "arg",
+      0
+     ],
+     [
+      "const",
+      "int",
+      0
+     ]
+    ],
+    [
+     "op",
+     "lt",
+     [
+      "op",
+      "second",
+      [
+       "arg",
+       1
+      ]
+     ],
+     [
+      "const",
+      "int",
+      0
+     ]
+    ]
+   ],
+   "expansion": [
+    "op",
+    "eq_b",
+    [
+     "op",
+     "lt",
+     [
+      "op",
+      "add",
+      [
+       "arg",
+       0
+      ],
+      [
+       "arg",
+       1
+      ]
+     ],
+     [
+      "const",
+      "int",
+      0
+     ]
+    ],
+    [
+     "op",
+     "lt",
+     [
+      "op",
+      "second",
+      [
+       "op",
+       "pair",
+       [
+        "arg",
+        0
+       ],
+       [
+        "arg",
+        2
+       ]
+      ]
+     ],
+     [
+      "const",
+      "int",
+      0
+     ]
+    ]
+   ],
+   "feature_cost": 2,
+   "separator_cost": 4,
+   "expanded_cost": 6,
+   "rows": 75
+  },
+  "verification": {
+   "rows": 75,
+   "both_implications": true,
+   "strict": true,
+   "fibers": 75
+  }
+ }
+]
