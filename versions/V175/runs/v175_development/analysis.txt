@@ -1,0 +1,99 @@
+exposed V173 {'runs': 48, 'references_exact': 48, 'exact_match': 23, 'wrong_exact': 0, 'raw_match': 27, 'wrong_raw': 11, 'status': {'legacy_exact_claim': 23, 'tentative_pattern': 2, 'no_result': 9, 'unverified_candidate': 13, 'crash': 1}, 'native': {}, 'intervals': 0, 'intervals_cover': 0, 'intervals_conflict': 0, 'native_paid': 0, 'cpu': 219.107, 'wall': 163.006, 'over_6s': 17, 'legacy_errors': 0}
+difficulty easy 16 16 16 {'legacy_exact_claim': 16}
+difficulty medium 16 7 9 {'legacy_exact_claim': 7, 'no_result': 3, 'crash': 1, 'unverified_candidate': 5}
+difficulty hard 16 0 2 {'tentative_pattern': 2, 'no_result': 6, 'unverified_candidate': 8}
+domain Number theory 6 4 5 {'legacy_exact_claim': 4, 'tentative_pattern': 1, 'no_result': 1}
+domain Algebra 6 4 4 {'legacy_exact_claim': 4, 'unverified_candidate': 1, 'no_result': 1}
+domain Combinatorics 6 2 2 {'legacy_exact_claim': 2, 'no_result': 2, 'crash': 1, 'unverified_candidate': 1}
+domain Geometry 6 3 4 {'legacy_exact_claim': 3, 'unverified_candidate': 2, 'tentative_pattern': 1}
+domain Graph theory 6 2 3 {'legacy_exact_claim': 2, 'unverified_candidate': 3, 'no_result': 1}
+domain Logic/constraints 6 3 3 {'legacy_exact_claim': 3, 'no_result': 3}
+domain Scheduling/resources 6 3 3 {'legacy_exact_claim': 3, 'unverified_candidate': 2, 'no_result': 1}
+domain Discrete optimisation 6 2 3 {'legacy_exact_claim': 2, 'unverified_candidate': 4}
+exposed V175 {'runs': 48, 'references_exact': 48, 'exact_match': 30, 'wrong_exact': 0, 'raw_match': 34, 'wrong_raw': 6, 'status': {'legacy_exact_claim': 23, 'tentative_pattern': 2, 'no_result': 8, 'unverified_candidate': 4, 'certified_exact': 7, 'certified_interval': 4}, 'native': {'not_admitted': 36, 'checked': 11, 'timeout': 1}, 'intervals': 11, 'intervals_cover': 11, 'intervals_conflict': 0, 'native_paid': 829543, 'cpu': 157.974, 'wall': 124.615, 'over_6s': 11, 'legacy_errors': 0}
+difficulty easy 16 16 16 {'legacy_exact_claim': 15, 'certified_exact': 1}
+difficulty medium 16 11 13 {'legacy_exact_claim': 8, 'no_result': 2, 'certified_exact': 3, 'certified_interval': 2, 'unverified_candidate': 1}
+difficulty hard 16 3 5 {'tentative_pattern': 2, 'no_result': 6, 'unverified_candidate': 3, 'certified_exact': 3, 'certified_interval': 2}
+domain Number theory 6 4 5 {'legacy_exact_claim': 4, 'tentative_pattern': 1, 'no_result': 1}
+domain Algebra 6 4 4 {'legacy_exact_claim': 4, 'unverified_candidate': 1, 'no_result': 1}
+domain Combinatorics 6 3 3 {'legacy_exact_claim': 2, 'no_result': 2, 'certified_exact': 1, 'unverified_candidate': 1}
+domain Geometry 6 4 5 {'legacy_exact_claim': 3, 'certified_interval': 1, 'tentative_pattern': 1, 'certified_exact': 1}
+domain Graph theory 6 4 5 {'certified_exact': 3, 'legacy_exact_claim': 1, 'no_result': 1, 'certified_interval': 1}
+domain Logic/constraints 6 4 4 {'legacy_exact_claim': 4, 'no_result': 2}
+domain Scheduling/resources 6 4 5 {'legacy_exact_claim': 3, 'certified_interval': 1, 'certified_exact': 1, 'no_result': 1}
+domain Discrete optimisation 6 3 3 {'legacy_exact_claim': 2, 'unverified_candidate': 2, 'certified_exact': 1, 'certified_interval': 1}
+fresh V173 {'runs': 32, 'references_exact': 32, 'exact_match': 10, 'wrong_exact': 0, 'raw_match': 13, 'wrong_raw': 11, 'status': {'legacy_exact_claim': 10, 'tentative_pattern': 1, 'no_result': 7, 'unverified_candidate': 13, 'crash': 1}, 'native': {}, 'intervals': 0, 'intervals_cover': 0, 'intervals_conflict': 0, 'native_paid': 0, 'cpu': 167.024, 'wall': 121.416, 'over_6s': 14, 'legacy_errors': 0}
+difficulty easy 8 8 8 {'legacy_exact_claim': 8}
+difficulty medium 8 2 3 {'legacy_exact_claim': 2, 'crash': 1, 'unverified_candidate': 4, 'no_result': 1}
+difficulty hard 16 0 2 {'tentative_pattern': 1, 'no_result': 6, 'unverified_candidate': 9}
+domain Number theory 4 2 3 {'legacy_exact_claim': 2, 'tentative_pattern': 1, 'no_result': 1}
+domain Algebra 4 2 2 {'legacy_exact_claim': 2, 'unverified_candidate': 1, 'no_result': 1}
+domain Combinatorics 4 1 1 {'legacy_exact_claim': 1, 'crash': 1, 'unverified_candidate': 1, 'no_result': 1}
+domain Geometry 4 1 1 {'legacy_exact_claim': 1, 'unverified_candidate': 3}
+domain Graph theory 4 1 2 {'legacy_exact_claim': 1, 'unverified_candidate': 3}
+domain Logic/constraints 4 1 1 {'legacy_exact_claim': 1, 'no_result': 3}
+domain Scheduling/resources 4 1 1 {'legacy_exact_claim': 1, 'unverified_candidate': 2, 'no_result': 1}
+domain Discrete optimisation 4 1 2 {'legacy_exact_claim': 1, 'unverified_candidate': 3}
+fresh V175 {'runs': 32, 'references_exact': 32, 'exact_match': 14, 'wrong_exact': 0, 'raw_match': 20, 'wrong_raw': 5, 'status': {'legacy_exact_claim': 10, 'tentative_pattern': 1, 'no_result': 7, 'unverified_candidate': 4, 'certified_exact': 4, 'certified_interval': 6}, 'native': {'not_admitted': 21, 'checked': 10, 'timeout': 1}, 'intervals': 10, 'intervals_cover': 10, 'intervals_conflict': 0, 'native_paid': 1291621, 'cpu': 117.906, 'wall': 95.806, 'over_6s': 9, 'legacy_errors': 0}
+difficulty easy 8 8 8 {'legacy_exact_claim': 8}
+difficulty medium 8 3 7 {'legacy_exact_claim': 2, 'certified_exact': 1, 'certified_interval': 4, 'no_result': 1}
+difficulty hard 16 3 5 {'tentative_pattern': 1, 'no_result': 6, 'unverified_candidate': 4, 'certified_exact': 3, 'certified_interval': 2}
+domain Number theory 4 2 3 {'legacy_exact_claim': 2, 'tentative_pattern': 1, 'no_result': 1}
+domain Algebra 4 2 2 {'legacy_exact_claim': 2, 'unverified_candidate': 1, 'no_result': 1}
+domain Combinatorics 4 2 2 {'legacy_exact_claim': 1, 'certified_exact': 1, 'unverified_candidate': 1, 'no_result': 1}
+domain Geometry 4 2 3 {'legacy_exact_claim': 1, 'certified_interval': 1, 'certified_exact': 1, 'unverified_candidate': 1}
+domain Graph theory 4 2 4 {'legacy_exact_claim': 1, 'certified_interval': 2, 'certified_exact': 1}
+domain Logic/constraints 4 1 1 {'legacy_exact_claim': 1, 'no_result': 3}
+domain Scheduling/resources 4 2 3 {'legacy_exact_claim': 1, 'certified_interval': 1, 'certified_exact': 1, 'no_result': 1}
+domain Discrete optimisation 4 1 2 {'legacy_exact_claim': 1, 'certified_interval': 2, 'unverified_candidate': 1}
+all V173 {'runs': 80, 'references_exact': 80, 'exact_match': 33, 'wrong_exact': 0, 'raw_match': 40, 'wrong_raw': 22, 'status': {'legacy_exact_claim': 33, 'tentative_pattern': 3, 'no_result': 16, 'unverified_candidate': 26, 'crash': 2}, 'native': {}, 'intervals': 0, 'intervals_cover': 0, 'intervals_conflict': 0, 'native_paid': 0, 'cpu': 386.131, 'wall': 284.422, 'over_6s': 31, 'legacy_errors': 0}
+difficulty easy 24 24 24 {'legacy_exact_claim': 24}
+difficulty medium 24 9 12 {'legacy_exact_claim': 9, 'no_result': 4, 'crash': 2, 'unverified_candidate': 9}
+difficulty hard 32 0 4 {'tentative_pattern': 3, 'no_result': 12, 'unverified_candidate': 17}
+domain Number theory 10 6 8 {'legacy_exact_claim': 6, 'tentative_pattern': 2, 'no_result': 2}
+domain Algebra 10 6 6 {'legacy_exact_claim': 6, 'unverified_candidate': 2, 'no_result': 2}
+domain Combinatorics 10 3 3 {'legacy_exact_claim': 3, 'no_result': 3, 'crash': 2, 'unverified_candidate': 2}
+domain Geometry 10 4 5 {'legacy_exact_claim': 4, 'unverified_candidate': 5, 'tentative_pattern': 1}
+domain Graph theory 10 3 5 {'legacy_exact_claim': 3, 'unverified_candidate': 6, 'no_result': 1}
+domain Logic/constraints 10 4 4 {'legacy_exact_claim': 4, 'no_result': 6}
+domain Scheduling/resources 10 4 4 {'legacy_exact_claim': 4, 'unverified_candidate': 4, 'no_result': 2}
+domain Discrete optimisation 10 3 5 {'legacy_exact_claim': 3, 'unverified_candidate': 7}
+all V175 {'runs': 80, 'references_exact': 80, 'exact_match': 44, 'wrong_exact': 0, 'raw_match': 54, 'wrong_raw': 11, 'status': {'legacy_exact_claim': 33, 'tentative_pattern': 3, 'no_result': 15, 'unverified_candidate': 8, 'certified_exact': 11, 'certified_interval': 10}, 'native': {'not_admitted': 57, 'checked': 21, 'timeout': 2}, 'intervals': 21, 'intervals_cover': 21, 'intervals_conflict': 0, 'native_paid': 2121164, 'cpu': 275.881, 'wall': 220.421, 'over_6s': 20, 'legacy_errors': 0}
+difficulty easy 24 24 24 {'legacy_exact_claim': 23, 'certified_exact': 1}
+difficulty medium 24 14 20 {'legacy_exact_claim': 10, 'no_result': 3, 'certified_exact': 4, 'certified_interval': 6, 'unverified_candidate': 1}
+difficulty hard 32 6 10 {'tentative_pattern': 3, 'no_result': 12, 'unverified_candidate': 7, 'certified_exact': 6, 'certified_interval': 4}
+domain Number theory 10 6 8 {'legacy_exact_claim': 6, 'tentative_pattern': 2, 'no_result': 2}
+domain Algebra 10 6 6 {'legacy_exact_claim': 6, 'unverified_candidate': 2, 'no_result': 2}
+domain Combinatorics 10 5 5 {'legacy_exact_claim': 3, 'no_result': 3, 'certified_exact': 2, 'unverified_candidate': 2}
+domain Geometry 10 6 8 {'legacy_exact_claim': 4, 'certified_interval': 2, 'tentative_pattern': 1, 'certified_exact': 2, 'unverified_candidate': 1}
+domain Graph theory 10 6 9 {'certified_exact': 4, 'legacy_exact_claim': 2, 'no_result': 1, 'certified_interval': 3}
+domain Logic/constraints 10 5 5 {'legacy_exact_claim': 5, 'no_result': 5}
+domain Scheduling/resources 10 6 8 {'legacy_exact_claim': 4, 'certified_interval': 2, 'certified_exact': 2, 'no_result': 2}
+domain Discrete optimisation 10 4 5 {'legacy_exact_claim': 3, 'unverified_candidate': 3, 'certified_exact': 1, 'certified_interval': 3}
+exposed new exact ['C4', 'G6', 'H3', 'H5', 'L4', 'S5', 'D4'] lost exact []
+exposed raw gains ['C4', 'G6', 'H3', 'H5', 'L4', 'S4', 'S5'] raw losses []
+exposed C4 old= None crash new= 16 [16, 16] certified_exact ref= 16 native= checked None wall 0.3514168209999866 paid 128
+exposed C6 old= 26 unverified_candidate new= 22 None unverified_candidate ref= 28 native= timeout native wall share exhausted wall 6.603989897999952 paid None
+exposed G4 old= 8 unverified_candidate new= 8 [8, 9] certified_interval ref= 8 native= checked None wall 6.138573440000016 paid 186658
+exposed G6 old= 30 unverified_candidate new= 32 [32, 32] certified_exact ref= 32 native= checked None wall 0.552177429999972 paid 7228
+exposed H1 old= 4 legacy_exact_claim new= 4 [4, 4] certified_exact ref= 4 native= checked None wall 0.40350689900003545 paid 694
+exposed H3 old= 15 unverified_candidate new= 18 [18, 18] certified_exact ref= 18 native= checked None wall 0.4526967470000045 paid 43933
+exposed H5 old= 39 unverified_candidate new= 45 [45, 45] certified_exact ref= 45 native= checked None wall 0.3516326280000044 paid 9588
+exposed H6 old= 9 unverified_candidate new= 9 [9, 39] certified_interval ref= 9 native= checked None wall 7.625610210000048 paid 184252
+exposed S4 old= 9 unverified_candidate new= 10 [10, 13] certified_interval ref= 10 native= checked None wall 6.323058358000026 paid 191940
+exposed S5 old= 41 unverified_candidate new= 48 [48, 48] certified_exact ref= 48 native= checked None wall 0.5521155059999501 paid 11840
+exposed D4 old= 6 unverified_candidate new= 6 [6, 6] certified_exact ref= 6 native= checked None wall 0.4043868390000398 paid 1322
+exposed D5 old= 36 unverified_candidate new= 47 [47, 57] certified_interval ref= 50 native= checked None wall 6.713298854999948 paid 191960
+fresh new exact ['C2', 'G3', 'H3', 'S3'] lost exact []
+fresh raw gains ['C2', 'G2', 'G3', 'H2', 'H3', 'S2', 'S3'] raw losses []
+fresh C2 old= None crash new= 21 [21, 21] certified_exact ref= 21 native= checked None wall 0.3537019860000328 paid 159
+fresh C3 old= 28 unverified_candidate new= 20 None unverified_candidate ref= 31 native= timeout native wall share exhausted wall 7.133496310999931 paid None
+fresh G2 old= 9 unverified_candidate new= 10 [10, 13] certified_interval ref= 10 native= checked None wall 6.171645774000012 paid 191988
+fresh G3 old= 43 unverified_candidate new= 50 [50, 50] certified_exact ref= 50 native= checked None wall 0.5170165260000203 paid 11436
+fresh H2 old= 16 unverified_candidate new= 18 [18, 19] certified_interval ref= 18 native= checked None wall 7.1787021430000095 paid 173281
+fresh H3 old= 41 unverified_candidate new= 55 [55, 55] certified_exact ref= 55 native= checked None wall 0.6021465480000643 paid 11724
+fresh H4 old= 11 unverified_candidate new= 11 [11, 55] certified_interval ref= 11 native= checked None wall 7.477418130999922 paid 191982
+fresh S2 old= 8 unverified_candidate new= 10 [10, 17] certified_interval ref= 10 native= checked None wall 6.2450681070000655 paid 191990
+fresh S3 old= 40 unverified_candidate new= 52 [52, 52] certified_exact ref= 52 native= checked None wall 0.9035959240000011 paid 135120
+fresh D2 old= 8 unverified_candidate new= 8 [8, 22] certified_interval ref= 8 native= checked None wall 6.681154910000032 paid 191977
+fresh D3 old= 30 unverified_candidate new= 37 [37, 62] certified_interval ref= 43 native= checked None wall 6.778159267999968 paid 191964
