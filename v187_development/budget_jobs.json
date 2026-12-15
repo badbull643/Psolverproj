@@ -1,0 +1,328 @@
+[
+ {
+  "cap": 1200000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "C5",
+  "input": "cases/regression_exposed/C5.json",
+  "modes": [
+   "plain",
+   "project",
+   "learned"
+  ],
+  "statement": "Count permutations of 1 through 15 in which consecutive entries differ in absolute value by at least 3.",
+  "training_overlap": true
+ },
+ {
+  "cap": 1200000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "C6",
+  "input": "cases/regression_exposed/C6.json",
+  "modes": [
+   "plain",
+   "project",
+   "learned"
+  ],
+  "statement": "Find the largest cardinality of a subset of 1 through 54 containing no three distinct elements x,y,z satisfying x+y=z.",
+  "training_overlap": true
+ },
+ {
+  "cap": 1200000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "D5",
+  "input": "cases/regression_exposed/D5.json",
+  "modes": [
+   "plain",
+   "project",
+   "learned"
+  ],
+  "statement": "Choose the largest subset of 0..119 containing no distinct pair with absolute difference 6 or 11 or 19.",
+  "training_overlap": true
+ },
+ {
+  "cap": 1200000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "G4",
+  "input": "cases/regression_exposed/G4.json",
+  "modes": [
+   "plain",
+   "project",
+   "learned"
+  ],
+  "statement": "Find the maximum number of points in a 0..5 by 0..5 lattice grid such that any distinct pair has squared distance at least 5.",
+  "training_overlap": true
+ },
+ {
+  "cap": 1200000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "G6",
+  "input": "cases/regression_exposed/G6.json",
+  "modes": [
+   "plain",
+   "project",
+   "learned"
+  ],
+  "statement": "Find the largest subset of lattice points in the 0..7 by 0..7 grid such that no distinct pair has squared distance exactly 1 or 5.",
+  "training_overlap": true
+ },
+ {
+  "cap": 1200000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "H3",
+  "input": "cases/regression_exposed/H3.json",
+  "modes": [
+   "plain",
+   "project",
+   "learned"
+  ],
+  "statement": "Find the independent set cardinality maximum on vertices 0..44 with edges between different vertices whose absolute difference is 1, 4 or 9.",
+  "training_overlap": true
+ },
+ {
+  "cap": 1200000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "H5",
+  "input": "cases/regression_exposed/H5.json",
+  "modes": [
+   "plain",
+   "project",
+   "learned"
+  ],
+  "statement": "Find the maximum independent set cardinality on vertices 0..89; distinct vertices are adjacent when their absolute difference is 1, 7, 17 or 89.",
+  "training_overlap": true
+ },
+ {
+  "cap": 1200000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "H6",
+  "input": "cases/regression_exposed/H6.json",
+  "modes": [
+   "plain",
+   "project",
+   "learned"
+  ],
+  "statement": "Find the maximum independent set cardinality on an 0..95 vertex graph: distinct vertices are adjacent if their difference is divisible by 9, or their absolute difference equals 17.",
+  "training_overlap": true
+ },
+ {
+  "cap": 1200000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "N6",
+  "input": "cases/regression_exposed/N6.json",
+  "modes": [
+   "plain",
+   "project",
+   "learned"
+  ],
+  "statement": "Count ordered pairs x,y in 1 through 100,000 with x+y divisible by 127 and xy divisible by 19.",
+  "training_overlap": true
+ },
+ {
+  "cap": 1200000,
+  "cohort": "regression_exposed",
+  "expected": null,
+  "id": "S5",
+  "input": "cases/regression_exposed/S5.json",
+  "modes": [
+   "plain",
+   "project",
+   "learned"
+  ],
+  "statement": "Meetings indexed 0..99 cannot both be attended when their distinct indices have absolute difference 2 or 13. Maximise the number attended.",
+  "training_overlap": true
+ },
+ {
+  "cap": 1200000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "C3",
+  "input": "cases/regression_fresh/C3.json",
+  "modes": [
+   "plain",
+   "project",
+   "learned"
+  ],
+  "statement": "Find the largest cardinality of a subset of 1 through 60 containing no three distinct elements x,y,z satisfying x+y=z.",
+  "training_overlap": false
+ },
+ {
+  "cap": 1200000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "C4",
+  "input": "cases/regression_fresh/C4.json",
+  "modes": [
+   "plain",
+   "project",
+   "learned"
+  ],
+  "statement": "Count permutations of 1 through 14 in which consecutive entries differ in absolute value by at least 4.",
+  "training_overlap": false
+ },
+ {
+  "cap": 1200000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "D2",
+  "input": "cases/regression_fresh/D2.json",
+  "modes": [
+   "plain",
+   "project",
+   "learned"
+  ],
+  "statement": "Select a largest subset of integers 0..55 with no two distinct elements whose difference is divisible by 8 or whose absolute difference is 1.",
+  "training_overlap": false
+ },
+ {
+  "cap": 1200000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "D3",
+  "input": "cases/regression_fresh/D3.json",
+  "modes": [
+   "plain",
+   "project",
+   "learned"
+  ],
+  "statement": "Select a largest subset of integers 0..127 with no distinct pair whose absolute difference is 7, 13 or 20.",
+  "training_overlap": false
+ },
+ {
+  "cap": 1200000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "G2",
+  "input": "cases/regression_fresh/G2.json",
+  "modes": [
+   "plain",
+   "project",
+   "learned"
+  ],
+  "statement": "Find the largest subset of the 0..6 by 0..6 lattice grid in which any distinct pair has squared distance at least 5.",
+  "training_overlap": false
+ },
+ {
+  "cap": 1200000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "G3",
+  "input": "cases/regression_fresh/G3.json",
+  "modes": [
+   "plain",
+   "project",
+   "learned"
+  ],
+  "statement": "Find the largest subset of lattice points in the 0..9 by 0..9 grid in which no distinct pair has squared distance 1 or 5.",
+  "training_overlap": false
+ },
+ {
+  "cap": 1200000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "H2",
+  "input": "cases/regression_fresh/H2.json",
+  "modes": [
+   "plain",
+   "project",
+   "learned"
+  ],
+  "statement": "Find the maximum independent-set cardinality on vertices 0..52: two distinct vertices are adjacent if their absolute difference is 1, 5 or 8.",
+  "training_overlap": false
+ },
+ {
+  "cap": 1200000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "H3",
+  "input": "cases/regression_fresh/H3.json",
+  "modes": [
+   "plain",
+   "project",
+   "learned"
+  ],
+  "statement": "Find the maximum independent-set cardinality on vertices 0..109: two distinct vertices are adjacent if their absolute difference is 1, 9, 21 or 109.",
+  "training_overlap": false
+ },
+ {
+  "cap": 1200000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "H4",
+  "input": "cases/regression_fresh/H4.json",
+  "modes": [
+   "plain",
+   "project",
+   "learned"
+  ],
+  "statement": "Find the maximum independent-set cardinality on vertices 0..115: two distinct vertices are adjacent when their difference is divisible by 11 or their absolute difference is 17.",
+  "training_overlap": false
+ },
+ {
+  "cap": 1200000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "S3",
+  "input": "cases/regression_fresh/S3.json",
+  "modes": [
+   "plain",
+   "project",
+   "learned"
+  ],
+  "statement": "Meetings indexed 0..109 cannot both be attended when their distinct indices have absolute difference 2 or 11. Maximise the number attended.",
+  "training_overlap": false
+ },
+ {
+  "cap": 1200000,
+  "cohort": "fresh_transfer",
+  "expected": null,
+  "id": "10",
+  "input": "cases/fresh_transfer/10.json",
+  "modes": [
+   "plain",
+   "project",
+   "learned"
+  ],
+  "statement": "Maximise weight sum of a subset of 1 through 28 (weight i modulo 5 plus one), no chosen pair differs by 3 or 7.",
+  "training_overlap": false
+ },
+ {
+  "cap": 1200000,
+  "cohort": "v187_breadth",
+  "expected": null,
+  "id": "09",
+  "input": "cases/v187_breadth/09.json",
+  "modes": [
+   "plain",
+   "project",
+   "learned",
+   "v185",
+   "v186"
+  ],
+  "statement": "Count ordered integer pairs x,y from 0 through 1500 with x+2y<=1200, 3x+y<=1600, and x+y divisible by 7.",
+  "training_overlap": false
+ },
+ {
+  "cap": 1200000,
+  "cohort": "v187_breadth",
+  "expected": null,
+  "id": "12",
+  "input": "cases/v187_breadth/12.json",
+  "modes": [
+   "plain",
+   "project",
+   "learned",
+   "v185",
+   "v186"
+  ],
+  "statement": "Count permutations of 0 through 9 with neighboring entries differing by at least 2.",
+  "training_overlap": false
+ }
+]
