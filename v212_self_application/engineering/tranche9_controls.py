@@ -6,7 +6,7 @@ from psolve.program_kernel import Invalid
 from psolve.structural_runtime import RuntimeArena
 
 def run(data,config,reuse):
-    a,m=arena();return finish(CU.Curriculum(a,m,config,CU.plan(a,data),reuse=reuse))
+    a,m=arena();return finish(CU.Curriculum(a,m,config,CU.plan(a,data),reuse=reuse,selective=False))
 
 def signatures(s):
     a=s.a;old=a.m;a.m=None
@@ -106,7 +106,7 @@ class RegionControls(unittest.TestCase):
         finally:a.m=old
         for w in wires:
             b,n=arena();b.m=None;p=CU.plan(b,POLICY_DATA)
-            with self.assertRaises(Invalid):CU.Curriculum.restore(b,n,CONFIG5,p,b.unpack(w))
+            with self.assertRaises(Invalid):CU.Curriculum.restore(b,n,CONFIG5,p,b.unpack(w),selective=False)
 
     def test_active_cached_continuation_exact(self):
         s=session(POLICY_DATA,CONFIG5)

@@ -2,13 +2,14 @@
 import json,os,pathlib,subprocess,sys,tempfile
 from tranche8_controls import DATA,POLICY_DATA,CONFIG,CONFIG5
 p=pathlib.Path(__file__).resolve().parents[1]
-def run_control(data,config,reuse=True):
+def run_control(data,config,reuse=True,selective=False):
     with tempfile.TemporaryDirectory(prefix='v212-curriculum-') as td:
         root=pathlib.Path(td)
         (root/'input.json').write_text(json.dumps(data));(root/'config.json').write_text(json.dumps(dict(config,checkpoint_every=250,wall_seconds=60)))
         env=dict(os.environ,PYTHONPATH=str(p/'strict_source'),PYTHONDONTWRITEBYTECODE='1')
         args=[sys.executable,'-B','-m','psolve.curriculum_worker','--input',str(root/'input.json'),'--config',str(root/'config.json')]
         if not reuse:args.append('--recompute-acquisition-regions')
+        if not selective:args.append('--whole-catalogue-activation')
         def run(d,*extra):
             subprocess.run(args+['--directory',str(root/d),*extra],env=env,check=True)
             return json.loads((root/d/'result.json').read_text())
@@ -18,9 +19,9 @@ def run_control(data,config,reuse=True):
         first=next(r for r in ev if r['status']=='curriculum_startup')
         assert first['initial_programs']==first['initial_grammar']==first['initial_receipts']==0 and first['initial_policy'] is None
         pause0=10
-        target=next((e for e in ev if e['status']=='curriculum_policy_used'),None)
+        target=next((e for e in ev if e['status']==('curriculum_name_activated' if selective else 'curriculum_policy_used')),None)
         if target is None:target=next(e for e in ev if e['status']=='curriculum_task_start' and e['role']=='validate' and e['mode']=='candidate')
-        pause1=target['tick']+(0 if target['status']=='curriculum_policy_used' else 2)
+        pause1=target['tick']+(0 if target['status'] in ('curriculum_policy_used','curriculum_name_activated') else 2)
         assert run('resumed','--slice-transitions',str(pause0))['status']=='paused'
         assert run('resumed','--resume','--slice-transitions',str(pause1-pause0))['status']=='paused'
         # The pause must truly be inside an active branch, and for the
@@ -30,6 +31,10 @@ def run_control(data,config,reuse=True):
         active=O.need(a.unpack(cp['state']),'session/state',9)[6]
         O.need(active,'session/active',8)
         if target['status']=='curriculum_policy_used':assert active.args[5].atom>0
+        if target['status']=='curriculum_name_activated':
+            session=O.need(a.unpack(cp['state']),'session/state',9)
+            sel=O.need(session[8],'session/selective-cache',3)[2]
+            assert O.need(sel,'session/selective-activation',4)[1].args
         final=run('resumed','--resume');assert final==full,(full,final)
         f,r=(json.loads((root/d/'checkpoint.json').read_text()) for d in ('full','resumed'))
         for k in ('state','paid','counts','log_hash','log_events'):assert f[k]==r[k],k
@@ -44,7 +49,9 @@ def run_control(data,config,reuse=True):
                     policy_actual_uses=sum(e['status']=='curriculum_policy_used' for e in ev),
                     policy_rollbacks=sum(e['status']=='curriculum_policy_rollback' for e in ev),
                     region_publications=sum(e['status']=='curriculum_acquisition_region_published' for e in ev),
-                    region_activations=sum(e['status']=='curriculum_acquisition_region_reused' for e in ev))
+                    region_activations=sum(e['status']=='curriculum_acquisition_region_reused' for e in ev),
+                    name_activations=sum(e['status']=='curriculum_name_activated' for e in ev),
+                    dormant_starts=sum(e['status']=='curriculum_portfolio_dormant' for e in ev))
 if __name__=='__main__':
     print(json.dumps(dict(fixture='exposed engineering only',primary_discovery=False,acquisition=run_control(DATA,CONFIG),
                           policy=run_control(POLICY_DATA,CONFIG5)),indent=2))

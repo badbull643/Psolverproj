@@ -68,6 +68,14 @@ def evaluate(a,p,env):
         return x
     raise Invalid('expression operation')
 
+def compatible(a,p,v):
+    a.pay('dispatch_shape_guard')
+    if p.op=='logic/var':return True
+    if p.op=='logic/literal':return p.args[0] is v
+    if p.op!='logic/app':raise Invalid('pattern operation')
+    symbol,children=p.args
+    return v.op==symbol.atom and len(v.args)==len(children.args) and all(compatible(a,x,y) for x,y in zip(children.args,v.args))
+
 class Dispatch:
     """V210/V204 checked in-memory capability index, dependency continuations.
 
@@ -95,15 +103,8 @@ class Dispatch:
         # A rigid structural discriminator before authoritative V204 binding.
         # No values, arithmetic, domain property or oracle is inspected.
         a=self.a
-        def compatible(p,v):
-            a.pay('dispatch_shape_guard')
-            if p.op=='logic/var':return True
-            if p.op=='logic/literal':return p.args[0] is v
-            if p.op!='logic/app':raise Invalid('pattern operation')
-            symbol,children=p.args
-            return v.op==symbol.atom and len(v.args)==len(children.args) and all(compatible(x,y) for x,y in zip(children.args,v.args))
         rows=tuple(self.index.get(t.op,()))+tuple(self.index.get(None,()))
-        return tuple(r for r in rows if compatible(r.args[1],t))
+        return tuple(r for r in rows if compatible(a,r.args[1],t))
     def start(self,t,r):
         a=self.a;a.pay('dispatch_capability_match')
         name,head,goals,result=r.args

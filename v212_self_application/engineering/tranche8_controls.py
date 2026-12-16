@@ -23,7 +23,7 @@ POLICY_DATA=dict(schema=CU.SCHEMA,branch_paid_cap=800000,branch_steps=700,tasks=
     row('validate','True and True'),row('transfer','(2+2)==4')])
 
 def session(data=DATA,config=CONFIG):
-    a,m=arena();return CU.Curriculum(a,m,config,CU.plan(a,data))
+    a,m=arena();return CU.Curriculum(a,m,config,CU.plan(a,data),selective=False)
 
 def finish(s):
     for _ in range(12000):
@@ -38,7 +38,7 @@ def restore(s,data=DATA):
     try:wire=a.pack(s.snapshot())
     finally:a.m=old
     b,n=arena();b.m=None
-    q=CU.plan(b,data);t=CU.Curriculum.restore(b,n,s.config,q,b.unpack(wire))
+    q=CU.plan(b,data);t=CU.Curriculum.restore(b,n,s.config,q,b.unpack(wire),selective=s.selective)
     n.paid=s.m.paid;n.count=collections.Counter(s.m.count);t.attach_meter()
     return t
 
@@ -93,7 +93,7 @@ class CurriculumControls(unittest.TestCase):
             fields[3]=a.seq(*reports);wire=a.pack(a.call('session/state',*fields))
         finally:a.m=old
         b,n=arena();b.m=None;p=CU.plan(b,DATA)
-        with self.assertRaises(Invalid):CU.Curriculum.restore(b,n,s.config,p,b.unpack(wire))
+        with self.assertRaises(Invalid):CU.Curriculum.restore(b,n,s.config,p,b.unpack(wire),selective=False)
 
     def test_active_and_between_branch_exact_resume(self):
         s=session()

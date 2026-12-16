@@ -31,7 +31,7 @@ class Discovery:
         self.fail_scope={}
         self.expansions=self.attempts=self.rejected=self.depth_limits=self.duplicates=0
         self.memo_hits=self.learned_hits=self.learned_rejected=self.solved=self.failed_count=self.pending_hits=0
-        self.status='ready';self.certificate=None;self.active=None
+        self.status='ready';self.certificate=None;self.active=None;self.acquisition=None
         self.root_task=None
         self.meta_attempted=False;self.meta_job=None;self.meta_lease=0
         self.meta_incumbent=None;self.meta_selection=None;self.meta_used=False
@@ -188,6 +188,7 @@ class Discovery:
             cursor+=1;specific=specific or admitted
         elif g.op=='term/exists':
             # F3 progressive compositional syntax, unchanged witness source.
+            if self.acquisition is not None:self.acquisition.grammar(j,wcursor)
             w=self.growth.get(wcursor)
             # Debt release/deferral events also survive grammar exhaustion.
             for event in self.growth.events:self.log(event)
@@ -223,6 +224,9 @@ class Discovery:
         if self.agenda.backpressure(j):return
         plans,i=O.need(j.state,'worklet/library',2);i=i.atom
         if plans is a.atom(None):plans=a.seq(*self.learn.candidates(g))
+        if i>=len(plans.args) and self.acquisition is not None:
+            r=self.acquisition.program(j,plans.args)
+            if r is not None:plans=a.seq(*plans.args,r)
         if i>=len(plans.args):self.finish_job(j);return
         r=plans.args[i]
         self.agenda.spawn(j.task,'learned','program',
@@ -541,7 +545,7 @@ class Discovery:
             raise Invalid('foreign structural checkpoint')
         obj=cls.__new__(cls);obj.a,obj.m,obj.task,obj.config=a,m,task,config;obj.root=root;obj.root_task=root_task
         obj.growth=G.Growth.restore(a,m,root,config['syntax_cost'],config['syntax_terms'],growth)
-        obj.learn=L.Programs.restore(a,m,config['library_cap'],library);obj.events=[]
+        obj.learn=L.Programs.restore(a,m,config['library_cap'],library);obj.events=[];obj.acquisition=None
         obj.tasks=TaskRuntime.restore(a,m,config['frontier_states'],obj.log,tasks)
         if obj.tasks.leaf(task) is not root_task or obj.tasks.goal(root_task) is not root:
             raise Invalid('checkpoint original task binding')

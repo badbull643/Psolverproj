@@ -7,7 +7,7 @@ Source receipts are not proof memo entries in a later branch.
 from collections import Counter
 from . import base_objects as O,base_engine as B,mission as M,scoped_proof as C,proof_rules as Q
 from . import discovery as D,program_learning as L,induce_core as I,definition_growth as G
-from . import meta_policy as MP,task_composition as F,acquisition_evidence as AE
+from . import meta_policy as MP,task_composition as F,acquisition_evidence as AE,selective_activation as SA
 from .structural_runtime import RuntimeArena
 from .program_kernel import Invalid
 from .residual_unified import Stop
@@ -307,13 +307,14 @@ def select(a,reports):
 
 
 class Curriculum:
-    def __init__(self,a,m,config,p,reuse=True):
+    def __init__(self,a,m,config,p,reuse=True,selective=True):
         self.a,self.m,self.config=a,m,config;self.plan=p
         self.schedule=schedule(a,p);self.index=0;self.history=[];self.catalogue=empty_catalogue(a)
         self.selection=None;self.active=None;self.b=None;self.bm=None;self.branch_start=None
         self.active_prior=None;self.lease=0;self.base=None;self.setup_paid=0;self.ticks=0;self.events=[]
         if a.m is not None:self.attach_meter()
         self.regions=AE.Book(a,OuterArenaMeter(m),p,config,reuse)
+        self.selective=selective;self.selector=None
 
     def attach_meter(self):self.a.m=OuterArenaMeter(self.m)
 
@@ -345,6 +346,10 @@ class Curriculum:
             if record is None:
                 cat=b.unpack(a.pack(self.active_prior))
                 chosen=install(b,self.bm,cat,self.active)
+            elif self.selective and mode.atom=='candidate':
+                self.selector=SA.Selector(self,record);self.active.acquisition=self.selector;chosen=None
+                self.emit('curriculum_portfolio_dormant',programs=len(self.selector.programs),grammar=len(self.selector.grammar_names),
+                          policy=self.selector.policy.kind!='atom',publication=record.args[3].atom)
             else:
                 proj=b.unpack(a.pack(record.args[2]))
                 chosen=install_checked_projection(b,self.bm,proj,self.active)
@@ -376,7 +381,8 @@ class Curriculum:
             program_hits=sum(v for n,v in en.learn.hits.items() if n.atom in names),program_rejections=sum(v for n,v in en.learn.failures.items() if n.atom in names),
             grammar_generated=sum(en.growth.used.get(n,0) for n in gnames),
             grammar_used=sum(r.args[0].args[0].atom in gnames for r in en.growth.use_evidence.values()),
-            prior_policy_proposed=cat.args[3].kind!='atom',setup_paid=self.setup_paid,search_paid=search_paid))
+            prior_policy_proposed=cat.args[3].kind!='atom',setup_paid=self.setup_paid,search_paid=search_paid,
+            **(dict(name_observations=self.selector.telemetry(),dormant_programs=len(names)-len([r for r in self.selector.observed if r.args[0].atom=='program'])) if self.selector is not None else {})))
 
     def finish(self,status,safe,reason=''):
         a=self.a;b=self.b;en=self.active;bm=self.bm;row=self.schedule[self.index];role,q,mode,_=row.args
@@ -427,7 +433,7 @@ class Curriculum:
             assigned=a.call('session/assignment',a.symbol('practice'),n,a.symbol('train'),origin)
             self.schedule.insert(self.index+1,assigned)
             self.emit('curriculum_practice_generated',task=a.pack(n),origin=a.pack(origin))
-        self.index+=1;self.active=None;self.b=None;self.bm=None;self.active_prior=None;self.branch_start=None;self.base=None;self.lease=0;self.setup_paid=0
+        self.index+=1;self.active=None;self.b=None;self.bm=None;self.active_prior=None;self.branch_start=None;self.base=None;self.lease=0;self.setup_paid=0;self.selector=None
 
     def advance(self):
         if self.done:return
@@ -439,6 +445,7 @@ class Curriculum:
         if en.expansions>=self.plan.args[2].atom:
             self.finish('bounded',safe=True,reason='branch transition cap');return
         try:
+            if self.selector is not None:self.selector.maybe_policy()
             lease_before=self.lease
             en.expand()
             if lease_before==MP.HORIZON:
@@ -465,15 +472,18 @@ class Curriculum:
                               self.active_prior,a.atom(self.lease),a.unpack(b.pack(self.base)),a.atom(self.setup_paid))
             finally:b.m=old
         return a.call('session/state',self.plan,a.seq(*self.schedule),a.atom(self.index),a.seq(*self.history),self.catalogue,
-                      self.selection or none,active,a.atom(self.ticks),a.call('session/retained-cache',a.cache_state(),self.regions.snapshot()))
+                      self.selection or none,active,a.atom(self.ticks),
+                      a.call('session/selective-cache',a.cache_state(),self.regions.snapshot(),self.selector.snapshot() if self.selector is not None else none)
+                      if self.selective else a.call('session/retained-cache',a.cache_state(),self.regions.snapshot()))
 
     @classmethod
-    def restore(cls,a,m,config,p,s,reuse=True):
+    def restore(cls,a,m,config,p,s,reuse=True,selective=True):
         plan0,rows,index,history,cat,selection,active,ticks,cache=O.need(s,'session/state',9)
         if plan0 is not p or rows.kind!='tuple' or history.kind!='tuple' or type(index.atom) is not int or index.atom!=len(history.args) or not 0<=index.atom<=len(rows.args) or type(ticks.atom) is not int or ticks.atom<0:
             raise Invalid('session checkpoint identity')
-        o=cls(a,m,config,p,reuse);none=a.atom(None);expected=schedule(a,p);prior=empty_catalogue(a);practiced=False;publication=None
-        arena_cache,region_state=O.need(cache,'session/retained-cache',2)
+        o=cls(a,m,config,p,reuse,selective);none=a.atom(None);expected=schedule(a,p);prior=empty_catalogue(a);practiced=False;publication=None
+        if selective:arena_cache,region_state,selector_state=O.need(cache,'session/selective-cache',3)
+        else:arena_cache,region_state=O.need(cache,'session/retained-cache',2);selector_state=none
         for i,r in enumerate(history.args):
             assignment,status,cert,bpaid,cost,steps,old,new,telemetry,origin,proposals,reason=O.need(r,'session/report',12)
             if i>=len(expected) or assignment is not expected[i] or status.atom not in ('certified','bounded') or any(type(v.atom) is not int or v.atom<0 for v in (bpaid,cost,steps)) or bpaid.atom>cost.atom or bpaid.atom>p.args[1].atom:
@@ -528,5 +538,11 @@ class Curriculum:
                 policy=prior0.args[3]
                 if policy is b.atom(None) or en.agenda.policy is not policy.args[1].args[3] or en.agenda.policy is o.base or en.meta_lease:
                     raise Invalid('foreign transferred lease')
+            wants=selective and expected[o.index].args[2].atom=='candidate' and o.regions.record is not None and o.regions.record.args[1] is prior
+            if wants:
+                o.selector=SA.Selector(o,o.regions.record,restoring=True)
+                o.selector.restore_checked(selector_state);en.acquisition=o.selector
+            elif selector_state is not none:raise Invalid('foreign selective activation state')
             b.m=bm
+        elif selector_state is not none:raise Invalid('inactive selective activation state')
         a.restore_cache(arena_cache);return o

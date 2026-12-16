@@ -12,13 +12,14 @@ def main():
     for field in ('input','config','directory'):p.add_argument('--'+field,required=True)
     p.add_argument('--resume',action='store_true')
     p.add_argument('--recompute-acquisition-regions',action='store_true')
+    p.add_argument('--whole-catalogue-activation',action='store_true')
     p.add_argument('--slice-transitions',type=int,default=0)
     args=p.parse_args()
     if args.slice_transitions<0:raise Invalid('negative curriculum slice')
     data=json.loads(Path(args.input).read_bytes());cfg=valid_config(json.loads(Path(args.config).read_bytes()))
     resource.setrlimit(resource.RLIMIT_AS,(cfg['memory_bytes'],cfg['memory_bytes']))
     out=Path(args.directory);out.mkdir(exist_ok=True);cp=out/'checkpoint.json';lp=out/'events.jsonl'
-    ids=dict(source=source_hash(),input=digest(data),config=digest(cfg),acquisition_reuse=not args.recompute_acquisition_regions)
+    ids=dict(source=source_hash(),input=digest(data),config=digest(cfg),acquisition_reuse=not args.recompute_acquisition_regions,selective_activation=not args.whole_catalogue_activation)
     if args.resume:
         saved=json.loads(cp.read_bytes());h,n=log_scan(lp)
         if saved['identity']!=ids or saved['terminal'] or (h,n)!=(saved['log_hash'],saved['log_events']):
@@ -31,10 +32,10 @@ def main():
     a=RuntimeArena(None if saved else m)
     plan=CU.plan(a,data)
     if saved:
-        session=CU.Curriculum.restore(a,m,cfg,plan,a.unpack(saved['state']),reuse=not args.recompute_acquisition_regions)
+        session=CU.Curriculum.restore(a,m,cfg,plan,a.unpack(saved['state']),reuse=not args.recompute_acquisition_regions,selective=not args.whole_catalogue_activation)
         m.paid=saved['paid'];m.count=collections.Counter(saved['counts']);session.attach_meter()
     else:
-        session=CU.Curriculum(a,m,cfg,plan,reuse=not args.recompute_acquisition_regions)
+        session=CU.Curriculum(a,m,cfg,plan,reuse=not args.recompute_acquisition_regions,selective=not args.whole_catalogue_activation)
         session.emit('curriculum_startup',initial_programs=len(session.catalogue.args[0].args[0].args),
                      initial_grammar=len(session.catalogue.args[1].args[0].args),initial_receipts=len(session.catalogue.args[2].args),
                      initial_policy=session.catalogue.args[3].atom,identity=ids)
