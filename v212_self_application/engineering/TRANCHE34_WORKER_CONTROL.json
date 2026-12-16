@@ -1,0 +1,57 @@
+{
+  "fixture": "exposed literal nested proof debts; no mathematical discovery",
+  "CP33": {
+    "identity": {
+      "config": "baff25cea32963f378817b8666df59a85bcf6cecaec37d854db5a41a1cb68f45",
+      "input": "d128268320fc0b236f7663707a7801b54c10cbc88c3d5470bde1a8aece80dabf",
+      "source": "0b88a6521ed6303d2afefc4afc84768e24d9fe730a110c224e16ab5bfd48bd22"
+    },
+    "paid": 65377,
+    "expansions": 255,
+    "status": "unresolved",
+    "representation_cost": {
+      "strategy_source_lookup": 10
+    }
+  },
+  "CP34": {
+    "identity": {
+      "config": "baff25cea32963f378817b8666df59a85bcf6cecaec37d854db5a41a1cb68f45",
+      "input": "d128268320fc0b236f7663707a7801b54c10cbc88c3d5470bde1a8aece80dabf",
+      "source": "2e048fcf8330a2f7be61f324676ef5a603e90b17a16bebd0cc82a31a81857262"
+    },
+    "paid": 65377,
+    "expansions": 255,
+    "status": "unresolved",
+    "representation_cost": {
+      "strategy_source_lookup": 10
+    }
+  },
+  "CP34_enabled": {
+    "identity": {
+      "config": "c148dbd83ebc3456929607f95b8c7ee2846f09faa32723dd01de5c4bc3dc24f6",
+      "input": "d128268320fc0b236f7663707a7801b54c10cbc88c3d5470bde1a8aece80dabf",
+      "source": "2e048fcf8330a2f7be61f324676ef5a603e90b17a16bebd0cc82a31a81857262"
+    },
+    "paid": 228295,
+    "expansions": 496,
+    "status": "unresolved",
+    "representation_cost": {
+      "handoff_name_scan": 135,
+      "handoff_source_edge": 1542,
+      "handoff_source_visit": 492,
+      "strategy_source_lookup": 238
+    }
+  },
+  "initial_libraries_empty": true,
+  "compatibility_same_actual_debts": true,
+  "enabled_same_actual_debts": false,
+  "baseline_distinct_debts": 4,
+  "enabled_distinct_debts": 4,
+  "common_distinct_debts": 4,
+  "baseline_only_debts": [],
+  "enabled_only_debts": [],
+  "exact_checkpoint": true,
+  "exact_paid": true,
+  "exact_event_bytes": true,
+  "primary_discovery": false
+}

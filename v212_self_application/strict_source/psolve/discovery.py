@@ -12,6 +12,7 @@ from . import scoped_proof as C,context_space as CS,support_tasks as S,dependent
 from .worklets import Worklets
 from . import construction as GC, reasoning_bridge as RB, construction_policy as SP, construction_economics as EC
 from . import meta_policy as M,task_composition as F,meta_portfolio as MP, strategy_episode as SE, strategy_tasks as ST
+from . import strategy_handoff as SH
 from .proof_frontier import ProofFrontier
 from .equivalence_graph import EqualityGraph
 from .alias_evidence import AliasEvidence
@@ -89,7 +90,7 @@ class Discovery:
             self.agenda.spawn(t,'return','construction-policy',a.call('worklet/construction-policy',a.seq()),priority)
             return
         if t.op=='task/synthesize':
-            enabled=self.config.get('structural_self_optimization',True) and self.strategy_episode.coordinator is None and not self.strategy_episode.bypass(t)
+            enabled=self.config.get('structural_self_optimization',True) and self.strategy_episode.coordinator is None and not self.strategy_episode.bypass(t) and not (self.config.get('structural_handoffs',False) and SH.is_projection(t))
             economic=enabled and self.config.get('construction_policy_economics',True)
             before=self.m.paid;quotes=[]
             choice=SP.opportunity(a,self.m,t,self.tasks.memo,self.tasks.active,self.tasks.unresolved,economic,quotes.append,self.tasks.construction_index if economic else None) if enabled else None
@@ -341,7 +342,63 @@ class Discovery:
     def need(self,j,goal):
         return self.need_task(j,self.tasks.proof_task(goal,self.tasks.context(j.task)))
 
+    def handoff_demand(self,j,t):
+        if not self.config.get('structural_handoffs',False) or t is None:return None
+        # A proof anchor is a scope carrier, not an additional proof demand.
+        anchor=self.tasks.proof_task(self.tasks.goal(j.task),self.tasks.context(j.task))
+        return SH.demand(self.a,j,t,anchor)
+
+    def read_demand(self,j,source,position):
+        if not self.config.get('structural_handoffs',False):return None
+        anchor=self.tasks.proof_task(self.tasks.goal(j.task),self.tasks.context(j.task))
+        return SH.observation_demand(self.a,anchor,'separate',(source,self.a.atom(position)))
+
+    def projection_step(self,j,q,expected):
+        invoke,name=SH.route(self.a,q,self.tasks)
+        kind,r=self._need_task(j,invoke,record=True)
+        if kind!='solved':return kind,None,None
+        if name is None:value,d=SH.checked(self.a,q,r,self.tasks.memo,expected)
+        else:
+            value,d=SH.checked_reuse(self.a,q,invoke,r,name,self.tasks.memo,expected)
+            self.log(dict(status='structural_strategy_name_reused',consumer=j.kind,
+                name=self.a.pack_evidence(name),invocation=self.a.pack_evidence(invoke),
+                projection=self.a.pack_evidence(q),paid=self.m.paid))
+        return kind,value,d
+
+    def structural_read(self,j,source,position):
+        # Same generated definition as a task handoff, but the selected
+        # object becomes actual engine control data rather than a request.
+        expected=source.children[position]
+        q=self.read_demand(j,source,position)
+        if q is None:return 'solved',expected
+        kind,value,d=self.projection_step(j,q,expected)
+        if kind in ('open','pending'):return kind,None
+        if kind=='solved':
+            self.log(dict(status='structural_strategy_value_used',consumer=j.kind,
+                source_kind=source.op or source.kind,value_kind=value.op or value.kind,
+                projection=self.a.pack_evidence(q),definition=self.a.pack_evidence(d),
+                value=self.a.pack_evidence(value),paid=self.m.paid))
+            return kind,value
+        self.log(dict(status='structural_strategy_value_bounded',consumer=j.kind,reason=kind,paid=self.m.paid))
+        return 'solved',expected
+
     def need_task(self,j,t,record=False):
+        if self.config.get('structural_handoffs',False) and t not in self.tasks.memo:
+            q=self.handoff_demand(j,t)
+            if q is not None and q is not t:
+                kind,value,d=self.projection_step(j,q,t)
+                if kind in ('open','pending'):return kind,None
+                if kind=='solved':
+                    t=value
+                    self.log(dict(status='structural_handoff_used',consumer=j.kind,
+                        source_kind=q.args[2].args[0].op or q.args[2].args[0].kind,dependency=t.op,
+                        definition=self.a.pack_evidence(d),projection=self.a.pack_evidence(q),
+                        task=self.a.pack_evidence(t),paid=self.m.paid))
+                else:
+                    self.log(dict(status='structural_handoff_bounded',consumer=j.kind,reason=kind,paid=self.m.paid))
+        return self._need_task(j,t,record)
+
+    def _need_task(self,j,t,record=False):
         a=self.a;m=self.m;goal=self.tasks.goal(t)
         depth=self.agenda.groups[j.task].depth+1
         if depth>self.config['proof_steps'] and t not in self.tasks.memo:
@@ -372,6 +429,13 @@ class Discovery:
     def edge_step(self,j):
         a=self.a;edge,k=O.need(j.state,'worklet/edge',2);k=k.atom
         rule,payload,needs=O.need(edge,'agenda/edge',3)
+        if self.config.get('structural_handoffs',False) and k==0 and rule.atom=='exists-intro' and payload.args[0] in self.growth.origins:
+            kind,witness=self.structural_read(j,self.growth.origins[payload.args[0]],3)
+            if kind!='solved':return
+            payload=a.seq(witness)
+            checked=a.seq(*C.checked_premises(a,self.m,j.task,rule.atom,payload.args))
+            if checked is not needs:raise Invalid('foreign named witness handoff')
+            needs=checked
         if k==len(needs.args):
             children=tuple(self.tasks.value_proof(x) for x in needs.args)
             if any(p is None for p in children):raise Invalid('unbound proof dependency')
@@ -521,15 +585,23 @@ class Discovery:
                 kind,rep=self.need_task(j,t,record=True)
                 if kind in ('open','pending'):return
                 if kind!='solved':rep=none
-            plans=I.plans(a,self.m,q,r.args[2])
+            kind,profile=self.structural_read(j,r,3)
+            if kind!='solved':return
+            plans=I.plans(a,self.m,q,profile)
             if rep is not none:
                 if self.tasks.memo.get(RP.task(a,r)) is not rep:raise Invalid('foreign representation result')
-                plans=RP.order_plans(a,self.m,rep,plans)
+                kind,representation=self.structural_read(j,rep,3)
+                if kind!='solved':return
+                plans=RP.order_plans(a,self.m,rep,plans,representation)
             j.state=a.call('worklet/information-demand',q,r,plans,i,rows,rep,none)
             self.log(dict(status='information_plans_generated',task=a.pack_evidence(q),plans=a.pack_evidence(plans),paid=self.m.paid))
             return
         if i.atom>=len(plans.args):self.finish_job(j,'bounded information plans exhausted');return
-        plan=plans.args[i.atom];support,reqs=plan.args;k=len(rows.args)
+        if not rows.args:
+            kind,plan=self.structural_read(j,plans,i.atom)
+            if kind!='solved':return
+        else:plan=plans.args[i.atom]
+        support,reqs=plan.args;k=len(rows.args)
         if k==len(reqs.args):
             # Actual independently proved requests may differ from the
             # incumbent plan, but the same whole collective support must close.
@@ -895,7 +967,9 @@ class Discovery:
             return a.call('worklet/recursive-call',st,dp,rs,*((contract,) if inherited else ()))
         try:
             if state is none:
-                state=d.start(g,e.args[1])
+                kind,program=self.structural_read(j,e,2)
+                if kind!='solved':return
+                state=d.start(g,program)
                 if state is None:raise Invalid('recursive head mismatch')
                 j.state=continuation(state,none,rows);return
             if dep is not none:
@@ -947,7 +1021,9 @@ class Discovery:
         kind,p=self.need_task(j,t)
         if kind in ('open','pending'):return
         if kind=='solved':
-            self.meta_selection=p;chosen=p.args[3]
+            kind,chosen=self.structural_read(j,p,4)
+            if kind!='solved':return
+            self.meta_selection=p
             if chosen is not self.agenda.policy:
                 self.meta_incumbent=self.agenda.policy
                 self.agenda.install(chosen);self.meta_lease=M.HORIZON;self.meta_used=False
@@ -1031,7 +1107,18 @@ class Discovery:
         self.strategy_episode.maybe(self)
         self.maybe_meta()
         self.m.pay('agenda_step');self.expansions+=1
-        j=self.agenda.take(meta=self.meta_job is not None,region=self.strategy_episode.region(self))
+        region=self.strategy_episode.region(self);coordinator=self.strategy_episode.coordinator
+        if region is None and self.meta_job is not None and self.config.get('structural_handoffs',False):
+            coordinator=self.meta_job;region=[self.root_task];seen=set(region)
+            todo=[self.tasks.links[coordinator][1]] if coordinator in self.tasks.links else []
+            while todo:
+                t=todo.pop();self.m.pay('handoff_meta_region')
+                if t in seen:continue
+                seen.add(t);region.append(t)
+                for k in self.tasks.children.get(t,()):
+                    self.m.pay('handoff_meta_link');todo.append(self.tasks.links[k][1])
+                if t in self.tasks.waiting:todo.append(self.tasks.waiting[t])
+        j=self.agenda.take(meta=self.meta_job is not None,region=region,coordinator=coordinator if self.config.get('structural_handoffs',False) else None)
         if j is None:raise Invalid('open agenda has no ready worklet')
         before=self.m.paid;self.active=j.key
         if j.lane!='meta' and self.meta_lease and not self.meta_used:
@@ -1213,7 +1300,7 @@ class Discovery:
             TR.verify_pool(a,None,q,obj.growth.pool)
         admitted={entry.args[0] for entry in obj.learn.entries}
         for j in obj.agenda.jobs.values():
-            link=obj.tasks.links.get(j.key);need=None;goal=obj.tasks.goal(j.task)
+            link=obj.tasks.links.get(j.key);need=None;extra_needs=[];goal=obj.tasks.goal(j.task)
             if j.kind=='edge':
                 edge,k=O.need(j.state,'worklet/edge',2)
                 rule,payload,needs=O.need(edge,'agenda/edge',3)
@@ -1230,6 +1317,7 @@ class Discovery:
                     if sub.op!='task/prove' or obj.tasks.context(sub) is not obj.tasks.context(j.task):
                         raise Invalid('foreign inference scope')
                 if k.atom<len(needs.args):need=needs.args[k.atom]
+                if k.atom==0 and rule.atom=='exists-intro' and payload.args[0] in obj.growth.origins:extra_needs.append(obj.read_demand(j,obj.growth.origins[payload.args[0]],3))
             elif j.kind=='program':
                 program,state,dep=O.need(j.state,'worklet/program',3)
                 if j.lane!='learned' or program not in admitted:raise Invalid('checkpoint program origin')
@@ -1254,6 +1342,7 @@ class Discovery:
                     raise Invalid('checkpoint recursive worklet')
                 if state is none:
                     if dep is not none or rows.args or inherited and fields[3] is not none:raise Invalid('checkpoint initial recursive call')
+                    extra_needs.append(obj.read_demand(j,entry,2))
                 else:
                     g,r,_,_=O.need(state,'search/continuation',4)
                     if g is not goal or r is not entry.args[1]:raise Invalid('checkpoint recursive continuation')
@@ -1274,6 +1363,8 @@ class Discovery:
                 need,=O.need(j.state,'worklet/policy-request',1)
                 if j.lane!='meta' or j.key is not obj.meta_job or j.task is not root_task or M.parts(a,need)[0] is not root_task:
                     raise Invalid('checkpoint policy request')
+                if need in obj.tasks.memo:
+                    extra_needs.append(obj.read_demand(j,obj.tasks.memo[need].args[2],4))
             elif j.kind=='policy-trial':
                 r0,r1=O.need(j.state,'worklet/policy-trial',2)
                 if j.lane!='meta' or j.task.op!='task/policy' or obj.meta_job is None or j.status=='waiting':
@@ -1299,6 +1390,9 @@ class Discovery:
                 elif plans is none:
                     if obj.tasks.memo.get(q) is not r or i.atom or rows.args or rep is not none or stage is not none:raise Invalid('checkpoint representation request state')
                     if r.args[2].args[1].args:need=RP.task(a,r)
+                    if need is None or need in obj.tasks.memo or need in obj.tasks.unresolved:
+                        extra_needs.append(obj.read_demand(j,r,3))
+                        if need in obj.tasks.memo:extra_needs.append(obj.read_demand(j,obj.tasks.memo[need],3))
                 else:
                     if obj.tasks.memo.get(q) is not r:raise Invalid('checkpoint information result identity')
                     expected=I.plans(a,a,q,r.args[2])
@@ -1314,6 +1408,7 @@ class Discovery:
                         sup,reqs=plans.args[i.atom].args
                         if len(rows.args)>len(reqs.args):raise Invalid('checkpoint information cursor')
                         plan=plans.args[i.atom];enabled=config.get('structural_reasoning',True)
+                        if not rows.args:extra_needs.append(obj.read_demand(j,plans,i.atom))
                         RB.requests(a,a,r,rep,plan,rows.args,obj.tasks.memo,enabled)
                         k=len(rows.args)
                         if k<len(reqs.args):
@@ -1390,13 +1485,13 @@ class Discovery:
                     if not config.get('construction_search',False):raise Invalid('checkpoint construction experiment disabled')
                     need,=O.need(j.state,'worklet/return-synthesis',1)
                     if need is not GC.return_demand(a,j.task):raise Invalid('checkpoint synthesis return demand')
-                    if j.status=='waiting' and (link!=(j.task,j.waiting) or need is not j.waiting):raise Invalid('checkpoint synthesis return link')
+                    if j.status=='waiting' and (link!=(j.task,j.waiting) or (need is not j.waiting and SH.route(a,obj.handoff_demand(j,need),obj.tasks)[0] is not j.waiting)):raise Invalid('checkpoint synthesis return link')
                     if j.status!='waiting' and link is not None:raise Invalid('unblocked synthesis return link')
                     continue
                 if j.state.op=='worklet/return-build':
                     need,=O.need(j.state,'worklet/return-build',1)
                     if need is not DB.return_plan(a,j.task):raise Invalid('checkpoint return construction')
-                    if j.status=='waiting' and (link!=(j.task,j.waiting) or need is not j.waiting):raise Invalid('checkpoint return construction link')
+                    if j.status=='waiting' and (link!=(j.task,j.waiting) or (need is not j.waiting and SH.route(a,obj.handoff_demand(j,need),obj.tasks)[0] is not j.waiting)):raise Invalid('checkpoint return construction link')
                     if j.status!='waiting' and link is not None:raise Invalid('unblocked return construction link')
                     continue
                 first,second=O.need(j.state,'worklet/return',2);lift=j.task.args[1];none=a.atom(None)
@@ -1441,7 +1536,7 @@ class Discovery:
                     if type(i.atom) is not int or i.atom<0 or (plans is not a.atom(None) and (plans.kind!='tuple' or i.atom>len(plans.args) or any(r not in admitted for r in plans.args))):
                         raise Invalid('checkpoint library producer')
             if j.status=='waiting':
-                if link!=(j.task,j.waiting) or need is not j.waiting:raise Invalid('checkpoint worklet dependency mismatch')
+                if link!=(j.task,j.waiting) or (need is not j.waiting and j.waiting not in tuple(SH.route(a,q,obj.tasks)[0] for q in extra_needs) and SH.route(a,obj.handoff_demand(j,need),obj.tasks)[0] is not j.waiting):raise Invalid('checkpoint worklet dependency mismatch')
             elif link is not None:raise Invalid('unblocked worklet has task link')
         if any(k not in obj.agenda.jobs for k in obj.tasks.links):raise Invalid('foreign task link')
         d=a.value(statistics)

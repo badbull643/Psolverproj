@@ -124,10 +124,13 @@ def binding(a,t,p):
     return a.call('result/observed-representation',p)
 
 
-def order_plans(a,m,record,plans):
+def order_plans(a,m,record,plans,profile=None):
     """Choose discriminating actual proof requests first; never drop a plan."""
     t,_,p=O.need(record,'task/result',3)
     if record.args[1] is not binding(a,t,p):raise Invalid('foreign representation plan input')
+    if profile is not None:
+        if profile is not p:raise Invalid('foreign acquired representation profile')
+        p=profile
     _,projection,classes,contrast,questions,interactions=p.args
     scores={b:score.atom for b,witness,score in (O.need(x,'representation/question',3) for x in questions.args)}
     ranked=[]

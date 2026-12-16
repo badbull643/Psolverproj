@@ -1,0 +1,228 @@
+{
+  "fixture": "exposed structural integration only",
+  "primary_discovery": false,
+  "information": {
+    "CP33_compatible": {
+      "status": "unresolved",
+      "paid": 30088,
+      "expansions": 129,
+      "acquired_projections": 0,
+      "fresh_checked_name_calls": 0,
+      "dispatch_handoffs": {},
+      "live_values": {},
+      "live_sources": {},
+      "grammar_definitions": 0,
+      "recursive_definitions": 0,
+      "recursive_requests": 0,
+      "recursive_adoptions": 0,
+      "collective_frontier_widths": [
+        3
+      ],
+      "alias_deferrals": 0,
+      "meta_trial_paid": 0
+    },
+    "CP34": {
+      "status": "unresolved",
+      "paid": 125982,
+      "expansions": 236,
+      "acquired_projections": 2,
+      "fresh_checked_name_calls": 39,
+      "dispatch_handoffs": {
+        "task/prove": 19,
+        "task/information": 1,
+        "task/synthesize": 2,
+        "task/return": 4,
+        "task/build": 4
+      },
+      "live_values": {
+        "evidence/open-information": 2,
+        "evidence/representation": 1,
+        "information/plan": 12
+      },
+      "live_sources": {
+        "task/result": 3,
+        "tuple": 12
+      },
+      "grammar_definitions": 0,
+      "recursive_definitions": 0,
+      "recursive_requests": 0,
+      "recursive_adoptions": 0,
+      "collective_frontier_widths": [
+        3
+      ],
+      "alias_deferrals": 0,
+      "meta_trial_paid": 0
+    }
+  },
+  "recursive": {
+    "CP33_compatible": {
+      "status": "certificate_candidate",
+      "paid": 26303,
+      "expansions": 168,
+      "acquired_projections": 0,
+      "fresh_checked_name_calls": 0,
+      "dispatch_handoffs": {},
+      "live_values": {},
+      "live_sources": {},
+      "grammar_definitions": 0,
+      "recursive_definitions": 1,
+      "recursive_requests": 4,
+      "recursive_adoptions": 2,
+      "collective_frontier_widths": [],
+      "alias_deferrals": 0,
+      "meta_trial_paid": 0
+    },
+    "CP34": {
+      "status": "certificate_candidate",
+      "paid": 85539,
+      "expansions": 288,
+      "acquired_projections": 1,
+      "fresh_checked_name_calls": 13,
+      "dispatch_handoffs": {
+        "task/prove": 10,
+        "task/recursive-call": 2
+      },
+      "live_values": {
+        "definition/capability": 2
+      },
+      "live_sources": {
+        "definition/recursive-origin": 2
+      },
+      "grammar_definitions": 0,
+      "recursive_definitions": 1,
+      "recursive_requests": 1,
+      "recursive_adoptions": 0,
+      "collective_frontier_widths": [],
+      "alias_deferrals": 0,
+      "meta_trial_paid": 0
+    }
+  },
+  "grammar_scheduler": {
+    "bound": "1200 transitions, not terminal",
+    "CP33_compatible": {
+      "status": "searching",
+      "paid": 177793,
+      "expansions": 1200,
+      "acquired_projections": 0,
+      "fresh_checked_name_calls": 0,
+      "dispatch_handoffs": {},
+      "live_values": {},
+      "live_sources": {},
+      "grammar_definitions": 5,
+      "recursive_definitions": 0,
+      "recursive_requests": 0,
+      "recursive_adoptions": 0,
+      "collective_frontier_widths": [],
+      "alias_deferrals": 0,
+      "meta_trial_paid": 36059
+    },
+    "CP34": {
+      "status": "searching",
+      "paid": 545215,
+      "expansions": 1200,
+      "acquired_projections": 1,
+      "fresh_checked_name_calls": 101,
+      "dispatch_handoffs": {
+        "task/prove": 88,
+        "task/policy": 1
+      },
+      "live_values": {
+        "term/add": 12,
+        "strategy/worklet-policy": 1
+      },
+      "live_sources": {
+        "grammar/invocation": 12,
+        "evidence/policy-selection": 1
+      },
+      "grammar_definitions": 1,
+      "recursive_definitions": 0,
+      "recursive_requests": 0,
+      "recursive_adoptions": 0,
+      "collective_frontier_widths": [],
+      "alias_deferrals": 1,
+      "meta_trial_paid": 137285
+    }
+  },
+  "heterogeneous_single_root": {
+    "CP33_compatible": {
+      "status": "evidence_candidate",
+      "paid": 79467,
+      "expansions": 203,
+      "acquired_projections": 0,
+      "fresh_checked_name_calls": 0,
+      "dispatch_handoffs": {},
+      "live_values": {},
+      "live_sources": {},
+      "grammar_definitions": 0,
+      "recursive_definitions": 1,
+      "recursive_requests": 4,
+      "recursive_adoptions": 2,
+      "collective_frontier_widths": [],
+      "alias_deferrals": 0,
+      "meta_trial_paid": 0
+    },
+    "CP34": {
+      "status": "evidence_candidate",
+      "paid": 140103,
+      "expansions": 323,
+      "acquired_projections": 1,
+      "fresh_checked_name_calls": 13,
+      "dispatch_handoffs": {
+        "task/prove": 10,
+        "task/recursive-call": 2
+      },
+      "live_values": {
+        "definition/capability": 2
+      },
+      "live_sources": {
+        "definition/recursive-origin": 2
+      },
+      "grammar_definitions": 0,
+      "recursive_definitions": 1,
+      "recursive_requests": 1,
+      "recursive_adoptions": 0,
+      "collective_frontier_widths": [],
+      "alias_deferrals": 0,
+      "meta_trial_paid": 0
+    },
+    "checked_ordinary_requests": 5,
+    "matched_synthesis_outputs": 4
+  },
+  "mixed_population": {
+    "CP33_compatible": {
+      "status": "evidence_candidate",
+      "paid": 142476,
+      "expansions": 218,
+      "acquired_projections": 0,
+      "fresh_checked_name_calls": 0,
+      "dispatch_handoffs": {},
+      "live_values": {},
+      "live_sources": {},
+      "grammar_definitions": 0,
+      "recursive_definitions": 0,
+      "recursive_requests": 0,
+      "recursive_adoptions": 0,
+      "collective_frontier_widths": [],
+      "alias_deferrals": 0,
+      "meta_trial_paid": 7417
+    },
+    "CP34": {
+      "status": "evidence_candidate",
+      "paid": 145250,
+      "expansions": 218,
+      "acquired_projections": 0,
+      "fresh_checked_name_calls": 0,
+      "dispatch_handoffs": {},
+      "live_values": {},
+      "live_sources": {},
+      "grammar_definitions": 0,
+      "recursive_definitions": 0,
+      "recursive_requests": 0,
+      "recursive_adoptions": 0,
+      "collective_frontier_widths": [],
+      "alias_deferrals": 0,
+      "meta_trial_paid": 7417
+    },
+    "matched_synthesis_outputs": 30
+  }
+}

@@ -94,11 +94,11 @@ class Worklets:
         j.status='ready';j.ticket=self.sequence;self.sequence+=1
         heappush(self.queue,(self.rank(j),j.ticket,j.key))
 
-    def take(self,meta=False,region=None):
+    def take(self,meta=False,region=None,coordinator=None):
         if meta or region is not None:
             # Bounded reserved experiment, all ordinary ready work retained.
             self.m.pay('meta_ready_scan',1+len(self.queue))
-            ready=[(p,n,k,i) for i,(p,n,k) in enumerate(self.queue) if k in self.jobs and self.jobs[k].ticket==n and self.jobs[k].status=='ready' and (self.jobs[k].lane=='meta' if region is None else self.jobs[k].task in region and (self.jobs[k].task is not region[0] or self.jobs[k].kind=='strategy-request'))]
+            ready=[(p,n,k,i) for i,(p,n,k) in enumerate(self.queue) if k in self.jobs and self.jobs[k].ticket==n and self.jobs[k].status=='ready' and (self.jobs[k].lane=='meta' if region is None else self.jobs[k].task in region and (self.jobs[k].task is not region[0] or (k is coordinator if coordinator is not None else self.jobs[k].kind=='strategy-request')))]
             if not ready:return None
             p,n,k,i=min(ready);self.m.pay('meta_ready_reheap',len(self.queue));self.queue.pop(i);heapify(self.queue)
             j=self.jobs[k];j.status='running';return j
