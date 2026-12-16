@@ -1,0 +1,1018 @@
+[
+ {
+  "accepted": true,
+  "certificate": {
+   "nodes": [
+    [
+     "symbol",
+     [
+      "str",
+      "proof"
+     ],
+     []
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "task/semantic"
+     ],
+     []
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "term/add"
+     ],
+     []
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "term/const"
+     ],
+     []
+    ],
+    [
+     "atom",
+     [
+      "int",
+      2
+     ],
+     []
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    [
+     "atom",
+     [
+      "int",
+      3
+     ],
+     []
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      3,
+      6
+     ]
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      2,
+      5,
+      7
+     ]
+    ],
+    [
+     "record",
+     [
+      "none"
+     ],
+     []
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      1,
+      8,
+      9
+     ]
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "proof/semantic-leaf"
+     ],
+     []
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      11
+     ]
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      0,
+      10,
+      12
+     ]
+    ]
+   ],
+   "root": 13
+  },
+  "checker_denials": null,
+  "dispatch": {
+   "accepted": 1,
+   "completed": 1,
+   "continuations": 1,
+   "matched": 1
+  },
+  "host_registry_size": 0,
+  "paid": 2911,
+  "probe": "semantic-scalar",
+  "proof": "proof/semantic-leaf",
+  "task": "task/semantic",
+  "value": 5,
+  "work": {
+   "B_export": 849,
+   "B_node": 2043,
+   "B_proposal": 1,
+   "B_read": 4,
+   "B_task": 1,
+   "dispatch_capability_match": 1,
+   "dispatch_continuation": 1,
+   "dispatch_expression": 3,
+   "dispatch_unify": 4,
+   "semantic_check": 1,
+   "semantic_scalar": 3
+  }
+ },
+ {
+  "accepted": true,
+  "certificate": {
+   "nodes": [
+    [
+     "symbol",
+     [
+      "str",
+      "proof"
+     ],
+     []
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "task/equal"
+     ],
+     []
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "term/add"
+     ],
+     []
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "term/var"
+     ],
+     []
+    ],
+    [
+     "atom",
+     [
+      "str",
+      "x"
+     ],
+     []
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      2,
+      5,
+      5
+     ]
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "term/mul"
+     ],
+     []
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "term/const"
+     ],
+     []
+    ],
+    [
+     "atom",
+     [
+      "int",
+      2
+     ],
+     []
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      8,
+      9
+     ]
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      7,
+      10,
+      5
+     ]
+    ],
+    [
+     "tuple",
+     [
+      "none"
+     ],
+     [
+      4
+     ]
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      1,
+      6,
+      11,
+      12
+     ]
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "proof/equal-ring"
+     ],
+     []
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      14
+     ]
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      0,
+      13,
+      15
+     ]
+    ]
+   ],
+   "root": 16
+  },
+  "checker_denials": null,
+  "dispatch": {
+   "accepted": 1,
+   "completed": 1,
+   "continuations": 1,
+   "matched": 1
+  },
+  "host_registry_size": 0,
+  "paid": 2944,
+  "probe": "ring-equality",
+  "proof": "proof/equal-ring",
+  "task": "task/equal",
+  "value": true,
+  "work": {
+   "B_export": 852,
+   "B_node": 2067,
+   "B_proposal": 1,
+   "B_read": 3,
+   "B_task": 1,
+   "B_verify": 1,
+   "dispatch_capability_match": 1,
+   "dispatch_continuation": 1,
+   "dispatch_expression": 3,
+   "dispatch_unify": 5,
+   "ring_add": 1,
+   "ring_product": 2,
+   "ring_visit": 6
+  }
+ },
+ {
+  "accepted": true,
+  "certificate": {
+   "nodes": [
+    [
+     "symbol",
+     [
+      "str",
+      "proof"
+     ],
+     []
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "task/square-leading"
+     ],
+     []
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "term/mul"
+     ],
+     []
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "term/var"
+     ],
+     []
+    ],
+    [
+     "atom",
+     [
+      "str",
+      "x"
+     ],
+     []
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      2,
+      5,
+      5
+     ]
+    ],
+    [
+     "tuple",
+     [
+      "none"
+     ],
+     [
+      4
+     ]
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      1,
+      6,
+      7
+     ]
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "proof/square-leading"
+     ],
+     []
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      9
+     ]
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      0,
+      8,
+      10
+     ]
+    ]
+   ],
+   "root": 11
+  },
+  "checker_denials": null,
+  "dispatch": {
+   "accepted": 1,
+   "completed": 1,
+   "continuations": 1,
+   "matched": 1
+  },
+  "host_registry_size": 0,
+  "paid": 2917,
+  "probe": "square-leading",
+  "proof": "proof/square-leading",
+  "task": "task/square-leading",
+  "value": true,
+  "work": {
+   "B_export": 847,
+   "B_leading_select": 2,
+   "B_node": 2045,
+   "B_proposal": 1,
+   "B_read": 5,
+   "B_recursive_check": 1,
+   "B_task": 1,
+   "dispatch_capability_match": 1,
+   "dispatch_continuation": 1,
+   "dispatch_expression": 3,
+   "dispatch_unify": 4,
+   "ring_product": 3,
+   "ring_visit": 3
+  }
+ },
+ {
+  "accepted": true,
+  "certificate": {
+   "nodes": [
+    [
+     "symbol",
+     [
+      "str",
+      "proof"
+     ],
+     []
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "task/compact-table"
+     ],
+     []
+    ],
+    [
+     "atom",
+     [
+      "int",
+      1
+     ],
+     []
+    ],
+    [
+     "atom",
+     [
+      "int",
+      3
+     ],
+     []
+    ],
+    [
+     "tuple",
+     [
+      "none"
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    [
+     "tuple",
+     [
+      "none"
+     ],
+     [
+      4
+     ]
+    ],
+    [
+     "atom",
+     [
+      "int",
+      0
+     ],
+     []
+    ],
+    [
+     "tuple",
+     [
+      "none"
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "term/index"
+     ],
+     []
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "term/var"
+     ],
+     []
+    ],
+    [
+     "atom",
+     [
+      "str",
+      "_compact"
+     ],
+     []
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      9,
+      10
+     ]
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "term/const"
+     ],
+     []
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      12,
+      6
+     ]
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      8,
+      11,
+      13
+     ]
+    ],
+    [
+     "atom",
+     [
+      "bool",
+      true
+     ],
+     []
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      1,
+      5,
+      7,
+      14,
+      15
+     ]
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "proof/compact-table"
+     ],
+     []
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      17
+     ]
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      0,
+      16,
+      18
+     ]
+    ]
+   ],
+   "root": 19
+  },
+  "checker_denials": null,
+  "dispatch": {
+   "accepted": 1,
+   "completed": 1,
+   "continuations": 1,
+   "matched": 1
+  },
+  "host_registry_size": 0,
+  "paid": 2980,
+  "probe": "compact-table",
+  "proof": "proof/compact-table",
+  "task": "task/compact-table",
+  "value": [
+   [
+    0
+   ],
+   [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ]
+  ],
+  "work": {
+   "B_export": 855,
+   "B_node": 2076,
+   "B_proposal": 1,
+   "B_read": 22,
+   "B_task": 1,
+   "compact_scope": 1,
+   "compact_table_rows": 3,
+   "dispatch_capability_match": 1,
+   "dispatch_continuation": 1,
+   "dispatch_expression": 3,
+   "dispatch_unify": 6,
+   "semantic_check": 1,
+   "semantic_scalar": 9
+  }
+ },
+ {
+  "accepted": true,
+  "certificate": {
+   "nodes": [
+    [
+     "symbol",
+     [
+      "str",
+      "proof"
+     ],
+     []
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "task/compact-component"
+     ],
+     []
+    ],
+    [
+     "atom",
+     [
+      "int",
+      1
+     ],
+     []
+    ],
+    [
+     "atom",
+     [
+      "int",
+      10
+     ],
+     []
+    ],
+    [
+     "tuple",
+     [
+      "none"
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    [
+     "tuple",
+     [
+      "none"
+     ],
+     [
+      4
+     ]
+    ],
+    [
+     "atom",
+     [
+      "int",
+      0
+     ],
+     []
+    ],
+    [
+     "tuple",
+     [
+      "none"
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "term/eq"
+     ],
+     []
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "term/mod"
+     ],
+     []
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "term/index"
+     ],
+     []
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "term/var"
+     ],
+     []
+    ],
+    [
+     "atom",
+     [
+      "str",
+      "_compact"
+     ],
+     []
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      11,
+      12
+     ]
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "term/const"
+     ],
+     []
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      14,
+      6
+     ]
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      10,
+      13,
+      15
+     ]
+    ],
+    [
+     "atom",
+     [
+      "int",
+      2
+     ],
+     []
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      14,
+      17
+     ]
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      9,
+      16,
+      18
+     ]
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      8,
+      19,
+      15
+     ]
+    ],
+    [
+     "tuple",
+     [
+      "none"
+     ],
+     [
+      20
+     ]
+    ],
+    [
+     "tuple",
+     [
+      "none"
+     ],
+     [
+      16
+     ]
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      1,
+      5,
+      7,
+      21,
+      22
+     ]
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "proof/compact-fibre"
+     ],
+     []
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      24
+     ]
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      0,
+      23,
+      25
+     ]
+    ]
+   ],
+   "root": 26
+  },
+  "checker_denials": null,
+  "dispatch": {
+   "accepted": 1,
+   "completed": 1,
+   "continuations": 1,
+   "matched": 1
+  },
+  "host_registry_size": 0,
+  "paid": 3053,
+  "probe": "compact-fibre",
+  "proof": "proof/compact-fibre",
+  "task": "task/compact-component",
+  "value": [
+   5,
+   30
+  ],
+  "work": {
+   "B_export": 862,
+   "B_node": 2128,
+   "B_proposal": 1,
+   "B_read": 20,
+   "B_task": 1,
+   "compact_crt": 1,
+   "compact_degree": 1,
+   "compact_difference": 3,
+   "compact_scope": 13,
+   "dispatch_capability_match": 1,
+   "dispatch_continuation": 1,
+   "dispatch_expression": 3,
+   "dispatch_unify": 6,
+   "semantic_check": 1,
+   "semantic_scalar": 11
+  }
+ }
+]

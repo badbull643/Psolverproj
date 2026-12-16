@@ -1,0 +1,409 @@
+{
+ "direct_host_dependency": 18,
+ "distinct_host_operations": 27,
+ "host_free": 7,
+ "host_free_leaf_rules": 5,
+ "host_free_reachable_task_heads": [
+  "task/compact-component",
+  "task/compact-table",
+  "task/equal",
+  "task/semantic",
+  "task/square-leading"
+ ],
+ "host_free_wrappers": 2,
+ "host_operations": {
+  "claim-obligation": 1,
+  "coefficient-obligations": 1,
+  "compact-contract-task": 1,
+  "compact-order": 1,
+  "compact-partition": 1,
+  "compact-tables": 1,
+  "freeze-obligation": 1,
+  "generator-combinations": 1,
+  "identity-obligation": 1,
+  "linear-candidates": 1,
+  "name-obligation": 1,
+  "ordered-context": 1,
+  "point-candidates": 1,
+  "potential-candidate": 1,
+  "residual-obligation": 1,
+  "ring-normal": 1,
+  "ring-zero": 1,
+  "semantic-complete": 1,
+  "semantic-prepare": 1,
+  "semantic-root": 1,
+  "square-candidates": 1,
+  "sum-body": 1,
+  "sum-bound": 1,
+  "sum-family": 1,
+  "symbolic-fibre-plan": 1,
+  "symbolic-order": 1,
+  "symbolic-statistic-task": 1
+ },
+ "root_kinds": [
+  "task/evaluate",
+  "task/construct",
+  "task/dispatch-root"
+ ],
+ "root_reachable_host_off": [],
+ "root_reachable_strict": [],
+ "rules": [
+  {
+   "definition": "definition/capability(acquired-5bb48dcc3e865cfe3608, logic/app(task/square-leading, tuple(logic/var(v0), logic/var(v1))), tuple(), logic/app(proof, tuple(logic/var(task), logic/app(proof/square-leading, tuple()))))",
+   "head": "task/square-leading",
+   "host_premises": [],
+   "name": "acquired-5bb48dcc3e865cfe3608",
+   "primitive_only_metadata": true,
+   "proof_operations": [
+    "proof/square-leading"
+   ],
+   "request_heads": []
+  },
+  {
+   "definition": "definition/capability(acquired-5bd676842d0128daa208, logic/app(task/equal, tuple(logic/var(v0), logic/var(v1), logic/var(v2))), tuple(), logic/app(proof, tuple(logic/var(task), logic/app(proof/equal-ring, tuple()))))",
+   "head": "task/equal",
+   "host_premises": [],
+   "name": "acquired-5bd676842d0128daa208",
+   "primitive_only_metadata": true,
+   "proof_operations": [
+    "proof/equal-ring"
+   ],
+   "request_heads": []
+  },
+  {
+   "definition": "definition/capability(acquired-57230f4661a038a6609e, logic/app(task/evaluate, tuple(logic/var(v0), logic/var(v1))), tuple(goal/request(logic/app(task/attained-extremum, tuple(logic/var(task))), logic/var(v2), logic/var(v3))), logic/app(proof, tuple(logic/var(task), logic/app(proof/recursive-evaluate, tuple(logic/var(v3))))))",
+   "head": "task/evaluate",
+   "host_premises": [],
+   "name": "acquired-57230f4661a038a6609e",
+   "primitive_only_metadata": false,
+   "proof_operations": [
+    "proof/recursive-evaluate"
+   ],
+   "request_heads": [
+    "task/attained-extremum"
+   ]
+  },
+  {
+   "definition": "definition/capability(acquired-7c08286ca21bb199a8c0, logic/app(task/square-decompose, tuple(logic/var(v0), logic/var(v1))), tuple(goal/host(ring-zero, tuple(logic/var(v0), logic/var(v1)), logic/literal(True))), logic/app(proof, tuple(logic/var(task), logic/app(proof/square-zero, tuple()))))",
+   "head": "task/square-decompose",
+   "host_premises": [
+    "ring-zero"
+   ],
+   "name": "acquired-7c08286ca21bb199a8c0",
+   "primitive_only_metadata": true,
+   "proof_operations": [
+    "proof/square-zero"
+   ],
+   "request_heads": []
+  },
+  {
+   "definition": "definition/capability(acquired-b372b6005fdfaf8ed647, logic/app(task/nonnegative-linear, tuple(logic/var(v0), logic/var(v1), logic/var(v2))), tuple(goal/host(linear-candidates, tuple(logic/var(task)), logic/var(v3))), logic/app(proof, tuple(logic/var(task), logic/app(proof/nonnegative-linear, tuple(logic/var(v3))))))",
+   "head": "task/nonnegative-linear",
+   "host_premises": [
+    "linear-candidates"
+   ],
+   "name": "acquired-b372b6005fdfaf8ed647",
+   "primitive_only_metadata": true,
+   "proof_operations": [
+    "proof/nonnegative-linear"
+   ],
+   "request_heads": []
+  },
+  {
+   "definition": "definition/capability(acquired-bc010dc2e5a5afd7db35, logic/app(task/dispatch-root, tuple(logic/var(v0))), tuple(goal/request(logic/app(task/attained-extremum, tuple(logic/var(v0))), logic/var(v1), logic/var(v2))), logic/app(proof, tuple(logic/var(task), logic/app(proof/dispatch-root, tuple(logic/app(proof, tuple(logic/var(v0), logic/app(proof/recursive-evaluate, tuple(logic/var(v2))))))))))",
+   "head": "task/dispatch-root",
+   "host_premises": [],
+   "name": "acquired-bc010dc2e5a5afd7db35",
+   "primitive_only_metadata": false,
+   "proof_operations": [
+    "proof/dispatch-root",
+    "proof/recursive-evaluate"
+   ],
+   "request_heads": [
+    "task/attained-extremum"
+   ]
+  },
+  {
+   "definition": "definition/capability(acquired-0bd3862773b1e5589e8a, logic/app(task/attained-extremum, tuple(logic/var(v0))), tuple(goal/host(point-candidates, tuple(logic/var(v0)), logic/var(v1)), goal/request(logic/app(task/nonnegative, tuple(logic/var(v0), logic/var(v1))), logic/var(v2), logic/var(v3))), logic/app(proof, tuple(logic/var(task), logic/app(proof/recursive-attained, tuple(logic/var(v3))))))",
+   "head": "task/attained-extremum",
+   "host_premises": [
+    "point-candidates"
+   ],
+   "name": "acquired-0bd3862773b1e5589e8a",
+   "primitive_only_metadata": false,
+   "proof_operations": [
+    "proof/recursive-attained"
+   ],
+   "request_heads": [
+    "task/nonnegative"
+   ]
+  },
+  {
+   "definition": "definition/capability(acquired-c7a417a13b46c21d6e24, logic/app(task/square-decompose, tuple(logic/var(v0), logic/var(v1))), tuple(goal/request(logic/app(task/square-leading, tuple(logic/var(v0), logic/var(v1))), logic/literal(True), logic/var(v2)), goal/host(square-candidates, tuple(logic/var(v0), logic/var(v1)), logic/var(v3)), goal/host(identity-obligation, tuple(logic/var(v0), logic/project(logic/var(v3), tuple(0)), logic/project(logic/var(v3), tuple(1)), logic/project(logic/var(v3), tuple(2)), logic/var(v1)), logic/var(v4)), goal/request(logic/var(v4), logic/literal(True), logic/var(v5)), goal/request(logic/app(task/square-decompose, tuple(logic/project(logic/var(v3), tuple(2)), logic/var(v1))), logic/literal(True), logic/var(v6))), logic/app(proof, tuple(logic/var(task), logic/app(proof/square-step, tuple(logic/var(v6), logic/var(v5))))))",
+   "head": "task/square-decompose",
+   "host_premises": [
+    "square-candidates",
+    "identity-obligation"
+   ],
+   "name": "acquired-c7a417a13b46c21d6e24",
+   "primitive_only_metadata": false,
+   "proof_operations": [
+    "proof/square-step"
+   ],
+   "request_heads": [
+    "task/square-leading",
+    null,
+    "task/square-decompose"
+   ]
+  },
+  {
+   "definition": "definition/capability(acquired-972c201d349c94a21249, logic/app(task/nonnegative, tuple(logic/var(v0), logic/var(v1))), tuple(goal/host(ordered-context, tuple(logic/var(v0), logic/var(v1)), logic/var(v2)), goal/host(generator-combinations, tuple(), logic/var(v3)), goal/host(coefficient-obligations, tuple(logic/var(v2), logic/var(v3)), logic/var(v4)), goal/request(logic/var(v4), logic/var(v5), logic/var(v6)), goal/host(residual-obligation, tuple(logic/var(v2), logic/var(v3), logic/var(v4), logic/var(v5)), logic/var(v7)), goal/request(logic/var(v7), logic/literal(True), logic/var(v8))), logic/app(proof, tuple(logic/var(task), logic/app(proof/recursive-cone, tuple(logic/var(v3), logic/var(v6), logic/var(v8))))))",
+   "head": "task/nonnegative",
+   "host_premises": [
+    "ordered-context",
+    "generator-combinations",
+    "coefficient-obligations",
+    "residual-obligation"
+   ],
+   "name": "acquired-972c201d349c94a21249",
+   "primitive_only_metadata": false,
+   "proof_operations": [
+    "proof/recursive-cone"
+   ],
+   "request_heads": [
+    null,
+    null
+   ]
+  },
+  {
+   "definition": "definition/capability(acquired-64a7fe0b0bc25497a81f, logic/app(task/reduce, tuple(logic/var(v0), logic/var(v1))), tuple(goal/host(ring-normal, tuple(logic/var(task)), logic/var(v2))), logic/app(proof, tuple(logic/var(task), logic/app(proof/ring-normal, tuple(logic/var(v2))))))",
+   "head": "task/reduce",
+   "host_premises": [
+    "ring-normal"
+   ],
+   "name": "acquired-64a7fe0b0bc25497a81f",
+   "primitive_only_metadata": true,
+   "proof_operations": [
+    "proof/ring-normal"
+   ],
+   "request_heads": []
+  },
+  {
+   "definition": "definition/capability(acquired-950435f1a60aad71b45c, logic/app(task/evaluate, tuple(logic/var(v0), logic/var(v1))), tuple(goal/host(freeze-obligation, tuple(logic/var(task)), logic/var(v2)), goal/request(logic/var(v2), logic/var(v3), logic/var(v4))), logic/app(proof, tuple(logic/var(task), logic/app(proof/evaluate, tuple(logic/var(v4))))))",
+   "head": "task/evaluate",
+   "host_premises": [
+    "freeze-obligation"
+   ],
+   "name": "acquired-950435f1a60aad71b45c",
+   "primitive_only_metadata": false,
+   "proof_operations": [
+    "proof/evaluate"
+   ],
+   "request_heads": [
+    null
+   ]
+  },
+  {
+   "definition": "definition/capability(acquired-f92ae973638d32a63d0e, logic/app(task/name, tuple(logic/var(v0))), tuple(goal/host(claim-obligation, tuple(logic/var(task)), logic/var(v1)), goal/request(logic/var(v1), logic/literal(True), logic/var(v2))), logic/app(proof, tuple(logic/var(task), logic/app(proof/name, tuple(logic/var(v2))))))",
+   "head": "task/name",
+   "host_premises": [
+    "claim-obligation"
+   ],
+   "name": "acquired-f92ae973638d32a63d0e",
+   "primitive_only_metadata": false,
+   "proof_operations": [
+    "proof/name"
+   ],
+   "request_heads": [
+    null
+   ]
+  },
+  {
+   "definition": "definition/capability(acquired-6009f14caba3c0e896dd, logic/app(task/potential, tuple(logic/var(v0), logic/var(v1), logic/var(v2))), tuple(goal/host(potential-candidate, tuple(logic/var(task)), logic/var(v3)), goal/host(name-obligation, tuple(logic/var(task), logic/var(v3)), logic/var(v4)), goal/request(logic/var(v4), logic/var(v5), logic/var(v6))), logic/app(proof, tuple(logic/var(task), logic/app(proof/potential, tuple(logic/var(v3), logic/var(v6), logic/tuple())))))",
+   "head": "task/potential",
+   "host_premises": [
+    "potential-candidate",
+    "name-obligation"
+   ],
+   "name": "acquired-6009f14caba3c0e896dd",
+   "primitive_only_metadata": false,
+   "proof_operations": [
+    "proof/potential"
+   ],
+   "request_heads": [
+    null
+   ]
+  },
+  {
+   "definition": "definition/capability(acquired-13940d3e9a87971a04fc, logic/app(task/reduce, tuple(logic/var(v0), logic/var(v1))), tuple(goal/host(sum-body, tuple(logic/var(task)), logic/var(v2)), goal/request(logic/var(v2), logic/var(v3), logic/var(v4)), goal/host(sum-family, tuple(logic/var(task), logic/var(v3)), logic/var(v5)), goal/request(logic/var(v5), logic/var(v6), logic/var(v7)), goal/host(sum-bound, tuple(logic/var(task), logic/var(v3), logic/var(v6)), logic/var(v8))), logic/app(proof, tuple(logic/var(task), logic/app(proof/telescope, tuple(logic/var(v8), logic/var(v4), logic/var(v7))))))",
+   "head": "task/reduce",
+   "host_premises": [
+    "sum-body",
+    "sum-family",
+    "sum-bound"
+   ],
+   "name": "acquired-13940d3e9a87971a04fc",
+   "primitive_only_metadata": false,
+   "proof_operations": [
+    "proof/telescope"
+   ],
+   "request_heads": [
+    null,
+    null
+   ]
+  },
+  {
+   "definition": "definition/capability(acquired-217063ded12759e8e2f9, logic/app(task/compact-table, tuple(logic/var(v0), logic/var(v1), logic/var(v2), logic/var(v3))), tuple(), logic/app(proof, tuple(logic/var(task), logic/app(proof/compact-table, tuple()))))",
+   "head": "task/compact-table",
+   "host_premises": [],
+   "name": "acquired-217063ded12759e8e2f9",
+   "primitive_only_metadata": true,
+   "proof_operations": [
+    "proof/compact-table"
+   ],
+   "request_heads": []
+  },
+  {
+   "definition": "definition/capability(acquired-6c13ef4a7402e98c04e8, logic/app(task/compact-component, tuple(logic/var(v0), logic/var(v1), logic/var(v2), logic/var(v3))), tuple(), logic/app(proof, tuple(logic/var(task), logic/app(proof/compact-fibre, tuple()))))",
+   "head": "task/compact-component",
+   "host_premises": [],
+   "name": "acquired-6c13ef4a7402e98c04e8",
+   "primitive_only_metadata": true,
+   "proof_operations": [
+    "proof/compact-fibre"
+   ],
+   "request_heads": []
+  },
+  {
+   "definition": "definition/capability(acquired-00bbbbe1ff53b4561557, logic/app(task/compact-contract, tuple(logic/var(v0), logic/var(v1), logic/var(v2))), tuple(goal/host(compact-order, tuple(logic/var(task)), logic/var(v3))), logic/app(proof, tuple(logic/var(task), logic/app(proof/compact-contract, tuple(logic/var(v1))))))",
+   "head": "task/compact-contract",
+   "host_premises": [
+    "compact-order"
+   ],
+   "name": "acquired-00bbbbe1ff53b4561557",
+   "primitive_only_metadata": true,
+   "proof_operations": [
+    "proof/compact-contract"
+   ],
+   "request_heads": []
+  },
+  {
+   "definition": "definition/capability(acquired-363c33bed87f7776c08f, logic/app(task/evaluate, tuple(logic/var(v0), logic/var(v1))), tuple(goal/host(symbolic-statistic-task, tuple(logic/var(task)), logic/var(v2)), goal/request(logic/var(v2), logic/var(v3), logic/var(v4))), logic/app(proof, tuple(logic/var(task), logic/app(proof/symbolic-root, tuple(logic/var(v4))))))",
+   "head": "task/evaluate",
+   "host_premises": [
+    "symbolic-statistic-task"
+   ],
+   "name": "acquired-363c33bed87f7776c08f",
+   "primitive_only_metadata": false,
+   "proof_operations": [
+    "proof/symbolic-root"
+   ],
+   "request_heads": [
+    null
+   ]
+  },
+  {
+   "definition": "definition/capability(acquired-b99f04b59753c22b4e05, logic/app(task/evaluate, tuple(logic/var(v0), logic/var(v1))), tuple(goal/host(compact-partition, tuple(logic/var(task)), logic/var(v2)), goal/request-all(logic/var(v2), logic/var(v3), logic/var(v4))), logic/app(proof, tuple(logic/var(task), logic/app(proof/compact-product, tuple(logic/var(v4))))))",
+   "head": "task/evaluate",
+   "host_premises": [
+    "compact-partition"
+   ],
+   "name": "acquired-b99f04b59753c22b4e05",
+   "primitive_only_metadata": false,
+   "proof_operations": [
+    "proof/compact-product"
+   ],
+   "request_heads": [
+    null
+   ]
+  },
+  {
+   "definition": "definition/capability(acquired-015a00a20c0df81cbd1f, logic/app(task/compact-component, tuple(logic/var(v0), logic/var(v1), logic/var(v2), logic/var(v3))), tuple(goal/host(symbolic-fibre-plan, tuple(logic/var(task)), logic/var(v4))), logic/app(proof, tuple(logic/var(task), logic/app(proof/compact-symbolic-fibre, tuple(logic/var(v4))))))",
+   "head": "task/compact-component",
+   "host_premises": [
+    "symbolic-fibre-plan"
+   ],
+   "name": "acquired-015a00a20c0df81cbd1f",
+   "primitive_only_metadata": true,
+   "proof_operations": [
+    "proof/compact-symbolic-fibre"
+   ],
+   "request_heads": []
+  },
+  {
+   "definition": "definition/capability(acquired-dd3a1808a079e9f690f7, logic/app(task/compact-component, tuple(logic/var(v0), logic/var(v1), logic/var(v2), logic/var(v3))), tuple(goal/host(compact-tables, tuple(logic/var(task)), logic/var(v4)), goal/request-all(logic/var(v4), logic/var(v5), logic/var(v6)), goal/host(compact-contract-task, tuple(logic/var(task), logic/var(v5)), logic/var(v7)), goal/request(logic/var(v7), logic/var(v8), logic/var(v9))), logic/app(proof, tuple(logic/var(task), logic/app(proof/compact-network, tuple(logic/var(v6), logic/var(v9))))))",
+   "head": "task/compact-component",
+   "host_premises": [
+    "compact-tables",
+    "compact-contract-task"
+   ],
+   "name": "acquired-dd3a1808a079e9f690f7",
+   "primitive_only_metadata": false,
+   "proof_operations": [
+    "proof/compact-network"
+   ],
+   "request_heads": [
+    null,
+    null
+   ]
+  },
+  {
+   "definition": "definition/capability(acquired-ab718208c26b86ef7eb9, logic/app(task/semantic, tuple(logic/var(v0), logic/var(v1))), tuple(), logic/app(proof, tuple(logic/var(task), logic/app(proof/semantic-leaf, tuple()))))",
+   "head": "task/semantic",
+   "host_premises": [],
+   "name": "acquired-ab718208c26b86ef7eb9",
+   "primitive_only_metadata": true,
+   "proof_operations": [
+    "proof/semantic-leaf"
+   ],
+   "request_heads": []
+  },
+  {
+   "definition": "definition/capability(acquired-85b5243de7fe16ac680c, logic/app(task/evaluate, tuple(logic/var(v0), logic/var(v1))), tuple(goal/host(semantic-root, tuple(logic/var(task)), logic/var(v2)), goal/request(logic/var(v2), logic/var(v3), logic/var(v4))), logic/app(proof, tuple(logic/var(task), logic/app(proof/semantic-root, tuple(logic/var(v4))))))",
+   "head": "task/evaluate",
+   "host_premises": [
+    "semantic-root"
+   ],
+   "name": "acquired-85b5243de7fe16ac680c",
+   "primitive_only_metadata": false,
+   "proof_operations": [
+    "proof/semantic-root"
+   ],
+   "request_heads": [
+    null
+   ]
+  },
+  {
+   "definition": "definition/capability(acquired-03e697c9f9f448e7d1ee, logic/app(task/semantic, tuple(logic/var(v0), logic/var(v1))), tuple(goal/host(semantic-prepare, tuple(logic/var(task)), logic/var(v2)), goal/request-all(logic/var(v2), logic/var(v3), logic/var(v4)), goal/host(semantic-complete, tuple(logic/var(task), logic/var(v3)), logic/var(v5)), goal/request-all(logic/var(v5), logic/var(v6), logic/var(v7))), logic/app(proof, tuple(logic/var(task), logic/app(proof/semantic-step, tuple(logic/var(v4), logic/var(v7))))))",
+   "head": "task/semantic",
+   "host_premises": [
+    "semantic-prepare",
+    "semantic-complete"
+   ],
+   "name": "acquired-03e697c9f9f448e7d1ee",
+   "primitive_only_metadata": false,
+   "proof_operations": [
+    "proof/semantic-step"
+   ],
+   "request_heads": [
+    null,
+    null
+   ]
+  },
+  {
+   "definition": "definition/capability(acquired-eb97cfc90db1aeceef0c, logic/app(task/symbolic-statistic, tuple(logic/var(v0), logic/var(v1), logic/var(v2), logic/var(v3))), tuple(goal/host(symbolic-order, tuple(logic/var(task)), logic/var(v4))), logic/app(proof, tuple(logic/var(task), logic/app(proof/symbolic-statistic, tuple(logic/var(v4))))))",
+   "head": "task/symbolic-statistic",
+   "host_premises": [
+    "symbolic-order"
+   ],
+   "name": "acquired-eb97cfc90db1aeceef0c",
+   "primitive_only_metadata": true,
+   "proof_operations": [
+    "proof/symbolic-statistic"
+   ],
+   "request_heads": []
+  }
+ ],
+ "strict_reachable_task_heads": [],
+ "total": 25
+}

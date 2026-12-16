@@ -1,0 +1,149 @@
+[
+ {
+  "accepted": false,
+  "checker_denials": {
+   "proof/semantic-leaf": 1
+  },
+  "dispatch": {
+   "blocked_host:semantic-prepare": 1,
+   "completed": 1,
+   "continuations": 2,
+   "matched": 2,
+   "premise_rejected": 1,
+   "proof_rejected": 1
+  },
+  "host_registry_size": 0,
+  "paid": 2926,
+  "probe": "semantic-scalar",
+  "reason": "no acquired checked capability",
+  "task": "task/semantic",
+  "work": {
+   "B_export": 835,
+   "B_node": 2071,
+   "B_proposal": 2,
+   "B_task": 1,
+   "B_verify": 1,
+   "dispatch_blocked_host": 1,
+   "dispatch_capability_match": 2,
+   "dispatch_continuation": 2,
+   "dispatch_expression": 3,
+   "dispatch_unify": 8
+  }
+ },
+ {
+  "accepted": false,
+  "checker_denials": {
+   "proof/equal-ring": 1
+  },
+  "dispatch": {
+   "completed": 1,
+   "continuations": 1,
+   "matched": 1,
+   "proof_rejected": 1
+  },
+  "host_registry_size": 0,
+  "paid": 2914,
+  "probe": "ring-equality",
+  "reason": "no acquired checked capability",
+  "task": "task/equal",
+  "work": {
+   "B_export": 835,
+   "B_node": 2066,
+   "B_proposal": 1,
+   "B_task": 1,
+   "B_verify": 1,
+   "dispatch_capability_match": 1,
+   "dispatch_continuation": 1,
+   "dispatch_expression": 3,
+   "dispatch_unify": 5
+  }
+ },
+ {
+  "accepted": false,
+  "checker_denials": {
+   "proof/square-leading": 1
+  },
+  "dispatch": {
+   "completed": 1,
+   "continuations": 1,
+   "matched": 1,
+   "proof_rejected": 1
+  },
+  "host_registry_size": 0,
+  "paid": 2891,
+  "probe": "square-leading",
+  "reason": "no acquired checked capability",
+  "task": "task/square-leading",
+  "work": {
+   "B_export": 835,
+   "B_node": 2044,
+   "B_proposal": 1,
+   "B_task": 1,
+   "B_verify": 1,
+   "dispatch_capability_match": 1,
+   "dispatch_continuation": 1,
+   "dispatch_expression": 3,
+   "dispatch_unify": 4
+  }
+ },
+ {
+  "accepted": false,
+  "checker_denials": {
+   "proof/compact-table": 1
+  },
+  "dispatch": {
+   "completed": 1,
+   "continuations": 1,
+   "matched": 1,
+   "proof_rejected": 1
+  },
+  "host_registry_size": 0,
+  "paid": 2900,
+  "probe": "compact-table",
+  "reason": "no acquired checked capability",
+  "task": "task/compact-table",
+  "work": {
+   "B_export": 835,
+   "B_node": 2051,
+   "B_proposal": 1,
+   "B_task": 1,
+   "B_verify": 1,
+   "dispatch_capability_match": 1,
+   "dispatch_continuation": 1,
+   "dispatch_expression": 3,
+   "dispatch_unify": 6
+  }
+ },
+ {
+  "accepted": false,
+  "checker_denials": {
+   "proof/compact-fibre": 1
+  },
+  "dispatch": {
+   "blocked_host:compact-tables": 1,
+   "blocked_host:symbolic-fibre-plan": 1,
+   "completed": 1,
+   "continuations": 3,
+   "matched": 3,
+   "premise_rejected": 2,
+   "proof_rejected": 1
+  },
+  "host_registry_size": 0,
+  "paid": 3022,
+  "probe": "compact-fibre",
+  "reason": "no acquired checked capability",
+  "task": "task/compact-component",
+  "work": {
+   "B_export": 835,
+   "B_node": 2153,
+   "B_proposal": 3,
+   "B_task": 1,
+   "B_verify": 1,
+   "dispatch_blocked_host": 2,
+   "dispatch_capability_match": 3,
+   "dispatch_continuation": 3,
+   "dispatch_expression": 3,
+   "dispatch_unify": 18
+  }
+ }
+]
