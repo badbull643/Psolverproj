@@ -1,0 +1,33 @@
+{
+  "arbitrary_rule_rejected": true,
+  "arithmetic": true,
+  "boolean_numeric_separation": true,
+  "cold_exposed_claim_replayed": true,
+  "denied_expression_unresolved": true,
+  "denied_ops": true,
+  "empty_derived_library": true,
+  "exact_rational": true,
+  "foreign_checkpoint_refused": true,
+  "foreign_goal_rejected": true,
+  "forged_truth_rejected": true,
+  "local_proof_accepts": true,
+  "missing_premise_rejected": true,
+  "pause_not_certified": true,
+  "resume_exact_log": true,
+  "resume_exact_paid_certificate": true,
+  "resumed_exposed_claim_replayed": true,
+  "truth_accepts": true,
+  "wrong_value_rejected": true,
+  "zero_division_rejected": true
+}
+Traceback (most recent call last):
+  File "/workspace/scratch/fc3bd14b7cf8/PSolver/v211_discovery/dev/mechanics.py", line 62, in <module>
+    try:run()
+        ^^^^^
+  File "/workspace/scratch/fc3bd14b7cf8/PSolver/v211_discovery/dev/mechanics.py", line 58, in run
+    capped=worker('cap',cfg=cap)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/fc3bd14b7cf8/PSolver/v211_discovery/dev/mechanics.py", line 41, in worker
+    if r.returncode!=expect:raise RuntimeError((directory,r.returncode,r.stderr,r.stdout))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: ('cap', 1, 'Traceback (most recent call last):\n  File "<frozen runpy>", line 198, in _run_module_as_main\n  File "<frozen runpy>", line 88, in _run_code\n  File "/workspace/scratch/fc3bd14b7cf8/PSolver/v211_discovery/strict_source/psolve/worker.py", line 136, in <module>\n    if __name__==\'__main__\':main()\n                            ^^^^^^\n  File "/workspace/scratch/fc3bd14b7cf8/PSolver/v211_discovery/strict_source/psolve/worker.py", line 78, in main\n    task=B.mission_task(a,d)\n         ^^^^^^^^^^^^^^^^^^^\n  File "/workspace/scratch/fc3bd14b7cf8/PSolver/v211_discovery/strict_source/psolve/base_engine.py", line 26, in mission_task\n    return req(a,\'evaluate\',a.term(R.decode(d[\'term\'])),a.datum(d[\'parameters\']))\n                                                        ^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/workspace/scratch/fc3bd14b7cf8/PSolver/v211_discovery/strict_source/psolve/base_objects.py", line 58, in datum\n    return self.make(\'record\',tuple(self.make(\'pair\',(self.atom(k),self.datum(v))) for k,v in x.items()))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/workspace/scratch/fc3bd14b7cf8/PSolver/v211_discovery/strict_source/psolve/base_objects.py", line 58, in <genexpr>\n    return self.make(\'record\',tuple(self.make(\'pair\',(self.atom(k),self.datum(v))) for k,v in x.items()))\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/workspace/scratch/fc3bd14b7cf8/PSolver/v211_discovery/strict_source/psolve/base_objects.py", line 29, in make\n    self.pay(\'B_node\',1+len(children))\n  File "/workspace/scratch/fc3bd14b7cf8/PSolver/v211_discovery/strict_source/psolve/base_objects.py", line 27, in pay\n    if self.m is not None:self.m.pay(k,n)\n                          ^^^^^^^^^^^^^^^\n  File "/workspace/scratch/fc3bd14b7cf8/PSolver/v211_discovery/strict_source/psolve/residual_unified.py", line 12, in pay\n    if self.paid+n>self.cap:raise Stop(\'paid cap\')\n                            ^^^^^^^^^^^^^^^^^^^^^^\npsolve.residual_unified.Stop: paid cap\n', '')

@@ -75,15 +75,29 @@ def main():
     a=O.Arena(None if saved else m)
     if d['kind']!='evaluate':
         atomic(out/'result.json',dict(status='outside_format',verified=False,identity=ids));return
-    task=B.mission_task(a,d)
-    if saved:
-        en=D.Discovery.restore(a,m,task,c,saved['state'])
-        m.paid=saved['paid'];m.count=collections.Counter(saved['counts'])
-        a.m=m
-    else:
-        en=D.Discovery(a,m,task,c)
-        if not claimable(en.root):
-            atomic(out/'result.json',dict(status='outside_format',verified=False,identity=ids,reason='strict prototype proves closed Boolean claims only'));return
+    try:
+        task=B.mission_task(a,d)
+        if saved:
+            en=D.Discovery.restore(a,m,task,c,saved['state'])
+            m.paid=saved['paid'];m.count=collections.Counter(saved['counts'])
+            a.m=m
+        else:
+            en=D.Discovery(a,m,task,c)
+            if not claimable(en.root):
+                atomic(out/'result.json',dict(status='outside_format',verified=False,identity=ids,reason='strict prototype proves closed Boolean claims only'));return
+    except U.Stop as e:
+        # Initialization may exhaust a tiny budget before a search frontier
+        # exists. Preserve a terminal ledger instead of a traceback or retry.
+        # Resume failures keep the existing checkpoint and log untouched.
+        if saved:raise
+        reason=str(e)
+        h,n=append(lp,[dict(status='terminal_unresolved',stage='task_construction',
+                            reason=reason,paid=m.paid,identity=ids)],h,n)
+        atomic(out/'result.json',dict(status='unresolved',verified=False,identity=ids,
+            reason=reason,stage='task_construction',paid=m.paid,counts=dict(m.count),
+            elapsed_seconds=previous+time.monotonic()-start,exactly_resumable=False,
+            log_hash=h,log_events=n))
+        return
     def elapsed():return previous+time.monotonic()-start
     def flush():
         nonlocal h,n
