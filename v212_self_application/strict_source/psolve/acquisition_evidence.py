@@ -7,12 +7,23 @@ by publication may issue one. Nothing is accepted from a literal mission.
 from . import base_objects as O
 from .program_kernel import Invalid
 
+def catalogue_parts(cat):
+    if cat.op!='session/catalogue' or len(cat.args) not in (4,5):raise Invalid('session catalogue shape')
+    recursive=cat.args[4] if len(cat.args)==5 else None
+    if recursive is not None and (recursive.op!='session/recursive' or len(recursive.args)!=1 or recursive.args[0].kind!='tuple' or not recursive.args[0].args):
+        raise Invalid('recursive catalogue envelope')
+    return (*cat.args[:4],recursive)
+
+def activation_parts(p):
+    if p.op!='session/activation' or len(p.args) not in (3,4):raise Invalid('session activation shape')
+    return (*p.args[:3],p.args[3] if len(p.args)==4 else None)
+
 def projection(a,cat):
-    ps,gs,receipt,origin=O.need(cat,'session/catalogue',4)
+    ps,gs,receipt,origin,recursive=catalogue_parts(cat)
     # V155 factoring: activation reads the dispatch state, grammar and
     # candidate policy, not the whole historical proof/experiment record.
     chosen=a.atom(None) if origin.kind=='atom' else O.need(origin,'session/policy-origin',2)[1].args[3]
-    return a.call('session/activation',ps,gs,chosen)
+    return a.call('session/activation',ps,gs,chosen,*((recursive,) if recursive is not None else ()))
 
 class Book:
     """One retained immutable region, local to this live session."""
@@ -28,10 +39,10 @@ class Book:
             self.m.pay('acquisition_region_miss');return None
         self.m.pay('acquisition_projection_guard')
         scope,source,proj,ordinal=O.need(r,'session/checked-acquisition-region',4)
-        ps,gs,receipts,origin=O.need(cat,'session/catalogue',4)
-        p,g,chosen=O.need(proj,'session/activation',3)
+        ps,gs,receipts,origin,recursive=catalogue_parts(cat)
+        p,g,chosen,rs=activation_parts(proj)
         want=origin if origin.kind=='atom' else O.need(origin,'session/policy-origin',2)[1].args[3]
-        if p is not ps or g is not gs or chosen is not want or type(ordinal.atom) is not int or ordinal.atom<0:
+        if p is not ps or g is not gs or chosen is not want or rs is not recursive or type(ordinal.atom) is not int or ordinal.atom<0:
             raise Invalid('foreign acquisition activation projection')
         self.m.pay('acquisition_region_hit');return r
     def publish_checked(self,cat,ordinal):
@@ -65,7 +76,7 @@ class PriorRegions:
     """
     def __init__(self,a,m,cat):
         self.m=m;self.cat=cat
-        ps,gs,receipts,policy=O.need(cat,'session/catalogue',4)
+        ps,gs,receipts,policy,recursive=catalogue_parts(cat)
         self.regions={
             'source':set(receipts.args),
             'program_example':set(ps.args[1].args),

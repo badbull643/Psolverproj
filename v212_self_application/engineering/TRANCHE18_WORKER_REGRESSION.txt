@@ -1,0 +1,356 @@
+RUN worker_control
+{
+  "fixture": "exposed closed propositional wiring only",
+  "uninterrupted": "certified_claim",
+  "interruption": "paused",
+  "resumed": "certified_claim",
+  "same_certificate": true,
+  "same_paid_ledger": true,
+  "same_append_only_event_hash": true,
+  "same_append_only_event_bytes": true,
+  "paid": 2040,
+  "events": 87,
+  "initial_library": 0,
+  "initial_grammar_definitions": 0,
+  "primary_discovery": false
+}
+RUN worker_control_tranche2
+{
+  "fixture": "exposed shared-pending propositional wiring only",
+  "shared_waiters_at_pause": 2,
+  "uninterrupted": "certified_claim",
+  "interruption": "paused",
+  "resumed": "certified_claim",
+  "same_certificate": true,
+  "same_paid_ledger": true,
+  "same_append_only_event_hash": true,
+  "same_append_only_event_bytes": true,
+  "paid": 1876,
+  "events": 77,
+  "initial_library": 0,
+  "initial_grammar_definitions": 0,
+  "primary_discovery": false
+}
+RUN worker_control_tranche4
+{
+  "fixture": "exposed closed failed-return structural control",
+  "status": "unresolved",
+  "initial_library": 0,
+  "initial_grammar_definitions": 0,
+  "generated_cut": true,
+  "generated_support_task": true,
+  "generated_dependent_return": true,
+  "did_not_certify": true,
+  "paid": 4814,
+  "events": 240,
+  "primary_discovery": false
+}
+RUN worker_control_tranche5
+{
+  "fixture": "exposed grammar and equivalence structural wiring only",
+  "status": "paused",
+  "expansions": 700,
+  "initial_library": 0,
+  "initial_grammar_definitions": 0,
+  "observed": {
+    "acquired_grammar_definition": 1,
+    "grammar_route_deferred": 1,
+    "grammar_route_reopened": 1,
+    "grammar_definition_invoked": 3,
+    "grammar_named_witness_observed": 5,
+    "equivalent_witness_deferred": 1
+  },
+  "paid": 157379,
+  "events": 2205,
+  "same_state": true,
+  "same_paid_ledger": true,
+  "same_append_only_event_hash": true,
+  "same_append_only_event_bytes": true,
+  "primary_discovery": false
+}
+RUN worker_control_tranche6
+{
+  "fixture": "exposed meta-policy wiring only",
+  "initial_library": 0,
+  "initial_grammar_definitions": 0,
+  "expansions": 300,
+  "trial_pause": 258,
+  "lease_pause": 267,
+  "trials": [
+    {
+      "branch": "incumbent",
+      "checked": 1,
+      "clone_paid": 15879,
+      "outcome": "searching",
+      "paid": 76175,
+      "search_paid": 2418,
+      "status": "policy_trial_observed",
+      "steps": 24,
+      "trial_paid": 20446,
+      "worklets": [
+        128,
+        129,
+        130,
+        127,
+        126,
+        131,
+        125,
+        132,
+        116,
+        126,
+        132,
+        129,
+        133,
+        134,
+        135,
+        124,
+        27,
+        136,
+        137,
+        138,
+        119,
+        124,
+        134,
+        139
+      ]
+    },
+    {
+      "branch": "candidate",
+      "checked": 1,
+      "clone_paid": 15879,
+      "outcome": "searching",
+      "paid": 99084,
+      "search_paid": 2323,
+      "status": "policy_trial_observed",
+      "steps": 24,
+      "trial_paid": 20299,
+      "worklets": [
+        127,
+        128,
+        129,
+        130,
+        127,
+        126,
+        131,
+        131,
+        125,
+        132,
+        116,
+        126,
+        132,
+        129,
+        133,
+        134,
+        135,
+        124,
+        27,
+        136,
+        137,
+        138,
+        119,
+        124
+      ]
+    }
+  ],
+  "live_first_worklet": 127,
+  "paid": 121998,
+  "events": 1052,
+  "same_state": true,
+  "same_paid_ledger": true,
+  "same_append_only_event_hash": true,
+  "same_append_only_event_bytes": true,
+  "primary_discovery": false
+}
+RUN worker_control_tranche7
+{
+  "fixture": "exposed composition wiring only",
+  "initial_library": 0,
+  "initial_grammar_definitions": 0,
+  "initial_task_fragments": 0,
+  "initial_fragment_sources": 0,
+  "status": "certified_claim",
+  "verified": true,
+  "expansions": 123,
+  "name_pause": 47,
+  "grant_pause": 65,
+  "fragments": 2,
+  "probes": [
+    {
+      "direct_observed": 36,
+      "grant_paid": 772,
+      "paid": 11257,
+      "positions": 2,
+      "status": "task_fragment_applied",
+      "unique": 1
+    },
+    {
+      "direct_observed": 36,
+      "grant_paid": 834,
+      "paid": 17130,
+      "positions": 2,
+      "status": "task_fragment_applied",
+      "unique": 2
+    }
+  ],
+  "paid": 21079,
+  "events": 428,
+  "same_certificate": true,
+  "same_state": true,
+  "same_paid_ledger": true,
+  "same_append_only_event_hash": true,
+  "same_append_only_event_bytes": true,
+  "primary_discovery": false
+}
+RUN worker_control_tranche13
+{
+  "fixture": "exposed closed failed-return structural control",
+  "status": "unresolved",
+  "verified": false,
+  "initial_library": 0,
+  "initial_grammar_definitions": 0,
+  "pause_after_expansions": 22,
+  "construction_checked": 1,
+  "checked_registers": 3,
+  "generated_return_requests": 3,
+  "fallbacks": 1,
+  "paid": 4814,
+  "events": 240,
+  "same_state": true,
+  "same_paid_ledger": true,
+  "same_append_only_event_hash": true,
+  "same_append_only_event_bytes": true,
+  "primary_discovery": false
+}
+RUN worker_control_tranche14
+{
+  "fixture": "exposed typed witness construction wiring, direct syntax cost zero",
+  "status": "certified_claim",
+  "verified": true,
+  "initial_library": 0,
+  "initial_grammar_definitions": 0,
+  "repair_pause": 57,
+  "candidate_pause": 78,
+  "repair_candidates": 4,
+  "proposed": 3,
+  "winning_candidate": "term/add(term/const(1), term/const(1))",
+  "paid": 33995,
+  "events": 961,
+  "same_certificate": true,
+  "same_state": true,
+  "same_paid_ledger": true,
+  "same_append_only_event_hash": true,
+  "same_append_only_event_bytes": true,
+  "primary_discovery": false
+}
+RUN worker_control_tranche15
+{
+  "fixture": "exposed nested logical proof wiring",
+  "status": "certified_claim",
+  "verified": true,
+  "initial_ordinary_library": 0,
+  "initial_grammar": 0,
+  "initial_recursive_names": 0,
+  "recursive_name": "recursive-880f70455718b0301ab06c74f09cf5c22729c2ae34aab9bfa7117d16a584ff72",
+  "source_records": 2,
+  "induction_episodes": 4,
+  "opened_same_name_dependencies": 2,
+  "checked_invocations": 3,
+  "checked_self_dependencies": 2,
+  "consuming_reuses": 2,
+  "recursive_wait_pause": 109,
+  "checked_child_pause": 146,
+  "paid": 25708,
+  "events": 599,
+  "same_certificate": true,
+  "same_state": true,
+  "same_paid_ledger": true,
+  "same_append_only_event_hash": true,
+  "same_append_only_event_bytes": true,
+  "primary_discovery": false
+}
+RUN worker_control_tranche16
+{
+  "fixture": "exposed two competing unsupported proof routes",
+  "status": "unresolved",
+  "verified": false,
+  "initial_ordinary_library": 0,
+  "initial_grammar": 0,
+  "initial_recursive_names": 0,
+  "conditional_supports": 2,
+  "minimal_collective_frontiers": 1,
+  "frontier_members": 2,
+  "profile_status": "conditional-route",
+  "route_contrast": "different-observed-debt",
+  "dependent_return_attempts": 2,
+  "bounded_return_failures": 2,
+  "profile_wait_pause": 57,
+  "return_wait_pause": 63,
+  "paid": 12874,
+  "events": 460,
+  "same_state": true,
+  "same_paid_ledger": true,
+  "same_append_only_event_hash": true,
+  "same_append_only_event_bytes": true,
+  "primary_discovery": false
+}
+RUN worker_control_tranche17
+{
+  "fixture": "exposed competing unsupported proof routes",
+  "status": "unresolved",
+  "verified": false,
+  "initial_ordinary_library": 0,
+  "initial_grammar": 0,
+  "initial_recursive_names": 0,
+  "retained_coordinates": 2,
+  "forgotten_coordinates": 0,
+  "quotient_classes": 4,
+  "root_only_loss_witness": true,
+  "discriminating_questions": 2,
+  "actual_dependent_requests": 2,
+  "representation_wait_pause": 60,
+  "return_wait_pause": 63,
+  "paid": 12874,
+  "events": 460,
+  "same_state": true,
+  "same_paid_ledger": true,
+  "same_append_only_event_hash": true,
+  "same_append_only_event_bytes": true,
+  "primary_discovery": false
+}
+RUN worker_control_tranche18
+{
+  "fixture": "exposed nested logical proof curriculum, whole catalogue activation",
+  "primary_discovery": false,
+  "initial_programs": 0,
+  "initial_recursive": 0,
+  "initial_grammar": 0,
+  "branches": 7,
+  "outcomes": [
+    "certified",
+    "certified",
+    "certified",
+    "certified",
+    "certified",
+    "bounded",
+    "bounded"
+  ],
+  "recursive_names": 1,
+  "transferred_hits": [
+    2,
+    2,
+    2
+  ],
+  "transferred_failures": 1,
+  "open_contracts": 17,
+  "initial_checked_tasks_all_zero": true,
+  "validation_preferred": "cold",
+  "publication_pause": 170,
+  "recursive_wait_pause": 364,
+  "paid": 269178,
+  "ticks": 1724,
+  "events": 5804,
+  "same_state": true,
+  "same_paid_ledger": true,
+  "same_append_only_event_hash": true,
+  "same_append_only_event_bytes": true
+}

@@ -5,7 +5,7 @@ activated. The original learned producer invokes this controller at its
 normal continuation boundary; no task result or mathematical prior.
 """
 from . import base_objects as O,learned_dispatch as V,definition_growth as G
-from . import scoped_proof as C,meta_portfolio as MP,meta_economics as EC
+from . import scoped_proof as C,meta_portfolio as MP,meta_economics as EC,acquisition_evidence as AE
 from .program_kernel import Invalid
 
 PERIOD=8
@@ -13,7 +13,7 @@ PERIOD=8
 class Selector:
     def __init__(self,s,record,restoring=False):
         self.s=s;self.a=s.a;self.b=s.b;self.en=s.active;self.m=s.bm
-        self.record=record;self.ps,self.gs,self.policy=O.need(record.args[2],'session/activation',3)
+        self.record=record;self.ps,self.gs,self.policy,_=AE.activation_parts(record.args[2])
         self.byhead={};self.programs={};self.grammar_names={};self.observed=[];self.policy_done=False;self.transport={};self.experiment_until=0
         role=s.schedule[s.index].args[0].atom
         self.scores={}

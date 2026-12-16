@@ -40,7 +40,7 @@ def main():
         session=CU.Curriculum(a,m,cfg,plan,reuse=not args.recompute_acquisition_regions,selective=not args.whole_catalogue_activation,portfolio_experiments=not args.no_portfolio_experiments,economic_experiments=not args.eager_portfolio_experiments)
         session.emit('curriculum_startup',initial_programs=len(session.catalogue.args[0].args[0].args),
                      initial_grammar=len(session.catalogue.args[1].args[0].args),initial_receipts=len(session.catalogue.args[2].args),
-                     initial_policy=session.catalogue.args[3].atom,identity=ids)
+                     initial_policy=session.catalogue.args[3].atom,initial_recursive=0,identity=ids)
     def flush():
         nonlocal h,n
         h,n=append(lp,session.events,h,n);session.events.clear()
@@ -63,6 +63,7 @@ def main():
         atomic(out/'result.json',dict(status='completed',identity=ids,paid=m.paid,counts=dict(m.count),ticks=session.ticks,
             completed=len(session.history),preferred=session.selection.args[1].atom,comparison=comparison,
             programs=len(session.catalogue.args[0].args[0].args),grammar=len(session.catalogue.args[1].args[0].args),
+            recursive_programs=0 if CU.recursive_rows(session.catalogue) is None else len(CU.recursive_rows(session.catalogue).args),
             log_hash=h,log_events=n,primary_discovery=False))
     except U.Stop as exc:
         session.emit('curriculum_interrupted',reason=str(exc));flush()

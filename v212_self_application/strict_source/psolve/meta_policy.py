@@ -119,7 +119,8 @@ def run_trial(e,t,policy):
     result_wire=certificate_wire=None;trace_ids=()
     try:
         s=b.unpack(wire);task=s.args[0]
-        fork=Discovery.restore_object(b,tm,task,e.config,s)
+        trusted=b.unpack(e.a.pack(e.recursive.inherited_rows())) if e.recursive.inherited else None
+        fork=Discovery.restore_object(b,tm,task,e.config,s,trusted)
         if not fork.meta_attempted or fork.meta_job is not None:raise Invalid('recursive policy fork')
         start_checked=set(fork.tasks.memo)
         clone_paid=tm.paid;cloned=True

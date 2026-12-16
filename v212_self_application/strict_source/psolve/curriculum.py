@@ -7,7 +7,7 @@ Source receipts are not proof memo entries in a later branch.
 from collections import Counter
 from . import base_objects as O,base_engine as B,mission as M,scoped_proof as C,proof_rules as Q
 from . import discovery as D,program_learning as L,induce_core as I,definition_growth as G
-from . import meta_policy as MP,task_composition as F,acquisition_evidence as AE,selective_activation as SA,meta_economics as EC
+from . import meta_policy as MP,task_composition as F,acquisition_evidence as AE,selective_activation as SA,meta_economics as EC,recursive_programs as R
 from .structural_runtime import RuntimeArena
 from .program_kernel import Invalid
 from .residual_unified import Stop
@@ -90,7 +90,7 @@ def program_key(learn,p,key):
     return i
 
 
-def proof_sources(a,program_state,grammar_state):
+def proof_sources(a,program_state,grammar_state,recursive=None):
     entries,examples,stats,keys,vid,portfolios=O.need(program_state,'library/program-state',6)
     origins,gexamples,acquisitions=O.need(grammar_state,'session/grammar',3)
     out={}
@@ -106,7 +106,26 @@ def proof_sources(a,program_state,grammar_state):
     for row in gexamples.args:
         if row.kind!='tuple' or len(row.args)!=2:raise Invalid('grammar example shape')
         out[O.need(row.args[1],'grammar/example',3)[0]]=None
+    if recursive is not None:
+        if len(recursive.args[0].args)>R.MAX_NAMES:raise Invalid('recursive publication cap')
+        for row in recursive.args[0].args:
+            if row.kind!='tuple' or len(row.args)!=2:raise Invalid('recursive publication row')
+            k,e=row.args
+            for r in R.entry_parts(a,e)[3].args:
+                out[O.need(r,'task/result',3)[2]]=None
     return tuple(out)
+
+
+def recursive_rows(cat):
+    recursive=AE.catalogue_parts(cat)[4]
+    return None if recursive is None else recursive.args[0]
+
+
+def check_inherited(a,en,rows):
+    if rows is None:
+        if en.recursive.inherited:raise Invalid('unearned recursive inheritance')
+    elif en.recursive.inherited_rows() is not rows:
+        raise Invalid('recursive inheritance differs from verified publication')
 
 
 def sanitized_program(a,learn):
@@ -119,7 +138,7 @@ def sanitized_program(a,learn):
 
 
 def verify_catalogue(a,m,cat,engine,prior_regions=None):
-    ps,gs,receipts,policy=O.need(cat,'session/catalogue',4)
+    ps,gs,receipts,policy,recursive=AE.catalogue_parts(cat)
     entries,examples,stats,keys,vid,portfolios=O.need(ps,'library/program-state',6)
     origins,gexamples,acquisitions=O.need(gs,'session/grammar',3)
     if any(x.kind!='tuple' for x in (entries,examples,stats,keys,portfolios,origins,gexamples,acquisitions,receipts)):
@@ -128,7 +147,7 @@ def verify_catalogue(a,m,cat,engine,prior_regions=None):
         raise Invalid('catalogue cap')
     learned=L.Programs.restore(a,m,engine.config['library_cap'],ps)
     if ps is not sanitized_program(a,learned):raise Invalid('catalogue carries task-specific program state')
-    required=proof_sources(a,ps,gs);source={}
+    required=proof_sources(a,ps,gs,recursive);source={}
     for row in receipts.args:
         p,owner,ordinal=O.need(row,'session/source-receipt',3)
         O.need(p,'proof/step',4);O.need(owner,'task/prove',2)
@@ -153,6 +172,10 @@ def verify_catalogue(a,m,cat,engine,prior_regions=None):
             if I.Infer(a,(e0.args,e1.args),c0).rule() is not r:raise Invalid('foreign induced capability')
             for ep in (e0,e1):I.rehearse(a,r,ep.args)
         except (I.CannotInduce,AssertionError) as exc:raise Invalid('unrehearsable source capability') from exc
+    if recursive is not None:
+        # Re-induce/rehearse the explicit checked local B contract, without
+        # admitting the source proofs into the live task graph.
+        R.Book.from_transfer(a,m,recursive.args[0])
     growth=engine.growth;defs={};acq={};ex={}
     for row in origins.args:
         name,body,n,e0,e1=O.need(row,'definition/grammar-origin-v212',5);body=a.value(body)
@@ -185,6 +208,7 @@ def verify_catalogue(a,m,cat,engine,prior_regions=None):
 
 def install(a,m,cat,en):
     learned,defs,examples,acq,chosen=verify_catalogue(a,m,cat,en)
+    check_inherited(a,en,recursive_rows(cat))
     return activate(a,en,cat.args[1],learned,defs,examples,acq,chosen)
 
 def activate(a,en,grammar,learned,defs,examples,acq,chosen):
@@ -200,7 +224,8 @@ def activate(a,en,grammar,learned,defs,examples,acq,chosen):
 def install_checked_projection(a,m,projection,en):
     # Only the session's exact Book lookup authorizes this projection;
     # every rule is still admitted to fresh local dispatch.
-    ps,gs,chosen=O.need(projection,'session/activation',3)
+    ps,gs,chosen,recursive=AE.activation_parts(projection)
+    check_inherited(a,en,None if recursive is None else recursive.args[0])
     learned=L.Programs.restore(a,m,en.config['library_cap'],ps)
     origins,examples,acquisitions=O.need(gs,'session/grammar',3)
     defs={}
@@ -216,12 +241,24 @@ def install_checked_projection(a,m,projection,en):
 
 def publish(a,m,en,prior,ordinal,prior_regions=None):
     if prior_regions is not None and prior_regions.cat is not prior:raise Invalid('foreign acquisition provenance index')
+    check_inherited(a,en,recursive_rows(prior))
+    recursive=None
+    if en.recursive.entries:
+        carried=en.recursive.transferable()
+        if len(carried.args)>R.MAX_NAMES:raise Invalid('recursive publication cap')
+        # New recursive names must be acquired in this branch. A valid
+        # mathematical proof alone is not a source-episode receipt.
+        for k,e in en.recursive.entries.items():
+            if k in en.recursive.inherited:continue
+            for record in R.entry_parts(a,e)[3].args:
+                if en.tasks.memo.get(record.args[0]) is not record:raise Invalid('unobserved recursive source cannot transfer')
+        recursive=a.call('session/recursive',carried)
     ps=sanitized_program(a,en.learn)
     gs=a.call('session/grammar',a.seq(*en.growth.provenance),a.seq(*(a.seq(k,v) for k,v in en.growth.examples.items())),a.seq(*en.growth.acquisitions.values()))
     known={r.args[0]:r for r in prior.args[2].args};receipts=[]
     actual={r.args[2] for q,r in en.tasks.memo.items() if q.op=='task/prove' and r.args[2].op=='proof/step'}
     if en.status=='certificate_candidate' and en.certificate.op=='proof/step':actual.add(en.certificate)
-    for p in proof_sources(a,ps,gs):
+    for p in proof_sources(a,ps,gs,recursive):
         m.pay('curriculum_origin_lookup')
         if p in known:receipts.append(known[p])
         elif p in actual:receipts.append(a.call('session/source-receipt',p,en.root_task,a.atom(ordinal)))
@@ -232,7 +269,7 @@ def publish(a,m,en,prior,ordinal,prior_regions=None):
         if en.meta_selection.args[3] is not MP.parts(a,t)[2]:
             if en.tasks.memo[t].args[2] is not en.meta_selection:raise Invalid('unbound policy origin')
             policy=a.call('session/policy-origin',en.root_task,en.meta_selection)
-    cat=a.call('session/catalogue',ps,gs,a.seq(*receipts),policy)
+    cat=a.call('session/catalogue',ps,gs,a.seq(*receipts),policy,*((recursive,) if recursive is not None else ()))
     verify_catalogue(a,m,cat,en,prior_regions)
     return cat
 
@@ -341,7 +378,14 @@ class Curriculum:
         b=self.b
         try:
             task=b.unpack(a.pack(q))
-            self.active=D.Discovery(b,self.bm,task,self.config);self.active.initialize()
+            self.active=D.Discovery(b,self.bm,task,self.config)
+            # A published recursive name is available before opening the
+            # root so its ordinary CP15 demand filter can see the root.
+            # Proof receipts are held only in the private origin book.
+            carried=recursive_rows(self.active_prior)
+            if carried is not None:
+                self.active.recursive=R.Book.from_transfer(b,self.bm,b.unpack(a.pack(carried)))
+            self.active.initialize()
             record=self.regions.lookup(self.active_prior)
             if record is None:
                 cat=b.unpack(a.pack(self.active_prior))
@@ -361,7 +405,8 @@ class Curriculum:
                 self.emit('curriculum_policy_lease',policy=b.pack(chosen),lease=self.lease)
             self.emit('curriculum_task_start',role=role.atom,mode=mode.atom,task=a.pack(q),
                       inherited_programs=len(self.active.learn.entries),inherited_grammar=len(self.active.growth.defs),
-                      initial_checked_tasks=len(self.active.tasks.memo),initial_fragment_names=len(self.active.fragments.names))
+                      initial_checked_tasks=len(self.active.tasks.memo),initial_fragment_names=len(self.active.fragments.names),
+                      inherited_recursive=len(self.active.recursive.inherited))
             self.flush_engine();self.setup_paid=self.bm.paid
         except Stop as exc:
             if global_stop(exc):raise
@@ -382,6 +427,9 @@ class Curriculum:
             grammar_generated=sum(en.growth.used.get(n,0) for n in gnames),
             grammar_used=sum(r.args[0].args[0].atom in gnames for r in en.growth.use_evidence.values()),
             prior_policy_proposed=cat.args[3].kind!='atom',setup_paid=self.setup_paid,search_paid=search_paid,
+            **(dict(inherited_recursive=len(en.recursive.inherited),recursive_offers=sum(q.args[1] in en.recursive.inherited.values() for q in en.recursive.offers),
+                    recursive_hits=sum(q.args[1] in en.recursive.inherited.values() for q in en.recursive.successes),
+                    recursive_failures=sum(q.args[1] in en.recursive.inherited.values() for q in en.recursive.failures)) if en.recursive.inherited else {}),
             **(dict(name_observations=self.selector.telemetry(),dormant_programs=len(names)-len([r for r in self.selector.observed if r.args[0].atom=='program'])) if self.selector is not None else {})))
 
     def finish(self,status,safe,reason=''):
@@ -408,7 +456,8 @@ class Curriculum:
                     index=None if region is None else AE.PriorRegions(b,bm,cat)
                     candidate=publish(b,bm,en,cat,self.index,index)
                     after=a.unpack(b.pack(candidate))
-                    proposals=a.unpack(b.pack(b.seq(*en.fragments.names.values(),en.meta_selection or b.atom(None))))
+                    proposals=a.unpack(b.pack(b.seq(*en.fragments.names.values(),en.meta_selection or b.atom(None),
+                        *(e for k,e in en.recursive.entries.items() if k not in en.recursive.inherited))))
                     if role.atom=='train' and not any(r.args[0].atom=='practice' for r in self.schedule):
                         denied={b.unpack(a.pack(r.args[1])) for r in self.schedule}
                         origin=a.unpack(b.pack(practice(b,bm,en,denied)))
@@ -508,6 +557,17 @@ class Curriculum:
             for receipt in new.args[2].args:
                 p0,owner,ordinal=O.need(receipt,'session/source-receipt',3)
                 if receipt not in old_receipts and (role.atom not in ('train','practice') or owner is not q or ordinal.atom!=i):raise Invalid('foreign curriculum receipt')
+            prev_rec=recursive_rows(prior);new_rec=recursive_rows(new)
+            if prev_rec is not None or new_rec is not None:
+                prev_dict={} if prev_rec is None else dict(row.args for row in prev_rec.args)
+                new_dict={} if new_rec is None else dict(row.args for row in new_rec.args)
+                if (prev_rec is not None and len(prev_dict)!=len(prev_rec.args)) or (new_rec is not None and len(new_dict)!=len(new_rec.args)):raise Invalid('duplicate recursive publication')
+                if any(new_dict.get(k) is not e for k,e in prev_dict.items()):raise Invalid('recursive catalogue lost or changed an inherited origin')
+                for k,e in new_dict.items():
+                    if k not in prev_dict:
+                        if role.atom not in ('train','practice') or e not in proposals.args:raise Invalid('unearned recursive publication lineage')
+                        for record in R.entry_parts(a,e)[3].args:
+                            if not any(receipt.args[0] is record.args[2] for receipt in new.args[2].args):raise Invalid('recursive source receipt missing')
             if new.args[3] is not prior.args[3]:
                 owner,chosen=O.need(new.args[3],'session/policy-origin',2)
                 if role.atom not in ('train','practice') or owner is not q or chosen not in proposals.args:raise Invalid('foreign policy lineage')
@@ -533,7 +593,9 @@ class Curriculum:
                 raise Invalid('foreign active branch')
             bm=BranchMeter(m,p.args[1].atom);b=RuntimeArena(None)
             bstate=b.unpack(a.pack(state));task=b.unpack(a.pack(expected[o.index].args[1]))
-            en=D.Discovery.restore_object(b,bm,task,config,bstate)
+            inherited=recursive_rows(prior)
+            trusted=None if inherited is None else b.unpack(a.pack(inherited))
+            en=D.Discovery.restore_object(b,bm,task,config,bstate,trusted)
             count=a.value(counts)
             if type(count) is not dict or any(type(x) is not int or x<0 for x in count.values()) or sum(count.values())!=paid.atom:raise Invalid('branch ledger mismatch')
             base0=b.unpack(a.pack(base));prior0=b.unpack(a.pack(prior))

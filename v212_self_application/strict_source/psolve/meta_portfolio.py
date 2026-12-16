@@ -78,7 +78,9 @@ def run_trial(e,t,mask,full_wire=False):
     if full_wire:a.m=tm
     try:
         if full_wire:wire=a.pack(snap);kw=a.pack(key)
-        s=b.unpack(wire);fork=Discovery.restore_object(b,tm,s.args[0],e.config,s)
+        s=b.unpack(wire)
+        trusted=b.unpack(e.a.pack(e.recursive.inherited_rows())) if e.recursive.inherited else None
+        fork=Discovery.restore_object(b,tm,s.args[0],e.config,s,trusted)
         clone=tm.paid;phase='activation';j=fork.agenda.jobs[b.unpack(kw)]
         if full_wire:ew=[a.pack(x) for i,x in enumerate(offers) if mask&(1<<i)]
         plans,i=O.need(j.state,'worklet/library',2)

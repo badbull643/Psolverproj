@@ -55,7 +55,8 @@ class Discovery:
         self.agenda.open_group(t,depth,self.revision())
         if t.op=='task/recursive-call':
             if R.parts(a,t)[1] not in self.recursive.entries.values():raise Invalid('unadmitted recursive name')
-            self.agenda.spawn(t,'recursive','recursive-call',a.call('worklet/recursive-call',a.atom(None),a.atom(None),a.seq()),priority)
+            inherited=R.parts(a,t)[1] in self.recursive.inherited.values()
+            self.agenda.spawn(t,'recursive','recursive-call',a.call('worklet/recursive-call',a.atom(None),a.atom(None),a.seq(),*((a.atom(None),) if inherited else ())),priority)
             return
         if t.op=='task/portfolio':
             self.agenda.spawn(t,'meta','portfolio-trial',a.call('worklet/portfolio-trial',a.seq()),priority)
@@ -623,14 +624,19 @@ class Discovery:
 
     def recursive_call_step(self,j):
         a=self.a;t=j.task;g,e=R.parts(a,t);d=self.learn.dispatch
-        state,dep,rows=O.need(j.state,'worklet/recursive-call',3);none=a.atom(None)
+        inherited=e in self.recursive.inherited.values()
+        fields=O.need(j.state,'worklet/recursive-call',4 if inherited else 3)
+        state,dep,rows=fields[:3];none=a.atom(None);contract=fields[3] if inherited else none
+        def continuation(st,dp,rs):
+            return a.call('worklet/recursive-call',st,dp,rs,*((contract,) if inherited else ()))
         try:
             if state is none:
                 state=d.start(g,e.args[1])
                 if state is None:raise Invalid('recursive head mismatch')
-                j.state=a.call('worklet/recursive-call',state,none,rows);return
+                j.state=continuation(state,none,rows);return
             if dep is not none:
-                q=R.route(a,t,dep);kind,r=self.need_task(j,q,record=True)
+                q=R.contract_route(a,t,contract,dep,rows.args) if inherited else R.route(a,t,dep)
+                kind,r=self.need_task(j,q,record=True)
                 self.log(dict(status='recursive_self_request' if q.op=='task/recursive-call' else 'recursive_base_request',
                               name=e.args[0].atom,task=a.pack(t),dependency=a.pack(q),dependency_status=kind,paid=self.m.paid))
                 if kind in ('open','pending'):return
@@ -638,8 +644,13 @@ class Discovery:
                 p=R.proof_from(a,q,r,self.tasks.memo);rows=a.seq(*rows.args,r)
                 action,value=d.fulfill(dep,p)
             else:action,value=d.advance(state)
-            if action=='request':j.state=a.call('worklet/recursive-call',state,value,rows);return
-            if action=='continue':j.state=a.call('worklet/recursive-call',value,none,rows);return
+            if action=='request':
+                if inherited and contract is none:
+                    contract=R.open_contract(a,t,value)
+                    self.log(dict(status='recursive_open_contract_checked',task=a.pack(t),contract=a.pack(contract),
+                                  obligations=len(contract.args[2].args),paid=self.m.paid))
+                j.state=continuation(state,value,rows);return
+            if action=='continue':j.state=continuation(value,none,rows);return
             if action!='done':raise Invalid('recursive continuation action')
             result=self.tasks.complete_recursive(t,rows,value)
         except R.ERRORS as ex:
@@ -822,7 +833,7 @@ class Discovery:
         return cls.restore_object(a,m,task,config,a.unpack(wire))
 
     @classmethod
-    def restore_object(cls,a,m,task,config,s):
+    def restore_object(cls,a,m,task,config,s,trusted_recursive=None):
         t,root,root_task,growth,library,agenda,tasks,frontier,equivalence,fail_scope,statistics,cert,cache,contexts,cut,aliases,meta,fragments=O.need(s,'search/v212-fusion-snapshot',18)
         if t is not task:
             raise Invalid('foreign structural checkpoint')
@@ -831,7 +842,7 @@ class Discovery:
         library,recursive=O.need(library,'library/program-bundle',2)
         obj.learn=L.Programs.restore(a,m,config['library_cap'],library);obj.events=[];obj.acquisition=None
         obj.tasks=TaskRuntime.restore(a,m,config['frontier_states'],obj.log,tasks)
-        obj.recursive=R.Book.restore(a,m,recursive,obj.tasks.memo)
+        obj.recursive=R.Book.restore(a,m,recursive,obj.tasks.memo,trusted_recursive)
         for q in (*obj.tasks.active,*obj.tasks.memo,*obj.tasks.unresolved):
             if q.op=='task/recursive-call' and R.parts(a,q)[1] not in obj.recursive.entries.values():raise Invalid('checkpoint unadmitted recursive task')
         if obj.tasks.leaf(task) is not root_task or obj.tasks.goal(root_task) is not root:
@@ -925,17 +936,20 @@ class Discovery:
                 if j.lane!='recursive' or need not in obj.recursive.offers or need.args[0] is not j.task:
                     raise Invalid('checkpoint recursive demand')
             elif j.kind=='recursive-call':
-                state,dep,rows=O.need(j.state,'worklet/recursive-call',3)
+                _,entry=R.parts(a,j.task)
+                inherited=entry in obj.recursive.inherited.values()
+                fields=O.need(j.state,'worklet/recursive-call',4 if inherited else 3)
+                state,dep,rows=fields[:3]
                 if j.lane!='recursive' or j.task.op!='task/recursive-call' or rows.kind!='tuple' or len(rows.args)>8:
                     raise Invalid('checkpoint recursive worklet')
-                _,entry=R.parts(a,j.task)
                 if state is none:
-                    if dep is not none or rows.args:raise Invalid('checkpoint initial recursive call')
+                    if dep is not none or rows.args or inherited and fields[3] is not none:raise Invalid('checkpoint initial recursive call')
                 else:
                     g,r,_,_=O.need(state,'search/continuation',4)
                     if g is not goal or r is not entry.args[1]:raise Invalid('checkpoint recursive continuation')
                     if any(obj.tasks.memo.get(row.args[0]) is not row for row in rows.args):raise Invalid('checkpoint recursive registers')
                     R.validate_prefix(a,j.task,state,dep,rows.args,obj.tasks.memo)
+                    if inherited:R.verify_open_contract(a,j.task,fields[3],state,dep,rows.args)
                     if dep is not none:need=R.route(a,j.task,dep)
             elif j.kind=='portfolio-request':
                 need,=O.need(j.state,'worklet/portfolio-request',1)

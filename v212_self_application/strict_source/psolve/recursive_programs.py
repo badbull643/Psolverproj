@@ -40,6 +40,7 @@ def key(a,learner,p,i):
 
 def source(a,record,memo):
     t,v,p=O.need(record,'task/result',3)
+    O.need(p,'proof/step',4)
     if t.op!='task/prove' or v is not a.atom(True) or memo.get(t) is not record or C.goal_context(a,t)!=(p.args[0],C.empty(a)):
         raise Invalid('recursive source not checked')
     stack=[p];n=0
@@ -71,8 +72,11 @@ def entry_parts(a,e):
     _,head,goals,_=O.need(cap,'definition/capability',4)
     if name.kind!='symbol' or type(slot.atom) is not int or not 0<=slot.atom<8 or rows.kind!='tuple' or len(rows.args)!=2:
         raise Invalid('recursive definition shape')
-    if len(goals.args)!=2 or goals.args[0].op!='goal/host' or goals.args[1].op!='goal/request-all':
+    if goals.kind!='tuple' or len(goals.args)!=2 or goals.args[0].op!='goal/host' or goals.args[1].op!='goal/request-all':
         raise Invalid('recursive interface not a single local vector')
+    op,args,pattern=O.need(goals.args[0],'goal/host',3)
+    O.need(goals.args[1],'goal/request-all',3)
+    if op.atom!='proof-local-prepare' or args.kind!='tuple' or len(args.args)!=3:raise Invalid('recursive undeclared host')
     return name,cap,slot.atom,rows
 
 def parts(a,t):
@@ -94,6 +98,52 @@ def route(a,t,dep):
     if len(ws.args)==i and proper(a,goal,child) and V.compatible(a,cap.args[1],child):
         return call(a,anchor,e)
     return anchor
+
+def open_contract(a,t,first):
+    """Materialize open B output obligations of a transferred invocation.
+
+    It is a checked interpreter-prefix description, not a proof, theorem,
+    universal induction contract, or permission to reuse source receipts.
+    """
+    goal,e=parts(a,t);_,cap,i,_=entry_parts(a,e)
+    st,request,child,vs,ws,vector=O.need(first,'search/dependency',6)
+    if st.args[:2]!=(goal,cap) or request is not cap.args[2].args[1] or vs.args or ws.args or vector.kind!='tuple' or not 1<=len(vector.args)<=8 or child is not vector.args[0] or i>=len(vector.args):
+        raise Invalid('recursive open contract interface')
+    demands=[]
+    for j,u in enumerate(vector.args):
+        a.pay('recursive_contract_obligation')
+        q=C.task(a,u)
+        if j==i and proper(a,goal,u) and V.compatible(a,cap.args[1],u):
+            q=call(a,q,e)
+        demands.append(q)
+    return a.call('recursive/open-contract',t,first,a.seq(*demands),a.atom(i))
+
+def contract_route(a,t,contract,dep,rows):
+    bound,first,requests,slot=O.need(contract,'recursive/open-contract',4)
+    st,request,child,vs,ws,vector=O.need(dep,'search/dependency',6)
+    a.pay('recursive_contract_prefix',1+len(rows))
+    if bound is not t or first.args[:2]!=dep.args[:2] or first.args[5] is not vector or len(rows)!=len(ws.args) or len(rows)>=len(requests.args):
+        raise Invalid('recursive open contract binding')
+    if any(row.args[0] is not q for row,q in zip(rows,requests.args)):
+        raise Invalid('recursive open contract receipt prefix')
+    actual=route(a,t,dep)
+    if requests.args[len(rows)] is not actual:raise Invalid('recursive open contract request changed')
+    return actual
+
+def verify_open_contract(a,t,contract,state,dep,rows):
+    if contract is a.atom(None):
+        if dep is not a.atom(None) or rows:raise Invalid('checkpoint missing recursive open contract')
+        return
+    g,e=parts(a,t);d=V.Dispatch(a,a);st=d.start(g,e.args[1])
+    if st is None:raise Invalid('checkpoint recursive open contract head')
+    action,st=d.advance(st)
+    if action!='continue':raise Invalid('checkpoint recursive open contract host')
+    action,first=d.advance(st)
+    if action!='request' or open_contract(a,t,first) is not contract:
+        raise Invalid('checkpoint recursive open contract changed')
+    if dep is not a.atom(None):contract_route(a,t,contract,dep,rows)
+    elif len(rows)!=len(contract.args[2].args) or any(r.args[0] is not q for r,q in zip(rows,contract.args[2].args)):
+        raise Invalid('checkpoint recursive open contract incomplete')
 
 def allowed_parent(a,parent,t):
     g,e=parts(a,t)
@@ -161,7 +211,7 @@ def binding(a,m,t,evidence,memo):
 
 class Book:
     def __init__(self,a,m):
-        self.a,self.m=a,m;self.entries={};self.examples={};self.offers=[];self.successes=[];self.failures=[]
+        self.a,self.m=a,m;self.entries={};self.examples={};self.offers=[];self.successes=[];self.failures=[];self.inherited={}
     def observe(self,record,memo,learner):
         a=self.a;m=self.m
         if len(self.entries)>=MAX_NAMES:return None
@@ -200,28 +250,81 @@ class Book:
             q=call(a,t,e)
             if q not in self.offers:self.offers.append(q);return q
         return None
+    def transferable(self):
+        # Only completed named origins. No pending examples, result cache,
+        # offer history, successes, failures, or scheduler state.
+        a=self.a
+        return a.seq(*(a.seq(k,e) for k,e in self.entries.items()))
+
+    def inherited_rows(self):
+        a=self.a
+        return a.seq(*(a.seq(k,e) for k,e in self.inherited.items()))
+
+    @classmethod
+    def from_transfer(cls,a,m,rows):
+        """Recheck exact acquired origin proofs and all four trace rehearsals.
+
+        Private source index is never inserted into TaskRuntime.memo.
+        Caller must bind rows to a checked, current-session publication.
+        """
+        o=cls(a,m)
+        if rows.kind!='tuple' or len(rows.args)>MAX_NAMES:raise Invalid('recursive transfer cap')
+        if not rows.args:return o
+        learner=L.Programs(a,m,0)
+        for row in rows.args:
+            if row.kind!='tuple' or len(row.args)!=2:raise Invalid('recursive transfer row')
+            k,e=row.args;_,_,slot,rs=entry_parts(a,e)
+            if k in o.entries:raise Invalid('duplicate transferred recursive control')
+            # The record map here is exclusively a provenance index. Both
+            # exact original proofs are independently replayed by derive.
+            for r in rs.args:O.need(r,'task/result',3)
+            origin_records={r.args[0]:r for r in rs.args}
+            try:
+                if len(origin_records)!=2 or key(a,learner,source(a,rs.args[0],origin_records),slot) is not k or derive(a,m,learner,*rs.args,slot,origin_records) is not e:
+                    raise Invalid('transferred recursive contract mismatch')
+            except ERRORS as ex:raise Invalid('transferred recursive origin replay') from ex
+            o.entries[k]=e;o.examples[k]=rs.args[0];o.inherited[k]=e
+        return o
+
     def snapshot(self):
         a=self.a
-        return a.call('recursive/book',a.seq(*(a.seq(k,e) for k,e in self.entries.items())),
-                      a.seq(*(a.seq(k,r) for k,r in self.examples.items())),
-                      a.seq(*self.offers),a.seq(*self.successes),a.seq(*self.failures))
+        fields=(self.transferable(),a.seq(*(a.seq(k,r) for k,r in self.examples.items())),
+                a.seq(*self.offers),a.seq(*self.successes),a.seq(*self.failures))
+        return a.call('recursive/book',*fields,*((self.inherited_rows(),) if self.inherited else ()))
+
     @classmethod
-    def restore(cls,a,m,wire,memo):
-        o=cls(a,m);entries,examples,offers,successes,failures=O.need(wire,'recursive/book',5)
+    def restore(cls,a,m,wire,memo,trusted=None):
+        if wire.op!='recursive/book' or len(wire.args) not in (5,6):raise Invalid('recursive book shape')
+        entries,examples,offers,successes,failures=wire.args[:5]
+        inherited=wire.args[5] if len(wire.args)==6 else None
+        if inherited is not trusted or inherited is not None and not inherited.args:raise Invalid('unearned recursive transfer')
+        o=cls(a,m)
+        if inherited is not None:
+            checked=cls.from_transfer(a,a,inherited)
+            o.inherited=checked.inherited
         if any(x.kind!='tuple' for x in (entries,examples,offers,successes,failures)) or len(entries.args)>MAX_NAMES or len(examples.args)>MAX_EXAMPLES or len(offers.args)>MAX_OFFERS:
             raise Invalid('recursive book cap')
         learner=L.Programs(a,a,0) if examples.args or entries.args else None
         try:
             for row in examples.args:
                 k,r=row.args
-                if k in o.examples or key(a,learner,source(a,r,memo),k.args[-1].atom) is not k:raise Invalid('recursive example binding')
+                source_index=memo
+                if k in o.inherited:
+                    rs=entry_parts(a,o.inherited[k])[3]
+                    if r is not rs.args[0]:raise Invalid('recursive inherited example')
+                    source_index={r.args[0]:r}
+                if k in o.examples or key(a,learner,source(a,r,source_index),k.args[-1].atom) is not k:raise Invalid('recursive example binding')
                 o.examples[k]=r
             for row in entries.args:
                 k,e=row.args
                 _,_,i,rs=entry_parts(a,e)
-                if k in o.entries or o.examples.get(k) is not rs.args[0] or key(a,learner,source(a,rs.args[0],memo),i) is not k or derive(a,a,learner,*rs.args,i,memo) is not e:
+                if k in o.entries or o.examples.get(k) is not rs.args[0]:raise Invalid('recursive origin mismatch')
+                if k in o.inherited:
+                    if o.inherited[k] is not e:raise Invalid('changed inherited recursive origin')
+                elif key(a,learner,source(a,rs.args[0],memo),i) is not k or derive(a,a,learner,*rs.args,i,memo) is not e:
                     raise Invalid('recursive origin mismatch')
                 o.entries[k]=e
+            if any(o.entries.get(k) is not e for k,e in o.inherited.items()):raise Invalid('missing inherited recursive origin')
         except (V.Mismatch,V.Unbound,I.CannotInduce,AssertionError) as ex:raise Invalid('recursive origin replay') from ex
         o.offers=list(offers.args);o.successes=list(successes.args);o.failures=list(failures.args)
         if len(set(o.offers))!=len(o.offers) or len(set(o.successes+o.failures))!=len(o.successes+o.failures):
