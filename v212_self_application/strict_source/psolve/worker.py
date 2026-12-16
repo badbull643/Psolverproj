@@ -3,7 +3,7 @@ checkpoint and append-only log. No old library or reference access."""
 import argparse,collections,hashlib,json,os,resource,time
 from pathlib import Path
 from . import base_objects as O,base_engine as B,mission as M,proof_rules as Q,scoped_proof as C
-from . import discovery as D,residual_unified as U
+from . import discovery as D,residual_unified as U,operation_algebra as A
 from .program_kernel import Invalid
 from .structural_runtime import RuntimeArena
 
@@ -122,7 +122,7 @@ def main():
     try:
         if en.status=='ready':
             en.initialize()
-            en.log(dict(status='startup',derived_library_size=len(en.library.args),initial_grammar_definitions=len(en.growth.defs),initial_task_fragments=len(en.fragments.names),initial_fragment_sources=len(en.fragments.sources),initial_recursive_programs=len(en.recursive.entries),initial_service_contracts=len(en.services.entries),initial_prior_knowledge=False,host_registry=['proof-local-prepare'],grammar_layers=en.grammar_layers,
+            en.log(dict(status='startup',derived_library_size=len(en.library.args),initial_grammar_definitions=len(en.growth.defs),initial_task_fragments=len(en.fragments.names),initial_fragment_sources=len(en.fragments.sources),initial_recursive_programs=len(en.recursive.entries),initial_service_contracts=len(en.services.entries),initial_prior_knowledge=False,core_structural_operations=list(A.SPECS),host_registry=['proof-local-prepare'],grammar_layers=en.grammar_layers,
                         syntax_programs=len(en.pool.args),paid=m.paid,identity=ids))
             snapshot()
         while en.status=='searching':

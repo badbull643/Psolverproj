@@ -5,7 +5,7 @@ carriers, rows or a supplied solver. Candidates are ordinary B service tasks;
 their receipts and any proof dependencies are checked by the existing runtime.
 An unsuccessful candidate says nothing about mathematical impossibility.
 """
-from . import base_objects as O, dependent_build as DB, scoped_proof as C, service_learning as SL
+from . import base_objects as O, dependent_build as DB, scoped_proof as C, service_learning as SL, operation_algebra as A
 from .program_kernel import Invalid
 
 MAX_DEPTH=4
@@ -37,6 +37,17 @@ def pattern_shape(a,p,holes,depth=0,counter=None):
         # Exact request identity is a *goal guard*, not a literal captured in
         # the generated definition. Generalize its result interface to receipt.
         return typ(a,'receipt') if ty.op=='type/result-of' else ty
+    if p.op=='synth/source':
+        i,=O.need(p,p.op,1)
+        if i.kind!='atom' or type(i.atom) is not int or not 0<=i.atom<DB.MAX_STEPS:raise Invalid('construction source position')
+        return typ(a,'object')
+    if p.op=='synth/observes':
+        k,xs=O.need(p,p.op,2)
+        if k.kind!='symbol' or k.atom not in A.SPECS or k.atom in A.DIRECT or xs.kind!='tuple' or len(xs.args)!=len(A.SPECS[k.atom][1]):raise Invalid('observation demand arity')
+        for x in xs.args:
+            if x.op not in ('synth/source','synth/observes','synth/type'):raise Invalid('observation guard requires source, observation or type')
+            pattern_shape(a,x,holes,depth+1,counter)
+        return A.observation_type(a,k.atom)
     if p.op=='synth/name-of':
         i,=O.need(p,p.op,1)
         if i not in holes or holes[i].op not in ('type/receipt','type/service-result','type/result-of','type/name-receipt'):
@@ -63,12 +74,18 @@ def parts(a,t,memo=None):
         # Values declared as checked receipts must not be supplied from an
         # untrusted store; DB.typecheck rechecks live ownership when provided.
     out=pattern_shape(a,pattern,{})
+    # Source positions name only actual supplied B operands (0 is anchor).
+    pending=[pattern]
+    while pending:
+        p=pending.pop();a.pay('construction_source_guard')
+        if p.op=='synth/source' and p.args[0].atom>len(values.args):raise Invalid('construction source absent')
+        if p.op in ('synth/observes','synth/tuple','synth/tagged'):pending.extend(p.args[-1].args)
     DB.type_shape(a,out)
     return anchor,types.args,values.args,pattern,out
 
 
 def matches(a,t,value,memo):
-    _,_,_,pattern,_=parts(a,t,memo);holes={}
+    anchor,_,values,pattern,_=parts(a,t,memo);holes={};inputs=(anchor,*values)
     def go(p,v):
         a.pay('construction_guard')
         if p.op in ('synth/type','synth/hole'):
@@ -77,6 +94,11 @@ def matches(a,t,value,memo):
                 i=p.args[0]
                 if i in holes and holes[i] is not v:raise Invalid('shared construction result differs')
                 holes[i]=v
+        elif p.op=='synth/source':
+            if v is not inputs[p.args[0].atom]:raise Invalid('construction source guard differs')
+        elif p.op=='synth/observes':
+            k,xs=p.args;A.checked_observation(a,v,k.atom,memo)
+            for x,y in zip(xs.args,v.args[1].args):go(x,y)
         elif p.op=='synth/name-of':
             source=holes[p.args[0]];q,raw,_=DB.checked(source,memo)
             name,output,proof=DB.checked(v,memo)
@@ -142,6 +164,9 @@ def collect(a,memo,cut):
 def compatible(a,actual,wanted):
     a.pay('construction_type_link')
     if actual is wanted or wanted.op=='type/object':return True
+    if wanted.op=='type/operation' and actual.op=='type/operation-of':return True
+    if wanted.op=='type/b-vector' and actual.op=='type/tuple':return True
+    if wanted.op=='type/atom' and actual.op=='type/b-index':return True
     if wanted.op=='type/variant':return any(compatible(a,actual,x) for x in wanted.args[0].args)
     if actual.op=='type/variant':return all(compatible(a,x,wanted) for x in actual.args[0].args)
     if wanted.op=='type/receipt' or wanted.op=='type/result-of':
@@ -169,8 +194,9 @@ class Planner:
         for i in (*range(1,len(types)),0):
             self.leaf(a.call('syn/arg',a.atom(i)),types[i],0)
         for origin in origins.args:
-            d=origin.args[1]
-            self.leaf(a.call('syn/captured',d),named_signature(a,d),0)
+            op=A.from_origin(a,origin);sig,d=A.descriptor(a,op)
+            self.leaf(a.call('syn/captured',op),a.call('type/operation-of',sig),0)
+        self.core_cache={}
 
     def tick(self):
         self.a.pay('construction_ticket');self.tickets+=1
@@ -181,6 +207,10 @@ class Planner:
         if len(self.leaves)>=64:return
         self.leaves.append((e,ty))
         if ty.op in ('type/callable','type/relation'):self.callables.append((e,ty))
+        if ty.op=='type/operation-of':
+            self.leaf(a.call('syn/op-definition',e),ty.args[0],depth+1)
+        if ty.op=='type/observation' and depth<2:
+            self.leaf(a.call('syn/observed-value',e),A.payload_type(a,ty.args[0].atom),depth+1)
         if depth>=2:return
         xs=ty.args[0].args if ty.op=='type/tuple' else ty.args[1].args if ty.op=='type/tagged' else ()
         for i,x in enumerate(xs):self.leaf(a.call('syn/project',e,a.atom(i)),x,depth+1)
@@ -199,6 +229,25 @@ class Planner:
             rows=out
         return rows
 
+    def core_options(self,wanted):
+        a=self.a
+        if wanted in self.core_cache:return self.core_cache[wanted]
+        selected=[]
+        if wanted.op not in ('type/observation','type/name-receipt','type/receipt','type/operation','type/operation-of','type/service-result','type/service','type/b-index','type/b-vector'):
+            self.core_cache[wanted]=();return ()
+        for code,spec in A.SPECS.items():
+            out=A.typ(a,spec[2]) if code in A.DIRECT else A.observation_type(a,code)
+            # Only result-directed structural alternatives. Broad object and
+            # ordinary scalar holes retain their existing direct routes.
+            wants=wanted is out or wanted.op in ('type/operation','type/operation-of','type/service-result')
+            payload=code not in A.DIRECT and wanted.op in ('type/service','type/b-index','type/b-vector') and A.payload_type(a,code) is wanted
+            if not (wants or payload):continue
+            sig=a.call('type/callable',a.seq(*(A.typ(a,k) for k in spec[1])),out)
+            if wanted.op in ('type/service-result','type/operation-of') and wanted.args[0] is not sig:continue
+            op=A.core(a,code)
+            selected.append((op,sig,payload))
+        self.core_cache[wanted]=tuple(selected);return tuple(selected)
+
     def options(self,wanted,depth):
         a=self.a;k=(wanted,depth)
         if k in self.cache:return self.cache[k]
@@ -209,6 +258,8 @@ class Planner:
         # Type-compatible inputs and structural projections are direct.
         for e,ty in self.leaves:
             if compatible(a,ty,wanted):add(e)
+        if wanted.op in ('type/operation','type/operation-of'):
+            for op,_,_ in self.core_options(wanted):add(a.call('syn/captured',op))
         if depth>0 and len(result)<MAX_CHOICES:
             if wanted.op=='type/variant':
                 for ty in wanted.args[0].args:
@@ -228,21 +279,44 @@ class Planner:
             # Service signatures expose generated grammar, not host names.
             # For every compatible result, recursively fill its entire input
             # vector. A returned proof request is executed only as a child.
-            for callee,sig in self.callables:
+            core=tuple((a.call('syn/op-definition',a.call('syn/captured',op)),sig,payload) for op,sig,payload in self.core_options(wanted) if wanted.op not in ('type/operation','type/operation-of'))
+            for callee,sig,payload in (*((e,s,False) for e,s in self.callables),*core):
                 ins,out=sig.args;rt=a.call('type/service-result',sig)
                 wants_receipt=compatible(a,rt,wanted)
                 wants_value=compatible(a,out,wanted)
-                if not (wants_receipt or wants_value):continue
+                if not (wants_receipt or wants_value or payload):continue
                 for rs in self.vectors(tuple(self.options(ty,depth-1) for ty in ins.args)):
                     call=a.call('syn/call',callee,sig,a.seq(*rs))
                     if wants_receipt:add(call)
                     if wants_value:add(a.call('syn/value',call,rt))
+                    if payload:add(a.call('syn/observed-value',a.call('syn/value',call,rt)))
                     if len(result)>=MAX_CHOICES:break
                 if len(result)>=MAX_CHOICES:break
         self.cache[k]=tuple(result);return self.cache[k]
 
     def fill_pattern(self,p,depth,env):
         a=self.a;self.tick()
+        if p.op=='synth/source':
+            yield a.call('syn/arg',p.args[0]),env;return
+        if p.op=='synth/observes':
+            # Exact source/observation guards expose legitimate goal links.
+            # Prefer wiring these before generic alternatives; the guard is
+            # still replayed on the actual output, never trusted as evidence.
+            code=p.args[0].atom;xs=p.args[1].args
+            if depth>0:
+                op=A.core(a,code);sig=op.args[2]
+                pools=[]
+                for x in xs:
+                    pool=[]
+                    for e,_ in self.fill_pattern(x,depth-1,env):
+                        pool.append(e)
+                        if len(pool)>=MAX_CHOICES:break
+                    pools.append(tuple(pool))
+                for rs in self.vectors(pools):
+                    call=a.call('syn/call',a.call('syn/op-definition',a.call('syn/captured',op)),sig,a.seq(*rs))
+                    yield a.call('syn/value',call,a.call('type/service-result',sig)),env
+            for e in self.options(A.observation_type(a,code),depth):yield e,env
+            return
         if p.op=='synth/name-of':
             yield a.call('syn/name',env[p.args[0]]),env;return
         if p.op in ('synth/type','synth/hole'):
@@ -276,16 +350,25 @@ class Planner:
             if depth>=DB.MAX_DEPTH:raise Invalid('synthesized expression bound')
             if x.op=='syn/arg':return a.call('build/input',x.args[0])
             if x.op=='syn/captured':return a.call('build/literal',x.args[0])
+            if x.op=='syn/op-definition':return a.call('build/project',go(x.args[0],depth+1),a.atom(3))
+            if x.op=='syn/observed-value':return a.call('build/observed-value',go(x.args[0],depth+1))
             if x.op=='syn/project':return a.call('build/project',go(x.args[0],depth+1),x.args[1])
             if x.op in ('syn/tuple','syn/tagged'):
                 xs=a.seq(*(go(y,depth+1) for y in x.args[-1].args))
                 return a.call('build/tuple',xs) if x.op=='syn/tuple' else a.call('build/record',x.args[0],xs)
             if x.op=='syn/request':return run(go(x.args[0],depth+1))
-            if x.op=='syn/name':return run(a.call('build/name',go(x.args[0],depth+1)))
+            if x.op=='syn/name':
+                # Same core name service is used by the actual return demand
+                # and by the explicit operation catalogue.
+                op=A.core(a,'checked-name');sig,d=A.descriptor(a,op)
+                r=run(a.call('build/operation-call',a.call('build/input',a.atom(0)),a.call('build/literal',op),a.call('build/tuple',a.seq(go(x.args[0],depth+1)))))
+                return a.call('build/typed-value',r,a.call('build/literal',a.call('type/service-result',sig)))
             if x.op=='syn/call':
                 d,sig,args=x.args
-                return run(a.call('build/typed-invoke',a.call('build/input',a.atom(0)),go(d,depth+1),
-                    a.call('build/tuple',a.seq(*(go(y,depth+1) for y in args.args))),a.call('build/literal',sig)))
+                vector=a.call('build/tuple',a.seq(*(go(y,depth+1) for y in args.args)))
+                if d.op=='syn/op-definition':
+                    return run(a.call('build/operation-call',a.call('build/input',a.atom(0)),go(d.args[0],depth+1),vector))
+                return run(a.call('build/typed-invoke',a.call('build/input',a.atom(0)),go(d,depth+1),vector,a.call('build/literal',sig)))
             if x.op=='syn/value':return a.call('build/typed-value',go(x.args[0],depth+1),a.call('build/literal',x.args[1]))
             raise Invalid('unknown synthesized expression')
         out=go(e);d=DB.service_definition(a,(typ(a,'proof-request'),*self.types),steps,out,self.out)

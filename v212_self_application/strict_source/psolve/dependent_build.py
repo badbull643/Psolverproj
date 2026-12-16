@@ -14,13 +14,18 @@ MAX_DEPTH=8
 # method name, an oracle pointer, or evidence that any call will succeed.
 TYPES=('type/object','type/proof-request','type/receipt','type/name-receipt',
        'type/atom','type/symbol','type/tuple','type/tagged','type/service',
+       'type/b-index','type/b-vector','type/observation','type/operation','type/operation-of',
        'type/type','type/callable','type/relation','type/service-request','type/service-result','type/result-of','type/variant')
 
 
 def type_shape(a,t,depth=0):
     a.pay('B_service_type_shape')
     if depth>=MAX_DEPTH or t.op not in TYPES:raise Invalid('structural type descriptor')
-    if t.op=='type/tuple':
+    if t.op=='type/observation':
+        from . import operation_algebra as A
+        k,=O.need(t,t.op,1)
+        if k.kind!='symbol' or k.atom not in A.SPECS or k.atom in A.DIRECT:raise Invalid('structural observation type')
+    elif t.op=='type/tuple':
         xs,=O.need(t,t.op,1)
         if xs.kind!='tuple' or len(xs.args)>MAX_STEPS:raise Invalid('structural tuple type')
         for x in xs.args:type_shape(a,x,depth+1)
@@ -35,7 +40,7 @@ def type_shape(a,t,depth=0):
         # Relation names construct scoped proof requests, never truth values.
         if t.op=='type/relation' and out is not a.call('type/proof-request'):
             raise Invalid('relation must return a proof request')
-    elif t.op in ('type/service-request','type/service-result'):
+    elif t.op in ('type/service-request','type/service-result','type/operation-of'):
         signature,=O.need(t,t.op,1)
         if signature.op not in ('type/callable','type/relation'):raise Invalid('service signature type')
         type_shape(a,signature,depth+1)
@@ -43,7 +48,7 @@ def type_shape(a,t,depth=0):
         q,value=O.need(t,t.op,2)
         # A dependent envelope identifies an existing runtime request.
         # This descriptor alone never opens or certifies that request.
-        if q.op not in ('task/prove','task/return','task/subtask','task/name','task/build','task/service'):
+        if q.op not in ('task/prove','task/return','task/subtask','task/name','task/build','task/service','task/synthesize','task/recursive-call','task/support','task/information','task/representation','task/policy','task/portfolio'):
             raise Invalid('dependent result request kind')
         type_shape(a,value,depth+1)
     elif t.op=='type/variant':
@@ -63,6 +68,15 @@ def typecheck(a,m,t,v,memo,depth=0):
     if depth>=MAX_DEPTH:raise Invalid('structural value type depth')
     if m is not None:m.pay('B_service_typecheck')
     if t.op=='type/object':return
+    if t.op=='type/b-index' and v.kind=='atom' and type(v.atom) is int and v.atom>=0:return
+    if t.op=='type/b-vector' and v.kind=='tuple':return
+    if t.op in ('type/observation','type/operation','type/operation-of'):
+        from . import operation_algebra as A
+        if t.op=='type/observation':A.checked_observation(a,v,t.args[0].atom,memo)
+        else:
+            sig,_=A.descriptor(a,v,memo)
+            if t.op=='type/operation-of' and sig is not t.args[0]:raise Invalid('operation descriptor signature mismatch')
+        return
     if t.op=='type/atom' and v.kind=='atom':return
     if t.op=='type/symbol' and v.kind=='symbol':return
     if t.op=='type/service':template_shape(a,v);return
@@ -151,18 +165,26 @@ def instantiate(a,e,args,n,depth=0):
         validate(e,n,depth);return e
     if e.op=='build/project':
         x,i=O.need(e,e.op,2);r=a.call(e.op,instantiate(a,x,args,n,depth+1),i)
-    elif e.op in ('build/name','build/subtask'):
+    elif e.op in ('build/name','build/subtask','build/observed-value','build/operation-of'):
         x,=O.need(e,e.op,1);r=a.call(e.op,instantiate(a,x,args,n,depth+1))
+    elif e.op=='build/operation-catalogue':
+        O.need(e,e.op,0);r=e
+    elif e.op=='build/b-observe':
+        k,xs=O.need(e,e.op,2)
+        if xs.kind!='tuple' or len(xs.args)>MAX_STEPS:raise Invalid('B observation operands')
+        r=a.call(e.op,k,a.seq(*(instantiate(a,x,args,n,depth+1) for x in xs.args)))
     elif e.op=='build/tuple':
         xs,=O.need(e,e.op,1)
         if xs.kind!='tuple' or len(xs.args)>MAX_STEPS:raise Invalid('service tuple bound')
         r=a.call(e.op,a.seq(*(instantiate(a,x,args,n,depth+1) for x in xs.args)))
     elif e.op=='build/return-request':
         t,x,v=O.need(e,e.op,3);r=a.call(e.op,t,instantiate(a,x,args,n,depth+1),instantiate(a,v,args,n,depth+1))
+    elif e.op=='build/choose-identical':
+        r=a.call(e.op,*(instantiate(a,x,args,n,depth+1) for x in O.need(e,e.op,4)))
     elif e.op=='build/choose-tag':
         x,tag,yes,no=O.need(e,e.op,4)
         r=a.call(e.op,instantiate(a,x,args,n,depth+1),tag,instantiate(a,yes,args,n,depth+1),instantiate(a,no,args,n,depth+1))
-    elif e.op in ('build/checked-return','build/invoke','build/proof-request','build/record','build/define-service','build/typed-invoke','build/typed-value','build/learn-service','build/record-from','build/type','build/synthesize'):
+    elif e.op in ('build/checked-return','build/invoke','build/proof-request','build/record','build/define-service','build/typed-invoke','build/typed-value','build/learn-service','build/record-from','build/type','build/synthesize','build/operation-call'):
         if e.op=='build/record':
             tag,xs=O.need(e,e.op,2)
             if xs.kind!='tuple' or len(xs.args)>MAX_STEPS:raise Invalid('service object bound')
@@ -227,17 +249,27 @@ def validate(e,n,depth=0):
         if xs.kind!='tuple' or len(xs.args)>MAX_STEPS:raise Invalid('construction tuple bound')
         for x in xs.args:validate(x,n,depth+1)
         return
-    if e.op in ('build/name','build/subtask'):
+    if e.op=='build/operation-catalogue':O.need(e,e.op,0);return
+    if e.op=='build/b-observe':
+        from . import operation_algebra as A
+        k,xs=O.need(e,e.op,2)
+        if k.kind!='symbol' or k.atom not in A.SPECS or k.atom in A.DIRECT or xs.kind!='tuple' or len(xs.args)!=len(A.SPECS[k.atom][1]):raise Invalid('B observation syntax')
+        for x in xs.args:validate(x,n,depth+1)
+        return
+    if e.op in ('build/name','build/subtask','build/observed-value','build/operation-of'):
         x,=O.need(e,e.op,1);validate(x,n,depth+1);return
     if e.op=='build/return-request':
         t,x,named=O.need(e,e.op,3);O.need(t,'task/return',2)
         validate(x,n,depth+1);validate(named,n,depth+1);return
+    if e.op=='build/choose-identical':
+        for x in O.need(e,e.op,4):validate(x,n,depth+1)
+        return
     if e.op=='build/choose-tag':
         x,tag,yes,no=O.need(e,e.op,4)
         if tag.kind!='symbol' or not tag.atom.startswith('object/'):raise Invalid('structural choice tag')
         for y in (x,yes,no):validate(y,n,depth+1)
         return
-    if e.op in ('build/invoke','build/checked-return','build/proof-request','build/define-service','build/typed-invoke','build/typed-value','build/learn-service','build/record-from','build/type','build/synthesize'):
+    if e.op in ('build/invoke','build/checked-return','build/proof-request','build/define-service','build/typed-invoke','build/typed-value','build/learn-service','build/record-from','build/type','build/synthesize','build/operation-call'):
         for x in O.need(e,e.op,2 if e.op in ('build/proof-request','build/typed-value','build/learn-service','build/record-from','build/type') else 4 if e.op in ('build/define-service','build/typed-invoke','build/synthesize') else 3):validate(x,n,depth+1)
         return
     if e.op=='build/record':
@@ -254,6 +286,15 @@ def checked(r,memo):
 
 def resolve(a,m,e,rows,memo):
     if m is not None:m.pay('B_construct_expression')
+    if e.op in ('build/b-observe','build/observed-value','build/operation-of','build/operation-catalogue','build/operation-call'):
+        from . import operation_algebra as A
+        if e.op=='build/b-observe':
+            k,xs=O.need(e,e.op,2);return A.observe(a,k.atom,tuple(resolve(a,m,x,rows,memo) for x in xs.args),memo)
+        if e.op=='build/operation-catalogue':return A.catalogue(a)
+        if e.op=='build/observed-value':return A.checked_observation(a,resolve(a,m,e.args[0],rows,memo),memo=memo)
+        if e.op=='build/operation-of':return A.from_receipt(a,resolve(a,m,e.args[0],rows,memo),memo)
+        anchor,op,args=(resolve(a,m,x,rows,memo) for x in e.args)
+        return A.operation_request(a,anchor,op,args,memo)
     if e.op=='build/literal':return e.args[0]
     if e.op=='build/ref':return rows[e.args[0].atom]
     if e.op=='build/project':
@@ -307,6 +348,9 @@ def resolve(a,m,e,rows,memo):
         q=service_task(a,anchor,d,args.args)
         typecheck(a,m,a.call('type/service-request',signature),q,memo)
         return q
+    if e.op=='build/choose-identical':
+        l,r,yes,no=e.args
+        return resolve(a,m,yes if resolve(a,m,l,rows,memo) is resolve(a,m,r,rows,memo) else no,rows,memo)
     if e.op=='build/choose-tag':
         x,tag,yes,no=e.args
         v=resolve(a,m,x,rows,memo)
@@ -353,7 +397,7 @@ def request_expr(a,m,e,rows,memo):
 
 def proper_data(a,parent,child):
     if parent is child:return False
-    pending=list(parent.args) if parent.kind=='tuple' or parent.kind=='apply' and parent.op.startswith('object/') else []
+    pending=list(parent.children)
     seen=set()
     while pending:
         a.pay('B_service_descent_visit');x=pending.pop()
@@ -361,7 +405,7 @@ def proper_data(a,parent,child):
         if x in seen:continue
         seen.add(x)
         if len(seen)>128:return False
-        if x.kind=='tuple' or x.kind=='apply' and x.op.startswith('object/'):pending.extend(x.args)
+        pending.extend(x.children)
     return False
 
 
@@ -379,7 +423,7 @@ def recursive_service_request(a,t,q):
         raise Invalid('recursive service anchor or arity')
     pairs=tuple(zip(t.args[2].args,leaf.args[2].args))
     if not any(x is not y for x,y in pairs) or not all(x is y or proper_data(a,x,y) for x,y in pairs):
-        raise Invalid('recursive service does not descend on object data')
+        raise Invalid('recursive service does not descend on B structure')
 
 
 def contract_request(a,m,t,e,rows,memo):
@@ -457,9 +501,12 @@ def abstract_plan(a,t,outtype):
         if e.op=='build/tuple':return a.call(e.op,a.seq(*(go(x) for x in e.args[0].args)))
         if e.op in ('build/name','build/subtask'):return a.call(e.op,go(e.args[0]))
         if e.op=='build/return-request':return a.call('build/checked-return',operand(e.args[0]),go(e.args[1]),go(e.args[2]))
-        if e.op=='build/record':return a.call(e.op,e.args[0],a.seq(*(go(x) for x in e.args[1].args)))
+        if e.op in ('build/record','build/b-observe'):return a.call(e.op,e.args[0],a.seq(*(go(x) for x in e.args[1].args)))
+        if e.op=='build/operation-catalogue':return e
+        if e.op in ('build/observed-value','build/operation-of'):return a.call(e.op,go(e.args[0]))
         if e.op=='build/choose-tag':return a.call(e.op,go(e.args[0]),e.args[1],go(e.args[2]),go(e.args[3]))
-        if e.op in ('build/invoke','build/checked-return','build/proof-request','build/define-service','build/typed-invoke','build/typed-value','build/learn-service','build/record-from','build/type','build/synthesize'):
+        if e.op=='build/choose-identical':return a.call(e.op,*(go(x) for x in e.args))
+        if e.op in ('build/invoke','build/checked-return','build/proof-request','build/define-service','build/typed-invoke','build/typed-value','build/learn-service','build/record-from','build/type','build/synthesize','build/operation-call'):
             return a.call(e.op,*(go(x) for x in e.args))
         raise Invalid('unsupported structural abstraction')
     body=tuple(go(x) for x in steps);result=go(out)
