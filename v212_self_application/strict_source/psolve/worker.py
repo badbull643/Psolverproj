@@ -43,7 +43,7 @@ def append(path,events,h,n):
 
 def valid_config(c):
     keys=('paid_cap','wall_seconds','syntax_cost','syntax_terms','proof_steps','frontier_states','checkpoint_every','memory_bytes','library_cap')
-    if (set(c)!=set(keys) and set(c)!=set(keys)|{'construction_search'}) or ('construction_search' in c and type(c['construction_search']) is not bool) or any(type(c[k]) is not int or c[k]<1 for k in keys if k!='syntax_cost') or type(c['syntax_cost']) is not int or c['syntax_cost']<0:
+    if not set(keys)<=set(c)<=set(keys)|{'construction_search','structural_reasoning'} or any(type(c[k]) is not bool for k in ('construction_search','structural_reasoning') if k in c) or any(type(c[k]) is not int or c[k]<1 for k in keys if k!='syntax_cost') or type(c['syntax_cost']) is not int or c['syntax_cost']<0:
         raise Invalid('configuration')
     return c
 def claimable(t):

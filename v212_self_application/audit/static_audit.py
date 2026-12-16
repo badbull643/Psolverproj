@@ -6,7 +6,7 @@ allowed={'__init__','base_engine','base_objects','compositional_objects','gramma
          'mission','program_kernel','reasoning','residual_unified','structural_identity','terms','patterns',
          'elementary','proof_rules','syntax_growth','discovery','worker','programs',
          'contextual','curriculum','definition_growth','finite_map','induce_core','learned_dispatch','portfolio','program_learning','structural_runtime','structural_tasks',
-         'task_runtime','proof_frontier','equivalence_graph','worklets','scoped_proof','context_space','support_tasks','alias_evidence','meta_policy','task_composition','curriculum_worker','acquisition_evidence','selective_activation','meta_portfolio','meta_economics','dependent_build','typed_repair','recursive_programs','information_tasks','representation_tasks','service_learning','class_matching','interface_reuse','construction','operation_algebra'}
+         'task_runtime','proof_frontier','equivalence_graph','worklets','scoped_proof','context_space','support_tasks','alias_evidence','meta_policy','task_composition','curriculum_worker','acquisition_evidence','selective_activation','meta_portfolio','meta_economics','dependent_build','typed_repair','recursive_programs','information_tasks','representation_tasks','service_learning','class_matching','interface_reuse','construction','operation_algebra','reasoning_bridge'}
 std={'dataclasses','fractions','json','collections','time','ast','hashlib','operator','itertools',
      'argparse','os','resource','pathlib','heapq'}
 deny={'scalar','evaluate_term','semantic_prepare','semantic_complete','finite','iterate','compile_term',
@@ -109,20 +109,28 @@ construction_imports={x.name for n in ast.walk(construction) if isinstance(n,ast
 assert construction_imports=={'base_objects','dependent_build','scoped_proof','service_learning','operation_algebra'},construction_imports
 construction_calls={n.func.attr for n in ast.walk(construction) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute)}
 assert not construction_calls.intersection({'step','fast','evaluate','scalar','vector','vector_eval','finite_bool','necessary_support','domain_values','solve','native','compile_term'}),construction_calls
-assert {n.func.attr for n in ast.walk(construction) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and isinstance(n.func.value,ast.Name) and n.func.value.id=='C'}=={'validate_task'}
+assert {n.func.attr for n in ast.walk(construction) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and isinstance(n.func.value,ast.Name) and n.func.value.id=='C'}=={'validate_task','return_request'}
 # CP26: only one-node B operations and data-defined checked service wiring.
 algebra=ast.parse((root/'operation_algebra.py').read_bytes())
 algebra_imports={x.name for n in ast.walk(algebra) if isinstance(n,ast.ImportFrom) and n.level and n.module is None for x in n.names}
-assert algebra_imports=={'base_objects','dependent_build','service_learning'},algebra_imports
+assert algebra_imports=={'base_objects','dependent_build','service_learning','scoped_proof'},algebra_imports
 algebra_calls={n.func.attr for n in ast.walk(algebra) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute)}
 assert not algebra_calls.intersection({'step','fast','evaluate','scalar','vector','vector_eval','finite_bool','necessary_support','domain_values','solve','native','compile_term','value','to_term'}),algebra_calls
 operation_specs=lookup('operation_algebra.py','SPECS')
-assert set(operation_specs)=={'inspect','combine','collect','compare','separate','restrict','transform','reverse','abstract','group','cancel','count','reify','name','compose','repeat','checked-name','request'}
+assert set(operation_specs)=={'inspect','combine','collect','compare','separate','restrict','transform','reverse','abstract','group','cancel','count','reify','name','compose','repeat','checked-name','request','return-descriptor'}
+# CP27 bridge may only consume checked structural evidence and construct
+# typed goal demands. It cannot evaluate a term or add a proof head.
+bridge=ast.parse((root/'reasoning_bridge.py').read_bytes())
+bridge_imports={x.name for n in ast.walk(bridge) if isinstance(n,ast.ImportFrom) and n.level and n.module is None for x in n.names}
+assert bridge_imports=={'base_objects','scoped_proof','information_tasks','representation_tasks','construction','dependent_build'}
+bridge_calls={n.func.attr for n in ast.walk(bridge) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute)}
+assert not bridge_calls.intersection({'step','fast','evaluate','scalar','vector','vector_eval','finite_bool','necessary_support','domain_values','solve','native','compile_term','value','to_term'}),bridge_calls
+assert {n.func.attr for n in ast.walk(algebra) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and isinstance(n.func.value,ast.Name) and n.func.value.id=='C'}=={'result_value','return_task','return_request'}
 # Compare exact inherited files (including V210 B objects) against F3.
 old=root.parents[2]/'v211_full_structure'/'strict_source'/'psolve'
 unchanged=[];modified=[]
 for f in sorted(old.glob('*.py')):
     (unchanged if f.read_bytes()==(root/f.name).read_bytes() else modified).append(f.name)
 assert modified==['curriculum.py','discovery.py','learned_dispatch.py','structural_runtime.py','syntax_growth.py','worker.py'],modified
-print(json.dumps(dict(inherited_byte_identical=unchanged,inherited_modified=modified,files=rows,host_registry=['proof-local-prepare'],mathematical_step_signatures=signatures,logical_heads=heads,typed_repair_denied_evaluator_calls_absent=True,recursive_programs_denied_evaluator_calls_absent=True,information_tasks_denied_evaluator_calls_absent=True,representation_tasks_denied_evaluator_calls_absent=True,service_learning_denied_evaluator_calls_absent=True,typed_service_denied_evaluator_calls_absent=True,class_matching_denied_evaluator_calls_absent=True,interface_reuse_denied_evaluator_calls_absent=True,construction_denied_evaluator_calls_absent=True,operation_algebra_denied_evaluator_calls_absent=True,core_structural_operation_specs=operation_specs,
+print(json.dumps(dict(inherited_byte_identical=unchanged,inherited_modified=modified,files=rows,host_registry=['proof-local-prepare'],mathematical_step_signatures=signatures,logical_heads=heads,typed_repair_denied_evaluator_calls_absent=True,recursive_programs_denied_evaluator_calls_absent=True,information_tasks_denied_evaluator_calls_absent=True,representation_tasks_denied_evaluator_calls_absent=True,service_learning_denied_evaluator_calls_absent=True,typed_service_denied_evaluator_calls_absent=True,class_matching_denied_evaluator_calls_absent=True,interface_reuse_denied_evaluator_calls_absent=True,construction_denied_evaluator_calls_absent=True,operation_algebra_denied_evaluator_calls_absent=True,reasoning_bridge_denied_evaluator_calls_absent=True,core_structural_operation_specs=operation_specs,
     limitations='Static inventory and denied-import/name checks only, not an independently proved semantic or OS isolation guarantee.'),indent=2))

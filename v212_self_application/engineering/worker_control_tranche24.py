@@ -40,7 +40,15 @@ with tempfile.TemporaryDirectory(prefix='v212-interface-reuse-') as td:
     # and debt descriptors, not merely an identical terminal status.
     for status,field in (('information_profile_checked','profile'),('representation_profile_checked','profile'),('information_plans_generated','plans')):
         assert [z[field] for z in ev0 if z['status']==status]==[z[field] for z in ev if z['status']==status],status
-    debts=lambda es:[(z['task'],z['request'],z['dependency_status']) for z in es if z['status']=='information_debt_request']
+    # CP27 adds independently resumable structural construction between
+    # the two observed tasks. Compare the exact debt sequence per task,
+    # not incidental interleaving between independent worklets.
+    def debts(es):
+        out={}
+        for z in es:
+            if z['status']=='information_debt_request':
+                out.setdefault(json.dumps(z['task'],sort_keys=True),[]).append((z['request'],z['dependency_status']))
+        return out
     assert debts(ev0)==debts(ev)
     startup=next(z for z in ev if z['status']=='startup')
     assert startup['derived_library_size']==startup['initial_grammar_definitions']==startup['initial_recursive_programs']==startup['initial_task_fragments']==startup['initial_service_contracts']==0
@@ -68,11 +76,18 @@ with tempfile.TemporaryDirectory(prefix='v212-interface-reuse-') as td:
     names=('information_scenario_edge','information_family_test','representation_profile_test','representation_coordinate_contrast','representation_interaction_test')
     def arm(r):return dict(identity=r['identity'],paid=r['paid'],expansions=r['search']['expansions'],status=r['status'],
                           counters={k:r['counts'].get(k,0) for k in names})
-    assert full['counts']==base['counts']
-    assert full['paid']==base['paid'] and full['search']==base['search']
+    new_demands=sum(z['status']=='structural_reasoning_demand' for z in ev)
+    # Before CP27 this was a whole-runtime zero-delta regression. CP27
+    # intentionally pays for new structural demands. Keep the profile
+    # counters exact, expose the full delta, and retain original strict
+    # full-runtime assertion when the new work is not present.
+    assert all(full['counts'].get(k,0)==base['counts'].get(k,0) for k in names)
+    if not new_demands:
+        assert full['counts']==base['counts']
+        assert full['paid']==base['paid'] and full['search']==base['search']
     result=dict(fixture='exposed two different nested proof-route pairs; not primary discovery',CP23=arm(base),CP24=arm(full),
       initial_mathematical_libraries_empty=True,information_interface_uses=1,representation_interface_uses=1,
-      exact_report_and_return_request_identity=True,actual_fresh_return_requests=sum(z['status']=='information_debt_request' and z['dependency_status']=='open' for z in ev),
+      exact_report_and_return_request_identity=True,structural_reasoning_demands=new_demands,legacy_full_cost_equality=not new_demands,actual_fresh_return_requests=sum(z['status']=='information_debt_request' and z['dependency_status']=='open' for z in ev),
       information_use_paid=u0.args[3].atom,representation_use_paid=u1.args[3].atom,paid_delta=full['paid']-base['paid'],
       pause_before_target_information=n0,pause_after_transfer_pending_return=n1,exact_state=True,exact_paid_counts=True,exact_event_bytes=True,events=f['log_events'],primary_discovery=False)
     print(json.dumps(result,indent=2))

@@ -12,6 +12,7 @@ MAX_DEPTH=4
 MAX_PATTERN=32
 MAX_CHOICES=12
 MAX_PLANS=16
+MAX_DEBT_PLANS=4
 MAX_ORIGINS=4
 MAX_SCAN=24
 MAX_TICKETS=4096
@@ -37,6 +38,9 @@ def pattern_shape(a,p,holes,depth=0,counter=None):
         # Exact request identity is a *goal guard*, not a literal captured in
         # the generated definition. Generalize its result interface to receipt.
         return typ(a,'receipt') if ty.op=='type/result-of' else ty
+    if p.op=='synth/return-for':
+        O.need(p,p.op,0)
+        return typ(a,'return-request')
     if p.op=='synth/source':
         i,=O.need(p,p.op,1)
         if i.kind!='atom' or type(i.atom) is not int or not 0<=i.atom<DB.MAX_STEPS:raise Invalid('construction source position')
@@ -94,6 +98,14 @@ def matches(a,t,value,memo):
                 i=p.args[0]
                 if i in holes and holes[i] is not v:raise Invalid('shared construction result differs')
                 holes[i]=v
+        elif p.op=='synth/return-for':
+            DB.typecheck(a,a,typ(a,'return-request'),v,memo)
+            q,lift=v.args
+            if q is not anchor:raise Invalid('constructed return goal differs')
+            for r in values:
+                if r.op=='task/result' and r.args[0] is lift:
+                    DB.checked(r,memo);C.return_request(a,v,r);break
+            else:raise Invalid('constructed return lift not supplied')
         elif p.op=='synth/source':
             if v is not inputs[p.args[0].atom]:raise Invalid('construction source guard differs')
         elif p.op=='synth/observes':
@@ -233,14 +245,14 @@ class Planner:
         a=self.a
         if wanted in self.core_cache:return self.core_cache[wanted]
         selected=[]
-        if wanted.op not in ('type/observation','type/name-receipt','type/receipt','type/operation','type/operation-of','type/service-result','type/service','type/b-index','type/b-vector'):
+        if wanted.op not in ('type/observation','type/name-receipt','type/receipt','type/operation','type/operation-of','type/service-result','type/service','type/b-index','type/b-vector','type/return-request'):
             self.core_cache[wanted]=();return ()
         for code,spec in A.SPECS.items():
             out=A.typ(a,spec[2]) if code in A.DIRECT else A.observation_type(a,code)
             # Only result-directed structural alternatives. Broad object and
             # ordinary scalar holes retain their existing direct routes.
             wants=wanted is out or wanted.op in ('type/operation','type/operation-of','type/service-result')
-            payload=code not in A.DIRECT and wanted.op in ('type/service','type/b-index','type/b-vector') and A.payload_type(a,code) is wanted
+            payload=code not in A.DIRECT and wanted.op in ('type/service','type/b-index','type/b-vector','type/return-request') and A.payload_type(a,code) is wanted
             if not (wants or payload):continue
             sig=a.call('type/callable',a.seq(*(A.typ(a,k) for k in spec[1])),out)
             if wanted.op in ('type/service-result','type/operation-of') and wanted.args[0] is not sig:continue
@@ -258,6 +270,11 @@ class Planner:
         # Type-compatible inputs and structural projections are direct.
         for e,ty in self.leaves:
             if compatible(a,ty,wanted):add(e)
+        # A return-for guard requires the exact supplied proof receipts and
+        # anchor. Do not spend syntax tickets inventing unrelated receipts.
+        # This is an input-origin constraint, not an operation selection rule.
+        if self.pattern.op=='synth/return-for' and wanted.op in ('type/receipt','type/proof-request'):
+            self.cache[k]=tuple(result);return self.cache[k]
         if wanted.op in ('type/operation','type/operation-of'):
             for op,_,_ in self.core_options(wanted):add(a.call('syn/captured',op))
         if depth>0 and len(result)<MAX_CHOICES:
@@ -316,6 +333,9 @@ class Planner:
                     call=a.call('syn/call',a.call('syn/op-definition',a.call('syn/captured',op)),sig,a.seq(*rs))
                     yield a.call('syn/value',call,a.call('type/service-result',sig)),env
             for e in self.options(A.observation_type(a,code),depth):yield e,env
+            return
+        if p.op=='synth/return-for':
+            for e in self.options(typ(a,'return-request'),depth):yield e,env
             return
         if p.op=='synth/name-of':
             yield a.call('syn/name',env[p.args[0]]),env;return
@@ -376,6 +396,7 @@ class Planner:
 
     def plans(self):
         a=self.a;rows=[];seen=set()
+        cap=MAX_DEBT_PLANS if self.pattern.op=='synth/return-for' else MAX_PLANS
         # Successively deepen the grammar. Keep actual distinct programs,
         # rather than deleting routes merely because their values might agree.
         try:
@@ -387,7 +408,7 @@ class Planner:
                         continue
                     if d in seen:continue
                     seen.add(d);rows.append(d)
-                    if len(rows)>=MAX_PLANS:return a.seq(*rows)
+                    if len(rows)>=cap:return a.seq(*rows)
         except Invalid:
             if self.tickets<=MAX_TICKETS:raise
         return a.seq(*rows)

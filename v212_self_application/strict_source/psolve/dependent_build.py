@@ -12,7 +12,7 @@ MAX_DEPTH=8
 # V192 reified task names; V128 explicit input/output contract. A service
 # name is the canonical B object containing its entire body, not a host
 # method name, an oracle pointer, or evidence that any call will succeed.
-TYPES=('type/object','type/proof-request','type/receipt','type/name-receipt',
+TYPES=('type/object','type/proof-request','type/return-request','type/receipt','type/name-receipt',
        'type/atom','type/symbol','type/tuple','type/tagged','type/service',
        'type/b-index','type/b-vector','type/observation','type/operation','type/operation-of',
        'type/type','type/callable','type/relation','type/service-request','type/service-result','type/result-of','type/variant')
@@ -112,6 +112,8 @@ def typecheck(a,m,t,v,memo,depth=0):
         raise Invalid('no structural variant matches')
     if t.op=='type/proof-request':
         O.need(v,'task/prove',2);C.validate_task(a,v);return
+    if t.op=='type/return-request':
+        _,lift=O.need(v,'task/return',2);C.validate_task(a,v);C.validate_task(a,lift);return
     if t.op in ('type/receipt','type/name-receipt'):
         q,_,_=O.need(v,'task/result',3)
         if t.op=='type/name-receipt':O.need(q,'task/name',1)

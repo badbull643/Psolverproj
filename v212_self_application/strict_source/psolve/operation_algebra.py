@@ -6,7 +6,7 @@ mathematical meaning. A structural observation is not proof authority.
 The core catalogue is declared, not learned mathematics. Acquired names
 have the same executable service representation but checked origins.
 """
-from . import base_objects as O, dependent_build as DB
+from . import base_objects as O, dependent_build as DB, scoped_proof as C
 from .program_kernel import Invalid
 
 # Explicit foundational interface; no carrier enumeration or recursive
@@ -30,6 +30,7 @@ SPECS={
     'compose':('compose',('service','service'),'service','second service unary and contract compatible','two ordinary checked calls'),
     'repeat':('repeat',('service',),'service','unary exact endomorphic contract','two ordinary checked calls, not a fold'),
     'checked-name':('name',('receipt',),'name-receipt','exact owned checked receipt','existing checked name request'),
+    'return-descriptor':('compose',('proof-request','receipt'),'return-request','exact checked lift in original scope','construct legal return request, not proof'),
     'request':('compose',('proof-request',),'receipt','legal proof request, same scope','ordinary proof dependency'),
 }
 DIRECT=('checked-name','request')
@@ -197,6 +198,13 @@ def observe(a,code,operands,memo=None):
         q=DB.abstract_plan(a,t,operands[1]) if memo is None else DB.abstract_checked_plan(a,a,t,x,memo,operands[1])
         v=q.args[1]
     elif code=='compose':v=compose(a,*operands)
+    elif code=='return-descriptor':
+        r=operands[1];lift,raw,_=O.need(r,'task/result',3)
+        O.need(lift,'task/prove',2)
+        if raw is not C.result_value(a,lift):raise Invalid('not a checked lift value')
+        v=C.return_task(a,x,lift)
+        # Check scope and freshness using the ordinary return constructor.
+        C.return_request(a,v,r)
     elif code=='repeat':
         ts,_,_,ot=DB.template_shape(a,x)
         if ts.args!=(ot,):raise Invalid('repeat requires unary exact endomorphism')

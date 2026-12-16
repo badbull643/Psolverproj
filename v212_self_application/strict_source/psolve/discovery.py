@@ -10,7 +10,7 @@ from .task_runtime import TaskRuntime
 from . import recursive_programs as R, information_tasks as I, representation_tasks as RP, service_learning as SL, class_matching as CM, interface_reuse as IR
 from . import scoped_proof as C,context_space as CS,support_tasks as S,dependent_build as DB,typed_repair as TR
 from .worklets import Worklets
-from . import construction as GC
+from . import construction as GC, reasoning_bridge as RB
 from . import meta_policy as M,task_composition as F,meta_portfolio as MP
 from .proof_frontier import ProofFrontier
 from .equivalence_graph import EqualityGraph
@@ -440,7 +440,7 @@ class Discovery:
         q=self.information.observe(self,j,edge,k,reason)
         if q is None:return
         self.agenda.spawn(j.task,'information','information-demand',
-                          a.call('worklet/information-demand',q,a.atom(None),a.atom(None),a.atom(0),a.seq(),a.atom(None)),j.priority)
+                          a.call('worklet/information-demand',q,a.atom(None),a.atom(None),a.atom(0),a.seq(),a.atom(None),a.atom(None)),j.priority)
         self.log(dict(status='information_task_generated',task=a.pack(q),paid=self.m.paid))
 
     def complete_profile(self,t):
@@ -476,14 +476,14 @@ class Discovery:
         self.close_group(j.task,j);self._wake_completed()
 
     def information_demand_step(self,j):
-        a=self.a;q,r,plans,i,rows,rep=O.need(j.state,'worklet/information-demand',6);none=a.atom(None)
+        a=self.a;q,r,plans,i,rows,rep,stage=O.need(j.state,'worklet/information-demand',7);none=a.atom(None)
         if r is none:
             kind,r=self.need_task(j,q,record=True)
             if kind in ('open','pending'):return
             if kind!='solved':self.finish_job(j,'bounded information profile '+kind);return
             p=r.args[2]
             if r.args[1] is not I.binding(a,q,p) or self.tasks.memo.get(q) is not r:raise Invalid('foreign information result')
-            j.state=a.call('worklet/information-demand',q,r,none,i,rows,none)
+            j.state=a.call('worklet/information-demand',q,r,none,i,rows,none,none)
             return
         if plans is none:
             # No profile on an empty boundary. Otherwise ask the engine
@@ -499,16 +499,42 @@ class Discovery:
             if rep is not none:
                 if self.tasks.memo.get(RP.task(a,r)) is not rep:raise Invalid('foreign representation result')
                 plans=RP.order_plans(a,self.m,rep,plans)
-            j.state=a.call('worklet/information-demand',q,r,plans,i,rows,rep)
+            j.state=a.call('worklet/information-demand',q,r,plans,i,rows,rep,none)
             self.log(dict(status='information_plans_generated',task=a.pack(q),plans=a.pack(plans),paid=self.m.paid))
             return
         if i.atom>=len(plans.args):self.finish_job(j,'bounded information plans exhausted');return
         plan=plans.args[i.atom];support,reqs=plan.args;k=len(rows.args)
         if k==len(reqs.args):
-            proof=I.close_plan(a,self.m,q,plan,rows.args,self.tasks.memo)
+            # Actual independently proved requests may differ from the
+            # incumbent plan, but the same whole collective support must close.
+            actual=RB.requests(a,self.m,r,rep,plan,rows.args,self.tasks.memo,self.config.get('structural_reasoning',True))
+            proof=I.close_plan(a,self.m,q,actual,rows.args,self.tasks.memo)
             self.log(dict(status='information_route_checked',task=a.pack(q),plan=a.pack(plan),paid=self.m.paid))
             self.settle(j,proof);return
         req=reqs.args[k]
+        def save(value):
+            j.state=a.call('worklet/information-demand',q,r,plans,i,rows,rep,value)
+        if self.config.get('structural_reasoning',True) and stage is none:
+            d=RB.demand(a,self.m,r,rep,plan,k,self.tasks.memo)
+            if d is not None:
+                stage=a.call('reasoning/construct',d);save(stage)
+                self.log(dict(status='structural_reasoning_demand',task=a.pack(q),plan=a.pack(plan),
+                              request=a.pack(d),assessments=a.pack(RB.assessments(a,self.m,r,support.args[k],self.tasks.memo)),paid=self.m.paid))
+        if stage.op=='reasoning/construct':
+            d,=stage.args
+            kind,record=self.need_task(j,d,record=True)
+            if kind in ('open','pending'):return
+            if kind=='solved':
+                proposed=RB.chosen(a,d,record,self.tasks.memo)
+                save(a.call('reasoning/selected',d,record,proposed))
+                self.log(dict(status='structural_reasoning_selected',task=a.pack(q),
+                              synthesis=a.pack(record),request=a.pack(proposed),paid=self.m.paid))
+            else:
+                save(a.call('reasoning/fallback',d,a.symbol(kind)))
+                self.log(dict(status='structural_reasoning_fallback',task=a.pack(q),reason=kind,paid=self.m.paid))
+            return
+        if stage.op=='reasoning/selected':
+            _,_,req=stage.args
         kind,result=self.need_task(j,req,record=True)
         self.log(dict(status='information_debt_request',task=a.pack(q),request=a.pack(req),dependency_status=kind,paid=self.m.paid))
         if rep is not none and (question:=RP.question_for(self.m,rep,support.args[k])) is not None:
@@ -517,9 +543,13 @@ class Discovery:
         if kind in ('open','pending'):return
         if kind=='solved':
             I.record_proof(a,self.m,support.args[k],req,result,self.tasks.memo)
-            j.state=a.call('worklet/information-demand',q,r,plans,i,a.seq(*rows.args,result),rep);return
+            j.state=a.call('worklet/information-demand',q,r,plans,i,a.seq(*rows.args,result),rep,none);return
+        if stage.op=='reasoning/selected' and req is not reqs.args[k]:
+            save(a.call('reasoning/fallback',stage.args[0],a.symbol(kind)))
+            self.log(dict(status='structural_reasoning_fallback',task=a.pack(q),reason=kind,paid=self.m.paid))
+            return
         self.log(dict(status='information_plan_bounded_failure',task=a.pack(q),plan=a.pack(plan),reason=kind,paid=self.m.paid))
-        j.state=a.call('worklet/information-demand',q,r,plans,a.atom(i.atom+1),a.seq(),rep)
+        j.state=a.call('worklet/information-demand',q,r,plans,a.atom(i.atom+1),a.seq(),rep,none)
 
     def propose_cut(self,j,needs,k,reason):
         """V17/V18 root-relative obstruction -> one bounded optional cut.
@@ -1134,14 +1164,14 @@ class Discovery:
                 if j.lane!='information' or not RP.admitted(a,j.task,obj.tasks.memo,obj.information.offers) or j.state is not a.call('worklet/representation-profile') or j.status=='waiting':
                     raise Invalid('checkpoint representation profile')
             elif j.kind=='information-demand':
-                q,r,plans,i,rows,rep=O.need(j.state,'worklet/information-demand',6)
+                q,r,plans,i,rows,rep,stage=O.need(j.state,'worklet/information-demand',7)
                 if j.lane!='information' or q not in obj.information.offers or q.args[0] is not j.task or rows.kind!='tuple' or type(i.atom) is not int or i.atom<0:
                     raise Invalid('checkpoint information continuation')
                 if r is none:
-                    if plans is not none or i.atom or rows.args or rep is not none:raise Invalid('checkpoint initial information state')
+                    if plans is not none or i.atom or rows.args or rep is not none or stage is not none:raise Invalid('checkpoint initial information state')
                     need=q
                 elif plans is none:
-                    if obj.tasks.memo.get(q) is not r or i.atom or rows.args or rep is not none:raise Invalid('checkpoint representation request state')
+                    if obj.tasks.memo.get(q) is not r or i.atom or rows.args or rep is not none or stage is not none:raise Invalid('checkpoint representation request state')
                     if r.args[2].args[1].args:need=RP.task(a,r)
                 else:
                     if obj.tasks.memo.get(q) is not r:raise Invalid('checkpoint information result identity')
@@ -1153,12 +1183,29 @@ class Discovery:
                         raise Invalid('checkpoint omitted checked representation result')
                     if expected is not plans or i.atom>len(plans.args):raise Invalid('checkpoint information plan identity')
                     if i.atom==len(plans.args):
-                        if rows.args:raise Invalid('checkpoint exhausted information plan')
+                        if rows.args or stage is not none:raise Invalid('checkpoint exhausted information plan')
                     else:
                         sup,reqs=plans.args[i.atom].args
                         if len(rows.args)>len(reqs.args):raise Invalid('checkpoint information cursor')
-                        for b,req,row in zip(sup.args,reqs.args,rows.args):I.record_proof(a,a,b,req,row,obj.tasks.memo)
-                        if len(rows.args)<len(reqs.args):need=reqs.args[len(rows.args)]
+                        plan=plans.args[i.atom];enabled=config.get('structural_reasoning',True)
+                        RB.requests(a,a,r,rep,plan,rows.args,obj.tasks.memo,enabled)
+                        k=len(rows.args)
+                        if k<len(reqs.args):
+                            need=reqs.args[k]
+                            if stage is not none:
+                                d=RB.demand(a,a,r,rep,plan,k,obj.tasks.memo) if enabled else None
+                                if d is None or not stage.args or stage.args[0] is not d:raise Invalid('checkpoint structural demand')
+                                if stage.op=='reasoning/construct':
+                                    O.need(stage,stage.op,1);need=d
+                                elif stage.op=='reasoning/selected':
+                                    _,receipt,proposed=O.need(stage,stage.op,3)
+                                    if RB.chosen(a,d,receipt,obj.tasks.memo) is not proposed:raise Invalid('checkpoint structural selection')
+                                    need=proposed
+                                elif stage.op=='reasoning/fallback':
+                                    _,reason=O.need(stage,stage.op,2)
+                                    if reason.kind!='symbol' or reason.atom not in ('unresolved','cycle','cutoff'):raise Invalid('checkpoint structural fallback')
+                                else:raise Invalid('checkpoint structural reasoning state')
+                        elif stage is not none:raise Invalid('checkpoint completed debt stage')
             elif j.kind=='support':
                 if j.lane!='support' or j.task.op!='task/support' or j.state is not a.call('worklet/support'):
                     raise Invalid('support worklet binding')

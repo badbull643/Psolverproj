@@ -39,7 +39,15 @@ with tempfile.TemporaryDirectory(prefix='v212-interface-reuse-') as td:
     # and debt descriptors, not merely an identical terminal status.
     for status,field in (('information_profile_checked','profile'),('representation_profile_checked','profile'),('information_plans_generated','plans')):
         assert [z[field] for z in ev0 if z['status']==status]==[z[field] for z in ev if z['status']==status],status
-    debts=lambda es:[(z['task'],z['request'],z['dependency_status']) for z in es if z['status']=='information_debt_request']
+    # CP27 adds independently resumable structural construction between
+    # the two observed tasks. Compare the exact debt sequence per task,
+    # not incidental interleaving between independent worklets.
+    def debts(es):
+        out={}
+        for z in es:
+            if z['status']=='information_debt_request':
+                out.setdefault(json.dumps(z['task'],sort_keys=True),[]).append((z['request'],z['dependency_status']))
+        return out
     assert debts(ev0)==debts(ev)
     startup=next(z for z in ev if z['status']=='startup')
     assert startup['derived_library_size']==startup['initial_grammar_definitions']==startup['initial_recursive_programs']==startup['initial_task_fragments']==startup['initial_service_contracts']==0
