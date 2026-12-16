@@ -1,0 +1,134 @@
+{
+ "condition": [
+  "term",
+  "and",
+  [
+   [
+    "term",
+    "le",
+    [
+     [
+      "term",
+      "const",
+      [
+       [
+        "int",
+        0
+       ]
+      ]
+     ],
+     [
+      "term",
+      "var",
+      [
+       [
+        "str",
+        "result"
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "term",
+    "eq",
+    [
+     [
+      "term",
+      "pow",
+      [
+       [
+        "term",
+        "var",
+        [
+         [
+          "str",
+          "result"
+         ]
+        ]
+       ],
+       [
+        "term",
+        "const",
+        [
+         [
+          "int",
+          2
+         ]
+        ]
+       ]
+      ]
+     ],
+     [
+      "term",
+      "pow",
+      [
+       [
+        "term",
+        "add",
+        [
+         [
+          "term",
+          "var",
+          [
+           [
+            "str",
+            "x0"
+           ]
+          ]
+         ],
+         [
+          "term",
+          "var",
+          [
+           [
+            "str",
+            "x1"
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "term",
+        "const",
+        [
+         [
+          "int",
+          2
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ ],
+ "inputs": [
+  {
+   "type": "int",
+   "values": [
+    -5,
+    -2,
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "type": "int",
+   "values": [
+    -4,
+    -1,
+    0,
+    3,
+    6
+   ]
+  }
+ ],
+ "kind": "construct",
+ "output": "int",
+ "parameters": {},
+ "schema": "psolver-v185"
+}
