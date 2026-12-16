@@ -1,0 +1,61 @@
+{
+  "assessor": "s3_blind_assessor (separate context, before results)",
+  "cases": {
+    "P01": {
+      "admission_reason": "Literal inclusive bounds and equality faithful.",
+      "admitted": true,
+      "input_file": "P01-input.json",
+      "input_sha256": "abd00957ad4f7267089d775454551a96ef0ba3f028a7647f8fabfb38165d4aff",
+      "original_encoding_file": "P01-original.json",
+      "original_encoding_sha256": "abd00957ad4f7267089d775454551a96ef0ba3f028a7647f8fabfb38165d4aff",
+      "statement_file": "P01-statement.txt",
+      "statement_sha256": "151a957822ec2f958301f40fa69c014c27cfad4ab6ce5fab9a47cf60a701d9ea"
+    },
+    "P02": {
+      "admission_reason": "Literal conditions and disjunction faithful.",
+      "admitted": true,
+      "input_file": "P02-input.json",
+      "input_sha256": "d33b25bca61fa1edc2a644268bfae071b18730bbaeabbf9b8cd50560b94af8e2",
+      "original_encoding_file": "P02-original.json",
+      "original_encoding_sha256": "d33b25bca61fa1edc2a644268bfae071b18730bbaeabbf9b8cd50560b94af8e2",
+      "statement_file": "P02-statement.txt",
+      "statement_sha256": "0bccedf99a13ada28057e50146617061692a18c60d6179a5d47fee48a584d8e0"
+    },
+    "P03": {
+      "admission_reason": "Literal inclusive bounds and equality faithful.",
+      "admitted": true,
+      "input_file": "P03-input.json",
+      "input_sha256": "5f4f23775f2f37e7a4ead5a1d866cd1b2cccf468094be0c598f02cfa560efa24",
+      "original_encoding_file": "P03-original.json",
+      "original_encoding_sha256": "5f4f23775f2f37e7a4ead5a1d866cd1b2cccf468094be0c598f02cfa560efa24",
+      "statement_file": "P03-statement.txt",
+      "statement_sha256": "bff0d787b8e79f5d30f31bed8d0d0e07d62dd15176306df437b346037f32c03c"
+    },
+    "P04": {
+      "admission_reason": "Outside-format: ambiguity in exact-division wording; no repair or admission.",
+      "admitted": false,
+      "input_file": "P04-input.json",
+      "input_sha256": "56f5b8f13aa8fc4431a92645cb5ee8dab00c24ea49dd9f2a87200ed79a2ddd10",
+      "original_encoding_file": "P04-original.json",
+      "original_encoding_sha256": "56f5b8f13aa8fc4431a92645cb5ee8dab00c24ea49dd9f2a87200ed79a2ddd10",
+      "statement_file": "P04-statement.txt",
+      "statement_sha256": "607ac86e5ea3973ef8b052a1278ea6d84a499fff2e70e8ca9ed252f11522d27b"
+    },
+    "P05": {
+      "admission_reason": "Literal chained inequalities faithful.",
+      "admitted": true,
+      "input_file": "P05-input.json",
+      "input_sha256": "c2c93c0acc38191855216a53559110284b3b8bb5817d91efcbacdf945d94bc95",
+      "original_encoding_file": "P05-original.json",
+      "original_encoding_sha256": "c2c93c0acc38191855216a53559110284b3b8bb5817d91efcbacdf945d94bc95",
+      "statement_file": "P05-statement.txt",
+      "statement_sha256": "d09b2a1f6f6ac191258460b76723a95a535c780805927bce47ac426aa262a252"
+    }
+  },
+  "curator": "s3_blind_curator (separate context, after freeze)",
+  "protocol_freeze": "c987237ea7d16b682a89c1e22d46b17bb3f64af2",
+  "schema": "v211-s3-cohort-1",
+  "sealed_reference_sha256": "5b6cc08f45a678552a9876fd80fa666ba5c27091e3defff816e677008fd287c0",
+  "selection_id": "S3-five-2026-12-16",
+  "translator": "s3_blind_translator (separate context, literal encoding only)"
+}
