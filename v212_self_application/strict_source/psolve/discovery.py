@@ -7,7 +7,7 @@ backpressure concern worklets, never a mathematical carrier or answer.
 """
 from . import base_objects as O,proof_rules as Q,syntax_growth as G,program_learning as L,programs as P,learned_dispatch as V,structural_tasks as T
 from .task_runtime import TaskRuntime
-from . import recursive_programs as R, information_tasks as I, representation_tasks as RP, service_learning as SL, class_matching as CM
+from . import recursive_programs as R, information_tasks as I, representation_tasks as RP, service_learning as SL, class_matching as CM, interface_reuse as IR
 from . import scoped_proof as C,context_space as CS,support_tasks as S,dependent_build as DB,typed_repair as TR
 from .worklets import Worklets
 from . import meta_policy as M,task_composition as F,meta_portfolio as MP
@@ -27,7 +27,7 @@ class Discovery:
         self.agenda=Worklets(a,m,config['frontier_states'],self.log)
         self.frontier=ProofFrontier(a,m,config['frontier_states'])
         self.equivalence=EqualityGraph(a,m,config['frontier_states'])
-        self.class_matches=CM.Book(a,m)
+        self.class_matches=CM.Book(a,m);self.interfaces=IR.Book(a,m)
         self.aliases=AliasEvidence(a,m,config['frontier_states'])
         self.fragments=F.Book(a,m,config['frontier_states'])
         self.fail_scope={}
@@ -434,8 +434,25 @@ class Discovery:
                           a.call('worklet/information-demand',q,a.atom(None),a.atom(None),a.atom(0),a.seq(),a.atom(None)),j.priority)
         self.log(dict(status='information_task_generated',task=a.pack(q),paid=self.m.paid))
 
+    def complete_profile(self,t):
+        a=self.a;m=self.m;result=None
+        for source in self.interfaces.candidates(t):
+            start=m.paid
+            try:result,contract=self.tasks.complete_interface(t,source)
+            except IR.Different as exc:
+                self.log(dict(status='information_interface_declined',task=a.pack(t),source=a.pack(source.args[0]),reason=str(exc),work=m.paid-start,paid=m.paid))
+                continue
+            row=self.interfaces.consume(contract,source,result,m.paid-start,self.tasks.memo)
+            self.log(dict(status='information_interface_used' if t.op=='task/information' else 'representation_interface_used',
+                          evidence=a.pack(row),paid=m.paid))
+            break
+        if result is None:
+            result=self.tasks.complete_information(t) if t.op=='task/information' else self.tasks.complete_representation(t)
+        self.interfaces.observe(result,self.tasks.memo)
+        return result
+
     def information_profile_step(self,j):
-        a=self.a;r=self.tasks.complete_information(j.task);p=r.args[2]
+        a=self.a;r=self.complete_profile(j.task);p=r.args[2]
         root=p.args[2].args[0];cuts=root.args[3].args
         self.log(dict(status='information_profile_checked',task=a.pack(j.task),profile=a.pack(p),
                       minimal_supports=len(root.args[2].args),collective_frontiers=sum(len(x.args)>1 for x in cuts),
@@ -443,7 +460,7 @@ class Discovery:
         self.close_group(j.task,j);self._wake_completed()
 
     def representation_profile_step(self,j):
-        a=self.a;r=self.tasks.complete_representation(j.task);p=r.args[2]
+        a=self.a;r=self.complete_profile(j.task);p=r.args[2]
         self.log(dict(status='representation_profile_checked',task=a.pack(j.task),profile=a.pack(p),
                       retained=len(p.args[1].args[0].args),forgotten=len(p.args[1].args[1].args),
                       classes=len(p.args[2].args),questions=len(p.args[4].args),paid=self.m.paid))
@@ -894,7 +911,7 @@ class Discovery:
             self.frontier.snapshot(),(a.call('evidence/equality-runtime',self.equivalence.snapshot(),self.class_matches.snapshot()) if self.class_matches.has_state() else self.equivalence.snapshot()),
             a.seq(*(a.seq(t,a.datum(d)) for t,d in self.fail_scope.items())),
             a.datum(self.stats()),self.certificate if self.certificate is not None else a.atom(None),a.cache_state(),
-            a.seq(*(space.snapshot() for space in self.contexts.values())),(a.call('information/runtime',a.atom(self.cut_attempted),self.information.snapshot()) if self.information.pending or self.information.attempted else a.atom(self.cut_attempted)),self.aliases.snapshot(),meta,self.fragments.snapshot())
+            a.seq(*(space.snapshot() for space in self.contexts.values())),(a.call('information/runtime',a.atom(self.cut_attempted),self.information.snapshot(),*((self.interfaces.snapshot(),) if self.interfaces.sources else ())) if self.information.pending or self.information.attempted else a.atom(self.cut_attempted)),self.aliases.snapshot(),meta,self.fragments.snapshot())
 
     def snapshot(self):return self.a.pack(self.snapshot_object())
 
@@ -921,8 +938,11 @@ class Discovery:
         if obj.tasks.leaf(task) is not root_task or obj.tasks.goal(root_task) is not root:
             raise Invalid('checkpoint original task binding')
         obj.contexts={}
-        information=None
-        if cut.op=='information/runtime':cut,information=O.need(cut,'information/runtime',2)
+        information=None;interface_wire=None
+        if cut.op=='information/runtime':
+            bundle=O.need(cut,'information/runtime')
+            if len(bundle) not in (2,3):raise Invalid('information checkpoint arity')
+            cut,information=bundle[:2];interface_wire=bundle[2] if len(bundle)==3 else None
         if type(cut.atom) is not bool:raise Invalid('checkpoint cut flag')
         obj.cut_attempted=cut.atom
         if contexts.kind!='tuple' or len(contexts.args)>config['frontier_states']:raise Invalid('context snapshot cap')
@@ -954,6 +974,7 @@ class Discovery:
                 raise Invalid('checkpoint foreign coordinator')
         obj.frontier=ProofFrontier.restore(a,m,config['frontier_states'],frontier)
         obj.information=I.Book.restore(a,m,information,obj.frontier,obj.tasks.memo) if information is not None else I.Book(a,m)
+        obj.interfaces=IR.Book.restore(a,m,interface_wire,obj.tasks.memo)
         for q in (*obj.tasks.active,*obj.tasks.memo,*obj.tasks.unresolved):
             if q.op=='task/information' and q not in obj.information.offers:raise Invalid('checkpoint unadmitted information request')
             if q.op=='task/representation' and not RP.admitted(a,q,obj.tasks.memo,obj.information.offers):raise Invalid('checkpoint unadmitted representation request')
@@ -1196,6 +1217,8 @@ class Discovery:
             out.update(scoped_equality_links=len(self.class_matches.sources),scoped_equality_scopes=len(self.class_matches.graphs),class_match_offers=len(self.class_matches.offers),class_match_uses=len(self.class_matches.uses),class_match_retired=len(self.class_matches.retired))
         if self.services.has_state():
             out.update(service_examples=len(self.services.examples),service_contracts=len(self.services.entries),service_offers=len(self.services.offers),service_uses=len(self.services.uses),service_refusals=len(self.services.refusals))
+        if self.interfaces.sources:
+            out.update(interface_sources=len(self.interfaces.sources),interface_uses=len(self.interfaces.uses))
         if self.information.pending or self.information.attempted:
             out.update(information_attempts=len(self.information.attempted),information_offers=len(self.information.offers),information_reports=sum(q.op=='task/information' for q in self.tasks.memo),representation_reports=sum(q.op=='task/representation' for q in self.tasks.memo))
         return out

@@ -8,7 +8,7 @@ No inherited mathematical adapter or evaluator is available.
 from . import base_objects as O, base_engine as B, structural_tasks as T
 from . import proof_rules as Q, programs as P, scoped_proof as C, support_tasks as S
 from . import meta_policy as M, task_composition as F, meta_portfolio as MP, dependent_build as DB, typed_repair as TR
-from . import recursive_programs as R, information_tasks as I, representation_tasks as RP
+from . import recursive_programs as R, information_tasks as I, representation_tasks as RP, interface_reuse as IR
 from .program_kernel import Invalid
 from .residual_unified import Stop
 
@@ -321,6 +321,19 @@ class TaskRuntime:
         self._top(t);p=I.compute(self.a,self.m,t,self.memo)
         r=self._record(t,I.binding(self.a,t,p),p);self._return_to_wrappers(t,r)
         return r
+
+    def complete_interface(self,t,source):
+        # Non-proof result only. The common runtime verifies the exact
+        # checked source receipt and full target interface before allowing
+        # a transferred profile into memo. Normal checkpoint restoration
+        # still independently rebuilds I.compute/RP.compute for every result.
+        self._top(t);a=self.a
+        p,contract=IR.transfer(a,self.m,t,source,self.memo)
+        if t.op=='task/information':v=I.binding(a,t,p)
+        elif t.op=='task/representation':v=RP.binding(a,t,p)
+        else:raise Invalid('unadmitted transferred profile')
+        r=self._record(t,v,p);self._return_to_wrappers(t,r)
+        return r,contract
 
     def complete_support(self,t):
         self._top(t)
