@@ -39,14 +39,23 @@ def source_inventory(source):
     return files
 
 
-def prepare(stage,input_path,config_path):
+def prepare(stage,input_path,config_path,mode="cold"):
     # Use the actual strict data parser and config validator, not a separate
     # evaluator. Never accept a reference/solution file or arbitrary module.
     sys.path.insert(0,str(SOURCE))
     from psolve import mission,worker
     raw=input_path.read_bytes();cfg=config_path.read_bytes()
-    mission_data=mission.normalize(json.loads(raw));c=worker.valid_config(json.loads(cfg))
-    if mission_data['kind']!='evaluate':raise ValueError('candidate root must be evaluate')
+    c=worker.valid_config(json.loads(cfg));data=json.loads(raw)
+    if mode=='cold':
+        mission_data=mission.normalize(data)
+        if mission_data['kind']!='evaluate':raise ValueError('candidate root must be evaluate')
+        condition='fresh-cold-math-library-empty'
+    elif mode=='curriculum':
+        from psolve import curriculum as CU,base_objects as O
+        CU.plan(O.Arena(),data)
+        mission_data=data
+        condition='empty-start-curriculum-with-paired-transfer'
+    else:raise ValueError('unsupported candidate mode')
     files=source_inventory(SOURCE)
     stage.mkdir(parents=True,exist_ok=False)
     dest=stage/'source'/'psolve';dest.mkdir(parents=True)
@@ -57,7 +66,7 @@ def prepare(stage,input_path,config_path):
            input=worker.digest(mission_data),config=worker.digest(c)),
            input_sha256=sha(raw),config_sha256=sha(cfg),
            limits={k:c[k] for k in ('paid_cap','wall_seconds','memory_bytes')},
-           condition='fresh-cold-math-library-empty',primary_discovery=False)
+           condition=condition,primary_discovery=False)
     save(stage/'manifest.json',m)
     return sha((stage/'manifest.json').read_bytes())
 
@@ -66,7 +75,7 @@ def check(stage,expected):
     raw=(stage/'manifest.json').read_bytes()
     if sha(raw)!=expected:raise ValueError('uncommitted or altered manifest')
     m=json.loads(raw)
-    if m['schema']!=SCHEMA:raise ValueError('manifest schema')
+    if m['schema']!=SCHEMA or m['condition'] not in ('fresh-cold-math-library-empty','empty-start-curriculum-with-paired-transfer'):raise ValueError('manifest schema/condition')
     if source_inventory(stage/'source')!=m['source_files'] or sha(canonical(m['source_files']))!=m['identity']['source']:
         raise ValueError('candidate source changed')
     # Reject hidden extra files or directory trees in the staged package.
@@ -142,6 +151,12 @@ for name in ('/home','/root','/workspace','/run/secrets','/reference','/answers'
     if Path(name).exists():raise RuntimeError('unexpected external mount: '+name)
 if set(n for _,n in socket.if_nameindex())-{'lo'}:raise RuntimeError('network interface exposed')
 if os.environ.get('PYTHONPATH') or os.environ.get('HOME'):raise RuntimeError('inherited environment')
+# Namespace identities are compared to the actual launcher process,
+# including PID and network namespaces. No host mounts are imported.
+for ns,outer in HOST_NAMESPACES.items():
+    if os.readlink('/proc/self/ns/'+ns)==outer:raise RuntimeError('shared namespace: '+ns)
+status=Path('/proc/self/status').read_text()
+if any(int(line.split()[1],16)!=0 for line in status.splitlines() if line.startswith(('CapEff:','CapPrm:','CapAmb:'))):raise RuntimeError('effective privilege exposed')
 p=Path('/out/probe.txt');p.write_text('ok');p.unlink()
 print('candidate isolation smoke probes passed')
 """
@@ -151,7 +166,9 @@ def probe(stage,expected,out,runtime=None,runtime_sha=None):
     check(stage,expected)
     if runtime is not None or runtime_sha is not None:check_runtime(runtime,runtime_sha)
     out.mkdir(parents=True,exist_ok=False)
-    r=subprocess.run(sandbox(stage,out,runtime)+[PROBE],capture_output=True,text=True,timeout=20,
+    namespaces={n:os.readlink('/proc/self/ns/'+n) for n in ('net','mnt','pid','ipc','uts')}
+    code='HOST_NAMESPACES='+repr(namespaces)+'\n'+PROBE
+    r=subprocess.run(sandbox(stage,out,runtime)+[code],capture_output=True,text=True,timeout=20,
                      stdin=subprocess.DEVNULL,env={'PATH':'/usr/bin:/bin'})
     save(out/'probe.json',dict(status='passed' if r.returncode==0 else 'blocked',returncode=r.returncode,
                                stdout=r.stdout,stderr=r.stderr,manifest_sha256=expected,runtime_sha256=runtime_sha))
@@ -170,7 +187,8 @@ def launch(stage,expected,out,ack,runtime=None,runtime_sha=None):
     if not probe(stage,expected,out.with_name(out.name+'-probe'),runtime,runtime_sha):
         raise RuntimeError('isolation probe blocked; no mission executed')
     m=check(stage,expected);check_runtime(runtime,runtime_sha);out.mkdir(parents=True,exist_ok=False)
-    cmd=sandbox(stage,out,runtime)+[START,'--input','/mission/input.json','--config','/mission/config.json','--directory','/out']
+    code=START if m['condition']=='fresh-cold-math-library-empty' else START.replace('psolve.worker','psolve.curriculum_worker')
+    cmd=sandbox(stage,out,runtime)+[code,'--input','/mission/input.json','--config','/mission/config.json','--directory','/out']
     try:
         r=subprocess.run(cmd,stdin=subprocess.DEVNULL,capture_output=True,text=True,
                          timeout=m['limits']['wall_seconds']+30,env={'PATH':'/usr/bin:/bin'})
@@ -218,7 +236,7 @@ else:
 
 
 def verify(stage,expected,out):
-    check(stage,expected)
+    if check(stage,expected)['condition']!='fresh-cold-math-library-empty':raise ValueError('use campaign verifier for curriculum')
     # Not the worker process; the checker is the same source-bound kernel.
     # No independent mathematical reference/score is claimed by this check.
     r=subprocess.run([sys.executable,'-I','-B','-S','-c',REPLAY,str((stage/'source').resolve()),str(stage.resolve()),str(out.resolve())],
