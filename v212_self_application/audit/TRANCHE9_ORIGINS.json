@@ -1,0 +1,90 @@
+[
+  {
+    "target": "acquisition_evidence.py; curriculum.py; curriculum_worker.py",
+    "source": "versions/V160/psolve/work_evidence.py",
+    "git_blob": "27aeed41574b31c794c162e84ff27fa6690aac3d",
+    "sha256": "6d4f9b909d78aaeb9a21bc3f977968cb113ed442e2288b62a66c70f9aadfa5ba",
+    "section": "WorkEvidence.bind, evaluate, snapshot, report",
+    "scope": "V150 fixed scope and exact request reuse only for completed immutable operations; charge lookup, retained evidence and misses. No old callable registry, native work_query or evaluator."
+  },
+  {
+    "target": "acquisition_evidence.py; curriculum.py; curriculum_worker.py",
+    "source": "versions/V160/psolve/shared_task_evidence.py",
+    "git_blob": "37ead80b50b2b35199508a624f2f3f28364e1455",
+    "sha256": "dc22c1b70bbb89161a4e9dc3c9ef44224e53441ea7d689f0cbec81de4af6de6b",
+    "section": "EvidenceLane.identity, prepared, consume",
+    "scope": "Distinguish exact immutable preparatory evidence from mutable task results and current proof obligations. Reconstruct fresh dispatch; no copied checked-result memo."
+  },
+  {
+    "target": "acquisition_evidence.py; curriculum.py; curriculum_worker.py",
+    "source": "versions/V160/psolve/structural_task_evidence.py",
+    "git_blob": "3db86ed77fa09208dc6fec724e1a3157a2c4ffe9",
+    "sha256": "f6a0d8eb3e96c2f18062f9090379bc2a55730a7541fb301d315e0f66b54f9624",
+    "section": "StructuralLane.syntax, request_evidence, identity, prepared",
+    "scope": "Carry exact structural references under fixed scope and reject altered data. Current B interned immutable nodes eliminate raw Python id or broad numeric equality."
+  },
+  {
+    "target": "acquisition_evidence.py; curriculum.py; curriculum_worker.py",
+    "source": "versions/V160/psolve/structural_identity.py",
+    "git_blob": "17a0d7d25ae5f1eb5f925d6ac5b728c136d86a8c",
+    "sha256": "32074addfcc33308886da70099676a793fd9e5c1af8cf9ccb00d57ec1ae61d45",
+    "section": "Arena.intern, resolve",
+    "scope": "Local exact typed identity and foreign-reference guard; use already active V210 B interning rather than introduce new semantic equivalence."
+  },
+  {
+    "target": "acquisition_evidence.py; curriculum.py; curriculum_worker.py",
+    "source": "versions/V160/psolve/region_learning.py",
+    "git_blob": "dd806f767b3ad950cece193851baef44fb7828b5",
+    "sha256": "8fbc560094ecb557f53a3ee063125408cae327921053d2f9e91dfa539cd02f4d",
+    "section": "name_record, check_name, Profile, Selected",
+    "scope": "Exact region identity; observed repeated immutable work and actual charged cost comparison. Restrict to named acquisition-verification region; no native evaluator, semantic term cache or arbitrary runtime region selection."
+  },
+  {
+    "target": "acquisition_evidence.py; curriculum.py; curriculum_worker.py",
+    "source": "versions/V160/psolve/dependency_factorization.py",
+    "git_blob": "448aad4185d9bad25d2d9e0eaff11d3c27215c52",
+    "sha256": "f696e0eab93406d3f6bcdc40a793494f8158602fe5deb41b8a668523c981e85b",
+    "section": "check, plan, project",
+    "scope": "Exact dependency projection and guard: activation reads only program/grammar state and checked selected policy. Full original receipts and complete policy trial remain in session provenance. No T.fast minimal_query or finite-domain evaluator."
+  },
+  {
+    "target": "acquisition_evidence.py; curriculum.py; curriculum_worker.py",
+    "source": "versions/V160/psolve/factor_learning.py",
+    "git_blob": "a8e8d8485627628f06f6a5ea2a11197d90627c6c",
+    "sha256": "f3c1b7d1f6057648f0a4d42c4f044292600b27435ddbd8027f69e0967c879593",
+    "section": "FactorKeys._parts, Profile._call, Selected._call",
+    "scope": "Exact typed read keys, guard fallback, actual paid measured repeated checks. Use complete immutable acquisition rows as per-verifier region keys, not math result reuse."
+  },
+  {
+    "target": "acquisition_evidence.py; curriculum.py; curriculum_worker.py",
+    "source": "v207_development/lean_source/psolve/base_objects.py",
+    "git_blob": "274029e963fe55de88e2ed830170bfc52a40ee95",
+    "sha256": "20033ab70d1515d4ee88b2ee81a6eea6add634bdbf190a4bdd449cb8d27589e0",
+    "section": "Arena.make, pack, unpack",
+    "scope": "V207 B exact local references and canonical portable DAG; unchanged current inherited V210 implementation."
+  },
+  {
+    "target": "acquisition_evidence.py; curriculum.py; curriculum_worker.py",
+    "source": "v208_development/lean_source/psolve/base_objects.py",
+    "git_blob": "274029e963fe55de88e2ed830170bfc52a40ee95",
+    "sha256": "20033ab70d1515d4ee88b2ee81a6eea6add634bdbf190a4bdd449cb8d27589e0",
+    "section": "Arena.make, pack, unpack",
+    "scope": "V208 B identity and DAG transport. No new mathematical computation imported."
+  },
+  {
+    "target": "acquisition_evidence.py; curriculum.py; curriculum_worker.py",
+    "source": "v207_development/lean_source/psolve/structural_identity.py",
+    "git_blob": "17a0d7d25ae5f1eb5f925d6ac5b728c136d86a8c",
+    "sha256": "32074addfcc33308886da70099676a793fd9e5c1af8cf9ccb00d57ec1ae61d45",
+    "section": "Arena.intern, resolve",
+    "scope": "Structural reference lineage; exact typed immutable identity."
+  },
+  {
+    "target": "acquisition_evidence.py; curriculum.py; curriculum_worker.py",
+    "source": "v208_development/lean_source/psolve/structural_identity.py",
+    "git_blob": "17a0d7d25ae5f1eb5f925d6ac5b728c136d86a8c",
+    "sha256": "32074addfcc33308886da70099676a793fd9e5c1af8cf9ccb00d57ec1ae61d45",
+    "section": "Arena.intern, resolve",
+    "scope": "Structural reference lineage; exact typed immutable identity."
+  }
+]

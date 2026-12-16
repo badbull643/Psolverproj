@@ -1,0 +1,58 @@
+[
+  {
+    "target": "dependent_build.py; task_runtime.py; discovery.py; worklets.py",
+    "source": "v192_development/psolve/base_engine.py",
+    "git_blob": "0957484d5ced4f09098aec200c877700958cc47d",
+    "sha256": "3a0d7e6c67f3e606ddf7d9dbf64a01679c01b30c37540de339f7964530cd9fcd",
+    "section": "Checker.check; Engine.solve,subtask,name,delegate,combine",
+    "scope": "Checked bound result drives a later recursive request and naming. Exclude historical adapters, domain evaluation and ring/potential methods."
+  },
+  {
+    "target": "dependent_build.py; task_runtime.py; discovery.py; worklets.py",
+    "source": "v200_development/psolve/dependency_engine.py",
+    "git_blob": "82da34f97c5e9ff344cbea482fc10f1cff6223f9",
+    "sha256": "ed4c6b4a5b42f935db130a54dd4c599eb5ac67bea20421f616dff8b732775133",
+    "section": "InterfaceMixin.construct_interface; Engine.derive_interface",
+    "scope": "Recover recursively checked result before constructing/consuming subsequent request. Do not reuse interfaces carrying domain rows, masks, finite evaluation or domain-specific methods."
+  },
+  {
+    "target": "dependent_build.py; task_runtime.py; discovery.py; worklets.py",
+    "source": "v204_development/psolve/b_dispatch.py",
+    "git_blob": "7b925b0dedc9b1c3912be85f2d6789e164a871b7",
+    "sha256": "f0ec0aebad16f651e7e570596fed2d9d80b6bec90706f07f5166d83784aaa295",
+    "section": "Dispatch.advance",
+    "scope": "Recover forward-only readiness and checked child result binding, explicit resumable dependent requests. No mathematical residual dispatch."
+  },
+  {
+    "target": "dependent_build.py; task_runtime.py; discovery.py; worklets.py",
+    "source": "v204_development/psolve/recursive_checker.py",
+    "git_blob": "fb40d163c2141c6f16e3936a7f385da8fa6ad595",
+    "sha256": "0afafaa046d817a96b18fe2b1439a97cf46b31cc77ecec43a1ce14fabc645e74",
+    "section": "Checker.check, recursive cone",
+    "scope": "Bind recursively checked exact requested children before accepting construction evidence. Exclude polynomial and residual checks."
+  },
+  {
+    "target": "dependent_build.py; task_runtime.py; discovery.py; worklets.py",
+    "source": "v210_foundation_audit/literal_source/psolve/lean_engine.py",
+    "git_blob": "a58f238199e0aac42facccb2011934cd60f43780",
+    "sha256": "e21791cd0ceb6000b2ba67a136edac8f27875bc255809632bc21597110215a96",
+    "section": "Engine.solve",
+    "scope": "Preserve B request/result envelopes and strict elementary proof boundary; no inherited math library."
+  },
+  {
+    "target": "dependent_build.py; task_runtime.py; discovery.py; worklets.py",
+    "source": "v212_self_application/strict_source/psolve/task_runtime.py",
+    "git_blob": "e556c73ab0019f345d7a4bea67108c2606ea8089",
+    "sha256": "7c27a9dabdc7073b776edbff539303832a32b1b27b89e19968f73adc59bfad62",
+    "section": "TaskRuntime wrapper/name and shared pending dependencies",
+    "scope": "Extend prior V212 runtime rather than import a legacy solver. Exact structural construction results are a distinct non-proof type."
+  },
+  {
+    "target": "dependent_build.py; task_runtime.py; discovery.py; worklets.py",
+    "source": "v212_self_application/strict_source/psolve/scoped_proof.py",
+    "git_blob": "3278b252f71f2a06add2ec1f2b1eb468c99e0e5e",
+    "sha256": "b9468dc4d5ca9cef6de3843a273e168fb74e63ad658542b6c8fadf8120a166af",
+    "section": "return_request; checked return",
+    "scope": "Reuse existing checked scoped-return constructor, not new proof rules or inference algorithms."
+  }
+]

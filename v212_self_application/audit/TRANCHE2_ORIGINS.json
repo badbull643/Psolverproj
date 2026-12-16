@@ -1,0 +1,50 @@
+[
+  {
+    "target": "task_runtime.py",
+    "source": "v190_development/psolve/agenda_engine.py",
+    "git_blob": "b00d5e191c807a1644c4949d848c1cf7f6a2afb3",
+    "sha256": "8ea61a3dae3d494c61d118b814e54ae52c9ceec29bf0425a8de38d27cc79fc4a",
+    "section": "need/run(need), shared_open_obligation, cycle traversal, settle/fail_node/abandon",
+    "scope": "Adapted to exact B identities and outstanding worklet links; one shared strict meter. No inherited rules or checkers."
+  },
+  {
+    "target": "worklets.py",
+    "source": "v190_development/psolve/agenda_engine.py",
+    "git_blob": "b00d5e191c807a1644c4949d848c1cf7f6a2afb3",
+    "sha256": "8ea61a3dae3d494c61d118b814e54ae52c9ceec29bf0425a8de38d27cc79fc4a",
+    "section": "Node/Job/Agenda.push/job, ready_waiter, detach/cancel, run paid virtual priority",
+    "scope": "Explicit serializable B continuations, same open-work dependency/wake/cancel design; actual paid deltas only, not historical math estimates, greenlets or exact weighting."
+  },
+  {
+    "target": "discovery.py",
+    "source": "v190_development/psolve/agenda_engine.py",
+    "git_blob": "b00d5e191c807a1644c4949d848c1cf7f6a2afb3",
+    "sha256": "8ea61a3dae3d494c61d118b814e54ae52c9ceec29bf0425a8de38d27cc79fc4a",
+    "section": "launch_rules, suspend/need/share/settle/fail_node",
+    "scope": "Live independent strict primitive/learned producers and rule/program worklets; old native math producers excluded."
+  },
+  {
+    "target": "task_runtime.py",
+    "source": "v192_development/psolve/base_engine.py",
+    "git_blob": "0957484d5ced4f09098aec200c877700958cc47d",
+    "sha256": "3a0d7e6c67f3e606ddf7d9dbf64a01679c01b30c37540de339f7964530cd9fcd",
+    "section": "Engine.solve/subtask and Checker.check",
+    "scope": "Preserve exact checked task/value/proof bind; broaden open graph; exclude math adapters."
+  },
+  {
+    "target": "discovery.py",
+    "source": "v204_development/psolve/b_dispatch.py",
+    "git_blob": "7b925b0dedc9b1c3912be85f2d6789e164a871b7",
+    "sha256": "f0ec0aebad16f651e7e570596fed2d9d80b6bec90706f07f5166d83784aaa295",
+    "section": "Dispatch.advance/fulfill",
+    "scope": "Use unchanged strict F3 learned continuation and request-vector language."
+  },
+  {
+    "target": "worklets.py",
+    "source": "versions/V160/psolve/work_evidence.py",
+    "git_blob": "27aeed41574b31c794c162e84ff27fa6690aac3d",
+    "sha256": "6d4f9b909d78aaeb9a21bc3f977968cb113ed442e2288b62a66c70f9aadfa5ba",
+    "section": "Evidence, WorkEvidence.snapshot, cost_rows",
+    "scope": "Observation-only B records of actual paid slices with exact worklet/task/policy scope and bounded retention; no operation registry or evaluator."
+  }
+]

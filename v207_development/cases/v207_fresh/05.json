@@ -1,0 +1,6 @@
+{
+  "schema": "psolver-v185",
+  "kind": "evaluate",
+  "parameters": {},
+  "term": "total(q,sequences(integers(0,2),25),total(i,integers(0,24),(i+1)*q[i]**2,True),forall(i,integers(0,23),q[i]!=q[i+1]))"
+}

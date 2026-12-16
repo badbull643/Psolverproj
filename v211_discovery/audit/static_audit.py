@@ -1,0 +1,47 @@
+"""Static source inventory only. Does not import or run the solver."""
+import ast,hashlib,json
+from pathlib import Path
+root=Path(__file__).resolve().parents[1]/'strict_source/psolve'
+allowed={'__init__','base_engine','base_objects','compositional_objects','grammar_budget',
+         'mission','program_kernel','reasoning','residual_unified','structural_identity','terms','patterns',
+         'elementary','proof_rules','syntax_growth','discovery','worker'}
+std={'dataclasses','fractions','json','collections','time','ast','hashlib','operator','itertools',
+     'argparse','os','resource','pathlib'}
+deny={'scalar','evaluate_term','semantic_prepare','semantic_complete','finite','iterate','compile_term',
+      'fast','factorize','polynomial','enumerate_domain','solve_legacy','legacy_verify','domain_values'}
+seen={p.stem for p in root.glob('*.py')}
+assert seen==allowed,(seen-allowed,allowed-seen)
+rows=[]
+for p in sorted(root.glob('*.py')):
+    b=p.read_bytes();tree=ast.parse(b);imports=[];functions=[]
+    for n in ast.walk(tree):
+        if isinstance(n,ast.Import):
+            for spec in n.names:
+                base=spec.name.split('.')[0];assert base in std,(p.name,base)
+                imports.append(spec.name)
+        if isinstance(n,ast.ImportFrom):
+            if n.level:
+                for name in ([n.module] if n.module else [x.name for x in n.names]):
+                    assert name in allowed,(p.name,name)
+                imports.append('.'+(n.module or ','.join(x.name for x in n.names)))
+            else:
+                assert n.module.split('.')[0] in std,(p.name,n.module);imports.append(n.module)
+        if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef)):
+            assert n.name not in deny,(p.name,n.name)
+            functions.append(n.name)
+        if isinstance(n,ast.Call) and isinstance(n.func,ast.Name):
+            assert n.func.id not in {'eval','exec','compile','__import__','getattr','setattr','globals','locals','input'},(p.name,n.lineno,n.func.id)
+    rows.append(dict(file=p.name,sha256=hashlib.sha256(b).hexdigest(),bytes=len(b),imports=imports,functions=functions))
+# Explicit, known mathematical admission surfaces; parse their tables without
+# executing code. The rule names below are elementary only.
+def lookup(file,n):
+    tree=ast.parse((root/file).read_bytes())
+    for s in tree.body:
+        if isinstance(s,ast.Assign) and any(isinstance(t,ast.Name) and t.id==n for t in s.targets):
+            return ast.literal_eval(s.value)
+    raise AssertionError(n)
+signatures=lookup('elementary.py','SIGNATURES');heads=lookup('proof_rules.py','HEADS')
+assert set(signatures)=={'add','sub','mul','div','eq','ne','lt','le','and','or','not'}
+assert set(heads)=={'truth','and-intro','or-left','or-right','exists-intro','integer-member','elementary-replace'}
+print(json.dumps(dict(files=rows,mathematical_step_signatures=signatures,logical_heads=heads,
+    limitations='Static inventory and denied-import/name checks only, not an independently proved semantic or OS isolation guarantee.'),indent=2))

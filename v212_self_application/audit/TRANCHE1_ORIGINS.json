@@ -1,0 +1,66 @@
+[
+  {
+    "target": "task_runtime.py",
+    "source": "v192_development/psolve/base_engine.py",
+    "git_blob": "0957484d5ced4f09098aec200c877700958cc47d",
+    "sha256": "3a0d7e6c67f3e606ddf7d9dbf64a01679c01b30c37540de339f7964530cd9fcd",
+    "section": "Engine.solve/subtask/eval_reduce/delegate/name, Checker.check",
+    "scope": "Adapted structural request/claim/result bind; excludes old math capabilities and checker."
+  },
+  {
+    "target": "task_runtime.py",
+    "source": "v190_development/psolve/agenda_engine.py",
+    "git_blob": "b00d5e191c807a1644c4949d848c1cf7f6a2afb3",
+    "sha256": "8ea61a3dae3d494c61d118b814e54ae52c9ceec29bf0425a8de38d27cc79fc4a",
+    "section": "Agenda.run dependency memo/cycle guard",
+    "scope": "Adapted exact active/memo handling only; competing worklets pending."
+  },
+  {
+    "target": "discovery.py",
+    "source": "v204_development/psolve/b_dispatch.py",
+    "git_blob": "7b925b0dedc9b1c3912be85f2d6789e164a871b7",
+    "sha256": "f0ec0aebad16f651e7e570596fed2d9d80b6bec90706f07f5166d83784aaa295",
+    "section": "Dispatch.advance dependency request",
+    "scope": "Preserve F3 restricted dispatch; route its dependencies through common task runtime."
+  },
+  {
+    "target": "proof_frontier.py",
+    "source": "versions/V017/experiment.py",
+    "git_blob": "e3b8bc5caee33660edc531f1bbf3a5c2c2db9883",
+    "sha256": "7851152075eb95e92e64a2c0a95af659b670a9dd62df9d5231344d86bfddcc2e",
+    "section": "closure, batch",
+    "scope": "Observed proof obligations only, arbitrary ordered premise vector; rules_for and mathematical worlds excluded."
+  },
+  {
+    "target": "equivalence_graph.py",
+    "source": "versions/V122/psolve/egraph.py",
+    "git_blob": "0eb9cd14965aa23aef02cd89b324e26cb39e8be4",
+    "sha256": "a95dde9630efc03c84db0635a64653a7bebfee076da24d8800658f14ec650675",
+    "section": "Graph.find/merge/explain, dominates",
+    "scope": "B storage and checked equality explanation; V121 polynomial semantics excluded."
+  },
+  {
+    "target": "task_runtime.py",
+    "source": "versions/V160/psolve/task_population.py",
+    "git_blob": "4b6d960ddd5f77ba75fcac94282d22dd0af36eb5",
+    "sha256": "bef0ba5cb20743c9a2ebbb628784d4658dfe414d0edb2ae5ceaacca1007154c1",
+    "section": "Population descriptor/results/dependency shape",
+    "scope": "Reviewed population design; full autonomous population/ready/choice work NOT yet recovered; T.fast excluded."
+  },
+  {
+    "target": "proof_frontier.py",
+    "source": "versions/V022/historical/N179.md",
+    "git_blob": "bfc0911e813c3ff888ea8c043a1a4fdcd2a80b1d",
+    "sha256": "5e11e04c2e5748df92f645e26d688e385fc7aa6ecddbc96ee42dcc36aebec4e8",
+    "section": "T2 minimal sufficiency, relevance vs necessity",
+    "scope": "Research scope, no implemented consequence oracle."
+  },
+  {
+    "target": "proof_frontier.py",
+    "source": "versions/V022/historical/N180.md",
+    "git_blob": "504f056d44f89671614350ea9dee67fb1aa48ab5",
+    "sha256": "8ca15a21ad8c69a37ac72ab3e1ab319d7239fdba3f04b818e2cf1e1c8523e650",
+    "section": "I1\u2013I3 interface exchange, task-relative residuals",
+    "scope": "Research scope, not implemented general model semantics."
+  }
+]

@@ -1,0 +1,12 @@
+{
+ "schema": "psolver-v185",
+ "kind": "evaluate",
+ "parameters": {
+  "lo": -2,
+  "hi": 6,
+  "a": 3,
+  "b": 2,
+  "excluded": -2
+ },
+ "term": "total(n,integers(lo,hi),a/(n+b),n!=excluded)"
+}

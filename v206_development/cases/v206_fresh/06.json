@@ -1,0 +1,13 @@
+{
+ "schema": "psolver-v185",
+ "kind": "evaluate",
+ "parameters": {
+  "lo": 1,
+  "hi": 5,
+  "first": 0,
+  "last": 3,
+  "one": 1,
+  "n": 6
+ },
+ "term": "count(q,permutations(integers(lo,hi)),forall(i,integers(first,last),q[i]+q[i+one]!=n))"
+}

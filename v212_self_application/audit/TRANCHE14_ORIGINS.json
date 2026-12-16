@@ -1,0 +1,82 @@
+[
+  {
+    "target": "typed_repair.py; discovery.py; task_runtime.py; worklets.py",
+    "source": "versions/V129/psolve/planning.py",
+    "git_blob": "e2591f04beb1457694baa96e53ea10502726273c",
+    "sha256": "a6dac7460430170fcb833b322794ab903225664814efaef3959b14ff18bb728f",
+    "section": "Planner.bindings, slots, solve",
+    "scope": "Goal-first construction from available structural objects; unresolved holes remain obligations, not assumptions; every proposed concrete result is checked. Exclude direct algebra, numeric lemma discovery, native evaluation and archived definitions."
+  },
+  {
+    "target": "typed_repair.py; discovery.py; task_runtime.py; worklets.py",
+    "source": "versions/V130/psolve/agenda.py",
+    "git_blob": "e5582048fb1313306e4183403acdb8e04bc6cf8c",
+    "sha256": "22593a677ea4ae802301cb763c9fd6b6ea5f7c555669b5311ea9729eb4b8d152",
+    "section": "rename, resolve, admissible, unify, candidates, search, compile",
+    "scope": "Sorted branch-local unification, linked holes, occurs guard, completed concrete requests only, agenda scheduling. Adapt to a narrower closed numeric syntax matcher over B, with distinct structural candidate receipts. Exclude L.poly, native arithmetic, legacy scoped-ring contracts and term evaluator."
+  },
+  {
+    "target": "typed_repair.py; discovery.py; task_runtime.py; worklets.py",
+    "source": "versions/V130/psolve/definitions.py",
+    "git_blob": "481a30cfe36d9b0e710cc30488e7a0c6a6e06fe1",
+    "sha256": "2d6bec558bd42230ba9ad665b4095787201838d433a11f0d59076eb62a9717a4",
+    "section": "_match_contract, _fill_contract, contract binding guards",
+    "scope": "Recover type- and repeated-binding checks; do not import abstract ring proof programs, theorem catalogues, or binder/label/domain semantics."
+  },
+  {
+    "target": "typed_repair.py; discovery.py; task_runtime.py; worklets.py",
+    "source": "versions/V118/psolve/synthesis.py",
+    "git_blob": "76018fb6a9df4e0b6c9d624b46a60f5e99879308",
+    "sha256": "294ae701b781540f82128231b748a6cd48ee16c5e64871e07b6dd6b9dbe1c190",
+    "section": "ActionSchema, State, apply_action, replay_path, result_for",
+    "scope": "Legal partial action prefixes and separate checked return; use existing V212 local checker rather than historical rule-domain query or arithmetic bound verifier."
+  },
+  {
+    "target": "typed_repair.py; discovery.py; task_runtime.py; worklets.py",
+    "source": "v179_development/psolve/goal_search.py",
+    "git_blob": "5b017e951bff931bccd5202da9e32fb5e404e2bc",
+    "sha256": "5eaeae081788dfd378a45897bec8996d63d3ec263e66522a76fda0a51f433064",
+    "section": "search_expression/probe demand and typed operand pools",
+    "scope": "Use a bounded structural target before offering a production; exclude point_predicate, necessary_support, filter_pools, vector evaluation, row iteration and any implicit finite mathematical domain."
+  },
+  {
+    "target": "typed_repair.py; discovery.py; task_runtime.py; worklets.py",
+    "source": "v184_development/psolve/open_growth.py",
+    "git_blob": "e6d417958b74be7d12cc9fbcf1ed37bb28b8473b",
+    "sha256": "3c1367a5b2e51e0c23cbdbdacf3209ec999ff7d040d85283531e6a5e1c0c0c71",
+    "section": "validate_catalogue, compile_node, typed syntax seed generation",
+    "scope": "Restrict construction to existing typed syntax and checked current-session origins. Exclude scalar/vector/verify, row masks and legacy primitive/theme catalogues."
+  },
+  {
+    "target": "typed_repair.py; discovery.py; task_runtime.py; worklets.py",
+    "source": "v198_development/psolve/obligation_repair.py",
+    "git_blob": "a9b14a039ce0fa640737b3f6c93a48d2a73f94b3",
+    "sha256": "ad4c2ba5a06c14872cd004e3ef06f570457dfadf71e0965a4094b5daa7147124",
+    "section": "Repair.seed, streams, choose_tree, repair",
+    "scope": "Failure drives bounded new construction; the original checker, not a partial repair signal, certifies the result. Exclude all concrete validity masks, conditional tree selection on grids, supplied finite-domain semantics, mathematical predicates and arithmetic helpers."
+  },
+  {
+    "target": "typed_repair.py; discovery.py; task_runtime.py; worklets.py",
+    "source": "v212_self_application/strict_source/psolve/discovery.py",
+    "git_blob": "b5f2c473320a8fa5282724f5c1683ee7dcb88d81",
+    "sha256": "e8fc2808bbf1c599dbfebd6ff8eb22dda695ca453b833140e0cc4d82f8f85fac",
+    "section": "edge_step, try_rule, need_task, expand",
+    "scope": "Use actual failed edge and checked prefix as source, ordinary proof edges for generated proposals, shared task runtime and existing agenda; leave ordinary direct route intact."
+  },
+  {
+    "target": "typed_repair.py; discovery.py; task_runtime.py; worklets.py",
+    "source": "v212_self_application/strict_source/psolve/definition_growth.py",
+    "git_blob": "ce7112b4afb956955c7ef7464f79971abd75376c",
+    "sha256": "5baa0b64dc785e25e09544f5fef277b5bd478f997698ebc9f85a0c53e1db8c64",
+    "section": "PRIMITIVES, infer, generalize",
+    "scope": "Reuse existing elementary numeric syntax signature and shared exact-hole representation; no operation execution."
+  },
+  {
+    "target": "typed_repair.py; discovery.py; task_runtime.py; worklets.py",
+    "source": "v212_self_application/strict_source/psolve/scoped_proof.py",
+    "git_blob": "3278b252f71f2a06add2ec1f2b1eb468c99e0e5e",
+    "sha256": "b9468dc4d5ca9cef6de3843a273e168fb74e63ad658542b6c8fadf8120a166af",
+    "section": "checked_premises; proof and replay",
+    "scope": "Reuse exact lexical existential substitution and ordinary proof task contract; no new proof rule."
+  }
+]

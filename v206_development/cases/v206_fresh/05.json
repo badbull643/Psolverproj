@@ -1,0 +1,11 @@
+{
+ "schema": "psolver-v185",
+ "kind": "evaluate",
+ "parameters": {
+  "lo": 1,
+  "hi": 9,
+  "k": 3,
+  "n": 15
+ },
+ "term": "count(S,subsets(integers(lo,hi),k),total(x,S,x)==n)"
+}

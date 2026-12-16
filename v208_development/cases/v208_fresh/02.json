@@ -1,0 +1,6 @@
+{
+  "schema": "psolver-v185",
+  "kind": "evaluate",
+  "parameters": {},
+  "term": "total(q,subsets(integers(1,22),5),total(u,q,u*u,True)-3*total(u,q,u,True),total(u,q,u,True)<=49)"
+}

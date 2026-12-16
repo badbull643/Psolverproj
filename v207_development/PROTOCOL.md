@@ -1,0 +1,13 @@
+# V207 frozen protocol — compact denotation compositions
+V206 branch 421f47d63f04c5988887951fbf85f302377dbdbe, V206 exact baseline 20-file image and 17 learned rules; V207 image 22 files with 5 induced new rules. Original census 380 exposed, 12 previously authored V206 cases also exposed. Recovered 18 original V191 certs; 12 eligible exact B alternative reconstructions, 6 out-of-slice excluded. No old legacy solver, opaque historical program, catalogue classification or teacher traces in worker. The local arithmetic fibre and factor algebra, static total syntax normalization, scope graph partition, exact factor tables, checked elimination order and deterministic min-cardinality order proposal are supplied priors. New rule compositions induced from multiple concrete source mission traces; not autonomous invention of primitive mathematics or full old proof IR transpilation. Opaque real/subset states not recovered.
+
+Primary: 392 previously exposed cases + 12 same-author fresh literals written after local source/library/protocol freeze, separate independent reference program then frozen before primary. Matched cold V206 and V207, inherited per-task cap (fresh 300000), inherited 6 s internal, 10 s watchdog, 2 GiB and six workers, isolated source and two input data files only; no intervention. 32 V207 same-image old-library and old-library-plus-new-leaves controls on 12 fresh + four exposed probes (v191_fresh/10, fresh_transfer/01, v206_fresh/12, v196_fresh/14). Retain and report all attempts. Scoring fresh B arena and task binding, exact reference and ledger, independent old recursive verifier for old algebra roots and separate historical literal interpreter for compact/semantic roots where within resource cap. Independent literal unresolved is recorded, not silently called verification. References frozen pre-run.
+
+Prospective gates:
+- zero wrong verified claims, replay, ledger, inventory or process errors;
+- at least 108 of 112 previous V206 successes on exposed retained in new paired run; report any losses;
+- at least 12 exposed gains over matched V206, including at least 6 non-training cases;
+- at least 4 fresh gains spanning fibre and network interiors among compact roots; fresh negatives visible;
+- old-library and old+new-leaf controls produce no compact root;
+- mean aggregate paid work on matched common successes whose V207 root is compact is less than on same V206 cases. Report all-cohort, all-common, acquisition, replay paid work and CPU independently. No promotion if any gate fails; even pass is research-only pending independent fresh evaluation and broader contracts.
+No G2. No retuning during primary. Local freeze commits and manifests, later remote publication if authorized.

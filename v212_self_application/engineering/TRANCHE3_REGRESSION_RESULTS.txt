@@ -1,0 +1,34 @@
+test_avoidance_rechecks_edges (__main__.Controls.test_avoidance_rechecks_edges) ... ok
+test_bounded_unresolved_not_false (__main__.Controls.test_bounded_unresolved_not_false) ... ok
+test_checked_name_and_failed_contract (__main__.Controls.test_checked_name_and_failed_contract) ... ok
+test_checked_task_and_shared_result (__main__.Controls.test_checked_task_and_shared_result) ... ok
+test_checkpoint_resume (__main__.Controls.test_checkpoint_resume) ... ok
+test_collective_avoidance (__main__.Controls.test_collective_avoidance) ... ok
+test_equality_aliases_and_proof_path (__main__.Controls.test_equality_aliases_and_proof_path) ... ok
+test_fake_equality_denied (__main__.Controls.test_fake_equality_denied) ... ok
+test_foreign_proof_and_task_denied (__main__.Controls.test_foreign_proof_and_task_denied) ... ok
+test_live_root_and_learned_empty (__main__.Controls.test_live_root_and_learned_empty) ... ok
+test_unsupported_wrapper_unwinds (__main__.Controls.test_unsupported_wrapper_unwinds) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.035s
+
+OK
+test_acquired_request_uses_same_bounded_task_table (__main__.WorkletControls.test_acquired_request_uses_same_bounded_task_table) ... ok
+test_backpressure_does_not_starve_other_lane (__main__.WorkletControls.test_backpressure_does_not_starve_other_lane) ... ok
+test_bounded_outcome_can_reopen (__main__.WorkletControls.test_bounded_outcome_can_reopen) ... ok
+test_checkpoint_while_two_worklets_wait_on_one_exact_task (__main__.WorkletControls.test_checkpoint_while_two_worklets_wait_on_one_exact_task) ... ok
+test_failed_alternative_does_not_poison_other (__main__.WorkletControls.test_failed_alternative_does_not_poison_other) ... ok
+test_live_acquired_program_worklets_compete (__main__.WorkletControls.test_live_acquired_program_worklets_compete) ... ok
+test_losing_branch_is_cancelled_not_failed (__main__.WorkletControls.test_losing_branch_is_cancelled_not_failed) ... ok
+test_paid_scheduler_competing_continuations (__main__.WorkletControls.test_paid_scheduler_competing_continuations) ... ok
+test_pending_graph_cycle_detection_and_shared_child (__main__.WorkletControls.test_pending_graph_cycle_detection_and_shared_child) ... ok
+test_policy_and_measured_evidence_are_b_objects (__main__.WorkletControls.test_policy_and_measured_evidence_are_b_objects) ... ok
+test_root_unresolved_exhausts_only_bounded_alternatives (__main__.WorkletControls.test_root_unresolved_exhausts_only_bounded_alternatives) ... ok
+test_tampered_waiter_binding_rejected (__main__.WorkletControls.test_tampered_waiter_binding_rejected) ... ok
+test_two_paths_share_exact_pending_child (__main__.WorkletControls.test_two_paths_share_exact_pending_child) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.113s
+
+OK

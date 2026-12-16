@@ -1,0 +1,806 @@
+{
+  "inherited_byte_identical": [
+    "__init__.py",
+    "base_engine.py",
+    "base_objects.py",
+    "compositional_objects.py",
+    "contextual.py",
+    "curriculum.py",
+    "definition_growth.py",
+    "elementary.py",
+    "finite_map.py",
+    "grammar_budget.py",
+    "induce_core.py",
+    "learned_dispatch.py",
+    "mission.py",
+    "patterns.py",
+    "portfolio.py",
+    "program_kernel.py",
+    "program_learning.py",
+    "programs.py",
+    "proof_rules.py",
+    "reasoning.py",
+    "residual_unified.py",
+    "structural_identity.py",
+    "structural_runtime.py",
+    "structural_tasks.py",
+    "syntax_growth.py",
+    "terms.py",
+    "worker.py"
+  ],
+  "inherited_modified": [
+    "discovery.py"
+  ],
+  "files": [
+    {
+      "file": "__init__.py",
+      "sha256": "22a2f6501c2b33d7414a1b15281747270140f167b3e1af36b023032120bac7d4",
+      "bytes": 60,
+      "imports": [],
+      "functions": []
+    },
+    {
+      "file": "base_engine.py",
+      "sha256": "15fbb8c2c150c2658f6b0f1f5abdf15857e94591f8855e33f14285fabcc37f84",
+      "bytes": 1202,
+      "imports": [
+        ".base_objects,mission,reasoning",
+        ".program_kernel"
+      ],
+      "functions": [
+        "req",
+        "proof",
+        "declare",
+        "freeze_params",
+        "mission_task",
+        "mission"
+      ]
+    },
+    {
+      "file": "base_objects.py",
+      "sha256": "9a177bd23e76865674491c405e73690d4a28a81c3a74d4f9630c94f6b33d246d",
+      "bytes": 6127,
+      "imports": [
+        "dataclasses",
+        "fractions",
+        "json",
+        ".compositional_objects,reasoning,terms",
+        ".program_kernel",
+        ".finite_map"
+      ],
+      "functions": [
+        "need",
+        "show",
+        "op",
+        "args",
+        "__init__",
+        "pay",
+        "make",
+        "atom",
+        "symbol",
+        "call",
+        "seq",
+        "datum",
+        "value",
+        "term",
+        "to_term",
+        "pack",
+        "unpack",
+        "visit"
+      ]
+    },
+    {
+      "file": "compositional_objects.py",
+      "sha256": "5530501318f63c55301fb6e814b931766b811f9bcc49cc919a347e65cc4204bf",
+      "bytes": 3141,
+      "imports": [
+        "fractions",
+        "time",
+        ".structural_identity"
+      ],
+      "functions": [
+        "__init__",
+        "_remember",
+        "_add",
+        "_intern",
+        "_compose",
+        "compose",
+        "children"
+      ]
+    },
+    {
+      "file": "contextual.py",
+      "sha256": "954af2119958a6f91c3f934304f9af6fbbcb97c581ce0c84ab1f3589b6c645b9",
+      "bytes": 8863,
+      "imports": [
+        "dataclasses",
+        "collections",
+        "json",
+        "time",
+        ".reasoning,terms"
+      ],
+      "functions": [
+        "checked_step",
+        "replay",
+        "key",
+        "assumptions",
+        "validate",
+        "to_data",
+        "from_data",
+        "to_data",
+        "from_data",
+        "to_data",
+        "from_data",
+        "run",
+        "__init__",
+        "program",
+        "add",
+        "instantiate"
+      ]
+    },
+    {
+      "file": "curriculum.py",
+      "sha256": "67cc1aef94f3a3226dad02a1e211f691bebdcdd105390e4a73d1478e79f45e70",
+      "bytes": 2135,
+      "imports": [
+        ".discovery,base_engine,proof_rules",
+        ".base_objects",
+        ".program_kernel"
+      ],
+      "functions": [
+        "__init__",
+        "run"
+      ]
+    },
+    {
+      "file": "definition_growth.py",
+      "sha256": "5baa0b64dc785e25e09544f5fef277b5bd478f997698ebc9f85a0c53e1db8c64",
+      "bytes": 4502,
+      "imports": [
+        "hashlib",
+        "json",
+        "fractions",
+        ".program_kernel",
+        ".elementary,base_objects,proof_rules"
+      ],
+      "functions": [
+        "typed",
+        "canon",
+        "digest",
+        "decode_data",
+        "count_nodes",
+        "cost",
+        "infer",
+        "expanded",
+        "body_identity",
+        "name_of",
+        "as_b",
+        "syntactic_shape",
+        "generalize",
+        "expanded_size",
+        "plug",
+        "go",
+        "size",
+        "go"
+      ]
+    },
+    {
+      "file": "discovery.py",
+      "sha256": "eaa57fcadaccde7f9857669c2924fc925832e33564439a066adf252d276a36dc",
+      "bytes": 14793,
+      "imports": [
+        "dataclasses",
+        ".base_objects,base_engine,proof_rules,syntax_growth,program_learning,programs,learned_dispatch,structural_tasks",
+        ".task_runtime",
+        ".proof_frontier",
+        ".equivalence_graph",
+        ".program_kernel",
+        ".residual_unified"
+      ],
+      "functions": [
+        "__init__",
+        "library",
+        "pool",
+        "grammar_layers",
+        "log",
+        "frame",
+        "initialize",
+        "settle",
+        "abandon",
+        "try_rule",
+        "step",
+        "program_step",
+        "expand",
+        "snapshot",
+        "restore",
+        "stats",
+        "drop",
+        "row"
+      ]
+    },
+    {
+      "file": "elementary.py",
+      "sha256": "cb56500b6b901f6672d58e660c0af392bb4cd0745cd06f2ce9e57b4e7a5efb35",
+      "bytes": 1946,
+      "imports": [
+        "operator",
+        "fractions",
+        ".program_kernel"
+      ],
+      "functions": [
+        "sort",
+        "step",
+        "integer_literal"
+      ]
+    },
+    {
+      "file": "equivalence_graph.py",
+      "sha256": "766a9dbcfc959d59a74e2239086e803901b8da871e4334498164342632310a1c",
+      "bytes": 6193,
+      "imports": [
+        "collections",
+        ".base_objects,proof_rules,terms",
+        ".program_kernel"
+      ],
+      "functions": [
+        "observed_dominance",
+        "__init__",
+        "find",
+        "intern",
+        "_merge",
+        "observe",
+        "explain",
+        "snapshot",
+        "restore"
+      ]
+    },
+    {
+      "file": "finite_map.py",
+      "sha256": "197207d5f33f81e6a020ace99d4116dd656d5b7c939cc3537c39f731ed41ec26",
+      "bytes": 716,
+      "imports": [],
+      "functions": [
+        "__init__",
+        "__getitem__",
+        "__iter__",
+        "__len__",
+        "items",
+        "keys",
+        "values",
+        "__eq__",
+        "__hash__",
+        "__repr__"
+      ]
+    },
+    {
+      "file": "grammar_budget.py",
+      "sha256": "a11b119c9e07a0792796900baf4c9e02b742665f10a292ecc7bb6a5791fec699",
+      "bytes": 269,
+      "imports": [],
+      "functions": [
+        "comps"
+      ]
+    },
+    {
+      "file": "induce_core.py",
+      "sha256": "c25312818a7a7a40568fd390280924eeacc878e4bb2e117c4b8100bae12a7bf3",
+      "bytes": 5917,
+      "imports": [
+        "collections",
+        "hashlib",
+        "json",
+        ".base_objects,base_engine,learned_dispatch,residual_unified"
+      ],
+      "functions": [
+        "walk",
+        "shape",
+        "apply_paths",
+        "rehearse",
+        "__init__",
+        "variable",
+        "app",
+        "boolean",
+        "bind_output",
+        "resolve",
+        "rule",
+        "spine"
+      ]
+    },
+    {
+      "file": "learned_dispatch.py",
+      "sha256": "eeca789cd17f8713482f4f49e79682599d3dd0b56dae94fa6ad570b399a51234",
+      "bytes": 7808,
+      "imports": [
+        ".base_engine,base_objects,residual_unified",
+        ".proof_rules"
+      ],
+      "functions": [
+        "expr",
+        "lookup",
+        "match",
+        "bound",
+        "evaluate",
+        "__init__",
+        "admit",
+        "candidates",
+        "start",
+        "ready",
+        "advance",
+        "fulfill",
+        "compatible"
+      ]
+    },
+    {
+      "file": "mission.py",
+      "sha256": "7d3cea8e020939d7005d6eff3df3e79db39b4aaadcbe515c35ae934f20f95a09",
+      "bytes": 8051,
+      "imports": [
+        "ast",
+        "json",
+        "hashlib",
+        ".terms,reasoning"
+      ],
+      "functions": [
+        "literal",
+        "expr",
+        "validate",
+        "decode_term",
+        "normalize",
+        "digest",
+        "cut",
+        "contract",
+        "go",
+        "portable",
+        "sub"
+      ]
+    },
+    {
+      "file": "patterns.py",
+      "sha256": "c8a6e43723e493d143f3c5e28795ab49b16ea9d70ff54ab029115209e04bc53c",
+      "bytes": 147,
+      "imports": [
+        ".learned_dispatch"
+      ],
+      "functions": []
+    },
+    {
+      "file": "portfolio.py",
+      "sha256": "041aba4c1ed6be256321544f5bad52e0240e18cd0ab1bde6dc7c300e5eb1569c",
+      "bytes": 1080,
+      "imports": [
+        "itertools"
+      ],
+      "functions": [
+        "subsets",
+        "select_portfolio"
+      ]
+    },
+    {
+      "file": "program_kernel.py",
+      "sha256": "e62279b0ff0a5aa0a9d9e8ab140e7d59095e3c928af835875bad7af6fec29de2",
+      "bytes": 33,
+      "imports": [],
+      "functions": []
+    },
+    {
+      "file": "program_learning.py",
+      "sha256": "ca96057a12e1a1f8735ada60c29a1ae8cc7ff8864729a4ada925dbeeff3cd55f",
+      "bytes": 6895,
+      "imports": [
+        ".base_objects,proof_rules,learned_dispatch,induce_core,portfolio",
+        ".program_kernel"
+      ],
+      "functions": [
+        "__init__",
+        "control",
+        "cut",
+        "observe",
+        "refresh",
+        "candidates",
+        "record",
+        "snapshot",
+        "restore",
+        "visit"
+      ]
+    },
+    {
+      "file": "programs.py",
+      "sha256": "21a76b6da677d72e4350642ff7cd17e2d736edf63111a8ac77bb8acee74431a7",
+      "bytes": 4348,
+      "imports": [
+        "dataclasses",
+        ".base_objects,proof_rules",
+        ".program_kernel"
+      ],
+      "functions": [
+        "index",
+        "compose",
+        "cse",
+        "prune",
+        "from_proof",
+        "checked",
+        "__post_init__"
+      ]
+    },
+    {
+      "file": "proof_frontier.py",
+      "sha256": "59a02577703d0bbbe5da95ca1c344e9456014a1901a12680a4453c018b6da104",
+      "bytes": 3826,
+      "imports": [
+        ".base_objects,proof_rules",
+        ".program_kernel"
+      ],
+      "functions": [
+        "__init__",
+        "append",
+        "snapshot",
+        "restore",
+        "avoid"
+      ]
+    },
+    {
+      "file": "proof_rules.py",
+      "sha256": "4b6150f9a8fe894b1e6a44883219a9637bbc1e3a3ee56776545f23218bd86660",
+      "bytes": 7615,
+      "imports": [
+        ".base_objects,base_engine,reasoning,terms,patterns",
+        ".elementary",
+        ".program_kernel"
+      ],
+      "functions": [
+        "const",
+        "literal",
+        "head_matches",
+        "at",
+        "replace_at",
+        "sites",
+        "checked_premises",
+        "propose",
+        "proof",
+        "replay",
+        "local_prepare"
+      ]
+    },
+    {
+      "file": "reasoning.py",
+      "sha256": "1885db8d4363e21398a06d3f0952908a764bb0632eb46c061d2f79d1142784de",
+      "bytes": 7154,
+      "imports": [
+        "dataclasses",
+        "fractions",
+        "json",
+        ".terms"
+      ],
+      "functions": [
+        "encode",
+        "decode",
+        "same",
+        "instantiation_procedure",
+        "apply",
+        "to_data",
+        "to_data",
+        "from_data",
+        "verify",
+        "to_data",
+        "from_data",
+        "run"
+      ]
+    },
+    {
+      "file": "residual_unified.py",
+      "sha256": "9f42c887bd079e772cd3fd2d304d86b5399c3461b019c9cac97389e177943de6",
+      "bytes": 471,
+      "imports": [
+        "collections",
+        "time"
+      ],
+      "functions": [
+        "__init__",
+        "pay"
+      ]
+    },
+    {
+      "file": "structural_identity.py",
+      "sha256": "32074addfcc33308886da70099676a793fd9e5c1af8cf9ccb00d57ec1ae61d45",
+      "bytes": 2302,
+      "imports": [
+        "dataclasses",
+        "fractions",
+        "collections",
+        "time"
+      ],
+      "functions": [
+        "__init__",
+        "resolve",
+        "intern",
+        "_intern",
+        "report"
+      ]
+    },
+    {
+      "file": "structural_runtime.py",
+      "sha256": "daf585fd68cd428a881dd67cccfe1a90d1fd9c32a7e2fab68e6e315a20255219",
+      "bytes": 1334,
+      "imports": [
+        "collections",
+        ".base_objects",
+        ".base_objects"
+      ],
+      "functions": [
+        "__init__",
+        "pack",
+        "cache_state",
+        "restore_cache"
+      ]
+    },
+    {
+      "file": "structural_tasks.py",
+      "sha256": "dc3313961a532e5e73a8fa100f3fbd9e2c658cd9f43d9fd0dec615c2133c2666",
+      "bytes": 331,
+      "imports": [
+        ".base_engine,base_objects"
+      ],
+      "functions": [
+        "frozen",
+        "claim"
+      ]
+    },
+    {
+      "file": "syntax_growth.py",
+      "sha256": "b69c49e62ec5d4c87052b172abccf61098be5f455a5d3d81ab46d8198d5028b3",
+      "bytes": 8590,
+      "imports": [
+        "collections",
+        ".elementary,proof_rules,base_objects,definition_growth",
+        ".grammar_budget",
+        ".program_kernel",
+        ".residual_unified"
+      ],
+      "functions": [
+        "__init__",
+        "admit",
+        "add_jobs",
+        "new_layer",
+        "next",
+        "get",
+        "observe",
+        "inherit",
+        "snapshot",
+        "restore",
+        "stats"
+      ]
+    },
+    {
+      "file": "task_runtime.py",
+      "sha256": "438dccca06963df0e83bcb50241cc92b70d83c9605e8b962bcc6a632141054fa",
+      "bytes": 9462,
+      "imports": [
+        ".base_objects,base_engine,structural_tasks",
+        ".proof_rules,programs",
+        ".program_kernel",
+        ".residual_unified"
+      ],
+      "functions": [
+        "__init__",
+        "proof_task",
+        "goal",
+        "event",
+        "count",
+        "child",
+        "result",
+        "value_proof",
+        "request",
+        "_dispatch",
+        "_top",
+        "_record",
+        "_abandon",
+        "_settle_wrapper",
+        "_return_to_wrappers",
+        "complete_proof",
+        "abandon_proof",
+        "snapshot",
+        "restore"
+      ]
+    },
+    {
+      "file": "terms.py",
+      "sha256": "0e5d55053edd0ce5d0bd9e263ad90e9f6425ab16ddfe5a7e4fe322cd5035415c",
+      "bytes": 9684,
+      "imports": [
+        "fractions"
+      ],
+      "functions": [
+        "wrap",
+        "param",
+        "var",
+        "integers",
+        "reals",
+        "cells",
+        "points",
+        "subsets",
+        "sequences",
+        "tuples",
+        "permutations",
+        "functions",
+        "colourings",
+        "setof",
+        "image",
+        "member",
+        "card",
+        "count",
+        "total",
+        "maximum",
+        "minimum",
+        "exists",
+        "forall",
+        "if_",
+        "named",
+        "And",
+        "Or",
+        "Not",
+        "show",
+        "walk",
+        "free_vars",
+        "names",
+        "fresh_name",
+        "substitute_many",
+        "substitute",
+        "__init__",
+        "__add__",
+        "__radd__",
+        "__sub__",
+        "__rsub__",
+        "__mul__",
+        "__rmul__",
+        "__truediv__",
+        "__rtruediv__",
+        "__floordiv__",
+        "__rfloordiv__",
+        "__mod__",
+        "__rmod__",
+        "__pow__",
+        "__rpow__",
+        "__neg__",
+        "__abs__",
+        "__eq__",
+        "__ne__",
+        "__lt__",
+        "__le__",
+        "__gt__",
+        "__ge__",
+        "__and__",
+        "__rand__",
+        "__or__",
+        "__ror__",
+        "__invert__",
+        "__getitem__",
+        "__hash__",
+        "__bool__",
+        "__iter__",
+        "__repr__",
+        "go"
+      ]
+    },
+    {
+      "file": "worker.py",
+      "sha256": "5ce7343260671b51d5670a95dc775191a402ee8c5f191fb5e0819c2fc40d7cd8",
+      "bytes": 8336,
+      "imports": [
+        "argparse",
+        "collections",
+        "hashlib",
+        "json",
+        "os",
+        "resource",
+        "time",
+        "pathlib",
+        ".base_objects,base_engine,mission,proof_rules",
+        ".discovery,residual_unified",
+        ".program_kernel",
+        ".structural_runtime"
+      ],
+      "functions": [
+        "canon",
+        "digest",
+        "hashbytes",
+        "source_hash",
+        "atomic",
+        "log_scan",
+        "append",
+        "valid_config",
+        "claimable",
+        "main",
+        "elapsed",
+        "flush",
+        "snapshot"
+      ]
+    }
+  ],
+  "host_registry": [
+    "proof-local-prepare"
+  ],
+  "mathematical_step_signatures": {
+    "add": [
+      "NN",
+      "N"
+    ],
+    "sub": [
+      "NN",
+      "N"
+    ],
+    "mul": [
+      "NN",
+      "N"
+    ],
+    "div": [
+      "NN",
+      "N"
+    ],
+    "eq": [
+      "NN",
+      "B"
+    ],
+    "ne": [
+      "NN",
+      "B"
+    ],
+    "lt": [
+      "NN",
+      "B"
+    ],
+    "le": [
+      "NN",
+      "B"
+    ],
+    "and": [
+      "BB",
+      "B"
+    ],
+    "or": [
+      "BB",
+      "B"
+    ],
+    "not": [
+      "B",
+      "B"
+    ]
+  },
+  "logical_heads": {
+    "truth": [
+      "term/const",
+      true
+    ],
+    "and-intro": [
+      "term/and",
+      "$left",
+      "$right"
+    ],
+    "or-left": [
+      "term/or",
+      "$left",
+      "$right"
+    ],
+    "or-right": [
+      "term/or",
+      "$left",
+      "$right"
+    ],
+    "exists-intro": [
+      "term/exists",
+      "$binder",
+      "$domain",
+      "$body"
+    ],
+    "integer-member": [
+      "term/member",
+      "$w",
+      [
+        "term/dom_integers",
+        "$lo",
+        "$hi"
+      ]
+    ],
+    "elementary-replace": "$goal"
+  },
+  "limitations": "Static inventory and denied-import/name checks only, not an independently proved semantic or OS isolation guarantee."
+}

@@ -1,0 +1,646 @@
+{
+  "basis": "CP1 frozen index; CP18 frozen strict source; metadata categories overlap; reachability is static, not execution",
+  "checked_provenance_rows": 155,
+  "curriculum_reachable": [
+    "acquisition_evidence",
+    "alias_evidence",
+    "base_engine",
+    "base_objects",
+    "compositional_objects",
+    "context_space",
+    "contextual",
+    "curriculum",
+    "curriculum_worker",
+    "definition_growth",
+    "dependent_build",
+    "discovery",
+    "elementary",
+    "equivalence_graph",
+    "finite_map",
+    "grammar_budget",
+    "induce_core",
+    "information_tasks",
+    "learned_dispatch",
+    "meta_economics",
+    "meta_policy",
+    "meta_portfolio",
+    "mission",
+    "patterns",
+    "portfolio",
+    "program_kernel",
+    "program_learning",
+    "programs",
+    "proof_frontier",
+    "proof_rules",
+    "reasoning",
+    "recursive_programs",
+    "representation_tasks",
+    "residual_unified",
+    "scoped_proof",
+    "selective_activation",
+    "structural_identity",
+    "structural_runtime",
+    "structural_tasks",
+    "support_tasks",
+    "syntax_growth",
+    "task_composition",
+    "task_runtime",
+    "terms",
+    "typed_repair",
+    "worker",
+    "worklets"
+  ],
+  "exact_v210_literal_modules": [
+    "__init__.py",
+    "base_objects.py",
+    "compositional_objects.py",
+    "finite_map.py",
+    "program_kernel.py",
+    "reasoning.py",
+    "residual_unified.py",
+    "structural_identity.py",
+    "structural_tasks.py"
+  ],
+  "historical_source_records": 1991,
+  "metadata_triage": {
+    "grammar_and_programs": 448,
+    "information_and_equivalence": 346,
+    "mathematical_admission_review": 634,
+    "objects_and_runtime": 519,
+    "proof_and_contract": 413,
+    "self_application_and_resources": 362
+  },
+  "metadata_unclassified": 815,
+  "modules": {
+    "__init__": {
+      "imports": [],
+      "lines": 1,
+      "sha256": "22a2f6501c2b33d7414a1b15281747270140f167b3e1af36b023032120bac7d4"
+    },
+    "acquisition_evidence": {
+      "imports": [
+        "base_objects",
+        "program_kernel"
+      ],
+      "lines": 92,
+      "sha256": "e9a44a7cc108be748c5d8cb371408b4f060d8bcdabfc1e1e683651bdb1cfaa7f"
+    },
+    "alias_evidence": {
+      "imports": [
+        "base_objects",
+        "equivalence_graph",
+        "program_kernel",
+        "proof_rules",
+        "scoped_proof"
+      ],
+      "lines": 117,
+      "sha256": "bba4a64dec79af2b46ce3937ba87e1bdb81af48de19e39fd8a5d84e38b72617a"
+    },
+    "base_engine": {
+      "imports": [
+        "base_objects",
+        "mission",
+        "program_kernel",
+        "reasoning"
+      ],
+      "lines": 33,
+      "sha256": "15fbb8c2c150c2658f6b0f1f5abdf15857e94591f8855e33f14285fabcc37f84"
+    },
+    "base_objects": {
+      "imports": [
+        "compositional_objects",
+        "finite_map",
+        "program_kernel",
+        "reasoning",
+        "terms"
+      ],
+      "lines": 113,
+      "sha256": "9a177bd23e76865674491c405e73690d4a28a81c3a74d4f9630c94f6b33d246d"
+    },
+    "compositional_objects": {
+      "imports": [
+        "structural_identity"
+      ],
+      "lines": 64,
+      "sha256": "5530501318f63c55301fb6e814b931766b811f9bcc49cc919a347e65cc4204bf"
+    },
+    "context_space": {
+      "imports": [
+        "base_objects",
+        "program_kernel",
+        "proof_rules",
+        "scoped_proof"
+      ],
+      "lines": 107,
+      "sha256": "9a41509d721fb76dc73e191d18b06dd6f88dd5cf96ec47f511fcbfc15511834a"
+    },
+    "contextual": {
+      "imports": [
+        "reasoning",
+        "terms"
+      ],
+      "lines": 189,
+      "sha256": "954af2119958a6f91c3f934304f9af6fbbcb97c581ce0c84ab1f3589b6c645b9"
+    },
+    "curriculum": {
+      "imports": [
+        "acquisition_evidence",
+        "base_engine",
+        "base_objects",
+        "definition_growth",
+        "discovery",
+        "induce_core",
+        "meta_economics",
+        "meta_policy",
+        "mission",
+        "program_kernel",
+        "program_learning",
+        "proof_rules",
+        "recursive_programs",
+        "residual_unified",
+        "scoped_proof",
+        "selective_activation",
+        "structural_runtime",
+        "task_composition",
+        "worker"
+      ],
+      "lines": 621,
+      "sha256": "61c6b3885a8b5e1751c12cb90e4443a9c43c7e19941b3a53cb26766290c0187f"
+    },
+    "curriculum_worker": {
+      "imports": [
+        "curriculum",
+        "program_kernel",
+        "residual_unified",
+        "structural_runtime",
+        "worker"
+      ],
+      "lines": 73,
+      "sha256": "4de72f251c1c3faa78111a261d0f54110f7babb3b65ecf18ca30dc6f212d54eb"
+    },
+    "definition_growth": {
+      "imports": [
+        "base_objects",
+        "elementary",
+        "program_kernel",
+        "proof_rules"
+      ],
+      "lines": 120,
+      "sha256": "5baa0b64dc785e25e09544f5fef277b5bd478f997698ebc9f85a0c53e1db8c64"
+    },
+    "dependent_build": {
+      "imports": [
+        "base_objects",
+        "program_kernel",
+        "scoped_proof"
+      ],
+      "lines": 130,
+      "sha256": "209c1cbe2496a6ee6d467e7c48e9d9cda59afdf371208043a2aaae1e940be742"
+    },
+    "discovery": {
+      "imports": [
+        "alias_evidence",
+        "base_objects",
+        "context_space",
+        "dependent_build",
+        "equivalence_graph",
+        "information_tasks",
+        "learned_dispatch",
+        "meta_policy",
+        "meta_portfolio",
+        "program_kernel",
+        "program_learning",
+        "programs",
+        "proof_frontier",
+        "proof_rules",
+        "recursive_programs",
+        "representation_tasks",
+        "residual_unified",
+        "scoped_proof",
+        "structural_tasks",
+        "support_tasks",
+        "syntax_growth",
+        "task_composition",
+        "task_runtime",
+        "typed_repair",
+        "worklets"
+      ],
+      "lines": 1108,
+      "sha256": "4ce3638fe516bcc763a066b4002ad7ae7ca1d5c7967f893a652fe1d95eb3c9f1"
+    },
+    "elementary": {
+      "imports": [
+        "program_kernel"
+      ],
+      "lines": 48,
+      "sha256": "cb56500b6b901f6672d58e660c0af392bb4cd0745cd06f2ce9e57b4e7a5efb35"
+    },
+    "equivalence_graph": {
+      "imports": [
+        "base_objects",
+        "program_kernel",
+        "proof_rules",
+        "terms"
+      ],
+      "lines": 133,
+      "sha256": "766a9dbcfc959d59a74e2239086e803901b8da871e4334498164342632310a1c"
+    },
+    "finite_map": {
+      "imports": [],
+      "lines": 15,
+      "sha256": "197207d5f33f81e6a020ace99d4116dd656d5b7c939cc3537c39f731ed41ec26"
+    },
+    "grammar_budget": {
+      "imports": [],
+      "lines": 9,
+      "sha256": "a11b119c9e07a0792796900baf4c9e02b742665f10a292ecc7bb6a5791fec699"
+    },
+    "induce_core": {
+      "imports": [
+        "base_engine",
+        "base_objects",
+        "learned_dispatch",
+        "residual_unified"
+      ],
+      "lines": 103,
+      "sha256": "c25312818a7a7a40568fd390280924eeacc878e4bb2e117c4b8100bae12a7bf3"
+    },
+    "information_tasks": {
+      "imports": [
+        "base_objects",
+        "program_kernel",
+        "proof_rules",
+        "scoped_proof",
+        "support_tasks"
+      ],
+      "lines": 301,
+      "sha256": "96a9c38676f834dffd4bc751c4ebdafd1a4822a9b0be77346c3daca1c177047c"
+    },
+    "learned_dispatch": {
+      "imports": [
+        "base_engine",
+        "base_objects",
+        "proof_rules",
+        "residual_unified"
+      ],
+      "lines": 160,
+      "sha256": "7018ee0eeba47e281c4694289d1f9627989c859723e36370b39664732de1aa9f"
+    },
+    "meta_economics": {
+      "imports": [
+        "base_objects",
+        "learned_dispatch",
+        "meta_portfolio",
+        "program_kernel",
+        "scoped_proof"
+      ],
+      "lines": 299,
+      "sha256": "096c9cfb7cada3cc72aa5263d55a35b5ec0032b9a24ade71f2397eac7ba66f4a"
+    },
+    "meta_policy": {
+      "imports": [
+        "base_engine",
+        "base_objects",
+        "discovery",
+        "program_kernel",
+        "residual_unified",
+        "scoped_proof",
+        "structural_runtime",
+        "worklets"
+      ],
+      "lines": 218,
+      "sha256": "b824c28c406f660264bbd713aa85368a4a336ffc584f6d836cf2405705b9f9c8"
+    },
+    "meta_portfolio": {
+      "imports": [
+        "base_engine",
+        "base_objects",
+        "discovery",
+        "learned_dispatch",
+        "meta_policy",
+        "program_kernel",
+        "residual_unified",
+        "scoped_proof",
+        "structural_runtime"
+      ],
+      "lines": 168,
+      "sha256": "d7a0318b043967b6840c13dec6991e043b48a4fb57ce7517a7631ebb76843469"
+    },
+    "mission": {
+      "imports": [
+        "reasoning",
+        "terms"
+      ],
+      "lines": 131,
+      "sha256": "7d3cea8e020939d7005d6eff3df3e79db39b4aaadcbe515c35ae934f20f95a09"
+    },
+    "patterns": {
+      "imports": [
+        "learned_dispatch"
+      ],
+      "lines": 2,
+      "sha256": "c8a6e43723e493d143f3c5e28795ab49b16ea9d70ff54ab029115209e04bc53c"
+    },
+    "portfolio": {
+      "imports": [],
+      "lines": 19,
+      "sha256": "041aba4c1ed6be256321544f5bad52e0240e18cd0ab1bde6dc7c300e5eb1569c"
+    },
+    "program_kernel": {
+      "imports": [],
+      "lines": 2,
+      "sha256": "e62279b0ff0a5aa0a9d9e8ab140e7d59095e3c928af835875bad7af6fec29de2"
+    },
+    "program_learning": {
+      "imports": [
+        "base_objects",
+        "induce_core",
+        "learned_dispatch",
+        "portfolio",
+        "program_kernel",
+        "proof_rules"
+      ],
+      "lines": 123,
+      "sha256": "ca96057a12e1a1f8735ada60c29a1ae8cc7ff8864729a4ada925dbeeff3cd55f"
+    },
+    "programs": {
+      "imports": [
+        "base_objects",
+        "program_kernel",
+        "proof_rules"
+      ],
+      "lines": 83,
+      "sha256": "21a76b6da677d72e4350642ff7cd17e2d736edf63111a8ac77bb8acee74431a7"
+    },
+    "proof_frontier": {
+      "imports": [
+        "base_objects",
+        "program_kernel",
+        "proof_rules",
+        "scoped_proof"
+      ],
+      "lines": 91,
+      "sha256": "4be19c467689b6c8b182f30f4ec403e3d4f33bfa21702ae7b8aea3f70bba8d67"
+    },
+    "proof_rules": {
+      "imports": [
+        "base_engine",
+        "base_objects",
+        "elementary",
+        "patterns",
+        "program_kernel",
+        "reasoning",
+        "terms"
+      ],
+      "lines": 164,
+      "sha256": "4b6150f9a8fe894b1e6a44883219a9637bbc1e3a3ee56776545f23218bd86660"
+    },
+    "reasoning": {
+      "imports": [
+        "terms"
+      ],
+      "lines": 159,
+      "sha256": "1885db8d4363e21398a06d3f0952908a764bb0632eb46c061d2f79d1142784de"
+    },
+    "recursive_programs": {
+      "imports": [
+        "base_objects",
+        "induce_core",
+        "learned_dispatch",
+        "program_kernel",
+        "program_learning",
+        "programs",
+        "scoped_proof"
+      ],
+      "lines": 336,
+      "sha256": "bc2f4e3bcb59bceaf4ea797190ac6876f81438ab3fb0e15802febf9363a99345"
+    },
+    "representation_tasks": {
+      "imports": [
+        "base_objects",
+        "information_tasks",
+        "program_kernel"
+      ],
+      "lines": 148,
+      "sha256": "e77605718cec7631b55219693ecc632662e70efd324e0364b7461f4ce146f21a"
+    },
+    "residual_unified": {
+      "imports": [],
+      "lines": 15,
+      "sha256": "9f42c887bd079e772cd3fd2d304d86b5399c3461b019c9cac97389e177943de6"
+    },
+    "scoped_proof": {
+      "imports": [
+        "base_engine",
+        "base_objects",
+        "contextual",
+        "elementary",
+        "program_kernel",
+        "proof_rules",
+        "reasoning",
+        "terms"
+      ],
+      "lines": 221,
+      "sha256": "b9468dc4d5ca9cef6de3843a273e168fb74e63ad658542b6c8fadf8120a166af"
+    },
+    "selective_activation": {
+      "imports": [
+        "acquisition_evidence",
+        "base_objects",
+        "definition_growth",
+        "learned_dispatch",
+        "meta_economics",
+        "meta_policy",
+        "meta_portfolio",
+        "program_kernel",
+        "scoped_proof"
+      ],
+      "lines": 249,
+      "sha256": "612948149a568f88ee41c65571b8eeb8e5d082453d5e5dffca05995b213a245a"
+    },
+    "structural_identity": {
+      "imports": [],
+      "lines": 55,
+      "sha256": "32074addfcc33308886da70099676a793fd9e5c1af8cf9ccb00d57ec1ae61d45"
+    },
+    "structural_runtime": {
+      "imports": [
+        "base_objects"
+      ],
+      "lines": 32,
+      "sha256": "5e7f913724240a2e28107e559ca95392926b190be4b4f939b81d2fa9d8ef103a"
+    },
+    "structural_tasks": {
+      "imports": [
+        "base_engine",
+        "base_objects"
+      ],
+      "lines": 6,
+      "sha256": "dc3313961a532e5e73a8fa100f3fbd9e2c658cd9f43d9fd0dec615c2133c2666"
+    },
+    "support_tasks": {
+      "imports": [
+        "base_engine",
+        "base_objects",
+        "program_kernel",
+        "scoped_proof"
+      ],
+      "lines": 94,
+      "sha256": "4b9f9cda2e5a7ede04c2a57cd5f9f7385616a29bd60dcead1c9510f6d5989373"
+    },
+    "syntax_growth": {
+      "imports": [
+        "base_objects",
+        "definition_growth",
+        "elementary",
+        "grammar_budget",
+        "program_kernel",
+        "proof_rules",
+        "residual_unified",
+        "scoped_proof"
+      ],
+      "lines": 303,
+      "sha256": "8fdf7d5b936b1e4cbbde10e389b7700617abdd6d2ecf66bd559dc73ac0356454"
+    },
+    "task_composition": {
+      "imports": [
+        "base_engine",
+        "base_objects",
+        "program_kernel",
+        "scoped_proof"
+      ],
+      "lines": 267,
+      "sha256": "0f73190cc76429c6a0030715995e87561dc117e7eb067564e675e31a0ff75f44"
+    },
+    "task_runtime": {
+      "imports": [
+        "base_engine",
+        "base_objects",
+        "dependent_build",
+        "information_tasks",
+        "meta_policy",
+        "meta_portfolio",
+        "program_kernel",
+        "programs",
+        "proof_rules",
+        "recursive_programs",
+        "representation_tasks",
+        "residual_unified",
+        "scoped_proof",
+        "structural_tasks",
+        "support_tasks",
+        "task_composition",
+        "typed_repair"
+      ],
+      "lines": 451,
+      "sha256": "141339971ccc33531092ae11ae8fc3ad631f964ac8eeb7957904b1c5e569fd8d"
+    },
+    "terms": {
+      "imports": [],
+      "lines": 196,
+      "sha256": "0e5d55053edd0ce5d0bd9e263ad90e9f6425ab16ddfe5a7e4fe322cd5035415c"
+    },
+    "typed_repair": {
+      "imports": [
+        "base_objects",
+        "definition_growth",
+        "elementary",
+        "program_kernel",
+        "proof_rules",
+        "scoped_proof"
+      ],
+      "lines": 198,
+      "sha256": "a02b40884e69b894e3167c3013e8168b0a337858e3d44b5c7c0faf7d70219655"
+    },
+    "worker": {
+      "imports": [
+        "base_engine",
+        "base_objects",
+        "discovery",
+        "mission",
+        "program_kernel",
+        "proof_rules",
+        "residual_unified",
+        "scoped_proof",
+        "structural_runtime"
+      ],
+      "lines": 158,
+      "sha256": "7dd0f2162b6771a0a508ee3670f7e2b34b07da145c5df246994dc3fecab4e91e"
+    },
+    "worklets": {
+      "imports": [
+        "base_objects",
+        "program_kernel",
+        "residual_unified"
+      ],
+      "lines": 233,
+      "sha256": "9948765a53885030823901ffc0e26671b8f87cd9e1f4d540e03368371aed357b"
+    }
+  },
+  "prior_inventory": {
+    "archive_file_entries": 103000,
+    "archived_source_entries": 4890,
+    "archives": 99,
+    "commits": 404,
+    "docs": 1377,
+    "expected_archive_hashes": 25,
+    "git_blob_count": 9530,
+    "issues": {},
+    "manifests_bad": 0,
+    "manifests_checked": 61,
+    "manifests_good": 16305,
+    "manifests_unresolved": 0,
+    "matched_expected_hashes": 25,
+    "path_blob_pairs": 33440,
+    "refs": 194,
+    "trees": 387,
+    "unique_archived_documents": 181,
+    "unique_python_with_archives": 1991
+  },
+  "strict_modules": 48,
+  "strict_static_audit_unchanged": true,
+  "worker_reachable": [
+    "alias_evidence",
+    "base_engine",
+    "base_objects",
+    "compositional_objects",
+    "context_space",
+    "contextual",
+    "definition_growth",
+    "dependent_build",
+    "discovery",
+    "elementary",
+    "equivalence_graph",
+    "finite_map",
+    "grammar_budget",
+    "induce_core",
+    "information_tasks",
+    "learned_dispatch",
+    "meta_policy",
+    "meta_portfolio",
+    "mission",
+    "patterns",
+    "portfolio",
+    "program_kernel",
+    "program_learning",
+    "programs",
+    "proof_frontier",
+    "proof_rules",
+    "reasoning",
+    "recursive_programs",
+    "representation_tasks",
+    "residual_unified",
+    "scoped_proof",
+    "structural_identity",
+    "structural_runtime",
+    "structural_tasks",
+    "support_tasks",
+    "syntax_growth",
+    "task_composition",
+    "task_runtime",
+    "terms",
+    "typed_repair",
+    "worker",
+    "worklets"
+  ]
+}

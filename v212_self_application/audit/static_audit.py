@@ -1,0 +1,89 @@
+"""Static source inventory only. Does not import or run the solver."""
+import ast,hashlib,json
+from pathlib import Path
+root=Path(__file__).resolve().parents[1]/'strict_source/psolve'
+allowed={'__init__','base_engine','base_objects','compositional_objects','grammar_budget',
+         'mission','program_kernel','reasoning','residual_unified','structural_identity','terms','patterns',
+         'elementary','proof_rules','syntax_growth','discovery','worker','programs',
+         'contextual','curriculum','definition_growth','finite_map','induce_core','learned_dispatch','portfolio','program_learning','structural_runtime','structural_tasks',
+         'task_runtime','proof_frontier','equivalence_graph','worklets','scoped_proof','context_space','support_tasks','alias_evidence','meta_policy','task_composition','curriculum_worker','acquisition_evidence','selective_activation','meta_portfolio','meta_economics','dependent_build','typed_repair','recursive_programs','information_tasks','representation_tasks','service_learning'}
+std={'dataclasses','fractions','json','collections','time','ast','hashlib','operator','itertools',
+     'argparse','os','resource','pathlib','heapq'}
+deny={'scalar','evaluate_term','semantic_prepare','semantic_complete','finite','iterate','compile_term',
+      'fast','factorize','polynomial','enumerate_domain','solve_legacy','legacy_verify','domain_values'}
+seen={p.stem for p in root.glob('*.py')}
+assert seen==allowed,(seen-allowed,allowed-seen)
+rows=[]
+for p in sorted(root.glob('*.py')):
+    b=p.read_bytes();tree=ast.parse(b);imports=[];functions=[]
+    for n in ast.walk(tree):
+        if isinstance(n,ast.Import):
+            for spec in n.names:
+                base=spec.name.split('.')[0];assert base in std,(p.name,base)
+                imports.append(spec.name)
+        if isinstance(n,ast.ImportFrom):
+            if n.level:
+                for name in ([n.module] if n.module else [x.name for x in n.names]):
+                    assert name in allowed,(p.name,name)
+                imports.append('.'+(n.module or ','.join(x.name for x in n.names)))
+            else:
+                assert n.module.split('.')[0] in std,(p.name,n.module);imports.append(n.module)
+        if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef)):
+            assert n.name not in deny,(p.name,n.name)
+            functions.append(n.name)
+        if isinstance(n,ast.Call) and isinstance(n.func,ast.Name):
+            assert n.func.id not in {'eval','exec','compile','__import__','getattr','setattr','globals','locals','input'},(p.name,n.lineno,n.func.id)
+    rows.append(dict(file=p.name,sha256=hashlib.sha256(b).hexdigest(),bytes=len(b),imports=imports,functions=functions))
+# Explicit, known mathematical admission surfaces; parse their tables without
+# executing code. The rule names below are elementary only.
+def lookup(file,n):
+    tree=ast.parse((root/file).read_bytes())
+    for s in tree.body:
+        if isinstance(s,ast.Assign) and any(isinstance(t,ast.Name) and t.id==n for t in s.targets):
+            return ast.literal_eval(s.value)
+    raise AssertionError(n)
+signatures=lookup('elementary.py','SIGNATURES');heads=lookup('proof_rules.py','HEADS')
+assert set(signatures)=={'add','sub','mul','div','eq','ne','lt','le','and','or','not'}
+assert set(heads)=={'truth','and-intro','or-left','or-right','exists-intro','integer-member','elementary-replace'}
+dispatch=(root/'learned_dispatch.py').read_text()
+assert 'proof-local-prepare' in dispatch and 'self.primitives' not in dispatch and 'compile_rules' not in dispatch
+assert not any((root/n).exists() for n in ('semantic.py','lean_engine.py','base_ring.py','compact.py','symbolic_fibre.py'))
+# CP14: the repair producer may inspect syntax and call existing structural
+# proof preparation, but may not even call the local elementary evaluator.
+repair=ast.parse((root/'typed_repair.py').read_bytes())
+repair_calls={n.func.attr for n in ast.walk(repair) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute)}
+assert not repair_calls.intersection({'step','fast','evaluate','scalar','vector','vector_eval','finite_bool','necessary_support','domain_values','solve','native','compile_term'}),repair_calls
+
+rec=ast.parse((root/'recursive_programs.py').read_bytes())
+recursive_calls={n.func.attr for n in ast.walk(rec) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute)}
+assert not recursive_calls.intersection({'step','fast','evaluate','scalar','vector','vector_eval','finite_bool','necessary_support','domain_values','solve','native','compile_term'}),recursive_calls
+info=ast.parse((root/'information_tasks.py').read_bytes())
+information_calls={n.func.attr for n in ast.walk(info) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute)}
+assert not information_calls.intersection({'step','fast','evaluate','scalar','vector','vector_eval','finite_bool','necessary_support','domain_values','solve','native','compile_term'}),information_calls
+rep=ast.parse((root/'representation_tasks.py').read_bytes())
+representation_calls={n.func.attr for n in ast.walk(rep) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute)}
+assert not representation_calls.intersection({'step','fast','evaluate','scalar','vector','vector_eval','finite_bool','necessary_support','domain_values','solve','native','compile_term'}),representation_calls
+# CP20 structural service execution uses only B data and the existing
+# scoped proof-request/return constructors; no mathematical helper surface.
+service=ast.parse((root/'dependent_build.py').read_bytes())
+service_imports={x.name for n in ast.walk(service) if isinstance(n,ast.ImportFrom) and n.level and n.module is None for x in n.names}
+assert service_imports=={'base_objects','scoped_proof'},service_imports
+service_scope_calls={n.func.attr for n in ast.walk(service) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and isinstance(n.func.value,ast.Name) and n.func.value.id=='C'}
+assert service_scope_calls=={'task','validate_task','claim_task','goal_context','return_request'},service_scope_calls
+# CP21 acquired service traces may only use structural dataflow induction,
+# existing typed service contracts and the exact scoped return constructor.
+trace=ast.parse((root/'service_learning.py').read_bytes())
+trace_imports={x.name for n in ast.walk(trace) if isinstance(n,ast.ImportFrom) and n.level and n.module is None for x in n.names}
+assert trace_imports=={'base_objects','dependent_build','scoped_proof','induce_core'},trace_imports
+trace_scope_calls={n.func.attr for n in ast.walk(trace) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and isinstance(n.func.value,ast.Name) and n.func.value.id=='C'}
+assert trace_scope_calls=={'return_request'},trace_scope_calls
+trace_calls={n.func.attr for n in ast.walk(trace) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute)}
+assert not trace_calls.intersection({'step','fast','evaluate','scalar','vector','vector_eval','finite_bool','necessary_support','domain_values','solve','native','compile_term'}),trace_calls
+# Compare exact inherited files (including V210 B objects) against F3.
+old=root.parents[2]/'v211_full_structure'/'strict_source'/'psolve'
+unchanged=[];modified=[]
+for f in sorted(old.glob('*.py')):
+    (unchanged if f.read_bytes()==(root/f.name).read_bytes() else modified).append(f.name)
+assert modified==['curriculum.py','discovery.py','learned_dispatch.py','structural_runtime.py','syntax_growth.py','worker.py'],modified
+print(json.dumps(dict(inherited_byte_identical=unchanged,inherited_modified=modified,files=rows,host_registry=['proof-local-prepare'],mathematical_step_signatures=signatures,logical_heads=heads,typed_repair_denied_evaluator_calls_absent=True,recursive_programs_denied_evaluator_calls_absent=True,information_tasks_denied_evaluator_calls_absent=True,representation_tasks_denied_evaluator_calls_absent=True,service_learning_denied_evaluator_calls_absent=True,
+    limitations='Static inventory and denied-import/name checks only, not an independently proved semantic or OS isolation guarantee.'),indent=2))

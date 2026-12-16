@@ -1,0 +1,13 @@
+{
+ "schema": "psolver-v185",
+ "kind": "evaluate",
+ "parameters": {
+  "al": 2,
+  "ah": 9,
+  "bl": 2,
+  "bh": 12,
+  "m": 6,
+  "zero": 0
+ },
+ "term": "forall(a,integers(al,ah),exists(b,integers(bl,bh),a*b%m==zero))"
+}

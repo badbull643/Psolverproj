@@ -1,0 +1,150 @@
+"""Standalone development runner. Only data input, explicit code/config,
+checkpoint and append-only log. No old library or reference access."""
+import argparse,collections,hashlib,json,os,resource,time
+from pathlib import Path
+from . import base_objects as O,base_engine as B,mission as M,proof_rules as Q
+from . import discovery as D,residual_unified as U
+from .program_kernel import Invalid
+
+def canon(obj):return json.dumps(obj,sort_keys=True,separators=(',',':')).encode()
+def digest(obj):return hashlib.sha256(canon(obj)).hexdigest()
+def hashbytes(x):return hashlib.sha256(x).hexdigest()
+def source_hash():
+    here=Path(__file__).resolve().parent
+    return digest({p.name:hashbytes(p.read_bytes()) for p in sorted(here.glob('*.py'))})
+def atomic(path,obj):
+    p=Path(path);tmp=p.with_suffix(p.suffix+'.tmp')
+    with tmp.open('wb') as f:
+        f.write(canon(obj)+b'\n');f.flush();os.fsync(f.fileno())
+    os.replace(tmp,p)
+    fd=os.open(p.parent,os.O_DIRECTORY)
+    try:os.fsync(fd)
+    finally:os.close(fd)
+def log_scan(path):
+    h='0'*64;n=0
+    if not path.exists():return h,n
+    with path.open('rb') as f:
+        for raw in f:
+            row=json.loads(raw);h0=row.pop('hash')
+            if row['prev']!=h or row['index']!=n or digest(row)!=h0:
+                raise Invalid('log chain mismatch; retained as interrupted')
+            h=h0;n+=1
+    return h,n
+def append(path,events,h,n):
+    if not events:return h,n
+    with path.open('ab') as f:
+        for event in events:
+            row=dict(index=n,prev=h,event=event)
+            h=digest(row);n+=1;row['hash']=h
+            f.write(canon(row)+b'\n')
+        f.flush();os.fsync(f.fileno())
+    return h,n
+
+def valid_config(c):
+    keys=('paid_cap','wall_seconds','syntax_cost','syntax_terms','proof_steps','frontier_states','checkpoint_every','memory_bytes','library_cap')
+    if set(c)!=set(keys) or any(type(c[k]) is not int or c[k]<1 for k in keys if k!='syntax_cost') or type(c['syntax_cost']) is not int or c['syntax_cost']<0:
+        raise Invalid('configuration')
+    return c
+def claimable(t):
+    return t.op in ('term/eq','term/ne','term/lt','term/le','term/and','term/or','term/not','term/member','term/exists','term/forall') or t.op=='term/const' and t.args[0].kind=='atom' and type(t.args[0].atom)is bool
+def main():
+    p=argparse.ArgumentParser()
+    for field in ('input','config','directory'):p.add_argument('--'+field,required=True)
+    p.add_argument('--resume',action='store_true')
+    p.add_argument('--slice-expansions',type=int,default=0,help='pause at this many safe expansions, never reset cumulative budget')
+    args=p.parse_args()
+    if args.slice_expansions<0:raise Invalid('negative slice')
+    raw=json.loads(Path(args.input).read_bytes());d=M.normalize(raw)
+    c=valid_config(json.loads(Path(args.config).read_bytes()))
+    resource.setrlimit(resource.RLIMIT_AS,(c['memory_bytes'],c['memory_bytes']))
+    out=Path(args.directory);out.mkdir(exist_ok=True);cp=out/'checkpoint.json';lp=out/'events.jsonl'
+    ids=dict(source=source_hash(),input=digest(d),config=digest(c))
+    if args.resume:
+        saved=json.loads(cp.read_bytes())
+        if saved['identity']!=ids or saved['run_id']!=digest(ids):
+            raise Invalid('checkpoint source/input/config mismatch')
+        h,n=log_scan(lp)
+        if (h,n)!=(saved['log_hash'],saved['log_events']):
+            raise Invalid('uncommitted log tail; interruption retained, do not resume')
+        if saved['terminal']:raise Invalid('terminal run cannot be resumed')
+        previous=saved['elapsed_seconds']
+    else:
+        if cp.exists() or lp.exists() or (out/'result.json').exists():raise Invalid('nonempty run directory')
+        h,n='0'*64,0;previous=0;saved=None
+    start=time.monotonic();m=U.Meter(c['paid_cap'],start+max(0,c['wall_seconds']-previous))
+    a=O.Arena(None if saved else m)
+    if d['kind']!='evaluate':
+        atomic(out/'result.json',dict(status='outside_format',verified=False,identity=ids));return
+    try:
+        task=B.mission_task(a,d)
+        if saved:
+            en=D.Discovery.restore(a,m,task,c,saved['state'])
+            m.paid=saved['paid'];m.count=collections.Counter(saved['counts'])
+            a.m=m
+        else:
+            en=D.Discovery(a,m,task,c)
+            if not claimable(en.root):
+                atomic(out/'result.json',dict(status='outside_format',verified=False,identity=ids,reason='strict prototype proves closed Boolean claims only'));return
+    except U.Stop as e:
+        # Initialization may exhaust a tiny budget before a search frontier
+        # exists. Preserve a terminal ledger instead of a traceback or retry.
+        # Resume failures keep the existing checkpoint and log untouched.
+        if saved:raise
+        reason=str(e)
+        h,n=append(lp,[dict(status='terminal_unresolved',stage='task_construction',
+                            reason=reason,paid=m.paid,identity=ids)],h,n)
+        atomic(out/'result.json',dict(status='unresolved',verified=False,identity=ids,
+            reason=reason,stage='task_construction',paid=m.paid,counts=dict(m.count),
+            elapsed_seconds=previous+time.monotonic()-start,exactly_resumable=False,
+            log_hash=h,log_events=n))
+        return
+    def elapsed():return previous+time.monotonic()-start
+    def flush():
+        nonlocal h,n
+        h,n=append(lp,en.events,h,n);en.events.clear()
+    def snapshot(terminal=False):
+        flush()
+        a.m=None
+        try:state=en.snapshot()
+        finally:a.m=m
+        atomic(cp,dict(identity=ids,run_id=digest(ids),terminal=terminal,seed=None,
+                       log_hash=h,log_events=n,elapsed_seconds=elapsed(),paid=m.paid,
+                       counts=dict(m.count),state=state))
+    base_exp=en.expansions;reason=None;pause=False
+    try:
+        if en.status=='ready':
+            en.initialize()
+            en.log(dict(status='startup',derived_library_size=len(en.library.args),grammar_layers=en.grammar_layers,
+                        syntax_programs=len(en.pool.args),paid=m.paid,identity=ids))
+            snapshot()
+        while en.status=='searching':
+            en.expand();flush()
+            if en.expansions and en.expansions%c['checkpoint_every']==0:snapshot()
+            if args.slice_expansions and en.expansions-base_exp>=args.slice_expansions and en.status=='searching':
+                pause=True;break
+        if pause:
+            snapshot()
+            atomic(out/'result.json',dict(status='paused',verified=False,identity=ids,paid=m.paid,**{'search':en.stats()}));return
+        if en.status=='certificate_candidate':
+            # Separate proof replay ledger; no search and no answer reference.
+            wire=en.a.pack(en.certificate)
+            verify_meter=U.Meter(c['paid_cap'],time.monotonic()+c['wall_seconds'])
+            va=O.Arena(verify_meter);vt=B.mission_task(va,d);x,p0=O.need(vt,'task/evaluate',2)
+            vg=B.freeze_params(va,x,va.value(p0));vp=va.unpack(wire)
+            Q.replay(va,verify_meter,vg,vp)
+            en.log(dict(status='replayed_candidate',paid=m.paid,replay_paid=verify_meter.paid))
+            snapshot(True)
+            atomic(out/'result.json',dict(status='certified_claim',verified=True,answer=True,
+                identity=ids,certificate=wire,paid=m.paid,counts=dict(m.count),replay_paid=verify_meter.paid,
+                search=en.stats(),elapsed_seconds=elapsed()));return
+        reason='bounded structural agenda exhausted'
+    except U.Stop as e:reason=str(e)
+    except (Invalid,ValueError,TypeError,KeyError,IndexError,ArithmeticError,RecursionError) as e:
+        reason='internal rejection: '+str(e)
+    en.log(dict(status='terminal_unresolved',reason=reason,paid=m.paid));flush()
+    # A partial expansion may have consumed work. Keep prior durable
+    # checkpoint + all appended evidence; never resume an uncommitted tail.
+    if en.active is None and en.status!='ready':snapshot(True)
+    atomic(out/'result.json',dict(status='unresolved',verified=False,identity=ids,reason=reason,
+          paid=m.paid,counts=dict(m.count),search=en.stats(),elapsed_seconds=elapsed(),exactly_resumable=False))
+if __name__=='__main__':main()

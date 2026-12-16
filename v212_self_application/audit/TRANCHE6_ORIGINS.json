@@ -1,0 +1,90 @@
+[
+  {
+    "target": "meta_policy.py; discovery.py; task_runtime.py; worklets.py",
+    "source": "versions/V143/psolve/fork.py",
+    "git_blob": "a689740856e2a2ba59a689bf711f03f5efb6c983",
+    "sha256": "c2b6eba0c8162a5605e3f0a585f57bedd60b94e115ec86d7dee59263890a57d7",
+    "section": "frame, continue_fork, allocate, Control.choose",
+    "scope": "Exact live prefix, bounded continuation, charged fallback; no old native branch/evaluator pipeline."
+  },
+  {
+    "target": "meta_policy.py; discovery.py; task_runtime.py; worklets.py",
+    "source": "versions/V160/psolve/fork.py",
+    "git_blob": "a689740856e2a2ba59a689bf711f03f5efb6c983",
+    "sha256": "c2b6eba0c8162a5605e3f0a585f57bedd60b94e115ec86d7dee59263890a57d7",
+    "section": "clone_agenda, frame, continue_fork, allocate, charges",
+    "scope": "Clone full strict B continuation and actual matched horizons; exclude native pure masks and branch_pick mathematical T.fast/witness."
+  },
+  {
+    "target": "meta_policy.py; discovery.py; task_runtime.py; worklets.py",
+    "source": "versions/V143/psolve/strategy.py",
+    "git_blob": "0fd146e00a47a7d64fb61ddc60092b7545c8168f",
+    "sha256": "a8ef07053fd84694e4ed3eb1c3370d672d6192bade0c5065e38a3c02cac4dd25",
+    "section": "make_policy, run_mode, verify_run",
+    "scope": "Inspectable policy trial and bounded alternatives; no imported mathematical task modes."
+  },
+  {
+    "target": "meta_policy.py; discovery.py; task_runtime.py; worklets.py",
+    "source": "versions/V160/psolve/strategy.py",
+    "git_blob": "0fd146e00a47a7d64fb61ddc60092b7545c8168f",
+    "sha256": "a8ef07053fd84694e4ed3eb1c3370d672d6192bade0c5065e38a3c02cac4dd25",
+    "section": "run_mode, remaining, charges, verify_run, rank",
+    "scope": "Keep paid comparison/accounting concept; comparator uses checked B proof reach and actual prefix work, not native mathematical scoring."
+  },
+  {
+    "target": "meta_policy.py; discovery.py; task_runtime.py; worklets.py",
+    "source": "versions/V160/psolve/task_population.py",
+    "git_blob": "4b6d960ddd5f77ba75fcac94282d22dd0af36eb5",
+    "sha256": "bef0ba5cb20743c9a2ebbb628784d4658dfe414d0edb2ae5ceaacca1007154c1",
+    "section": "descriptor, ready_query, choice_query, Population.submit_many",
+    "scope": "Actual internal task population and exact structural B request; common live task graph."
+  },
+  {
+    "target": "meta_policy.py; discovery.py; task_runtime.py; worklets.py",
+    "source": "versions/V160/psolve/work_evidence.py",
+    "git_blob": "27aeed41574b31c794c162e84ff27fa6690aac3d",
+    "sha256": "6d4f9b909d78aaeb9a21bc3f977968cb113ed442e2288b62a66c70f9aadfa5ba",
+    "section": "WorkEvidence.bind, Evidence.row, cost_rows, work_query",
+    "scope": "Scoped prior paid evidence, not generic mathematical evaluation/host operation registry."
+  },
+  {
+    "target": "meta_policy.py; discovery.py; task_runtime.py; worklets.py",
+    "source": "versions/V160/psolve/task_opportunities.py",
+    "git_blob": "7ee72ffeeef5f212328ab45471da9f94a745b541",
+    "sha256": "2e2cbf1c92d2e87b3eab5679c04bf10838ec1f845698e10a7e30bf0e6129a919",
+    "section": "slices, frame, observations, emitted_frames, rank_economics",
+    "scope": "Measured ready alternatives and paid prefix opportunity; bounded rank-credit family only."
+  },
+  {
+    "target": "meta_policy.py; discovery.py; task_runtime.py; worklets.py",
+    "source": "versions/V160/psolve/reservation.py",
+    "git_blob": "3fd3eb14a2bdba2399d0158bae430d7622a64166",
+    "sha256": "c64d211ec6b8305dca2e1dafe72a84ac8cdc5a5225e0580100b35b110e439a0e",
+    "section": "ReservedControl, policy, validate_policy, run",
+    "scope": "Bounded reserved trial and reversible policy lease; retain normal work, no prefit prior routes."
+  },
+  {
+    "target": "meta_policy.py; discovery.py; task_runtime.py; worklets.py",
+    "source": "versions/V160/psolve/task_names.py",
+    "git_blob": "ff43f89f6f5d95c1251e5abfa18f279c4b76701c",
+    "sha256": "10b7e97dbc55e3e4ab3492ab9f9f87c8d9dc6a2d8f02c2b0a1872c288e5de981",
+    "section": "make_name, Names.expand, named_query",
+    "scope": "Reviewed; only exact typed B policy identity in current checkpoint; full task name synthesis remains pending."
+  },
+  {
+    "target": "meta_policy.py; discovery.py; task_runtime.py; worklets.py",
+    "source": "versions/V160/psolve/structural_task_evidence.py",
+    "git_blob": "3db86ed77fa09208dc6fec724e1a3157a2c4ffe9",
+    "sha256": "f6a0d8eb3e96c2f18062f9090379bc2a55730a7541fb301d315e0f66b54f9624",
+    "section": "StructuralLane, StructuralPopulation",
+    "scope": "Reviewed structural identity/evidence scope; complete lane quotient and fusion remain pending."
+  },
+  {
+    "target": "meta_policy.py; discovery.py; task_runtime.py; worklets.py",
+    "source": "versions/V160/psolve/shared_task_evidence.py",
+    "git_blob": "37ead80b50b2b35199508a624f2f3f28364e1455",
+    "sha256": "dc22c1b70bbb89161a4e9dc3c9ef44224e53441ea7d689f0cbec81de4af6de6b",
+    "section": "EvidenceLane, SharedLanePopulation.try_fuse",
+    "scope": "Reviewed; further fusion and evidence reuse pending; no legacy math domain lanes restored."
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "target": "recursive_programs.py; discovery.py; task_runtime.py; worklets.py",
+    "source": "versions/V129/psolve/proofopt.py",
+    "git_blob": "b811f7e821295560078029382c9da11e4febce3e",
+    "sha256": "334547ac84d9aef8959b82df3ce163bc833753325c0d5569edcb7ba40985a82e",
+    "section": "Proof register composition and checked optimization",
+    "scope": "Retain existing strict programs.py exact proof extraction, register composition and CSE; run it on both acquired source proofs and completed invocation certificates. No native mathematical reductions."
+  },
+  {
+    "target": "recursive_programs.py; discovery.py; task_runtime.py; worklets.py",
+    "source": "versions/V130/psolve/distill.py",
+    "git_blob": "6c8f7f99e375eaafaf63750d790c06eeff3915d4",
+    "sha256": "28e2dd3438a3ab230bfd1e76b6af34e9c26d6ed76c032ebf094016367cdf1f22",
+    "section": "Trace-to-plan distillation",
+    "scope": "Recover the architectural separation of observed proof procedure and generalized reusable plan. Use already-audited V208 trace induction rather than import mathematical-specific distillation."
+  },
+  {
+    "target": "recursive_programs.py; discovery.py; task_runtime.py; worklets.py",
+    "source": "v204_development/psolve/b_dispatch.py",
+    "git_blob": "7b925b0dedc9b1c3912be85f2d6789e164a871b7",
+    "sha256": "f0ec0aebad16f651e7e570596fed2d9d80b6bec90706f07f5166d83784aaa295",
+    "section": "Dependency-ready B dispatch and continuation advance",
+    "scope": "Reuse existing strict learned_dispatch.py; execute exact B input binding, host preparation, suspended premise request, and result construction."
+  },
+  {
+    "target": "recursive_programs.py; discovery.py; task_runtime.py; worklets.py",
+    "source": "v204_development/psolve/recursive_checker.py",
+    "git_blob": "fb40d163c2141c6f16e3936a7f385da8fa6ad595",
+    "sha256": "0afafaa046d817a96b18fe2b1439a97cf46b31cc77ecec43a1ce14fabc645e74",
+    "section": "Recursive certificates with descending residual",
+    "scope": "Adapt descent discipline to strict proper B syntax subobjects only; no mathematical size or rank algorithm, old finite evaluation, or archived recursion rule."
+  },
+  {
+    "target": "recursive_programs.py; discovery.py; task_runtime.py; worklets.py",
+    "source": "v208_development/audit/induce_core.py",
+    "git_blob": "713ec2f743cdc5e5cc17214fd5187693660149c2",
+    "sha256": "98f0d4b87654fe308464bc6aa164b54d0e44abbf83448d702090d42ca469521a",
+    "section": "Infer.rule, rehearse",
+    "scope": "Reuse exact archived structural learner on four locally checked traces; no prior teacher, target rule, concrete answer, or mathematical procedure supplied."
+  },
+  {
+    "target": "recursive_programs.py; discovery.py; task_runtime.py; worklets.py",
+    "source": "v208_development/lean_source/psolve/learned_dispatch.py",
+    "git_blob": "616743eaa043fc6bc2460cfaf1c436c6ce1e18d0",
+    "sha256": "c1d9e460cb37f205e999e32176abcc00fac6d0c6f2ef4babd68e77fbf8cbbaac",
+    "section": "Capability matching and dependency state",
+    "scope": "Retain approved interpreter with sole host proof-local-prepare; named call and base request both use the same runtime."
+  }
+]

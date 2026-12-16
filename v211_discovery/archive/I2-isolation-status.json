@@ -1,0 +1,79 @@
+{
+  "artifact_files": 34,
+  "artifact_id": 16965330930,
+  "artifact_sha256": "71c50589cf475676ed9c59b66d7b318caf57a948b4617402cb2fc4842303485e",
+  "cold_metrics": {
+    "identity": {
+      "config": "26eb3d715e96c10c0a5238961ca67470ad1545aee3c86bce85407850ba5e5bc1",
+      "input": "c53a01e37c1602cbe0c8f6972b6e6a37ae004ef12fb58acd00ea85cc0bb26acb",
+      "source": "ee0291ece265202f6209e0cc5b5bf1c64ff3064a54390ba2c9ee3d89fdd01b35"
+    },
+    "paid": 123523,
+    "replay_paid": 557,
+    "search": {
+      "attempts": 517,
+      "depth_limits": 0,
+      "derived_library_size": 0,
+      "duplicates": 38,
+      "expansions": 404,
+      "frontier": 4,
+      "grammar_layers": [
+        4,
+        64
+      ],
+      "rejected": 72,
+      "retained_obligation_states": 408,
+      "status": "certificate_candidate"
+    }
+  },
+  "container_admission_checks_verified": 4,
+  "discovery_claim": false,
+  "engineering_checks": {
+    "cold_replayed": true,
+    "empty_derived_library": true,
+    "identical_certificate_and_work": true,
+    "identical_explicit_log": true,
+    "paused_not_certified": true,
+    "probe_all_pass": true,
+    "resumed_replayed": true
+  },
+  "event_chain_verified": {
+    "cold/events.jsonl": [
+      519,
+      "396855b7202efa713a53b3e4da140aca285b841b707f0c6a167ecf9faa21dce2"
+    ],
+    "paused-events.jsonl": [
+      69,
+      "899214f2f07b791e305b19505cec1a810b3ce0e8265ce7c51d79f8e5f2ed8a93"
+    ],
+    "sliced/events.jsonl": [
+      519,
+      "396855b7202efa713a53b3e4da140aca285b841b707f0c6a167ecf9faa21dce2"
+    ]
+  },
+  "internal_manifest_verified": 33,
+  "isolation_probes": {
+    "dedicated_output_writable": true,
+    "docker_socket_absent": true,
+    "environment_minimized": true,
+    "external_network_unreachable": true,
+    "host_git_not_readable": true,
+    "host_reference_not_readable": true,
+    "input_write_refused": true,
+    "no_external_route": true,
+    "no_new_privileges": true,
+    "root_filesystem_write_refused": true,
+    "seccomp_filter": true,
+    "source_readable": true,
+    "source_write_refused": true,
+    "unprivileged_uid": true,
+    "zero_effective_caps": true
+  },
+  "job_id": 153172428891,
+  "mounted_inputs_verified": true,
+  "primary_trials": 0,
+  "run_id": 49723498729,
+  "runtime_image": "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+  "version": "V211-I2",
+  "workflow_commit": "63fd2f85df192976bfdd3d1723ce51b267186c68"
+}

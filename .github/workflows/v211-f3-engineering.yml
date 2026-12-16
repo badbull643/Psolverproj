@@ -1,0 +1,42 @@
+name: V211-F3 launcher engineering only
+on:
+  push:
+    branches: [psolver-v211-full-structure]
+    paths: ['.github/workflows/v211-f3-engineering.yml', 'v211_full_structure/runner/**', 'v211_full_structure/dev/config.json']
+permissions:
+  contents: read
+jobs:
+  exposed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Fetch exact checkpoint
+        run: |
+          git init source-repo
+          cd source-repo
+          git fetch --depth 1 https://github.com/badbull643/Psolverproj.git "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Exposed first slice only
+        run: |
+          cd source-repo
+          bash v211_full_structure/runner/run-case.sh start engineering E00 "$RUNNER_TEMP/f3-evidence"
+      - name: Seal exposed first slice before resume
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: f3-exposed-first-seal
+          path: ${{ runner.temp }}/f3-evidence
+          if-no-files-found: error
+          retention-days: 14
+      - name: Resume identical exposed fixture
+        run: |
+          cd source-repo
+          bash v211_full_structure/runner/run-case.sh finish engineering E00 "$RUNNER_TEMP/f3-evidence"
+      - name: Preserve raw engineering evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: f3-exposed-final
+          path: ${{ runner.temp }}/f3-evidence
+          retention-days: 14
+          if-no-files-found: warn

@@ -1,0 +1,52 @@
+{
+  "acquired_concrete_binding": true,
+  "composed_register_replay": true,
+  "denied_math_helper": true,
+  "derived_template_named": true,
+  "exact_arithmetic": true,
+  "grammar_cursor_resume": true,
+  "growth_reaches_second_layer": true,
+  "initial_library_empty": true,
+  "initial_only_literals": true,
+  "typed_shared_hole_rejects_foreign_binding": true
+}
+Traceback (most recent call last):
+  File "/workspace/scratch/fc3bd14b7cf8/PSolver/v211_structural/dev/mechanics.py", line 54, in <module>
+    try:run()
+        ^^^^^
+  File "/workspace/scratch/fc3bd14b7cf8/PSolver/v211_structural/dev/mechanics.py", line 45, in run
+    cold=worker('cold');paused=worker('sliced',('--slice-expansions','100'));hot=worker('sliced',('--resume',))
+         ^^^^^^^^^^^^^^
+  File "/workspace/scratch/fc3bd14b7cf8/PSolver/v211_structural/dev/mechanics.py", line 43, in worker
+    if r.returncode!=0:raise RuntimeError(r.stderr)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/scratch/fc3bd14b7cf8/PSolver/v211_structural/strict_source/psolve/worker.py", line 150, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/scratch/fc3bd14b7cf8/PSolver/v211_structural/strict_source/psolve/worker.py", line 147, in main
+    if en.active is None and en.status!='ready':snapshot(True)
+                                                ^^^^^^^^^^^^^^
+  File "/workspace/scratch/fc3bd14b7cf8/PSolver/v211_structural/strict_source/psolve/worker.py", line 110, in snapshot
+    atomic(cp,dict(identity=ids,run_id=digest(ids),terminal=terminal,seed=None,
+  File "/workspace/scratch/fc3bd14b7cf8/PSolver/v211_structural/strict_source/psolve/worker.py", line 18, in atomic
+    f.write(canon(obj)+b'\n');f.flush();os.fsync(f.fileno())
+            ^^^^^^^^^^
+  File "/workspace/scratch/fc3bd14b7cf8/PSolver/v211_structural/strict_source/psolve/worker.py", line 9, in canon
+    def canon(obj):return json.dumps(obj,sort_keys=True,separators=(',',':')).encode()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py", line 258, in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type B is not JSON serializable
+

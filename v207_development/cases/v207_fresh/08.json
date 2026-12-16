@@ -1,0 +1,6 @@
+{
+  "schema": "psolver-v185",
+  "kind": "evaluate",
+  "parameters": {},
+  "term": "total(q,tuples(integers(-600000,600000),integers(1,260000)),q[0]**2+5*q[1],q[0]%31==12 and q[1]%17==9)"
+}

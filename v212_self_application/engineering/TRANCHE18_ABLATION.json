@@ -1,0 +1,331 @@
+{
+  "scope": "same exposed curricula; full source CP17 and CP18; no independent discovery",
+  "baseline": {
+    "source": "CP17",
+    "primary_discovery": false,
+    "modes": [
+      {
+        "selective": false,
+        "paid": 251356,
+        "ticks": 1653,
+        "preferred": "cold",
+        "final_recursive_names": 0,
+        "reports": [
+          {
+            "role": "train",
+            "arm": "train",
+            "outcome": "certified",
+            "cost": 40112,
+            "setup": 480,
+            "inherited_recursive": 0,
+            "recursive_hits": 0,
+            "recursive_failures": 0
+          },
+          {
+            "role": "validate",
+            "arm": "cold",
+            "outcome": "certified",
+            "cost": 26347,
+            "setup": 480,
+            "inherited_recursive": 0,
+            "recursive_hits": 0,
+            "recursive_failures": 0
+          },
+          {
+            "role": "validate",
+            "arm": "candidate",
+            "outcome": "certified",
+            "cost": 30824,
+            "setup": 2239,
+            "inherited_recursive": 0,
+            "recursive_hits": 0,
+            "recursive_failures": 0
+          },
+          {
+            "role": "transfer",
+            "arm": "cold",
+            "outcome": "certified",
+            "cost": 26348,
+            "setup": 480,
+            "inherited_recursive": 0,
+            "recursive_hits": 0,
+            "recursive_failures": 0
+          },
+          {
+            "role": "transfer",
+            "arm": "candidate",
+            "outcome": "certified",
+            "cost": 30828,
+            "setup": 2239,
+            "inherited_recursive": 0,
+            "recursive_hits": 0,
+            "recursive_failures": 0
+          },
+          {
+            "role": "transfer",
+            "arm": "cold",
+            "outcome": "bounded",
+            "cost": 44531,
+            "setup": 486,
+            "inherited_recursive": 0,
+            "recursive_hits": 0,
+            "recursive_failures": 0
+          },
+          {
+            "role": "transfer",
+            "arm": "candidate",
+            "outcome": "bounded",
+            "cost": 46648,
+            "setup": 2245,
+            "inherited_recursive": 0,
+            "recursive_hits": 0,
+            "recursive_failures": 0
+          }
+        ]
+      },
+      {
+        "selective": true,
+        "paid": 268500,
+        "ticks": 1615,
+        "preferred": "cold",
+        "final_recursive_names": 0,
+        "reports": [
+          {
+            "role": "train",
+            "arm": "train",
+            "outcome": "certified",
+            "cost": 40112,
+            "setup": 480,
+            "inherited_recursive": 0,
+            "recursive_hits": 0,
+            "recursive_failures": 0
+          },
+          {
+            "role": "validate",
+            "arm": "cold",
+            "outcome": "certified",
+            "cost": 26347,
+            "setup": 480,
+            "inherited_recursive": 0,
+            "recursive_hits": 0,
+            "recursive_failures": 0
+          },
+          {
+            "role": "validate",
+            "arm": "candidate",
+            "outcome": "certified",
+            "cost": 35944,
+            "setup": 429,
+            "inherited_recursive": 0,
+            "recursive_hits": 0,
+            "recursive_failures": 0
+          },
+          {
+            "role": "transfer",
+            "arm": "cold",
+            "outcome": "certified",
+            "cost": 26348,
+            "setup": 480,
+            "inherited_recursive": 0,
+            "recursive_hits": 0,
+            "recursive_failures": 0
+          },
+          {
+            "role": "transfer",
+            "arm": "candidate",
+            "outcome": "certified",
+            "cost": 36623,
+            "setup": 436,
+            "inherited_recursive": 0,
+            "recursive_hits": 0,
+            "recursive_failures": 0
+          },
+          {
+            "role": "transfer",
+            "arm": "cold",
+            "outcome": "bounded",
+            "cost": 44531,
+            "setup": 486,
+            "inherited_recursive": 0,
+            "recursive_hits": 0,
+            "recursive_failures": 0
+          },
+          {
+            "role": "transfer",
+            "arm": "candidate",
+            "outcome": "bounded",
+            "cost": 52170,
+            "setup": 442,
+            "inherited_recursive": 0,
+            "recursive_hits": 0,
+            "recursive_failures": 0
+          }
+        ]
+      }
+    ]
+  },
+  "current": {
+    "source": "CP18",
+    "primary_discovery": false,
+    "modes": [
+      {
+        "selective": false,
+        "paid": 269329,
+        "ticks": 1724,
+        "preferred": "cold",
+        "final_recursive_names": 1,
+        "reports": [
+          {
+            "role": "train",
+            "arm": "train",
+            "outcome": "certified",
+            "cost": 42027,
+            "setup": 480,
+            "inherited_recursive": 0,
+            "recursive_hits": 0,
+            "recursive_failures": 0
+          },
+          {
+            "role": "validate",
+            "arm": "cold",
+            "outcome": "certified",
+            "cost": 26356,
+            "setup": 480,
+            "inherited_recursive": 0,
+            "recursive_hits": 0,
+            "recursive_failures": 0
+          },
+          {
+            "role": "validate",
+            "arm": "candidate",
+            "outcome": "certified",
+            "cost": 37238,
+            "setup": 4318,
+            "inherited_recursive": 1,
+            "recursive_hits": 2,
+            "recursive_failures": 0
+          },
+          {
+            "role": "transfer",
+            "arm": "cold",
+            "outcome": "certified",
+            "cost": 26357,
+            "setup": 480,
+            "inherited_recursive": 0,
+            "recursive_hits": 0,
+            "recursive_failures": 0
+          },
+          {
+            "role": "transfer",
+            "arm": "candidate",
+            "outcome": "certified",
+            "cost": 37143,
+            "setup": 4318,
+            "inherited_recursive": 1,
+            "recursive_hits": 2,
+            "recursive_failures": 0
+          },
+          {
+            "role": "transfer",
+            "arm": "cold",
+            "outcome": "bounded",
+            "cost": 44540,
+            "setup": 486,
+            "inherited_recursive": 0,
+            "recursive_hits": 0,
+            "recursive_failures": 0
+          },
+          {
+            "role": "transfer",
+            "arm": "candidate",
+            "outcome": "bounded",
+            "cost": 49760,
+            "setup": 4324,
+            "inherited_recursive": 1,
+            "recursive_hits": 2,
+            "recursive_failures": 1
+          }
+        ]
+      },
+      {
+        "selective": true,
+        "paid": 282674,
+        "ticks": 1660,
+        "preferred": "cold",
+        "final_recursive_names": 1,
+        "reports": [
+          {
+            "role": "train",
+            "arm": "train",
+            "outcome": "certified",
+            "cost": 42027,
+            "setup": 480,
+            "inherited_recursive": 0,
+            "recursive_hits": 0,
+            "recursive_failures": 0
+          },
+          {
+            "role": "validate",
+            "arm": "cold",
+            "outcome": "certified",
+            "cost": 26356,
+            "setup": 480,
+            "inherited_recursive": 0,
+            "recursive_hits": 0,
+            "recursive_failures": 0
+          },
+          {
+            "role": "validate",
+            "arm": "candidate",
+            "outcome": "certified",
+            "cost": 44759,
+            "setup": 2436,
+            "inherited_recursive": 1,
+            "recursive_hits": 2,
+            "recursive_failures": 0
+          },
+          {
+            "role": "transfer",
+            "arm": "cold",
+            "outcome": "certified",
+            "cost": 26357,
+            "setup": 480,
+            "inherited_recursive": 0,
+            "recursive_hits": 0,
+            "recursive_failures": 0
+          },
+          {
+            "role": "transfer",
+            "arm": "candidate",
+            "outcome": "certified",
+            "cost": 39875,
+            "setup": 2442,
+            "inherited_recursive": 1,
+            "recursive_hits": 0,
+            "recursive_failures": 0
+          },
+          {
+            "role": "transfer",
+            "arm": "cold",
+            "outcome": "bounded",
+            "cost": 44540,
+            "setup": 486,
+            "inherited_recursive": 0,
+            "recursive_hits": 0,
+            "recursive_failures": 0
+          },
+          {
+            "role": "transfer",
+            "arm": "candidate",
+            "outcome": "bounded",
+            "cost": 52253,
+            "setup": 2448,
+            "inherited_recursive": 1,
+            "recursive_hits": 0,
+            "recursive_failures": 1
+          }
+        ]
+      }
+    ]
+  }
+}

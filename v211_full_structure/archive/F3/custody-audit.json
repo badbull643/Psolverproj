@@ -1,0 +1,570 @@
+{
+  "P01": {
+    "acquired_program_invocations_logged": 36,
+    "acquired_programs_logged": 7,
+    "admitted": true,
+    "artifact_sha256": {
+      "final": "0adaae2ed543e6f44aad870c934d299dd19aaa1f756629cf16f00ab95201e966",
+      "first": "b65b67d1d272ef7f078a1ab5d9195fb943fe46b3d195522210cea1ec5d274636"
+    },
+    "case": "P01",
+    "certificate_sha256": "aa796eae035d88c0962b70841155b1ceb8da4c793c2b95adf2ba3efba39cbc66",
+    "custody_pass": true,
+    "elapsed_seconds": 0.8243187079999927,
+    "first_status": "paused",
+    "grammar_definitions_logged": 0,
+    "grammar_invocations_logged": 0,
+    "isolation_probes": 15,
+    "log": {
+      "checkpoint_events": 791,
+      "checkpoint_last_hash": "ba0e62b6f0301de9b35b8238e53fe93c91db7e638791263dd8abc32f0ec0b44f",
+      "events": 791,
+      "last_event": {
+        "paid": 80387,
+        "replay_paid": 896,
+        "status": "replayed_candidate"
+      },
+      "last_hash": "ba0e62b6f0301de9b35b8238e53fe93c91db7e638791263dd8abc32f0ec0b44f",
+      "startup": {
+        "derived_library_size": 0,
+        "grammar_layers": [
+          7,
+          0,
+          0,
+          0,
+          0
+        ],
+        "host_registry": [
+          "proof-local-prepare"
+        ],
+        "identity": {
+          "config": "847b36248597980c4b7e8630edc654c27d8002845b7f1575e610d55179a52cc6",
+          "input": "b06443850f42be0c3ebdeec316c5a55241a02c660e8ce85bc89be8e2d48165e9",
+          "source": "e492db8c63f846484743036f0d2a84ddc03db51d287b856cba4929e0dcbd2067"
+        },
+        "initial_grammar_definitions": 0,
+        "initial_prior_knowledge": false,
+        "paid": 156,
+        "status": "startup",
+        "syntax_programs": 7
+      },
+      "terminal_checkpoint": true
+    },
+    "matching_admitted_existential_candidate": true,
+    "paid": 80387,
+    "proof_tree": [
+      {
+        "address": [],
+        "children": 2,
+        "goal": "term/exists(term/var('x'), term/dom_integers(term/const(3), term/const(26)), term/eq(term/add(term/mul(term/const(7), term/var('x')), term/const(5)), term/const(110)))",
+        "payload": [
+          "term/mul(term/const(3), term/const(5))"
+        ],
+        "rule": "exists-intro"
+      },
+      {
+        "address": [
+          0
+        ],
+        "children": 1,
+        "goal": "term/member(term/mul(term/const(3), term/const(5)), term/dom_integers(term/const(3), term/const(26)))",
+        "payload": [
+          "tuple(0)",
+          "term/const(15)"
+        ],
+        "rule": "elementary-replace"
+      },
+      {
+        "address": [
+          0,
+          0
+        ],
+        "children": 2,
+        "goal": "term/member(term/const(15), term/dom_integers(term/const(3), term/const(26)))",
+        "payload": [],
+        "rule": "integer-member"
+      },
+      {
+        "address": [
+          0,
+          0,
+          0
+        ],
+        "children": 1,
+        "goal": "term/le(term/const(3), term/const(15))",
+        "payload": [
+          "tuple()",
+          "term/const(True)"
+        ],
+        "rule": "elementary-replace"
+      },
+      {
+        "address": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "children": 0,
+        "goal": "term/const(True)",
+        "payload": [],
+        "rule": "truth"
+      },
+      {
+        "address": [
+          0,
+          0,
+          1
+        ],
+        "children": 1,
+        "goal": "term/le(term/const(15), term/const(26))",
+        "payload": [
+          "tuple()",
+          "term/const(True)"
+        ],
+        "rule": "elementary-replace"
+      },
+      {
+        "address": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "children": 0,
+        "goal": "term/const(True)",
+        "payload": [],
+        "rule": "truth"
+      },
+      {
+        "address": [
+          1
+        ],
+        "children": 1,
+        "goal": "term/eq(term/add(term/mul(term/const(7), term/mul(term/const(3), term/const(5))), term/const(5)), term/const(110))",
+        "payload": [
+          "tuple(0, 0, 1)",
+          "term/const(15)"
+        ],
+        "rule": "elementary-replace"
+      },
+      {
+        "address": [
+          1,
+          0
+        ],
+        "children": 1,
+        "goal": "term/eq(term/add(term/mul(term/const(7), term/const(15)), term/const(5)), term/const(110))",
+        "payload": [
+          "tuple(0, 0)",
+          "term/const(105)"
+        ],
+        "rule": "elementary-replace"
+      },
+      {
+        "address": [
+          1,
+          0,
+          0
+        ],
+        "children": 1,
+        "goal": "term/eq(term/add(term/const(105), term/const(5)), term/const(110))",
+        "payload": [
+          "tuple(0)",
+          "term/const(110)"
+        ],
+        "rule": "elementary-replace"
+      },
+      {
+        "address": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "children": 1,
+        "goal": "term/eq(term/const(110), term/const(110))",
+        "payload": [
+          "tuple()",
+          "term/const(True)"
+        ],
+        "rule": "elementary-replace"
+      },
+      {
+        "address": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "children": 0,
+        "goal": "term/const(True)",
+        "payload": [],
+        "rule": "truth"
+      }
+    ],
+    "reason": null,
+    "replay_paid": 896,
+    "root_inference": {
+      "address": [],
+      "children": 2,
+      "goal": "term/exists(term/var('x'), term/dom_integers(term/const(3), term/const(26)), term/eq(term/add(term/mul(term/const(7), term/var('x')), term/const(5)), term/const(110)))",
+      "payload": [
+        "term/mul(term/const(3), term/const(5))"
+      ],
+      "rule": "exists-intro"
+    },
+    "search": {
+      "attempts": 331,
+      "depth_limits": 0,
+      "derived_library_size": 7,
+      "duplicates": 230,
+      "expansions": 1708,
+      "failed_count": 156,
+      "frontier": 0,
+      "grammar_definitions": 0,
+      "grammar_invocations": 0,
+      "grammar_layers": [
+        7,
+        79,
+        0,
+        0,
+        0
+      ],
+      "learned_hits": 36,
+      "learned_rejected": 123,
+      "memo_hits": 124,
+      "rejected": 79,
+      "retained_obligation_states": 214,
+      "solved": 58,
+      "status": "certificate_candidate"
+    },
+    "status": "certified_claim",
+    "verified": true
+  },
+  "P02": {
+    "acquired_program_invocations_logged": 232,
+    "acquired_programs_logged": 85,
+    "admitted": true,
+    "artifact_sha256": {
+      "final": "37c7858c9e19e88aea41f3777c8223ced6b002d5efaa057249ee288ae59961be",
+      "first": "eea5f025f9fe9d35610ff9cdb2f2fe0cbecba6005fb419b9e8da8f138c1d4c23"
+    },
+    "case": "P02",
+    "custody_pass": true,
+    "elapsed_seconds": 180.361686395,
+    "first_status": "paused",
+    "grammar_definitions_logged": 24,
+    "grammar_invocations_logged": 916,
+    "isolation_probes": 15,
+    "log": {
+      "checkpoint_events": 38758,
+      "checkpoint_last_hash": "eb4c1dc9f6a1dd42fdedcfd369dbe79af25cbbdbb6faa22faa95a7603956ec59",
+      "events": 38758,
+      "last_event": {
+        "paid": 4293490,
+        "reason": "wall deadline",
+        "status": "terminal_unresolved"
+      },
+      "last_hash": "eb4c1dc9f6a1dd42fdedcfd369dbe79af25cbbdbb6faa22faa95a7603956ec59",
+      "startup": {
+        "derived_library_size": 0,
+        "grammar_layers": [
+          6,
+          0,
+          0,
+          0,
+          0
+        ],
+        "host_registry": [
+          "proof-local-prepare"
+        ],
+        "identity": {
+          "config": "847b36248597980c4b7e8630edc654c27d8002845b7f1575e610d55179a52cc6",
+          "input": "a1dac2ee15b2577e5e49c8ea78d3a3cdf6ef02fc72764ae1285933b2752d8b68",
+          "source": "e492db8c63f846484743036f0d2a84ddc03db51d287b856cba4929e0dcbd2067"
+        },
+        "initial_grammar_definitions": 0,
+        "initial_prior_knowledge": false,
+        "paid": 153,
+        "status": "startup",
+        "syntax_programs": 6
+      },
+      "terminal_checkpoint": true
+    },
+    "paid": 4293490,
+    "reason": "wall deadline",
+    "replay_paid": null,
+    "search": {
+      "attempts": 12632,
+      "depth_limits": 0,
+      "derived_library_size": 85,
+      "duplicates": 8592,
+      "expansions": 76800,
+      "failed_count": 6705,
+      "frontier": 2,
+      "grammar_definitions": 24,
+      "grammar_invocations": 916,
+      "grammar_layers": [
+        6,
+        144,
+        1857,
+        0,
+        0
+      ],
+      "learned_hits": 232,
+      "learned_rejected": 16556,
+      "memo_hits": 1544,
+      "rejected": 3317,
+      "retained_obligation_states": 7661,
+      "solved": 954,
+      "status": "searching"
+    },
+    "status": "unresolved",
+    "verified": false
+  },
+  "P03": {
+    "acquired_program_invocations_logged": 441,
+    "acquired_programs_logged": 128,
+    "admitted": true,
+    "artifact_sha256": {
+      "final": "0ff93fe581fac70681836ed3b63f6738f61195248816f6ee05971dc4c1214668",
+      "first": "686b08c271de8e134dfebcc6d6ab7afc9c5ae6b40d61f3af254181f4e2b17cec"
+    },
+    "case": "P03",
+    "custody_pass": true,
+    "elapsed_seconds": 180.90982005499995,
+    "first_status": "paused",
+    "grammar_definitions_logged": 24,
+    "grammar_invocations_logged": 613,
+    "isolation_probes": 15,
+    "log": {
+      "checkpoint_events": 30773,
+      "checkpoint_last_hash": "8b0fd8680e888f127c942bac8fabe22826d8196c5da4ccded59be661bc05c6c4",
+      "events": 30773,
+      "last_event": {
+        "paid": 6547779,
+        "reason": "wall deadline",
+        "status": "terminal_unresolved"
+      },
+      "last_hash": "8b0fd8680e888f127c942bac8fabe22826d8196c5da4ccded59be661bc05c6c4",
+      "startup": {
+        "derived_library_size": 0,
+        "grammar_layers": [
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        "host_registry": [
+          "proof-local-prepare"
+        ],
+        "identity": {
+          "config": "847b36248597980c4b7e8630edc654c27d8002845b7f1575e610d55179a52cc6",
+          "input": "aad718758055a08dce2e2e8bbb173216d7f9410a5a2175e85459fcad844a70e4",
+          "source": "e492db8c63f846484743036f0d2a84ddc03db51d287b856cba4929e0dcbd2067"
+        },
+        "initial_grammar_definitions": 0,
+        "initial_prior_knowledge": false,
+        "paid": 339,
+        "status": "startup",
+        "syntax_programs": 10
+      },
+      "terminal_checkpoint": true
+    },
+    "paid": 6547779,
+    "reason": "wall deadline",
+    "replay_paid": null,
+    "search": {
+      "attempts": 12228,
+      "depth_limits": 4,
+      "derived_library_size": 128,
+      "duplicates": 6229,
+      "expansions": 65024,
+      "failed_count": 4697,
+      "frontier": 3,
+      "grammar_definitions": 24,
+      "grammar_invocations": 613,
+      "grammar_layers": [
+        10,
+        400,
+        1252,
+        0,
+        0
+      ],
+      "learned_hits": 441,
+      "learned_rejected": 7589,
+      "memo_hits": 4892,
+      "rejected": 2466,
+      "retained_obligation_states": 8668,
+      "solved": 3968,
+      "status": "searching"
+    },
+    "status": "unresolved",
+    "verified": false
+  },
+  "P04": {
+    "acquired_program_invocations_logged": 1226,
+    "acquired_programs_logged": 63,
+    "admitted": true,
+    "artifact_sha256": {
+      "final": "71cc7d61ef64cf82c364e4c73ba71c22eec7c1eea957488e9dde551eefbf9ecf",
+      "first": "847e0bcebe1cfdfcf867ac4c236be82dfc7442367d6bca84f8aa363326957bf2"
+    },
+    "case": "P04",
+    "custody_pass": true,
+    "elapsed_seconds": 181.03316593000002,
+    "first_status": "paused",
+    "grammar_definitions_logged": 24,
+    "grammar_invocations_logged": 838,
+    "isolation_probes": 15,
+    "log": {
+      "checkpoint_events": 42656,
+      "checkpoint_last_hash": "06c3cbd000bbee51891d710af8e16e6153249dbd5114af7e99acc42105494b09",
+      "events": 42656,
+      "last_event": {
+        "paid": 4526894,
+        "reason": "wall deadline",
+        "status": "terminal_unresolved"
+      },
+      "last_hash": "06c3cbd000bbee51891d710af8e16e6153249dbd5114af7e99acc42105494b09",
+      "startup": {
+        "derived_library_size": 0,
+        "grammar_layers": [
+          5,
+          0,
+          0,
+          0,
+          0
+        ],
+        "host_registry": [
+          "proof-local-prepare"
+        ],
+        "identity": {
+          "config": "847b36248597980c4b7e8630edc654c27d8002845b7f1575e610d55179a52cc6",
+          "input": "6ffc0ee7796674c0c47de26581729ecaa9f184310104b184758ece8df2787a3d",
+          "source": "e492db8c63f846484743036f0d2a84ddc03db51d287b856cba4929e0dcbd2067"
+        },
+        "initial_grammar_definitions": 0,
+        "initial_prior_knowledge": false,
+        "paid": 152,
+        "status": "startup",
+        "syntax_programs": 5
+      },
+      "terminal_checkpoint": true
+    },
+    "paid": 4526894,
+    "reason": "wall deadline",
+    "replay_paid": null,
+    "search": {
+      "attempts": 11057,
+      "depth_limits": 0,
+      "derived_library_size": 63,
+      "duplicates": 8796,
+      "expansions": 86528,
+      "failed_count": 7136,
+      "frontier": 2,
+      "grammar_definitions": 24,
+      "grammar_invocations": 838,
+      "grammar_layers": [
+        5,
+        100,
+        1685,
+        0,
+        0
+      ],
+      "learned_hits": 1226,
+      "learned_rejected": 18717,
+      "memo_hits": 3212,
+      "rejected": 1706,
+      "retained_obligation_states": 8918,
+      "solved": 1780,
+      "status": "searching"
+    },
+    "status": "unresolved",
+    "verified": false
+  },
+  "P05": {
+    "acquired_program_invocations_logged": 326,
+    "acquired_programs_logged": 90,
+    "admitted": true,
+    "artifact_sha256": {
+      "final": "56ad82f6aa7f925c958743bca859b3e49abaa6e0846f739f944b0d59540929ca",
+      "first": "b5079cba4460af5742aa39a3c4e8146ab963f984fde0ee410c998e0e343d1d02"
+    },
+    "case": "P05",
+    "custody_pass": true,
+    "elapsed_seconds": 180.572750916,
+    "first_status": "paused",
+    "grammar_definitions_logged": 24,
+    "grammar_invocations_logged": 662,
+    "isolation_probes": 15,
+    "log": {
+      "checkpoint_events": 31013,
+      "checkpoint_last_hash": "615b4115f4abdce77ada6d4a51cd6dae2d9ade7bc95924ba6496cc1f6bd628d3",
+      "events": 31013,
+      "last_event": {
+        "paid": 4188387,
+        "reason": "wall deadline",
+        "status": "terminal_unresolved"
+      },
+      "last_hash": "615b4115f4abdce77ada6d4a51cd6dae2d9ade7bc95924ba6496cc1f6bd628d3",
+      "startup": {
+        "derived_library_size": 0,
+        "grammar_layers": [
+          12,
+          0,
+          0,
+          0,
+          0
+        ],
+        "host_registry": [
+          "proof-local-prepare"
+        ],
+        "identity": {
+          "config": "847b36248597980c4b7e8630edc654c27d8002845b7f1575e610d55179a52cc6",
+          "input": "6e0604af6f6f9e7010926e84c13d9ea0b9ea3afd1f5ab79088294be023bcce27",
+          "source": "e492db8c63f846484743036f0d2a84ddc03db51d287b856cba4929e0dcbd2067"
+        },
+        "initial_grammar_definitions": 0,
+        "initial_prior_knowledge": false,
+        "paid": 343,
+        "status": "startup",
+        "syntax_programs": 12
+      },
+      "terminal_checkpoint": true
+    },
+    "paid": 4188387,
+    "reason": "wall deadline",
+    "replay_paid": null,
+    "search": {
+      "attempts": 10966,
+      "depth_limits": 0,
+      "derived_library_size": 90,
+      "duplicates": 7905,
+      "expansions": 63744,
+      "failed_count": 6135,
+      "frontier": 2,
+      "grammar_definitions": 24,
+      "grammar_invocations": 662,
+      "grammar_layers": [
+        12,
+        576,
+        1349,
+        0,
+        0
+      ],
+      "learned_hits": 326,
+      "learned_rejected": 11208,
+      "memo_hits": 1518,
+      "rejected": 2728,
+      "retained_obligation_states": 6794,
+      "solved": 657,
+      "status": "searching"
+    },
+    "status": "unresolved",
+    "verified": false
+  }
+}

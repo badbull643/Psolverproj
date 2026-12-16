@@ -1,0 +1,13 @@
+......F
+======================================================================
+FAIL: test_paid_incremental_regions_and_setup_reduction (tranche9_controls.RegionControls.test_paid_incremental_regions_and_setup_reduction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/fc3bd14b7cf8/PSolver/v212_self_application/engineering/tranche9_controls.py", line 49, in test_paid_incremental_regions_and_setup_reduction
+    self.assertEqual(x['telemetry']['program_rejections'],y['telemetry']['program_rejections'])
+AssertionError: 26 != 27
+
+----------------------------------------------------------------------
+Ran 7 tests in 7.260s
+
+FAILED (failures=1)

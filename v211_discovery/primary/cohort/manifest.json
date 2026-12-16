@@ -1,0 +1,61 @@
+{
+  "assessor": "blind_assessor (separate context; before outputs)",
+  "cases": {
+    "P01": {
+      "admission_reason": "Reproduces inclusive domain, exact rectangle-product equality and strict shorter-side condition.",
+      "admitted": true,
+      "input_file": "P01-input.json",
+      "input_sha256": "cb91f2a28922d3b5fb6139ec6b828f1a2e2acb9d1180885c6fa6cf6c576e846b",
+      "original_encoding_file": "P01-original.json",
+      "original_encoding_sha256": "cb91f2a28922d3b5fb6139ec6b828f1a2e2acb9d1180885c6fa6cf6c576e846b",
+      "statement_file": "P01-statement.txt",
+      "statement_sha256": "2846af0892e1f6c91b8d1819fdfa882cd1fe375fd5d320b6f21c5fc09b6f6436"
+    },
+    "P02": {
+      "admission_reason": "Reproduces inclusive domain, both factored expressions, strict inequalities, conjunction.",
+      "admitted": true,
+      "input_file": "P02-input.json",
+      "input_sha256": "01fa4c01cae234d53769134b33f7baddf48af9aa796ba6e11b5baa599b9f95ca",
+      "original_encoding_file": "P02-original.json",
+      "original_encoding_sha256": "01fa4c01cae234d53769134b33f7baddf48af9aa796ba6e11b5baa599b9f95ca",
+      "statement_file": "P02-statement.txt",
+      "statement_sha256": "3b9630d2a499ca75b96b7d8fe46d82c5333bafbf75e2fe14eb878469356e9121"
+    },
+    "P03": {
+      "admission_reason": "Reproduces inclusive domain and equality as written.",
+      "admitted": true,
+      "input_file": "P03-input.json",
+      "input_sha256": "b084cdb1cf8355a5e231295d4f4c014a1a7a5aa638a418bd1abef52bea4b989c",
+      "original_encoding_file": "P03-original.json",
+      "original_encoding_sha256": "b084cdb1cf8355a5e231295d4f4c014a1a7a5aa638a418bd1abef52bea4b989c",
+      "statement_file": "P03-statement.txt",
+      "statement_sha256": "2baabcb5325cb02c2b96024c3f218265aef59c4e8960663cc41998958997a58c"
+    },
+    "P04": {
+      "admission_reason": "Reproduces inclusive domain, ordered count product and both strict bounds as written in a single comparison chain.",
+      "admitted": true,
+      "input_file": "P04-input.json",
+      "input_sha256": "faf4753352238d9b2027c55e4e8ba11b0d8dc5209491c5be4bb3e25166fe3b48",
+      "original_encoding_file": "P04-original.json",
+      "original_encoding_sha256": "faf4753352238d9b2027c55e4e8ba11b0d8dc5209491c5be4bb3e25166fe3b48",
+      "statement_file": "P04-statement.txt",
+      "statement_sha256": "3341870c53df99c81b37379595b02c6430e4526c4d7b6534e9c3b18c8bbf74d0"
+    },
+    "P05": {
+      "admission_reason": "Reproduces inclusive domain, strict threshold, and parenthesized inclusive-OR alternatives under the conjunction.",
+      "admitted": true,
+      "input_file": "P05-input.json",
+      "input_sha256": "50a4762c40c0ff4bf8d2012fb2b378913e37afbde58b2cd33db0771a20c077ed",
+      "original_encoding_file": "P05-original.json",
+      "original_encoding_sha256": "50a4762c40c0ff4bf8d2012fb2b378913e37afbde58b2cd33db0771a20c077ed",
+      "statement_file": "P05-statement.txt",
+      "statement_sha256": "8cee4e3ae14aeda092c3d633f7001f0d6fa41ab362c084f389923e5ca7f34c7a"
+    }
+  },
+  "curator": "blind_curator (separate context; after freeze)",
+  "protocol_freeze": "f089a002831db84324729d1fa332dbf9096fa593",
+  "schema": "v211-p1-cohort-1",
+  "sealed_reference_sha256": "858b96db7998cae927f39bb509f67f6d9b097132761c669d8a409dfa59b03d89",
+  "selection_id": "P1-five-2026-12-16",
+  "translator": "blind_translator (separate context; literal encoding only)"
+}

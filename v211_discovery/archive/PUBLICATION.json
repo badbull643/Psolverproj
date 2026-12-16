@@ -1,0 +1,30 @@
+{
+  "status": "Development checkpoint only; zero primary experiments; no discovery claim.",
+  "reason": "Direct Git push could not authenticate; GitHub connector reconstructed each source tree exactly with different commit metadata/IDs; retained original commits using incremental Git bundle.",
+  "base": "cd1c5e242b67d6b5f30b782dc071072afae233f9",
+  "commit_mapping": [
+    {
+      "local": "24504bdd966168855781112ccd041d6bcbb6d0db",
+      "remote": "cee1558bd8ee074ec5bb767259045d6577b235b5",
+      "tree": "34306a20bf866057b3e494a7fbd0c8633922aeb0"
+    },
+    {
+      "local": "0bb0e53f8c56bb16bc1f0da7b60ca65bb91ce392",
+      "remote": "a0d53f9bf7ddf34ed87302e466c0a1c10468dcd5",
+      "tree": "1a339b8427aeaed98bcfbc0156089e89e61352ec"
+    },
+    {
+      "local": "7a6ec7dce151c7b81e991c1407ae87f47d1aafd8",
+      "remote": "85a915f719254127a0a9982122a8b362e2366221",
+      "tree": "6576abf3a3d8bca9503ef4cf12e19d6fed6caac4"
+    }
+  ],
+  "original_bundle": {
+    "path": "V211-D1-original.bundle",
+    "sha256": "62f90b405cb02705c56c14233d16371af7aacef0b729aa52236a2e594afe919f",
+    "bytes": 44024,
+    "requires": "cd1c5e242b67d6b5f30b782dc071072afae233f9",
+    "head": "7a6ec7dce151c7b81e991c1407ae87f47d1aafd8",
+    "restore": "git bundle verify v211_discovery/archive/V211-D1-original.bundle && git fetch v211_discovery/archive/V211-D1-original.bundle refs/heads/psolver-v211-strict-discovery:refs/heads/v211-original-checkpoint"
+  }
+}

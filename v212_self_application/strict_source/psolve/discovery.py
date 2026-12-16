@@ -1,0 +1,1160 @@
+"""V190 worklet agenda + V204 acquired dependency continuations on V210 B.
+
+Each proof obligation has independently resumable primitive and learned
+producers and competing checked inference continuations. The common B
+runtime shares both open and checked obligations. Scheduling and paid
+backpressure concern worklets, never a mathematical carrier or answer.
+"""
+from . import base_objects as O,proof_rules as Q,syntax_growth as G,program_learning as L,programs as P,learned_dispatch as V,structural_tasks as T
+from .task_runtime import TaskRuntime
+from . import recursive_programs as R, information_tasks as I, representation_tasks as RP, service_learning as SL
+from . import scoped_proof as C,context_space as CS,support_tasks as S,dependent_build as DB,typed_repair as TR
+from .worklets import Worklets
+from . import meta_policy as M,task_composition as F,meta_portfolio as MP
+from .proof_frontier import ProofFrontier
+from .equivalence_graph import EqualityGraph
+from .alias_evidence import AliasEvidence
+from .program_kernel import Invalid
+from .residual_unified import Stop
+
+
+class Discovery:
+    def __init__(self,a,m,task,config):
+        self.a,self.m,self.task,self.config=a,m,task,config
+        self.growth=None;self.learn=L.Programs(a,m,config['library_cap']);self.recursive=R.Book(a,m);self.information=I.Book(a,m);self.services=SL.Book(a,m,config['library_cap'])
+        self.events=[];self.tasks=TaskRuntime(a,m,config['frontier_states'],self.log)
+        self.root=self.tasks.goal(self.tasks.leaf(task));self.contexts={};self.cut_attempted=False
+        self.agenda=Worklets(a,m,config['frontier_states'],self.log)
+        self.frontier=ProofFrontier(a,m,config['frontier_states'])
+        self.equivalence=EqualityGraph(a,m,config['frontier_states'])
+        self.aliases=AliasEvidence(a,m,config['frontier_states'])
+        self.fragments=F.Book(a,m,config['frontier_states'])
+        self.fail_scope={}
+        self.expansions=self.attempts=self.rejected=self.depth_limits=self.duplicates=0
+        self.memo_hits=self.learned_hits=self.learned_rejected=self.solved=self.failed_count=self.pending_hits=0
+        self.status='ready';self.certificate=None;self.active=None;self.acquisition=None
+        self.root_task=None;self.repair_attempted=False
+        self.meta_attempted=False;self.meta_job=None;self.meta_lease=0
+        self.meta_incumbent=None;self.meta_selection=None;self.meta_used=False
+
+    @property
+    def library(self):return self.a.seq(*self.learn.entries)
+
+    @property
+    def pool(self):return self.a.seq(*(self.growth.pool if self.growth else ()))
+
+    @property
+    def grammar_layers(self):return self.growth.stats() if self.growth else ()
+
+    def log(self,event):self.events.append(event)
+
+    def revision(self):return len(self.learn.entries)+len(self.growth.defs)+len(self.recursive.entries)
+
+    def open_group(self,t,depth,priority):
+        a=self.a;g=self.tasks.goal(t);self.m.pay('agenda_open')
+        self.agenda.open_group(t,depth,self.revision())
+        if t.op=='task/recursive-call':
+            if R.parts(a,t)[1] not in self.recursive.entries.values():raise Invalid('unadmitted recursive name')
+            inherited=R.parts(a,t)[1] in self.recursive.inherited.values()
+            self.agenda.spawn(t,'recursive','recursive-call',a.call('worklet/recursive-call',a.atom(None),a.atom(None),a.seq(),*((a.atom(None),) if inherited else ())),priority)
+            return
+        if t.op=='task/portfolio':
+            self.agenda.spawn(t,'meta','portfolio-trial',a.call('worklet/portfolio-trial',a.seq()),priority)
+            return
+        if t.op=='task/policy':
+            self.agenda.spawn(t,'meta','policy-trial',a.call('worklet/policy-trial',a.atom(None),a.atom(None)),priority)
+            return
+        if t.op=='task/representation':
+            if not RP.admitted(a,t,self.tasks.memo,self.information.offers):raise Invalid('unadmitted representation demand')
+            self.agenda.spawn(t,'information','representation-profile',a.call('worklet/representation-profile'),priority)
+            return
+        if t.op=='task/information':
+            if t not in self.information.offers:raise Invalid('unadmitted information demand')
+            self.agenda.spawn(t,'information','information-profile',a.call('worklet/information-profile'),priority)
+            return
+        if t.op=='task/support':
+            self.agenda.spawn(t,'support','support',a.call('worklet/support'),priority)
+            return
+        if t.op=='task/repair':
+            self.agenda.spawn(t,'repair','repair-build',a.call('worklet/repair-build'),priority)
+            return
+        if t.op in ('task/build','task/service'):
+            offer=self.services.offer(t,self.tasks.memo)
+            state=a.call('worklet/build',a.seq()) if offer is None else a.call('worklet/service-contract',offer,a.seq())
+            self.agenda.spawn(t,'return','build',state,priority)
+            if offer is not None:self.log(dict(status='service_contract_offered',offer=a.pack(offer),paid=self.m.paid))
+            return
+        if t.op=='task/return':
+            plan=DB.return_plan(a,t)
+            self.agenda.spawn(t,'return','return',a.call('worklet/return-build',plan),priority)
+            return
+        q=self.recursive.offer(t)
+        if q is not None:
+            self.agenda.spawn(t,'recursive','recursive-demand',a.call('worklet/recursive-demand',q),priority)
+            self.log(dict(status='acquired_recursive_offered',task=a.pack(q),paid=self.m.paid))
+            # A bounded first opportunity, not pruning: ordinary producers
+            # remain ready and compete after the structural priority credit.
+            priority+=R.PROBE_CREDIT
+        rules=[]
+        for rule in Q.HEADS:
+            self.m.pay('agenda_rule_head')
+            if rule in ('elementary-replace','exists-intro'):continue
+            head=Q.HEADS[rule]
+            if isinstance(head,list) and head[0]!=g.op:continue
+            try:Q.head_matches(a,rule,g)
+            except Invalid:continue
+            rules.append(a.symbol(rule))
+        self.agenda.spawn(t,'primitive','producer',
+            a.call('worklet/primitive',a.seq(*rules),a.datum((0,0,False,False))),priority)
+        c=self.tasks.context(t)
+        if c is C.empty(a):
+            self.agenda.spawn(t,'learned','producer',
+                a.call('worklet/library',a.atom(None),a.atom(0)),priority)
+        else:
+            # Existing F3 learned capabilities have unscoped proof contracts.
+            # They cannot execute on conditional premises without a separately
+            # audited scoped acquisition/interpreter.
+            if c not in self.contexts:
+                if len(self.contexts)>=self.config['frontier_states']:raise Stop('context space cap')
+                self.contexts[c]=CS.Space(a,self.m,c,self.config['frontier_states'])
+            self.agenda.spawn(t,'context','producer',a.call('worklet/context',a.atom(0)),priority)
+
+    def initialize(self):
+        self.growth=G.Growth(self.a,self.m,self.root,self.config['syntax_cost'],self.config['syntax_terms'])
+        kind,leaf=self.tasks.request(None,self.task)
+        if kind!='open' or self.tasks.goal(leaf) is not self.root:raise Invalid('root task route')
+        self.root_task=leaf
+        self.open_group(leaf,1,0);self.status='searching'
+
+    def _orphan(self,t):
+        # Only undemanded OPEN work is abandoned; no negative proof or
+        # bounded-failure memo is installed for cancelled branches.
+        if t is None or t is self.root_task or not self.tasks.is_active(t) or self.tasks.demanded(t):return
+        if t in self.agenda.groups:self.close_group(t,None)
+        elif t not in self.tasks.waiting:raise Invalid('orphan has no worklet or suspended wrapper')
+        child=self.tasks.cancel(t)
+        if child is not None:self._orphan(child)
+
+    def close_group(self,t,winner):
+        g=self.agenda.groups[t];children=[]
+        for key in tuple(g.jobs):
+            j=self.agenda.jobs[key]
+            self.fragments.discard(key)
+            child=self.agenda.remove(j,cancel=j is not winner,wake=False)
+            if child is not None:
+                if self.tasks.detach(key) is not child:raise Invalid('cancelled dependency mismatch')
+                children.append(child)
+        self.agenda.drop_group(t)
+        for child in children:self._orphan(child)
+
+    def _wake_completed(self):
+        for t in self.tasks.drain_completed():
+            for key in self.tasks.dependents(t):
+                if self.tasks.detach(key) is not t:raise Invalid('settled dependency mismatch')
+                self.agenda.wake(key,t)
+
+    def finish_job(self,j,reason=None):
+        if reason is not None:
+            self.log(dict(status='worklet_bounded_failure',worklet=j.key.args[0].atom,
+                          reason=reason,goal=self.a.pack(self.tasks.goal(j.task)),paid=self.m.paid))
+        t=j.task
+        self.fragments.discard(j.key)
+        if self.agenda.remove(j) is not None:raise Invalid('finishing suspended worklet')
+        group=self.agenda.groups[t]
+        if group.jobs:return
+        self.fail_scope[t]=(group.depth,group.revision)
+        self.agenda.drop_group(t);self.tasks.abandon_proof(t,'all available bounded alternatives exhausted')
+        self.failed_count+=1
+        self.log(dict(status='obligation_unresolved',goal=self.a.pack(self.tasks.goal(t)),
+                      reason='all worklets exhausted',paid=self.m.paid))
+        self._wake_completed()
+        if t is self.root_task:
+            if self.tasks.active:raise Invalid('unsettled active graph after root exhaustion')
+            self.status='unresolved'
+
+    def settle(self,j,p,learned=False):
+        a=self.a;m=self.m;t=j.task;g=self.tasks.goal(t)
+        original=C.claim_task(a,t);rule,payload,children=C.proof_parts(a,original,p)
+        if p.op=='proof/step':self.equivalence.observe(p)
+        self.tasks.complete_proof(t,p)
+        if learned:
+            self.frontier.append(g,rule.atom,payload.args,tuple(O.need(x,'proof/step',4)[0] for x in children.args))
+        elif t.op=='task/return':
+            needs=C.checked_premises(a,m,original,rule.atom,payload.args)
+            self.frontier.append_scoped(original,rule.atom,payload.args,needs)
+        self.close_group(t,j);self.solved+=1;m.pay('agenda_settle')
+        self.log(dict(status='obligation_solved',goal=a.pack(g),paid=m.paid))
+        self._wake_completed()
+        if t is self.root_task:
+            bound=self.tasks.result(self.task)
+            if bound is None or O.need(bound,'task/result',3)[0] is not self.task or self.tasks.active:
+                raise Invalid('root not fully settled')
+            self.certificate=p;self.status='certificate_candidate';return
+        # Never admit a conditional derivation into F3's unscoped library
+        # or grammar/equality acquisition. Scope-aware acquisition is pending.
+        if p.op!='proof/step':return
+        for entry in self.learn.observe(p):
+            self.log(dict(status='acquired_capability',entry=a.pack(entry),paid=m.paid))
+        entry=self.growth.observe(p)
+        if entry is not None:self.log(dict(status='acquired_grammar_definition',entry=a.pack(entry),paid=m.paid))
+        entry=self.recursive.observe(self.tasks.memo[t],self.tasks.memo,self.learn) if self.learn.cap else None
+        if entry is not None:self.log(dict(status='acquired_recursive_definition',entry=a.pack(entry),paid=m.paid))
+
+    def try_rule(self,j,rule,payload):
+        a=self.a;m=self.m;g=self.tasks.goal(j.task)
+        m.pay('proof_candidate');self.attempts+=1
+        event=dict(attempt=self.attempts,expansion=self.expansions,goal=a.pack(g),rule=rule,payload=a.pack(a.seq(*payload)))
+        if self.tasks.context(j.task) is not C.empty(a):event['task']=a.pack(j.task)
+        try:needs=C.checked_premises(a,m,j.task,rule,payload)
+        except Invalid as e:
+            self.rejected+=1;event.update(status='rejected',reason=str(e),paid=m.paid);self.log(event);return False
+        if self.tasks.context(j.task) is C.empty(a) and rule in Q.HEADS:
+            self.frontier.append(g,rule,payload,tuple(self.tasks.goal(t) for t in needs))
+        else:self.frontier.append_scoped(j.task,rule,payload,needs)
+        edge=a.call('agenda/edge',a.symbol(rule),a.seq(*payload),a.seq(*needs))
+        self.agenda.spawn(j.task,j.lane,'edge',a.call('worklet/edge',edge,a.atom(0)),j.priority)
+        event.update(status='admitted',paid=m.paid);self.log(event);return True
+
+    def primitive(self,j):
+        a=self.a;m=self.m;g=self.tasks.goal(j.task)
+        if self.agenda.backpressure(j):return
+        rules,data=O.need(j.state,'worklet/primitive',2)
+        cursor,wcursor,specific,fallback=a.value(data)
+        if cursor<len(rules.args):
+            admitted=self.try_rule(j,rules.args[cursor].atom,())
+            cursor+=1;specific=specific or admitted
+        elif g.op=='term/exists':
+            # F3 progressive compositional syntax, unchanged witness source.
+            if self.acquisition is not None:self.acquisition.grammar(j,wcursor)
+            w=self.growth.get(wcursor)
+            # Debt release/deferral events also survive grammar exhaustion.
+            for event in self.growth.events:self.log(event)
+            self.growth.events.clear()
+            if w is None:self.finish_job(j);return
+            wcursor+=1
+            self.try_rule(j,'exists-intro',(w,))
+        elif not specific and not fallback:
+            # Preserve F3's single canonical local redex route. This is
+            # not exhaustive exploration of all possible redex orders.
+            fallback=True
+            for rule,payload in Q.propose(a,m,g,()):
+                if rule=='elementary-replace' and self.try_rule(j,rule,payload):break
+        else:self.finish_job(j);return
+        j.state=a.call('worklet/primitive',rules,a.datum((cursor,wcursor,specific,fallback)))
+
+    def context_producer(self,j):
+        a=self.a
+        if self.agenda.backpressure(j):return
+        space=self.contexts[self.tasks.context(j.task)];g=self.tasks.goal(j.task)
+        i,=O.need(j.state,'worklet/context',1);edges=space.index.get(g,())
+        if i.atom<len(edges):
+            goal,rule,payload,needs=O.need(edges[i.atom],'context/edge',4)
+            self.try_rule(j,rule.atom,payload.args)
+            j.state=a.call('worklet/context',a.atom(i.atom+1))
+            return
+        if not space.advance():
+            space.transport_to(g)
+            if i.atom>=len(space.index.get(g,())):self.finish_job(j)
+
+    def library_producer(self,j):
+        a=self.a;g=self.tasks.goal(j.task)
+        if self.agenda.backpressure(j):return
+        plans,i=O.need(j.state,'worklet/library',2);i=i.atom
+        if plans is a.atom(None):plans=a.seq(*self.learn.candidates(g))
+        if i>=len(plans.args) and self.acquisition is not None:
+            r=self.acquisition.program(j,plans.args)
+            if r is False:
+                j.state=a.call('worklet/library',plans,a.atom(i));return
+            if r is not None:plans=a.seq(*plans.args,r)
+        if i>=len(plans.args):self.finish_job(j);return
+        r=plans.args[i]
+        self.agenda.spawn(j.task,'learned','program',
+                          a.call('worklet/program',r,a.atom(None),a.atom(None)),j.priority)
+        j.state=a.call('worklet/library',plans,a.atom(i+1))
+
+    def need(self,j,goal):
+        return self.need_task(j,self.tasks.proof_task(goal,self.tasks.context(j.task)))
+
+    def need_task(self,j,t,record=False):
+        a=self.a;m=self.m;goal=self.tasks.goal(t)
+        depth=self.agenda.groups[j.task].depth+1
+        if depth>self.config['proof_steps'] and t not in self.tasks.memo:
+            self.depth_limits+=1;self.log(dict(status='dependency_cutoff',goal=a.pack(goal),paid=m.paid))
+            return 'cutoff',None
+        if t in self.tasks.unresolved and t in self.fail_scope:
+            previous,revision=self.fail_scope[t]
+            if depth<previous or self.revision()>revision:
+                self.tasks.reopen(t);del self.fail_scope[t]
+        kind,value=self.tasks.request(j.task,t,owner=j.key)
+        if kind=='solved':
+            self.memo_hits+=1
+            if record:return kind,value
+            return kind,(self.tasks.support_value(t) if t.op=='task/support' else self.tasks.policy_value(t) if t.op=='task/policy' else self.tasks.portfolio_value(t) if t.op=='task/portfolio' else self.tasks.value_proof(t))
+        if kind in ('open','pending'):
+            if kind=='open':self.open_group(value,depth,j.priority)
+            else:
+                self.pending_hits+=1
+                leaf=self.tasks.leaf(t) if record else t
+                if leaf in self.agenda.groups and depth<self.agenda.groups[leaf].depth:
+                    self.agenda.groups[leaf].depth=depth
+            self.agenda.suspend(j,t)
+            return kind,None
+        if kind=='cycle':self.depth_limits+=1
+        else:self.duplicates+=1
+        return kind,None
+
+    def edge_step(self,j):
+        a=self.a;edge,k=O.need(j.state,'worklet/edge',2);k=k.atom
+        rule,payload,needs=O.need(edge,'agenda/edge',3)
+        if k==len(needs.args):
+            children=tuple(self.tasks.value_proof(x) for x in needs.args)
+            if any(p is None for p in children):raise Invalid('unbound proof dependency')
+            p=C.proof(a,j.task,rule.atom,payload.args,children)
+            self.settle(j,p);return
+        # A named structural composition is a bounded optional dispatch,
+        # not a new proof rule or a way to skip unresolved dependencies.
+        if len(needs.args)-k>=2:
+            before=self.m.paid
+            t=self.fragments.propose(self,j,edge,k)
+            if t is not None:
+                try:
+                    kind,r=self.tasks.request(j.task,t,owner=j.key)
+                except Invalid as exc:
+                    self.log(dict(status='task_fragment_guard_rejected',reason=str(exc),paid=self.m.paid))
+                else:
+                    if kind!='solved' or O.need(r,'task/result',3)[0] is not t:
+                        raise Invalid('inline fragment did not settle')
+                    p=r.args[2]
+                    # Rebind grant to the actual continuation before commit.
+                    if r.args[1] is not F.binding(a,t,p,self.tasks.memo) or j.state.args!=(edge,a.atom(k)):
+                        raise Invalid('foreign fragment continuation grant')
+                    end=F.parts(a,t)[7]
+                    self.fragments.discard(j.key)
+                    j.state=a.call('worklet/edge',edge,a.atom(end))
+                    self.memo_hits+=end-k
+                    observation=self.fragments.record(t,p,self.m.paid-before)
+                    self.log(dict(status='task_fragment_applied',task=a.pack(t),evidence=a.pack(observation),
+                                  positions=end-k,unique=len(t.args[5].args),paid=self.m.paid,
+                                  direct_observed=observation.args[3].atom,grant_paid=observation.args[2].atom))
+                    return
+        before=self.m.paid;self.m.pay('agenda_need')
+        kind,value=self.need_task(j,needs.args[k])
+        if kind=='solved':
+            j.state=a.call('worklet/edge',edge,a.atom(k+1))
+            if 2<=len(needs.args)<=F.WINDOW:
+                actual=self.tasks.memo[needs.args[k]]
+                if actual.args[2] is not value:raise Invalid('source dependency read mismatch')
+                definition=self.fragments.observe(j,edge,k,actual,self.m.paid-before)
+                if definition is not None:self.log(dict(status='task_fragment_acquired',definition=a.pack(definition),paid=self.m.paid))
+        elif kind not in ('open','pending'):
+            self.propose_cut(j,needs.args,k,kind)
+            self.propose_repair(j,edge,k,kind)
+            self.propose_information(j,edge,k,kind)
+            self.finish_job(j,'bounded dependency '+kind)
+
+    def propose_repair(self,j,edge,k,reason):
+        # One bounded alternative on a real root witness body obstruction,
+        # after its membership was checked. No failed child is disproved.
+        a=self.a;t=j.task;rule,_,needs=O.need(edge,'agenda/edge',3)
+        if self.repair_attempted or t is not self.root_task or j.lane!='primitive' or rule.atom!='exists-intro' or k!=1 or reason!='unresolved':return
+        if needs.args[0] not in self.tasks.memo or needs.args[1] not in self.tasks.unresolved:return
+        if self.tasks.context(t) is not C.empty(a):return
+        self.repair_attempted=True
+        try:
+            q=TR.request(a,self.m,t,edge,self.tasks.memo[needs.args[0]],self.tasks.unresolved[needs.args[1]],self.growth.pool)
+        except Invalid:q=None
+        if q is None:
+            self.log(dict(status='typed_repair_declined',reason='no bounded typed open syntax from blocked demand',task=a.pack(t),paid=self.m.paid));return
+        self.agenda.spawn(t,'repair','producer',a.call('worklet/repair',q,a.atom(None),a.atom(0)),j.priority)
+        self.log(dict(status='typed_repair_task_generated',task=a.pack(q),blocked=a.pack(needs.args[1]),paid=self.m.paid))
+
+    def repair_build_step(self,j):
+        a=self.a;r=self.tasks.complete_repair(j.task)
+        self.log(dict(status='typed_repair_candidates_checked',task=a.pack(j.task),result=a.pack(r),count=len(r.args[1].args[0].args),paid=self.m.paid))
+        self.close_group(j.task,j);self._wake_completed()
+
+    def repair_step(self,j):
+        a=self.a;q,r,i=O.need(j.state,'worklet/repair',3)
+        if r is a.atom(None):
+            TR.verify_pool(a,self.m,q,self.growth.pool)
+            kind,r=self.need_task(j,q,record=True)
+            if kind in ('open','pending'):return
+            if kind!='solved':self.finish_job(j,'bounded typed repair '+kind);return
+            j.state=a.call('worklet/repair',q,r,i);return
+        if self.tasks.memo.get(q) is not r:raise Invalid('foreign typed repair record')
+        rows,=O.need(r.args[1],'result/repair-candidates',1)
+        if i.atom>=len(rows.args):self.finish_job(j);return
+        if self.agenda.backpressure(j):return
+        candidate=rows.args[i.atom]
+        _,_,w=O.need(candidate,'repair/candidate',3)
+        j.state=a.call('worklet/repair',q,r,a.atom(i.atom+1))
+        # The original generator remains live; don't reoffer an exact term
+        # already admitted there. The repair worklet does not alter its pool.
+        if w in self.growth.seen:
+            self.log(dict(status='typed_repair_exact_repeat',candidate=a.pack(candidate),paid=self.m.paid));return
+        self.log(dict(status='typed_repair_candidate_proposed',candidate=a.pack(candidate),task=a.pack(j.task),paid=self.m.paid))
+        self.try_rule(j,'exists-intro',(w,))
+
+    def propose_information(self,j,edge,k,reason):
+        a=self.a
+        q=self.information.observe(self,j,edge,k,reason)
+        if q is None:return
+        self.agenda.spawn(j.task,'information','information-demand',
+                          a.call('worklet/information-demand',q,a.atom(None),a.atom(None),a.atom(0),a.seq(),a.atom(None)),j.priority)
+        self.log(dict(status='information_task_generated',task=a.pack(q),paid=self.m.paid))
+
+    def information_profile_step(self,j):
+        a=self.a;r=self.tasks.complete_information(j.task);p=r.args[2]
+        root=p.args[2].args[0];cuts=root.args[3].args
+        self.log(dict(status='information_profile_checked',task=a.pack(j.task),profile=a.pack(p),
+                      minimal_supports=len(root.args[2].args),collective_frontiers=sum(len(x.args)>1 for x in cuts),
+                      paid=self.m.paid))
+        self.close_group(j.task,j);self._wake_completed()
+
+    def representation_profile_step(self,j):
+        a=self.a;r=self.tasks.complete_representation(j.task);p=r.args[2]
+        self.log(dict(status='representation_profile_checked',task=a.pack(j.task),profile=a.pack(p),
+                      retained=len(p.args[1].args[0].args),forgotten=len(p.args[1].args[1].args),
+                      classes=len(p.args[2].args),questions=len(p.args[4].args),paid=self.m.paid))
+        self.close_group(j.task,j);self._wake_completed()
+
+    def information_demand_step(self,j):
+        a=self.a;q,r,plans,i,rows,rep=O.need(j.state,'worklet/information-demand',6);none=a.atom(None)
+        if r is none:
+            kind,r=self.need_task(j,q,record=True)
+            if kind in ('open','pending'):return
+            if kind!='solved':self.finish_job(j,'bounded information profile '+kind);return
+            p=r.args[2]
+            if r.args[1] is not I.binding(a,q,p) or self.tasks.memo.get(q) is not r:raise Invalid('foreign information result')
+            j.state=a.call('worklet/information-demand',q,r,none,i,rows,none)
+            return
+        if plans is none:
+            # No profile on an empty boundary. Otherwise ask the engine
+            # to inspect its own frozen B demand, even if no plan survives.
+            if r.args[2].args[1].args:
+                t=RP.task(a,r)
+                if t not in self.tasks.memo and t not in self.tasks.unresolved and not self.tasks.is_active(t):
+                    self.log(dict(status='representation_task_generated',task=a.pack(t),paid=self.m.paid))
+                kind,rep=self.need_task(j,t,record=True)
+                if kind in ('open','pending'):return
+                if kind!='solved':rep=none
+            plans=I.plans(a,self.m,q,r.args[2])
+            if rep is not none:
+                if self.tasks.memo.get(RP.task(a,r)) is not rep:raise Invalid('foreign representation result')
+                plans=RP.order_plans(a,self.m,rep,plans)
+            j.state=a.call('worklet/information-demand',q,r,plans,i,rows,rep)
+            self.log(dict(status='information_plans_generated',task=a.pack(q),plans=a.pack(plans),paid=self.m.paid))
+            return
+        if i.atom>=len(plans.args):self.finish_job(j,'bounded information plans exhausted');return
+        plan=plans.args[i.atom];support,reqs=plan.args;k=len(rows.args)
+        if k==len(reqs.args):
+            proof=I.close_plan(a,self.m,q,plan,rows.args,self.tasks.memo)
+            self.log(dict(status='information_route_checked',task=a.pack(q),plan=a.pack(plan),paid=self.m.paid))
+            self.settle(j,proof);return
+        req=reqs.args[k]
+        kind,result=self.need_task(j,req,record=True)
+        self.log(dict(status='information_debt_request',task=a.pack(q),request=a.pack(req),dependency_status=kind,paid=self.m.paid))
+        if rep is not none and (question:=RP.question_for(self.m,rep,support.args[k])) is not None:
+            self.log(dict(status='representation_question_consumed',task=a.pack(rep.args[0]),question=a.pack(question),
+                          request=a.pack(req),dependency_status=kind,paid=self.m.paid))
+        if kind in ('open','pending'):return
+        if kind=='solved':
+            I.record_proof(a,self.m,support.args[k],req,result,self.tasks.memo)
+            j.state=a.call('worklet/information-demand',q,r,plans,i,a.seq(*rows.args,result),rep);return
+        self.log(dict(status='information_plan_bounded_failure',task=a.pack(q),plan=a.pack(plan),reason=kind,paid=self.m.paid))
+        j.state=a.call('worklet/information-demand',q,r,plans,a.atom(i.atom+1),a.seq(),rep)
+
+    def propose_cut(self,j,needs,k,reason):
+        """V17/V18 root-relative obstruction -> one bounded optional cut.
+
+        Use an already checked sibling of a blocked actual inference, never
+        a supplied mathematical lemma or a guessed answer. No recursive
+        proliferation yet; only one probe in a scoped root search.
+        """
+        a=self.a;t=j.task
+        if self.cut_attempted or t is not self.root_task or t.op!='task/prove':
+            return
+        c=self.tasks.context(t);given,_=C.parts(a,c)
+        lift=None
+        for n in needs[:k]:
+            self.m.pay('cut_sibling_scan')
+            if n.op=='task/prove' and n in self.tasks.memo and self.tasks.context(n) is c and self.tasks.goal(n) not in given and n is not t:
+                lift=n;break
+        if lift is None:return
+        self.cut_attempted=True
+        family=tuple(dict.fromkeys(n for n in needs if n is not t))
+        support=S.request(a,t,self.frontier.snapshot(),family)
+        ret=C.return_task(a,t,lift)
+        self.agenda.spawn(t,'cut','cut',a.call('worklet/cut',support,ret,a.atom(False)),j.priority)
+        self.log(dict(status='cut_proposed_from_blocked_edge',task=a.pack(t),blocked=a.pack(needs[k]),
+                      reason=reason,lift=a.pack(lift),support=a.pack(support),return_task=a.pack(ret),paid=self.m.paid))
+
+    def support_step(self,j):
+        p=self.tasks.complete_support(j.task)
+        self.log(dict(status='support_profile_checked',task=self.a.pack(j.task),profile=self.a.pack(p),paid=self.m.paid))
+        self.close_group(j.task,j);self._wake_completed()
+        if j.task is self.root_task:
+            if self.tasks.result(self.task) is None or self.tasks.active:raise Invalid('support root not bound')
+            self.certificate=p;self.status='evidence_candidate'
+
+    def cut_step(self,j):
+        a=self.a;support,ret,stage=O.need(j.state,'worklet/cut',3)
+        if stage is a.atom(False):
+            kind,p=self.need_task(j,support)
+            if kind in ('open','pending'):return
+            if kind!='solved':self.finish_job(j,'bounded support '+kind);return
+            # A positive graph witness is a real alternative. An absent
+            # graph route merely motivates a trial, never proves necessity.
+            baseline=p.args[1]
+            if baseline.args[3].atom=='observed-witness':
+                self.log(dict(status='observed_route_reused',task=a.pack(j.task),paid=self.m.paid))
+                self.settle(j,baseline.args[4]);return
+            j.state=a.call('worklet/cut',support,ret,a.atom(True))
+            self.log(dict(status='cut_trial_after_observed_gap',task=a.pack(j.task),return_task=a.pack(ret),paid=self.m.paid))
+            return
+        if stage is not a.atom(True):raise Invalid('cut continuation stage')
+        kind,p=self.need_task(j,ret)
+        if kind in ('open','pending'):return
+        if kind!='solved':self.finish_job(j,'bounded cut '+kind);return
+        C.replay(a,self.m,ret,p)
+        self.settle(j,p)
+
+    def build_step(self,j):
+        a=self.a;t=j.task;offer=None
+        if j.state.op=='worklet/service-contract':
+            offer,rows=O.need(j.state,'worklet/service-contract',2)
+        else:rows,=O.need(j.state,'worklet/build',1)
+        if rows.kind!='tuple':raise Invalid('construction state registers')
+        if offer is not None:
+            try:
+                q=self.services.next_request(t,offer,rows.args,self.tasks.memo)
+                if q is None:SL.verify_result(a,self.m,t,offer.args[1],rows.args,self.tasks.memo)
+            except Invalid as exc:
+                self.services.refuse(offer)
+                self.log(dict(status='service_contract_refused',offer=a.pack(offer),reason=str(exc),paid=self.m.paid))
+                j.state=a.call('worklet/build',rows)
+                return
+        try:
+            if offer is None:q=DB.next_request(a,self.m,t,rows.args,self.tasks.memo)
+        except Invalid as exc:
+            self.finish_job(j,'construction guard '+str(exc));return
+        if q is None:
+            try:r=self.tasks.complete_build(t,rows.args)
+            except Invalid as exc:
+                self.finish_job(j,'construction result guard '+str(exc));return
+            if t.op=='task/service':
+                self.log(dict(status='structural_service_checked',task=a.pack(t),definition=a.pack(t.args[1]),result=a.pack(r),paid=self.m.paid))
+                if offer is not None:
+                    self.services.consume(offer,r,self.tasks.memo)
+                    self.log(dict(status='service_contract_used',offer=a.pack(offer),result=a.pack(r),paid=self.m.paid))
+                else:
+                    entry=self.services.observe(r,self.tasks.memo)
+                    if entry is not None:self.log(dict(status='service_contract_acquired',entry=a.pack(entry),paid=self.m.paid))
+            else:self.log(dict(status='dependent_construction_checked',task=a.pack(t),result=a.pack(r),paid=self.m.paid))
+            self.close_group(t,j);self._wake_completed()
+            if t is self.root_task:
+                bound=self.tasks.result(self.task)
+                if bound is None or self.tasks.active:raise Invalid('structural root not fully settled')
+                self.certificate=bound.args[2];self.status='evidence_candidate'
+            return
+        # The archived dependent return scope constructor is invoked only
+        # from already checked exact registers, before the child opens.
+        expr=DB.parts(a,t)[1][len(rows.args)]
+        if expr.op in ('build/return-request','build/checked-return') and q not in self.tasks.memo and not self.tasks.is_active(q):
+            first=DB.resolve(a,self.m,expr.args[1],rows.args,self.tasks.memo)
+            ret=expr.args[0] if expr.op=='build/return-request' else DB.resolve(a,self.m,expr.args[0],rows.args,self.tasks.memo)
+            self.log(dict(status='dependent_return_generated',task=a.pack(ret),lift_result=a.pack(first),
+                          return_task=a.pack(q),paid=self.m.paid))
+        kind,r=self.need_task(j,q,record=True)
+        if kind=='solved':
+            prefix=a.seq(*rows.args,r)
+            j.state=a.call('worklet/build',prefix) if offer is None else a.call('worklet/service-contract',offer,prefix)
+            self.log(dict(status='construction_register_checked',task=a.pack(t),register=len(rows.args),result=a.pack(r),paid=self.m.paid))
+            if offer is not None:self.log(dict(status='service_contract_dependency_checked',offer=a.pack(offer),request=a.pack(q),register=len(rows.args),paid=self.m.paid))
+        elif kind not in ('open','pending'):
+            if offer is not None:
+                self.services.refuse(offer)
+                self.log(dict(status='service_contract_refused',offer=a.pack(offer),reason='bounded dependency '+kind,paid=self.m.paid))
+                j.state=a.call('worklet/build',rows)
+            else:self.finish_job(j,'bounded construction dependency '+kind)
+
+    def return_step(self,j):
+        a=self.a;none=a.atom(None);original,lift=O.need(j.task,'task/return',2)
+        if j.state.op=='worklet/return-build':
+            plan,=O.need(j.state,'worklet/return-build',1)
+            if plan is not DB.return_plan(a,j.task):raise Invalid('foreign return construction')
+            kind,r=self.need_task(j,plan,record=True)
+            if kind in ('open','pending'):return
+            if kind=='solved':
+                _,v,p=O.need(r,'task/result',3)
+                if v is not DB.binding(a,self.m,plan,p,self.tasks.memo):raise Invalid('foreign return construction output')
+                output,=O.need(v,'result/checked-construction',1)
+                first,second,named=output.args
+                if self.tasks.memo.get(lift) is not first or self.tasks.memo.get(C.return_request(a,j.task,first)) is not second:
+                    raise Invalid('construction proof dependency mismatch')
+                cert=C.proof(a,original,C.RETURN_RULE,(self.tasks.goal(lift),),(first.args[2],second.args[2]))
+                self.settle(j,cert);return
+            # Construction overhead or bounded refusal is not evidence of
+            # mathematical impossibility. Try the original checked route.
+            j.state=a.call('worklet/return',none,none)
+            self.log(dict(status='dependent_construction_fallback',task=a.pack(j.task),outcome=kind,paid=self.m.paid))
+            return
+        first,second=O.need(j.state,'worklet/return',2)
+        if first is none:
+            kind,p=self.need_task(j,lift)
+            if kind in ('open','pending'):return
+            if kind!='solved':self.finish_job(j,'lift dependency '+kind);return
+            first=self.tasks.result(lift);second=C.return_request(a,j.task,first)
+            j.state=a.call('worklet/return',first,second)
+            self.log(dict(status='dependent_return_generated',task=a.pack(j.task),lift_result=a.pack(first),
+                          return_task=a.pack(second),paid=self.m.paid))
+            return
+        if self.tasks.result(lift) is not first or C.return_request(a,j.task,first) is not second:
+            raise Invalid('foreign dependent return continuation')
+        kind,p=self.need_task(j,second)
+        if kind in ('open','pending'):return
+        if kind!='solved':self.finish_job(j,'return dependency '+kind);return
+        cert=C.proof(a,original,C.RETURN_RULE,(self.tasks.goal(lift),),(first.args[2],p))
+        self.settle(j,cert)
+
+    def program_step(self,j):
+        a=self.a;m=self.m;g=self.tasks.goal(j.task);dispatch=self.learn.dispatch
+        program,state,dep=O.need(j.state,'worklet/program',3)
+        none=a.atom(None)
+        try:
+            if state is none:
+                state=dispatch.start(g,program)
+                if state is None:self.finish_job(j,'acquired head mismatch');return
+                j.state=a.call('worklet/program',program,state,none);return
+            if dep is not none:
+                child=O.need(dep,'search/dependency',6)[2]
+                kind,proof=self.need(j,child)
+                self.log(dict(status='acquired_program_request',name=program.args[0].atom,goal=a.pack(child),
+                              dependency_status=kind,paid=m.paid))
+                if kind in ('open','pending'):return
+                if kind!='solved':raise Invalid('bounded dependency '+kind)
+                action,value=dispatch.fulfill(dep,proof)
+            else:action,value=dispatch.advance(state)
+            if action=='request':j.state=a.call('worklet/program',program,state,value);return
+            if action=='continue':j.state=a.call('worklet/program',program,value,none);return
+            if action!='done' or O.need(value,'proof/step',4)[0] is not g:raise Invalid('acquired goal mismatch')
+            n=P.checked(a,m,value)
+        except (Invalid,V.Mismatch,V.Unbound) as e:
+            self.learn.record(program,False);self.learned_rejected+=1
+            self.log(dict(status='acquired_program_rejected',name=program.args[0].atom,reason=str(e),paid=m.paid))
+            self.finish_job(j,'acquired program rejected');return
+        portfolio=self.learn.record(program,True);self.learned_hits+=1
+        self.log(dict(status='portfolio_validation',report=portfolio,paid=m.paid))
+        self.log(dict(status='acquired_program_replayed',name=program.args[0].atom,proof=a.pack(value),program_steps=n,paid=m.paid))
+        self.settle(j,value,learned=True)
+
+    def recursive_demand_step(self,j):
+        a=self.a;q,=O.need(j.state,'worklet/recursive-demand',1)
+        kind,r=self.need_task(j,q,record=True)
+        if kind in ('open','pending'):return
+        if kind!='solved':
+            self.recursive.failures.append(q);self.finish_job(j,'bounded recursive demand '+kind);return
+        p=R.proof_from(a,q,r,self.tasks.memo)
+        if not any(row.args[0].op=='task/recursive-call' for row in r.args[2].args[1].args):
+            self.recursive.failures.append(q);self.finish_job(j,'recursive probe reached base only');return
+        self.recursive.successes.append(q)
+        self.log(dict(status='acquired_recursive_reused',task=a.pack(q),result=a.pack(r),paid=self.m.paid))
+        self.settle(j,p,learned=True)
+
+    def recursive_call_step(self,j):
+        a=self.a;t=j.task;g,e=R.parts(a,t);d=self.learn.dispatch
+        inherited=e in self.recursive.inherited.values()
+        fields=O.need(j.state,'worklet/recursive-call',4 if inherited else 3)
+        state,dep,rows=fields[:3];none=a.atom(None);contract=fields[3] if inherited else none
+        def continuation(st,dp,rs):
+            return a.call('worklet/recursive-call',st,dp,rs,*((contract,) if inherited else ()))
+        try:
+            if state is none:
+                state=d.start(g,e.args[1])
+                if state is None:raise Invalid('recursive head mismatch')
+                j.state=continuation(state,none,rows);return
+            if dep is not none:
+                q=R.contract_route(a,t,contract,dep,rows.args) if inherited else R.route(a,t,dep)
+                kind,r=self.need_task(j,q,record=True)
+                self.log(dict(status='recursive_self_request' if q.op=='task/recursive-call' else 'recursive_base_request',
+                              name=e.args[0].atom,task=a.pack(t),dependency=a.pack(q),dependency_status=kind,paid=self.m.paid))
+                if kind in ('open','pending'):return
+                if kind!='solved':raise Invalid('bounded recursive dependency '+kind)
+                p=R.proof_from(a,q,r,self.tasks.memo);rows=a.seq(*rows.args,r)
+                action,value=d.fulfill(dep,p)
+            else:action,value=d.advance(state)
+            if action=='request':
+                if inherited and contract is none:
+                    contract=R.open_contract(a,t,value)
+                    self.log(dict(status='recursive_open_contract_checked',task=a.pack(t),contract=a.pack(contract),
+                                  obligations=len(contract.args[2].args),paid=self.m.paid))
+                j.state=continuation(state,value,rows);return
+            if action=='continue':j.state=continuation(value,none,rows);return
+            if action!='done':raise Invalid('recursive continuation action')
+            result=self.tasks.complete_recursive(t,rows,value)
+        except R.ERRORS as ex:
+            self.finish_job(j,'recursive invocation rejected: '+str(ex));return
+        self.log(dict(status='recursive_invocation_checked',task=a.pack(t),result=a.pack(result),
+                      self_dependencies=sum(r.args[0].op=='task/recursive-call' for r in rows.args),paid=self.m.paid))
+        self.close_group(t,j);self._wake_completed()
+
+    def maybe_meta(self):
+        # One bounded opportunity after actual grammar work, not a supplied
+        # mathematical task or a recursive optimisation cascade.
+        if self.meta_attempted or self.agenda.bias_kind is not None or self.root_task.op!='task/prove' or self.expansions%8:return
+        if not self.growth.use_evidence:return
+        self.m.pay('meta_trigger_scan',1+len(self.growth.trials))
+        if not any(r.args[4].atom=='exact-repeat' for r in self.growth.trials):return
+        quota=min(M.MAX_TRIAL,(self.m.cap-self.m.paid)//8)
+        if quota<M.MIN_TRIAL:return
+        choice=M.opportunity(self)
+        if choice is None:return
+        candidate,origin=choice;self.meta_attempted=True
+        snap=self.snapshot_object()
+        t=M.request(self.a,self.root_task,snap,self.agenda.policy,candidate,origin,quota)
+        j=self.agenda.spawn(self.root_task,'meta','policy-request',self.a.call('worklet/policy-request',t),0)
+        self.meta_job=j.key
+        self.log(dict(status='meta_task_generated',task=self.a.pack(t),candidate=self.a.pack(candidate),
+                      origin=self.a.pack(origin),paid=self.m.paid))
+
+    def policy_request_step(self,j):
+        t,=O.need(j.state,'worklet/policy-request',1)
+        kind,p=self.need_task(j,t)
+        if kind in ('open','pending'):return
+        if kind=='solved':
+            self.meta_selection=p;chosen=p.args[3]
+            if chosen is not self.agenda.policy:
+                self.meta_incumbent=self.agenda.policy
+                self.agenda.install(chosen);self.meta_lease=M.HORIZON;self.meta_used=False
+                self.log(dict(status='policy_activated',selection=self.a.pack(p),lease=self.meta_lease,paid=self.m.paid))
+            else:self.log(dict(status='policy_retained',selection=self.a.pack(p),paid=self.m.paid))
+        else:self.log(dict(status='policy_request_unresolved',outcome=kind,paid=self.m.paid))
+        self.meta_job=None;self.finish_job(j)
+
+    def policy_trial_step(self,j):
+        a=self.a;t=j.task;none=a.atom(None)
+        r0,r1=O.need(j.state,'worklet/policy-trial',2)
+        root,snap,base,candidate,origin,horizon,quota=M.parts(a,t)
+        if r0 is none or r1 is none:
+            policy=base if r0 is none else candidate
+            r=M.run_trial(self,t,policy)
+            j.state=a.call('worklet/policy-trial',r if r0 is none else r0,none if r0 is none else r)
+            self.log(dict(status='policy_trial_observed',report=a.pack(r),branch='incumbent' if policy is base else 'candidate',
+                          outcome=r.args[2].atom,steps=r.args[3].atom,clone_paid=r.args[4].atom,
+                          search_paid=r.args[5].atom,trial_paid=r.args[6].atom,
+                          checked=len(r.args[7].args),worklets=[v.atom for v in r.args[9].args],paid=self.m.paid))
+            return
+        nodes=self.m.count['scoped_bundle_node'];hits=self.m.count['scoped_bundle_hit']
+        p=self.tasks.complete_policy(t,r0,r1)
+        self.log(dict(status='policy_task_checked',selection=a.pack(p),reason=p.args[4].atom,
+                      shared_replay_nodes=self.m.count['scoped_bundle_node']-nodes,
+                      shared_replay_hits=self.m.count['scoped_bundle_hit']-hits,paid=self.m.paid))
+        self.close_group(t,j)
+
+    def begin_portfolio(self,key,entries,quota):
+        if self.active is not None or self.meta_attempted or self.meta_job is not None:raise Invalid('portfolio unsafe boundary')
+        a=self.a;self.meta_attempted=True
+        t=MP.request(a,self.root_task,self.snapshot_object(),key,entries,quota)
+        gate=self.acquisition.economics if self.acquisition is not None else None
+        if gate is not None and (gate.duplicate(t) or not gate.authorize(t)):return
+        j=self.agenda.spawn(self.root_task,'meta','portfolio-request',a.call('worklet/portfolio-request',t),0)
+        self.meta_job=j.key
+        self.log(dict(status='portfolio_task_generated',task=a.pack(t),offers=[x.args[0].args[0].atom for x in entries],quota=quota,paid=self.m.paid))
+
+    def portfolio_request_step(self,j):
+        t,=O.need(j.state,'worklet/portfolio-request',1)
+        kind,p=self.need_task(j,t)
+        if kind in ('open','pending'):return
+        if kind=='solved':
+            if self.acquisition is None:raise Invalid('portfolio missing source custody')
+            self.acquisition.apply_experiment(p)
+        else:
+            if self.acquisition is not None and self.acquisition.economics is not None:self.acquisition.economics.abandon('portfolio request unresolved')
+            self.log(dict(status='portfolio_request_unresolved',outcome=kind,paid=self.m.paid))
+        self.meta_job=None;self.finish_job(j)
+
+    def portfolio_trial_step(self,j):
+        a=self.a;t=j.task;rows,=O.need(j.state,'worklet/portfolio-trial',1)
+        n=1<<len(MP.parts(a,t)[4])
+        gate=self.acquisition.economics if self.acquisition is not None else None
+        if gate is not None and not gate.allow(t.args[5].atom if len(rows.args)<n else 1):
+            self.finish_job(j,'economic comparison reservation exhausted');return
+        if len(rows.args)<n:
+            r=MP.run_trial(self,t,len(rows.args),full_wire=gate is not None)
+            j.state=a.call('worklet/portfolio-trial',a.seq(*rows.args,r))
+            self.log(dict(status='portfolio_trial_observed',report=a.pack(r),mask=r.args[1].atom,
+                          outcome=r.args[2].atom,steps=r.args[3].atom,clone_paid=r.args[4].atom,
+                          activation_paid=r.args[5].atom,search_paid=r.args[6].atom,
+                          trial_paid=r.args[7].atom,checked=len(r.args[8].args),paid=self.m.paid))
+            return
+        p=self.tasks.complete_portfolio(t,rows.args)
+        self.log(dict(status='portfolio_task_checked',selection=a.pack(p),mask=p.args[2].atom,
+                      reason=p.args[3].atom,trial_paid=sum(r.args[7].atom for r in rows.args),paid=self.m.paid))
+        self.close_group(t,j)
+
+    def after_meta_lease(self,j):
+        if j.lane=='meta' or not self.meta_lease:return
+        self.meta_lease-=1
+        if not self.meta_lease or self.status!='searching':
+            self.agenda.install(self.meta_incumbent);self.meta_lease=0
+            self.log(dict(status='policy_rollback',policy=self.a.pack(self.meta_incumbent),
+                          reason='bounded lease completed or root terminated',paid=self.m.paid))
+
+    def expand(self):
+        if self.status!='searching':return
+        # One bounded safe continuation boundary, not an unmetered thread.
+        self.maybe_meta()
+        self.m.pay('agenda_step');self.expansions+=1
+        j=self.agenda.take(meta=self.meta_job is not None)
+        if j is None:raise Invalid('open agenda has no ready worklet')
+        before=self.m.paid;self.active=j.key
+        if j.lane!='meta' and self.meta_lease and not self.meta_used:
+            self.meta_used=True
+            self.log(dict(status='policy_applied_to_live_work',policy=self.a.pack(self.agenda.policy),
+                          worklet=j.key.args[0].atom,kind=j.kind,paid=self.m.paid))
+        proposal=self.aliases.consider(self,j)
+        if proposal is not None:
+            self.log(dict(status='equivalent_witness_deferred',task=self.a.pack(j.task),worklet=j.key.args[0].atom,
+                          evidence=self.a.pack(proposal),paid=self.m.paid))
+            self.agenda.after_step(j,before);self.after_meta_lease(j);self.active=None;return
+        if j.kind=='producer':
+            if j.lane=='primitive':self.primitive(j)
+            elif j.lane=='repair':self.repair_step(j)
+            elif j.lane=='context':self.context_producer(j)
+            else:self.library_producer(j)
+        elif j.kind=='edge':self.edge_step(j)
+        elif j.kind=='program':self.program_step(j)
+        elif j.kind=='recursive-demand':self.recursive_demand_step(j)
+        elif j.kind=='recursive-call':self.recursive_call_step(j)
+        elif j.kind=='return':self.return_step(j)
+        elif j.kind=='build':self.build_step(j)
+        elif j.kind=='repair-build':self.repair_build_step(j)
+        elif j.kind=='support':self.support_step(j)
+        elif j.kind=='representation-profile':self.representation_profile_step(j)
+        elif j.kind=='information-profile':self.information_profile_step(j)
+        elif j.kind=='information-demand':self.information_demand_step(j)
+        elif j.kind=='cut':self.cut_step(j)
+        elif j.kind=='portfolio-request':self.portfolio_request_step(j)
+        elif j.kind=='portfolio-trial':self.portfolio_trial_step(j)
+        elif j.kind=='policy-request':self.policy_request_step(j)
+        elif j.kind=='policy-trial':self.policy_trial_step(j)
+        else:raise Invalid('unknown worklet kind')
+        self._wake_completed();self.agenda.after_step(j,before)
+        self.aliases.observe(self,j)
+        used=self.growth.record_use(j,self.tasks,self.agenda.policy,self.revision())
+        if used is not None:self.log(dict(status='grammar_named_witness_observed',evidence=self.a.pack(used),paid=self.m.paid))
+        self.after_meta_lease(j);self.active=None
+
+    def snapshot_object(self):
+        # Snapshot serialization must not perturb the live LRU, particularly
+        # when historical library keys originate from an unordered set.
+        previous=self.a.frozen_export;self.a.frozen_export=True
+        try:return self._snapshot_object()
+        finally:self.a.frozen_export=previous
+
+    def _snapshot_object(self):
+        if self.active is not None:raise Invalid('not a safe agenda boundary')
+        a=self.a
+        none=a.atom(None)
+        meta=a.call('meta/state',a.atom(self.meta_attempted),self.meta_job or none,a.atom(self.meta_lease),
+                    self.meta_incumbent or none,self.meta_selection or none,a.atom(self.meta_used))
+        return a.call('search/v212-fusion-snapshot',self.task,self.root,self.root_task,
+            self.growth.snapshot(),a.call('library/program-bundle',self.learn.snapshot(),self.recursive.snapshot(),*((self.services.snapshot(),) if self.services.has_state() else ())),self.agenda.snapshot(),self.tasks.snapshot(),
+            self.frontier.snapshot(),self.equivalence.snapshot(),
+            a.seq(*(a.seq(t,a.datum(d)) for t,d in self.fail_scope.items())),
+            a.datum(self.stats()),self.certificate if self.certificate is not None else a.atom(None),a.cache_state(),
+            a.seq(*(space.snapshot() for space in self.contexts.values())),(a.call('information/runtime',a.atom(self.cut_attempted),self.information.snapshot()) if self.information.pending or self.information.attempted else a.atom(self.cut_attempted)),self.aliases.snapshot(),meta,self.fragments.snapshot())
+
+    def snapshot(self):return self.a.pack(self.snapshot_object())
+
+    @classmethod
+    def restore(cls,a,m,task,config,wire):
+        return cls.restore_object(a,m,task,config,a.unpack(wire))
+
+    @classmethod
+    def restore_object(cls,a,m,task,config,s,trusted_recursive=None):
+        t,root,root_task,growth,library,agenda,tasks,frontier,equivalence,fail_scope,statistics,cert,cache,contexts,cut,aliases,meta,fragments=O.need(s,'search/v212-fusion-snapshot',18)
+        if t is not task:
+            raise Invalid('foreign structural checkpoint')
+        obj=cls.__new__(cls);obj.a,obj.m,obj.task,obj.config=a,m,task,config;obj.root=root;obj.root_task=root_task
+        obj.growth=G.Growth.restore(a,m,root,config['syntax_cost'],config['syntax_terms'],growth)
+        bundle=O.need(library,'library/program-bundle')
+        if len(bundle) not in (2,3):raise Invalid('checkpoint program bundle arity')
+        library,recursive=bundle[:2];service_wire=bundle[2] if len(bundle)==3 else None
+        obj.learn=L.Programs.restore(a,m,config['library_cap'],library);obj.events=[];obj.acquisition=None
+        obj.tasks=TaskRuntime.restore(a,m,config['frontier_states'],obj.log,tasks)
+        obj.recursive=R.Book.restore(a,m,recursive,obj.tasks.memo,trusted_recursive)
+        obj.services=SL.Book.restore(a,m,config['library_cap'],service_wire,obj.tasks.memo)
+        for q in (*obj.tasks.active,*obj.tasks.memo,*obj.tasks.unresolved):
+            if q.op=='task/recursive-call' and R.parts(a,q)[1] not in obj.recursive.entries.values():raise Invalid('checkpoint unadmitted recursive task')
+        if obj.tasks.leaf(task) is not root_task or obj.tasks.goal(root_task) is not root:
+            raise Invalid('checkpoint original task binding')
+        obj.contexts={}
+        information=None
+        if cut.op=='information/runtime':cut,information=O.need(cut,'information/runtime',2)
+        if type(cut.atom) is not bool:raise Invalid('checkpoint cut flag')
+        obj.cut_attempted=cut.atom
+        if contexts.kind!='tuple' or len(contexts.args)>config['frontier_states']:raise Invalid('context snapshot cap')
+        for row in contexts.args:
+            space=CS.Space.restore(a,m,config['frontier_states'],row)
+            if space.c in obj.contexts or space.c is C.empty(a):raise Invalid('foreign context space')
+            obj.contexts[space.c]=space
+        obj.agenda=Worklets.restore(a,m,config['frontier_states'],obj.log,agenda)
+        attempted,job,lease,inc,selection,used=O.need(meta,'meta/state',6);none=a.atom(None)
+        if type(attempted.atom) is not bool or type(used.atom) is not bool or type(lease.atom) is not int or not 0<=lease.atom<=M.HORIZON:
+            raise Invalid('checkpoint meta state')
+        obj.meta_attempted=attempted.atom;obj.meta_job=None if job is none else job
+        obj.meta_lease=lease.atom;obj.meta_incumbent=None if inc is none else inc
+        obj.meta_selection=None if selection is none else selection;obj.meta_used=used.atom
+        if obj.meta_job is not None and (not obj.meta_attempted or obj.meta_job not in obj.agenda.jobs or obj.meta_lease or obj.meta_selection is not None):
+            raise Invalid('checkpoint policy coordinator')
+        if obj.meta_selection is not None:
+            if not obj.meta_attempted:raise Invalid('unattempted policy selection')
+            tmeta=obj.meta_selection.args[0]
+            if tmeta not in obj.tasks.memo or obj.tasks.memo[tmeta].args[2] is not obj.meta_selection:raise Invalid('checkpoint unbound selection')
+        if obj.meta_lease and (obj.meta_incumbent is None or obj.meta_selection is None or obj.meta_selection.args[3] is not obj.agenda.policy
+                              or obj.meta_incumbent is not M.parts(a,obj.meta_selection.args[0])[2]):
+            raise Invalid('checkpoint policy lease')
+        if not obj.meta_lease and (obj.meta_used and obj.meta_incumbent is None or obj.meta_incumbent is not None and obj.agenda.policy is not obj.meta_incumbent):
+            raise Invalid('checkpoint policy rollback')
+        if obj.meta_job is not None:
+            coordinator=obj.agenda.jobs[obj.meta_job]
+            if coordinator.kind not in ('policy-request','portfolio-request') or coordinator.lane!='meta' or coordinator.task is not root_task:
+                raise Invalid('checkpoint foreign coordinator')
+        obj.frontier=ProofFrontier.restore(a,m,config['frontier_states'],frontier)
+        obj.information=I.Book.restore(a,m,information,obj.frontier,obj.tasks.memo) if information is not None else I.Book(a,m)
+        for q in (*obj.tasks.active,*obj.tasks.memo,*obj.tasks.unresolved):
+            if q.op=='task/information' and q not in obj.information.offers:raise Invalid('checkpoint unadmitted information request')
+            if q.op=='task/representation' and not RP.admitted(a,q,obj.tasks.memo,obj.information.offers):raise Invalid('checkpoint unadmitted representation request')
+        obj.equivalence=EqualityGraph.restore(a,m,config['frontier_states'],equivalence)
+        obj.aliases=AliasEvidence.restore(a,m,config['frontier_states'],aliases)
+        obj.fragments=F.Book.restore(a,m,config['frontier_states'],fragments,obj.tasks,obj.agenda)
+        obj.fail_scope={r.args[0]:a.value(r.args[1]) for r in fail_scope.args}
+        if len(obj.fail_scope)!=len(fail_scope.args) or any(t not in obj.tasks.unresolved or type(row) is not tuple or len(row)!=2 or any(type(x) is not int or x<0 for x in row) for t,row in obj.fail_scope.items()):
+            raise Invalid('bounded outcome scope')
+        if obj.tasks.completed:raise Invalid('checkpoint contains undelivered completions')
+        if obj.tasks.goal(root_task) is not root:raise Invalid('root proof binding')
+        if set(obj.agenda.groups)!={t for t in obj.tasks.active if t.op in ('task/prove','task/return','task/support','task/policy','task/portfolio','task/build','task/service','task/repair','task/recursive-call','task/information','task/representation')}:
+            raise Invalid('checkpoint task/worklet groups mismatch')
+        stats=a.value(statistics);obj.repair_attempted=stats['repair_attempted']
+        if type(obj.repair_attempted) is not bool:raise Invalid('checkpoint repair flag')
+        repair_tasks=[q for q in (*obj.tasks.active,*obj.tasks.memo,*obj.tasks.unresolved) if q.op=='task/repair']
+        if len(repair_tasks)>1 or repair_tasks and not obj.repair_attempted:raise Invalid('checkpoint repair demand count')
+        for q in repair_tasks:
+            if TR.parts(a,None,q,obj.tasks.memo)[0] is not root_task:raise Invalid('checkpoint repair root')
+            TR.verify_pool(a,None,q,obj.growth.pool)
+        admitted={entry.args[0] for entry in obj.learn.entries}
+        for j in obj.agenda.jobs.values():
+            link=obj.tasks.links.get(j.key);need=None;goal=obj.tasks.goal(j.task)
+            if j.kind=='edge':
+                edge,k=O.need(j.state,'worklet/edge',2)
+                rule,payload,needs=O.need(edge,'agenda/edge',3)
+                if j.lane not in ('primitive','context','repair') or rule.kind!='symbol' or rule.atom not in (*Q.HEADS,*C.CONTEXT_RULES,C.TRANSPORT_RULE) or payload.kind!='tuple' or needs.kind!='tuple' or type(k.atom) is not int or not 0<=k.atom<=len(needs.args):
+                    raise Invalid('checkpoint inference continuation')
+                if j.lane=='repair':
+                    if j.task is not root_task or rule.atom!='exists-intro' or not repair_tasks or repair_tasks[0] not in obj.tasks.memo:
+                        raise Invalid('checkpoint repair edge source')
+                    result=obj.tasks.memo[repair_tasks[0]]
+                    rows,=O.need(result.args[1],'result/repair-candidates',1)
+                    if len(payload.args)!=1 or not any(row.args[2] is payload.args[0] for row in rows.args):
+                        raise Invalid('checkpoint foreign repair candidate')
+                for sub in needs.args:
+                    if sub.op!='task/prove' or obj.tasks.context(sub) is not obj.tasks.context(j.task):
+                        raise Invalid('foreign inference scope')
+                if k.atom<len(needs.args):need=needs.args[k.atom]
+            elif j.kind=='program':
+                program,state,dep=O.need(j.state,'worklet/program',3)
+                if j.lane!='learned' or program not in admitted:raise Invalid('checkpoint program origin')
+                if state is not a.atom(None):
+                    g,r,_,_=O.need(state,'search/continuation',4)
+                    if g is not goal or r is not program:raise Invalid('checkpoint program continuation')
+                if dep is not a.atom(None):
+                    nextstate,_,child,_,_,_=O.need(dep,'search/dependency',6)
+                    g,r,_,_=O.need(nextstate,'search/continuation',4)
+                    if g is not goal or r is not program:raise Invalid('checkpoint program request')
+                    need=obj.tasks.proof_task(child)
+            elif j.kind=='recursive-demand':
+                need,=O.need(j.state,'worklet/recursive-demand',1)
+                if j.lane!='recursive' or need not in obj.recursive.offers or need.args[0] is not j.task:
+                    raise Invalid('checkpoint recursive demand')
+            elif j.kind=='recursive-call':
+                _,entry=R.parts(a,j.task)
+                inherited=entry in obj.recursive.inherited.values()
+                fields=O.need(j.state,'worklet/recursive-call',4 if inherited else 3)
+                state,dep,rows=fields[:3]
+                if j.lane!='recursive' or j.task.op!='task/recursive-call' or rows.kind!='tuple' or len(rows.args)>8:
+                    raise Invalid('checkpoint recursive worklet')
+                if state is none:
+                    if dep is not none or rows.args or inherited and fields[3] is not none:raise Invalid('checkpoint initial recursive call')
+                else:
+                    g,r,_,_=O.need(state,'search/continuation',4)
+                    if g is not goal or r is not entry.args[1]:raise Invalid('checkpoint recursive continuation')
+                    if any(obj.tasks.memo.get(row.args[0]) is not row for row in rows.args):raise Invalid('checkpoint recursive registers')
+                    R.validate_prefix(a,j.task,state,dep,rows.args,obj.tasks.memo)
+                    if inherited:R.verify_open_contract(a,j.task,fields[3],state,dep,rows.args)
+                    if dep is not none:need=R.route(a,j.task,dep)
+            elif j.kind=='portfolio-request':
+                need,=O.need(j.state,'worklet/portfolio-request',1)
+                if j.lane!='meta' or j.key is not obj.meta_job or j.task is not root_task or MP.parts(a,need)[0] is not root_task:
+                    raise Invalid('checkpoint portfolio request')
+            elif j.kind=='portfolio-trial':
+                rows,=O.need(j.state,'worklet/portfolio-trial',1)
+                if j.lane!='meta' or j.task.op!='task/portfolio' or obj.meta_job is None or j.status=='waiting' or rows.kind!='tuple' or len(rows.args)>1<<len(MP.parts(a,j.task)[4]):
+                    raise Invalid('checkpoint portfolio trial')
+                for i,r in enumerate(rows.args):MP.trial_parts(a,j.task,r,i)
+            elif j.kind=='policy-request':
+                need,=O.need(j.state,'worklet/policy-request',1)
+                if j.lane!='meta' or j.key is not obj.meta_job or j.task is not root_task or M.parts(a,need)[0] is not root_task:
+                    raise Invalid('checkpoint policy request')
+            elif j.kind=='policy-trial':
+                r0,r1=O.need(j.state,'worklet/policy-trial',2)
+                if j.lane!='meta' or j.task.op!='task/policy' or obj.meta_job is None or j.status=='waiting':
+                    raise Invalid('checkpoint policy trial')
+                _,_,base,candidate,*_=M.parts(a,j.task)
+                if r0 is not none:M.trial_parts(a,j.task,r0,base)
+                if r1 is not none:
+                    if r0 is none:raise Invalid('checkpoint trial order')
+                    M.trial_parts(a,j.task,r1,candidate)
+            elif j.kind=='information-profile':
+                if j.lane!='information' or j.task not in obj.information.offers or j.state is not a.call('worklet/information-profile') or j.status=='waiting':
+                    raise Invalid('checkpoint information profile')
+            elif j.kind=='representation-profile':
+                if j.lane!='information' or not RP.admitted(a,j.task,obj.tasks.memo,obj.information.offers) or j.state is not a.call('worklet/representation-profile') or j.status=='waiting':
+                    raise Invalid('checkpoint representation profile')
+            elif j.kind=='information-demand':
+                q,r,plans,i,rows,rep=O.need(j.state,'worklet/information-demand',6)
+                if j.lane!='information' or q not in obj.information.offers or q.args[0] is not j.task or rows.kind!='tuple' or type(i.atom) is not int or i.atom<0:
+                    raise Invalid('checkpoint information continuation')
+                if r is none:
+                    if plans is not none or i.atom or rows.args or rep is not none:raise Invalid('checkpoint initial information state')
+                    need=q
+                elif plans is none:
+                    if obj.tasks.memo.get(q) is not r or i.atom or rows.args or rep is not none:raise Invalid('checkpoint representation request state')
+                    if r.args[2].args[1].args:need=RP.task(a,r)
+                else:
+                    if obj.tasks.memo.get(q) is not r:raise Invalid('checkpoint information result identity')
+                    expected=I.plans(a,a,q,r.args[2])
+                    if rep is not none:
+                        if obj.tasks.memo.get(RP.task(a,r)) is not rep:raise Invalid('checkpoint representation result identity')
+                        expected=RP.order_plans(a,a,rep,expected)
+                    elif r.args[2].args[1].args and RP.task(a,r) in obj.tasks.memo:
+                        raise Invalid('checkpoint omitted checked representation result')
+                    if expected is not plans or i.atom>len(plans.args):raise Invalid('checkpoint information plan identity')
+                    if i.atom==len(plans.args):
+                        if rows.args:raise Invalid('checkpoint exhausted information plan')
+                    else:
+                        sup,reqs=plans.args[i.atom].args
+                        if len(rows.args)>len(reqs.args):raise Invalid('checkpoint information cursor')
+                        for b,req,row in zip(sup.args,reqs.args,rows.args):I.record_proof(a,a,b,req,row,obj.tasks.memo)
+                        if len(rows.args)<len(reqs.args):need=reqs.args[len(rows.args)]
+            elif j.kind=='support':
+                if j.lane!='support' or j.task.op!='task/support' or j.state is not a.call('worklet/support'):
+                    raise Invalid('support worklet binding')
+            elif j.kind=='cut':
+                support,ret,stage=O.need(j.state,'worklet/cut',3)
+                if j.lane!='cut' or j.task is not root_task or not obj.cut_attempted or type(stage.atom) is not bool:
+                    raise Invalid('cut worklet binding')
+                if S.parts(a,support)[0] is not j.task or C.claim_task(a,ret) is not j.task or ret.op!='task/return':
+                    raise Invalid('foreign cut worklet')
+                if stage.atom and support not in obj.tasks.memo:raise Invalid('cut missing support result')
+                need=ret if stage.atom else support
+            elif j.kind=='repair-build':
+                if j.lane!='repair' or j.task.op!='task/repair' or j.state is not a.call('worklet/repair-build') or j.status=='waiting':raise Invalid('checkpoint repair construction')
+                TR.parts(a,None,j.task,obj.tasks.memo)
+            elif j.kind=='build':
+                if j.lane!='return' or j.task.op not in ('task/build','task/service'):raise Invalid('checkpoint construction worklet')
+                if j.state.op=='worklet/service-contract':
+                    offer,rows=O.need(j.state,'worklet/service-contract',2)
+                    if rows.kind!='tuple':raise Invalid('checkpoint service registers')
+                    q=obj.services.admit(j.task,offer)
+                    DB.prefix(a,None,j.task,rows.args,obj.tasks.memo)
+                    DB.prefix(a,None,q,rows.args,obj.tasks.memo)
+                    if j.status=='waiting':need=obj.services.next_request(j.task,offer,rows.args,obj.tasks.memo)
+                else:
+                    rows,=O.need(j.state,'worklet/build',1)
+                    if rows.kind!='tuple':raise Invalid('checkpoint construction registers')
+                    need=DB.next_request(a,None,j.task,rows.args,obj.tasks.memo)
+            elif j.kind=='return':
+                if j.lane!='return' or j.task.op!='task/return':raise Invalid('return worklet binding')
+                if j.state.op=='worklet/return-build':
+                    need,=O.need(j.state,'worklet/return-build',1)
+                    if need is not DB.return_plan(a,j.task):raise Invalid('checkpoint return construction')
+                    if j.status=='waiting' and (link!=(j.task,j.waiting) or need is not j.waiting):raise Invalid('checkpoint return construction link')
+                    if j.status!='waiting' and link is not None:raise Invalid('unblocked return construction link')
+                    continue
+                first,second=O.need(j.state,'worklet/return',2);lift=j.task.args[1];none=a.atom(None)
+                if first is none:
+                    if second is not none:raise Invalid('orphan return request')
+                    need=lift
+                else:
+                    if obj.tasks.memo.get(lift) is not first or C.return_request(a,j.task,first) is not second:
+                        raise Invalid('checkpoint foreign return')
+                    need=second
+            elif j.kind=='producer' and j.lane=='repair':
+                q,r,i=O.need(j.state,'worklet/repair',3)
+                if j.task is not root_task or not obj.repair_attempted or TR.parts(a,None,q,obj.tasks.memo)[0] is not j.task or type(i.atom) is not int or i.atom<0:
+                    raise Invalid('checkpoint typed repair producer')
+                TR.verify_pool(a,None,q,obj.growth.pool)
+                if r is none:
+                    if i.atom!=0:raise Invalid('checkpoint repair cursor without result')
+                    need=q
+                else:
+                    if obj.tasks.memo.get(q) is not r:raise Invalid('checkpoint repair result')
+                    rows,=O.need(r.args[1],'result/repair-candidates',1)
+                    if i.atom>len(rows.args):raise Invalid('checkpoint repair cursor')
+            else:
+                if j.status=='waiting':raise Invalid('producer cannot await proof')
+                if j.lane=='primitive':
+                    rs,st=O.need(j.state,'worklet/primitive',2)
+                    cursor,wcursor,specific,fallback=a.value(st)
+                    if rs.kind!='tuple' or type(cursor) is not int or not 0<=cursor<=len(rs.args) or type(wcursor) is not int or wcursor<0 or type(specific) is not bool or type(fallback) is not bool:
+                        raise Invalid('checkpoint primitive producer')
+                elif j.lane=='context':
+                    i,=O.need(j.state,'worklet/context',1)
+                    space=obj.contexts.get(obj.tasks.context(j.task))
+                    if space is None or type(i.atom) is not int or not 0<=i.atom<=len(space.index.get(goal,())):
+                        raise Invalid('context producer checkpoint')
+                else:
+                    plans,i=O.need(j.state,'worklet/library',2)
+                    if type(i.atom) is not int or i.atom<0 or (plans is not a.atom(None) and (plans.kind!='tuple' or i.atom>len(plans.args) or any(r not in admitted for r in plans.args))):
+                        raise Invalid('checkpoint library producer')
+            if j.status=='waiting':
+                if link!=(j.task,j.waiting) or need is not j.waiting:raise Invalid('checkpoint worklet dependency mismatch')
+            elif link is not None:raise Invalid('unblocked worklet has task link')
+        if any(k not in obj.agenda.jobs for k in obj.tasks.links):raise Invalid('foreign task link')
+        d=a.value(statistics)
+        obj.expansions=d['expansions'];obj.attempts=d['attempts'];obj.rejected=d['rejected']
+        obj.depth_limits=d['depth_limits'];obj.duplicates=d['duplicates'];obj.memo_hits=d['memo_hits']
+        obj.learned_hits=d['learned_hits'];obj.learned_rejected=d['learned_rejected'];obj.solved=d['solved']
+        obj.failed_count=d['failed_count'];obj.pending_hits=d['shared_pending_hits']
+        obj.status=d['status'];obj.certificate=None if cert is a.atom(None) else cert;obj.active=None
+        if obj.status not in ('searching','certificate_candidate','evidence_candidate','unresolved'):raise Invalid('unresumable status')
+        a.restore_cache(cache);return obj
+
+    def stats(self):
+        out=dict(expansions=self.expansions,attempts=self.attempts,rejected=self.rejected,depth_limits=self.depth_limits,
+            duplicates=self.duplicates,memo_hits=self.memo_hits,learned_hits=self.learned_hits,learned_rejected=self.learned_rejected,
+            solved=self.solved,failed_count=self.failed_count,grammar_layers=self.grammar_layers,status=self.status,
+            frontier=len(self.agenda.groups),retained_obligation_states=self.tasks.count(),
+            B_tasks_active=len(self.tasks.active),B_tasks_checked=len(self.tasks.memo),B_tasks_unresolved=len(self.tasks.unresolved),
+            worklets_active=len(self.agenda.jobs),worklets_created=self.agenda.created,worklets_suspended=self.agenda.suspended,
+            worklets_resumed=self.agenda.resumed,worklets_cancelled=self.agenda.cancelled,worklets_throttled=self.agenda.throttled,
+            peak_worklets=self.agenda.peak,shared_pending_hits=self.pending_hits,
+            worklet_evidence_retained=len(self.agenda.evidence),worklet_evidence_dropped=self.agenda.evidence_dropped,
+            context_spaces=len(self.contexts),context_candidates=sum(len(x.edges) for x in self.contexts.values()),
+            observed_inference_edges=len(self.frontier.edges),dropped_inference_edges=self.frontier.dropped,
+            equality_aliases=len(self.equivalence.nodes),equality_union_edges=len(self.equivalence.edges),
+            recursive_definitions=len(self.recursive.entries),recursive_offers=len(self.recursive.offers),recursive_reuses=len(self.recursive.successes),recursive_failures=len(self.recursive.failures),
+            derived_library_size=len(self.learn.entries),grammar_definitions=len(self.growth.defs) if self.growth else 0,
+            grammar_invocations=sum(self.growth.used.values()) if self.growth else 0,
+            grammar_trial_records=len(self.growth.trials) if self.growth else 0,
+            grammar_named_probe_records=len(self.growth.use_evidence) if self.growth else 0,
+            alias_prefix_records=len(self.aliases.rows),alias_deferrals=len(self.aliases.deferred),
+            repair_attempted=self.repair_attempted,meta_attempted=self.meta_attempted,meta_policy_active=bool(self.meta_lease),meta_lease_remaining=self.meta_lease,
+            task_fragment_names=len(self.fragments.names),task_fragment_probes=sum(len(v) for v in self.fragments.probes.values()),
+            task_fragment_closed=len(self.fragments.closed))
+        if self.services.has_state():
+            out.update(service_examples=len(self.services.examples),service_contracts=len(self.services.entries),service_offers=len(self.services.offers),service_uses=len(self.services.uses),service_refusals=len(self.services.refusals))
+        if self.information.pending or self.information.attempted:
+            out.update(information_attempts=len(self.information.attempted),information_offers=len(self.information.offers),information_reports=sum(q.op=='task/information' for q in self.tasks.memo),representation_reports=sum(q.op=='task/representation' for q in self.tasks.memo))
+        return out

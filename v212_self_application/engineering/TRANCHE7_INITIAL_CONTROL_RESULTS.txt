@@ -1,0 +1,23 @@
+test_actual_economic_retirement_and_atomic_fallback (tranche7_controls.FragmentControls.test_actual_economic_retirement_and_atomic_fallback) ... ok
+test_empty_start_then_live_names_and_factored_grants (tranche7_controls.FragmentControls.test_empty_start_then_live_names_and_factored_grants) ... ok
+test_exact_bundle_sharing_and_foreign_scope_rejection (tranche7_controls.FragmentControls.test_exact_bundle_sharing_and_foreign_scope_rejection) ... ok
+test_exact_resume_acquired_name (tranche7_controls.FragmentControls.test_exact_resume_acquired_name) ... ok
+test_exact_resume_applied_grant (tranche7_controls.FragmentControls.test_exact_resume_applied_grant) ... ok
+test_exact_resume_partial_source (tranche7_controls.FragmentControls.test_exact_resume_partial_source) ... ok
+test_grant_requires_all_exact_checked_records_and_scope (tranche7_controls.FragmentControls.test_grant_requires_all_exact_checked_records_and_scope) ... ok
+test_live_policy_bundle_reuse (tranche7_controls.FragmentControls.test_live_policy_bundle_reuse) ... ERROR
+test_name_cannot_be_formed_from_one_episode_or_foreign_binding (tranche7_controls.FragmentControls.test_name_cannot_be_formed_from_one_episode_or_foreign_binding) ... ok
+
+======================================================================
+ERROR: test_live_policy_bundle_reuse (tranche7_controls.FragmentControls.test_live_policy_bundle_reuse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/fc3bd14b7cf8/PSolver/v212_self_application/engineering/tranche7_controls.py", line 122, in test_live_policy_bundle_reuse
+    self.assertGreater(row['shared_replay_nodes'],0)
+                       ~~~^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'shared_replay_nodes'
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.071s
+
+FAILED (errors=1)
