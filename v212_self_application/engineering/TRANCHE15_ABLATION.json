@@ -1,0 +1,54 @@
+{
+  "scope": "exposed in-process engineering ablation; suppress only recursive offers; source induction retained in both arms",
+  "primary_discovery": false,
+  "rows": [
+    {
+      "fixture": "true",
+      "recursive_activation": false,
+      "paid": 24819,
+      "status": "certificate_candidate",
+      "recursive_definitions": 1,
+      "offers": 0,
+      "reuses": 0,
+      "failures": 0,
+      "checked_calls": 0,
+      "original_certificate_checked": true
+    },
+    {
+      "fixture": "true",
+      "recursive_activation": true,
+      "paid": 25607,
+      "status": "certificate_candidate",
+      "recursive_definitions": 1,
+      "offers": 2,
+      "reuses": 2,
+      "failures": 0,
+      "checked_calls": 3,
+      "original_certificate_checked": true
+    },
+    {
+      "fixture": "false-terminal",
+      "recursive_activation": false,
+      "paid": 42298,
+      "status": "unresolved",
+      "recursive_definitions": 1,
+      "offers": 0,
+      "reuses": 0,
+      "failures": 0,
+      "checked_calls": 0,
+      "original_certificate_checked": false
+    },
+    {
+      "fixture": "false-terminal",
+      "recursive_activation": true,
+      "paid": 44469,
+      "status": "unresolved",
+      "recursive_definitions": 1,
+      "offers": 2,
+      "reuses": 1,
+      "failures": 1,
+      "checked_calls": 2,
+      "original_certificate_checked": false
+    }
+  ]
+}

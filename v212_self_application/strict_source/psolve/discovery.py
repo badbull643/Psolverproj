@@ -7,6 +7,7 @@ backpressure concern worklets, never a mathematical carrier or answer.
 """
 from . import base_objects as O,proof_rules as Q,syntax_growth as G,program_learning as L,programs as P,learned_dispatch as V,structural_tasks as T
 from .task_runtime import TaskRuntime
+from . import recursive_programs as R
 from . import scoped_proof as C,context_space as CS,support_tasks as S,dependent_build as DB,typed_repair as TR
 from .worklets import Worklets
 from . import meta_policy as M,task_composition as F,meta_portfolio as MP
@@ -20,7 +21,7 @@ from .residual_unified import Stop
 class Discovery:
     def __init__(self,a,m,task,config):
         self.a,self.m,self.task,self.config=a,m,task,config
-        self.growth=None;self.learn=L.Programs(a,m,config['library_cap'])
+        self.growth=None;self.learn=L.Programs(a,m,config['library_cap']);self.recursive=R.Book(a,m)
         self.events=[];self.tasks=TaskRuntime(a,m,config['frontier_states'],self.log)
         self.root=self.tasks.goal(self.tasks.leaf(task));self.contexts={};self.cut_attempted=False
         self.agenda=Worklets(a,m,config['frontier_states'],self.log)
@@ -47,11 +48,15 @@ class Discovery:
 
     def log(self,event):self.events.append(event)
 
-    def revision(self):return len(self.learn.entries)+len(self.growth.defs)
+    def revision(self):return len(self.learn.entries)+len(self.growth.defs)+len(self.recursive.entries)
 
     def open_group(self,t,depth,priority):
         a=self.a;g=self.tasks.goal(t);self.m.pay('agenda_open')
         self.agenda.open_group(t,depth,self.revision())
+        if t.op=='task/recursive-call':
+            if R.parts(a,t)[1] not in self.recursive.entries.values():raise Invalid('unadmitted recursive name')
+            self.agenda.spawn(t,'recursive','recursive-call',a.call('worklet/recursive-call',a.atom(None),a.atom(None),a.seq()),priority)
+            return
         if t.op=='task/portfolio':
             self.agenda.spawn(t,'meta','portfolio-trial',a.call('worklet/portfolio-trial',a.seq()),priority)
             return
@@ -71,6 +76,13 @@ class Discovery:
             plan=DB.return_plan(a,t)
             self.agenda.spawn(t,'return','return',a.call('worklet/return-build',plan),priority)
             return
+        q=self.recursive.offer(t)
+        if q is not None:
+            self.agenda.spawn(t,'recursive','recursive-demand',a.call('worklet/recursive-demand',q),priority)
+            self.log(dict(status='acquired_recursive_offered',task=a.pack(q),paid=self.m.paid))
+            # A bounded first opportunity, not pruning: ordinary producers
+            # remain ready and compete after the structural priority credit.
+            priority+=R.PROBE_CREDIT
         rules=[]
         for rule in Q.HEADS:
             self.m.pay('agenda_rule_head')
@@ -173,6 +185,8 @@ class Discovery:
             self.log(dict(status='acquired_capability',entry=a.pack(entry),paid=m.paid))
         entry=self.growth.observe(p)
         if entry is not None:self.log(dict(status='acquired_grammar_definition',entry=a.pack(entry),paid=m.paid))
+        entry=self.recursive.observe(self.tasks.memo[t],self.tasks.memo,self.learn) if self.learn.cap else None
+        if entry is not None:self.log(dict(status='acquired_recursive_definition',entry=a.pack(entry),paid=m.paid))
 
     def try_rule(self,j,rule,payload):
         a=self.a;m=self.m;g=self.tasks.goal(j.task)
@@ -516,6 +530,46 @@ class Discovery:
         self.log(dict(status='acquired_program_replayed',name=program.args[0].atom,proof=a.pack(value),program_steps=n,paid=m.paid))
         self.settle(j,value,learned=True)
 
+    def recursive_demand_step(self,j):
+        a=self.a;q,=O.need(j.state,'worklet/recursive-demand',1)
+        kind,r=self.need_task(j,q,record=True)
+        if kind in ('open','pending'):return
+        if kind!='solved':
+            self.recursive.failures.append(q);self.finish_job(j,'bounded recursive demand '+kind);return
+        p=R.proof_from(a,q,r,self.tasks.memo)
+        if not any(row.args[0].op=='task/recursive-call' for row in r.args[2].args[1].args):
+            self.recursive.failures.append(q);self.finish_job(j,'recursive probe reached base only');return
+        self.recursive.successes.append(q)
+        self.log(dict(status='acquired_recursive_reused',task=a.pack(q),result=a.pack(r),paid=self.m.paid))
+        self.settle(j,p,learned=True)
+
+    def recursive_call_step(self,j):
+        a=self.a;t=j.task;g,e=R.parts(a,t);d=self.learn.dispatch
+        state,dep,rows=O.need(j.state,'worklet/recursive-call',3);none=a.atom(None)
+        try:
+            if state is none:
+                state=d.start(g,e.args[1])
+                if state is None:raise Invalid('recursive head mismatch')
+                j.state=a.call('worklet/recursive-call',state,none,rows);return
+            if dep is not none:
+                q=R.route(a,t,dep);kind,r=self.need_task(j,q,record=True)
+                self.log(dict(status='recursive_self_request' if q.op=='task/recursive-call' else 'recursive_base_request',
+                              name=e.args[0].atom,task=a.pack(t),dependency=a.pack(q),dependency_status=kind,paid=self.m.paid))
+                if kind in ('open','pending'):return
+                if kind!='solved':raise Invalid('bounded recursive dependency '+kind)
+                p=R.proof_from(a,q,r,self.tasks.memo);rows=a.seq(*rows.args,r)
+                action,value=d.fulfill(dep,p)
+            else:action,value=d.advance(state)
+            if action=='request':j.state=a.call('worklet/recursive-call',state,value,rows);return
+            if action=='continue':j.state=a.call('worklet/recursive-call',value,none,rows);return
+            if action!='done':raise Invalid('recursive continuation action')
+            result=self.tasks.complete_recursive(t,rows,value)
+        except R.ERRORS as ex:
+            self.finish_job(j,'recursive invocation rejected: '+str(ex));return
+        self.log(dict(status='recursive_invocation_checked',task=a.pack(t),result=a.pack(result),
+                      self_dependencies=sum(r.args[0].op=='task/recursive-call' for r in rows.args),paid=self.m.paid))
+        self.close_group(t,j);self._wake_completed()
+
     def maybe_meta(self):
         # One bounded opportunity after actual grammar work, not a supplied
         # mathematical task or a recursive optimisation cascade.
@@ -642,6 +696,8 @@ class Discovery:
             else:self.library_producer(j)
         elif j.kind=='edge':self.edge_step(j)
         elif j.kind=='program':self.program_step(j)
+        elif j.kind=='recursive-demand':self.recursive_demand_step(j)
+        elif j.kind=='recursive-call':self.recursive_call_step(j)
         elif j.kind=='return':self.return_step(j)
         elif j.kind=='build':self.build_step(j)
         elif j.kind=='repair-build':self.repair_build_step(j)
@@ -672,7 +728,7 @@ class Discovery:
         meta=a.call('meta/state',a.atom(self.meta_attempted),self.meta_job or none,a.atom(self.meta_lease),
                     self.meta_incumbent or none,self.meta_selection or none,a.atom(self.meta_used))
         return a.call('search/v212-fusion-snapshot',self.task,self.root,self.root_task,
-            self.growth.snapshot(),self.learn.snapshot(),self.agenda.snapshot(),self.tasks.snapshot(),
+            self.growth.snapshot(),a.call('library/program-bundle',self.learn.snapshot(),self.recursive.snapshot()),self.agenda.snapshot(),self.tasks.snapshot(),
             self.frontier.snapshot(),self.equivalence.snapshot(),
             a.seq(*(a.seq(t,a.datum(d)) for t,d in self.fail_scope.items())),
             a.datum(self.stats()),self.certificate if self.certificate is not None else a.atom(None),a.cache_state(),
@@ -691,8 +747,12 @@ class Discovery:
             raise Invalid('foreign structural checkpoint')
         obj=cls.__new__(cls);obj.a,obj.m,obj.task,obj.config=a,m,task,config;obj.root=root;obj.root_task=root_task
         obj.growth=G.Growth.restore(a,m,root,config['syntax_cost'],config['syntax_terms'],growth)
+        library,recursive=O.need(library,'library/program-bundle',2)
         obj.learn=L.Programs.restore(a,m,config['library_cap'],library);obj.events=[];obj.acquisition=None
         obj.tasks=TaskRuntime.restore(a,m,config['frontier_states'],obj.log,tasks)
+        obj.recursive=R.Book.restore(a,m,recursive,obj.tasks.memo)
+        for q in (*obj.tasks.active,*obj.tasks.memo,*obj.tasks.unresolved):
+            if q.op=='task/recursive-call' and R.parts(a,q)[1] not in obj.recursive.entries.values():raise Invalid('checkpoint unadmitted recursive task')
         if obj.tasks.leaf(task) is not root_task or obj.tasks.goal(root_task) is not root:
             raise Invalid('checkpoint original task binding')
         obj.contexts={}
@@ -734,7 +794,7 @@ class Discovery:
             raise Invalid('bounded outcome scope')
         if obj.tasks.completed:raise Invalid('checkpoint contains undelivered completions')
         if obj.tasks.goal(root_task) is not root:raise Invalid('root proof binding')
-        if set(obj.agenda.groups)!={t for t in obj.tasks.active if t.op in ('task/prove','task/return','task/support','task/policy','task/portfolio','task/build','task/repair')}:
+        if set(obj.agenda.groups)!={t for t in obj.tasks.active if t.op in ('task/prove','task/return','task/support','task/policy','task/portfolio','task/build','task/repair','task/recursive-call')}:
             raise Invalid('checkpoint task/worklet groups mismatch')
         stats=a.value(statistics);obj.repair_attempted=stats['repair_attempted']
         if type(obj.repair_attempted) is not bool:raise Invalid('checkpoint repair flag')
@@ -773,6 +833,23 @@ class Discovery:
                     g,r,_,_=O.need(nextstate,'search/continuation',4)
                     if g is not goal or r is not program:raise Invalid('checkpoint program request')
                     need=obj.tasks.proof_task(child)
+            elif j.kind=='recursive-demand':
+                need,=O.need(j.state,'worklet/recursive-demand',1)
+                if j.lane!='recursive' or need not in obj.recursive.offers or need.args[0] is not j.task:
+                    raise Invalid('checkpoint recursive demand')
+            elif j.kind=='recursive-call':
+                state,dep,rows=O.need(j.state,'worklet/recursive-call',3)
+                if j.lane!='recursive' or j.task.op!='task/recursive-call' or rows.kind!='tuple' or len(rows.args)>8:
+                    raise Invalid('checkpoint recursive worklet')
+                _,entry=R.parts(a,j.task)
+                if state is none:
+                    if dep is not none or rows.args:raise Invalid('checkpoint initial recursive call')
+                else:
+                    g,r,_,_=O.need(state,'search/continuation',4)
+                    if g is not goal or r is not entry.args[1]:raise Invalid('checkpoint recursive continuation')
+                    if any(obj.tasks.memo.get(row.args[0]) is not row for row in rows.args):raise Invalid('checkpoint recursive registers')
+                    R.validate_prefix(a,j.task,state,dep,rows.args,obj.tasks.memo)
+                    if dep is not none:need=R.route(a,j.task,dep)
             elif j.kind=='portfolio-request':
                 need,=O.need(j.state,'worklet/portfolio-request',1)
                 if j.lane!='meta' or j.key is not obj.meta_job or j.task is not root_task or MP.parts(a,need)[0] is not root_task:
@@ -884,6 +961,7 @@ class Discovery:
             context_spaces=len(self.contexts),context_candidates=sum(len(x.edges) for x in self.contexts.values()),
             observed_inference_edges=len(self.frontier.edges),dropped_inference_edges=self.frontier.dropped,
             equality_aliases=len(self.equivalence.nodes),equality_union_edges=len(self.equivalence.edges),
+            recursive_definitions=len(self.recursive.entries),recursive_offers=len(self.recursive.offers),recursive_reuses=len(self.recursive.successes),recursive_failures=len(self.recursive.failures),
             derived_library_size=len(self.learn.entries),grammar_definitions=len(self.growth.defs) if self.growth else 0,
             grammar_invocations=sum(self.growth.used.values()) if self.growth else 0,
             grammar_trial_records=len(self.growth.trials) if self.growth else 0,

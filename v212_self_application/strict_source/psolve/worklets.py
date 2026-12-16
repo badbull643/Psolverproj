@@ -11,8 +11,8 @@ from . import base_objects as O
 from .program_kernel import Invalid
 from .residual_unified import Stop
 
-KINDS=('producer','edge','program','return','support','cut','build','repair-build','policy-request','policy-trial','portfolio-request','portfolio-trial')
-LANES=('primitive','learned','context','return','support','cut','repair','meta')
+KINDS=('producer','edge','program','return','support','cut','build','repair-build','recursive-demand','recursive-call','policy-request','policy-trial','portfolio-request','portfolio-trial')
+LANES=('primitive','learned','context','return','support','cut','repair','recursive','meta')
 
 def policy_parts(a,p):
     rank,width,boundary=O.need(p,'strategy/worklet-policy',3)

@@ -8,6 +8,7 @@ No inherited mathematical adapter or evaluator is available.
 from . import base_objects as O, base_engine as B, structural_tasks as T
 from . import proof_rules as Q, programs as P, scoped_proof as C, support_tasks as S
 from . import meta_policy as M, task_composition as F, meta_portfolio as MP, dependent_build as DB, typed_repair as TR
+from . import recursive_programs as R
 from .program_kernel import Invalid
 from .residual_unified import Stop
 
@@ -27,11 +28,11 @@ class TaskRuntime:
 
     def goal(self,t):
         if t.op in ('task/evaluate','task/reduce','task/subtask','task/name'):t=self.leaf(t)
-        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build','task/repair') else t)[0]
+        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build','task/repair','task/recursive-call') else t)[0]
 
     def context(self,t):
         if t.op in ('task/evaluate','task/reduce','task/subtask','task/name'):t=self.leaf(t)
-        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build','task/repair') else t)[1]
+        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build','task/repair','task/recursive-call') else t)[1]
 
     def leaf(self,t):
         # Structural wrapper traversal only; no solved dependency supplied.
@@ -61,6 +62,7 @@ class TaskRuntime:
             return self.proof_task(g)
         if t.op=='task/subtask':return O.need(t,'task/subtask',1)[0]
         if t.op=='task/name':return O.need(O.need(t,'task/name',1)[0],'claim',2)[0]
+        if t.op=='task/recursive-call':R.parts(a,t);return None
         if t.op=='task/support':S.parts(a,t);return None
         if t.op=='task/policy':M.parts(a,t);return None
         if t.op=='task/portfolio':MP.parts(a,t);return None
@@ -131,6 +133,8 @@ class TaskRuntime:
         if parent is None:
             if self._active:raise Invalid('root while tasks are active')
         elif parent not in self._active:raise Invalid('request parent not active')
+        if t.op=='task/recursive-call' and (wrapper or owner is None or not R.allowed_parent(self.a,parent,t)):
+            raise Invalid('recursive call requires exact consumer or descending same-name call')
         if t.op=='task/repair':
             if parent is None or parent is not t.args[0] or wrapper or owner is None:
                 raise Invalid('repair requires actual consuming proof worklet')
@@ -282,6 +286,13 @@ class TaskRuntime:
         r=self._record(t,C.result_value(a,t),p);self._return_to_wrappers(t,r)
         return r
 
+    def complete_recursive(self,t,rows,proof):
+        self._top(t);a=self.a
+        p=a.call('evidence/recursive-call',t,rows,proof)
+        v=R.binding(a,self.m,t,p,self.memo)
+        r=self._record(t,v,p);self._return_to_wrappers(t,r)
+        return r
+
     def complete_repair(self,t):
         self._top(t);p=TR.compute(self.a,self.m,t,self.memo)
         v=TR.binding(self.a,self.m,t,p,self.memo)
@@ -362,6 +373,8 @@ class TaskRuntime:
             c=o.child(t,verification=True)
             if c is None and t.op=='task/support':
                 if v is not S.binding(a,t,p):raise Invalid('checkpoint support binding')
+            elif c is None and t.op=='task/recursive-call':
+                if v is not R.binding(a,a,t,p,o.memo):raise Invalid('checkpoint recursive result binding')
             elif c is None and t.op=='task/repair':
                 if v is not TR.binding(a,None,t,p,o.memo):raise Invalid('checkpoint typed repair binding')
             elif c is None and t.op=='task/build':

@@ -122,7 +122,7 @@ def main():
     try:
         if en.status=='ready':
             en.initialize()
-            en.log(dict(status='startup',derived_library_size=len(en.library.args),initial_grammar_definitions=len(en.growth.defs),initial_task_fragments=len(en.fragments.names),initial_fragment_sources=len(en.fragments.sources),initial_prior_knowledge=False,host_registry=['proof-local-prepare'],grammar_layers=en.grammar_layers,
+            en.log(dict(status='startup',derived_library_size=len(en.library.args),initial_grammar_definitions=len(en.growth.defs),initial_task_fragments=len(en.fragments.names),initial_fragment_sources=len(en.fragments.sources),initial_recursive_programs=len(en.recursive.entries),initial_prior_knowledge=False,host_registry=['proof-local-prepare'],grammar_layers=en.grammar_layers,
                         syntax_programs=len(en.pool.args),paid=m.paid,identity=ids))
             snapshot()
         while en.status=='searching':
