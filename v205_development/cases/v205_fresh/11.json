@@ -1,0 +1,94 @@
+{
+ "kind": "evaluate",
+ "parameters": {
+  "A": 121,
+  "H": 15,
+  "L": -15,
+  "P": 2
+ },
+ "schema": "psolver-v185",
+ "term": [
+  "term",
+  "exists",
+  [
+   [
+    "term",
+    "var",
+    [
+     [
+      "str",
+      "i"
+     ]
+    ]
+   ],
+   [
+    "term",
+    "dom_integers",
+    [
+     [
+      "term",
+      "param",
+      [
+       [
+        "str",
+        "L"
+       ]
+      ]
+     ],
+     [
+      "term",
+      "param",
+      [
+       [
+        "str",
+        "H"
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "term",
+    "eq",
+    [
+     [
+      "term",
+      "pow",
+      [
+       [
+        "term",
+        "var",
+        [
+         [
+          "str",
+          "i"
+         ]
+        ]
+       ],
+       [
+        "term",
+        "param",
+        [
+         [
+          "str",
+          "P"
+         ]
+        ]
+       ]
+      ]
+     ],
+     [
+      "term",
+      "param",
+      [
+       [
+        "str",
+        "A"
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ ]
+}

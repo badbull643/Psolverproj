@@ -1,0 +1,196 @@
+{
+ "acquired": [
+  {
+   "name": "acquired-0bd3862773b1e5589e8a",
+   "observations": 10,
+   "origins": [
+    "v202_fresh/01",
+    "v202_fresh/02",
+    "v202_fresh/05",
+    "v203_fresh/01",
+    "v203_fresh/02",
+    "v203_fresh/04",
+    "v203_fresh/05",
+    "v203_fresh/06",
+    "v203_fresh/07",
+    "v203_fresh/12"
+   ],
+   "primitive_only": false,
+   "shape": "('task/attained-extremum', 1, 'proof/recursive-attained', (('trace/host', 'point-candidates', 1), ('trace/request', 'task/nonnegative', 2)))"
+  },
+  {
+   "name": "acquired-bc010dc2e5a5afd7db35",
+   "observations": 10,
+   "origins": [
+    "v202_fresh/01",
+    "v202_fresh/02",
+    "v202_fresh/05",
+    "v203_fresh/01",
+    "v203_fresh/02",
+    "v203_fresh/04",
+    "v203_fresh/05",
+    "v203_fresh/06",
+    "v203_fresh/07",
+    "v203_fresh/12"
+   ],
+   "primitive_only": false,
+   "shape": "('task/dispatch-root', 1, 'proof/dispatch-root', (('trace/request', 'task/attained-extremum', 1),))"
+  },
+  {
+   "name": "acquired-5bd676842d0128daa208",
+   "observations": 28,
+   "origins": [
+    "v202_fresh/01",
+    "v202_fresh/02",
+    "v202_fresh/05",
+    "v203_fresh/01",
+    "v203_fresh/02",
+    "v203_fresh/04",
+    "v203_fresh/05",
+    "v203_fresh/06",
+    "v203_fresh/07",
+    "v203_fresh/12"
+   ],
+   "primitive_only": true,
+   "shape": "('task/equal', 3, 'proof/equal-ring', ())"
+  },
+  {
+   "name": "acquired-57230f4661a038a6609e",
+   "observations": 10,
+   "origins": [
+    "v202_fresh/01",
+    "v202_fresh/02",
+    "v202_fresh/05",
+    "v203_fresh/01",
+    "v203_fresh/02",
+    "v203_fresh/04",
+    "v203_fresh/05",
+    "v203_fresh/06",
+    "v203_fresh/07",
+    "v203_fresh/12"
+   ],
+   "primitive_only": false,
+   "shape": "('task/evaluate', 2, 'proof/recursive-evaluate', (('trace/request', 'task/attained-extremum', 1),))"
+  },
+  {
+   "name": "acquired-972c201d349c94a21249",
+   "observations": 10,
+   "origins": [
+    "v202_fresh/01",
+    "v202_fresh/02",
+    "v202_fresh/05",
+    "v203_fresh/01",
+    "v203_fresh/02",
+    "v203_fresh/04",
+    "v203_fresh/05",
+    "v203_fresh/06",
+    "v203_fresh/07",
+    "v203_fresh/12"
+   ],
+   "primitive_only": false,
+   "shape": "('task/nonnegative', 2, 'proof/recursive-cone', (('trace/host', 'ordered-context', 2), ('trace/host', 'generator-combinations', 0), ('trace/host', 'coefficient-obligations', 2), ('trace/request', 'task/nonnegative-linear', 3), ('trace/host', 'residual-obligation', 4), ('trace/request', 'task/square-decompose', 2)))"
+  },
+  {
+   "name": "acquired-b372b6005fdfaf8ed647",
+   "observations": 10,
+   "origins": [
+    "v202_fresh/01",
+    "v202_fresh/02",
+    "v202_fresh/05",
+    "v203_fresh/01",
+    "v203_fresh/02",
+    "v203_fresh/04",
+    "v203_fresh/05",
+    "v203_fresh/06",
+    "v203_fresh/07",
+    "v203_fresh/12"
+   ],
+   "primitive_only": true,
+   "shape": "('task/nonnegative-linear', 3, 'proof/nonnegative-linear', (('trace/host', 'linear-candidates', 1),))"
+  },
+  {
+   "name": "acquired-c7a417a13b46c21d6e24",
+   "observations": 22,
+   "origins": [
+    "v202_fresh/01",
+    "v202_fresh/02",
+    "v202_fresh/05",
+    "v203_fresh/01",
+    "v203_fresh/02",
+    "v203_fresh/04",
+    "v203_fresh/05",
+    "v203_fresh/06",
+    "v203_fresh/07",
+    "v203_fresh/12"
+   ],
+   "primitive_only": false,
+   "shape": "('task/square-decompose', 2, 'proof/square-step', (('trace/request', 'task/square-leading', 2), ('trace/host', 'square-candidates', 2), ('trace/host', 'identity-obligation', 5), ('trace/request', 'task/equal', 3), ('trace/request', 'task/square-decompose', 2)))"
+  },
+  {
+   "name": "acquired-7c08286ca21bb199a8c0",
+   "observations": 10,
+   "origins": [
+    "v202_fresh/01",
+    "v202_fresh/02",
+    "v202_fresh/05",
+    "v203_fresh/01",
+    "v203_fresh/02",
+    "v203_fresh/04",
+    "v203_fresh/05",
+    "v203_fresh/06",
+    "v203_fresh/07",
+    "v203_fresh/12"
+   ],
+   "primitive_only": true,
+   "shape": "('task/square-decompose', 2, 'proof/square-zero', (('trace/host', 'ring-zero', 2),))"
+  },
+  {
+   "name": "acquired-5bb48dcc3e865cfe3608",
+   "observations": 28,
+   "origins": [
+    "v202_fresh/01",
+    "v202_fresh/02",
+    "v202_fresh/05",
+    "v203_fresh/01",
+    "v203_fresh/02",
+    "v203_fresh/04",
+    "v203_fresh/05",
+    "v203_fresh/06",
+    "v203_fresh/07",
+    "v203_fresh/12"
+   ],
+   "primitive_only": true,
+   "shape": "('task/square-leading', 2, 'proof/square-leading', ())"
+  }
+ ],
+ "groups": 9,
+ "induction_paid": 55765,
+ "observed": 128,
+ "projected": 10,
+ "rejected": [],
+ "source_paid": 144150,
+ "work": {
+  "B_export": 3857,
+  "B_leading_select": 248,
+  "B_linear_check": 25,
+  "B_node": 26252,
+  "B_read": 1523,
+  "B_recursive_check": 77,
+  "B_term_read": 706,
+  "B_verify": 135,
+  "dispatch_expression": 1164,
+  "dispatch_projection": 88,
+  "dispatch_root_check": 10,
+  "dispatch_unify": 916,
+  "induce_projection_visit": 2563,
+  "induce_resolve": 1076,
+  "ordered_point_guard": 51,
+  "real_coefficient": 584,
+  "real_polynomial_node": 393,
+  "real_polynomial_power": 109,
+  "ring_add": 672,
+  "ring_pow": 1320,
+  "ring_product": 9676,
+  "ring_visit": 4320
+ }
+}
