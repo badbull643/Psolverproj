@@ -6,7 +6,7 @@ allowed={'__init__','base_engine','base_objects','compositional_objects','gramma
          'mission','program_kernel','reasoning','residual_unified','structural_identity','terms','patterns',
          'elementary','proof_rules','syntax_growth','discovery','worker','programs',
          'contextual','curriculum','definition_growth','finite_map','induce_core','learned_dispatch','portfolio','program_learning','structural_runtime','structural_tasks',
-         'task_runtime','proof_frontier','equivalence_graph','worklets','scoped_proof','context_space','support_tasks','alias_evidence','meta_policy','task_composition','curriculum_worker','acquisition_evidence','selective_activation','meta_portfolio','meta_economics','dependent_build','typed_repair','recursive_programs','information_tasks'}
+         'task_runtime','proof_frontier','equivalence_graph','worklets','scoped_proof','context_space','support_tasks','alias_evidence','meta_policy','task_composition','curriculum_worker','acquisition_evidence','selective_activation','meta_portfolio','meta_economics','dependent_build','typed_repair','recursive_programs','information_tasks','representation_tasks'}
 std={'dataclasses','fractions','json','collections','time','ast','hashlib','operator','itertools',
      'argparse','os','resource','pathlib','heapq'}
 deny={'scalar','evaluate_term','semantic_prepare','semantic_complete','finite','iterate','compile_term',
@@ -60,11 +60,14 @@ assert not recursive_calls.intersection({'step','fast','evaluate','scalar','vect
 info=ast.parse((root/'information_tasks.py').read_bytes())
 information_calls={n.func.attr for n in ast.walk(info) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute)}
 assert not information_calls.intersection({'step','fast','evaluate','scalar','vector','vector_eval','finite_bool','necessary_support','domain_values','solve','native','compile_term'}),information_calls
+rep=ast.parse((root/'representation_tasks.py').read_bytes())
+representation_calls={n.func.attr for n in ast.walk(rep) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute)}
+assert not representation_calls.intersection({'step','fast','evaluate','scalar','vector','vector_eval','finite_bool','necessary_support','domain_values','solve','native','compile_term'}),representation_calls
 # Compare exact inherited files (including V210 B objects) against F3.
 old=root.parents[2]/'v211_full_structure'/'strict_source'/'psolve'
 unchanged=[];modified=[]
 for f in sorted(old.glob('*.py')):
     (unchanged if f.read_bytes()==(root/f.name).read_bytes() else modified).append(f.name)
 assert modified==['curriculum.py','discovery.py','learned_dispatch.py','structural_runtime.py','syntax_growth.py','worker.py'],modified
-print(json.dumps(dict(inherited_byte_identical=unchanged,inherited_modified=modified,files=rows,host_registry=['proof-local-prepare'],mathematical_step_signatures=signatures,logical_heads=heads,typed_repair_denied_evaluator_calls_absent=True,recursive_programs_denied_evaluator_calls_absent=True,information_tasks_denied_evaluator_calls_absent=True,
+print(json.dumps(dict(inherited_byte_identical=unchanged,inherited_modified=modified,files=rows,host_registry=['proof-local-prepare'],mathematical_step_signatures=signatures,logical_heads=heads,typed_repair_denied_evaluator_calls_absent=True,recursive_programs_denied_evaluator_calls_absent=True,information_tasks_denied_evaluator_calls_absent=True,representation_tasks_denied_evaluator_calls_absent=True,
     limitations='Static inventory and denied-import/name checks only, not an independently proved semantic or OS isolation guarantee.'),indent=2))

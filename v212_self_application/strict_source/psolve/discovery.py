@@ -7,7 +7,7 @@ backpressure concern worklets, never a mathematical carrier or answer.
 """
 from . import base_objects as O,proof_rules as Q,syntax_growth as G,program_learning as L,programs as P,learned_dispatch as V,structural_tasks as T
 from .task_runtime import TaskRuntime
-from . import recursive_programs as R, information_tasks as I
+from . import recursive_programs as R, information_tasks as I, representation_tasks as RP
 from . import scoped_proof as C,context_space as CS,support_tasks as S,dependent_build as DB,typed_repair as TR
 from .worklets import Worklets
 from . import meta_policy as M,task_composition as F,meta_portfolio as MP
@@ -62,6 +62,10 @@ class Discovery:
             return
         if t.op=='task/policy':
             self.agenda.spawn(t,'meta','policy-trial',a.call('worklet/policy-trial',a.atom(None),a.atom(None)),priority)
+            return
+        if t.op=='task/representation':
+            if not RP.admitted(a,t,self.tasks.memo,self.information.offers):raise Invalid('unadmitted representation demand')
+            self.agenda.spawn(t,'information','representation-profile',a.call('worklet/representation-profile'),priority)
             return
         if t.op=='task/information':
             if t not in self.information.offers:raise Invalid('unadmitted information demand')
@@ -392,7 +396,7 @@ class Discovery:
         q=self.information.observe(self,j,edge,k,reason)
         if q is None:return
         self.agenda.spawn(j.task,'information','information-demand',
-                          a.call('worklet/information-demand',q,a.atom(None),a.atom(None),a.atom(0),a.seq()),j.priority)
+                          a.call('worklet/information-demand',q,a.atom(None),a.atom(None),a.atom(0),a.seq(),a.atom(None)),j.priority)
         self.log(dict(status='information_task_generated',task=a.pack(q),paid=self.m.paid))
 
     def information_profile_step(self,j):
@@ -403,16 +407,38 @@ class Discovery:
                       paid=self.m.paid))
         self.close_group(j.task,j);self._wake_completed()
 
+    def representation_profile_step(self,j):
+        a=self.a;r=self.tasks.complete_representation(j.task);p=r.args[2]
+        self.log(dict(status='representation_profile_checked',task=a.pack(j.task),profile=a.pack(p),
+                      retained=len(p.args[1].args[0].args),forgotten=len(p.args[1].args[1].args),
+                      classes=len(p.args[2].args),questions=len(p.args[4].args),paid=self.m.paid))
+        self.close_group(j.task,j);self._wake_completed()
+
     def information_demand_step(self,j):
-        a=self.a;q,r,plans,i,rows=O.need(j.state,'worklet/information-demand',5);none=a.atom(None)
+        a=self.a;q,r,plans,i,rows,rep=O.need(j.state,'worklet/information-demand',6);none=a.atom(None)
         if r is none:
             kind,r=self.need_task(j,q,record=True)
             if kind in ('open','pending'):return
             if kind!='solved':self.finish_job(j,'bounded information profile '+kind);return
             p=r.args[2]
             if r.args[1] is not I.binding(a,q,p) or self.tasks.memo.get(q) is not r:raise Invalid('foreign information result')
-            plans=I.plans(a,self.m,q,p)
-            j.state=a.call('worklet/information-demand',q,r,plans,i,rows)
+            j.state=a.call('worklet/information-demand',q,r,none,i,rows,none)
+            return
+        if plans is none:
+            # No profile on an empty boundary. Otherwise ask the engine
+            # to inspect its own frozen B demand, even if no plan survives.
+            if r.args[2].args[1].args:
+                t=RP.task(a,r)
+                if t not in self.tasks.memo and t not in self.tasks.unresolved and not self.tasks.is_active(t):
+                    self.log(dict(status='representation_task_generated',task=a.pack(t),paid=self.m.paid))
+                kind,rep=self.need_task(j,t,record=True)
+                if kind in ('open','pending'):return
+                if kind!='solved':rep=none
+            plans=I.plans(a,self.m,q,r.args[2])
+            if rep is not none:
+                if self.tasks.memo.get(RP.task(a,r)) is not rep:raise Invalid('foreign representation result')
+                plans=RP.order_plans(a,self.m,rep,plans)
+            j.state=a.call('worklet/information-demand',q,r,plans,i,rows,rep)
             self.log(dict(status='information_plans_generated',task=a.pack(q),plans=a.pack(plans),paid=self.m.paid))
             return
         if i.atom>=len(plans.args):self.finish_job(j,'bounded information plans exhausted');return
@@ -424,12 +450,15 @@ class Discovery:
         req=reqs.args[k]
         kind,result=self.need_task(j,req,record=True)
         self.log(dict(status='information_debt_request',task=a.pack(q),request=a.pack(req),dependency_status=kind,paid=self.m.paid))
+        if rep is not none and (question:=RP.question_for(self.m,rep,support.args[k])) is not None:
+            self.log(dict(status='representation_question_consumed',task=a.pack(rep.args[0]),question=a.pack(question),
+                          request=a.pack(req),dependency_status=kind,paid=self.m.paid))
         if kind in ('open','pending'):return
         if kind=='solved':
             I.record_proof(a,self.m,support.args[k],req,result,self.tasks.memo)
-            j.state=a.call('worklet/information-demand',q,r,plans,i,a.seq(*rows.args,result));return
+            j.state=a.call('worklet/information-demand',q,r,plans,i,a.seq(*rows.args,result),rep);return
         self.log(dict(status='information_plan_bounded_failure',task=a.pack(q),plan=a.pack(plan),reason=kind,paid=self.m.paid))
-        j.state=a.call('worklet/information-demand',q,r,plans,a.atom(i.atom+1),a.seq())
+        j.state=a.call('worklet/information-demand',q,r,plans,a.atom(i.atom+1),a.seq(),rep)
 
     def propose_cut(self,j,needs,k,reason):
         """V17/V18 root-relative obstruction -> one bounded optional cut.
@@ -751,6 +780,7 @@ class Discovery:
         elif j.kind=='build':self.build_step(j)
         elif j.kind=='repair-build':self.repair_build_step(j)
         elif j.kind=='support':self.support_step(j)
+        elif j.kind=='representation-profile':self.representation_profile_step(j)
         elif j.kind=='information-profile':self.information_profile_step(j)
         elif j.kind=='information-demand':self.information_demand_step(j)
         elif j.kind=='cut':self.cut_step(j)
@@ -842,6 +872,7 @@ class Discovery:
         obj.information=I.Book.restore(a,m,information,obj.frontier,obj.tasks.memo) if information is not None else I.Book(a,m)
         for q in (*obj.tasks.active,*obj.tasks.memo,*obj.tasks.unresolved):
             if q.op=='task/information' and q not in obj.information.offers:raise Invalid('checkpoint unadmitted information request')
+            if q.op=='task/representation' and not RP.admitted(a,q,obj.tasks.memo,obj.information.offers):raise Invalid('checkpoint unadmitted representation request')
         obj.equivalence=EqualityGraph.restore(a,m,config['frontier_states'],equivalence)
         obj.aliases=AliasEvidence.restore(a,m,config['frontier_states'],aliases)
         obj.fragments=F.Book.restore(a,m,config['frontier_states'],fragments,obj.tasks,obj.agenda)
@@ -850,7 +881,7 @@ class Discovery:
             raise Invalid('bounded outcome scope')
         if obj.tasks.completed:raise Invalid('checkpoint contains undelivered completions')
         if obj.tasks.goal(root_task) is not root:raise Invalid('root proof binding')
-        if set(obj.agenda.groups)!={t for t in obj.tasks.active if t.op in ('task/prove','task/return','task/support','task/policy','task/portfolio','task/build','task/repair','task/recursive-call','task/information')}:
+        if set(obj.agenda.groups)!={t for t in obj.tasks.active if t.op in ('task/prove','task/return','task/support','task/policy','task/portfolio','task/build','task/repair','task/recursive-call','task/information','task/representation')}:
             raise Invalid('checkpoint task/worklet groups mismatch')
         stats=a.value(statistics);obj.repair_attempted=stats['repair_attempted']
         if type(obj.repair_attempted) is not bool:raise Invalid('checkpoint repair flag')
@@ -931,15 +962,28 @@ class Discovery:
             elif j.kind=='information-profile':
                 if j.lane!='information' or j.task not in obj.information.offers or j.state is not a.call('worklet/information-profile') or j.status=='waiting':
                     raise Invalid('checkpoint information profile')
+            elif j.kind=='representation-profile':
+                if j.lane!='information' or not RP.admitted(a,j.task,obj.tasks.memo,obj.information.offers) or j.state is not a.call('worklet/representation-profile') or j.status=='waiting':
+                    raise Invalid('checkpoint representation profile')
             elif j.kind=='information-demand':
-                q,r,plans,i,rows=O.need(j.state,'worklet/information-demand',5)
+                q,r,plans,i,rows,rep=O.need(j.state,'worklet/information-demand',6)
                 if j.lane!='information' or q not in obj.information.offers or q.args[0] is not j.task or rows.kind!='tuple' or type(i.atom) is not int or i.atom<0:
                     raise Invalid('checkpoint information continuation')
                 if r is none:
-                    if plans is not none or i.atom or rows.args:raise Invalid('checkpoint initial information state')
+                    if plans is not none or i.atom or rows.args or rep is not none:raise Invalid('checkpoint initial information state')
                     need=q
+                elif plans is none:
+                    if obj.tasks.memo.get(q) is not r or i.atom or rows.args or rep is not none:raise Invalid('checkpoint representation request state')
+                    if r.args[2].args[1].args:need=RP.task(a,r)
                 else:
-                    if obj.tasks.memo.get(q) is not r or I.plans(a,a,q,r.args[2]) is not plans or i.atom>len(plans.args):raise Invalid('checkpoint information plan identity')
+                    if obj.tasks.memo.get(q) is not r:raise Invalid('checkpoint information result identity')
+                    expected=I.plans(a,a,q,r.args[2])
+                    if rep is not none:
+                        if obj.tasks.memo.get(RP.task(a,r)) is not rep:raise Invalid('checkpoint representation result identity')
+                        expected=RP.order_plans(a,a,rep,expected)
+                    elif r.args[2].args[1].args and RP.task(a,r) in obj.tasks.memo:
+                        raise Invalid('checkpoint omitted checked representation result')
+                    if expected is not plans or i.atom>len(plans.args):raise Invalid('checkpoint information plan identity')
                     if i.atom==len(plans.args):
                         if rows.args:raise Invalid('checkpoint exhausted information plan')
                     else:
@@ -1046,5 +1090,5 @@ class Discovery:
             task_fragment_names=len(self.fragments.names),task_fragment_probes=sum(len(v) for v in self.fragments.probes.values()),
             task_fragment_closed=len(self.fragments.closed))
         if self.information.pending or self.information.attempted:
-            out.update(information_attempts=len(self.information.attempted),information_offers=len(self.information.offers),information_reports=sum(q.op=='task/information' for q in self.tasks.memo))
+            out.update(information_attempts=len(self.information.attempted),information_offers=len(self.information.offers),information_reports=sum(q.op=='task/information' for q in self.tasks.memo),representation_reports=sum(q.op=='task/representation' for q in self.tasks.memo))
         return out

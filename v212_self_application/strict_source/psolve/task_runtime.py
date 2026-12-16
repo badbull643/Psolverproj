@@ -8,7 +8,7 @@ No inherited mathematical adapter or evaluator is available.
 from . import base_objects as O, base_engine as B, structural_tasks as T
 from . import proof_rules as Q, programs as P, scoped_proof as C, support_tasks as S
 from . import meta_policy as M, task_composition as F, meta_portfolio as MP, dependent_build as DB, typed_repair as TR
-from . import recursive_programs as R, information_tasks as I
+from . import recursive_programs as R, information_tasks as I, representation_tasks as RP
 from .program_kernel import Invalid
 from .residual_unified import Stop
 
@@ -28,11 +28,11 @@ class TaskRuntime:
 
     def goal(self,t):
         if t.op in ('task/evaluate','task/reduce','task/subtask','task/name'):t=self.leaf(t)
-        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build','task/repair','task/recursive-call','task/information') else t)[0]
+        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build','task/repair','task/recursive-call','task/information','task/representation') else t)[0]
 
     def context(self,t):
         if t.op in ('task/evaluate','task/reduce','task/subtask','task/name'):t=self.leaf(t)
-        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build','task/repair','task/recursive-call','task/information') else t)[1]
+        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build','task/repair','task/recursive-call','task/information','task/representation') else t)[1]
 
     def leaf(self,t):
         # Structural wrapper traversal only; no solved dependency supplied.
@@ -65,6 +65,7 @@ class TaskRuntime:
         if t.op=='task/recursive-call':R.parts(a,t);return None
         if t.op=='task/support':S.parts(a,t);return None
         if t.op=='task/information':I.parts(a,t);return None
+        if t.op=='task/representation':RP.parts(a,t);return None
         if t.op=='task/policy':M.parts(a,t);return None
         if t.op=='task/portfolio':MP.parts(a,t);return None
         if t.op=='task/fuse':F.parts(a,t);return None
@@ -136,8 +137,11 @@ class TaskRuntime:
         elif parent not in self._active:raise Invalid('request parent not active')
         if t.op=='task/recursive-call' and (wrapper or owner is None or not R.allowed_parent(self.a,parent,t)):
             raise Invalid('recursive call requires exact consumer or descending same-name call')
-        if t.op=='task/information' and (parent is not t.args[0] or wrapper or owner is None):
+        if t.op in ('task/information','task/representation') and (parent is not t.args[0] or wrapper or owner is None):
             raise Invalid('information requires actual consuming proof worklet')
+        if t.op=='task/representation':
+            _,record,q,_=RP.parts(self.a,t)
+            if self.memo.get(q) is not record:raise Invalid('representation requires checked information dependency')
         if t.op=='task/repair':
             if parent is None or parent is not t.args[0] or wrapper or owner is None:
                 raise Invalid('repair requires actual consuming proof worklet')
@@ -308,6 +312,11 @@ class TaskRuntime:
         r=self._record(t,v,p);self._return_to_wrappers(t,r)
         return r
 
+    def complete_representation(self,t):
+        self._top(t);p=RP.compute(self.a,self.m,t,self.memo)
+        r=self._record(t,RP.binding(self.a,t,p),p);self._return_to_wrappers(t,r)
+        return r
+
     def complete_information(self,t):
         self._top(t);p=I.compute(self.a,self.m,t,self.memo)
         r=self._record(t,I.binding(self.a,t,p),p);self._return_to_wrappers(t,r)
@@ -381,6 +390,8 @@ class TaskRuntime:
             c=o.child(t,verification=True)
             if c is None and t.op=='task/support':
                 if v is not S.binding(a,t,p):raise Invalid('checkpoint support binding')
+            elif c is None and t.op=='task/representation':
+                if v is not RP.binding(a,t,p) or RP.compute(a,a,t,o.memo) is not p:raise Invalid('checkpoint representation result binding')
             elif c is None and t.op=='task/information':
                 if v is not I.binding(a,t,p) or I.compute(a,a,t,o.memo) is not p:raise Invalid('checkpoint information result binding')
             elif c is None and t.op=='task/recursive-call':
