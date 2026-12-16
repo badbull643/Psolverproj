@@ -1,0 +1,6 @@
+{
+  "schema": "psolver-v185",
+  "kind": "evaluate",
+  "parameters": {},
+  "term": "maximum(q,subsets(integers(1,21),4),total(u,q,u*u,True)-2*total(u,q,u,True),total(u,q,u,True)<=38)"
+}

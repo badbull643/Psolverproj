@@ -1,0 +1,80 @@
+{
+ "groups": [
+  {
+   "accepted": true,
+   "episodes": 10,
+   "name": "acquired-015a00a20c0df81cbd1f",
+   "origins": [
+    "regression_exposed/N5",
+    "regression_exposed/N6",
+    "regression_fresh/A2",
+    "regression_fresh/N3",
+    "v187_symbolic/02",
+    "v187_symbolic/03",
+    "v187_symbolic/05",
+    "v188_representation/05",
+    "v189_composition/08"
+   ],
+   "proof": "proof/compact-symbolic-fibre",
+   "shape": "('task/compact-component', 4, 'proof/compact-symbolic-fibre', (('trace/host', 'symbolic-fibre-plan', 1),))"
+  },
+  {
+   "accepted": false,
+   "episodes": 9,
+   "origins": [
+    "regression_exposed/N5",
+    "regression_exposed/N6",
+    "regression_fresh/A2",
+    "regression_fresh/N3",
+    "v187_symbolic/02",
+    "v187_symbolic/03",
+    "v187_symbolic/05",
+    "v188_representation/05",
+    "v189_composition/08"
+   ],
+   "reason": "CannotInduce('existing V207 proof family')",
+   "shape": "('task/evaluate', 2, 'proof/compact-product', (('trace/host', 'compact-partition', 1), ('trace/request-all',)))"
+  },
+  {
+   "accepted": true,
+   "episodes": 9,
+   "name": "acquired-363c33bed87f7776c08f",
+   "origins": [
+    "fresh_transfer/05",
+    "new_evaluate/06",
+    "regression_exposed/C2",
+    "regression_exposed/D1",
+    "regression_exposed/D3",
+    "regression_fresh/C1",
+    "regression_fresh/D4",
+    "v188_representation/06",
+    "v197_fresh/09"
+   ],
+   "proof": "proof/symbolic-root",
+   "shape": "('task/evaluate', 2, 'proof/symbolic-root', (('trace/host', 'symbolic-statistic-task', 1), ('trace/request', 'task/symbolic-statistic', 4)))"
+  },
+  {
+   "accepted": true,
+   "episodes": 9,
+   "name": "acquired-eb97cfc90db1aeceef0c",
+   "origins": [
+    "fresh_transfer/05",
+    "new_evaluate/06",
+    "regression_exposed/C2",
+    "regression_exposed/D1",
+    "regression_exposed/D3",
+    "regression_fresh/C1",
+    "regression_fresh/D4",
+    "v188_representation/06",
+    "v197_fresh/09"
+   ],
+   "proof": "proof/symbolic-statistic",
+   "shape": "('task/symbolic-statistic', 4, 'proof/symbolic-statistic', (('trace/host', 'symbolic-order', 1),))"
+  }
+ ],
+ "induction_paid": 20453,
+ "new": 3,
+ "sources": 18,
+ "teacher_paid": 310768,
+ "trace_conversion_paid": 1317305
+}
