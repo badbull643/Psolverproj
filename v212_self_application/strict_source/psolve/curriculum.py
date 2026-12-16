@@ -7,7 +7,7 @@ Source receipts are not proof memo entries in a later branch.
 from collections import Counter
 from . import base_objects as O,base_engine as B,mission as M,scoped_proof as C,proof_rules as Q
 from . import discovery as D,program_learning as L,induce_core as I,definition_growth as G
-from . import meta_policy as MP,task_composition as F,acquisition_evidence as AE,selective_activation as SA
+from . import meta_policy as MP,task_composition as F,acquisition_evidence as AE,selective_activation as SA,meta_economics as EC
 from .structural_runtime import RuntimeArena
 from .program_kernel import Invalid
 from .residual_unified import Stop
@@ -307,14 +307,14 @@ def select(a,reports):
 
 
 class Curriculum:
-    def __init__(self,a,m,config,p,reuse=True,selective=True,portfolio_experiments=True):
+    def __init__(self,a,m,config,p,reuse=True,selective=True,portfolio_experiments=True,economic_experiments=True):
         self.a,self.m,self.config=a,m,config;self.plan=p
         self.schedule=schedule(a,p);self.index=0;self.history=[];self.catalogue=empty_catalogue(a)
         self.selection=None;self.active=None;self.b=None;self.bm=None;self.branch_start=None
         self.active_prior=None;self.lease=0;self.base=None;self.setup_paid=0;self.ticks=0;self.events=[]
         if a.m is not None:self.attach_meter()
         self.regions=AE.Book(a,OuterArenaMeter(m),p,config,reuse)
-        self.selective=selective;self.selector=None;self.portfolio_experiments=portfolio_experiments and selective
+        self.selective=selective;self.selector=None;self.portfolio_experiments=portfolio_experiments and selective;self.economic_experiments=economic_experiments and self.portfolio_experiments
 
     def attach_meter(self):self.a.m=OuterArenaMeter(self.m)
 
@@ -398,6 +398,8 @@ class Curriculum:
                 if status=='certified':
                     C.replay(b,bm,en.root_task,en.certificate)
                     cert=a.unpack(b.pack(en.certificate))
+                if self.selector is not None and self.selector.economics is not None:
+                    proposals=self.selector.economics.records()
                 if role.atom in ('train','practice'):
                     if status=='certified' and en.certificate.op=='proof/step':
                         en.learn.observe(en.certificate);en.growth.observe(en.certificate)
@@ -479,16 +481,16 @@ class Curriculum:
             finally:b.m=old
         return a.call('session/state',self.plan,a.seq(*self.schedule),a.atom(self.index),a.seq(*self.history),self.catalogue,
                       self.selection or none,active,a.atom(self.ticks),
-                      a.call('session/portfolio-cache' if self.portfolio_experiments else 'session/selective-cache',a.cache_state(),self.regions.snapshot(),self.selector.snapshot() if self.selector is not None else none)
+                      a.call('session/economic-cache' if self.economic_experiments else 'session/portfolio-cache' if self.portfolio_experiments else 'session/selective-cache',a.cache_state(),self.regions.snapshot(),self.selector.snapshot() if self.selector is not None else none)
                       if self.selective else a.call('session/retained-cache',a.cache_state(),self.regions.snapshot()))
 
     @classmethod
-    def restore(cls,a,m,config,p,s,reuse=True,selective=True,portfolio_experiments=True):
+    def restore(cls,a,m,config,p,s,reuse=True,selective=True,portfolio_experiments=True,economic_experiments=True):
         plan0,rows,index,history,cat,selection,active,ticks,cache=O.need(s,'session/state',9)
         if plan0 is not p or rows.kind!='tuple' or history.kind!='tuple' or type(index.atom) is not int or index.atom!=len(history.args) or not 0<=index.atom<=len(rows.args) or type(ticks.atom) is not int or ticks.atom<0:
             raise Invalid('session checkpoint identity')
-        o=cls(a,m,config,p,reuse,selective,portfolio_experiments);none=a.atom(None);expected=schedule(a,p);prior=empty_catalogue(a);practiced=False;publication=None
-        if selective:arena_cache,region_state,selector_state=O.need(cache,'session/portfolio-cache' if o.portfolio_experiments else 'session/selective-cache',3)
+        o=cls(a,m,config,p,reuse,selective,portfolio_experiments,economic_experiments);none=a.atom(None);expected=schedule(a,p);prior=empty_catalogue(a);practiced=False;publication=None
+        if selective:arena_cache,region_state,selector_state=O.need(cache,'session/economic-cache' if o.economic_experiments else 'session/portfolio-cache' if o.portfolio_experiments else 'session/selective-cache',3)
         else:arena_cache,region_state=O.need(cache,'session/retained-cache',2);selector_state=none
         for i,r in enumerate(history.args):
             assignment,status,cert,bpaid,cost,steps,old,new,telemetry,origin,proposals,reason=O.need(r,'session/report',12)
@@ -497,6 +499,9 @@ class Curriculum:
             role,q,mode,_=assignment.args
             if old is not (empty_catalogue(a) if mode.atom=='cold' else prior):raise Invalid('foreign catalogue lineage')
             if role.atom not in ('train','practice') and new is not prior:raise Invalid('evaluation changed catalogue')
+            if role.atom not in ('train','practice'):
+                if o.economic_experiments and mode.atom=='candidate':EC.validate_records(a,proposals,old,q,cost.atom,m,history.args[:i])
+                elif proposals.kind!='tuple' or proposals.args:raise Invalid('foreign evaluation proposals')
             if status.atom=='certified':C.replay(a,m,q,cert)
             elif cert is not none:raise Invalid('bounded branch certificate')
             old_receipts=set(prior.args[2].args)

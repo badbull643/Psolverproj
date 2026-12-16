@@ -38,7 +38,7 @@ def restore(s,data=DATA):
     try:wire=a.pack(s.snapshot())
     finally:a.m=old
     b,n=arena();b.m=None
-    q=CU.plan(b,data);t=CU.Curriculum.restore(b,n,s.config,q,b.unpack(wire),selective=s.selective,portfolio_experiments=s.portfolio_experiments)
+    q=CU.plan(b,data);t=CU.Curriculum.restore(b,n,s.config,q,b.unpack(wire),selective=s.selective,portfolio_experiments=s.portfolio_experiments,economic_experiments=s.economic_experiments)
     n.paid=s.m.paid;n.count=collections.Counter(s.m.count);t.attach_meter()
     return t
 

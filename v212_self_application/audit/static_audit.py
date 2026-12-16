@@ -6,7 +6,7 @@ allowed={'__init__','base_engine','base_objects','compositional_objects','gramma
          'mission','program_kernel','reasoning','residual_unified','structural_identity','terms','patterns',
          'elementary','proof_rules','syntax_growth','discovery','worker','programs',
          'contextual','curriculum','definition_growth','finite_map','induce_core','learned_dispatch','portfolio','program_learning','structural_runtime','structural_tasks',
-         'task_runtime','proof_frontier','equivalence_graph','worklets','scoped_proof','context_space','support_tasks','alias_evidence','meta_policy','task_composition','curriculum_worker','acquisition_evidence','selective_activation','meta_portfolio'}
+         'task_runtime','proof_frontier','equivalence_graph','worklets','scoped_proof','context_space','support_tasks','alias_evidence','meta_policy','task_composition','curriculum_worker','acquisition_evidence','selective_activation','meta_portfolio','meta_economics'}
 std={'dataclasses','fractions','json','collections','time','ast','hashlib','operator','itertools',
      'argparse','os','resource','pathlib','heapq'}
 deny={'scalar','evaluate_term','semantic_prepare','semantic_complete','finite','iterate','compile_term',

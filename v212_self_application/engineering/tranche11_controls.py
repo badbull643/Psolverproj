@@ -5,7 +5,7 @@ from psolve import curriculum as CU,meta_portfolio as MP
 from psolve.program_kernel import Invalid
 
 def new(data=DATA,cfg=CONFIG,experiments=True):
-    a,m=arena();return CU.Curriculum(a,m,cfg,CU.plan(a,data),portfolio_experiments=experiments)
+    a,m=arena();return CU.Curriculum(a,m,cfg,CU.plan(a,data),portfolio_experiments=experiments,economic_experiments=False)
 
 def inner(s,k):return [dict(e['event'],branch=e['branch']) for e in events(s,'curriculum_engine_event') if e['event']['status']==k]
 def summary(s):return [(r.args[0].args[0].atom,r.args[0].args[2].atom,r.args[1].atom) for r in s.history]

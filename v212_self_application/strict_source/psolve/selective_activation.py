@@ -5,7 +5,7 @@ activated. The original learned producer invokes this controller at its
 normal continuation boundary; no task result or mathematical prior.
 """
 from . import base_objects as O,learned_dispatch as V,definition_growth as G
-from . import scoped_proof as C,meta_portfolio as MP
+from . import scoped_proof as C,meta_portfolio as MP,meta_economics as EC
 from .program_kernel import Invalid
 
 PERIOD=8
@@ -34,6 +34,7 @@ class Selector:
             self.grammar_names[e.args[0].atom]=e
         for entries in self.byhead.values():entries.sort(key=lambda e:self.rank('program',e.args[0].args[0].atom))
         self.named_grammar=sorted(self.grammar_names,key=lambda n:self.rank('grammar',n))
+        self.economics=EC.Gate(self,restoring) if s.economic_experiments else None
     def rank(self,kind,name):
         hits,fail,paid=self.scores.get((kind,name),(0,0,0))
         # Actual observed checked success, failures and activation cost;
@@ -94,6 +95,7 @@ class Selector:
         # A bounded direct/subset lease does not permanently remove an offer.
         return False if restriction is not None else None
     def maybe_experiment(self):
+        if self.economics is not None:return self.economics.consider()
         en=self.en;b=self.b
         if not self.s.portfolio_experiments or en.meta_attempted or en.agenda.bias_kind is not None or self.s.lease:return
         # Only the next actually ready learned producer can request a test.
@@ -130,6 +132,8 @@ class Selector:
         return rows[0] if rows else None
     def apply_experiment(self,p):
         if self.experiment() is not p:raise Invalid('unbound portfolio result')
+        if self.economics is not None and not self.economics.completed(p):
+            self.en.log(dict(status='economy_live_route_retained',reason='incomplete or price exceeded observed credit',paid=self.m.paid));return
         self.experiment_until=self.en.expansions+MP.LEASE
         self.en.log(dict(status='portfolio_lease_applied',mask=p.args[2].atom,until=self.experiment_until,
                          demand=p.args[0].args[2].args[0].atom,paid=self.m.paid))
@@ -190,9 +194,12 @@ class Selector:
         return rows
     def snapshot(self):
         state=self.a.call('session/selective-activation',self.record,self.a.seq(*self.observed),self.a.atom(self.policy_done),self.a.seq(*self.transport))
-        if self.s.portfolio_experiments:return self.a.call('session/experimental-selector',state,self.a.atom(self.experiment_until))
+        if self.s.portfolio_experiments:state=self.a.call('session/experimental-selector',state,self.a.atom(self.experiment_until))
+        if self.economics is not None:state=self.a.call('session/economic-selector',state,self.economics.snapshot())
         return state
     def restore_checked(self,state):
+        economic=None
+        if self.economics is not None:state,economic=O.need(state,'session/economic-selector',2)
         if self.s.portfolio_experiments:
             state,until=O.need(state,'session/experimental-selector',2)
             if type(until.atom) is not int or until.atom<0 or until.atom>self.en.expansions+MP.LEASE:raise Invalid('foreign experiment lease')
@@ -239,3 +246,4 @@ class Selector:
                 if name not in self.programs or self.transport.get(self.programs[name]) is not e:raise Invalid('foreign experiment source')
         if self.experiment_until and (self.experiment() is None or self.experiment_until<=en.expansions):
             raise Invalid('foreign portfolio lease')
+        if self.economics is not None:self.economics.restore(economic)

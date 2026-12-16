@@ -478,6 +478,8 @@ class Discovery:
         if self.active is not None or self.meta_attempted or self.meta_job is not None:raise Invalid('portfolio unsafe boundary')
         a=self.a;self.meta_attempted=True
         t=MP.request(a,self.root_task,self.snapshot_object(),key,entries,quota)
+        gate=self.acquisition.economics if self.acquisition is not None else None
+        if gate is not None and (gate.duplicate(t) or not gate.authorize(t)):return
         j=self.agenda.spawn(self.root_task,'meta','portfolio-request',a.call('worklet/portfolio-request',t),0)
         self.meta_job=j.key
         self.log(dict(status='portfolio_task_generated',task=a.pack(t),offers=[x.args[0].args[0].atom for x in entries],quota=quota,paid=self.m.paid))
@@ -489,14 +491,19 @@ class Discovery:
         if kind=='solved':
             if self.acquisition is None:raise Invalid('portfolio missing source custody')
             self.acquisition.apply_experiment(p)
-        else:self.log(dict(status='portfolio_request_unresolved',outcome=kind,paid=self.m.paid))
+        else:
+            if self.acquisition is not None and self.acquisition.economics is not None:self.acquisition.economics.abandon('portfolio request unresolved')
+            self.log(dict(status='portfolio_request_unresolved',outcome=kind,paid=self.m.paid))
         self.meta_job=None;self.finish_job(j)
 
     def portfolio_trial_step(self,j):
         a=self.a;t=j.task;rows,=O.need(j.state,'worklet/portfolio-trial',1)
         n=1<<len(MP.parts(a,t)[4])
+        gate=self.acquisition.economics if self.acquisition is not None else None
+        if gate is not None and not gate.allow(t.args[5].atom if len(rows.args)<n else 1):
+            self.finish_job(j,'economic comparison reservation exhausted');return
         if len(rows.args)<n:
-            r=MP.run_trial(self,t,len(rows.args))
+            r=MP.run_trial(self,t,len(rows.args),full_wire=gate is not None)
             j.state=a.call('worklet/portfolio-trial',a.seq(*rows.args,r))
             self.log(dict(status='portfolio_trial_observed',report=a.pack(r),mask=r.args[1].atom,
                           outcome=r.args[2].atom,steps=r.args[3].atom,clone_paid=r.args[4].atom,

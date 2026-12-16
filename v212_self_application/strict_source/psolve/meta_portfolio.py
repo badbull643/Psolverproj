@@ -62,19 +62,25 @@ def admit(en,entry):
     en.learn.examples.setdefault(key,e0.args[2])
     return rule
 
-def run_trial(e,t,mask):
+def run_trial(e,t,mask,full_wire=False):
     from .discovery import Discovery
     a=e.a;outer=e.m
     root,snap,key,demand,offers,horizon,quota=parts(a,t)
     if type(mask) is not int or not 0<=mask<1<<len(offers):raise Invalid('portfolio arm')
-    start=outer.paid;wire=a.pack(snap);kw=a.pack(key)
-    ew=[a.pack(x) for i,x in enumerate(offers) if mask&(1<<i)]
+    start=outer.paid
+    if not full_wire:
+        wire=a.pack(snap);kw=a.pack(key)
+        ew=[a.pack(x) for i,x in enumerate(offers) if mask&(1<<i)]
     tm=M.TrialMeter(outer,quota);b=RuntimeArena(tm)
     steps=clone=activation=execution=0;phase='clone';status='trial-incomplete'
     results=a.seq();cert=a.atom(None);trace=a.seq();rw=cw=None;ids=()
+    old=a.m
+    if full_wire:a.m=tm
     try:
+        if full_wire:wire=a.pack(snap);kw=a.pack(key)
         s=b.unpack(wire);fork=Discovery.restore_object(b,tm,s.args[0],e.config,s)
         clone=tm.paid;phase='activation';j=fork.agenda.jobs[b.unpack(kw)]
+        if full_wire:ew=[a.pack(x) for i,x in enumerate(offers) if mask&(1<<i)]
         plans,i=O.need(j.state,'worklet/library',2)
         if plans is b.atom(None):plans=b.seq(*fork.learn.candidates(fork.tasks.goal(j.task)))
         if i.atom!=len(plans.args):raise Invalid('portfolio demand not exhausted')
@@ -90,15 +96,21 @@ def run_trial(e,t,mask):
         rw=b.pack(r);tm.pay('portfolio_trial_trace',1+len(fork.events))
         ids=tuple(x['worklet'] for x in fork.events if x['status']=='worklet_slice')
         if status=='certificate_candidate':cw=b.pack(fork.certificate)
+        if full_wire:
+            # Wire transport is real trial work; a cap hit discards partial
+            # evidence while retaining all paid units and original state.
+            rr=a.unpack(rw);tt=a.seq(*(a.atom(i) for i in ids));cc=a.unpack(cw) if cw is not None else cert
+            results,trace,cert=rr,tt,cc
         execution=tm.paid-clone-activation
     except M.TrialOuterStop:raise
     except Stop:status='trial-incomplete'
     except Invalid:status='trial-invalid'
+    finally:a.m=old
     if status in ('trial-invalid','trial-incomplete'):
         if phase=='clone':clone=tm.paid
         elif phase=='activation':activation=tm.paid-clone
         else:execution=tm.paid-clone-activation
-    else:
+    elif not full_wire:
         results=a.unpack(rw);trace=a.seq(*(a.atom(i) for i in ids))
         if cw is not None:cert=a.unpack(cw)
     paid=outer.paid-start
