@@ -1,0 +1,110 @@
+[
+ {
+  "cap": 300000,
+  "cohort": "v204_fresh",
+  "expected": null,
+  "id": "01",
+  "input": "cases/v204_fresh/01.json",
+  "statement": "Maximize 17-(2x-y-1)^4-(x+y-5)^2 on [-6,6]^2.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v204_fresh",
+  "expected": null,
+  "id": "02",
+  "input": "cases/v204_fresh/02.json",
+  "statement": "Minimize 9+(x-y+2z-4)^6+(x+y-4)^2+(z-2)^2 on [-5,5]^3.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v204_fresh",
+  "expected": null,
+  "id": "03",
+  "input": "cases/v204_fresh/03.json",
+  "statement": "Maximize 6x+2y-(x+y-2)^4 where x\u00b2+y\u00b2\u22642, x\u22641, x,y\u2208[-4,4].",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v204_fresh",
+  "expected": null,
+  "id": "04",
+  "input": "cases/v204_fresh/04.json",
+  "statement": "Maximize x+2y subject to x+2y+(x-y+1)^4+(x+y-3)^2\u22645 on [-5,5]^2.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v204_fresh",
+  "expected": null,
+  "id": "05",
+  "input": "cases/v204_fresh/05.json",
+  "statement": "Minimize 4+(x\u00b2+y\u00b2-13)^2+(2x-y-1)^2 in [0,5]^2.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v204_fresh",
+  "expected": null,
+  "id": "06",
+  "input": "cases/v204_fresh/06.json",
+  "statement": "Minimize x^4 y\u00b2+x\u00b2 y^4+64-12x\u00b2 y\u00b2 in [0,4]^2.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v204_fresh",
+  "expected": null,
+  "id": "07",
+  "input": "cases/v204_fresh/07.json",
+  "statement": "Sum 3i\u00b2-2j+1 for -3\u2264i\u226411 and 2\u2264j\u22648.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v204_fresh",
+  "expected": null,
+  "id": "08",
+  "input": "cases/v204_fresh/08.json",
+  "statement": "Count integer pairs in [-10,10]^2 with x+2y=4 or x-y=3.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v204_fresh",
+  "expected": null,
+  "id": "09",
+  "input": "cases/v204_fresh/09.json",
+  "statement": "Maximize 3x+4y over x\u00b2+y\u00b2\u22641 in [-2,2]^2.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v204_fresh",
+  "expected": null,
+  "id": "10",
+  "input": "cases/v204_fresh/10.json",
+  "statement": "Does an integer -12\u2264i\u226412 satisfy i\u00b2=81?",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v204_fresh",
+  "expected": null,
+  "id": "11",
+  "input": "cases/v204_fresh/11.json",
+  "statement": "Sum (i+j)^3 from 1\u2264i\u226412 and -2\u2264j\u22645.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v204_fresh",
+  "expected": null,
+  "id": "12",
+  "input": "cases/v204_fresh/12.json",
+  "statement": "Minimize 13+2(x-3)^2 on [-8,9].",
+  "training_overlap": false
+ }
+]
