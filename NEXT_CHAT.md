@@ -1,14 +1,16 @@
-# Continue Psolver G1 after V195
-Read v195_development/HANDOVER.md, RESULTS.md, THEORY.md, HARDCODED.md,
-ARCHIVE_REINTEGRATION.md, PROTOCOL.md and diagnostics/ADMISSION_FAILURES.md.
-Read relevant original historic sources and negative results during
-research, not just these summaries. V195 is a capability integration,
-not default promotion: recovered V188 breadth 16 but lost three exposed
-cases due expensive admission before retained execution, and serial
-beat retained. V194 remains better default. 550 runs, 513 checked exact
-answers, no false certificate/replay/exit/watchdog failures. V196 focus:
-conservative capability admission and shared agenda economics; reuse
-V132/V190/V184, then V128/V131 guarded contract learning and proof fragment
-mining. Full reproducible v195_complete.tar.xz contains unchanged inherited
-source, all new source/inputs/controls, full raw records, tests, replays,
-manifests and negative results. See REPRODUCE.md.
+# Continue Psolver G1 after V196
+Read v196_development/HANDOVER.md, RESULTS.md, THEORY.md, HARDCODED.md,
+ARCHIVE_REINTEGRATION.md, PROTOCOL.md, diagnostics/POSTPRIMARY_ECONOMICS.md.
+Read relevant historical sources/negative results before and throughout
+development. V196 actual shared V191 agenda and V132 scope check
+recovered all three V195 losses and retained V188 target recovery.
+862 runs, 825 checked results, no false/replay/process failures.
+V196 262/272 vs V194 261 and V195 259, zero losses, -3.13% total paid
+vs V194, -35.34% vs V195, CPU +8.96% vs V194. Preferred research base;
+keep V194 CPU baseline. All 16 fresh solved by all five arms, no
+blind independent holdout. V197 focus learning checked B contracts
+and validated activation from actual V128/V131/V132/V161/V182 archives;
+ablate supplied contract, attempt reconstruction and independent
+transfer, not more hardcoded route selection. Entire verified
+v196_complete.tar.xz contains inherited source, frozen inputs, raw
+runs, certificates/replays, failure records and reproduce/manifests.
