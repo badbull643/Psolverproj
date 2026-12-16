@@ -1,0 +1,10 @@
+observed 128 projected 10 groups 9 acquired 9 source paid 144150 induction paid 55765
+acquired-0bd3862773b1e5589e8a ('task/attained-extremum', 1, 'proof/recursive-attained', (('trace/host', 'point-candidates', 1), ('trace/request', 'task/nonnegative', 2))) 10 10
+acquired-bc010dc2e5a5afd7db35 ('task/dispatch-root', 1, 'proof/dispatch-root', (('trace/request', 'task/attained-extremum', 1),)) 10 10
+acquired-5bd676842d0128daa208 ('task/equal', 3, 'proof/equal-ring', ()) 10 28
+acquired-57230f4661a038a6609e ('task/evaluate', 2, 'proof/recursive-evaluate', (('trace/request', 'task/attained-extremum', 1),)) 10 10
+acquired-972c201d349c94a21249 ('task/nonnegative', 2, 'proof/recursive-cone', (('trace/host', 'ordered-context', 2), ('trace/host', 'generator-combinations', 0), ('trace/host', 'coefficient-obligations', 2), ('trace/request', 'task/nonnegative-linear', 3), ('trace/host', 'residual-obligation', 4), ('trace/request', 'task/square-decompose', 2))) 10 10
+acquired-b372b6005fdfaf8ed647 ('task/nonnegative-linear', 3, 'proof/nonnegative-linear', (('trace/host', 'linear-candidates', 1),)) 10 10
+acquired-c7a417a13b46c21d6e24 ('task/square-decompose', 2, 'proof/square-step', (('trace/request', 'task/square-leading', 2), ('trace/host', 'square-candidates', 2), ('trace/host', 'identity-obligation', 5), ('trace/request', 'task/equal', 3), ('trace/request', 'task/square-decompose', 2))) 10 22
+acquired-7c08286ca21bb199a8c0 ('task/square-decompose', 2, 'proof/square-zero', (('trace/host', 'ring-zero', 2),)) 10 10
+acquired-5bb48dcc3e865cfe3608 ('task/square-leading', 2, 'proof/square-leading', ()) 10 28

@@ -1,0 +1,800 @@
+[
+  {
+    "name": "evaluate-nonreal",
+    "head": [
+      "task/evaluate",
+      "$x",
+      "$params"
+    ],
+    "premises": [
+      [
+        "host",
+        "real-carrier",
+        [
+          "$task"
+        ],
+        false
+      ],
+      [
+        "host",
+        "old-evaluate",
+        [
+          "$task"
+        ],
+        "$w"
+      ]
+    ],
+    "result": "$w"
+  },
+  {
+    "name": "evaluate-real-strategy",
+    "head": [
+      "task/evaluate",
+      "$x",
+      "$params"
+    ],
+    "premises": [
+      [
+        "host",
+        "real-carrier",
+        [
+          "$task"
+        ],
+        true
+      ],
+      [
+        "host",
+        "strategy-evaluate",
+        [
+          "$task"
+        ],
+        "$w"
+      ]
+    ],
+    "result": "$w"
+  },
+  {
+    "name": "evaluate-real-agenda",
+    "head": [
+      "task/evaluate",
+      "$x",
+      "$params"
+    ],
+    "premises": [
+      [
+        "host",
+        "real-carrier",
+        [
+          "$task"
+        ],
+        true
+      ],
+      [
+        "host",
+        "shared-real-agenda",
+        [
+          "$task"
+        ],
+        "$w"
+      ]
+    ],
+    "result": "$w"
+  },
+  {
+    "name": "legacy-evaluate",
+    "head": [
+      "task/evaluate",
+      "$a0",
+      "$a1"
+    ],
+    "premises": [
+      [
+        "host",
+        "inherited",
+        [
+          "$task"
+        ],
+        "$w"
+      ]
+    ],
+    "result": "$w"
+  },
+  {
+    "name": "legacy-construct",
+    "head": [
+      "task/construct",
+      "$a0"
+    ],
+    "premises": [
+      [
+        "host",
+        "inherited",
+        [
+          "$task"
+        ],
+        "$w"
+      ]
+    ],
+    "result": "$w"
+  },
+  {
+    "name": "ring-normalize",
+    "head": [
+      "task/reduce",
+      "$a0",
+      "$a1"
+    ],
+    "premises": [
+      [
+        "host",
+        "ring_normal",
+        [
+          "$task"
+        ],
+        "$w"
+      ]
+    ],
+    "result": "$w"
+  },
+  {
+    "name": "compose",
+    "head": [
+      "task/reduce",
+      "$a0",
+      "$a1"
+    ],
+    "premises": [
+      [
+        "host",
+        "compose",
+        [
+          "$task"
+        ],
+        "$w"
+      ]
+    ],
+    "result": "$w"
+  },
+  {
+    "name": "telescope",
+    "head": [
+      "task/reduce",
+      "$a0",
+      "$a1"
+    ],
+    "premises": [
+      [
+        "host",
+        "telescope",
+        [
+          "$task"
+        ],
+        "$w"
+      ]
+    ],
+    "result": "$w"
+  },
+  {
+    "name": "combine-subpotentials",
+    "head": [
+      "task/potential",
+      "$a0",
+      "$a1",
+      "$a2"
+    ],
+    "premises": [
+      [
+        "host",
+        "combine",
+        [
+          "$task"
+        ],
+        "$w"
+      ]
+    ],
+    "result": "$w"
+  },
+  {
+    "name": "synthesize-difference",
+    "head": [
+      "task/potential",
+      "$a0",
+      "$a1",
+      "$a2"
+    ],
+    "premises": [
+      [
+        "host",
+        "synth",
+        [
+          "$task"
+        ],
+        "$w"
+      ]
+    ],
+    "result": "$w"
+  },
+  {
+    "name": "strategy-valid",
+    "head": [
+      "task/strategy-valid",
+      "$a0"
+    ],
+    "premises": [
+      [
+        "host",
+        "strategy_valid",
+        [
+          "$task"
+        ],
+        "$w"
+      ]
+    ],
+    "result": "$w"
+  },
+  {
+    "name": "elementary-rewrite",
+    "head": [
+      "task/rewrite",
+      "$a0",
+      "$a1"
+    ],
+    "premises": [
+      [
+        "host",
+        "rewrite",
+        [
+          "$task"
+        ],
+        "$w"
+      ]
+    ],
+    "result": "$w"
+  },
+  {
+    "name": "execute-strategy",
+    "head": [
+      "task/strategy-run",
+      "$a0",
+      "$a1"
+    ],
+    "premises": [
+      [
+        "host",
+        "run_strategy",
+        [
+          "$task"
+        ],
+        "$w"
+      ]
+    ],
+    "result": "$w"
+  },
+  {
+    "name": "finish-literal",
+    "head": [
+      "task/finish",
+      "$a0"
+    ],
+    "premises": [
+      [
+        "host",
+        "finish_literal",
+        [
+          "$task"
+        ],
+        "$w"
+      ]
+    ],
+    "result": "$w"
+  },
+  {
+    "name": "finish-ring",
+    "head": [
+      "task/finish",
+      "$a0"
+    ],
+    "premises": [
+      [
+        "host",
+        "finish_ring",
+        [
+          "$task"
+        ],
+        "$w"
+      ]
+    ],
+    "result": "$w"
+  },
+  {
+    "name": "finish-compose",
+    "head": [
+      "task/finish",
+      "$a0"
+    ],
+    "premises": [
+      [
+        "host",
+        "finish_compose",
+        [
+          "$task"
+        ],
+        "$w"
+      ]
+    ],
+    "result": "$w"
+  },
+  {
+    "name": "necessary-interval",
+    "head": [
+      "task/necessary-interval",
+      "$a0",
+      "$a1",
+      "$a2"
+    ],
+    "premises": [
+      [
+        "host",
+        "interval",
+        [
+          "$task"
+        ],
+        "$w"
+      ]
+    ],
+    "result": "$w"
+  },
+  {
+    "name": "restrict-carrier",
+    "head": [
+      "task/restrict-carrier",
+      "$a0",
+      "$a1",
+      "$a2"
+    ],
+    "premises": [
+      [
+        "host",
+        "restrict",
+        [
+          "$task"
+        ],
+        "$w"
+      ]
+    ],
+    "result": "$w"
+  },
+  {
+    "name": "refine-carriers",
+    "head": [
+      "task/refine-carriers",
+      "$a0"
+    ],
+    "premises": [
+      [
+        "host",
+        "refine",
+        [
+          "$task"
+        ],
+        "$w"
+      ]
+    ],
+    "result": "$w"
+  },
+  {
+    "name": "ring-equality",
+    "head": [
+      "task/equal",
+      "$l",
+      "$r",
+      "$s"
+    ],
+    "premises": [],
+    "result": [
+      "proof",
+      "$task",
+      [
+        "proof/equal-ring"
+      ]
+    ]
+  },
+  {
+    "name": "name",
+    "head": [
+      "task/name",
+      [
+        "claim",
+        "$child",
+        "$expected"
+      ]
+    ],
+    "premises": [
+      [
+        "request",
+        "$child",
+        "$expected",
+        "$w"
+      ]
+    ],
+    "result": [
+      "proof",
+      "$task",
+      [
+        "proof/name",
+        "$w"
+      ]
+    ]
+  },
+  {
+    "name": "delegate",
+    "head": [
+      "task/subtask",
+      "$child"
+    ],
+    "premises": [
+      [
+        "request",
+        "$child",
+        "$out",
+        "$w"
+      ]
+    ],
+    "result": [
+      "proof",
+      "$task",
+      [
+        "proof/subtask",
+        "$w"
+      ]
+    ]
+  },
+  {
+    "name": "compose-recursive-evaluation",
+    "head": [
+      "task/dispatch-root",
+      "$root"
+    ],
+    "premises": [
+      [
+        "request",
+        [
+          "task/attained-extremum",
+          "$root"
+        ],
+        "$v",
+        "$w"
+      ]
+    ],
+    "result": [
+      "proof",
+      "$task",
+      [
+        "proof/dispatch-root",
+        [
+          "proof",
+          "$root",
+          [
+            "proof/recursive-evaluate",
+            "$w"
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "compose-attainment",
+    "head": [
+      "task/attained-extremum",
+      "$root"
+    ],
+    "premises": [
+      [
+        "host",
+        "point-candidates",
+        [
+          "$root"
+        ],
+        "$point"
+      ],
+      [
+        "request",
+        [
+          "task/nonnegative",
+          "$root",
+          "$point"
+        ],
+        "$out",
+        "$child"
+      ]
+    ],
+    "result": [
+      "proof",
+      "$task",
+      [
+        "proof/recursive-attained",
+        "$child"
+      ]
+    ]
+  },
+  {
+    "name": "compose-cone",
+    "head": [
+      "task/nonnegative",
+      "$root",
+      "$point"
+    ],
+    "premises": [
+      [
+        "host",
+        "ordered-context",
+        [
+          "$root",
+          "$point"
+        ],
+        "$ctx"
+      ],
+      [
+        "host",
+        "generator-combinations",
+        [],
+        "$plan"
+      ],
+      [
+        "host",
+        "coefficient-obligations",
+        [
+          "$ctx",
+          "$plan"
+        ],
+        "$coeff"
+      ],
+      [
+        "request",
+        "$coeff",
+        "$weights",
+        "$fit"
+      ],
+      [
+        "host",
+        "residual-obligation",
+        [
+          "$ctx",
+          "$plan",
+          "$coeff",
+          "$weights"
+        ],
+        "$residual"
+      ],
+      [
+        "request",
+        "$residual",
+        "$truth",
+        "$child"
+      ]
+    ],
+    "result": [
+      "proof",
+      "$task",
+      [
+        "proof/recursive-cone",
+        "$plan",
+        "$fit",
+        "$child"
+      ]
+    ]
+  },
+  {
+    "name": "coefficient-fit",
+    "head": [
+      "task/nonnegative-linear",
+      "$cols",
+      "$rhs",
+      "$ids"
+    ],
+    "premises": [
+      [
+        "host",
+        "linear-candidates",
+        [
+          "$task"
+        ],
+        "$weights"
+      ]
+    ],
+    "result": [
+      "proof",
+      "$task",
+      [
+        "proof/nonnegative-linear",
+        "$weights"
+      ]
+    ]
+  },
+  {
+    "name": "square-leading",
+    "head": [
+      "task/square-leading",
+      "$p",
+      "$scope"
+    ],
+    "premises": [],
+    "result": [
+      "proof",
+      "$task",
+      [
+        "proof/square-leading"
+      ]
+    ]
+  },
+  {
+    "name": "square-zero",
+    "head": [
+      "task/square-decompose",
+      "$p",
+      "$scope"
+    ],
+    "premises": [
+      [
+        "host",
+        "ring-zero",
+        [
+          "$p",
+          "$scope"
+        ],
+        true
+      ]
+    ],
+    "result": [
+      "proof",
+      "$task",
+      [
+        "proof/square-zero"
+      ]
+    ]
+  },
+  {
+    "name": "compose-square",
+    "head": [
+      "task/square-decompose",
+      "$p",
+      "$scope"
+    ],
+    "premises": [
+      [
+        "request",
+        [
+          "task/square-leading",
+          "$p",
+          "$scope"
+        ],
+        true,
+        "$leading"
+      ],
+      [
+        "host",
+        "square-candidates",
+        [
+          "$p",
+          "$scope"
+        ],
+        [
+          "candidate/square",
+          "$c",
+          "$sq",
+          "$rest"
+        ]
+      ],
+      [
+        "host",
+        "identity-obligation",
+        [
+          "$p",
+          "$c",
+          "$sq",
+          "$rest",
+          "$scope"
+        ],
+        "$identity"
+      ],
+      [
+        "request",
+        "$identity",
+        true,
+        "$eq"
+      ],
+      [
+        "request",
+        [
+          "task/square-decompose",
+          "$rest",
+          "$scope"
+        ],
+        true,
+        "$child"
+      ]
+    ],
+    "result": [
+      "proof",
+      "$task",
+      [
+        "proof/square-step",
+        "$child",
+        "$eq"
+      ]
+    ]
+  },
+  {
+    "name": "compose-mined-square",
+    "head": [
+      "task/square-decompose",
+      "$p",
+      "$scope"
+    ],
+    "premises": [
+      [
+        "request",
+        [
+          "task/square-leading",
+          "$p",
+          "$scope"
+        ],
+        true,
+        "$leading"
+      ],
+      [
+        "host",
+        "square-candidates",
+        [
+          "$p",
+          "$scope"
+        ],
+        [
+          "candidate/square",
+          "$c",
+          "$sq",
+          "$rest"
+        ]
+      ],
+      [
+        "host",
+        "identity-obligation",
+        [
+          "$p",
+          "$c",
+          "$sq",
+          "$rest",
+          "$scope"
+        ],
+        "$identity"
+      ],
+      [
+        "request",
+        "$identity",
+        true,
+        "$eq"
+      ],
+      [
+        "request",
+        [
+          "task/square-decompose",
+          "$rest",
+          "$scope"
+        ],
+        true,
+        "$child"
+      ],
+      [
+        "host",
+        "mined-wrapper",
+        [
+          "$task",
+          "$child",
+          "$eq"
+        ],
+        "$w"
+      ]
+    ],
+    "result": "$w"
+  }
+]

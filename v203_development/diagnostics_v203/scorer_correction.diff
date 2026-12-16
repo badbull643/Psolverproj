@@ -1,0 +1,25 @@
+--- audit/score_v203.py	2026-12-16 02:31:12.664724688 +0000
++++ audit/score_v203_corrected.py	2026-12-16 02:34:18.125849285 +0000
+@@ -29,7 +29,7 @@
+                 mod=Q if mode=='ordered' else Z
+                 v,replay_paid=mod.verify(d,r['certificate'],j['cap'],time.monotonic()+30);assert E.norm(v)==r.get('answer')
+                 route,child,old,bounds=details(r['certificate'])
+-                a=O.Arena();a.unpack(r['certificate']);proof_counts=dict(collections.Counter(p.op for p in a.rows.values() if p.op and p.op.startswith('proof/')))
++                a=O.Arena();a.unpack(r['certificate']);proof_counts=dict(collections.Counter(p.args[1].op for p in a.rows.values() if p.op=='proof'))
+                 if route=='proof/recursive-evaluate':
+                     assert proof_counts.get('proof/recursive-cone') and proof_counts.get('proof/nonnegative-linear') and proof_counts.get('proof/square-zero')
+                     assert proof_counts.get('proof/equal-ring',0)>=proof_counts.get('proof/square-step',0)
+@@ -43,10 +43,10 @@
+           correct=bool(checked and ok),verified=verified,checked=checked,answer=r.get('answer'),reference=truth,root=route,child=child,
+           paid=r.get('total_paid',0),replay_paid=replay_paid,cpu=proc['cpu'],wall=proc['wall'],error=reason,watchdog=proc['watchdog'],exit=proc['exit'],failure=r.get('reason'),
+           recursive_stats=r.get('recursive_stats',{}),plan_events=r.get('plan_events',[]),proof_counts=proof_counts,square_hits=r.get('square_hits',[]),removed=proc['v202_ordered_files_removed'],square_library=proc['square_library_present'])
+-        E.dump(p/'replay.json',row);rows.append(row);g=ag[j['cohort']+'/'+mode]
++        E.dump(p/'replay_corrected.json',row);rows.append(row);g=ag[j['cohort']+'/'+mode]
+         for k,val in dict(total=1,correct=row['correct'],wrong_claim=verified and not ok,replay_errors=bool(reason),process_failures=proc['exit']!=0 or proc['watchdog'],ordered_root=route=='proof/ordered-evaluate',recursive_root=route=='proof/recursive-evaluate',mined_hit=bool(row['square_hits']),paid=row['paid'],replay_paid=replay_paid,cpu=row['cpu'],wall=row['wall']).items():g[k]+=val
+         print(j['cohort'],j['id'],mode,status,ok,checked,reason,flush=True)
+-    E.dump(ROOT/'summary_v203.json',dict(aggregates=ag,rows=rows))
+-    with (ROOT/'outcomes_v203.csv').open('w') as f:
++    E.dump(ROOT/'summary_v203_corrected.json',dict(aggregates=ag,rows=rows))
++    with (ROOT/'outcomes_v203_corrected.csv').open('w') as f:
+         w=csv.DictWriter(f,fieldnames=rows[0]);w.writeheader();w.writerows(rows)
+ if __name__=='__main__':main()
