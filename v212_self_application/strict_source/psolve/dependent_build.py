@@ -162,13 +162,13 @@ def instantiate(a,e,args,n,depth=0):
     elif e.op=='build/choose-tag':
         x,tag,yes,no=O.need(e,e.op,4)
         r=a.call(e.op,instantiate(a,x,args,n,depth+1),tag,instantiate(a,yes,args,n,depth+1),instantiate(a,no,args,n,depth+1))
-    elif e.op in ('build/checked-return','build/invoke','build/proof-request','build/record','build/define-service','build/typed-invoke','build/typed-value','build/learn-service','build/record-from','build/type'):
+    elif e.op in ('build/checked-return','build/invoke','build/proof-request','build/record','build/define-service','build/typed-invoke','build/typed-value','build/learn-service','build/record-from','build/type','build/synthesize'):
         if e.op=='build/record':
             tag,xs=O.need(e,e.op,2)
             if xs.kind!='tuple' or len(xs.args)>MAX_STEPS:raise Invalid('service object bound')
             r=a.call(e.op,tag,a.seq(*(instantiate(a,x,args,n,depth+1) for x in xs.args)))
         else:
-            xs=O.need(e,e.op,2 if e.op in ('build/proof-request','build/typed-value','build/learn-service','build/record-from','build/type') else 4 if e.op in ('build/define-service','build/typed-invoke') else 3)
+            xs=O.need(e,e.op,2 if e.op in ('build/proof-request','build/typed-value','build/learn-service','build/record-from','build/type') else 4 if e.op in ('build/define-service','build/typed-invoke','build/synthesize') else 3)
             r=a.call(e.op,*(instantiate(a,x,args,n,depth+1) for x in xs))
     else:raise Invalid('unsupported service template expression')
     validate(r,n,depth);return r
@@ -192,8 +192,8 @@ def scope_request(a,anchor,q):
         a.pay('B_service_scope_visit')
         if q.op=='task/subtask':q,=O.need(q,q.op,1)
         elif q.op=='task/name':q,_=O.need(O.need(q,q.op,1)[0],'claim',2)
-        elif q.op in ('task/prove','task/return','task/service'):
-            local=O.need(q,'task/service',3)[0] if q.op=='task/service' else C.claim_task(a,q)
+        elif q.op in ('task/prove','task/return','task/service','task/synthesize'):
+            local=O.need(q,'task/service',3)[0] if q.op=='task/service' else O.need(q,'task/synthesize',4)[0] if q.op=='task/synthesize' else C.claim_task(a,q)
             C.validate_task(a,local)
             if C.goal_context(a,anchor)[1] is not C.goal_context(a,local)[1]:raise Invalid('service request foreign proof context')
             return
@@ -237,8 +237,8 @@ def validate(e,n,depth=0):
         if tag.kind!='symbol' or not tag.atom.startswith('object/'):raise Invalid('structural choice tag')
         for y in (x,yes,no):validate(y,n,depth+1)
         return
-    if e.op in ('build/invoke','build/checked-return','build/proof-request','build/define-service','build/typed-invoke','build/typed-value','build/learn-service','build/record-from','build/type'):
-        for x in O.need(e,e.op,2 if e.op in ('build/proof-request','build/typed-value','build/learn-service','build/record-from','build/type') else 4 if e.op in ('build/define-service','build/typed-invoke') else 3):validate(x,n,depth+1)
+    if e.op in ('build/invoke','build/checked-return','build/proof-request','build/define-service','build/typed-invoke','build/typed-value','build/learn-service','build/record-from','build/type','build/synthesize'):
+        for x in O.need(e,e.op,2 if e.op in ('build/proof-request','build/typed-value','build/learn-service','build/record-from','build/type') else 4 if e.op in ('build/define-service','build/typed-invoke','build/synthesize') else 3):validate(x,n,depth+1)
         return
     if e.op=='build/record':
         tag,xs=O.need(e,e.op,2)
@@ -292,6 +292,12 @@ def resolve(a,m,e,rows,memo):
         r0,r1=(resolve(a,m,x,rows,memo) for x in e.args)
         try:return SL.derive(a,m,r0,r1,memo)
         except SL.ERRORS as exc:raise Invalid('structural grammar induction refused') from exc
+    if e.op=='build/synthesize':
+        from . import construction as GC
+        anchor,types,values,pattern=(resolve(a,m,x,rows,memo) for x in e.args)
+        if types.kind!='tuple' or values.kind!='tuple':raise Invalid('construction demand vectors')
+        q=GC.request(a,anchor,types.args,values.args,pattern)
+        GC.parts(a,q,memo);return q
     if e.op=='build/typed-invoke':
         anchor,d,args,signature=(resolve(a,m,x,rows,memo) for x in e.args)
         type_shape(a,signature)
@@ -338,6 +344,9 @@ def request_expr(a,m,e,rows,memo):
         elif leaf.op=='task/name':
             claim,=O.need(leaf,'task/name',1);leaf,_=O.need(claim,'claim',2)
         elif leaf.op=='task/service':service_parts(a,leaf,m,memo);return q
+        elif leaf.op=='task/synthesize':
+            from . import construction as GC
+            GC.parts(a,leaf,memo);return q
         elif leaf.op in ('task/prove','task/return','task/build'):return q
         else:raise Invalid('unsupported construction request type')
     raise Invalid('construction wrapper depth')
@@ -450,7 +459,7 @@ def abstract_plan(a,t,outtype):
         if e.op=='build/return-request':return a.call('build/checked-return',operand(e.args[0]),go(e.args[1]),go(e.args[2]))
         if e.op=='build/record':return a.call(e.op,e.args[0],a.seq(*(go(x) for x in e.args[1].args)))
         if e.op=='build/choose-tag':return a.call(e.op,go(e.args[0]),e.args[1],go(e.args[2]),go(e.args[3]))
-        if e.op in ('build/invoke','build/checked-return','build/proof-request','build/define-service','build/typed-invoke','build/typed-value','build/learn-service','build/record-from','build/type'):
+        if e.op in ('build/invoke','build/checked-return','build/proof-request','build/define-service','build/typed-invoke','build/typed-value','build/learn-service','build/record-from','build/type','build/synthesize'):
             return a.call(e.op,*(go(x) for x in e.args))
         raise Invalid('unsupported structural abstraction')
     body=tuple(go(x) for x in steps);result=go(out)

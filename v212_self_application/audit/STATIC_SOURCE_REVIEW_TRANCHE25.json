@@ -1,0 +1,1536 @@
+{
+  "inherited_byte_identical": [
+    "__init__.py",
+    "base_engine.py",
+    "base_objects.py",
+    "compositional_objects.py",
+    "contextual.py",
+    "definition_growth.py",
+    "elementary.py",
+    "finite_map.py",
+    "grammar_budget.py",
+    "induce_core.py",
+    "mission.py",
+    "patterns.py",
+    "portfolio.py",
+    "program_kernel.py",
+    "program_learning.py",
+    "programs.py",
+    "proof_rules.py",
+    "reasoning.py",
+    "residual_unified.py",
+    "structural_identity.py",
+    "structural_tasks.py",
+    "terms.py"
+  ],
+  "inherited_modified": [
+    "curriculum.py",
+    "discovery.py",
+    "learned_dispatch.py",
+    "structural_runtime.py",
+    "syntax_growth.py",
+    "worker.py"
+  ],
+  "files": [
+    {
+      "file": "__init__.py",
+      "sha256": "22a2f6501c2b33d7414a1b15281747270140f167b3e1af36b023032120bac7d4",
+      "bytes": 60,
+      "imports": [],
+      "functions": []
+    },
+    {
+      "file": "acquisition_evidence.py",
+      "sha256": "e9a44a7cc108be748c5d8cb371408b4f060d8bcdabfc1e1e683651bdb1cfaa7f",
+      "bytes": 5049,
+      "imports": [
+        ".base_objects",
+        ".program_kernel"
+      ],
+      "functions": [
+        "catalogue_parts",
+        "activation_parts",
+        "projection",
+        "__init__",
+        "lookup",
+        "publish_checked",
+        "snapshot",
+        "restore_checked",
+        "__init__",
+        "hit"
+      ]
+    },
+    {
+      "file": "alias_evidence.py",
+      "sha256": "bba4a64dec79af2b46ce3937ba87e1bdb81af48de19e39fd8a5d84e38b72617a",
+      "bytes": 5908,
+      "imports": [
+        ".base_objects,proof_rules,scoped_proof",
+        ".equivalence_graph",
+        ".program_kernel"
+      ],
+      "functions": [
+        "witness",
+        "__init__",
+        "binding",
+        "observe",
+        "consider",
+        "snapshot",
+        "restore"
+      ]
+    },
+    {
+      "file": "base_engine.py",
+      "sha256": "15fbb8c2c150c2658f6b0f1f5abdf15857e94591f8855e33f14285fabcc37f84",
+      "bytes": 1202,
+      "imports": [
+        ".base_objects,mission,reasoning",
+        ".program_kernel"
+      ],
+      "functions": [
+        "req",
+        "proof",
+        "declare",
+        "freeze_params",
+        "mission_task",
+        "mission"
+      ]
+    },
+    {
+      "file": "base_objects.py",
+      "sha256": "9a177bd23e76865674491c405e73690d4a28a81c3a74d4f9630c94f6b33d246d",
+      "bytes": 6127,
+      "imports": [
+        "dataclasses",
+        "fractions",
+        "json",
+        ".compositional_objects,reasoning,terms",
+        ".program_kernel",
+        ".finite_map"
+      ],
+      "functions": [
+        "need",
+        "show",
+        "op",
+        "args",
+        "__init__",
+        "pay",
+        "make",
+        "atom",
+        "symbol",
+        "call",
+        "seq",
+        "datum",
+        "value",
+        "term",
+        "to_term",
+        "pack",
+        "unpack",
+        "visit"
+      ]
+    },
+    {
+      "file": "class_matching.py",
+      "sha256": "e81b4982d04850430a8b70cf3e789a6199a8ef506295e9700dcc3d95f6784007",
+      "bytes": 11449,
+      "imports": [
+        ".base_objects,scoped_proof",
+        ".equivalence_graph",
+        ".program_kernel"
+      ],
+      "functions": [
+        "receipt",
+        "align",
+        "make_plan",
+        "reconstruct",
+        "__init__",
+        "find",
+        "edge_goal",
+        "replay_edge",
+        "path_scope",
+        "observe_record",
+        "walk",
+        "__init__",
+        "observe",
+        "offer",
+        "admitted",
+        "consume",
+        "retire",
+        "snapshot",
+        "has_state",
+        "restore"
+      ]
+    },
+    {
+      "file": "compositional_objects.py",
+      "sha256": "5530501318f63c55301fb6e814b931766b811f9bcc49cc919a347e65cc4204bf",
+      "bytes": 3141,
+      "imports": [
+        "fractions",
+        "time",
+        ".structural_identity"
+      ],
+      "functions": [
+        "__init__",
+        "_remember",
+        "_add",
+        "_intern",
+        "_compose",
+        "compose",
+        "children"
+      ]
+    },
+    {
+      "file": "construction.py",
+      "sha256": "0151f6c3a3cfa7928a5edb1cc35bea985a0cd08dc52cd6c7675e71230a907102",
+      "bytes": 18434,
+      "imports": [
+        ".base_objects,dependent_build,scoped_proof,service_learning",
+        ".program_kernel"
+      ],
+      "functions": [
+        "typ",
+        "request",
+        "pattern_shape",
+        "parts",
+        "matches",
+        "named_signature",
+        "collect",
+        "compatible",
+        "plan",
+        "invocation",
+        "state",
+        "state_parts",
+        "failures_check",
+        "restore_state",
+        "certificate",
+        "binding",
+        "return_demand",
+        "go",
+        "__init__",
+        "tick",
+        "leaf",
+        "vectors",
+        "options",
+        "fill_pattern",
+        "compile",
+        "plans",
+        "add",
+        "go",
+        "run",
+        "go"
+      ]
+    },
+    {
+      "file": "context_space.py",
+      "sha256": "9a41509d721fb76dc73e191d18b06dd6f88dd5cf96ec47f511fcbfc15511834a",
+      "bytes": 4967,
+      "imports": [
+        ".base_objects,scoped_proof,proof_rules",
+        ".program_kernel"
+      ],
+      "functions": [
+        "__init__",
+        "add",
+        "derive",
+        "register",
+        "advance",
+        "transport_to",
+        "snapshot",
+        "restore"
+      ]
+    },
+    {
+      "file": "contextual.py",
+      "sha256": "954af2119958a6f91c3f934304f9af6fbbcb97c581ce0c84ab1f3589b6c645b9",
+      "bytes": 8863,
+      "imports": [
+        "dataclasses",
+        "collections",
+        "json",
+        "time",
+        ".reasoning,terms"
+      ],
+      "functions": [
+        "checked_step",
+        "replay",
+        "key",
+        "assumptions",
+        "validate",
+        "to_data",
+        "from_data",
+        "to_data",
+        "from_data",
+        "to_data",
+        "from_data",
+        "run",
+        "__init__",
+        "program",
+        "add",
+        "instantiate"
+      ]
+    },
+    {
+      "file": "curriculum.py",
+      "sha256": "61c6b3885a8b5e1751c12cb90e4443a9c43c7e19941b3a53cb26766290c0187f",
+      "bytes": 38456,
+      "imports": [
+        "collections",
+        ".base_objects,base_engine,mission,scoped_proof,proof_rules",
+        ".discovery,program_learning,induce_core,definition_growth",
+        ".meta_policy,task_composition,acquisition_evidence,selective_activation,meta_economics,recursive_programs",
+        ".structural_runtime",
+        ".program_kernel",
+        ".residual_unified",
+        ".worker",
+        ".worker"
+      ],
+      "functions": [
+        "global_stop",
+        "plan",
+        "empty_catalogue",
+        "program_key",
+        "proof_sources",
+        "recursive_rows",
+        "check_inherited",
+        "sanitized_program",
+        "verify_catalogue",
+        "install",
+        "activate",
+        "install_checked_projection",
+        "publish",
+        "edge_parts",
+        "practice_parts",
+        "practice",
+        "schedule",
+        "select",
+        "__init__",
+        "pay",
+        "__init__",
+        "pay",
+        "hit",
+        "__init__",
+        "attach_meter",
+        "done",
+        "emit",
+        "flush_engine",
+        "arm_catalogue",
+        "start",
+        "release",
+        "telemetry",
+        "finish",
+        "advance",
+        "snapshot",
+        "restore"
+      ]
+    },
+    {
+      "file": "curriculum_worker.py",
+      "sha256": "4de72f251c1c3faa78111a261d0f54110f7babb3b65ecf18ca30dc6f212d54eb",
+      "bytes": 5246,
+      "imports": [
+        "argparse",
+        "collections",
+        "json",
+        "resource",
+        "time",
+        "pathlib",
+        ".curriculum,residual_unified",
+        ".worker",
+        ".program_kernel",
+        ".structural_runtime"
+      ],
+      "functions": [
+        "main",
+        "flush",
+        "snapshot"
+      ]
+    },
+    {
+      "file": "definition_growth.py",
+      "sha256": "5baa0b64dc785e25e09544f5fef277b5bd478f997698ebc9f85a0c53e1db8c64",
+      "bytes": 4502,
+      "imports": [
+        "hashlib",
+        "json",
+        "fractions",
+        ".program_kernel",
+        ".elementary,base_objects,proof_rules"
+      ],
+      "functions": [
+        "typed",
+        "canon",
+        "digest",
+        "decode_data",
+        "count_nodes",
+        "cost",
+        "infer",
+        "expanded",
+        "body_identity",
+        "name_of",
+        "as_b",
+        "syntactic_shape",
+        "generalize",
+        "expanded_size",
+        "plug",
+        "go",
+        "size",
+        "go"
+      ]
+    },
+    {
+      "file": "dependent_build.py",
+      "sha256": "d2170b6ce92208d2cd8b72615b5b210a2e9b2a0691ad1475c999d553a7917bd8",
+      "bytes": 26773,
+      "imports": [
+        ".base_objects,scoped_proof",
+        ".program_kernel",
+        ".service_learning",
+        ".construction",
+        ".construction"
+      ],
+      "functions": [
+        "type_shape",
+        "callable_check",
+        "typecheck",
+        "definition_parts",
+        "template_shape",
+        "service_definition",
+        "service_task",
+        "instantiate",
+        "service_parts",
+        "scope_request",
+        "parts",
+        "validate",
+        "checked",
+        "resolve",
+        "request_expr",
+        "proper_data",
+        "recursive_service_request",
+        "contract_request",
+        "prefix",
+        "next_request",
+        "certificate",
+        "binding",
+        "abstract_plan",
+        "abstract_checked_plan",
+        "return_plan",
+        "operand",
+        "go",
+        "lit",
+        "ref",
+        "pr",
+        "tup",
+        "name"
+      ]
+    },
+    {
+      "file": "discovery.py",
+      "sha256": "56069006148c4cba15c87169af556ad5ecdad533adb9b7b7e7b4392367547aa3",
+      "bytes": 85837,
+      "imports": [
+        ".base_objects,proof_rules,syntax_growth,program_learning,programs,learned_dispatch,structural_tasks",
+        ".task_runtime",
+        ".recursive_programs,information_tasks,representation_tasks,service_learning,class_matching,interface_reuse",
+        ".scoped_proof,context_space,support_tasks,dependent_build,typed_repair",
+        ".worklets",
+        ".construction",
+        ".meta_policy,task_composition,meta_portfolio",
+        ".proof_frontier",
+        ".equivalence_graph",
+        ".alias_evidence",
+        ".program_kernel",
+        ".residual_unified"
+      ],
+      "functions": [
+        "__init__",
+        "library",
+        "pool",
+        "grammar_layers",
+        "log",
+        "revision",
+        "open_group",
+        "initialize",
+        "_orphan",
+        "close_group",
+        "_wake_completed",
+        "finish_job",
+        "settle",
+        "try_rule",
+        "primitive",
+        "context_producer",
+        "library_producer",
+        "need",
+        "need_task",
+        "edge_step",
+        "propose_repair",
+        "repair_build_step",
+        "repair_step",
+        "propose_information",
+        "complete_profile",
+        "information_profile_step",
+        "representation_profile_step",
+        "information_demand_step",
+        "propose_cut",
+        "support_step",
+        "cut_step",
+        "build_step",
+        "synthesis_step",
+        "return_step",
+        "program_step",
+        "recursive_demand_step",
+        "recursive_call_step",
+        "maybe_meta",
+        "policy_request_step",
+        "policy_trial_step",
+        "begin_portfolio",
+        "portfolio_request_step",
+        "portfolio_trial_step",
+        "after_meta_lease",
+        "expand",
+        "snapshot_object",
+        "_snapshot_object",
+        "snapshot",
+        "restore",
+        "restore_object",
+        "stats",
+        "continuation"
+      ]
+    },
+    {
+      "file": "elementary.py",
+      "sha256": "cb56500b6b901f6672d58e660c0af392bb4cd0745cd06f2ce9e57b4e7a5efb35",
+      "bytes": 1946,
+      "imports": [
+        "operator",
+        "fractions",
+        ".program_kernel"
+      ],
+      "functions": [
+        "sort",
+        "step",
+        "integer_literal"
+      ]
+    },
+    {
+      "file": "equivalence_graph.py",
+      "sha256": "510c95f649780fe5dbee6cf06a47ab43c5186619b2fad97d8c074ccb983594fb",
+      "bytes": 6367,
+      "imports": [
+        "collections",
+        ".base_objects,proof_rules,terms",
+        ".program_kernel"
+      ],
+      "functions": [
+        "observed_dominance",
+        "__init__",
+        "find",
+        "intern",
+        "_merge",
+        "observe",
+        "edge_goal",
+        "replay_edge",
+        "path_scope",
+        "explain",
+        "snapshot",
+        "restore"
+      ]
+    },
+    {
+      "file": "finite_map.py",
+      "sha256": "197207d5f33f81e6a020ace99d4116dd656d5b7c939cc3537c39f731ed41ec26",
+      "bytes": 716,
+      "imports": [],
+      "functions": [
+        "__init__",
+        "__getitem__",
+        "__iter__",
+        "__len__",
+        "items",
+        "keys",
+        "values",
+        "__eq__",
+        "__hash__",
+        "__repr__"
+      ]
+    },
+    {
+      "file": "grammar_budget.py",
+      "sha256": "a11b119c9e07a0792796900baf4c9e02b742665f10a292ecc7bb6a5791fec699",
+      "bytes": 269,
+      "imports": [],
+      "functions": [
+        "comps"
+      ]
+    },
+    {
+      "file": "induce_core.py",
+      "sha256": "c25312818a7a7a40568fd390280924eeacc878e4bb2e117c4b8100bae12a7bf3",
+      "bytes": 5917,
+      "imports": [
+        "collections",
+        "hashlib",
+        "json",
+        ".base_objects,base_engine,learned_dispatch,residual_unified"
+      ],
+      "functions": [
+        "walk",
+        "shape",
+        "apply_paths",
+        "rehearse",
+        "__init__",
+        "variable",
+        "app",
+        "boolean",
+        "bind_output",
+        "resolve",
+        "rule",
+        "spine"
+      ]
+    },
+    {
+      "file": "information_tasks.py",
+      "sha256": "96a9c38676f834dffd4bc751c4ebdafd1a4822a9b0be77346c3daca1c177047c",
+      "bytes": 16267,
+      "imports": [
+        ".base_objects,scoped_proof,support_tasks,proof_rules",
+        ".program_kernel"
+      ],
+      "functions": [
+        "edge_parts",
+        "slice_graph",
+        "row_parts",
+        "parts",
+        "verify_sources",
+        "family",
+        "goal_profile",
+        "transport_links",
+        "compute",
+        "binding",
+        "plans",
+        "record_proof",
+        "close_plan",
+        "__init__",
+        "observe",
+        "snapshot",
+        "restore"
+      ]
+    },
+    {
+      "file": "interface_reuse.py",
+      "sha256": "1e3f10a3376b64c3c8d95ad3a35ecf4d2ad20b895a29a408230bb3f3620f96ea",
+      "bytes": 10454,
+      "imports": [
+        ".base_objects,information_tasks,representation_tasks,support_tasks",
+        ".program_kernel"
+      ],
+      "functions": [
+        "actual",
+        "information_shape",
+        "mapped_family",
+        "information",
+        "representation_shape",
+        "representation",
+        "transfer",
+        "mapped",
+        "__init__",
+        "observe",
+        "candidates",
+        "consume",
+        "snapshot",
+        "restore",
+        "indices"
+      ]
+    },
+    {
+      "file": "learned_dispatch.py",
+      "sha256": "7018ee0eeba47e281c4694289d1f9627989c859723e36370b39664732de1aa9f",
+      "bytes": 7759,
+      "imports": [
+        ".base_engine,base_objects,residual_unified",
+        ".proof_rules"
+      ],
+      "functions": [
+        "expr",
+        "lookup",
+        "match",
+        "bound",
+        "evaluate",
+        "compatible",
+        "__init__",
+        "admit",
+        "candidates",
+        "start",
+        "ready",
+        "advance",
+        "fulfill"
+      ]
+    },
+    {
+      "file": "meta_economics.py",
+      "sha256": "096c9cfb7cada3cc72aa5263d55a35b5ec0032b9a24ade71f2397eac7ba66f4a",
+      "bytes": 18012,
+      "imports": [
+        ".base_objects,learned_dispatch,scoped_proof,meta_portfolio",
+        ".program_kernel"
+      ],
+      "functions": [
+        "scope_parts",
+        "observation_parts",
+        "allocation",
+        "matching_history",
+        "reservation_parts",
+        "payoff",
+        "contrast_parts",
+        "validate_records",
+        "__init__",
+        "outer",
+        "index_direct",
+        "consider",
+        "credit",
+        "allow",
+        "authorize",
+        "duplicate",
+        "cancel",
+        "abandon",
+        "completed",
+        "records",
+        "snapshot",
+        "restore"
+      ]
+    },
+    {
+      "file": "meta_policy.py",
+      "sha256": "b824c28c406f660264bbd713aa85368a4a336ffc584f6d836cf2405705b9f9c8",
+      "bytes": 12052,
+      "imports": [
+        "collections",
+        ".base_objects,base_engine,scoped_proof",
+        ".worklets",
+        ".program_kernel",
+        ".residual_unified",
+        ".structural_runtime",
+        ".discovery"
+      ],
+      "functions": [
+        "opportunity",
+        "request",
+        "parts",
+        "run_trial",
+        "trial_parts",
+        "choose",
+        "report",
+        "binding",
+        "__init__",
+        "pay"
+      ]
+    },
+    {
+      "file": "meta_portfolio.py",
+      "sha256": "3faaf6c9430597c180a281612fdbaf6ed48b1fa5157541e6d6b1bf0739a9e529",
+      "bytes": 9640,
+      "imports": [
+        ".base_objects,base_engine,learned_dispatch,scoped_proof",
+        ".meta_policy",
+        ".program_kernel",
+        ".residual_unified",
+        ".structural_runtime",
+        ".discovery"
+      ],
+      "functions": [
+        "request",
+        "parts",
+        "admit",
+        "run_trial",
+        "trial_parts",
+        "choose",
+        "report",
+        "binding"
+      ]
+    },
+    {
+      "file": "mission.py",
+      "sha256": "7d3cea8e020939d7005d6eff3df3e79db39b4aaadcbe515c35ae934f20f95a09",
+      "bytes": 8051,
+      "imports": [
+        "ast",
+        "json",
+        "hashlib",
+        ".terms,reasoning"
+      ],
+      "functions": [
+        "literal",
+        "expr",
+        "validate",
+        "decode_term",
+        "normalize",
+        "digest",
+        "cut",
+        "contract",
+        "go",
+        "portable",
+        "sub"
+      ]
+    },
+    {
+      "file": "patterns.py",
+      "sha256": "c8a6e43723e493d143f3c5e28795ab49b16ea9d70ff54ab029115209e04bc53c",
+      "bytes": 147,
+      "imports": [
+        ".learned_dispatch"
+      ],
+      "functions": []
+    },
+    {
+      "file": "portfolio.py",
+      "sha256": "041aba4c1ed6be256321544f5bad52e0240e18cd0ab1bde6dc7c300e5eb1569c",
+      "bytes": 1080,
+      "imports": [
+        "itertools"
+      ],
+      "functions": [
+        "subsets",
+        "select_portfolio"
+      ]
+    },
+    {
+      "file": "program_kernel.py",
+      "sha256": "e62279b0ff0a5aa0a9d9e8ab140e7d59095e3c928af835875bad7af6fec29de2",
+      "bytes": 33,
+      "imports": [],
+      "functions": []
+    },
+    {
+      "file": "program_learning.py",
+      "sha256": "ca96057a12e1a1f8735ada60c29a1ae8cc7ff8864729a4ada925dbeeff3cd55f",
+      "bytes": 6895,
+      "imports": [
+        ".base_objects,proof_rules,learned_dispatch,induce_core,portfolio",
+        ".program_kernel"
+      ],
+      "functions": [
+        "__init__",
+        "control",
+        "cut",
+        "observe",
+        "refresh",
+        "candidates",
+        "record",
+        "snapshot",
+        "restore",
+        "visit"
+      ]
+    },
+    {
+      "file": "programs.py",
+      "sha256": "21a76b6da677d72e4350642ff7cd17e2d736edf63111a8ac77bb8acee74431a7",
+      "bytes": 4348,
+      "imports": [
+        "dataclasses",
+        ".base_objects,proof_rules",
+        ".program_kernel"
+      ],
+      "functions": [
+        "index",
+        "compose",
+        "cse",
+        "prune",
+        "from_proof",
+        "checked",
+        "__post_init__"
+      ]
+    },
+    {
+      "file": "proof_frontier.py",
+      "sha256": "4be19c467689b6c8b182f30f4ec403e3d4f33bfa21702ae7b8aea3f70bba8d67",
+      "bytes": 4386,
+      "imports": [
+        ".base_objects,proof_rules,scoped_proof",
+        ".program_kernel"
+      ],
+      "functions": [
+        "__init__",
+        "append",
+        "append_scoped",
+        "snapshot",
+        "restore",
+        "avoid"
+      ]
+    },
+    {
+      "file": "proof_rules.py",
+      "sha256": "4b6150f9a8fe894b1e6a44883219a9637bbc1e3a3ee56776545f23218bd86660",
+      "bytes": 7615,
+      "imports": [
+        ".base_objects,base_engine,reasoning,terms,patterns",
+        ".elementary",
+        ".program_kernel"
+      ],
+      "functions": [
+        "const",
+        "literal",
+        "head_matches",
+        "at",
+        "replace_at",
+        "sites",
+        "checked_premises",
+        "propose",
+        "proof",
+        "replay",
+        "local_prepare"
+      ]
+    },
+    {
+      "file": "reasoning.py",
+      "sha256": "1885db8d4363e21398a06d3f0952908a764bb0632eb46c061d2f79d1142784de",
+      "bytes": 7154,
+      "imports": [
+        "dataclasses",
+        "fractions",
+        "json",
+        ".terms"
+      ],
+      "functions": [
+        "encode",
+        "decode",
+        "same",
+        "instantiation_procedure",
+        "apply",
+        "to_data",
+        "to_data",
+        "from_data",
+        "verify",
+        "to_data",
+        "from_data",
+        "run"
+      ]
+    },
+    {
+      "file": "recursive_programs.py",
+      "sha256": "bc2f4e3bcb59bceaf4ea797190ac6876f81438ab3fb0e15802febf9363a99345",
+      "bytes": 16952,
+      "imports": [
+        "hashlib",
+        "json",
+        ".base_objects,scoped_proof,programs",
+        ".learned_dispatch,induce_core,program_learning",
+        ".program_kernel"
+      ],
+      "functions": [
+        "proper",
+        "key",
+        "source",
+        "derive",
+        "entry_parts",
+        "parts",
+        "call",
+        "route",
+        "open_contract",
+        "contract_route",
+        "verify_open_contract",
+        "allowed_parent",
+        "proof_from",
+        "replay",
+        "validate_prefix",
+        "binding",
+        "__init__",
+        "observe",
+        "offer",
+        "transferable",
+        "inherited_rows",
+        "from_transfer",
+        "snapshot",
+        "restore"
+      ]
+    },
+    {
+      "file": "representation_tasks.py",
+      "sha256": "e77605718cec7631b55219693ecc632662e70efd324e0364b7461f4ce146f21a",
+      "bytes": 6806,
+      "imports": [
+        ".base_objects,information_tasks",
+        ".program_kernel"
+      ],
+      "functions": [
+        "task",
+        "parts",
+        "admitted",
+        "vectors",
+        "compute",
+        "binding",
+        "order_plans",
+        "question_for"
+      ]
+    },
+    {
+      "file": "residual_unified.py",
+      "sha256": "9f42c887bd079e772cd3fd2d304d86b5399c3461b019c9cac97389e177943de6",
+      "bytes": 471,
+      "imports": [
+        "collections",
+        "time"
+      ],
+      "functions": [
+        "__init__",
+        "pay"
+      ]
+    },
+    {
+      "file": "scoped_proof.py",
+      "sha256": "b9468dc4d5ca9cef6de3843a273e168fb74e63ad658542b6c8fadf8120a166af",
+      "bytes": 9691,
+      "imports": [
+        ".base_objects,base_engine,contextual,reasoning,terms,proof_rules,elementary",
+        ".program_kernel"
+      ],
+      "functions": [
+        "empty",
+        "context",
+        "parts",
+        "extend",
+        "task",
+        "claim_task",
+        "return_task",
+        "goal_context",
+        "result_value",
+        "validate_task",
+        "derived",
+        "return_request",
+        "numeric_syntax",
+        "transport",
+        "checked_premises",
+        "proof",
+        "proof_parts",
+        "replay",
+        "replay_bundle",
+        "visit"
+      ]
+    },
+    {
+      "file": "selective_activation.py",
+      "sha256": "612948149a568f88ee41c65571b8eeb8e5d082453d5e5dffca05995b213a245a",
+      "bytes": 16088,
+      "imports": [
+        ".base_objects,learned_dispatch,definition_growth",
+        ".scoped_proof,meta_portfolio,meta_economics,acquisition_evidence",
+        ".program_kernel",
+        ".meta_policy"
+      ],
+      "functions": [
+        "__init__",
+        "rank",
+        "import_b",
+        "observe",
+        "program",
+        "maybe_experiment",
+        "experiment",
+        "apply_experiment",
+        "restriction",
+        "after_experiment",
+        "grammar",
+        "maybe_policy",
+        "telemetry",
+        "snapshot",
+        "restore_checked"
+      ]
+    },
+    {
+      "file": "service_learning.py",
+      "sha256": "ba1f25faa0890383fb25fea735ad5a5a2d81fd8839dd6a7b598eb872fd30eef7",
+      "bytes": 14066,
+      "imports": [
+        ".base_objects,dependent_build,scoped_proof",
+        ".induce_core",
+        ".program_kernel"
+      ],
+      "functions": [
+        "typed_interface",
+        "trace_length",
+        "source",
+        "signature",
+        "key",
+        "invocation",
+        "derive",
+        "verify_result",
+        "__init__",
+        "boolean",
+        "bind",
+        "translate",
+        "data",
+        "reg",
+        "request",
+        "body",
+        "__init__",
+        "has_state",
+        "observe",
+        "offer",
+        "admit",
+        "next_request",
+        "refuse",
+        "consume",
+        "snapshot",
+        "restore"
+      ]
+    },
+    {
+      "file": "structural_identity.py",
+      "sha256": "32074addfcc33308886da70099676a793fd9e5c1af8cf9ccb00d57ec1ae61d45",
+      "bytes": 2302,
+      "imports": [
+        "dataclasses",
+        "fractions",
+        "collections",
+        "time"
+      ],
+      "functions": [
+        "__init__",
+        "resolve",
+        "intern",
+        "_intern",
+        "report"
+      ]
+    },
+    {
+      "file": "structural_runtime.py",
+      "sha256": "5e7f913724240a2e28107e559ca95392926b190be4b4f939b81d2fa9d8ef103a",
+      "bytes": 1389,
+      "imports": [
+        "collections",
+        ".base_objects",
+        ".base_objects"
+      ],
+      "functions": [
+        "__init__",
+        "pack",
+        "cache_state",
+        "restore_cache"
+      ]
+    },
+    {
+      "file": "structural_tasks.py",
+      "sha256": "dc3313961a532e5e73a8fa100f3fbd9e2c658cd9f43d9fd0dec615c2133c2666",
+      "bytes": 331,
+      "imports": [
+        ".base_engine,base_objects"
+      ],
+      "functions": [
+        "frozen",
+        "claim"
+      ]
+    },
+    {
+      "file": "support_tasks.py",
+      "sha256": "4b9f9cda2e5a7ede04c2a57cd5f9f7385616a29bd60dcead1c9510f6d5989373",
+      "bytes": 4658,
+      "imports": [
+        ".base_engine,base_objects,scoped_proof",
+        ".program_kernel"
+      ],
+      "functions": [
+        "request",
+        "parts",
+        "legal_edges",
+        "avoid",
+        "compute",
+        "binding",
+        "replay"
+      ]
+    },
+    {
+      "file": "syntax_growth.py",
+      "sha256": "8fdf7d5b936b1e4cbbde10e389b7700617abdd6d2ecf66bd559dc73ac0356454",
+      "bytes": 17844,
+      "imports": [
+        "collections",
+        ".elementary,proof_rules,base_objects,definition_growth,scoped_proof",
+        ".grammar_budget",
+        ".program_kernel",
+        ".residual_unified"
+      ],
+      "functions": [
+        "__init__",
+        "admit",
+        "add_jobs",
+        "new_layer",
+        "release_debt",
+        "record_trial",
+        "next",
+        "get",
+        "example",
+        "example_parts",
+        "validate_origin_shape",
+        "observe",
+        "record_use",
+        "inherit",
+        "snapshot",
+        "restore",
+        "stats",
+        "walk"
+      ]
+    },
+    {
+      "file": "task_composition.py",
+      "sha256": "0f73190cc76429c6a0030715995e87561dc117e7eb067564e675e31a0ff75f44",
+      "bytes": 13463,
+      "imports": [
+        ".base_objects,base_engine,scoped_proof",
+        ".program_kernel"
+      ],
+      "functions": [
+        "shape",
+        "template",
+        "expand",
+        "checked_record",
+        "read_parts",
+        "source_parts",
+        "definition_parts",
+        "request",
+        "parts",
+        "compute",
+        "binding",
+        "__init__",
+        "discard",
+        "observe",
+        "propose",
+        "record",
+        "snapshot",
+        "restore",
+        "verify_source"
+      ]
+    },
+    {
+      "file": "task_runtime.py",
+      "sha256": "4e0fdc593444586c6581998a81ab2ba36395f15037c42cb0361bdb4d2786e3c4",
+      "bytes": 23483,
+      "imports": [
+        ".base_objects,base_engine,structural_tasks",
+        ".proof_rules,programs,scoped_proof,support_tasks",
+        ".meta_policy,task_composition,meta_portfolio,dependent_build,typed_repair",
+        ".recursive_programs,information_tasks,representation_tasks,interface_reuse",
+        ".construction",
+        ".program_kernel",
+        ".residual_unified"
+      ],
+      "functions": [
+        "__init__",
+        "active",
+        "proof_task",
+        "goal",
+        "context",
+        "leaf",
+        "event",
+        "count",
+        "owns",
+        "is_active",
+        "child",
+        "result",
+        "value_proof",
+        "cyclic",
+        "_link",
+        "detach",
+        "dependents",
+        "demanded",
+        "request",
+        "_dispatch",
+        "_top",
+        "_remove",
+        "_record",
+        "_abandon",
+        "cancel",
+        "reopen",
+        "drain_completed",
+        "_settle_wrapper",
+        "_return_to_wrappers",
+        "complete_proof",
+        "complete_recursive",
+        "complete_repair",
+        "complete_synthesis",
+        "complete_build",
+        "complete_representation",
+        "complete_information",
+        "complete_interface",
+        "complete_support",
+        "support_value",
+        "complete_policy",
+        "policy_value",
+        "complete_portfolio",
+        "portfolio_value",
+        "abandon_proof",
+        "snapshot",
+        "restore"
+      ]
+    },
+    {
+      "file": "terms.py",
+      "sha256": "0e5d55053edd0ce5d0bd9e263ad90e9f6425ab16ddfe5a7e4fe322cd5035415c",
+      "bytes": 9684,
+      "imports": [
+        "fractions"
+      ],
+      "functions": [
+        "wrap",
+        "param",
+        "var",
+        "integers",
+        "reals",
+        "cells",
+        "points",
+        "subsets",
+        "sequences",
+        "tuples",
+        "permutations",
+        "functions",
+        "colourings",
+        "setof",
+        "image",
+        "member",
+        "card",
+        "count",
+        "total",
+        "maximum",
+        "minimum",
+        "exists",
+        "forall",
+        "if_",
+        "named",
+        "And",
+        "Or",
+        "Not",
+        "show",
+        "walk",
+        "free_vars",
+        "names",
+        "fresh_name",
+        "substitute_many",
+        "substitute",
+        "__init__",
+        "__add__",
+        "__radd__",
+        "__sub__",
+        "__rsub__",
+        "__mul__",
+        "__rmul__",
+        "__truediv__",
+        "__rtruediv__",
+        "__floordiv__",
+        "__rfloordiv__",
+        "__mod__",
+        "__rmod__",
+        "__pow__",
+        "__rpow__",
+        "__neg__",
+        "__abs__",
+        "__eq__",
+        "__ne__",
+        "__lt__",
+        "__le__",
+        "__gt__",
+        "__ge__",
+        "__and__",
+        "__rand__",
+        "__or__",
+        "__ror__",
+        "__invert__",
+        "__getitem__",
+        "__hash__",
+        "__bool__",
+        "__iter__",
+        "__repr__",
+        "go"
+      ]
+    },
+    {
+      "file": "typed_repair.py",
+      "sha256": "a02b40884e69b894e3167c3013e8168b0a337858e3d44b5c7c0faf7d70219655",
+      "bytes": 8942,
+      "imports": [
+        ".base_objects,scoped_proof,proof_rules,elementary,definition_growth",
+        ".program_kernel"
+      ],
+      "functions": [
+        "pay",
+        "sort",
+        "abstract",
+        "match",
+        "fill",
+        "substituted_sites",
+        "templates",
+        "parts",
+        "observed_fills",
+        "verify_pool",
+        "request",
+        "compute",
+        "binding",
+        "visit",
+        "walk",
+        "walk",
+        "walk",
+        "offer"
+      ]
+    },
+    {
+      "file": "worker.py",
+      "sha256": "02a1d44ccb30cc0ca0f079bf8651b3ed637f1addfa111348c96b9c13da306dad",
+      "bytes": 9047,
+      "imports": [
+        "argparse",
+        "collections",
+        "hashlib",
+        "json",
+        "os",
+        "resource",
+        "time",
+        "pathlib",
+        ".base_objects,base_engine,mission,proof_rules,scoped_proof",
+        ".discovery,residual_unified",
+        ".program_kernel",
+        ".structural_runtime"
+      ],
+      "functions": [
+        "canon",
+        "digest",
+        "hashbytes",
+        "source_hash",
+        "atomic",
+        "log_scan",
+        "append",
+        "valid_config",
+        "claimable",
+        "replay_claim",
+        "main",
+        "elapsed",
+        "flush",
+        "snapshot"
+      ]
+    },
+    {
+      "file": "worklets.py",
+      "sha256": "56679968010c1699418d720358e3065b37b10dfe73400a49ca6d48471f33dfda",
+      "bytes": 12407,
+      "imports": [
+        "dataclasses",
+        "heapq",
+        ".base_objects",
+        ".program_kernel",
+        ".residual_unified"
+      ],
+      "functions": [
+        "policy_parts",
+        "__init__",
+        "__init__",
+        "event",
+        "open_group",
+        "spawn",
+        "rank",
+        "install",
+        "push",
+        "take",
+        "after_step",
+        "compact",
+        "suspend",
+        "wake",
+        "backpressure",
+        "remove",
+        "drop_group",
+        "snapshot",
+        "restore"
+      ]
+    }
+  ],
+  "host_registry": [
+    "proof-local-prepare"
+  ],
+  "mathematical_step_signatures": {
+    "add": [
+      "NN",
+      "N"
+    ],
+    "sub": [
+      "NN",
+      "N"
+    ],
+    "mul": [
+      "NN",
+      "N"
+    ],
+    "div": [
+      "NN",
+      "N"
+    ],
+    "eq": [
+      "NN",
+      "B"
+    ],
+    "ne": [
+      "NN",
+      "B"
+    ],
+    "lt": [
+      "NN",
+      "B"
+    ],
+    "le": [
+      "NN",
+      "B"
+    ],
+    "and": [
+      "BB",
+      "B"
+    ],
+    "or": [
+      "BB",
+      "B"
+    ],
+    "not": [
+      "B",
+      "B"
+    ]
+  },
+  "logical_heads": {
+    "truth": [
+      "term/const",
+      true
+    ],
+    "and-intro": [
+      "term/and",
+      "$left",
+      "$right"
+    ],
+    "or-left": [
+      "term/or",
+      "$left",
+      "$right"
+    ],
+    "or-right": [
+      "term/or",
+      "$left",
+      "$right"
+    ],
+    "exists-intro": [
+      "term/exists",
+      "$binder",
+      "$domain",
+      "$body"
+    ],
+    "integer-member": [
+      "term/member",
+      "$w",
+      [
+        "term/dom_integers",
+        "$lo",
+        "$hi"
+      ]
+    ],
+    "elementary-replace": "$goal"
+  },
+  "typed_repair_denied_evaluator_calls_absent": true,
+  "recursive_programs_denied_evaluator_calls_absent": true,
+  "information_tasks_denied_evaluator_calls_absent": true,
+  "representation_tasks_denied_evaluator_calls_absent": true,
+  "service_learning_denied_evaluator_calls_absent": true,
+  "typed_service_denied_evaluator_calls_absent": true,
+  "class_matching_denied_evaluator_calls_absent": true,
+  "interface_reuse_denied_evaluator_calls_absent": true,
+  "construction_denied_evaluator_calls_absent": true,
+  "limitations": "Static inventory and denied-import/name checks only, not an independently proved semantic or OS isolation guarantee."
+}

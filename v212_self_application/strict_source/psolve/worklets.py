@@ -11,7 +11,7 @@ from . import base_objects as O
 from .program_kernel import Invalid
 from .residual_unified import Stop
 
-KINDS=('producer','edge','program','return','support','cut','build','repair-build','recursive-demand','recursive-call','information-demand','information-profile','representation-profile','policy-request','policy-trial','portfolio-request','portfolio-trial')
+KINDS=('producer','edge','program','return','support','cut','build','repair-build','recursive-demand','recursive-call','information-demand','information-profile','representation-profile','synthesis','policy-request','policy-trial','portfolio-request','portfolio-trial')
 LANES=('primitive','learned','context','return','support','cut','repair','recursive','information','meta')
 
 def policy_parts(a,p):

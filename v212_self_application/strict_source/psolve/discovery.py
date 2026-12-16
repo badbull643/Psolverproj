@@ -10,6 +10,7 @@ from .task_runtime import TaskRuntime
 from . import recursive_programs as R, information_tasks as I, representation_tasks as RP, service_learning as SL, class_matching as CM, interface_reuse as IR
 from . import scoped_proof as C,context_space as CS,support_tasks as S,dependent_build as DB,typed_repair as TR
 from .worklets import Worklets
+from . import construction as GC
 from . import meta_policy as M,task_composition as F,meta_portfolio as MP
 from .proof_frontier import ProofFrontier
 from .equivalence_graph import EqualityGraph
@@ -79,6 +80,9 @@ class Discovery:
         if t.op=='task/repair':
             self.agenda.spawn(t,'repair','repair-build',a.call('worklet/repair-build'),priority)
             return
+        if t.op=='task/synthesize':
+            self.agenda.spawn(t,'return','synthesis',GC.state(a,t,self.tasks.memo),priority)
+            return
         if t.op in ('task/build','task/service'):
             offer=self.services.offer(t,self.tasks.memo)
             state=a.call('worklet/build',a.seq()) if offer is None else a.call('worklet/service-contract',offer,a.seq())
@@ -86,8 +90,13 @@ class Discovery:
             if offer is not None:self.log(dict(status='service_contract_offered',offer=a.pack(offer),paid=self.m.paid))
             return
         if t.op=='task/return':
-            plan=DB.return_plan(a,t)
-            self.agenda.spawn(t,'return','return',a.call('worklet/return-build',plan),priority)
+            if self.config.get('construction_search',False):
+                demand=GC.return_demand(a,t)
+                state=a.call('worklet/return-synthesis',demand)
+                self.log(dict(status='return_synthesis_demand',task=a.pack(t),request=a.pack(demand),paid=self.m.paid))
+            else:
+                plan=DB.return_plan(a,t);state=a.call('worklet/return-build',plan)
+            self.agenda.spawn(t,'return','return',state,priority)
             return
         q=self.recursive.offer(t)
         if q is not None:
@@ -626,8 +635,55 @@ class Discovery:
                 j.state=a.call('worklet/build',rows)
             else:self.finish_job(j,'bounded construction dependency '+kind)
 
+    def synthesis_step(self,j):
+        a=self.a;t=j.task
+        cut,origins,defs,i,failures=GC.state_parts(a,t,j.state,self.tasks.memo)
+        if i.atom==len(defs.args):
+            self.finish_job(j,'bounded construction alternatives exhausted');return
+        d=defs.args[i.atom];q=GC.invocation(a,t,d)
+        kind,r=self.need_task(j,q,record=True)
+        if kind in ('open','pending'):return
+        if kind=='solved':
+            try:GC.matches(a,t,O.need(r.args[1],'result/checked-service',1)[0],self.tasks.memo)
+            except Invalid:kind='guard'
+            else:
+                record=self.tasks.complete_synthesis(t,j.state,r)
+                self.log(dict(status='synthesis_definition_checked',task=a.pack(t),result=a.pack(record),
+                              definition=a.pack(d),candidate=i.atom,alternatives=len(defs.args),paid=self.m.paid))
+                self.close_group(t,j);self._wake_completed()
+                if t is self.root_task:
+                    bound=self.tasks.result(self.task)
+                    if bound is None or self.tasks.active:raise Invalid('construction root not fully settled')
+                    self.certificate=bound.args[2];self.status='evidence_candidate'
+                return
+        row=a.call('synth/attempt',q,a.symbol(kind),r if kind=='guard' else a.atom(None))
+        self.log(dict(status='synthesis_candidate_bounded',task=a.pack(t),candidate=i.atom,
+                      evidence=a.pack(row),paid=self.m.paid))
+        j.state=a.call('worklet/synthesis',cut,origins,defs,a.atom(i.atom+1),a.seq(*failures.args,row))
+
     def return_step(self,j):
         a=self.a;none=a.atom(None);original,lift=O.need(j.task,'task/return',2)
+        if j.state.op=='worklet/return-synthesis':
+            demand,=O.need(j.state,'worklet/return-synthesis',1)
+            if demand is not GC.return_demand(a,j.task):raise Invalid('foreign return synthesis')
+            kind,r=self.need_task(j,demand,record=True)
+            if kind in ('open','pending'):return
+            if kind=='solved':
+                d,source=O.need(r.args[1],'result/synthesis',2)
+                if r.args[1] is not GC.binding(a,demand,r.args[2],self.tasks.memo):
+                    raise Invalid('unverified synthesis return')
+                first,named=O.need(source.args[1],'result/checked-service',1)[0].args
+                if self.tasks.memo.get(lift) is not first:raise Invalid('synthesis lift binding')
+                # GC.matches checked the exact naming receipt linked to lift;
+                # use the existing checked extended-context constructor only.
+                second=C.return_request(a,j.task,first)
+                j.state=a.call('worklet/return',first,second)
+                self.log(dict(status='synthesized_return_generated',task=a.pack(j.task),source=a.pack(r),
+                              return_task=a.pack(second),paid=self.m.paid))
+            else:
+                j.state=a.call('worklet/return-build',DB.return_plan(a,j.task))
+                self.log(dict(status='return_synthesis_fallback',task=a.pack(j.task),outcome=kind,paid=self.m.paid))
+            return
         if j.state.op=='worklet/return-build':
             plan,=O.need(j.state,'worklet/return-build',1)
             if plan is not DB.return_plan(a,j.task):raise Invalid('foreign return construction')
@@ -876,6 +932,7 @@ class Discovery:
         elif j.kind=='recursive-call':self.recursive_call_step(j)
         elif j.kind=='return':self.return_step(j)
         elif j.kind=='build':self.build_step(j)
+        elif j.kind=='synthesis':self.synthesis_step(j)
         elif j.kind=='repair-build':self.repair_build_step(j)
         elif j.kind=='support':self.support_step(j)
         elif j.kind=='representation-profile':self.representation_profile_step(j)
@@ -989,7 +1046,7 @@ class Discovery:
             raise Invalid('bounded outcome scope')
         if obj.tasks.completed:raise Invalid('checkpoint contains undelivered completions')
         if obj.tasks.goal(root_task) is not root:raise Invalid('root proof binding')
-        if set(obj.agenda.groups)!={t for t in obj.tasks.active if t.op in ('task/prove','task/return','task/support','task/policy','task/portfolio','task/build','task/service','task/repair','task/recursive-call','task/information','task/representation')}:
+        if set(obj.agenda.groups)!={t for t in obj.tasks.active if t.op in ('task/prove','task/return','task/support','task/policy','task/portfolio','task/build','task/service','task/repair','task/recursive-call','task/information','task/representation','task/synthesize')}:
             raise Invalid('checkpoint task/worklet groups mismatch')
         stats=a.value(statistics);obj.repair_attempted=stats['repair_attempted']
         if type(obj.repair_attempted) is not bool:raise Invalid('checkpoint repair flag')
@@ -1116,6 +1173,10 @@ class Discovery:
             elif j.kind=='repair-build':
                 if j.lane!='repair' or j.task.op!='task/repair' or j.state is not a.call('worklet/repair-build') or j.status=='waiting':raise Invalid('checkpoint repair construction')
                 TR.parts(a,None,j.task,obj.tasks.memo)
+            elif j.kind=='synthesis':
+                if j.lane!='return' or j.task.op!='task/synthesize':raise Invalid('checkpoint synthesis worklet')
+                d=GC.restore_state(a,j.task,j.state,obj.tasks.memo)
+                if d is not None:need=GC.invocation(a,j.task,d)
             elif j.kind=='build':
                 if j.lane!='return' or j.task.op not in ('task/build','task/service'):raise Invalid('checkpoint construction worklet')
                 if j.state.op=='worklet/service-contract':
@@ -1131,6 +1192,13 @@ class Discovery:
                     need=DB.next_request(a,None,j.task,rows.args,obj.tasks.memo)
             elif j.kind=='return':
                 if j.lane!='return' or j.task.op!='task/return':raise Invalid('return worklet binding')
+                if j.state.op=='worklet/return-synthesis':
+                    if not config.get('construction_search',False):raise Invalid('checkpoint construction experiment disabled')
+                    need,=O.need(j.state,'worklet/return-synthesis',1)
+                    if need is not GC.return_demand(a,j.task):raise Invalid('checkpoint synthesis return demand')
+                    if j.status=='waiting' and (link!=(j.task,j.waiting) or need is not j.waiting):raise Invalid('checkpoint synthesis return link')
+                    if j.status!='waiting' and link is not None:raise Invalid('unblocked synthesis return link')
+                    continue
                 if j.state.op=='worklet/return-build':
                     need,=O.need(j.state,'worklet/return-build',1)
                     if need is not DB.return_plan(a,j.task):raise Invalid('checkpoint return construction')

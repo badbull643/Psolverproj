@@ -9,6 +9,7 @@ from . import base_objects as O, base_engine as B, structural_tasks as T
 from . import proof_rules as Q, programs as P, scoped_proof as C, support_tasks as S
 from . import meta_policy as M, task_composition as F, meta_portfolio as MP, dependent_build as DB, typed_repair as TR
 from . import recursive_programs as R, information_tasks as I, representation_tasks as RP, interface_reuse as IR
+from . import construction as GC
 from .program_kernel import Invalid
 from .residual_unified import Stop
 
@@ -28,11 +29,11 @@ class TaskRuntime:
 
     def goal(self,t):
         if t.op in ('task/evaluate','task/reduce','task/subtask','task/name'):t=self.leaf(t)
-        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build','task/service','task/repair','task/recursive-call','task/information','task/representation') else t)[0]
+        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build','task/service','task/repair','task/recursive-call','task/information','task/representation','task/synthesize') else t)[0]
 
     def context(self,t):
         if t.op in ('task/evaluate','task/reduce','task/subtask','task/name'):t=self.leaf(t)
-        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build','task/service','task/repair','task/recursive-call','task/information','task/representation') else t)[1]
+        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build','task/service','task/repair','task/recursive-call','task/information','task/representation','task/synthesize') else t)[1]
 
     def leaf(self,t):
         # Structural wrapper traversal only; no solved dependency supplied.
@@ -70,6 +71,7 @@ class TaskRuntime:
         if t.op=='task/portfolio':MP.parts(a,t);return None
         if t.op=='task/fuse':F.parts(a,t);return None
         if t.op in ('task/build','task/service'):DB.parts(a,t);return None
+        if t.op=='task/synthesize':GC.parts(a,t,self.memo);return None
         if t.op=='task/repair':TR.parts(a,None if verification else self.m,t,self.memo);return None
         if t.op in ('task/prove','task/return'):
             C.validate_task(a,t)
@@ -306,6 +308,12 @@ class TaskRuntime:
         r=self._record(t,v,p);self._return_to_wrappers(t,r)
         return r
 
+    def complete_synthesis(self,t,state,record):
+        self._top(t);p=GC.certificate(self.a,t,state,record,self.memo)
+        v=GC.binding(self.a,t,p,self.memo)
+        r=self._record(t,v,p);self._return_to_wrappers(t,r)
+        return r
+
     def complete_build(self,t,rows):
         self._top(t);p=DB.certificate(self.a,self.m,t,rows,self.memo)
         v=DB.binding(self.a,self.m,t,p,self.memo)
@@ -411,6 +419,8 @@ class TaskRuntime:
                 if v is not R.binding(a,a,t,p,o.memo):raise Invalid('checkpoint recursive result binding')
             elif c is None and t.op=='task/repair':
                 if v is not TR.binding(a,None,t,p,o.memo):raise Invalid('checkpoint typed repair binding')
+            elif c is None and t.op=='task/synthesize':
+                if v is not GC.binding(a,t,p,o.memo):raise Invalid('checkpoint synthesis binding')
             elif c is None and t.op in ('task/build','task/service'):
                 if v is not DB.binding(a,None,t,p,o.memo):raise Invalid('checkpoint construction binding')
             elif c is None and t.op=='task/fuse':

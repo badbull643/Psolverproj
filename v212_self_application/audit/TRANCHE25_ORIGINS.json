@@ -1,0 +1,86 @@
+[
+  {
+    "source": "versions/V130/psolve/planning.py",
+    "git_blob": "e2591f04beb1457694baa96e53ea10502726273c",
+    "sha256": "a6dac7460430170fcb833b322794ab903225664814efaef3959b14ff18bb728f",
+    "section": "plan_synthesis and typed goals",
+    "scope": "Goal-first typed syntax alternatives only, no math evaluation."
+  },
+  {
+    "source": "versions/V130/psolve/agenda.py",
+    "git_blob": "e5582048fb1313306e4183403acdb8e04bc6cf8c",
+    "sha256": "22593a677ea4ae802301cb763c9fd6b6ea5f7c555669b5311ea9729eb4b8d152",
+    "section": "open typed goals and agenda",
+    "scope": "Shared open obligations; reuse existing common worklet runtime."
+  },
+  {
+    "source": "versions/V130/psolve/distill.py",
+    "git_blob": "6c8f7f99e375eaafaf63750d790c06eeff3915d4",
+    "sha256": "28e2dd3438a3ab230bfd1e76b6af34e9c26d6ed76c032ebf094016367cdf1f22",
+    "section": "distill / register graph construction",
+    "scope": "Reusable checked dataflow; no old math carriers or solvers."
+  },
+  {
+    "source": "versions/V129/psolve/proofopt.py",
+    "git_blob": "b811f7e821295560078029382c9da11e4febce3e",
+    "sha256": "334547ac84d9aef8959b82df3ce163bc833753325c0d5569edcb7ba40985a82e",
+    "section": "exact proof DAG / CSE",
+    "scope": "Exact request-register identity; no semantic pruning."
+  },
+  {
+    "source": "versions/V118/psolve/synthesis.py",
+    "git_blob": "76018fb6a9df4e0b6c9d624b46a60f5e99879308",
+    "sha256": "294ae701b781540f82128231b748a6cd48ee16c5e64871e07b6dd6b9dbe1c190",
+    "section": "candidate search",
+    "scope": "Structural candidate framing only; no mathematical candidate generators, finite masks or evaluator."
+  },
+  {
+    "source": "v179_development/psolve/goal_search.py",
+    "git_blob": "5b017e951bff931bccd5202da9e32fb5e404e2bc",
+    "sha256": "5eaeae081788dfd378a45897bec8996d63d3ec263e66522a76fda0a51f433064",
+    "section": "goal-directed search",
+    "scope": "Bounded alternative search from requested form, not legacy solver."
+  },
+  {
+    "source": "v198_development/psolve/obligation_repair.py",
+    "git_blob": "a9b14a039ce0fa640737b3f6c93a48d2a73f94b3",
+    "sha256": "ad4c2ba5a06c14872cd004e3ef06f570457dfadf71e0965a4094b5daa7147124",
+    "section": "guarded obligations",
+    "scope": "Retain alternative obligations and check actual receipts, no mathematical repair helpers."
+  },
+  {
+    "source": "v192_development/psolve/base_engine.py",
+    "git_blob": "0957484d5ced4f09098aec200c877700958cc47d",
+    "sha256": "3a0d7e6c67f3e606ddf7d9dbf64a01679c01b30c37540de339f7964530cd9fcd",
+    "section": "task, subtask, name",
+    "scope": "Preserve B task/result dispatch architecture."
+  },
+  {
+    "source": "v204_development/psolve/b_dispatch.py",
+    "git_blob": "7b925b0dedc9b1c3912be85f2d6789e164a871b7",
+    "sha256": "f0ec0aebad16f651e7e570596fed2d9d80b6bec90706f07f5166d83784aaa295",
+    "section": "request vector advance",
+    "scope": "Existing checked register execution, not native callbacks."
+  },
+  {
+    "source": "v208_development/audit/induce_core.py",
+    "git_blob": "713ec2f743cdc5e5cc17214fd5187693660149c2",
+    "sha256": "98f0d4b87654fe308464bc6aa164b54d0e44abbf83448d702090d42ca469521a",
+    "section": "trace induction",
+    "scope": "Use existing CP24 checked service derivation; no copied outputs."
+  },
+  {
+    "source": "versions/V128/psolve/contracts.py",
+    "git_blob": "9ceb5c1104ff5cb89937e497a524250b11d74e20",
+    "sha256": "d5ad57c79d24cf846b47fceb5bb64fb665e026d8d7cb2f32cf7254b607e284d2",
+    "section": "linked typed observations",
+    "scope": "Shared hole identity across joint patterns; no mathematical contract algorithm."
+  },
+  {
+    "source": "v178_development/psolve/growth.py",
+    "git_blob": "a946c9dc9d36001dae60d6c8d78500c6684cd186",
+    "sha256": "bc0f30787d46e60a059badfaae2437fba88ecb12df969aaa68590bba2898f71f",
+    "section": "name and grammar",
+    "scope": "Reuse actual generated executable definitions, not legacy catalogue."
+  }
+]
