@@ -9,15 +9,15 @@ from . import base_objects as O, base_engine as B, structural_tasks as T
 from . import proof_rules as Q, programs as P, scoped_proof as C, support_tasks as S
 from . import meta_policy as M, task_composition as F, meta_portfolio as MP, dependent_build as DB, typed_repair as TR
 from . import recursive_programs as R, information_tasks as I, representation_tasks as RP, interface_reuse as IR
-from . import construction as GC, construction_policy as SP
+from . import construction as GC, construction_policy as SP, strategy_composition as SC
 from .program_kernel import Invalid
 from .residual_unified import Stop
 
 
 class TaskRuntime:
-    def __init__(self,a,m,cap,emit):
+    def __init__(self,a,m,cap,emit,strategy_composition=False):
         self.a,self.m,self.cap,self.emit=a,m,cap,emit
-        self._active={};self.memo={};self.unresolved={};self.waiting={}
+        self._active={};self.memo=SC.Memo(strategy_composition);self.unresolved={};self.waiting={}
         self.links={};self.parents={};self.children={};self.wrappers={}
         self.completed=[];self._construction_policy_arms={}
         self.construction_index={'task/synthesize':[],'task/construction-policy':[]}
@@ -225,6 +225,7 @@ class TaskRuntime:
         rows=self.construction_index.get(r.args[0].op)
         if rows is not None:
             self.a.pay('construction_index_record');rows.append(r)
+            self.memo.register(self.a,r)
 
     def _record(self,t,v,p):
         self._top(t);self.m.pay('B_task_settle')
@@ -434,11 +435,11 @@ class TaskRuntime:
             a.seq(*(a.seq(k,p,t) for k,(p,t) in self.links.items())),a.seq(*self.completed))
 
     @classmethod
-    def restore(cls,a,m,cap,emit,s):
+    def restore(cls,a,m,cap,emit,s,strategy_composition=False):
         active,memo,unresolved,waiting,links,completed=O.need(s,'runtime/task-graph',6)
         if any(x.kind!='tuple' for x in (active,memo,unresolved,waiting,links,completed)):
             raise Invalid('task-state container')
-        o=cls(a,m,cap,emit);o._active=dict.fromkeys(active.args)
+        o=cls(a,m,cap,emit,strategy_composition);o._active=dict.fromkeys(active.args)
         if len(o._active)!=len(active.args):raise Invalid('duplicate active task')
         if any(t.op=='task/fuse' for t in active.args):raise Invalid('inline composition cannot be suspended')
         for r in memo.args:

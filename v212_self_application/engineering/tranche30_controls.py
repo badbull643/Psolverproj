@@ -23,7 +23,7 @@ def arm(family,enabled=True,mode='economic'):
     # Disable before genuine first demand (initialize emits task events).
     # Factories gain the configuration parameter below; not a post-hoc
     # subtraction or synthetic pricing comparison.
-    e=return_population(mode=mode,representation=enabled) if family=='return' else population(mode=mode,family=family,representation=enabled)
+    e=return_population(mode=mode,representation=enabled,composition=False) if family=='return' else population(mode=mode,family=family,representation=enabled,composition=False)
     return complete(e)
 
 def results(e):
@@ -107,7 +107,7 @@ class RepresentationControls(unittest.TestCase):
     def test_exact_live_resume_before_and_after_use(self):
         from tranche15_controls import until
         for pred in (lambda e:bool(e.a.evidence_seen),lambda e:e.a.evidence_hits>0):
-            e=until(population(36,family='observe'),pred)
+            e=until(population(36,family='observe',composition=False),pred)
             exact_resume(e,1000)
             self.assertEqual(e.status,'evidence_candidate')
 

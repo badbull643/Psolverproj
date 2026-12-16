@@ -6,7 +6,7 @@ procedure or a replacement for the checked construction/proof runtime.
 Only the ordered planner prefix is varied, not the admitted grammar.
 """
 from . import base_objects as O, construction as GC, dependent_build as DB
-from . import meta_policy as M, construction_economics as EC
+from . import meta_policy as M, construction_economics as EC, strategy_composition as SC
 from .residual_unified import Stop
 from .program_kernel import Invalid
 
@@ -32,7 +32,7 @@ def prefix(a,memo,cut):
     return tuple(rows)
 
 
-def history(a,t,memo,cut,rows0=None):
+def history(a,t,memo,cut,rows0=None,factored=False):
     """Reify successful candidate positions from actual checked episodes."""
     k=key(a,t);rows=[];seen=set()
     for r in (prefix(a,memo,cut) if rows0 is None else rows0):
@@ -43,8 +43,18 @@ def history(a,t,memo,cut,rows0=None):
         _,s,_=O.need(p,'evidence/synthesis',3)
         _,_,defs,i,_=GC.state_parts(a,q,s,memo)
         if i.atom>=len(defs.args):raise Invalid('construction policy source cursor')
-        seen.add(inputs);rows.append(a.call('strategy/frontier-sample',r,a.atom(i.atom+1)))
+        seen.add(inputs);rows.append(a.call('strategy/frontier-source' if factored else 'strategy/frontier-sample',q if factored else r,a.atom(i.atom+1)))
     return a.seq(*rows[-MAX_SAMPLES:])
+
+
+def sample_receipt(a,row,memo):
+    if row.op=='strategy/frontier-source':
+        q,i=O.need(row,row.op,2);a.pay('strategy_source_lookup')
+        r=memo.get(q)
+        if r is None or r.args[0] is not q:raise Invalid('foreign strategy source')
+        return r
+    r,i=O.need(row,'strategy/frontier-sample',2)
+    DB.checked(r,memo);return r
 
 
 def policy(a,n):
@@ -57,10 +67,10 @@ def parts(a,t,memo):
     anchor,target,cut,k,samples,base,candidate,quota=fields[:8]
     previous=fields[-1]
     frozen_rows=prefix(a,memo,cut.atom)
-    frozen={r.args[0]:r for r in frozen_rows}
+    frozen=SC.Memo(isinstance(memo,SC.Memo) and memo.enabled);frozen.update((r.args[0],r) for r in frozen_rows)
     GC.parts(a,target,frozen)
     if anchor is not target.args[0] or k is not key(a,target):raise Invalid('construction policy target')
-    if samples is not history(a,target,memo,cut.atom,frozen_rows) or len(samples.args)<MIN_SAMPLES:
+    if samples is not history(a,target,memo,cut.atom,frozen_rows,len(fields)==10 and isinstance(memo,SC.Memo) and memo.enabled) or len(samples.args)<MIN_SAMPLES:
         raise Invalid('construction policy source population')
     n=max(s.args[1].atom for s in samples.args)
     limit=GC.cap(target)
@@ -76,7 +86,7 @@ def parts(a,t,memo):
     else:
         if len(older)!=1 or older[0] is not previous:raise Invalid('foreign construction policy predecessor')
         old=selected(a,target,previous,frozen)
-        if not old<n<limit or not any(rolled(s.args[0],previous) for s in samples.args):
+        if not old<n<limit or not any(rolled(sample_receipt(a,s,memo),previous,a,memo) for s in samples.args):
             raise Invalid('construction policy revision without checked rollback')
     if len(fields)==10:
         gate=EC.quote(a,target,frozen_rows,n,None if previous is a.atom(None) else previous)
@@ -101,10 +111,15 @@ def selected(a,target,r,memo):
     return choice.args[0].atom
 
 
-def rolled(r,policy_receipt):
+def rolled(r,policy_receipt,a=None,memo=None):
     if r.args[0].op!='task/synthesize':return False
     s=r.args[2].args[1]
-    return s.op=='worklet/synthesis-frontier' and s.args[5] is policy_receipt and s.args[6].atom==GC.cap(r.args[0])
+    if s.op!='worklet/synthesis-frontier':return False
+    if s.args[5].op=='strategy/guarded-composition':
+        from .strategy_composition import resolve
+        if a is None or memo is None:raise Invalid('strategy rollback requires owning memo')
+        return s.args[6].atom>s.args[5].args[1].args[0].atom and resolve(a,s.args[5],memo) is policy_receipt
+    return s.args[6].atom==GC.cap(r.args[0]) and s.args[5] is policy_receipt
 
 
 def opportunity(a,m,t,memo,active,unresolved,economic=False,observe=None,index=None):
@@ -128,7 +143,7 @@ def opportunity(a,m,t,memo,active,unresolved,economic=False,observe=None,index=N
             reverted=False
             for receipt in (memo.values() if checked_syntheses is None else checked_syntheses):
                 m.pay('construction_policy_rollback_scan')
-                if rolled(receipt,r):reverted=True;break
+                if rolled(receipt,r,a,memo):reverted=True;break
             if not reverted:return r
             previous=r
         elif prior in active:return prior
@@ -136,10 +151,10 @@ def opportunity(a,m,t,memo,active,unresolved,economic=False,observe=None,index=N
     if policies>=MAX_POLICIES:return None
     quota=min(MAX_TRIAL,(m.cap-m.paid)//8)
     if quota<MIN_TRIAL:return None
-    cut=len(memo);samples=history(a,t,memo,cut,checked_syntheses)
+    cut=len(memo);samples=history(a,t,memo,cut,checked_syntheses,economic and isinstance(memo,SC.Memo) and memo.enabled)
     if len(samples.args)<MIN_SAMPLES:return None
     n=max(s.args[1].atom for s in samples.args)
-    if n>=GC.cap(t) or n<=old or (previous is not a.atom(None) and not any(rolled(s.args[0],previous) for s in samples.args)):
+    if n>=GC.cap(t) or n<=old or (previous is not a.atom(None) and not any(rolled(sample_receipt(a,s,memo),previous,a,memo) for s in samples.args)):
         return None
     gate=()
     if economic:
@@ -162,7 +177,7 @@ def trial(a,outer,t,arm,memo):
     """
     target,cut,k,samples,base,candidate,quota=parts(a,t,memo)
     if arm not in (base,candidate):raise Invalid('foreign construction policy arm')
-    frozen={r.args[0]:r for r in prefix(a,memo,cut)}
+    frozen=SC.Memo(isinstance(memo,SC.Memo) and memo.enabled);frozen.update((r.args[0],r) for r in prefix(a,memo,cut))
     tm=M.TrialMeter(outer,quota);previous=a.m;export=a.frozen_export
     a.m=tm;a.frozen_export=True
     result=None;status='incomplete';setup=0;paid=0

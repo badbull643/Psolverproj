@@ -24,7 +24,7 @@ class Discovery:
         self.a,self.m,self.task,self.config=a,m,task,config
         a.evidence_enabled=config.get('structural_representation_optimization',True)
         self.growth=None;self.learn=L.Programs(a,m,config['library_cap']);self.recursive=R.Book(a,m);self.information=I.Book(a,m);self.services=SL.Book(a,m,config['library_cap'])
-        self.events=[];self.tasks=TaskRuntime(a,m,config['frontier_states'],self.log)
+        self.events=[];self.tasks=TaskRuntime(a,m,config['frontier_states'],self.log,config.get('structural_strategy_composition',True))
         self.root=self.tasks.goal(self.tasks.leaf(task));self.contexts={};self.cut_attempted=False
         self.agenda=Worklets(a,m,config['frontier_states'],self.log)
         self.frontier=ProofFrontier(a,m,config['frontier_states'])
@@ -97,7 +97,7 @@ class Discovery:
             if choice is None:state=GC.state(a,t,self.tasks.memo,priced=economic)
             elif choice.op=='task/result':
                 state=GC.frontier_state(a,t,self.tasks.memo,choice)
-                self.log(dict(status='construction_policy_reused',task=a.pack_evidence(t),policy=a.pack_evidence(choice),paid=self.m.paid,
+                self.log(dict(status='construction_policy_reused',task=a.pack_evidence(t),policy=a.pack_evidence(state.args[5] if state.op=='worklet/synthesis-frontier' else choice),paid=self.m.paid,
                               activation_paid=self.m.paid-before))
             else:
                 state=a.call('worklet/synthesis-policy',choice)
@@ -696,6 +696,8 @@ class Discovery:
             self.log(dict(status='construction_policy_trial',task=a.pack_evidence(t),report=a.pack_evidence(row),paid=self.m.paid,slice_paid=self.m.paid-before))
             return
         r=self.tasks.complete_construction_policy(t,rows.args)
+        composition=self.tasks.memo.reports.get(r)
+        if composition is not None:self.log(dict(status='construction_strategy_composed',evidence=a.pack_evidence(composition),paid=self.m.paid))
         self.log(dict(status='construction_policy_checked',task=a.pack_evidence(t),result=a.pack_evidence(r),
                       reason=r.args[2].args[3].atom,economics=a.pack_evidence(SP.economics(a,r.args[2])),paid=self.m.paid,slice_paid=self.m.paid-before))
         self.close_group(t,j);self._wake_completed()
@@ -708,7 +710,7 @@ class Discovery:
             if kind in ('open','pending'):return
             if kind=='solved':
                 j.state=GC.frontier_state(a,t,self.tasks.memo,r)
-                self.log(dict(status='construction_policy_consumed',task=a.pack_evidence(t),policy=a.pack_evidence(r),
+                self.log(dict(status='construction_policy_consumed',task=a.pack_evidence(t),policy=a.pack_evidence(j.state.args[5] if j.state.op=='worklet/synthesis-frontier' else r),
                               selected=j.state.op=='worklet/synthesis-frontier',paid=self.m.paid,activation_paid=self.m.paid-before))
             else:j.state=GC.state(a,t,self.tasks.memo,priced=self.config.get('construction_policy_economics',True))
             return
@@ -1070,7 +1072,7 @@ class Discovery:
         if len(bundle) not in (2,3):raise Invalid('checkpoint program bundle arity')
         library,recursive=bundle[:2];service_wire=bundle[2] if len(bundle)==3 else None
         obj.learn=L.Programs.restore(a,m,config['library_cap'],library);obj.events=[];obj.acquisition=None
-        obj.tasks=TaskRuntime.restore(a,m,config['frontier_states'],obj.log,tasks)
+        obj.tasks=TaskRuntime.restore(a,m,config['frontier_states'],obj.log,tasks,config.get('structural_strategy_composition',True))
         obj.recursive=R.Book.restore(a,m,recursive,obj.tasks.memo,trusted_recursive)
         obj.services=SL.Book.restore(a,m,config['library_cap'],service_wire,obj.tasks.memo)
         for q in (*obj.tasks.active,*obj.tasks.memo,*obj.tasks.unresolved):

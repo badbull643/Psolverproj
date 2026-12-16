@@ -14,9 +14,9 @@ from psolve.residual_unified import Stop
 from psolve.meta_policy import TrialOuterStop
 
 # Preserve CP28's exposed eager-trial controls as an explicit ablation.
-CONFIG=dict(BASE_CONFIG,construction_policy_economics=False)
+CONFIG=dict(BASE_CONFIG,construction_policy_economics=False,structural_strategy_composition=False)
 def engine(term):
-    e=base_engine(term);e.config=dict(e.config,construction_policy_economics=False);return e
+    e=base_engine(term);e.config=dict(e.config,construction_policy_economics=False,structural_strategy_composition=False);e.tasks.memo.enabled=False;return e
 def start(a,m,t):
     e=Discovery(a,m,t,CONFIG);e.initialize();return e
 

@@ -10,18 +10,20 @@ with tempfile.TemporaryDirectory(prefix='v212-representation-') as td:
     root=pathlib.Path(td);base=pathlib.Path(sys.argv[1]).resolve()
     (root/'input.json').write_text(json.dumps(dict(schema=mission.SCHEMA,kind='evaluate',parameters={},term=TRANSFER)))
     (root/'config.json').write_text(json.dumps(CONFIG))
-    (root/'disabled.json').write_text(json.dumps(dict(CONFIG,structural_representation_optimization=False)))
+    (root/'compat.json').write_text(json.dumps(dict(CONFIG,structural_strategy_composition=False)))
+    (root/'disabled.json').write_text(json.dumps(dict(CONFIG,structural_representation_optimization=False,structural_strategy_composition=False)))
     common=[sys.executable,'-B','-m','psolve.worker','--input',str(root/'input.json')]
-    def run(d,*extra,source=P/'strict_source',config='config'):
+    def run(d,*extra,source=P/'strict_source',config='compat'):
         env=dict(os.environ,PYTHONPATH=str(source),PYTHONDONTWRITEBYTECODE='1')
         subprocess.run(common+['--config',str(root/(config+'.json')),'--directory',str(root/d),*extra],env=env,check=True)
         return json.loads((root/d/'result.json').read_text())
     def events(d):return [json.loads(r)['event'] for r in (root/d/'events.jsonl').read_text().splitlines()]
     def checkpoint(d):return json.loads((root/d/'checkpoint.json').read_text())
-    baseline=run('cp29',source=base);full=run('full');disabled=run('disabled',config='disabled')
+    baseline=run('cp29',source=base,config='config');full=run('full');disabled=run('disabled',config='disabled')
     for r in (baseline,full,disabled):assert r['status']=='unresolved' and not r['verified'] and 'certificate' not in r
     assert baseline['identity']['source']!=full['identity']['source']
-    assert baseline['identity']['input']==full['identity']['input'] and baseline['identity']['config']==full['identity']['config']
+    assert baseline['identity']['input']==full['identity']['input']
+    assert baseline['identity']['config']!=full['identity']['config'] # explicit CP31-off compatibility arm
     assert baseline['paid']==disabled['paid'] and baseline['counts']==disabled['counts']
     def debts(es):return sorted(json.dumps(z['request'],sort_keys=True) for z in es if z['status']=='information_debt_request' and z['dependency_status']=='open')
     assert debts(events('cp29'))==debts(events('full'))==debts(events('disabled'))

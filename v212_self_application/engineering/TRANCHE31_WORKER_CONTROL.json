@@ -1,0 +1,54 @@
+{
+  "fixture": "exposed literal nested proof debts; no mathematical discovery",
+  "CP30": {
+    "identity": {
+      "config": "baff25cea32963f378817b8666df59a85bcf6cecaec37d854db5a41a1cb68f45",
+      "input": "d128268320fc0b236f7663707a7801b54c10cbc88c3d5470bde1a8aece80dabf",
+      "source": "2691780552dbe0a6e3e65af83cabab579eb80b39cc14fa78c4f2e4ca6b0d5593"
+    },
+    "paid": 66189,
+    "expansions": 255,
+    "status": "unresolved",
+    "representation_cost": {
+      "B_representation_admit": 2,
+      "B_representation_hit": 2,
+      "B_representation_lookup": 6,
+      "B_representation_observation": 4
+    }
+  },
+  "CP31": {
+    "identity": {
+      "config": "baff25cea32963f378817b8666df59a85bcf6cecaec37d854db5a41a1cb68f45",
+      "input": "d128268320fc0b236f7663707a7801b54c10cbc88c3d5470bde1a8aece80dabf",
+      "source": "886149c63bb98fc4eee14939211cb9555dcaac201bc72ace780a0b39df7575cd"
+    },
+    "paid": 65377,
+    "expansions": 255,
+    "status": "unresolved",
+    "representation_cost": {
+      "strategy_source_lookup": 10
+    }
+  },
+  "CP31_disabled": {
+    "identity": {
+      "config": "a408460bc82c0bd1d1084db25381a8e3f1973ab72905062ecec485d5aec23bb1",
+      "input": "d128268320fc0b236f7663707a7801b54c10cbc88c3d5470bde1a8aece80dabf",
+      "source": "886149c63bb98fc4eee14939211cb9555dcaac201bc72ace780a0b39df7575cd"
+    },
+    "paid": 66189,
+    "expansions": 255,
+    "status": "unresolved",
+    "representation_cost": {
+      "B_representation_admit": 2,
+      "B_representation_hit": 2,
+      "B_representation_lookup": 6,
+      "B_representation_observation": 4
+    }
+  },
+  "initial_libraries_empty": true,
+  "same_actual_debts": true,
+  "exact_checkpoint": true,
+  "exact_paid": true,
+  "exact_event_bytes": true,
+  "primary_discovery": false
+}

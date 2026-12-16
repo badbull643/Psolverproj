@@ -93,7 +93,11 @@ class ConstructionControls(unittest.TestCase):
         fresh=DB.service_task(a,anchor,d1,(anchor,a.atom('fresh')))
         self.assertIs(receipt,e.tasks.memo[fresh])
         self.assertIs(receipt.args[1].args[0],a.call('object/box',a.atom('fresh')))
-        self.assertIn(a.call('synth/previous-name',e.tasks.memo[q1],d1),e.tasks.memo[q2].args[2].args[1].args[1].args)
+        origin=a.call('synth/checked-task-name',q1,d1)
+        self.assertIn(origin,e.tasks.memo[q2].args[2].args[1].args[1].args)
+        from psolve import operation_algebra as A
+        self.assertIs(A.from_origin(a,origin,e.tasks.memo).args[3],d1)
+        with self.assertRaises(Invalid):A.from_origin(a,origin,{})
         self.assertEqual(len(d2.args[1].args),1)
 
     def test_reuse_acquired_trace_as_callable_grammar(self):

@@ -153,7 +153,9 @@ def collect(a,memo,cut):
         t=r.args[0]
         if t.op=='task/synthesize':
             d,_=O.need(r.args[1],'result/synthesis',2)
-            origin=a.call('synth/previous-name',r,d)
+            from .strategy_composition import Memo
+            factored=isinstance(memo,Memo) and memo.enabled
+            origin=a.call('synth/checked-task-name' if factored else 'synth/previous-name',t if factored else r,d)
         else:
             try:
                 q,rows,_=SL.source(a,a,r,memo);key=SL.key(a,q,rows)
@@ -161,7 +163,10 @@ def collect(a,memo,cut):
                 if old is None:previous[key]=r;continue
                 if old.args[0].args[2] is q.args[2]:continue
                 trace=SL.derive(a,a,old,r,memo);d=trace.args[1]
-                origin=a.call('synth/trace-name',trace,d)
+                from .strategy_composition import Memo
+                if isinstance(memo,Memo) and memo.enabled:
+                    origin=a.call('synth/checked-trace-name',a.seq(*(z.args[0] for z in trace.args[3].args)),d)
+                else:origin=a.call('synth/trace-name',trace,d)
             except SL.ERRORS:continue
         if d in seen:continue
         # Prevent repeated expression expansion from swallowing the bounded
@@ -453,7 +458,9 @@ def frontier_state(a,t,memo,policy):
         row=policy.args[2].args[1].args[1]
         origins,defs=row.args[-1].args
     else:origins,defs=plan(a,t,memo,cut,limit)
-    return a.call('worklet/synthesis-frontier',a.atom(cut),origins,defs,a.atom(0),a.seq(),policy,a.atom(limit))
+    from .strategy_composition import Memo
+    representation=memo.representation(policy) if isinstance(memo,Memo) else policy
+    return a.call('worklet/synthesis-frontier',a.atom(cut),origins,defs,a.atom(0),a.seq(),representation,a.atom(limit))
 
 
 def state_parts(a,t,s,memo):
@@ -492,9 +499,13 @@ def expand_frontier(a,t,s,memo):
     cut,origins,defs,i,failures=state_parts(a,t,s,memo)
     if s.op!='worklet/synthesis-frontier' or s.args[6].atom==cap(t) or i.atom!=len(defs.args):
         return None
-    oo,dd=plan(a,t,memo,cut.atom)
+    limit=cap(t)
+    if s.args[5].op=='strategy/guarded-composition':
+        from .strategy_composition import next_prefix
+        limit=next_prefix(a,s.args[5],s.args[6].atom,limit,memo)
+    oo,dd=plan(a,t,memo,cut.atom,limit)
     if oo is not origins or dd.args[:len(defs.args)]!=defs.args:raise Invalid('construction frontier differs')
-    return a.call(s.op,cut,origins,dd,i,failures,s.args[5],a.atom(cap(t)))
+    return a.call(s.op,cut,origins,dd,i,failures,s.args[5],a.atom(limit))
 
 
 def restore_state(a,t,s,memo):
@@ -502,14 +513,20 @@ def restore_state(a,t,s,memo):
     limit=None
     if s.op=='worklet/synthesis-frontier':
         from . import construction_policy as SP
-        policy,bound=s.args[5:]
+        representation,bound=s.args[5:]
+        from .strategy_composition import resolve,Memo
+        policy=resolve(a,representation,memo)
+        if isinstance(memo,Memo) and memo.representation(policy) is not representation:raise Invalid('noncanonical strategy representation')
         allowed=SP.selected(a,t,policy,memo)
-        if allowed==cap(t) or bound.atom not in (allowed,cap(t)):raise Invalid('construction frontier policy')
+        compact=representation.op=='strategy/guarded-composition'
+        if type(bound.atom) is not int or allowed==cap(t) or not allowed<=bound.atom<=cap(t) or (not compact and bound.atom not in (allowed,cap(t))):raise Invalid('construction frontier policy')
         limit=bound.atom
-        if limit==cap(t) and i.atom<min(allowed,len(defs.args)):raise Invalid('premature construction rollback')
+        if limit>allowed and i.atom<min(limit-1 if compact else allowed,len(defs.args)):raise Invalid('premature construction rollback')
         trial=policy.args[0]
         if trial.args[1] is t:
             if cut is not trial.args[2]:raise Invalid('construction trial prefix')
+        elif representation.op=='strategy/guarded-composition':
+            if not 0<=representation.args[0].args[0].atom<cut.atom<=len(memo):raise Invalid('strategy not in frozen prefix')
         elif policy not in SP.prefix(a,memo,cut.atom):raise Invalid('construction policy not in fresh prefix')
     if s.op=='worklet/synthesis-priced':
         from . import construction_economics as EC

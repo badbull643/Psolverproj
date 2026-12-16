@@ -95,6 +95,26 @@ def from_origin(a,origin,memo=None):
             if O.need(v,'result/synthesis',2)[0] is not d:raise Invalid('operation synthesis name binding')
         else:
             if O.need(t,'task/service',3)[1] is not d:raise Invalid('observed operation name binding')
+    elif origin.op=='synth/checked-task-name':
+        t,d=O.need(origin,origin.op,2);O.need(t,'task/synthesize',4)
+        if memo is not None:
+            a.pay('strategy_source_lookup');r=memo.get(t)
+            if r is None:raise Invalid('unowned acquired operation source')
+            q,v,_=DB.checked(r,memo)
+            if q is not t or O.need(v,'result/synthesis',2)[0] is not d:raise Invalid('factored operation name binding')
+    elif origin.op=='synth/checked-trace-name':
+        sources,d=O.need(origin,origin.op,2)
+        if sources.kind!='tuple' or len(sources.args)!=2 or sources.args[0] is sources.args[1]:raise Invalid('factored trace sources')
+        for q in sources.args:O.need(q,'task/service',3)
+        if memo is not None:
+            from . import service_learning as SL
+            a.pay('strategy_source_lookup',2);rows=tuple(memo.get(q) for q in sources.args)
+            if any(r is None for r in rows):raise Invalid('unowned factored trace sources')
+            for q,r in zip(sources.args,rows):
+                if DB.checked(r,memo)[0] is not q:raise Invalid('factored trace binding')
+            try:
+                if SL.derive(a,a,*rows,memo).args[1] is not d:raise Invalid('factored trace definition differs')
+            except SL.ERRORS as exc:raise Invalid('factored trace refused') from exc
     elif origin.op=='synth/trace-name':
         trace,d=O.need(origin,origin.op,2)
         old,body,sig,rows=O.need(trace,'definition/trace-service-origin',4)

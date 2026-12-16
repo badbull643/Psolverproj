@@ -14,7 +14,7 @@ def events(e,status):return [x for x in e.events if x['status']==status]
 def policies(e):return [r for q,r in e.tasks.memo.items() if q.op=='task/construction-policy']
 def syntheses(e):return [r for q,r in e.tasks.memo.items() if q.op=='task/synthesize']
 
-def population(n=36,mode='economic',family='tagged',representation=True):
+def population(n=36,mode='economic',family='tagged',representation=True,composition=True):
     a,m=arena();m.cap=20_000_000
     import time
     m.deadline=time.monotonic()+90
@@ -35,6 +35,7 @@ def population(n=36,mode='economic',family='tagged',representation=True):
         level=[root(a,anchor,level[i:i+8]) for i in range(0,len(level),8)]
     c=dict(CONFIG,frontier_states=2000,paid_cap=20_000_000,wall_seconds=90)
     c['structural_representation_optimization']=representation
+    c['structural_strategy_composition']=composition
     if mode=='eager':c['construction_policy_economics']=False
     if mode=='disabled':c['structural_self_optimization']=False
     e=Discovery(a,m,level[0],c);e.initialize();return e
@@ -59,20 +60,21 @@ def report(e):
                 activation_paid=sum(z['activation_paid'] for z in events(e,'construction_policy_reused')+events(e,'construction_policy_consumed')),
                 rollback_paid=sum(z['rollback_paid'] for z in events(e,'construction_policy_rollback')))
 
-def return_population(n=36,rollback_at=24,mode='economic',representation=True):
+def return_population(n=36,rollback_at=24,mode='economic',representation=True,composition=True,repeat_first=1):
     a,m=arena();m.cap=20_000_000
     import time
     m.deadline=time.monotonic()+90
     def eq(x,y):return C.task(a,a.call('term/eq',Q.const(a,x),Q.const(a,y)))
     p0,p1=eq(1,1),eq(2,2);anchor=eq(100,101)
     anchors=[p0 if i==rollback_at else eq(100+i,101+i) for i in range(n)]
-    types=a.seq(typ(a,'receipt'),typ(a,'receipt'));pattern=a.call('synth/return-for')
+    types=a.seq(*(typ(a,'receipt') for _ in range(repeat_first+1)));pattern=a.call('synth/return-for')
     groups=[]
     for k in range(0,n,6):
-        steps=(lit(a,p0),lit(a,p1))+tuple(a.call('build/synthesize',lit(a,q),lit(a,types),tup(a,ref(a,0),ref(a,1)),lit(a,pattern)) for q in anchors[k:k+6])
+        steps=(lit(a,p0),lit(a,p1))+tuple(a.call('build/synthesize',lit(a,q),lit(a,types),tup(a,*(ref(a,0) for _ in range(repeat_first)),ref(a,1)),lit(a,pattern)) for q in anchors[k:k+6])
         groups.append(a.call('task/build',anchor,a.seq(*steps),tup(a,*(ref(a,j) for j in range(2,len(steps))))))
     c=dict(CONFIG,frontier_states=2000,paid_cap=20_000_000,wall_seconds=90)
     c['structural_representation_optimization']=representation
+    c['structural_strategy_composition']=composition
     if mode=='eager':c['construction_policy_economics']=False
     if mode=='disabled':c['structural_self_optimization']=False
     e=Discovery(a,m,root(a,anchor,groups),c);e.initialize();return e
@@ -107,7 +109,7 @@ class EconomicConstructionControls(unittest.TestCase):
     def test_return_policy_rollback_and_unfunded_revision(self):
         e=complete(return_population());r,=policies(e)
         self.assertEqual(len(events(e,'construction_policy_rollback')),1)
-        self.assertTrue(any(SP.rolled(s,r) for s in syntheses(e)))
+        self.assertTrue(any(SP.rolled(s,r,e.a,e.tasks.memo) for s in syntheses(e)))
         q=report(e)['last_quote'];self.assertEqual(q['prefix'],2);self.assertEqual(q['decision'],'defer')
         self.assertEqual(len(syntheses(e)),36)
         self.assertFalse(e.tasks.active)
