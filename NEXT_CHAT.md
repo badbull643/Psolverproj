@@ -1,16 +1,23 @@
-# Continue Psolver G1 after V196
-Read v196_development/HANDOVER.md, RESULTS.md, THEORY.md, HARDCODED.md,
-ARCHIVE_REINTEGRATION.md, PROTOCOL.md, diagnostics/POSTPRIMARY_ECONOMICS.md.
-Read relevant historical sources/negative results before and throughout
-development. V196 actual shared V191 agenda and V132 scope check
-recovered all three V195 losses and retained V188 target recovery.
-862 runs, 825 checked results, no false/replay/process failures.
-V196 262/272 vs V194 261 and V195 259, zero losses, -3.13% total paid
-vs V194, -35.34% vs V195, CPU +8.96% vs V194. Preferred research base;
-keep V194 CPU baseline. All 16 fresh solved by all five arms, no
-blind independent holdout. V197 focus learning checked B contracts
-and validated activation from actual V128/V131/V132/V161/V182 archives;
-ablate supplied contract, attempt reconstruction and independent
-transfer, not more hardcoded route selection. Entire verified
-v196_complete.tar.xz contains inherited source, frozen inputs, raw
-runs, certificates/replays, failure records and reproduce/manifests.
+# Continue Psolver G1 after V197
+Read v197_development/HANDOVER.md, RESULTS.md, THEORY.md, HARDCODED.md,
+ARCHIVE_REINTEGRATION.md, PROTOCOL.md, REPRODUCE.md and diagnostics.
+Read actual older Git sources and negative results continuously.
+Daniel explicitly asks avoid research directions not contributing
+to the ultimate goal. V197 removes authored native B fibre proposal
+constructor/composition in both ablated arms; mines two reusable
+named proof programs from 37 fit source contexts, verifies 18 cuts
+across 10 validation contexts. 852 runs, 821 checked results without
+errors. Learned 274/284, supplied V196 274/284, empty 273/284; learned
+57 successful invocations, six fresh. Restored V188 16 exposed
+answer 3725 at 77999. All arms 12/12 fresh; learned +4.15% paid vs
+empty fresh, overall -4.90% solve paid vs empty and +0.98% vs V196,
++4.70% CPU vs V196. Acquisition 911192, not amortized in observed
+workload. LIMITED structural reconstruction only: existing primitive,
+checker, inherited methods and family choice retained. No new theorem,
+no independent blind holdout. Keep V196 supplied stable, V197 research
+mechanism. No more fibre tuning. V198 prioritize unresolved obligation-
+driven construction across different proof families, actual historical
+V128/V131/V191 mechanisms and full cost/transfer gate. Complete archive
+contains all source, training records, frozen manifests, 852 raw run,
+certificate, replay, failure and process records. Source/selection/learned/
+fresh input freezes independently committed before evaluation.
