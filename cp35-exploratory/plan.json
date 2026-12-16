@@ -1,0 +1,26 @@
+{
+  "schema": "psolver-discovery-input-1",
+  "cold": [
+    {"schema":"psolver-v185","kind":"evaluate","parameters":{},"term":"37*19+23==726"},
+    {"schema":"psolver-v185","kind":"evaluate","parameters":{},"term":"exists(x, integers(0,50), 5*x+4==49)"},
+    {"schema":"psolver-v185","kind":"evaluate","parameters":{},"term":"exists(x, integers(0,30), x*x==81)"},
+    {"schema":"psolver-v185","kind":"evaluate","parameters":{},"term":"exists(x, integers(0,25), exists(y, integers(0,25), x+y==19 and x*y==88))"},
+    {"schema":"psolver-v185","kind":"evaluate","parameters":{},"term":"exists(x, integers(0,30), x*x+x==56)"},
+    {"schema":"psolver-v185","kind":"evaluate","parameters":{},"term":"exists(x, integers(0,50), x*x==2)"},
+    {"schema":"psolver-v185","kind":"evaluate","parameters":{},"term":"forall(x, integers(0,4), x*x>=x)"},
+    {"schema":"psolver-v185","kind":"evaluate","parameters":{},"term":"(23*17-11==380) and (49/7+13==21)"}
+  ],
+  "curriculum":{
+    "schema":"psolver-v212-curriculum","branch_paid_cap":8000000,"branch_steps":10000,
+    "tasks":[
+      {"role":"train","mission":{"schema":"psolver-v185","kind":"evaluate","parameters":{},"term":"exists(x, integers(0,100), 6*x==78)"}},
+      {"role":"train","mission":{"schema":"psolver-v185","kind":"evaluate","parameters":{},"term":"exists(x, integers(0,100), 7*x==119)"}},
+      {"role":"train","mission":{"schema":"psolver-v185","kind":"evaluate","parameters":{},"term":"exists(x, integers(0,100), 11*x==209)"}},
+      {"role":"validate","mission":{"schema":"psolver-v185","kind":"evaluate","parameters":{},"term":"exists(x, integers(0,100), 9*x==207)"}},
+      {"role":"validate","mission":{"schema":"psolver-v185","kind":"evaluate","parameters":{},"term":"exists(x, integers(0,100), 12*x==348)"}},
+      {"role":"transfer","mission":{"schema":"psolver-v185","kind":"evaluate","parameters":{},"term":"exists(x, integers(0,100), 14*x==434)"}},
+      {"role":"transfer","mission":{"schema":"psolver-v185","kind":"evaluate","parameters":{},"term":"exists(x, integers(0,100), 17*x==629)"}},
+      {"role":"transfer","mission":{"schema":"psolver-v185","kind":"evaluate","parameters":{},"term":"exists(x, integers(0,100), 16*x==601)"}}
+    ]
+  }
+}
