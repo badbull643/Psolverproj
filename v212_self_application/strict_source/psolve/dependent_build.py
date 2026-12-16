@@ -99,6 +99,9 @@ def instantiate(a,e,args,n,depth=0):
         r=a.call(e.op,a.seq(*(instantiate(a,x,args,n,depth+1) for x in xs.args)))
     elif e.op=='build/return-request':
         t,x,v=O.need(e,e.op,3);r=a.call(e.op,t,instantiate(a,x,args,n,depth+1),instantiate(a,v,args,n,depth+1))
+    elif e.op=='build/choose-tag':
+        x,tag,yes,no=O.need(e,e.op,4)
+        r=a.call(e.op,instantiate(a,x,args,n,depth+1),tag,instantiate(a,yes,args,n,depth+1),instantiate(a,no,args,n,depth+1))
     elif e.op in ('build/checked-return','build/invoke','build/proof-request','build/record','build/define-service'):
         if e.op=='build/record':
             tag,xs=O.need(e,e.op,2)
@@ -169,6 +172,11 @@ def validate(e,n,depth=0):
     if e.op=='build/return-request':
         t,x,named=O.need(e,e.op,3);O.need(t,'task/return',2)
         validate(x,n,depth+1);validate(named,n,depth+1);return
+    if e.op=='build/choose-tag':
+        x,tag,yes,no=O.need(e,e.op,4)
+        if tag.kind!='symbol' or not tag.atom.startswith('object/'):raise Invalid('structural choice tag')
+        for y in (x,yes,no):validate(y,n,depth+1)
+        return
     if e.op in ('build/invoke','build/checked-return','build/proof-request','build/define-service'):
         for x in O.need(e,e.op,2 if e.op=='build/proof-request' else 4 if e.op=='build/define-service' else 3):validate(x,n,depth+1)
         return
@@ -200,6 +208,11 @@ def resolve(a,m,e,rows,memo):
         return a.call('task/subtask',resolve(a,m,e.args[0],rows,memo))
     if e.op=='build/record':
         tag,xs=e.args;return a.call(tag.atom,*(resolve(a,m,x,rows,memo) for x in xs.args))
+    if e.op=='build/choose-tag':
+        x,tag,yes,no=e.args
+        v=resolve(a,m,x,rows,memo)
+        if not (v.kind=='apply' and v.op.startswith('object/')):raise Invalid('structural choice requires object data')
+        return resolve(a,m,yes if v.op==tag.atom else no,rows,memo)
     if e.op=='build/define-service':
         types,steps,out,ot=(resolve(a,m,x,rows,memo) for x in e.args)
         if types.kind!='tuple' or steps.kind!='tuple':raise Invalid('service definition vectors')
@@ -236,6 +249,37 @@ def request_expr(a,m,e,rows,memo):
         else:raise Invalid('unsupported construction request type')
     raise Invalid('construction wrapper depth')
 
+def proper_data(a,parent,child):
+    if parent is child:return False
+    pending=list(parent.args) if parent.kind=='tuple' or parent.kind=='apply' and parent.op.startswith('object/') else []
+    seen=set()
+    while pending:
+        a.pay('B_service_descent_visit');x=pending.pop()
+        if x is child:return True
+        if x in seen:continue
+        seen.add(x)
+        if len(seen)>128:return False
+        if x.kind=='tuple' or x.kind=='apply' and x.op.startswith('object/'):pending.extend(x.args)
+    return False
+
+
+def recursive_service_request(a,t,q):
+    # Repeated calls of the same definition must strictly descend on at
+    # least one immutable object-data input and retain every other input.
+    # Exact self-calls retain the existing runtime cycle rejection event.
+    leaf=q
+    for _ in range(MAX_DEPTH):
+        if leaf.op=='task/subtask':leaf,=O.need(leaf,'task/subtask',1)
+        elif leaf.op=='task/name':leaf,_=O.need(O.need(leaf,'task/name',1)[0],'claim',2)
+        else:break
+    if leaf.op!='task/service' or leaf.args[1] is not t.args[1] or leaf is t:return
+    if leaf.args[0] is not t.args[0] or len(leaf.args[2].args)!=len(t.args[2].args):
+        raise Invalid('recursive service anchor or arity')
+    pairs=tuple(zip(t.args[2].args,leaf.args[2].args))
+    if not any(x is not y for x,y in pairs) or not all(x is y or proper_data(a,x,y) for x,y in pairs):
+        raise Invalid('recursive service does not descend on object data')
+
+
 def contract_request(a,m,t,e,rows,memo):
     q=request_expr(a,m,e,rows,memo)
     if t.op=='task/service':
@@ -246,6 +290,7 @@ def contract_request(a,m,t,e,rows,memo):
             # resolve already verified the exact checked lift/name and
             # constructed the sole authorized extended premise context.
         else:scope_request(a,anchor,q)
+        recursive_service_request(a,t,q)
     return q
 
 def prefix(a,m,t,rows,memo):
@@ -311,6 +356,7 @@ def abstract_plan(a,t,outtype):
         if e.op in ('build/name','build/subtask'):return a.call(e.op,go(e.args[0]))
         if e.op=='build/return-request':return a.call('build/checked-return',operand(e.args[0]),go(e.args[1]),go(e.args[2]))
         if e.op=='build/record':return a.call(e.op,e.args[0],a.seq(*(go(x) for x in e.args[1].args)))
+        if e.op=='build/choose-tag':return a.call(e.op,go(e.args[0]),e.args[1],go(e.args[2]),go(e.args[3]))
         if e.op in ('build/invoke','build/checked-return','build/proof-request','build/define-service'):
             return a.call(e.op,*(go(x) for x in e.args))
         raise Invalid('unsupported structural abstraction')

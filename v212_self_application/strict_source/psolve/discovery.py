@@ -7,7 +7,7 @@ backpressure concern worklets, never a mathematical carrier or answer.
 """
 from . import base_objects as O,proof_rules as Q,syntax_growth as G,program_learning as L,programs as P,learned_dispatch as V,structural_tasks as T
 from .task_runtime import TaskRuntime
-from . import recursive_programs as R, information_tasks as I, representation_tasks as RP
+from . import recursive_programs as R, information_tasks as I, representation_tasks as RP, service_learning as SL
 from . import scoped_proof as C,context_space as CS,support_tasks as S,dependent_build as DB,typed_repair as TR
 from .worklets import Worklets
 from . import meta_policy as M,task_composition as F,meta_portfolio as MP
@@ -21,7 +21,7 @@ from .residual_unified import Stop
 class Discovery:
     def __init__(self,a,m,task,config):
         self.a,self.m,self.task,self.config=a,m,task,config
-        self.growth=None;self.learn=L.Programs(a,m,config['library_cap']);self.recursive=R.Book(a,m);self.information=I.Book(a,m)
+        self.growth=None;self.learn=L.Programs(a,m,config['library_cap']);self.recursive=R.Book(a,m);self.information=I.Book(a,m);self.services=SL.Book(a,m,config['library_cap'])
         self.events=[];self.tasks=TaskRuntime(a,m,config['frontier_states'],self.log)
         self.root=self.tasks.goal(self.tasks.leaf(task));self.contexts={};self.cut_attempted=False
         self.agenda=Worklets(a,m,config['frontier_states'],self.log)
@@ -79,7 +79,10 @@ class Discovery:
             self.agenda.spawn(t,'repair','repair-build',a.call('worklet/repair-build'),priority)
             return
         if t.op in ('task/build','task/service'):
-            self.agenda.spawn(t,'return','build',a.call('worklet/build',a.seq()),priority)
+            offer=self.services.offer(t,self.tasks.memo)
+            state=a.call('worklet/build',a.seq()) if offer is None else a.call('worklet/service-contract',offer,a.seq())
+            self.agenda.spawn(t,'return','build',state,priority)
+            if offer is not None:self.log(dict(status='service_contract_offered',offer=a.pack(offer),paid=self.m.paid))
             return
         if t.op=='task/return':
             plan=DB.return_plan(a,t)
@@ -517,9 +520,22 @@ class Discovery:
         self.settle(j,p)
 
     def build_step(self,j):
-        a=self.a;t=j.task;rows,=O.need(j.state,'worklet/build',1)
+        a=self.a;t=j.task;offer=None
+        if j.state.op=='worklet/service-contract':
+            offer,rows=O.need(j.state,'worklet/service-contract',2)
+        else:rows,=O.need(j.state,'worklet/build',1)
         if rows.kind!='tuple':raise Invalid('construction state registers')
-        try:q=DB.next_request(a,self.m,t,rows.args,self.tasks.memo)
+        if offer is not None:
+            try:
+                q=self.services.next_request(t,offer,rows.args,self.tasks.memo)
+                if q is None:SL.verify_result(a,self.m,t,offer.args[1],rows.args,self.tasks.memo)
+            except Invalid as exc:
+                self.services.refuse(offer)
+                self.log(dict(status='service_contract_refused',offer=a.pack(offer),reason=str(exc),paid=self.m.paid))
+                j.state=a.call('worklet/build',rows)
+                return
+        try:
+            if offer is None:q=DB.next_request(a,self.m,t,rows.args,self.tasks.memo)
         except Invalid as exc:
             self.finish_job(j,'construction guard '+str(exc));return
         if q is None:
@@ -528,6 +544,12 @@ class Discovery:
                 self.finish_job(j,'construction result guard '+str(exc));return
             if t.op=='task/service':
                 self.log(dict(status='structural_service_checked',task=a.pack(t),definition=a.pack(t.args[1]),result=a.pack(r),paid=self.m.paid))
+                if offer is not None:
+                    self.services.consume(offer,r,self.tasks.memo)
+                    self.log(dict(status='service_contract_used',offer=a.pack(offer),result=a.pack(r),paid=self.m.paid))
+                else:
+                    entry=self.services.observe(r,self.tasks.memo)
+                    if entry is not None:self.log(dict(status='service_contract_acquired',entry=a.pack(entry),paid=self.m.paid))
             else:self.log(dict(status='dependent_construction_checked',task=a.pack(t),result=a.pack(r),paid=self.m.paid))
             self.close_group(t,j);self._wake_completed()
             if t is self.root_task:
@@ -545,9 +567,16 @@ class Discovery:
                           return_task=a.pack(q),paid=self.m.paid))
         kind,r=self.need_task(j,q,record=True)
         if kind=='solved':
-            j.state=a.call('worklet/build',a.seq(*rows.args,r))
+            prefix=a.seq(*rows.args,r)
+            j.state=a.call('worklet/build',prefix) if offer is None else a.call('worklet/service-contract',offer,prefix)
             self.log(dict(status='construction_register_checked',task=a.pack(t),register=len(rows.args),result=a.pack(r),paid=self.m.paid))
-        elif kind not in ('open','pending'):self.finish_job(j,'bounded construction dependency '+kind)
+            if offer is not None:self.log(dict(status='service_contract_dependency_checked',offer=a.pack(offer),request=a.pack(q),register=len(rows.args),paid=self.m.paid))
+        elif kind not in ('open','pending'):
+            if offer is not None:
+                self.services.refuse(offer)
+                self.log(dict(status='service_contract_refused',offer=a.pack(offer),reason='bounded dependency '+kind,paid=self.m.paid))
+                j.state=a.call('worklet/build',rows)
+            else:self.finish_job(j,'bounded construction dependency '+kind)
 
     def return_step(self,j):
         a=self.a;none=a.atom(None);original,lift=O.need(j.task,'task/return',2)
@@ -830,7 +859,7 @@ class Discovery:
         meta=a.call('meta/state',a.atom(self.meta_attempted),self.meta_job or none,a.atom(self.meta_lease),
                     self.meta_incumbent or none,self.meta_selection or none,a.atom(self.meta_used))
         return a.call('search/v212-fusion-snapshot',self.task,self.root,self.root_task,
-            self.growth.snapshot(),a.call('library/program-bundle',self.learn.snapshot(),self.recursive.snapshot()),self.agenda.snapshot(),self.tasks.snapshot(),
+            self.growth.snapshot(),a.call('library/program-bundle',self.learn.snapshot(),self.recursive.snapshot(),*((self.services.snapshot(),) if self.services.has_state() else ())),self.agenda.snapshot(),self.tasks.snapshot(),
             self.frontier.snapshot(),self.equivalence.snapshot(),
             a.seq(*(a.seq(t,a.datum(d)) for t,d in self.fail_scope.items())),
             a.datum(self.stats()),self.certificate if self.certificate is not None else a.atom(None),a.cache_state(),
@@ -849,10 +878,13 @@ class Discovery:
             raise Invalid('foreign structural checkpoint')
         obj=cls.__new__(cls);obj.a,obj.m,obj.task,obj.config=a,m,task,config;obj.root=root;obj.root_task=root_task
         obj.growth=G.Growth.restore(a,m,root,config['syntax_cost'],config['syntax_terms'],growth)
-        library,recursive=O.need(library,'library/program-bundle',2)
+        bundle=O.need(library,'library/program-bundle')
+        if len(bundle) not in (2,3):raise Invalid('checkpoint program bundle arity')
+        library,recursive=bundle[:2];service_wire=bundle[2] if len(bundle)==3 else None
         obj.learn=L.Programs.restore(a,m,config['library_cap'],library);obj.events=[];obj.acquisition=None
         obj.tasks=TaskRuntime.restore(a,m,config['frontier_states'],obj.log,tasks)
         obj.recursive=R.Book.restore(a,m,recursive,obj.tasks.memo,trusted_recursive)
+        obj.services=SL.Book.restore(a,m,config['library_cap'],service_wire,obj.tasks.memo)
         for q in (*obj.tasks.active,*obj.tasks.memo,*obj.tasks.unresolved):
             if q.op=='task/recursive-call' and R.parts(a,q)[1] not in obj.recursive.entries.values():raise Invalid('checkpoint unadmitted recursive task')
         if obj.tasks.leaf(task) is not root_task or obj.tasks.goal(root_task) is not root:
@@ -1031,9 +1063,17 @@ class Discovery:
                 TR.parts(a,None,j.task,obj.tasks.memo)
             elif j.kind=='build':
                 if j.lane!='return' or j.task.op not in ('task/build','task/service'):raise Invalid('checkpoint construction worklet')
-                rows,=O.need(j.state,'worklet/build',1)
-                if rows.kind!='tuple':raise Invalid('checkpoint construction registers')
-                need=DB.next_request(a,None,j.task,rows.args,obj.tasks.memo)
+                if j.state.op=='worklet/service-contract':
+                    offer,rows=O.need(j.state,'worklet/service-contract',2)
+                    if rows.kind!='tuple':raise Invalid('checkpoint service registers')
+                    q=obj.services.admit(j.task,offer)
+                    DB.prefix(a,None,j.task,rows.args,obj.tasks.memo)
+                    DB.prefix(a,None,q,rows.args,obj.tasks.memo)
+                    if j.status=='waiting':need=obj.services.next_request(j.task,offer,rows.args,obj.tasks.memo)
+                else:
+                    rows,=O.need(j.state,'worklet/build',1)
+                    if rows.kind!='tuple':raise Invalid('checkpoint construction registers')
+                    need=DB.next_request(a,None,j.task,rows.args,obj.tasks.memo)
             elif j.kind=='return':
                 if j.lane!='return' or j.task.op!='task/return':raise Invalid('return worklet binding')
                 if j.state.op=='worklet/return-build':
@@ -1113,6 +1153,8 @@ class Discovery:
             repair_attempted=self.repair_attempted,meta_attempted=self.meta_attempted,meta_policy_active=bool(self.meta_lease),meta_lease_remaining=self.meta_lease,
             task_fragment_names=len(self.fragments.names),task_fragment_probes=sum(len(v) for v in self.fragments.probes.values()),
             task_fragment_closed=len(self.fragments.closed))
+        if self.services.has_state():
+            out.update(service_examples=len(self.services.examples),service_contracts=len(self.services.entries),service_offers=len(self.services.offers),service_uses=len(self.services.uses),service_refusals=len(self.services.refusals))
         if self.information.pending or self.information.attempted:
             out.update(information_attempts=len(self.information.attempted),information_offers=len(self.information.offers),information_reports=sum(q.op=='task/information' for q in self.tasks.memo),representation_reports=sum(q.op=='task/representation' for q in self.tasks.memo))
         return out

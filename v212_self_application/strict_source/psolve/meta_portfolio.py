@@ -44,7 +44,7 @@ def parts(a,t):
     plans,i=O.need(state,'worklet/library',2)
     if plans is not a.atom(None) and i.atom!=len(plans.args):raise Invalid('unexhausted portfolio demand')
     if offers.kind!='tuple' or not 1<=len(offers.args)<=2:raise Invalid('portfolio width')
-    old=O.need(O.need(fields[4],'library/program-bundle',2)[0],'library/program-state',6)[0]
+    old=O.need(O.need(fields[4],'library/program-bundle')[0],'library/program-state',6)[0]
     names={e.args[0].args[0] for e in old.args}
     for e in offers.args:
         r,e0,e1,k=O.need(e,'definition/program-origin',4)
