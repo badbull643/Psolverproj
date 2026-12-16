@@ -1,0 +1,2 @@
+# V207 — compact denotation acquisition
+See RESULTS.md for final evaluated results, THEORY.md for exact trust boundary, PROTOCOL.md for prospective gates, REPRODUCE.md for reproduction, HANDOVER.md for next research phase. README_CHECKPOINT1.md, checkpoint.sha256 and development_checkpoint1.tar.xz preserve the earlier exploratory state (checkpoint.sha256 applies to that original archive extraction, not the modified V207 tree).

@@ -1,0 +1,6 @@
+{
+  "schema": "psolver-v185",
+  "kind": "evaluate",
+  "parameters": {},
+  "term": "exists(q,sequences(integers(-1,2),30),q[0]>=3 and forall(i,integers(0,28),q[i]!=q[i+1]))"
+}

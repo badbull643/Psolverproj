@@ -1,0 +1,97 @@
+{
+ "groups": [
+  {
+   "accepted": true,
+   "episodes": 8,
+   "name": "acquired-6c13ef4a7402e98c04e8",
+   "origins": [
+    "v189_composition/02",
+    "v190_fresh/03",
+    "v191_fresh/10",
+    "v196_fresh/14"
+   ],
+   "proof": "proof/compact-fibre",
+   "shape": "('task/compact-component', 4, 'proof/compact-fibre', ())"
+  },
+  {
+   "accepted": true,
+   "episodes": 35,
+   "name": "acquired-dd3a1808a079e9f690f7",
+   "origins": [
+    "fresh_transfer/01",
+    "fresh_transfer/03",
+    "fresh_transfer/07",
+    "fresh_transfer/08",
+    "regression_exposed/C3",
+    "regression_exposed/L3",
+    "v196_fresh/14",
+    "v200_fresh/12",
+    "v201_fresh/06"
+   ],
+   "proof": "proof/compact-network",
+   "shape": "('task/compact-component', 4, 'proof/compact-network', (('trace/host', 'compact-tables', 1), ('trace/request-all',), ('trace/host', 'compact-contract-task', 2), ('trace/request', 'task/compact-contract', 3)))"
+  },
+  {
+   "accepted": true,
+   "episodes": 35,
+   "name": "acquired-00bbbbe1ff53b4561557",
+   "origins": [
+    "fresh_transfer/01",
+    "fresh_transfer/03",
+    "fresh_transfer/07",
+    "fresh_transfer/08",
+    "regression_exposed/C3",
+    "regression_exposed/L3",
+    "v196_fresh/14",
+    "v200_fresh/12",
+    "v201_fresh/06"
+   ],
+   "proof": "proof/compact-contract",
+   "shape": "('task/compact-contract', 3, 'proof/compact-contract', (('trace/host', 'compact-order', 1),))"
+  },
+  {
+   "accepted": true,
+   "episodes": 191,
+   "name": "acquired-217063ded12759e8e2f9",
+   "origins": [
+    "fresh_transfer/01",
+    "fresh_transfer/03",
+    "fresh_transfer/07",
+    "fresh_transfer/08",
+    "regression_exposed/C3",
+    "regression_exposed/L3",
+    "v196_fresh/14",
+    "v200_fresh/12",
+    "v201_fresh/06"
+   ],
+   "proof": "proof/compact-table",
+   "shape": "('task/compact-table', 4, 'proof/compact-table', ())"
+  },
+  {
+   "accepted": true,
+   "episodes": 12,
+   "name": "acquired-b99f04b59753c22b4e05",
+   "origins": [
+    "fresh_transfer/01",
+    "fresh_transfer/03",
+    "fresh_transfer/07",
+    "fresh_transfer/08",
+    "regression_exposed/C3",
+    "regression_exposed/L3",
+    "v189_composition/02",
+    "v190_fresh/03",
+    "v191_fresh/10",
+    "v196_fresh/14",
+    "v200_fresh/12",
+    "v201_fresh/06"
+   ],
+   "proof": "proof/compact-product",
+   "shape": "('task/evaluate', 2, 'proof/compact-product', (('trace/host', 'compact-partition', 1), ('trace/request-all',)))"
+  }
+ ],
+ "induction_paid": 47204,
+ "new": 5,
+ "sources": 12,
+ "teacher_paid": 488467,
+ "trace_conversion_paid": 220184
+}
