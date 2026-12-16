@@ -1,0 +1,203 @@
+RUN worker_control
+{
+  "fixture": "exposed closed propositional wiring only",
+  "uninterrupted": "certified_claim",
+  "interruption": "paused",
+  "resumed": "certified_claim",
+  "same_certificate": true,
+  "same_paid_ledger": true,
+  "same_append_only_event_hash": true,
+  "same_append_only_event_bytes": true,
+  "paid": 2017,
+  "events": 87,
+  "initial_library": 0,
+  "initial_grammar_definitions": 0,
+  "primary_discovery": false
+}
+RUN worker_control_tranche2
+{
+  "fixture": "exposed shared-pending propositional wiring only",
+  "shared_waiters_at_pause": 2,
+  "uninterrupted": "certified_claim",
+  "interruption": "paused",
+  "resumed": "certified_claim",
+  "same_certificate": true,
+  "same_paid_ledger": true,
+  "same_append_only_event_hash": true,
+  "same_append_only_event_bytes": true,
+  "paid": 1870,
+  "events": 77,
+  "initial_library": 0,
+  "initial_grammar_definitions": 0,
+  "primary_discovery": false
+}
+RUN worker_control_tranche4
+{
+  "fixture": "exposed closed failed-return structural control",
+  "status": "unresolved",
+  "initial_library": 0,
+  "initial_grammar_definitions": 0,
+  "generated_cut": true,
+  "generated_support_task": true,
+  "generated_dependent_return": true,
+  "did_not_certify": true,
+  "paid": 4813,
+  "events": 240,
+  "primary_discovery": false
+}
+RUN worker_control_tranche5
+{
+  "fixture": "exposed grammar and equivalence structural wiring only",
+  "status": "paused",
+  "expansions": 700,
+  "initial_library": 0,
+  "initial_grammar_definitions": 0,
+  "observed": {
+    "acquired_grammar_definition": 1,
+    "grammar_route_deferred": 1,
+    "grammar_route_reopened": 1,
+    "grammar_definition_invoked": 3,
+    "grammar_named_witness_observed": 5,
+    "equivalent_witness_deferred": 1
+  },
+  "paid": 156680,
+  "events": 2205,
+  "same_state": true,
+  "same_paid_ledger": true,
+  "same_append_only_event_hash": true,
+  "same_append_only_event_bytes": true,
+  "primary_discovery": false
+}
+RUN worker_control_tranche6
+{
+  "fixture": "exposed meta-policy wiring only",
+  "initial_library": 0,
+  "initial_grammar_definitions": 0,
+  "expansions": 300,
+  "trial_pause": 258,
+  "lease_pause": 267,
+  "trials": [
+    {
+      "branch": "incumbent",
+      "checked": 1,
+      "clone_paid": 15722,
+      "outcome": "searching",
+      "paid": 75875,
+      "search_paid": 2417,
+      "status": "policy_trial_observed",
+      "steps": 24,
+      "trial_paid": 20279,
+      "worklets": [
+        128,
+        129,
+        130,
+        127,
+        126,
+        131,
+        125,
+        132,
+        116,
+        126,
+        132,
+        129,
+        133,
+        134,
+        135,
+        124,
+        27,
+        136,
+        137,
+        138,
+        119,
+        124,
+        134,
+        139
+      ]
+    },
+    {
+      "branch": "candidate",
+      "checked": 1,
+      "clone_paid": 15722,
+      "outcome": "searching",
+      "paid": 98607,
+      "search_paid": 2322,
+      "status": "policy_trial_observed",
+      "steps": 24,
+      "trial_paid": 20132,
+      "worklets": [
+        127,
+        128,
+        129,
+        130,
+        127,
+        126,
+        131,
+        131,
+        125,
+        132,
+        116,
+        126,
+        132,
+        129,
+        133,
+        134,
+        135,
+        124,
+        27,
+        136,
+        137,
+        138,
+        119,
+        124
+      ]
+    }
+  ],
+  "live_first_worklet": 127,
+  "paid": 121445,
+  "events": 1052,
+  "same_state": true,
+  "same_paid_ledger": true,
+  "same_append_only_event_hash": true,
+  "same_append_only_event_bytes": true,
+  "primary_discovery": false
+}
+RUN worker_control_tranche7
+{
+  "fixture": "exposed composition wiring only",
+  "initial_library": 0,
+  "initial_grammar_definitions": 0,
+  "initial_task_fragments": 0,
+  "initial_fragment_sources": 0,
+  "status": "certified_claim",
+  "verified": true,
+  "expansions": 123,
+  "name_pause": 47,
+  "grant_pause": 65,
+  "fragments": 2,
+  "probes": [
+    {
+      "direct_observed": 36,
+      "grant_paid": 772,
+      "paid": 11187,
+      "positions": 2,
+      "status": "task_fragment_applied",
+      "unique": 1
+    },
+    {
+      "direct_observed": 36,
+      "grant_paid": 834,
+      "paid": 16881,
+      "positions": 2,
+      "status": "task_fragment_applied",
+      "unique": 2
+    }
+  ],
+  "paid": 20353,
+  "events": 428,
+  "same_certificate": true,
+  "same_state": true,
+  "same_paid_ledger": true,
+  "same_append_only_event_hash": true,
+  "same_append_only_event_bytes": true,
+  "primary_discovery": false
+}

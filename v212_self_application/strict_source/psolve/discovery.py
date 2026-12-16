@@ -7,7 +7,7 @@ backpressure concern worklets, never a mathematical carrier or answer.
 """
 from . import base_objects as O,proof_rules as Q,syntax_growth as G,program_learning as L,programs as P,learned_dispatch as V,structural_tasks as T
 from .task_runtime import TaskRuntime
-from . import scoped_proof as C,context_space as CS,support_tasks as S
+from . import scoped_proof as C,context_space as CS,support_tasks as S,dependent_build as DB
 from .worklets import Worklets
 from . import meta_policy as M,task_composition as F,meta_portfolio as MP
 from .proof_frontier import ProofFrontier
@@ -61,8 +61,12 @@ class Discovery:
         if t.op=='task/support':
             self.agenda.spawn(t,'support','support',a.call('worklet/support'),priority)
             return
+        if t.op=='task/build':
+            self.agenda.spawn(t,'return','build',a.call('worklet/build',a.seq()),priority)
+            return
         if t.op=='task/return':
-            self.agenda.spawn(t,'return','return',a.call('worklet/return',a.atom(None),a.atom(None)),priority)
+            plan=DB.return_plan(a,t)
+            self.agenda.spawn(t,'return','return',a.call('worklet/return-build',plan),priority)
             return
         rules=[]
         for rule in Q.HEADS:
@@ -99,9 +103,10 @@ class Discovery:
         # Only undemanded OPEN work is abandoned; no negative proof or
         # bounded-failure memo is installed for cancelled branches.
         if t is None or t is self.root_task or not self.tasks.is_active(t) or self.tasks.demanded(t):return
-        if t not in self.agenda.groups:raise Invalid('orphan has no proof worklet group')
-        self.close_group(t,None)
-        self.tasks.cancel(t)
+        if t in self.agenda.groups:self.close_group(t,None)
+        elif t not in self.tasks.waiting:raise Invalid('orphan has no worklet or suspended wrapper')
+        child=self.tasks.cancel(t)
+        if child is not None:self._orphan(child)
 
     def close_group(self,t,winner):
         g=self.agenda.groups[t];children=[]
@@ -241,7 +246,7 @@ class Discovery:
     def need(self,j,goal):
         return self.need_task(j,self.tasks.proof_task(goal,self.tasks.context(j.task)))
 
-    def need_task(self,j,t):
+    def need_task(self,j,t,record=False):
         a=self.a;m=self.m;goal=self.tasks.goal(t)
         depth=self.agenda.groups[j.task].depth+1
         if depth>self.config['proof_steps'] and t not in self.tasks.memo:
@@ -253,13 +258,16 @@ class Discovery:
                 self.tasks.reopen(t);del self.fail_scope[t]
         kind,value=self.tasks.request(j.task,t,owner=j.key)
         if kind=='solved':
-            self.memo_hits+=1;return kind,(self.tasks.support_value(t) if t.op=='task/support' else self.tasks.policy_value(t) if t.op=='task/policy' else self.tasks.portfolio_value(t) if t.op=='task/portfolio' else self.tasks.value_proof(t))
+            self.memo_hits+=1
+            if record:return kind,value
+            return kind,(self.tasks.support_value(t) if t.op=='task/support' else self.tasks.policy_value(t) if t.op=='task/policy' else self.tasks.portfolio_value(t) if t.op=='task/portfolio' else self.tasks.value_proof(t))
         if kind in ('open','pending'):
             if kind=='open':self.open_group(value,depth,j.priority)
             else:
                 self.pending_hits+=1
-                if t in self.agenda.groups and depth<self.agenda.groups[t].depth:
-                    self.agenda.groups[t].depth=depth
+                leaf=self.tasks.leaf(t) if record else t
+                if leaf in self.agenda.groups and depth<self.agenda.groups[leaf].depth:
+                    self.agenda.groups[leaf].depth=depth
             self.agenda.suspend(j,t)
             return kind,None
         if kind=='cycle':self.depth_limits+=1
@@ -368,14 +376,55 @@ class Discovery:
         C.replay(a,self.m,ret,p)
         self.settle(j,p)
 
+    def build_step(self,j):
+        a=self.a;t=j.task;rows,=O.need(j.state,'worklet/build',1)
+        if rows.kind!='tuple':raise Invalid('construction state registers')
+        try:q=DB.next_request(a,self.m,t,rows.args,self.tasks.memo)
+        except Invalid as exc:
+            self.finish_job(j,'construction guard '+str(exc));return
+        if q is None:
+            r=self.tasks.complete_build(t,rows.args)
+            self.log(dict(status='dependent_construction_checked',task=a.pack(t),result=a.pack(r),paid=self.m.paid))
+            self.close_group(t,j);self._wake_completed();return
+        # The archived dependent return scope constructor is invoked only
+        # from already checked exact registers, before the child opens.
+        expr=DB.parts(a,t)[1][len(rows.args)]
+        if expr.op=='build/return-request' and q not in self.tasks.memo and not self.tasks.is_active(q):
+            first=DB.resolve(a,self.m,expr.args[1],rows.args,self.tasks.memo)
+            self.log(dict(status='dependent_return_generated',task=a.pack(expr.args[0]),lift_result=a.pack(first),
+                          return_task=a.pack(q),paid=self.m.paid))
+        kind,r=self.need_task(j,q,record=True)
+        if kind=='solved':
+            j.state=a.call('worklet/build',a.seq(*rows.args,r))
+            self.log(dict(status='construction_register_checked',task=a.pack(t),register=len(rows.args),result=a.pack(r),paid=self.m.paid))
+        elif kind not in ('open','pending'):self.finish_job(j,'bounded construction dependency '+kind)
+
     def return_step(self,j):
         a=self.a;none=a.atom(None);original,lift=O.need(j.task,'task/return',2)
+        if j.state.op=='worklet/return-build':
+            plan,=O.need(j.state,'worklet/return-build',1)
+            if plan is not DB.return_plan(a,j.task):raise Invalid('foreign return construction')
+            kind,r=self.need_task(j,plan,record=True)
+            if kind in ('open','pending'):return
+            if kind=='solved':
+                _,v,p=O.need(r,'task/result',3)
+                if v is not DB.binding(a,self.m,plan,p,self.tasks.memo):raise Invalid('foreign return construction output')
+                output,=O.need(v,'result/checked-construction',1)
+                first,second,named=output.args
+                if self.tasks.memo.get(lift) is not first or self.tasks.memo.get(C.return_request(a,j.task,first)) is not second:
+                    raise Invalid('construction proof dependency mismatch')
+                cert=C.proof(a,original,C.RETURN_RULE,(self.tasks.goal(lift),),(first.args[2],second.args[2]))
+                self.settle(j,cert);return
+            # Construction overhead or bounded refusal is not evidence of
+            # mathematical impossibility. Try the original checked route.
+            j.state=a.call('worklet/return',none,none)
+            self.log(dict(status='dependent_construction_fallback',task=a.pack(j.task),outcome=kind,paid=self.m.paid))
+            return
         first,second=O.need(j.state,'worklet/return',2)
         if first is none:
             kind,p=self.need_task(j,lift)
             if kind in ('open','pending'):return
             if kind!='solved':self.finish_job(j,'lift dependency '+kind);return
-            # Only a settled result can generate the dependent return request.
             first=self.tasks.result(lift);second=C.return_request(a,j.task,first)
             j.state=a.call('worklet/return',first,second)
             self.log(dict(status='dependent_return_generated',task=a.pack(j.task),lift_result=a.pack(first),
@@ -386,8 +435,7 @@ class Discovery:
         kind,p=self.need_task(j,second)
         if kind in ('open','pending'):return
         if kind!='solved':self.finish_job(j,'return dependency '+kind);return
-        lemma=self.tasks.goal(lift)
-        cert=C.proof(a,original,C.RETURN_RULE,(lemma,),(first.args[2],p))
+        cert=C.proof(a,original,C.RETURN_RULE,(self.tasks.goal(lift),),(first.args[2],p))
         self.settle(j,cert)
 
     def program_step(self,j):
@@ -547,6 +595,7 @@ class Discovery:
         elif j.kind=='edge':self.edge_step(j)
         elif j.kind=='program':self.program_step(j)
         elif j.kind=='return':self.return_step(j)
+        elif j.kind=='build':self.build_step(j)
         elif j.kind=='support':self.support_step(j)
         elif j.kind=='cut':self.cut_step(j)
         elif j.kind=='portfolio-request':self.portfolio_request_step(j)
@@ -636,7 +685,7 @@ class Discovery:
             raise Invalid('bounded outcome scope')
         if obj.tasks.completed:raise Invalid('checkpoint contains undelivered completions')
         if obj.tasks.goal(root_task) is not root:raise Invalid('root proof binding')
-        if set(obj.agenda.groups)!={t for t in obj.tasks.active if t.op in ('task/prove','task/return','task/support','task/policy','task/portfolio')}:
+        if set(obj.agenda.groups)!={t for t in obj.tasks.active if t.op in ('task/prove','task/return','task/support','task/policy','task/portfolio','task/build')}:
             raise Invalid('checkpoint task/worklet groups mismatch')
         admitted={entry.args[0] for entry in obj.learn.entries}
         for j in obj.agenda.jobs.values():
@@ -694,8 +743,19 @@ class Discovery:
                     raise Invalid('foreign cut worklet')
                 if stage.atom and support not in obj.tasks.memo:raise Invalid('cut missing support result')
                 need=ret if stage.atom else support
+            elif j.kind=='build':
+                if j.lane!='return' or j.task.op!='task/build':raise Invalid('checkpoint construction worklet')
+                rows,=O.need(j.state,'worklet/build',1)
+                if rows.kind!='tuple':raise Invalid('checkpoint construction registers')
+                need=DB.next_request(a,None,j.task,rows.args,obj.tasks.memo)
             elif j.kind=='return':
                 if j.lane!='return' or j.task.op!='task/return':raise Invalid('return worklet binding')
+                if j.state.op=='worklet/return-build':
+                    need,=O.need(j.state,'worklet/return-build',1)
+                    if need is not DB.return_plan(a,j.task):raise Invalid('checkpoint return construction')
+                    if j.status=='waiting' and (link!=(j.task,j.waiting) or need is not j.waiting):raise Invalid('checkpoint return construction link')
+                    if j.status!='waiting' and link is not None:raise Invalid('unblocked return construction link')
+                    continue
                 first,second=O.need(j.state,'worklet/return',2);lift=j.task.args[1];none=a.atom(None)
                 if first is none:
                     if second is not none:raise Invalid('orphan return request')

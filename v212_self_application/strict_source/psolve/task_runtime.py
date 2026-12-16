@@ -7,7 +7,7 @@ No inherited mathematical adapter or evaluator is available.
 """
 from . import base_objects as O, base_engine as B, structural_tasks as T
 from . import proof_rules as Q, programs as P, scoped_proof as C, support_tasks as S
-from . import meta_policy as M, task_composition as F, meta_portfolio as MP
+from . import meta_policy as M, task_composition as F, meta_portfolio as MP, dependent_build as DB
 from .program_kernel import Invalid
 from .residual_unified import Stop
 
@@ -25,9 +25,13 @@ class TaskRuntime:
     def proof_task(self,goal,context=None):
         return C.task(self.a,goal,context)
 
-    def goal(self,t):return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse') else t)[0]
+    def goal(self,t):
+        if t.op in ('task/evaluate','task/reduce','task/subtask','task/name'):t=self.leaf(t)
+        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build') else t)[0]
 
-    def context(self,t):return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse') else t)[1]
+    def context(self,t):
+        if t.op in ('task/evaluate','task/reduce','task/subtask','task/name'):t=self.leaf(t)
+        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build') else t)[1]
 
     def leaf(self,t):
         # Structural wrapper traversal only; no solved dependency supplied.
@@ -61,6 +65,7 @@ class TaskRuntime:
         if t.op=='task/policy':M.parts(a,t);return None
         if t.op=='task/portfolio':MP.parts(a,t);return None
         if t.op=='task/fuse':F.parts(a,t);return None
+        if t.op=='task/build':DB.parts(a,t);return None
         if t.op in ('task/prove','task/return'):
             C.validate_task(a,t)
             if t.op=='task/return':
@@ -134,6 +139,16 @@ class TaskRuntime:
             self.event('task_dependency',t,parent=self.a.pack(parent))
             if self.cyclic(parent,t):
                 self.event('cyclic_task_rejected',t);return 'cycle',None
+            # A not-yet-open structural wrapper has no waiting edge in
+            # the graph. Check its prospective chain before mutating it,
+            # or an ancestor could be linked through a new name/subtask.
+            q=t;seen=set()
+            while q.op in ('task/evaluate','task/reduce','task/subtask','task/name') and q not in self.memo and q not in self.unresolved and q not in self._active:
+                self.m.pay('B_task_wrapper_cycle')
+                if q in seen:raise Invalid('cyclic prospective wrapper')
+                seen.add(q);q=self.child(q)
+                if self.cyclic(parent,q):
+                    self.event('cyclic_task_rejected',t);return 'cycle',None
         if not wrapper and parent is not None:
             owner=parent if owner is None else owner
             if not self.owns(owner) or owner in self.links:raise Invalid('invalid worklet request token')
@@ -197,10 +212,12 @@ class TaskRuntime:
     def cancel(self,t):
         """V190 orphan cancellation is not failed proof search."""
         self._top(t)
-        if self.demanded(t) or self.children.get(t) or t in self.waiting:
+        if self.demanded(t) or self.children.get(t):
             raise Invalid('cancelling demanded or linked task')
+        child=self.waiting.get(t)
         self.m.pay('B_task_cancel');self._remove(t)
         self.event('task_abandoned_unneeded',t)
+        return child
 
     def reopen(self,t):
         if t not in self.unresolved or t in self._active or t in self.memo:
@@ -259,6 +276,12 @@ class TaskRuntime:
         if t.op=='task/return' and tuple(needs)!=(lift,second):
             raise Invalid('return request binding')
         r=self._record(t,C.result_value(a,t),p);self._return_to_wrappers(t,r)
+        return r
+
+    def complete_build(self,t,rows):
+        self._top(t);p=DB.certificate(self.a,self.m,t,rows,self.memo)
+        v=DB.binding(self.a,self.m,t,p,self.memo)
+        r=self._record(t,v,p);self._return_to_wrappers(t,r)
         return r
 
     def complete_support(self,t):
@@ -329,6 +352,8 @@ class TaskRuntime:
             c=o.child(t)
             if c is None and t.op=='task/support':
                 if v is not S.binding(a,t,p):raise Invalid('checkpoint support binding')
+            elif c is None and t.op=='task/build':
+                if v is not DB.binding(a,None,t,p,o.memo):raise Invalid('checkpoint construction binding')
             elif c is None and t.op=='task/fuse':
                 if v is not F.binding(a,t,p,o.memo):raise Invalid('checkpoint composition binding')
             elif c is None and t.op=='task/portfolio':
