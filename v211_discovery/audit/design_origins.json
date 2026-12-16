@@ -1,0 +1,39 @@
+[
+  {
+    "output": "strict_source/psolve/elementary.py",
+    "archive_path": "v210_foundation_audit/scalar_source/psolve/semantic.py",
+    "archive_blob": "95a0aad21d93b8ed68de54a9641c8f3aa5bb0e61",
+    "archive_sha256": "63ff0bbec3eae031fe4c010cab17a98649333f6b2025c88e557f0cf4d61935ad",
+    "output_sha256": "cb56500b6b901f6672d58e660c0af392bb4cd0745cd06f2ce9e57b4e7a5efb35",
+    "adaptation": "Restrict exact_op to approved individual literal arithmetic, comparisons and Boolean connectives. Remove scalar recursion and all domain/aggregate operations; add explicit type/arity guards."
+  },
+  {
+    "output": "strict_source/psolve/proof_rules.py",
+    "archive_path": "versions/V121/psolve/equivalence.py",
+    "archive_blob": "cb8315dd664d334cf3fe5b2f9945cde34bfaf8da",
+    "archive_sha256": "cb5249961246dc92e7860ac538e8eb485bbd1efabe9dbfe574018c5a8d220478",
+    "output_sha256": "5ecb11b0f0d41c7e353e3442908259754059ccd94d2f7baf27a2c871d1560c7e",
+    "adaptation": "Adapt structural at/replace_at/sites to B syntax, removing mathematical polynomial restrictions/normalization. New elementary logical schema glue; relies on archived V116 substitution, V204 matching and V192 B. No higher-level proof rules."
+  },
+  {
+    "output": "strict_source/psolve/syntax_growth.py",
+    "archive_path": "v178_development/psolve/growth.py",
+    "archive_blob": "a946c9dc9d36001dae60d6c8d78500c6684cd186",
+    "archive_sha256": "bc0f30787d46e60a059badfaae2437fba88ecb12df969aaa68590bba2898f71f",
+    "output_sha256": "4c2a177074dc548cd85503dbabfbb1d83ee61dd0f82a1114db9bc69db88e02a3",
+    "adaptation": "Adapt structural cost-stratified expression grammar using archived comps. Remove all vector evaluation, finite row contracts, target-dependent restriction and mathematical semantics."
+  },
+  {
+    "output": "strict_source/psolve/discovery.py",
+    "archive_path": "versions/V118/psolve/spaces.py",
+    "archive_blob": "5ded374d429c46d98e6db8f3fe756480a3a4400b",
+    "archive_sha256": "059720c05c6d1aa8cfefe181d7a1a44ee7a2eb595e0e616ba2ef4cb6207cb431",
+    "output_sha256": "c6bc50f8dae759788963f201e8ba2072a761caaae02cc32bbab40ad980e36855",
+    "adaptation": "Adapt DependentPaths generic breadth-first action prefix search to serializable B proof obligations and decisions, explicit finite frontier and meter; no object-level mathematical search or evaluator."
+  },
+  {
+    "output": "strict_source/psolve/worker.py",
+    "origin": "new orchestration plumbing, not mathematical inference",
+    "output_sha256": "65facd7250eed4ca148b78cc94b269dc5c21495676cfcedc9b3e8d94f80594ec"
+  }
+]
