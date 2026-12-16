@@ -29,7 +29,7 @@ uname -a > "$evidence/host-kernel.txt"
 docker version > "$evidence/docker-version.txt"
 # The engineering run records the resolved image digest. Any future primary
 # protocol must predeclare and pin the digest from a separately reviewed image.
-image_tag='python:3.12-slim'
+image_tag='python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016'
 docker pull "$image_tag" | tee "$evidence/image-pull.txt"
 docker image inspect "$image_tag" > "$evidence/image.json"
 image="$(docker image inspect "$image_tag" --format '{{index .RepoDigests 0}}')"
@@ -42,9 +42,9 @@ run() {
   cid="$(docker create --network none --read-only --cap-drop ALL --security-opt no-new-privileges=true \
     --ipc none --pids-limit 64 --memory 1024m --memory-swap 1024m --cpus 1 \
     --user "$uidgid" --hostname psolver-v211 --workdir /source \
-    --mount "type=bind,src=$stage/source,dst=/source,readonly,bind-recursive=readonly" \
-    --mount "type=bind,src=$input,dst=/input,readonly,bind-recursive=readonly" \
-    --mount "type=bind,src=$output,dst=/out,bind-recursive=disabled" \
+    --mount "type=bind,src=$stage/source,dst=/source,readonly,bind-propagation=rprivate,bind-recursive=readonly" \
+    --mount "type=bind,src=$input,dst=/input,readonly,bind-propagation=rprivate,bind-recursive=readonly" \
+    --mount "type=bind,src=$output,dst=/out,bind-propagation=rprivate,bind-recursive=disabled" \
     --entrypoint /usr/bin/env "$image" -i PATH=/usr/local/bin:/usr/bin:/bin LANG=C.UTF-8 \
     PYTHONPATH=/source PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 /usr/local/bin/python -B "$@")"
   docker inspect "$cid" > "$evidence/$name-container-before.json"

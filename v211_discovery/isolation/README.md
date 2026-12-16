@@ -45,3 +45,9 @@ evidence should be retained; no primary test on failure.
 Current status at authoring: launcher and checks reviewed statically only.
 Wait for actual hosted execution and artifact inspection before asserting
 that the isolation checks passed.
+
+I1 hosted attempt: failed before container creation because Docker requires
+explicit rprivate mount propagation for recursively read-only bind mounts.
+Evidence ZIP and exact run/status identifiers retained under evidence/.
+I2 explicitly requests and checks rprivate for all mounts, pins I1's resolved
+image digest, and makes no change to the strict worker or engineering fixture.

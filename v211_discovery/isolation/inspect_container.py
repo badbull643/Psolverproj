@@ -17,7 +17,7 @@ assert c['User']==sys.argv[5] and c['User'].split(':')[0]!='0'
 assert c['Image']==sys.argv[6]
 assert set(m)=={'/source','/input','/out'}
 for path,expected,w in (('/source',sys.argv[2],False),('/input',sys.argv[3],False),('/out',sys.argv[4],True)):
-    assert m[path]['Type']=='bind' and m[path]['RW']==w and is_same(m[path]['Source'],expected),m[path]
+    assert m[path]['Type']=='bind' and m[path]['RW']==w and m[path]['Propagation']=='rprivate' and is_same(m[path]['Source'],expected),m[path]
 assert not h.get('Devices') and not h.get('DeviceRequests') and not h.get('PortBindings')
 assert not h.get('Binds') and not h.get('VolumesFrom')
 assert c['Entrypoint']==['/usr/bin/env']
