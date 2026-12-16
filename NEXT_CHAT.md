@@ -1,23 +1,25 @@
-# Continue Psolver G1 after V197
-Read v197_development/HANDOVER.md, RESULTS.md, THEORY.md, HARDCODED.md,
-ARCHIVE_REINTEGRATION.md, PROTOCOL.md, REPRODUCE.md and diagnostics.
-Read actual older Git sources and negative results continuously.
-Daniel explicitly asks avoid research directions not contributing
-to the ultimate goal. V197 removes authored native B fibre proposal
-constructor/composition in both ablated arms; mines two reusable
-named proof programs from 37 fit source contexts, verifies 18 cuts
-across 10 validation contexts. 852 runs, 821 checked results without
-errors. Learned 274/284, supplied V196 274/284, empty 273/284; learned
-57 successful invocations, six fresh. Restored V188 16 exposed
-answer 3725 at 77999. All arms 12/12 fresh; learned +4.15% paid vs
-empty fresh, overall -4.90% solve paid vs empty and +0.98% vs V196,
-+4.70% CPU vs V196. Acquisition 911192, not amortized in observed
-workload. LIMITED structural reconstruction only: existing primitive,
-checker, inherited methods and family choice retained. No new theorem,
-no independent blind holdout. Keep V196 supplied stable, V197 research
-mechanism. No more fibre tuning. V198 prioritize unresolved obligation-
-driven construction across different proof families, actual historical
-V128/V131/V191 mechanisms and full cost/transfer gate. Complete archive
-contains all source, training records, frozen manifests, 852 raw run,
-certificate, replay, failure and process records. Source/selection/learned/
-fresh input freezes independently committed before evaluation.
+# Continue Psolver G1 after V198
+Read v198_development/HANDOVER.md, RESULTS.md, THEORY.md, HARDCODED.md,
+ARCHIVE_REINTEGRATION.md, PROTOCOL.md, REPRODUCE.md, and diagnostics.
+Daniel asks avoid research not advancing ultimate goal. V198
+goal-driven finite conditional construction from live failed row
+obligations, not archived final proof imitation; uses actual V185
+context/checker, V184 grammar/identity, V180 global obstruction and
+V132 subset enumeration. 156 tests, 420 primary runs, 374 checked,
+zero false/replay/process/ledger errors. V196/V197 75/84, V198 basis
+72, repair 77, forced reuse 75. Repair 29 checked conditional programs
+(8 design,21 cut,3 fresh); +3 gains vs V197 incl fresh design 04,
+-1 loss cut_fresh 15. Fresh 9/12 vs baseline 8/12, all 12 ordinary
+evaluation controls identical. Repair paid +0.90% overall, -28.07%
+design, +43.91% cut, -13.42% fresh; proxies differ. Two names actually
+constructed from fit failures; acquisition 426729, empty validation
+portfolio wins, forced reuse only fit uses and two losses vs repair.
+No universal proof or G2, finite extended grid failures recorded.
+Keep stable V196/V197 and V198 repair research capability. Do NOT
+tune median/cut priority/fibre. V199 connect obligation-driven
+construction to general evaluation (generic checked guard partition/
+aggregate composition across families; inspect old unresolved
+evaluation evidence and use actual archived methods). Require
+genuine fresh checked evaluation gain with one shared cap and controls.
+Archive includes all source, acquisition, frozen inputs, 420 raw runs,
+certificates/replays, failures and postprimary diagnostics.
