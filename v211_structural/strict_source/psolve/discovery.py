@@ -139,12 +139,12 @@ class Discovery:
         a=self.a
         def row(f):
             return a.call('agenda/frame',f.goal,a.datum(f.rules),a.datum((f.cursor,f.specific_valid,f.fallback_done,f.witness_cursor,f.tried_library,f.child)),f.edge if f.edge is not None else a.atom(None))
-        return a.call('search/structural-snapshot',self.task,self.root,
+        return a.pack(a.call('search/structural-snapshot',self.task,self.root,
                       self.growth.snapshot(),self.learn.snapshot(),
                       a.seq(*(row(f) for f in self.stack)),
                       a.seq(*(a.seq(g,p) for g,p in self.memo.items())),
                       a.seq(*sorted(self.failed,key=lambda x:repr(a.pack(x)))),
-                      a.datum(self.stats()),self.certificate if self.certificate is not None else a.atom(None))
+                      a.datum(self.stats()),self.certificate if self.certificate is not None else a.atom(None)))
     @classmethod
     def restore(cls,a,m,task,config,wire):
         s=a.unpack(wire)
