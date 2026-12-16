@@ -1,0 +1,98 @@
+[
+  {
+    "target": "task_composition.py; task_runtime.py; discovery.py; scoped_proof.py; meta_policy.py",
+    "source": "versions/V160/psolve/task_names.py",
+    "git_blob": "ff43f89f6f5d95c1251e5abfa18f279c4b76701c",
+    "sha256": "10b7e97dbc55e3e4ab3492ab9f9f87c8d9dc6a2d8f02c2b0a1872c288e5de981",
+    "section": "make_name, Names.__init__, Names.expand, named_query",
+    "scope": "Canonical typed-hole name and exact expansion with support; no native T.fast evaluator or supplied finite row/query algebra."
+  },
+  {
+    "target": "task_composition.py; task_runtime.py; discovery.py; scoped_proof.py; meta_policy.py",
+    "source": "versions/V160/psolve/symbolic_control.py",
+    "git_blob": "12976e276835d56631328ba49a530f4b45bac621",
+    "sha256": "c2c5764fe0bf37f37eca772ab8ce519122fa765094932344085fb31985a8ee93",
+    "section": "identity, replace_args, match, compress, mine_hierarchy",
+    "scope": "Exact template argument factoring and repeated occurrence identity; narrow learned B read traces, no legacy strategy math."
+  },
+  {
+    "target": "task_composition.py; task_runtime.py; discovery.py; scoped_proof.py; meta_policy.py",
+    "source": "versions/V160/psolve/task_population.py",
+    "git_blob": "4b6d960ddd5f77ba75fcac94282d22dd0af36eb5",
+    "sha256": "bef0ba5cb20743c9a2ebbb628784d4658dfe414d0edb2ae5ceaacca1007154c1",
+    "section": "descriptor, Population.submit_many, Population.step",
+    "scope": "Exact descriptor, common task dispatch and checked result binding; B inline scoped task, no relational scheduler evaluator."
+  },
+  {
+    "target": "task_composition.py; task_runtime.py; discovery.py; scoped_proof.py; meta_policy.py",
+    "source": "versions/V160/psolve/lane_task_fusion.py",
+    "git_blob": "fbbf14367a5c503f92b537ce0e1c706d7133b351",
+    "sha256": "fbc8e2e213c874c293003ae5057b20e5f91ed181b1a1d98810387806b91a05c3",
+    "section": "FusionCapabilities.lane, FusedLanePopulation.try_fuse",
+    "scope": "Whole-grant validation before continuation mutation; positive checked exact dependency records only, never interpret bounded unresolved as refutation."
+  },
+  {
+    "target": "task_composition.py; task_runtime.py; discovery.py; scoped_proof.py; meta_policy.py",
+    "source": "versions/V160/psolve/learned_task_fusion.py",
+    "git_blob": "0d26fc3fa59cef01342361b284516d757b0d4455",
+    "sha256": "30d8b9289a0c84c5ac8d0f51aa58f05cc1aaeed34e916119c3d5308424ed87a1",
+    "section": "LearnedLanePopulation.try_fuse",
+    "scope": "Learned name as proposal only, independent literal guard, fallback; no old semantic query."
+  },
+  {
+    "target": "task_composition.py; task_runtime.py; discovery.py; scoped_proof.py; meta_policy.py",
+    "source": "versions/V160/psolve/economic_task_fusion.py",
+    "git_blob": "0e271793203bf61eb561d7c66bffd6627bfe22a5",
+    "sha256": "2f432216c54984e5f4947e0bf35d1722fdbf460422806089fc6550ce8401df41",
+    "section": "EconomicLanePopulation.try_fuse",
+    "scope": "Bounded local economics gate and atomic fallback; observational cost warning only, not proof of general dominance."
+  },
+  {
+    "target": "task_composition.py; task_runtime.py; discovery.py; scoped_proof.py; meta_policy.py",
+    "source": "versions/V160/psolve/shared_task_evidence.py",
+    "git_blob": "37ead80b50b2b35199508a624f2f3f28364e1455",
+    "sha256": "dc22c1b70bbb89161a4e9dc3c9ef44224e53441ea7d689f0cbec81de4af6de6b",
+    "section": "EvidenceLane.prepared, EvidenceCapabilities.lane, SharedLanePopulation.try_fuse",
+    "scope": "Scope and immutable exact request/result binding; shared checked work, complete grant guard. Exclude native program evaluator and rejected-negative proofs."
+  },
+  {
+    "target": "task_composition.py; task_runtime.py; discovery.py; scoped_proof.py; meta_policy.py",
+    "source": "versions/V160/psolve/structural_task_evidence.py",
+    "git_blob": "3db86ed77fa09208dc6fec724e1a3157a2c4ffe9",
+    "sha256": "f6a0d8eb3e96c2f18062f9090379bc2a55730a7541fb301d315e0f66b54f9624",
+    "section": "StructuralLane.syntax, request_evidence, identity, prepared",
+    "scope": "Carry exact structural references, reject foreign scope and binding, actual B identity already interned."
+  },
+  {
+    "target": "task_composition.py; task_runtime.py; discovery.py; scoped_proof.py; meta_policy.py",
+    "source": "versions/V160/psolve/dependency_factorization.py",
+    "git_blob": "448aad4185d9bad25d2d9e0eaff11d3c27215c52",
+    "sha256": "f696e0eab93406d3f6bcdc40a793494f8158602fe5deb41b8a668523c981e85b",
+    "section": "check, discover, plan, project",
+    "scope": "Exact source reconstruction; factor repeated reference holes; no eager evaluation, no arbitrary lexical source-key minimization."
+  },
+  {
+    "target": "task_composition.py; task_runtime.py; discovery.py; scoped_proof.py; meta_policy.py",
+    "source": "versions/V160/psolve/factor_learning.py",
+    "git_blob": "a8e8d8485627628f06f6a5ea2a11197d90627c6c",
+    "sha256": "f3c1b7d1f6057648f0a4d42c4f044292600b27435ddbd8027f69e0967c879593",
+    "section": "FactorKeys._factor_plan, Profile, Selected",
+    "scope": "Reviewed cost/guarded smaller key logic; no evaluator or mathematical memo keys; full region/factor machinery remains outside this narrow checkpoint."
+  },
+  {
+    "target": "task_composition.py; task_runtime.py; discovery.py; scoped_proof.py; meta_policy.py",
+    "source": "versions/V160/psolve/proofopt.py",
+    "git_blob": "b811f7e821295560078029382c9da11e4febce3e",
+    "sha256": "334547ac84d9aef8959b82df3ce163bc833753325c0d5569edcb7ba40985a82e",
+    "section": "Optimizer.__init__, _relax, _joint, bundle, verify_bundle",
+    "scope": "V125 concrete inference identity, unique checked nodes and scoped shared proof bundle. No old proof rule table or mathematical proof optimizer."
+  },
+  {
+    "target": "task_composition.py; task_runtime.py; discovery.py; scoped_proof.py; meta_policy.py",
+    "source": "versions/V160/psolve/region_learning.py",
+    "git_blob": "dd806f767b3ad950cece193851baef44fb7828b5",
+    "sha256": "8fbc560094ecb557f53a3ee063125408cae327921053d2f9e91dfa539cd02f4d",
+    "section": "name_record, check_name, Profile, select, Selected",
+    "scope": "Reviewed name-bound reusable exact pure work and economics; general evaluator-region reuse excluded, generic structural regions still pending."
+  }
+]

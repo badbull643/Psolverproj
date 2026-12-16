@@ -1,0 +1,58 @@
+[
+  {
+    "target": "scoped_proof.py",
+    "source": "versions/V116/psolve/reasoning.py",
+    "git_blob": "05df7f8991aca70e865be397bca67907d6d0548d",
+    "sha256": "0dfcd716fbedbbf9a8fd17c00488fd2187f472138cdf96071379a544f4380bc5",
+    "section": "apply: conjunct, unname, instantiate_one; lexical substitution",
+    "scope": "Exact inherited rule kernel invoked only for explicit logical eliminations. No treating substitution itself as a proof."
+  },
+  {
+    "target": "context_space.py",
+    "source": "versions/V117/psolve/obligations.py",
+    "git_blob": "1bec5087d90e153b2cb340f50db21618684a38c4",
+    "sha256": "5845ab908205d80085955bd0a80cc49b7841b7690655dc2a6c0c1a01ff009ae8",
+    "section": "FactContext / ProofSpace linked fact agenda and membership premises",
+    "scope": "Adapt explicit fact agenda to B candidates and live checked premise tasks. No specialized bound proof."
+  },
+  {
+    "target": "scoped_proof.py; context_space.py",
+    "source": "versions/V175/psolve/obligations.py",
+    "git_blob": "3ec0d967fa3be9a7080384c691c7416c456cc447",
+    "sha256": "9616e576e52079e7361348f5bfa6ec5d8e4dd8bfdad4ed4f9d2851cff94be43c",
+    "section": "FactContext.validate, ProofSpace, indexed membership/universal join",
+    "scope": "Reuse inherited restricted contextual.py, make exact B scopes and metered candidate joins. No mathematical evaluator or native bound machinery."
+  },
+  {
+    "target": "scoped_proof.py; task_runtime.py",
+    "source": "versions/V118/THEORY.md",
+    "git_blob": "28b9045e4599cd5c9e098dbea36b12184511b796",
+    "sha256": "ff304dc16bff03599aebf2721db69ec572cc2252c7da379ed27bfce54aee6fa9",
+    "section": "context, scope, return obligations",
+    "scope": "Separate conditional results from unconditional claims, discharge checked lift and return. No automatic cut synthesis yet."
+  },
+  {
+    "target": "scoped_proof.py; discovery.py",
+    "source": "versions/V116/psolve/termverbs.py",
+    "git_blob": "953f11e7b04b7c262e54f9017273b6eefe75922b",
+    "sha256": "19a910961d504a96643266a3fd562cf0f83c10fd24b1467d24e5796cf1f297b6",
+    "section": "Return obligations and reified steps",
+    "scope": "Recover explicit dependent return contract. Exclude native mathematical TermVerb routines."
+  },
+  {
+    "target": "task_runtime.py",
+    "source": "v192_development/psolve/base_engine.py",
+    "git_blob": "0957484d5ced4f09098aec200c877700958cc47d",
+    "sha256": "3a0d7e6c67f3e606ddf7d9dbf64a01679c01b30c37540de339f7964530cd9fcd",
+    "section": "Engine.solve/subtask, exact request/result check",
+    "scope": "Common live exact B task graph; conditional and return value types; wrapper forwarding."
+  },
+  {
+    "target": "discovery.py; worklets.py",
+    "source": "v204_development/psolve/b_dispatch.py",
+    "git_blob": "7b925b0dedc9b1c3912be85f2d6789e164a871b7",
+    "sha256": "f0ec0aebad16f651e7e570596fed2d9d80b6bec90706f07f5166d83784aaa295",
+    "section": "dependent request continuations",
+    "scope": "Explicit return worklet waits for checked lift result and emits new bound task; checked conditional proof replay."
+  }
+]

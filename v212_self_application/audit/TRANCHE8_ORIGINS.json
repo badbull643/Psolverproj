@@ -1,0 +1,82 @@
+[
+  {
+    "target": "curriculum.py; curriculum_worker.py; discovery.py",
+    "source": "versions/V160/psolve/curriculum.py",
+    "git_blob": "e202d1eb1de88eb3816b65af94c7a7b23e38c03c",
+    "sha256": "12d82530f23e2d66542ad48440c46f9b1841c5872ec19f705d881f8977a4e304",
+    "section": "partitions, verify_source, extract, fragment_cuts, Miner, run_round, transfer",
+    "scope": "V131 source-vs-validation partition, source receipts, actual checked cut provenance, frozen later tasks. No legacy grammar or prove/evaluate implementation."
+  },
+  {
+    "target": "curriculum.py; curriculum_worker.py; discovery.py",
+    "source": "versions/V160/psolve/agenda_curriculum.py",
+    "git_blob": "bd334642880c0ab8fa279e8f244852adb46977e7",
+    "sha256": "beeba1aeb28ec5095219356f1ae226d4b682072f0923c2d7a804ca1995ed8d41",
+    "section": "rank, metrics, evaluate, verify, select",
+    "scope": "V132 paired measured validation and preserved coverage; narrow two-arm catalogue choice rather than arbitrary portfolio enumeration. No T.fast or mathematical evaluation."
+  },
+  {
+    "target": "curriculum.py; curriculum_worker.py; discovery.py",
+    "source": "versions/V175/psolve/agenda_curriculum.py",
+    "git_blob": "bd334642880c0ab8fa279e8f244852adb46977e7",
+    "sha256": "beeba1aeb28ec5095219356f1ae226d4b682072f0923c2d7a804ca1995ed8d41",
+    "section": "descriptor, evaluate, metrics, select, verify",
+    "scope": "Validation evidence and actual measured comparisons, fresh root/arm. Do not import old portfolio solver."
+  },
+  {
+    "target": "curriculum.py; curriculum_worker.py; discovery.py",
+    "source": "versions/V175/psolve/joint_learning.py",
+    "git_blob": "ca9731ca192b115a4c5a3535991f74d327166f99",
+    "sha256": "906b6d7ed2ecd16e863fecad7c635df45beb6445f136291348bfea95ec871d07",
+    "section": "measured, evidence, effect, pair_table, descriptor, PolicySpace",
+    "scope": "Actual charged per-task traces, paired policy effects and source-bound validation. Reuse checkpoint6 B policy lease not historic strategy definitions or mathematical task-key heuristics."
+  },
+  {
+    "target": "curriculum.py; curriculum_worker.py; discovery.py",
+    "source": "versions/V175/V175_PROTOCOL.md",
+    "git_blob": "ab7fc7d2df64edc00bd11ffcb2fb5911757c1bc2",
+    "sha256": "44e313e3c5181da2bf5cfca59338c80d1316452caec593b786ba55df2c8fa4e8",
+    "section": "disjoint partitions, lineage and validation",
+    "scope": "External literals are frozen canonical B identities; practice is endogenous. Exact disjointness does not imply statistical independence or semantic disjointness."
+  },
+  {
+    "target": "curriculum.py; curriculum_worker.py; discovery.py",
+    "source": "v197_development/psolve/capability_learning.py",
+    "git_blob": "6c2fed07c96de319e7a33ece95d787b2b6651c55",
+    "sha256": "13ebc3d1354713dc07eef8fb8c03e0dce13ffdbfdcc7a429e8722db240376fb3",
+    "section": "cuts, shape, visible_contracts, Generalizer",
+    "scope": "Existing V197/V208 program-learning machinery retained; check exact source proof cut instead of importing any capability."
+  },
+  {
+    "target": "curriculum.py; curriculum_worker.py; discovery.py",
+    "source": "v208_development/audit/induce_core.py",
+    "git_blob": "713ec2f743cdc5e5cc17214fd5187693660149c2",
+    "sha256": "98f0d4b87654fe308464bc6aa164b54d0e44abbf83448d702090d42ca469521a",
+    "section": "Infer, rehearse",
+    "scope": "Reperform existing exact trace induction and rehearsal in the new arena. No prior acquired rule file."
+  },
+  {
+    "target": "curriculum.py; curriculum_worker.py; discovery.py",
+    "source": "v178_development/psolve/growth.py",
+    "git_blob": "a946c9dc9d36001dae60d6c8d78500c6684cd186",
+    "sha256": "bc0f30787d46e60a059badfaae2437fba88ecb12df969aaa68590bba2898f71f",
+    "section": "infer, expanded, named expression origin",
+    "scope": "Revalidate exact typed shape and provenance through current checkpoint5 grammar machinery; no old expression store."
+  },
+  {
+    "target": "curriculum.py; curriculum_worker.py; discovery.py",
+    "source": "v211_full_structure/strict_source/psolve/program_learning.py",
+    "git_blob": "521b8815c6d44498c715e827abcb5404609a2fd5",
+    "sha256": "ca96057a12e1a1f8735ada60c29a1ae8cc7ff8864729a4ada925dbeeff3cd55f",
+    "section": "Programs.cut, observe, snapshot, restore",
+    "scope": "Inherited active strict implementation reused without restoring learned state."
+  },
+  {
+    "target": "curriculum.py; curriculum_worker.py; discovery.py",
+    "source": "v211_full_structure/strict_source/psolve/induce_core.py",
+    "git_blob": "c9bc28329c467d36a6304a2a53b6177a79dcec1f",
+    "sha256": "c25312818a7a7a40568fd390280924eeacc878e4bb2e117c4b8100bae12a7bf3",
+    "section": "Infer, rehearse",
+    "scope": "Inherited active strict implementation reused for source capability checks."
+  }
+]

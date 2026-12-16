@@ -1,0 +1,44 @@
+{
+  "fixture": "exposed exact proof bundle and live policy replay only",
+  "matched_bundle": [
+    {
+      "mode": "ordinary",
+      "paid": 1699,
+      "local_checks": 70,
+      "bundle_nodes": 0,
+      "bundle_hits": 0
+    },
+    {
+      "mode": "joint",
+      "paid": 538,
+      "local_checks": 15,
+      "bundle_nodes": 15,
+      "bundle_hits": 12
+    }
+  ],
+  "live_policy": {
+    "reason": "observed-prefix-dominance",
+    "unique_replay_nodes": 5,
+    "shared_replay_hits": 2
+  },
+  "fragments": [
+    {
+      "status": "task_fragment_applied",
+      "positions": 2,
+      "unique": 1,
+      "paid": 10849,
+      "direct_observed": 36,
+      "grant_paid": 772
+    },
+    {
+      "status": "task_fragment_applied",
+      "positions": 2,
+      "unique": 2,
+      "paid": 16543,
+      "direct_observed": 36,
+      "grant_paid": 834
+    }
+  ],
+  "scope": "same deliberately repeated exact root certificate in matched fresh arenas; no cross-context or cross-session reuse",
+  "primary_discovery": false
+}

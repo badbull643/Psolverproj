@@ -24,7 +24,7 @@ The point of every test is to see what the system discovers **by itself**. Earli
   - restart with different settings;
   - fix a crash in the middle of a run;
   - solve a problem itself.
-- **Any intervention voids the run.** If something has to be changed (a crash, say), the run is logged as failed. The fix goes into a new frozen version, and the run is repeated from the start.
+- **Any external intervention voids the run.** If a human/assistant fix is needed (a crash, say), the run is logged as failed. The fix goes into a new frozen version, and any subsequent run is recorded separately. Endogenous changes produced by the engine under §2d are part of the experiment, not interventions.
 - **Claude does not attempt or solve held-out problems,** before or during a test, and does not read them before the code is frozen. After the run, Claude may compare the results with known solutions and explain them, labelled as Claude's analysis.
 - **Improvements happen only between versions,** on the development suite, and are recorded as design changes made by Claude or Daniel. They are never counted as discovery.
 - **Qwen writes the encodings in the main arms.** An encoding written by a human or by Claude is allowed only in the separately labelled control arm, and is never counted as autonomous.
@@ -63,10 +63,22 @@ model and scheduler, encodings and the format guide, and test results.
 - **Every component should be data the engine can read**, as named objects with a type, a definition it can inspect,
   evidence and a record of cost and payoff, so that it can name, compare, generate, test and reuse it like anything
   else.
-- **The one exception is the evaluation boundary.** The frozen held-out protocol, the autonomy rule (§2) and the
-  final scoring are outside self-modification. The engine may study them but not change them. Every self-change is
-  judged by a test it did not design and has not seen. Otherwise it can fool itself; the K1 false fit under a loose
-  standard is a small example.
+- **Self-application is unrestricted within the declared discovery foundation.** The engine may generate, test,
+  select, revise, name and reuse its own B task representations, grammar, subtask construction, search strategies,
+  scheduling, cost models, internal criteria and validation/verification procedures, including during an autonomous
+  run. Its own generated structural and mathematical objects may become executable capabilities. These changes are
+  discovery, not external intervention; they need not receive prior approval from an external assessor. The starting
+  engine and admitted elementary semantics are frozen, not the engine's subsequently acquired state or policies.
+  Changes must have inspectable provenance, transparent dependencies and metered costs. No human or external evaluator
+  may supply mathematical algorithms, answer-bearing information or mid-run strategy updates.
+- **External measurement is separate, not a limit on internal self-improvement.** PSolver may create its own
+  experiments, tests, objectives and internal evidence standards, and learn from their results. The original external
+  problems, held-out answers, isolation, autonomy and resource accounting, and independently reported evidence of
+  discovery remain outside its control. Internal self-assessment is reported as such, not substituted for external
+  mathematical validation. Independent evaluation may be done at outcome or milestone boundaries, rather than on
+  every endogenous change. The external evaluator does not provide feedback during a frozen primary run.
+  The external proof audit checks the original claim against the declared foundational semantics and the recorded
+  origin of acquired operations even if the engine develops an alternative internal checker.
 
 ## 3 · How a problem flows
 
@@ -105,7 +117,7 @@ model and scheduler, encodings and the format guide, and test results.
 
 ## 6 · Rules for every version
 
-- **Freeze first.** Commit the protocol and code before evaluation, and record the commit hash.
+- **Freeze first.** Commit the initial code, foundation, resource limits and external reporting protocol before evaluation, and record the commit hash. Freeze the permitted mechanism of self-application, not the content of engine-generated policies, definitions or subtasks.
 - **Same code for every problem.** A domain-specific trick must become a general operation or a named library object, or it is not allowed.
 - **Say who did what:** what the engine did by itself, and what Qwen, Daniel or Claude supplied (encodings, features, library contents). See §2.
 - **End every report with a complete NOT IMPLEMENTED list.**
@@ -145,6 +157,14 @@ Existing pieces are candidates for the core, not commitments:
 After three versions with held-out results, compare Qwen + solver with Qwen alone. If the solver adds nothing, stop and rethink the approach before adding features.
 
 ## Change log
+
+- **2026-12-16:** Daniel directed that the independent evaluation boundary be removed or changed where it obstructs
+  genuine self-improvement. §2d now separates internal self-application from external measurement. The engine may
+  revise its own representation, strategy, scheduling, learning and internal validation without prior external
+  approval, including within a run; an independently assessed final result still uses the original problem and
+  declared foundation. No supplied mathematical procedures/answers are admitted. §2 and §6 clarify that the freeze
+  concerns the initial conditions and external interventions, not autonomous evolution. Applies prospectively from
+  V212; frozen V211 experiments and their acceptance criteria are unchanged.
 
 - **2026-12-14:** charter created. Daniel's decisions:
   - goals 2 and 3 (a general solver and amplifying a weak reasoner);
