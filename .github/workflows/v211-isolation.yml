@@ -1,0 +1,40 @@
+name: V211 isolated engineering checks (not primary)
+on:
+  push:
+    branches: [psolver-v211-strict-discovery]
+    paths:
+      - '.github/workflows/v211-isolation.yml'
+      - 'v211_discovery/isolation/**'
+permissions:
+  contents: read
+concurrency:
+  group: v211-engineering-isolation
+  cancel-in-progress: false
+jobs:
+  exposed-engineering:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Fetch exact public checkpoint without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init source-repo
+          cd source-repo
+          git fetch --depth 1 https://github.com/badbull643/Psolverproj.git "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Strict worker isolation and exposed engineering fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd source-repo
+          bash v211_discovery/isolation/run-engineering.sh "$RUNNER_TEMP/v211-evidence"
+      - name: Preserve raw engineering evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v211-isolation-engineering-evidence
+          path: ${{ runner.temp }}/v211-evidence
+          retention-days: 14
+          if-no-files-found: warn
