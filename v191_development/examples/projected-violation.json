@@ -1,0 +1,231 @@
+{
+ "agenda_stats": {
+  "accepted_program": 1,
+  "cancelled": 5,
+  "completed_candidate": 3,
+  "failed_candidate": 1,
+  "open_obligation": 1,
+  "proposed": 9,
+  "resumed": 58,
+  "started": 4,
+  "suspended": 58
+ },
+ "answer": 78,
+ "certificate": {
+  "kind": "v191_discovery",
+  "program": {
+   "op": "inference",
+   "proof": {
+    "input": "subset_goal",
+    "learned": true,
+    "steps": [
+     {
+      "arg": null,
+      "rule": "project_violation_scope"
+     },
+     {
+      "arg": [
+       {
+        "slot": 0
+       },
+       {
+        "slot": 0
+       },
+       {
+        "slot": 0
+       }
+      ],
+      "rule": "ground_clauses"
+     },
+     {
+      "arg": null,
+      "rule": "absorb_supersets"
+     },
+     {
+      "arg": null,
+      "rule": "natural_layout"
+     },
+     {
+      "arg": null,
+      "rule": "maxplus_frontier"
+     }
+    ]
+   }
+  },
+  "task_digest": "cff59b5d864e384fe570d3eb4810b18b870e068999aa08c32fecca822ef149e6",
+  "value": [
+   "int",
+   78
+  ]
+ },
+ "cohort": "v190_fresh",
+ "id": "05",
+ "input": "cases/v190_fresh/05.json",
+ "mode": "learned",
+ "paid": 60572,
+ "process": {
+  "command": [
+   "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+   "-m",
+   "psolve.discovery_engine",
+   "problem.json",
+   "--catalogue",
+   "templates.json",
+   "--library",
+   "library.json",
+   "--seconds",
+   "6",
+   "--cap",
+   "300000",
+   "--out",
+   "answer.json"
+  ],
+  "cpu": 2.8426389999999997,
+  "exit": 0,
+  "rss_kib": 54856,
+  "wall": 2.864672093000081,
+  "watchdog": false
+ },
+ "statement": "Maximum weight of a subset with pair and three-way local forbidden relations.",
+ "trace_prefix": [
+  {
+   "event": "open_obligation",
+   "kind": "closed",
+   "node": 0,
+   "paid": 0
+  },
+  {
+   "event": "proposed",
+   "job": 1,
+   "node": 0,
+   "paid": 0,
+   "rule": "expand"
+  },
+  {
+   "event": "proposed",
+   "job": 2,
+   "node": 0,
+   "paid": 2,
+   "rule": "legacy"
+  },
+  {
+   "event": "started",
+   "job": 1,
+   "node": 0,
+   "paid": 2,
+   "rule": "expand"
+  },
+  {
+   "event": "completed_candidate",
+   "job": 1,
+   "node": 0,
+   "paid": 18,
+   "rule": "expand"
+  },
+  {
+   "event": "proposed",
+   "job": 3,
+   "node": 0,
+   "paid": 18,
+   "rule": "infer_subset"
+  },
+  {
+   "event": "proposed",
+   "job": 4,
+   "node": 0,
+   "paid": 18,
+   "rule": "hyper_frontier"
+  },
+  {
+   "event": "proposed",
+   "job": 5,
+   "node": 0,
+   "paid": 18,
+   "rule": "hyper"
+  },
+  {
+   "event": "proposed",
+   "job": 6,
+   "node": 0,
+   "paid": 18,
+   "rule": "aggregate"
+  },
+  {
+   "event": "proposed",
+   "job": 7,
+   "node": 0,
+   "paid": 18,
+   "rule": "lower"
+  },
+  {
+   "event": "proposed",
+   "job": 8,
+   "node": 0,
+   "paid": 18,
+   "rule": "infer_ground"
+  },
+  {
+   "event": "started",
+   "job": 3,
+   "node": 0,
+   "paid": 18,
+   "rule": "infer_subset"
+  },
+  {
+   "event": "suspended",
+   "job": 3,
+   "node": 0,
+   "paid": 1042,
+   "rule": "infer_subset"
+  },
+  {
+   "event": "resumed",
+   "job": 3,
+   "node": 0,
+   "paid": 1042,
+   "rule": "infer_subset"
+  },
+  {
+   "event": "suspended",
+   "job": 3,
+   "node": 0,
+   "paid": 2066,
+   "rule": "infer_subset"
+  },
+  {
+   "event": "resumed",
+   "job": 3,
+   "node": 0,
+   "paid": 2066,
+   "rule": "infer_subset"
+  },
+  {
+   "event": "suspended",
+   "job": 3,
+   "node": 0,
+   "paid": 3090,
+   "rule": "infer_subset"
+  },
+  {
+   "event": "resumed",
+   "job": 3,
+   "node": 0,
+   "paid": 3090,
+   "rule": "infer_subset"
+  },
+  {
+   "event": "suspended",
+   "job": 3,
+   "node": 0,
+   "paid": 4114,
+   "rule": "infer_subset"
+  },
+  {
+   "event": "resumed",
+   "job": 3,
+   "node": 0,
+   "paid": 4114,
+   "rule": "infer_subset"
+  }
+ ]
+}

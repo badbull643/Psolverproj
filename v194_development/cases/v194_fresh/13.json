@@ -1,0 +1,116 @@
+{
+ "kind": "evaluate",
+ "parameters": {
+  "I": 0,
+  "J": 4,
+  "L": 1,
+  "N": 5
+ },
+ "schema": "psolver-v185",
+ "term": [
+  "term",
+  "count",
+  [
+   [
+    "term",
+    "var",
+    [
+     [
+      "str",
+      "t"
+     ]
+    ]
+   ],
+   [
+    "term",
+    "dom_permutations",
+    [
+     [
+      "term",
+      "dom_integers",
+      [
+       [
+        "term",
+        "param",
+        [
+         [
+          "str",
+          "L"
+         ]
+        ]
+       ],
+       [
+        "term",
+        "param",
+        [
+         [
+          "str",
+          "N"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "term",
+    "lt",
+    [
+     [
+      "term",
+      "index",
+      [
+       [
+        "term",
+        "var",
+        [
+         [
+          "str",
+          "t"
+         ]
+        ]
+       ],
+       [
+        "term",
+        "param",
+        [
+         [
+          "str",
+          "I"
+         ]
+        ]
+       ]
+      ]
+     ],
+     [
+      "term",
+      "index",
+      [
+       [
+        "term",
+        "var",
+        [
+         [
+          "str",
+          "t"
+         ]
+        ]
+       ],
+       [
+        "term",
+        "param",
+        [
+         [
+          "str",
+          "J"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ ]
+}

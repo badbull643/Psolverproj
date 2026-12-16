@@ -1,0 +1,2136 @@
+{
+  "aggregates": {
+    "all": {
+      "empty": {
+        "correct": 273,
+        "cpu": 135.473331,
+        "errors": 0,
+        "learned_correct": 0,
+        "native_fibre": 0,
+        "paid": 9809153,
+        "total": 284,
+        "verified": 273
+      },
+      "learned": {
+        "correct": 274,
+        "cpu": 134.484433,
+        "errors": 0,
+        "learned_correct": 57,
+        "native_fibre": 57,
+        "paid": 9328611,
+        "total": 284,
+        "verified": 274
+      },
+      "supplied": {
+        "correct": 274,
+        "cpu": 128.441442,
+        "errors": 0,
+        "learned_correct": 0,
+        "native_fibre": 58,
+        "paid": 9238018,
+        "total": 284,
+        "verified": 274
+      }
+    },
+    "exposed": {
+      "empty": {
+        "correct": 261,
+        "cpu": 129.686612,
+        "errors": 0,
+        "learned_correct": 0,
+        "native_fibre": 0,
+        "paid": 9369019,
+        "total": 272,
+        "verified": 261
+      },
+      "learned": {
+        "correct": 262,
+        "cpu": 128.803841,
+        "errors": 0,
+        "learned_correct": 51,
+        "native_fibre": 51,
+        "paid": 8870199,
+        "total": 272,
+        "verified": 262
+      },
+      "supplied": {
+        "correct": 262,
+        "cpu": 122.98785799999999,
+        "errors": 0,
+        "learned_correct": 0,
+        "native_fibre": 52,
+        "paid": 8785051,
+        "total": 272,
+        "verified": 262
+      }
+    },
+    "exposed_not_fit": {
+      "empty": {
+        "correct": 214,
+        "cpu": 109.277069,
+        "errors": 0,
+        "learned_correct": 0,
+        "native_fibre": 0,
+        "paid": 7856089,
+        "total": 225,
+        "verified": 214
+      },
+      "learned": {
+        "correct": 215,
+        "cpu": 108.58778199999999,
+        "errors": 0,
+        "learned_correct": 5,
+        "native_fibre": 5,
+        "paid": 7722140,
+        "total": 225,
+        "verified": 215
+      },
+      "supplied": {
+        "correct": 215,
+        "cpu": 103.779831,
+        "errors": 0,
+        "learned_correct": 0,
+        "native_fibre": 5,
+        "paid": 7669051,
+        "total": 225,
+        "verified": 215
+      }
+    },
+    "fit": {
+      "empty": {
+        "correct": 37,
+        "cpu": 16.143176,
+        "errors": 0,
+        "learned_correct": 0,
+        "native_fibre": 0,
+        "paid": 1323403,
+        "total": 37,
+        "verified": 37
+      },
+      "learned": {
+        "correct": 37,
+        "cpu": 15.957039,
+        "errors": 0,
+        "learned_correct": 36,
+        "native_fibre": 36,
+        "paid": 897902,
+        "total": 37,
+        "verified": 37
+      },
+      "supplied": {
+        "correct": 37,
+        "cpu": 15.239211,
+        "errors": 0,
+        "learned_correct": 0,
+        "native_fibre": 37,
+        "paid": 872707,
+        "total": 37,
+        "verified": 37
+      }
+    },
+    "fresh": {
+      "empty": {
+        "correct": 12,
+        "cpu": 5.786719,
+        "errors": 0,
+        "learned_correct": 0,
+        "native_fibre": 0,
+        "paid": 440134,
+        "total": 12,
+        "verified": 12
+      },
+      "learned": {
+        "correct": 12,
+        "cpu": 5.680592,
+        "errors": 0,
+        "learned_correct": 6,
+        "native_fibre": 6,
+        "paid": 458412,
+        "total": 12,
+        "verified": 12
+      },
+      "supplied": {
+        "correct": 12,
+        "cpu": 5.453583999999999,
+        "errors": 0,
+        "learned_correct": 0,
+        "native_fibre": 6,
+        "paid": 452967,
+        "total": 12,
+        "verified": 12
+      }
+    },
+    "validation": {
+      "empty": {
+        "correct": 10,
+        "cpu": 4.266367,
+        "errors": 0,
+        "learned_correct": 0,
+        "native_fibre": 0,
+        "paid": 189527,
+        "total": 10,
+        "verified": 10
+      },
+      "learned": {
+        "correct": 10,
+        "cpu": 4.25902,
+        "errors": 0,
+        "learned_correct": 10,
+        "native_fibre": 10,
+        "paid": 250157,
+        "total": 10,
+        "verified": 10
+      },
+      "supplied": {
+        "correct": 10,
+        "cpu": 3.968816,
+        "errors": 0,
+        "learned_correct": 0,
+        "native_fibre": 10,
+        "paid": 243293,
+        "total": 10,
+        "verified": 10
+      }
+    }
+  },
+  "comparisons": {
+    "all": {
+      "learned_vs_empty": {
+        "common": 273,
+        "common_cpu_a": 125.187153,
+        "common_cpu_b": 126.06062499999999,
+        "common_paid_a": 7356007,
+        "common_paid_b": 7614830,
+        "gains": [
+          [
+            "v188_breadth",
+            "16",
+            77999,
+            300000,
+            3725
+          ]
+        ],
+        "losses": []
+      },
+      "learned_vs_supplied": {
+        "common": 274,
+        "common_cpu_a": 125.64016699999999,
+        "common_cpu_b": 119.97002499999999,
+        "common_paid_a": 7434006,
+        "common_paid_b": 7343669,
+        "gains": [],
+        "losses": []
+      },
+      "supplied_vs_empty": {
+        "common": 273,
+        "common_cpu_a": 119.580056,
+        "common_cpu_b": 126.06062499999999,
+        "common_paid_a": 7266283,
+        "common_paid_b": 7614830,
+        "gains": [
+          [
+            "v188_breadth",
+            "16",
+            77386,
+            300000,
+            3725
+          ]
+        ],
+        "losses": []
+      }
+    },
+    "exposed": {
+      "learned_vs_empty": {
+        "common": 261,
+        "common_cpu_a": 119.50656099999999,
+        "common_cpu_b": 120.273906,
+        "common_paid_a": 6897595,
+        "common_paid_b": 7174696,
+        "gains": [
+          [
+            "v188_breadth",
+            "16",
+            77999,
+            300000,
+            3725
+          ]
+        ],
+        "losses": []
+      },
+      "learned_vs_supplied": {
+        "common": 262,
+        "common_cpu_a": 119.959575,
+        "common_cpu_b": 114.516441,
+        "common_paid_a": 6975594,
+        "common_paid_b": 6890702,
+        "gains": [],
+        "losses": []
+      },
+      "supplied_vs_empty": {
+        "common": 261,
+        "common_cpu_a": 114.12647199999999,
+        "common_cpu_b": 120.273906,
+        "common_paid_a": 6813316,
+        "common_paid_b": 7174696,
+        "gains": [
+          [
+            "v188_breadth",
+            "16",
+            77386,
+            300000,
+            3725
+          ]
+        ],
+        "losses": []
+      }
+    },
+    "exposed_not_fit": {
+      "learned_vs_empty": {
+        "common": 214,
+        "common_cpu_a": 99.29050199999999,
+        "common_cpu_b": 99.864363,
+        "common_paid_a": 5749536,
+        "common_paid_b": 5661766,
+        "gains": [
+          [
+            "v188_breadth",
+            "16",
+            77999,
+            300000,
+            3725
+          ]
+        ],
+        "losses": []
+      },
+      "learned_vs_supplied": {
+        "common": 215,
+        "common_cpu_a": 99.743516,
+        "common_cpu_b": 95.308414,
+        "common_paid_a": 5827535,
+        "common_paid_b": 5774702,
+        "gains": [],
+        "losses": []
+      },
+      "supplied_vs_empty": {
+        "common": 214,
+        "common_cpu_a": 94.91844499999999,
+        "common_cpu_b": 99.864363,
+        "common_paid_a": 5697316,
+        "common_paid_b": 5661766,
+        "gains": [
+          [
+            "v188_breadth",
+            "16",
+            77386,
+            300000,
+            3725
+          ]
+        ],
+        "losses": []
+      }
+    },
+    "fit": {
+      "learned_vs_empty": {
+        "common": 37,
+        "common_cpu_a": 15.957039,
+        "common_cpu_b": 16.143176,
+        "common_paid_a": 897902,
+        "common_paid_b": 1323403,
+        "gains": [],
+        "losses": []
+      },
+      "learned_vs_supplied": {
+        "common": 37,
+        "common_cpu_a": 15.957039,
+        "common_cpu_b": 15.239211,
+        "common_paid_a": 897902,
+        "common_paid_b": 872707,
+        "gains": [],
+        "losses": []
+      },
+      "supplied_vs_empty": {
+        "common": 37,
+        "common_cpu_a": 15.239211,
+        "common_cpu_b": 16.143176,
+        "common_paid_a": 872707,
+        "common_paid_b": 1323403,
+        "gains": [],
+        "losses": []
+      }
+    },
+    "fresh": {
+      "learned_vs_empty": {
+        "common": 12,
+        "common_cpu_a": 5.680592,
+        "common_cpu_b": 5.786719,
+        "common_paid_a": 458412,
+        "common_paid_b": 440134,
+        "gains": [],
+        "losses": []
+      },
+      "learned_vs_supplied": {
+        "common": 12,
+        "common_cpu_a": 5.680592,
+        "common_cpu_b": 5.453583999999999,
+        "common_paid_a": 458412,
+        "common_paid_b": 452967,
+        "gains": [],
+        "losses": []
+      },
+      "supplied_vs_empty": {
+        "common": 12,
+        "common_cpu_a": 5.453583999999999,
+        "common_cpu_b": 5.786719,
+        "common_paid_a": 452967,
+        "common_paid_b": 440134,
+        "gains": [],
+        "losses": []
+      }
+    },
+    "validation": {
+      "learned_vs_empty": {
+        "common": 10,
+        "common_cpu_a": 4.25902,
+        "common_cpu_b": 4.266367,
+        "common_paid_a": 250157,
+        "common_paid_b": 189527,
+        "gains": [],
+        "losses": []
+      },
+      "learned_vs_supplied": {
+        "common": 10,
+        "common_cpu_a": 4.25902,
+        "common_cpu_b": 3.968816,
+        "common_paid_a": 250157,
+        "common_paid_b": 243293,
+        "gains": [],
+        "losses": []
+      },
+      "supplied_vs_empty": {
+        "common": 10,
+        "common_cpu_a": 3.968816,
+        "common_cpu_b": 4.266367,
+        "common_paid_a": 243293,
+        "common_paid_b": 189527,
+        "gains": [],
+        "losses": []
+      }
+    }
+  },
+  "fresh": [
+    {
+      "empty": {
+        "admitted": 1,
+        "answer": 293,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/inherited",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.45329299999999995,
+        "discharged": 10,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "01",
+        "learned_hits": [],
+        "missing": 30,
+        "mode": "empty",
+        "offers": 0,
+        "paid": 72745,
+        "partition": "fresh",
+        "reference": 293,
+        "rejections": 25,
+        "replay_paid": 27143,
+        "restrictions": [
+          {
+            "conjunct": 0,
+            "coordinate": 0,
+            "interval": [
+              -82,
+              94
+            ]
+          },
+          {
+            "conjunct": 0,
+            "coordinate": 1,
+            "interval": [
+              -104,
+              96
+            ]
+          },
+          {
+            "conjunct": 0,
+            "coordinate": 0,
+            "interval": [
+              -72,
+              84
+            ]
+          },
+          {
+            "conjunct": 0,
+            "coordinate": 1,
+            "interval": [
+              -103,
+              95
+            ]
+          }
+        ],
+        "resumptions": 67,
+        "root": "proof/refined-evaluate",
+        "screened": 0,
+        "shared_resumptions": 17,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.45389341800000693,
+        "watchdog": false
+      },
+      "learned": {
+        "admitted": 1,
+        "answer": 293,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/fibre-evaluate",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.43195999999999996,
+        "discharged": 10,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "01",
+        "learned_hits": [
+          "B-cut-0a0f471f4920884b7112"
+        ],
+        "missing": 30,
+        "mode": "learned",
+        "offers": 4,
+        "paid": 53506,
+        "partition": "fresh",
+        "reference": 293,
+        "rejections": 25,
+        "replay_paid": 27623,
+        "restrictions": [
+          {
+            "conjunct": 0,
+            "coordinate": 0,
+            "interval": [
+              -82,
+              94
+            ]
+          },
+          {
+            "conjunct": 0,
+            "coordinate": 1,
+            "interval": [
+              -104,
+              96
+            ]
+          },
+          {
+            "conjunct": 0,
+            "coordinate": 0,
+            "interval": [
+              -72,
+              84
+            ]
+          },
+          {
+            "conjunct": 0,
+            "coordinate": 1,
+            "interval": [
+              -103,
+              95
+            ]
+          }
+        ],
+        "resumptions": 46,
+        "root": "proof/refined-evaluate",
+        "screened": 0,
+        "shared_resumptions": 46,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.4383587910006099,
+        "watchdog": false
+      },
+      "supplied": {
+        "admitted": 1,
+        "answer": 293,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/fibre-evaluate",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.43065699999999996,
+        "discharged": 10,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "01",
+        "learned_hits": [],
+        "missing": 30,
+        "mode": "supplied",
+        "offers": 4,
+        "paid": 52759,
+        "partition": "fresh",
+        "reference": 293,
+        "rejections": 25,
+        "replay_paid": 27623,
+        "restrictions": [
+          {
+            "conjunct": 0,
+            "coordinate": 0,
+            "interval": [
+              -82,
+              94
+            ]
+          },
+          {
+            "conjunct": 0,
+            "coordinate": 1,
+            "interval": [
+              -104,
+              96
+            ]
+          },
+          {
+            "conjunct": 0,
+            "coordinate": 0,
+            "interval": [
+              -72,
+              84
+            ]
+          },
+          {
+            "conjunct": 0,
+            "coordinate": 1,
+            "interval": [
+              -103,
+              95
+            ]
+          }
+        ],
+        "resumptions": 46,
+        "root": "proof/refined-evaluate",
+        "screened": 0,
+        "shared_resumptions": 46,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.43886004999967554,
+        "watchdog": false
+      }
+    },
+    {
+      "empty": {
+        "admitted": 1,
+        "answer": 674,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/inherited",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.45785499999999996,
+        "discharged": 6,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "02",
+        "learned_hits": [],
+        "missing": 12,
+        "mode": "empty",
+        "offers": 0,
+        "paid": 46127,
+        "partition": "fresh",
+        "reference": 674,
+        "rejections": 9,
+        "replay_paid": 17763,
+        "restrictions": [
+          {
+            "conjunct": 0,
+            "coordinate": 0,
+            "interval": [
+              -65,
+              65
+            ]
+          },
+          {
+            "conjunct": 0,
+            "coordinate": 1,
+            "interval": [
+              -55,
+              55
+            ]
+          }
+        ],
+        "resumptions": 40,
+        "root": "proof/refined-evaluate",
+        "screened": 0,
+        "shared_resumptions": 7,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.46823467499962135,
+        "watchdog": false
+      },
+      "learned": {
+        "admitted": 1,
+        "answer": 674,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/fibre-evaluate",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.466115,
+        "discharged": 6,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "02",
+        "learned_hits": [
+          "B-cut-0a0f471f4920884b7112"
+        ],
+        "missing": 12,
+        "mode": "learned",
+        "offers": 3,
+        "paid": 28062,
+        "partition": "fresh",
+        "reference": 674,
+        "rejections": 9,
+        "replay_paid": 18108,
+        "restrictions": [
+          {
+            "conjunct": 0,
+            "coordinate": 0,
+            "interval": [
+              -65,
+              65
+            ]
+          },
+          {
+            "conjunct": 0,
+            "coordinate": 1,
+            "interval": [
+              -55,
+              55
+            ]
+          }
+        ],
+        "resumptions": 23,
+        "root": "proof/refined-evaluate",
+        "screened": 0,
+        "shared_resumptions": 23,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.4683620779997,
+        "watchdog": false
+      },
+      "supplied": {
+        "admitted": 1,
+        "answer": 674,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/fibre-evaluate",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.38344,
+        "discharged": 6,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "02",
+        "learned_hits": [],
+        "missing": 12,
+        "mode": "supplied",
+        "offers": 3,
+        "paid": 27386,
+        "partition": "fresh",
+        "reference": 674,
+        "rejections": 9,
+        "replay_paid": 18108,
+        "restrictions": [
+          {
+            "conjunct": 0,
+            "coordinate": 0,
+            "interval": [
+              -65,
+              65
+            ]
+          },
+          {
+            "conjunct": 0,
+            "coordinate": 1,
+            "interval": [
+              -55,
+              55
+            ]
+          }
+        ],
+        "resumptions": 22,
+        "root": "proof/refined-evaluate",
+        "screened": 0,
+        "shared_resumptions": 22,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.39315139500013174,
+        "watchdog": false
+      }
+    },
+    {
+      "empty": {
+        "admitted": 1,
+        "answer": 24370,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/inherited",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.448409,
+        "discharged": 6,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "03",
+        "learned_hits": [],
+        "missing": 12,
+        "mode": "empty",
+        "offers": 0,
+        "paid": 17944,
+        "partition": "fresh",
+        "reference": 24370,
+        "rejections": 9,
+        "replay_paid": 6684,
+        "restrictions": [
+          {
+            "conjunct": 0,
+            "coordinate": 0,
+            "interval": [
+              -12,
+              12
+            ]
+          },
+          {
+            "conjunct": 0,
+            "coordinate": 1,
+            "interval": [
+              -90,
+              90
+            ]
+          }
+        ],
+        "resumptions": 15,
+        "root": "proof/refined-evaluate",
+        "screened": 0,
+        "shared_resumptions": 8,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.4533704499999658,
+        "watchdog": false
+      },
+      "learned": {
+        "admitted": 1,
+        "answer": 24370,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/fibre-evaluate",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.417138,
+        "discharged": 6,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "03",
+        "learned_hits": [
+          "B-cut-0a0f471f4920884b7112"
+        ],
+        "missing": 12,
+        "mode": "learned",
+        "offers": 3,
+        "paid": 70590,
+        "partition": "fresh",
+        "reference": 24370,
+        "rejections": 9,
+        "replay_paid": 60028,
+        "restrictions": [
+          {
+            "conjunct": 0,
+            "coordinate": 0,
+            "interval": [
+              -12,
+              12
+            ]
+          },
+          {
+            "conjunct": 0,
+            "coordinate": 1,
+            "interval": [
+              -90,
+              90
+            ]
+          }
+        ],
+        "resumptions": 64,
+        "root": "proof/refined-evaluate",
+        "screened": 0,
+        "shared_resumptions": 64,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.4231619660004071,
+        "watchdog": false
+      },
+      "supplied": {
+        "admitted": 1,
+        "answer": 24370,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/fibre-evaluate",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.47496,
+        "discharged": 6,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "03",
+        "learned_hits": [],
+        "missing": 12,
+        "mode": "supplied",
+        "offers": 3,
+        "paid": 69945,
+        "partition": "fresh",
+        "reference": 24370,
+        "rejections": 9,
+        "replay_paid": 60028,
+        "restrictions": [
+          {
+            "conjunct": 0,
+            "coordinate": 0,
+            "interval": [
+              -12,
+              12
+            ]
+          },
+          {
+            "conjunct": 0,
+            "coordinate": 1,
+            "interval": [
+              -90,
+              90
+            ]
+          }
+        ],
+        "resumptions": 64,
+        "root": "proof/refined-evaluate",
+        "screened": 0,
+        "shared_resumptions": 64,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.4832661010004813,
+        "watchdog": false
+      }
+    },
+    {
+      "empty": {
+        "admitted": 1,
+        "answer": -110,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/inherited",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.416126,
+        "discharged": 16,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "04",
+        "learned_hits": [],
+        "missing": 16,
+        "mode": "empty",
+        "offers": 0,
+        "paid": 24533,
+        "partition": "fresh",
+        "reference": -110,
+        "rejections": 9,
+        "replay_paid": 6880,
+        "restrictions": [
+          {
+            "conjunct": 0,
+            "coordinate": 1,
+            "interval": [
+              -8,
+              22
+            ]
+          },
+          {
+            "conjunct": 0,
+            "coordinate": 0,
+            "interval": [
+              -19,
+              19
+            ]
+          },
+          {
+            "conjunct": 1,
+            "coordinate": 0,
+            "interval": [
+              -14,
+              19
+            ]
+          }
+        ],
+        "resumptions": 19,
+        "root": "proof/refined-evaluate",
+        "screened": 0,
+        "shared_resumptions": 12,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.4236731539995162,
+        "watchdog": false
+      },
+      "learned": {
+        "admitted": 1,
+        "answer": -110,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/fibre-evaluate",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.465985,
+        "discharged": 16,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "04",
+        "learned_hits": [
+          "B-cut-0a0f471f4920884b7112"
+        ],
+        "missing": 16,
+        "mode": "learned",
+        "offers": 4,
+        "paid": 24815,
+        "partition": "fresh",
+        "reference": -110,
+        "rejections": 9,
+        "replay_paid": 7320,
+        "restrictions": [
+          {
+            "conjunct": 0,
+            "coordinate": 1,
+            "interval": [
+              -8,
+              22
+            ]
+          },
+          {
+            "conjunct": 0,
+            "coordinate": 0,
+            "interval": [
+              -19,
+              19
+            ]
+          },
+          {
+            "conjunct": 1,
+            "coordinate": 0,
+            "interval": [
+              -14,
+              19
+            ]
+          }
+        ],
+        "resumptions": 19,
+        "root": "proof/refined-evaluate",
+        "screened": 0,
+        "shared_resumptions": 19,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.469731397999567,
+        "watchdog": false
+      },
+      "supplied": {
+        "admitted": 1,
+        "answer": -110,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/fibre-evaluate",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.38265699999999997,
+        "discharged": 16,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "04",
+        "learned_hits": [],
+        "missing": 16,
+        "mode": "supplied",
+        "offers": 4,
+        "paid": 23114,
+        "partition": "fresh",
+        "reference": -110,
+        "rejections": 9,
+        "replay_paid": 7320,
+        "restrictions": [
+          {
+            "conjunct": 0,
+            "coordinate": 1,
+            "interval": [
+              -8,
+              22
+            ]
+          },
+          {
+            "conjunct": 0,
+            "coordinate": 0,
+            "interval": [
+              -19,
+              19
+            ]
+          },
+          {
+            "conjunct": 1,
+            "coordinate": 0,
+            "interval": [
+              -14,
+              19
+            ]
+          }
+        ],
+        "resumptions": 17,
+        "root": "proof/refined-evaluate",
+        "screened": 0,
+        "shared_resumptions": 17,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.39342406100058724,
+        "watchdog": false
+      }
+    },
+    {
+      "empty": {
+        "admitted": 1,
+        "answer": 163,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/inherited",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.40646299999999996,
+        "discharged": 12,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "05",
+        "learned_hits": [],
+        "missing": 24,
+        "mode": "empty",
+        "offers": 0,
+        "paid": 38565,
+        "partition": "fresh",
+        "reference": 163,
+        "rejections": 18,
+        "replay_paid": 12379,
+        "restrictions": [
+          {
+            "conjunct": 0,
+            "coordinate": 0,
+            "interval": [
+              -5,
+              5
+            ]
+          },
+          {
+            "conjunct": 0,
+            "coordinate": 2,
+            "interval": [
+              -4,
+              4
+            ]
+          },
+          {
+            "conjunct": 0,
+            "coordinate": 1,
+            "interval": [
+              -9,
+              9
+            ]
+          }
+        ],
+        "resumptions": 32,
+        "root": "proof/refined-evaluate",
+        "screened": 0,
+        "shared_resumptions": 15,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.4094314359999771,
+        "watchdog": false
+      },
+      "learned": {
+        "admitted": 1,
+        "answer": 163,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/fibre-evaluate",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.46579,
+        "discharged": 12,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "05",
+        "learned_hits": [
+          "B-cut-0a0f471f4920884b7112"
+        ],
+        "missing": 24,
+        "mode": "learned",
+        "offers": 6,
+        "paid": 35729,
+        "partition": "fresh",
+        "reference": 163,
+        "rejections": 18,
+        "replay_paid": 12835,
+        "restrictions": [
+          {
+            "conjunct": 0,
+            "coordinate": 0,
+            "interval": [
+              -5,
+              5
+            ]
+          },
+          {
+            "conjunct": 0,
+            "coordinate": 2,
+            "interval": [
+              -4,
+              4
+            ]
+          },
+          {
+            "conjunct": 0,
+            "coordinate": 1,
+            "interval": [
+              -9,
+              9
+            ]
+          }
+        ],
+        "resumptions": 28,
+        "root": "proof/refined-evaluate",
+        "screened": 0,
+        "shared_resumptions": 28,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.46900043900041055,
+        "watchdog": false
+      },
+      "supplied": {
+        "admitted": 1,
+        "answer": 163,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/fibre-evaluate",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.393628,
+        "discharged": 12,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "05",
+        "learned_hits": [],
+        "missing": 24,
+        "mode": "supplied",
+        "offers": 6,
+        "paid": 35022,
+        "partition": "fresh",
+        "reference": 163,
+        "rejections": 18,
+        "replay_paid": 12835,
+        "restrictions": [
+          {
+            "conjunct": 0,
+            "coordinate": 0,
+            "interval": [
+              -5,
+              5
+            ]
+          },
+          {
+            "conjunct": 0,
+            "coordinate": 2,
+            "interval": [
+              -4,
+              4
+            ]
+          },
+          {
+            "conjunct": 0,
+            "coordinate": 1,
+            "interval": [
+              -9,
+              9
+            ]
+          }
+        ],
+        "resumptions": 27,
+        "root": "proof/refined-evaluate",
+        "screened": 0,
+        "shared_resumptions": 27,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.3947100759996829,
+        "watchdog": false
+      }
+    },
+    {
+      "empty": {
+        "admitted": 1,
+        "answer": 96,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/inherited",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.39932199999999995,
+        "discharged": 0,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "06",
+        "learned_hits": [],
+        "missing": 4,
+        "mode": "empty",
+        "offers": 0,
+        "paid": 15624,
+        "partition": "fresh",
+        "reference": 96,
+        "rejections": 4,
+        "replay_paid": 1764,
+        "restrictions": [],
+        "resumptions": 11,
+        "root": "proof/inherited",
+        "screened": 0,
+        "shared_resumptions": 0,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.40882036099992547,
+        "watchdog": false
+      },
+      "learned": {
+        "admitted": 1,
+        "answer": 96,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/fibre-evaluate",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.398611,
+        "discharged": 0,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "06",
+        "learned_hits": [
+          "B-cut-c056dc2ae32a26fd4a95"
+        ],
+        "missing": 4,
+        "mode": "learned",
+        "offers": 2,
+        "paid": 17452,
+        "partition": "fresh",
+        "reference": 96,
+        "rejections": 4,
+        "replay_paid": 2095,
+        "restrictions": [],
+        "resumptions": 9,
+        "root": "proof/fibre-evaluate",
+        "screened": 0,
+        "shared_resumptions": 2,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.408090304000325,
+        "watchdog": false
+      },
+      "supplied": {
+        "admitted": 1,
+        "answer": 96,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/fibre-evaluate",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.411856,
+        "discharged": 0,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "06",
+        "learned_hits": [],
+        "missing": 4,
+        "mode": "supplied",
+        "offers": 2,
+        "paid": 17037,
+        "partition": "fresh",
+        "reference": 96,
+        "rejections": 4,
+        "replay_paid": 2095,
+        "restrictions": [],
+        "resumptions": 9,
+        "root": "proof/fibre-evaluate",
+        "screened": 0,
+        "shared_resumptions": 2,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.42314732700015156,
+        "watchdog": false
+      }
+    },
+    {
+      "empty": {
+        "admitted": 1,
+        "answer": 356,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/inherited",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 1.009783,
+        "discharged": 0,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "07",
+        "learned_hits": [],
+        "missing": 0,
+        "mode": "empty",
+        "offers": 0,
+        "paid": 187986,
+        "partition": "fresh",
+        "reference": 356,
+        "rejections": 0,
+        "replay_paid": 91960,
+        "restrictions": [],
+        "resumptions": 180,
+        "root": "proof/inherited",
+        "screened": 0,
+        "shared_resumptions": 0,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 1.0151737490004962,
+        "watchdog": false
+      },
+      "learned": {
+        "admitted": 1,
+        "answer": 356,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/inherited",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.999089,
+        "discharged": 0,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "07",
+        "learned_hits": [],
+        "missing": 0,
+        "mode": "learned",
+        "offers": 2,
+        "paid": 190238,
+        "partition": "fresh",
+        "reference": 356,
+        "rejections": 0,
+        "replay_paid": 91960,
+        "restrictions": [],
+        "resumptions": 181,
+        "root": "proof/inherited",
+        "screened": 0,
+        "shared_resumptions": 1,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 1.0119663689993104,
+        "watchdog": false
+      },
+      "supplied": {
+        "admitted": 1,
+        "answer": 356,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/inherited",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 1.0459949999999998,
+        "discharged": 0,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "07",
+        "learned_hits": [],
+        "missing": 0,
+        "mode": "supplied",
+        "offers": 2,
+        "paid": 190964,
+        "partition": "fresh",
+        "reference": 356,
+        "rejections": 0,
+        "replay_paid": 91960,
+        "restrictions": [],
+        "resumptions": 181,
+        "root": "proof/inherited",
+        "screened": 0,
+        "shared_resumptions": 1,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 1.0586328169993067,
+        "watchdog": false
+      }
+    },
+    {
+      "empty": {
+        "admitted": 0,
+        "answer": 8640,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/inherited",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.45308099999999996,
+        "discharged": 0,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "08",
+        "learned_hits": [],
+        "missing": 0,
+        "mode": "empty",
+        "offers": 0,
+        "paid": 11659,
+        "partition": "fresh",
+        "reference": 8640,
+        "rejections": 0,
+        "replay_paid": 5198,
+        "restrictions": [],
+        "resumptions": 0,
+        "root": "proof/inherited",
+        "screened": 1,
+        "shared_resumptions": 0,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.4581541929992454,
+        "watchdog": false
+      },
+      "learned": {
+        "admitted": 0,
+        "answer": 8640,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/inherited",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.39000799999999997,
+        "discharged": 0,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "08",
+        "learned_hits": [],
+        "missing": 0,
+        "mode": "learned",
+        "offers": 0,
+        "paid": 11941,
+        "partition": "fresh",
+        "reference": 8640,
+        "rejections": 0,
+        "replay_paid": 5198,
+        "restrictions": [],
+        "resumptions": 0,
+        "root": "proof/inherited",
+        "screened": 1,
+        "shared_resumptions": 0,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.39493619599943486,
+        "watchdog": false
+      },
+      "supplied": {
+        "admitted": 0,
+        "answer": 8640,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/inherited",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.364622,
+        "discharged": 0,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "08",
+        "learned_hits": [],
+        "missing": 0,
+        "mode": "supplied",
+        "offers": 0,
+        "paid": 11685,
+        "partition": "fresh",
+        "reference": 8640,
+        "rejections": 0,
+        "replay_paid": 5198,
+        "restrictions": [],
+        "resumptions": 0,
+        "root": "proof/inherited",
+        "screened": 1,
+        "shared_resumptions": 0,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.37811478699950385,
+        "watchdog": false
+      }
+    },
+    {
+      "empty": {
+        "admitted": 0,
+        "answer": 212,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/inherited",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.421514,
+        "discharged": 0,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "09",
+        "learned_hits": [],
+        "missing": 0,
+        "mode": "empty",
+        "offers": 0,
+        "paid": 11169,
+        "partition": "fresh",
+        "reference": 212,
+        "rejections": 0,
+        "replay_paid": 5330,
+        "restrictions": [],
+        "resumptions": 0,
+        "root": "proof/inherited",
+        "screened": 1,
+        "shared_resumptions": 0,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.4279950659993119,
+        "watchdog": false
+      },
+      "learned": {
+        "admitted": 0,
+        "answer": 212,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/inherited",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.39305799999999996,
+        "discharged": 0,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "09",
+        "learned_hits": [],
+        "missing": 0,
+        "mode": "learned",
+        "offers": 0,
+        "paid": 11451,
+        "partition": "fresh",
+        "reference": 212,
+        "rejections": 0,
+        "replay_paid": 5330,
+        "restrictions": [],
+        "resumptions": 0,
+        "root": "proof/inherited",
+        "screened": 1,
+        "shared_resumptions": 0,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.4081311560003087,
+        "watchdog": false
+      },
+      "supplied": {
+        "admitted": 0,
+        "answer": 212,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/inherited",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.392398,
+        "discharged": 0,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "09",
+        "learned_hits": [],
+        "missing": 0,
+        "mode": "supplied",
+        "offers": 0,
+        "paid": 11195,
+        "partition": "fresh",
+        "reference": 212,
+        "rejections": 0,
+        "replay_paid": 5330,
+        "restrictions": [],
+        "resumptions": 0,
+        "root": "proof/inherited",
+        "screened": 1,
+        "shared_resumptions": 0,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.39315953300047113,
+        "watchdog": false
+      }
+    },
+    {
+      "empty": {
+        "admitted": 0,
+        "answer": 272000,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/strategy-evaluate",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.413016,
+        "discharged": 0,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "10",
+        "learned_hits": [],
+        "missing": 0,
+        "mode": "empty",
+        "offers": 0,
+        "paid": 10679,
+        "partition": "fresh",
+        "reference": 272000,
+        "rejections": 0,
+        "replay_paid": 4717,
+        "restrictions": [],
+        "resumptions": 0,
+        "root": "proof/strategy-evaluate",
+        "screened": 0,
+        "shared_resumptions": 0,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.42367416999968555,
+        "watchdog": false
+      },
+      "learned": {
+        "admitted": 0,
+        "answer": 272000,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/strategy-evaluate",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.413512,
+        "discharged": 0,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "10",
+        "learned_hits": [],
+        "missing": 0,
+        "mode": "learned",
+        "offers": 0,
+        "paid": 10961,
+        "partition": "fresh",
+        "reference": 272000,
+        "rejections": 0,
+        "replay_paid": 4717,
+        "restrictions": [],
+        "resumptions": 0,
+        "root": "proof/strategy-evaluate",
+        "screened": 0,
+        "shared_resumptions": 0,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.42687411900078587,
+        "watchdog": false
+      },
+      "supplied": {
+        "admitted": 0,
+        "answer": 272000,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/strategy-evaluate",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.376731,
+        "discharged": 0,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "10",
+        "learned_hits": [],
+        "missing": 0,
+        "mode": "supplied",
+        "offers": 0,
+        "paid": 10705,
+        "partition": "fresh",
+        "reference": 272000,
+        "rejections": 0,
+        "replay_paid": 4717,
+        "restrictions": [],
+        "resumptions": 0,
+        "root": "proof/strategy-evaluate",
+        "screened": 0,
+        "shared_resumptions": 0,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.3777780160007751,
+        "watchdog": false
+      }
+    },
+    {
+      "empty": {
+        "admitted": 0,
+        "answer": 250,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/inherited",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.450074,
+        "discharged": 0,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "11",
+        "learned_hits": [],
+        "missing": 0,
+        "mode": "empty",
+        "offers": 0,
+        "paid": 1771,
+        "partition": "fresh",
+        "reference": 250,
+        "rejections": 0,
+        "replay_paid": 779,
+        "restrictions": [],
+        "resumptions": 0,
+        "root": "proof/inherited",
+        "screened": 1,
+        "shared_resumptions": 0,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.45503480000024865,
+        "watchdog": false
+      },
+      "learned": {
+        "admitted": 0,
+        "answer": 250,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/inherited",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.404466,
+        "discharged": 0,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "11",
+        "learned_hits": [],
+        "missing": 0,
+        "mode": "learned",
+        "offers": 0,
+        "paid": 2053,
+        "partition": "fresh",
+        "reference": 250,
+        "rejections": 0,
+        "replay_paid": 779,
+        "restrictions": [],
+        "resumptions": 0,
+        "root": "proof/inherited",
+        "screened": 1,
+        "shared_resumptions": 0,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.40784384699963994,
+        "watchdog": false
+      },
+      "supplied": {
+        "admitted": 0,
+        "answer": 250,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/inherited",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.403748,
+        "discharged": 0,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "11",
+        "learned_hits": [],
+        "missing": 0,
+        "mode": "supplied",
+        "offers": 0,
+        "paid": 1797,
+        "partition": "fresh",
+        "reference": 250,
+        "rejections": 0,
+        "replay_paid": 779,
+        "restrictions": [],
+        "resumptions": 0,
+        "root": "proof/inherited",
+        "screened": 1,
+        "shared_resumptions": 0,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.4081085500001791,
+        "watchdog": false
+      }
+    },
+    {
+      "empty": {
+        "admitted": 0,
+        "answer": 21,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/inherited",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.457783,
+        "discharged": 0,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "12",
+        "learned_hits": [],
+        "missing": 0,
+        "mode": "empty",
+        "offers": 0,
+        "paid": 1332,
+        "partition": "fresh",
+        "reference": 21,
+        "rejections": 0,
+        "replay_paid": 686,
+        "restrictions": [],
+        "resumptions": 0,
+        "root": "proof/inherited",
+        "screened": 1,
+        "shared_resumptions": 0,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.46865648699986195,
+        "watchdog": false
+      },
+      "learned": {
+        "admitted": 0,
+        "answer": 21,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/inherited",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.43485999999999997,
+        "discharged": 0,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "12",
+        "learned_hits": [],
+        "missing": 0,
+        "mode": "learned",
+        "offers": 0,
+        "paid": 1614,
+        "partition": "fresh",
+        "reference": 21,
+        "rejections": 0,
+        "replay_paid": 686,
+        "restrictions": [],
+        "resumptions": 0,
+        "root": "proof/inherited",
+        "screened": 1,
+        "shared_resumptions": 0,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.4382591390003654,
+        "watchdog": false
+      },
+      "supplied": {
+        "admitted": 0,
+        "answer": 21,
+        "budget_exhausted": 0,
+        "checked": true,
+        "child": "proof/inherited",
+        "cohort": "v197_fresh",
+        "correct": true,
+        "cpu": 0.392892,
+        "discharged": 0,
+        "error": null,
+        "exit": 0,
+        "failure": null,
+        "id": "12",
+        "learned_hits": [],
+        "missing": 0,
+        "mode": "supplied",
+        "offers": 0,
+        "paid": 1358,
+        "partition": "fresh",
+        "reference": 21,
+        "rejections": 0,
+        "replay_paid": 686,
+        "restrictions": [],
+        "resumptions": 0,
+        "root": "proof/inherited",
+        "screened": 1,
+        "shared_resumptions": 0,
+        "status": "certified_exact",
+        "verified": true,
+        "wall": 0.39685939900027734,
+        "watchdog": false
+      }
+    }
+  ],
+  "ledger_errors": [],
+  "training_paid": 911192,
+  "v188_target": {
+    "empty": {
+      "admitted": 1,
+      "answer": null,
+      "budget_exhausted": 0,
+      "checked": false,
+      "child": null,
+      "cohort": "v188_breadth",
+      "correct": false,
+      "cpu": 0.727615,
+      "discharged": 6,
+      "error": null,
+      "exit": 0,
+      "failure": "paid cap",
+      "id": "16",
+      "learned_hits": [],
+      "missing": 18,
+      "mode": "empty",
+      "offers": 0,
+      "paid": 300000,
+      "partition": "exposed_not_fit",
+      "reference": 3725,
+      "rejections": 15,
+      "replay_paid": 0,
+      "restrictions": [],
+      "resumptions": 286,
+      "root": null,
+      "screened": 0,
+      "shared_resumptions": 8,
+      "status": "unresolved",
+      "verified": false,
+      "wall": 0.7410215280006014,
+      "watchdog": false
+    },
+    "learned": {
+      "admitted": 1,
+      "answer": 3725,
+      "budget_exhausted": 0,
+      "checked": true,
+      "child": "proof/fibre-evaluate",
+      "cohort": "v188_breadth",
+      "correct": true,
+      "cpu": 0.453014,
+      "discharged": 6,
+      "error": null,
+      "exit": 0,
+      "failure": null,
+      "id": "16",
+      "learned_hits": [
+        "B-cut-0a0f471f4920884b7112"
+      ],
+      "missing": 18,
+      "mode": "learned",
+      "offers": 3,
+      "paid": 77999,
+      "partition": "exposed_not_fit",
+      "reference": 3725,
+      "rejections": 15,
+      "replay_paid": 66826,
+      "restrictions": [
+        {
+          "conjunct": 0,
+          "coordinate": 0,
+          "interval": [
+            -200,
+            200
+          ]
+        },
+        {
+          "conjunct": 0,
+          "coordinate": 1,
+          "interval": [
+            -200,
+            200
+          ]
+        }
+      ],
+      "resumptions": 72,
+      "root": "proof/refined-evaluate",
+      "screened": 0,
+      "shared_resumptions": 72,
+      "status": "certified_exact",
+      "verified": true,
+      "wall": 0.46804421599972557,
+      "watchdog": false
+    },
+    "supplied": {
+      "admitted": 1,
+      "answer": 3725,
+      "budget_exhausted": 0,
+      "checked": true,
+      "child": "proof/fibre-evaluate",
+      "cohort": "v188_breadth",
+      "correct": true,
+      "cpu": 0.389969,
+      "discharged": 6,
+      "error": null,
+      "exit": 0,
+      "failure": null,
+      "id": "16",
+      "learned_hits": [],
+      "missing": 18,
+      "mode": "supplied",
+      "offers": 3,
+      "paid": 77386,
+      "partition": "exposed_not_fit",
+      "reference": 3725,
+      "rejections": 15,
+      "replay_paid": 66826,
+      "restrictions": [
+        {
+          "conjunct": 0,
+          "coordinate": 0,
+          "interval": [
+            -200,
+            200
+          ]
+        },
+        {
+          "conjunct": 0,
+          "coordinate": 1,
+          "interval": [
+            -200,
+            200
+          ]
+        }
+      ],
+      "resumptions": 72,
+      "root": "proof/refined-evaluate",
+      "screened": 0,
+      "shared_resumptions": 72,
+      "status": "certified_exact",
+      "verified": true,
+      "wall": 0.3927249529997425,
+      "watchdog": false
+    }
+  }
+}

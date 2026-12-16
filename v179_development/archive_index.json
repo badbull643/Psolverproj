@@ -1,0 +1,39 @@
+{
+ "archive": "v179_complete.tar.xz",
+ "bytes": 427976,
+ "sha256": "87277faa4e8d3b4062ffdc76e5316fae722f95fd4efda2b4ecd6a04d9377ed10",
+ "manifest_entries": 1767,
+ "parts": [
+  {
+   "path": "raw_archive/part-000",
+   "bytes": 80000,
+   "sha256": "cb4325aa6fced4fafc543ed008dd44cefb5916025868b40201ded30286f1bd59"
+  },
+  {
+   "path": "raw_archive/part-001",
+   "bytes": 80000,
+   "sha256": "5921c1f5d021ed0a14ff23b38c2fac0fcb2a87da12a25359c8a1c32a728b7472"
+  },
+  {
+   "path": "raw_archive/part-002",
+   "bytes": 80000,
+   "sha256": "290b0c1f9d7bd40b1e2242efc1d412ae2500cfb7e3a74e60e7480fffd8efd0f5"
+  },
+  {
+   "path": "raw_archive/part-003",
+   "bytes": 80000,
+   "sha256": "721de4b2ebbbae07eabfbaeda9df6fe507f5cc25db2ef970d953c8cd05164caa"
+  },
+  {
+   "path": "raw_archive/part-004",
+   "bytes": 80000,
+   "sha256": "05bbd7928d08cfeb18c816b5780bad993e87e378eb2bbb3b8be746f6f91c4e46"
+  },
+  {
+   "path": "raw_archive/part-005",
+   "bytes": 27976,
+   "sha256": "ad60044323cb5f62b763d0f986dc0457231602f6b74d42ae93400e64d84410e8"
+  }
+ ],
+ "restore": "cat raw_archive/part-* > v179_complete.tar.xz; verify SHA-256; tar -xJf in a separate directory; cd v179_development; sha256sum -c MANIFEST.sha256"
+}

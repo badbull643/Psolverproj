@@ -1,0 +1,103 @@
+{
+ "kind": "evaluate",
+ "parameters": {
+  "H": 400,
+  "L": 1,
+  "p": 5
+ },
+ "schema": "psolver-v185",
+ "term": [
+  "term",
+  "total",
+  [
+   [
+    "term",
+    "var",
+    [
+     [
+      "str",
+      "x"
+     ]
+    ]
+   ],
+   [
+    "term",
+    "dom_integers",
+    [
+     [
+      "term",
+      "param",
+      [
+       [
+        "str",
+        "L"
+       ]
+      ]
+     ],
+     [
+      "term",
+      "param",
+      [
+       [
+        "str",
+        "H"
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "term",
+    "pow",
+    [
+     [
+      "term",
+      "var",
+      [
+       [
+        "str",
+        "x"
+       ]
+      ]
+     ],
+     [
+      "term",
+      "param",
+      [
+       [
+        "str",
+        "p"
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "term",
+    "le",
+    [
+     [
+      "term",
+      "param",
+      [
+       [
+        "str",
+        "L"
+       ]
+      ]
+     ],
+     [
+      "term",
+      "var",
+      [
+       [
+        "str",
+        "x"
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ ]
+}

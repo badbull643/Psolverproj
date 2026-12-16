@@ -1,0 +1,1831 @@
+{
+ "case_id": "v190_fresh/02",
+ "input": {
+  "kind": "evaluate",
+  "parameters": {},
+  "schema": "psolver-v185",
+  "term": [
+   "term",
+   "count",
+   [
+    [
+     "term",
+     "var",
+     [
+      [
+       "str",
+       "q"
+      ]
+     ]
+    ],
+    [
+     "term",
+     "dom_tuples",
+     [
+      [
+       "term",
+       "dom_integers",
+       [
+        [
+         "term",
+         "const",
+         [
+          [
+           "int",
+           1
+          ]
+         ]
+        ],
+        [
+         "term",
+         "const",
+         [
+          [
+           "int",
+           50000
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "term",
+       "dom_integers",
+       [
+        [
+         "term",
+         "const",
+         [
+          [
+           "int",
+           1
+          ]
+         ]
+        ],
+        [
+         "term",
+         "const",
+         [
+          [
+           "int",
+           50000
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "term",
+       "dom_integers",
+       [
+        [
+         "term",
+         "neg",
+         [
+          [
+           "term",
+           "const",
+           [
+            [
+             "int",
+             100000000
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "term",
+         "const",
+         [
+          [
+           "int",
+           100000000
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "term",
+     "and",
+     [
+      [
+       "term",
+       "and",
+       [
+        [
+         "term",
+         "and",
+         [
+          [
+           "term",
+           "eq",
+           [
+            [
+             "term",
+             "mod",
+             [
+              [
+               "term",
+               "add",
+               [
+                [
+                 "term",
+                 "index",
+                 [
+                  [
+                   "term",
+                   "var",
+                   [
+                    [
+                     "str",
+                     "q"
+                    ]
+                   ]
+                  ],
+                  [
+                   "term",
+                   "const",
+                   [
+                    [
+                     "int",
+                     0
+                    ]
+                   ]
+                  ]
+                 ]
+                ],
+                [
+                 "term",
+                 "index",
+                 [
+                  [
+                   "term",
+                   "var",
+                   [
+                    [
+                     "str",
+                     "q"
+                    ]
+                   ]
+                  ],
+                  [
+                   "term",
+                   "const",
+                   [
+                    [
+                     "int",
+                     1
+                    ]
+                   ]
+                  ]
+                 ]
+                ]
+               ]
+              ],
+              [
+               "term",
+               "const",
+               [
+                [
+                 "int",
+                 31
+                ]
+               ]
+              ]
+             ]
+            ],
+            [
+             "term",
+             "const",
+             [
+              [
+               "int",
+               0
+              ]
+             ]
+            ]
+           ]
+          ],
+          [
+           "term",
+           "eq",
+           [
+            [
+             "term",
+             "mod",
+             [
+              [
+               "term",
+               "mul",
+               [
+                [
+                 "term",
+                 "index",
+                 [
+                  [
+                   "term",
+                   "var",
+                   [
+                    [
+                     "str",
+                     "q"
+                    ]
+                   ]
+                  ],
+                  [
+                   "term",
+                   "const",
+                   [
+                    [
+                     "int",
+                     0
+                    ]
+                   ]
+                  ]
+                 ]
+                ],
+                [
+                 "term",
+                 "index",
+                 [
+                  [
+                   "term",
+                   "var",
+                   [
+                    [
+                     "str",
+                     "q"
+                    ]
+                   ]
+                  ],
+                  [
+                   "term",
+                   "const",
+                   [
+                    [
+                     "int",
+                     1
+                    ]
+                   ]
+                  ]
+                 ]
+                ]
+               ]
+              ],
+              [
+               "term",
+               "const",
+               [
+                [
+                 "int",
+                 7
+                ]
+               ]
+              ]
+             ]
+            ],
+            [
+             "term",
+             "const",
+             [
+              [
+               "int",
+               0
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "term",
+         "le",
+         [
+          [
+           "term",
+           "pow",
+           [
+            [
+             "term",
+             "index",
+             [
+              [
+               "term",
+               "var",
+               [
+                [
+                 "str",
+                 "q"
+                ]
+               ]
+              ],
+              [
+               "term",
+               "const",
+               [
+                [
+                 "int",
+                 2
+                ]
+               ]
+              ]
+             ]
+            ],
+            [
+             "term",
+             "const",
+             [
+              [
+               "int",
+               4
+              ]
+             ]
+            ]
+           ]
+          ],
+          [
+           "term",
+           "const",
+           [
+            [
+             "int",
+             10000000000000000
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "term",
+       "eq",
+       [
+        [
+         "term",
+         "mod",
+         [
+          [
+           "term",
+           "index",
+           [
+            [
+             "term",
+             "var",
+             [
+              [
+               "str",
+               "q"
+              ]
+             ]
+            ],
+            [
+             "term",
+             "const",
+             [
+              [
+               "int",
+               2
+              ]
+             ]
+            ]
+           ]
+          ],
+          [
+           "term",
+           "const",
+           [
+            [
+             "int",
+             11
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "term",
+         "const",
+         [
+          [
+           "int",
+           2
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ },
+ "result": {
+  "agenda": {
+   "counts": {
+    "agenda_expand": 8,
+    "arena_snapshot": 25,
+    "closed_scalar": 40,
+    "closed_scalar_instruction": 14,
+    "coefficient_node": 42,
+    "coefficient_product": 92,
+    "compiled_instruction": 149,
+    "component_scope": 66,
+    "conjunct_instruction": 70,
+    "contract_row": 2356,
+    "contraction": 11,
+    "demand": 65,
+    "difference_coefficients": 136,
+    "domain_descriptor": 18,
+    "factor_record": 90,
+    "fibre_coefficient": 455,
+    "fibre_guard": 122,
+    "fibre_row": 4,
+    "finish": 2,
+    "finite_instruction": 18,
+    "intern": 177,
+    "join_candidate": 6,
+    "join_emit": 2441,
+    "join_index": 783,
+    "join_probe": 1884,
+    "lexical_compile": 98,
+    "local_fibre_emit": 132,
+    "local_fibre_row": 114,
+    "local_table_row": 1302,
+    "lower": 138,
+    "obligation_identity": 100,
+    "plan_score": 56,
+    "polynomial_value": 5864,
+    "proof_instruction": 2,
+    "proof_memo": 10,
+    "quotient_construction": 12,
+    "quotient_group": 12,
+    "rewrite": 184,
+    "rewrite_demand": 65,
+    "ring_rule": 15,
+    "rule_instantiation": 54,
+    "template_node": 12
+   },
+   "errors": {
+    "product: no independent scopes": 3,
+    "project: no smaller congruence carrier": 2
+   },
+   "quantum": 1024,
+   "reuse": true,
+   "rules": {
+    "completed:check": 1,
+    "completed:expand": 8,
+    "completed:fibre": 2,
+    "completed:local_check": 5,
+    "completed:lower": 1,
+    "completed:network": 1,
+    "completed:product": 1,
+    "completed:project": 1,
+    "failed:product": 3,
+    "failed:project": 2,
+    "proposed:aggregate": 1,
+    "proposed:check": 1,
+    "proposed:expand": 8,
+    "proposed:fibre": 7,
+    "proposed:injective": 1,
+    "proposed:lazy": 7,
+    "proposed:legacy": 1,
+    "proposed:local_check": 5,
+    "proposed:lower": 1,
+    "proposed:network": 7,
+    "proposed:product": 5,
+    "proposed:project": 4,
+    "proposed:split": 20,
+    "proposed:statistic": 1
+   },
+   "stats": {
+    "abandoned_obligation": 2,
+    "accepted_program": 1,
+    "cancelled": 44,
+    "checked_memo_hits": 3,
+    "completed_candidate": 20,
+    "failed_candidate": 5,
+    "open_hole": 7,
+    "open_obligation": 8,
+    "proposed": 69,
+    "resumed": 17,
+    "solved_obligation": 5,
+    "started": 28,
+    "suspended": 13
+   },
+   "trace": [
+    {
+     "event": "open_obligation",
+     "kind": "closed",
+     "node": 0,
+     "paid": 0
+    },
+    {
+     "event": "proposed",
+     "job": 1,
+     "node": 0,
+     "paid": 0,
+     "rule": "expand"
+    },
+    {
+     "event": "proposed",
+     "job": 2,
+     "node": 0,
+     "paid": 7,
+     "rule": "legacy"
+    },
+    {
+     "event": "started",
+     "job": 1,
+     "node": 0,
+     "paid": 7,
+     "rule": "expand"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 1,
+     "node": 0,
+     "paid": 17,
+     "rule": "expand"
+    },
+    {
+     "event": "proposed",
+     "job": 3,
+     "node": 0,
+     "paid": 17,
+     "rule": "lower"
+    },
+    {
+     "event": "proposed",
+     "job": 4,
+     "node": 0,
+     "paid": 17,
+     "rule": "aggregate"
+    },
+    {
+     "event": "started",
+     "job": 3,
+     "node": 0,
+     "paid": 17,
+     "rule": "lower"
+    },
+    {
+     "event": "open_hole",
+     "job": 3,
+     "node": 0,
+     "paid": 206,
+     "rule": "lower"
+    },
+    {
+     "event": "open_obligation",
+     "kind": "finite",
+     "node": 5,
+     "paid": 206
+    },
+    {
+     "event": "proposed",
+     "job": 6,
+     "node": 5,
+     "paid": 206,
+     "rule": "expand"
+    },
+    {
+     "event": "started",
+     "job": 6,
+     "node": 5,
+     "paid": 206,
+     "rule": "expand"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 6,
+     "node": 5,
+     "paid": 224,
+     "rule": "expand"
+    },
+    {
+     "event": "proposed",
+     "job": 7,
+     "node": 5,
+     "paid": 224,
+     "rule": "product"
+    },
+    {
+     "event": "proposed",
+     "job": 8,
+     "node": 5,
+     "paid": 224,
+     "rule": "project"
+    },
+    {
+     "event": "proposed",
+     "job": 9,
+     "node": 5,
+     "paid": 224,
+     "rule": "fibre"
+    },
+    {
+     "event": "proposed",
+     "job": 10,
+     "node": 5,
+     "paid": 224,
+     "rule": "fibre"
+    },
+    {
+     "event": "proposed",
+     "job": 11,
+     "node": 5,
+     "paid": 224,
+     "rule": "fibre"
+    },
+    {
+     "event": "proposed",
+     "job": 12,
+     "node": 5,
+     "paid": 224,
+     "rule": "network"
+    },
+    {
+     "event": "proposed",
+     "job": 13,
+     "node": 5,
+     "paid": 224,
+     "rule": "statistic"
+    },
+    {
+     "event": "proposed",
+     "job": 14,
+     "node": 5,
+     "paid": 224,
+     "rule": "lazy"
+    },
+    {
+     "event": "proposed",
+     "job": 15,
+     "node": 5,
+     "paid": 224,
+     "rule": "split"
+    },
+    {
+     "event": "proposed",
+     "job": 16,
+     "node": 5,
+     "paid": 224,
+     "rule": "split"
+    },
+    {
+     "event": "proposed",
+     "job": 17,
+     "node": 5,
+     "paid": 224,
+     "rule": "split"
+    },
+    {
+     "event": "started",
+     "job": 7,
+     "node": 5,
+     "paid": 224,
+     "rule": "product"
+    },
+    {
+     "event": "open_hole",
+     "job": 7,
+     "node": 5,
+     "paid": 247,
+     "rule": "product"
+    },
+    {
+     "event": "open_obligation",
+     "kind": "finite",
+     "node": 18,
+     "paid": 247
+    },
+    {
+     "event": "proposed",
+     "job": 19,
+     "node": 18,
+     "paid": 247,
+     "rule": "expand"
+    },
+    {
+     "event": "started",
+     "job": 19,
+     "node": 18,
+     "paid": 247,
+     "rule": "expand"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 19,
+     "node": 18,
+     "paid": 261,
+     "rule": "expand"
+    },
+    {
+     "event": "proposed",
+     "job": 20,
+     "node": 18,
+     "paid": 261,
+     "rule": "product"
+    },
+    {
+     "event": "proposed",
+     "job": 21,
+     "node": 18,
+     "paid": 261,
+     "rule": "project"
+    },
+    {
+     "event": "proposed",
+     "job": 22,
+     "node": 18,
+     "paid": 261,
+     "rule": "fibre"
+    },
+    {
+     "event": "proposed",
+     "job": 23,
+     "node": 18,
+     "paid": 261,
+     "rule": "fibre"
+    },
+    {
+     "event": "proposed",
+     "job": 24,
+     "node": 18,
+     "paid": 261,
+     "rule": "network"
+    },
+    {
+     "event": "proposed",
+     "job": 25,
+     "node": 18,
+     "paid": 261,
+     "rule": "injective"
+    },
+    {
+     "event": "proposed",
+     "job": 26,
+     "node": 18,
+     "paid": 261,
+     "rule": "lazy"
+    },
+    {
+     "event": "proposed",
+     "job": 27,
+     "node": 18,
+     "paid": 261,
+     "rule": "split"
+    },
+    {
+     "event": "proposed",
+     "job": 28,
+     "node": 18,
+     "paid": 261,
+     "rule": "split"
+    },
+    {
+     "event": "started",
+     "job": 8,
+     "node": 5,
+     "paid": 261,
+     "rule": "project"
+    },
+    {
+     "event": "open_hole",
+     "job": 8,
+     "node": 5,
+     "paid": 392,
+     "rule": "project"
+    },
+    {
+     "event": "open_obligation",
+     "kind": "finite",
+     "node": 29,
+     "paid": 392
+    },
+    {
+     "event": "proposed",
+     "job": 30,
+     "node": 29,
+     "paid": 392,
+     "rule": "expand"
+    },
+    {
+     "event": "started",
+     "job": 20,
+     "node": 18,
+     "paid": 392,
+     "rule": "product"
+    },
+    {
+     "event": "failed_candidate",
+     "job": 20,
+     "node": 18,
+     "paid": 403,
+     "reason": "no independent scopes",
+     "rule": "product"
+    },
+    {
+     "event": "started",
+     "job": 21,
+     "node": 18,
+     "paid": 403,
+     "rule": "project"
+    },
+    {
+     "event": "open_hole",
+     "job": 21,
+     "node": 18,
+     "paid": 515,
+     "rule": "project"
+    },
+    {
+     "event": "open_obligation",
+     "kind": "finite",
+     "node": 31,
+     "paid": 515
+    },
+    {
+     "event": "proposed",
+     "job": 32,
+     "node": 31,
+     "paid": 515,
+     "rule": "expand"
+    },
+    {
+     "event": "started",
+     "job": 32,
+     "node": 31,
+     "paid": 515,
+     "rule": "expand"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 32,
+     "node": 31,
+     "paid": 527,
+     "rule": "expand"
+    },
+    {
+     "event": "proposed",
+     "job": 33,
+     "node": 31,
+     "paid": 527,
+     "rule": "product"
+    },
+    {
+     "event": "proposed",
+     "job": 34,
+     "node": 31,
+     "paid": 527,
+     "rule": "network"
+    },
+    {
+     "event": "proposed",
+     "job": 35,
+     "node": 31,
+     "paid": 527,
+     "rule": "lazy"
+    },
+    {
+     "event": "proposed",
+     "job": 36,
+     "node": 31,
+     "paid": 527,
+     "rule": "split"
+    },
+    {
+     "event": "proposed",
+     "job": 37,
+     "node": 31,
+     "paid": 527,
+     "rule": "split"
+    },
+    {
+     "event": "proposed",
+     "job": 38,
+     "node": 31,
+     "paid": 527,
+     "rule": "split"
+    },
+    {
+     "event": "proposed",
+     "job": 39,
+     "node": 31,
+     "paid": 527,
+     "rule": "split"
+    },
+    {
+     "event": "started",
+     "job": 33,
+     "node": 31,
+     "paid": 527,
+     "rule": "product"
+    },
+    {
+     "event": "failed_candidate",
+     "job": 33,
+     "node": 31,
+     "paid": 544,
+     "reason": "no independent scopes",
+     "rule": "product"
+    },
+    {
+     "event": "started",
+     "job": 30,
+     "node": 29,
+     "paid": 544,
+     "rule": "expand"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 30,
+     "node": 29,
+     "paid": 559,
+     "rule": "expand"
+    },
+    {
+     "event": "proposed",
+     "job": 40,
+     "node": 29,
+     "paid": 559,
+     "rule": "product"
+    },
+    {
+     "event": "proposed",
+     "job": 41,
+     "node": 29,
+     "paid": 559,
+     "rule": "network"
+    },
+    {
+     "event": "proposed",
+     "job": 42,
+     "node": 29,
+     "paid": 559,
+     "rule": "lazy"
+    },
+    {
+     "event": "proposed",
+     "job": 43,
+     "node": 29,
+     "paid": 559,
+     "rule": "split"
+    },
+    {
+     "event": "proposed",
+     "job": 44,
+     "node": 29,
+     "paid": 559,
+     "rule": "split"
+    },
+    {
+     "event": "proposed",
+     "job": 45,
+     "node": 29,
+     "paid": 559,
+     "rule": "split"
+    },
+    {
+     "event": "proposed",
+     "job": 46,
+     "node": 29,
+     "paid": 559,
+     "rule": "split"
+    },
+    {
+     "event": "proposed",
+     "job": 47,
+     "node": 29,
+     "paid": 559,
+     "rule": "split"
+    },
+    {
+     "event": "started",
+     "job": 40,
+     "node": 29,
+     "paid": 559,
+     "rule": "product"
+    },
+    {
+     "event": "open_hole",
+     "job": 40,
+     "node": 29,
+     "paid": 595,
+     "rule": "product"
+    },
+    {
+     "event": "open_obligation",
+     "kind": "finite",
+     "node": 48,
+     "paid": 595
+    },
+    {
+     "event": "proposed",
+     "job": 49,
+     "node": 48,
+     "paid": 595,
+     "rule": "expand"
+    },
+    {
+     "event": "started",
+     "job": 49,
+     "node": 48,
+     "paid": 595,
+     "rule": "expand"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 49,
+     "node": 48,
+     "paid": 605,
+     "rule": "expand"
+    },
+    {
+     "event": "proposed",
+     "job": 50,
+     "node": 48,
+     "paid": 605,
+     "rule": "project"
+    },
+    {
+     "event": "proposed",
+     "job": 51,
+     "node": 48,
+     "paid": 605,
+     "rule": "fibre"
+    },
+    {
+     "event": "proposed",
+     "job": 52,
+     "node": 48,
+     "paid": 605,
+     "rule": "network"
+    },
+    {
+     "event": "proposed",
+     "job": 53,
+     "node": 48,
+     "paid": 605,
+     "rule": "lazy"
+    },
+    {
+     "event": "proposed",
+     "job": 54,
+     "node": 48,
+     "paid": 605,
+     "rule": "split"
+    },
+    {
+     "event": "started",
+     "job": 51,
+     "node": 48,
+     "paid": 605,
+     "rule": "fibre"
+    },
+    {
+     "event": "suspended",
+     "job": 51,
+     "node": 48,
+     "paid": 1630,
+     "rule": "fibre"
+    },
+    {
+     "event": "started",
+     "job": 50,
+     "node": 48,
+     "paid": 1630,
+     "rule": "project"
+    },
+    {
+     "event": "failed_candidate",
+     "job": 50,
+     "node": 48,
+     "paid": 1655,
+     "reason": "no smaller congruence carrier",
+     "rule": "project"
+    },
+    {
+     "event": "resumed",
+     "job": 51,
+     "node": 48,
+     "paid": 1655,
+     "rule": "fibre"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 51,
+     "node": 48,
+     "paid": 2180,
+     "rule": "fibre"
+    },
+    {
+     "event": "proposed",
+     "job": 55,
+     "node": 48,
+     "paid": 2180,
+     "rule": "local_check"
+    },
+    {
+     "event": "started",
+     "job": 55,
+     "node": 48,
+     "paid": 2180,
+     "rule": "local_check"
+    },
+    {
+     "event": "suspended",
+     "job": 55,
+     "node": 48,
+     "paid": 3205,
+     "rule": "local_check"
+    },
+    {
+     "event": "resumed",
+     "job": 55,
+     "node": 48,
+     "paid": 3205,
+     "rule": "local_check"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 55,
+     "node": 48,
+     "paid": 3740,
+     "rule": "local_check"
+    },
+    {
+     "event": "solved_obligation",
+     "node": 48,
+     "paid": 3740
+    },
+    {
+     "event": "cancelled",
+     "job": 52,
+     "node": 48,
+     "paid": 3740,
+     "rule": "network"
+    },
+    {
+     "event": "cancelled",
+     "job": 53,
+     "node": 48,
+     "paid": 3740,
+     "rule": "lazy"
+    },
+    {
+     "event": "cancelled",
+     "job": 54,
+     "node": 48,
+     "paid": 3740,
+     "rule": "split"
+    },
+    {
+     "event": "resumed",
+     "job": 40,
+     "node": 29,
+     "paid": 3740,
+     "rule": "product"
+    },
+    {
+     "event": "open_hole",
+     "job": 40,
+     "node": 29,
+     "paid": 3749,
+     "rule": "product"
+    },
+    {
+     "event": "open_obligation",
+     "kind": "finite",
+     "node": 56,
+     "paid": 3749
+    },
+    {
+     "event": "proposed",
+     "job": 57,
+     "node": 56,
+     "paid": 3749,
+     "rule": "expand"
+    },
+    {
+     "event": "started",
+     "job": 57,
+     "node": 56,
+     "paid": 3749,
+     "rule": "expand"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 57,
+     "node": 56,
+     "paid": 3761,
+     "rule": "expand"
+    },
+    {
+     "event": "proposed",
+     "job": 58,
+     "node": 56,
+     "paid": 3761,
+     "rule": "product"
+    },
+    {
+     "event": "proposed",
+     "job": 59,
+     "node": 56,
+     "paid": 3761,
+     "rule": "network"
+    },
+    {
+     "event": "proposed",
+     "job": 60,
+     "node": 56,
+     "paid": 3761,
+     "rule": "lazy"
+    },
+    {
+     "event": "proposed",
+     "job": 61,
+     "node": 56,
+     "paid": 3761,
+     "rule": "split"
+    },
+    {
+     "event": "proposed",
+     "job": 62,
+     "node": 56,
+     "paid": 3761,
+     "rule": "split"
+    },
+    {
+     "event": "proposed",
+     "job": 63,
+     "node": 56,
+     "paid": 3761,
+     "rule": "split"
+    },
+    {
+     "event": "proposed",
+     "job": 64,
+     "node": 56,
+     "paid": 3761,
+     "rule": "split"
+    },
+    {
+     "event": "started",
+     "job": 58,
+     "node": 56,
+     "paid": 3761,
+     "rule": "product"
+    },
+    {
+     "event": "failed_candidate",
+     "job": 58,
+     "node": 56,
+     "paid": 3778,
+     "reason": "no independent scopes",
+     "rule": "product"
+    },
+    {
+     "event": "started",
+     "job": 34,
+     "node": 31,
+     "paid": 3778,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 34,
+     "node": 31,
+     "paid": 4802,
+     "rule": "network"
+    },
+    {
+     "event": "started",
+     "job": 59,
+     "node": 56,
+     "paid": 4802,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 59,
+     "node": 56,
+     "paid": 5826,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 34,
+     "node": 31,
+     "paid": 5826,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 34,
+     "node": 31,
+     "paid": 6850,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 59,
+     "node": 56,
+     "paid": 6850,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 59,
+     "node": 56,
+     "paid": 7874,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 34,
+     "node": 31,
+     "paid": 7874,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 34,
+     "node": 31,
+     "paid": 8898,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 59,
+     "node": 56,
+     "paid": 8898,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 59,
+     "node": 56,
+     "paid": 9922,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 34,
+     "node": 31,
+     "paid": 9922,
+     "rule": "network"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 34,
+     "node": 31,
+     "paid": 10319,
+     "rule": "network"
+    },
+    {
+     "event": "proposed",
+     "job": 65,
+     "node": 31,
+     "paid": 10319,
+     "rule": "local_check"
+    },
+    {
+     "event": "started",
+     "job": 65,
+     "node": 31,
+     "paid": 10319,
+     "rule": "local_check"
+    },
+    {
+     "event": "suspended",
+     "job": 65,
+     "node": 31,
+     "paid": 11343,
+     "rule": "local_check"
+    },
+    {
+     "event": "resumed",
+     "job": 65,
+     "node": 31,
+     "paid": 11343,
+     "rule": "local_check"
+    },
+    {
+     "event": "suspended",
+     "job": 65,
+     "node": 31,
+     "paid": 12367,
+     "rule": "local_check"
+    },
+    {
+     "event": "resumed",
+     "job": 65,
+     "node": 31,
+     "paid": 12367,
+     "rule": "local_check"
+    },
+    {
+     "event": "suspended",
+     "job": 65,
+     "node": 31,
+     "paid": 13391,
+     "rule": "local_check"
+    },
+    {
+     "event": "resumed",
+     "job": 65,
+     "node": 31,
+     "paid": 13391,
+     "rule": "local_check"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 65,
+     "node": 31,
+     "paid": 13756,
+     "rule": "local_check"
+    },
+    {
+     "event": "solved_obligation",
+     "node": 31,
+     "paid": 13756
+    },
+    {
+     "event": "cancelled",
+     "job": 35,
+     "node": 31,
+     "paid": 13756,
+     "rule": "lazy"
+    },
+    {
+     "event": "cancelled",
+     "job": 36,
+     "node": 31,
+     "paid": 13756,
+     "rule": "split"
+    },
+    {
+     "event": "cancelled",
+     "job": 37,
+     "node": 31,
+     "paid": 13756,
+     "rule": "split"
+    },
+    {
+     "event": "cancelled",
+     "job": 38,
+     "node": 31,
+     "paid": 13756,
+     "rule": "split"
+    },
+    {
+     "event": "cancelled",
+     "job": 39,
+     "node": 31,
+     "paid": 13756,
+     "rule": "split"
+    },
+    {
+     "event": "resumed",
+     "job": 21,
+     "node": 18,
+     "paid": 13756,
+     "rule": "project"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 21,
+     "node": 18,
+     "paid": 13756,
+     "rule": "project"
+    },
+    {
+     "event": "proposed",
+     "job": 66,
+     "node": 18,
+     "paid": 13756,
+     "rule": "local_check"
+    },
+    {
+     "event": "started",
+     "job": 66,
+     "node": 18,
+     "paid": 13756,
+     "rule": "local_check"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 66,
+     "node": 18,
+     "paid": 13874,
+     "rule": "local_check"
+    },
+    {
+     "event": "solved_obligation",
+     "node": 18,
+     "paid": 13874
+    },
+    {
+     "event": "cancelled",
+     "job": 22,
+     "node": 18,
+     "paid": 13874,
+     "rule": "fibre"
+    },
+    {
+     "event": "cancelled",
+     "job": 23,
+     "node": 18,
+     "paid": 13874,
+     "rule": "fibre"
+    },
+    {
+     "event": "cancelled",
+     "job": 24,
+     "node": 18,
+     "paid": 13874,
+     "rule": "network"
+    },
+    {
+     "event": "cancelled",
+     "job": 25,
+     "node": 18,
+     "paid": 13874,
+     "rule": "injective"
+    },
+    {
+     "event": "cancelled",
+     "job": 26,
+     "node": 18,
+     "paid": 13874,
+     "rule": "lazy"
+    },
+    {
+     "event": "cancelled",
+     "job": 27,
+     "node": 18,
+     "paid": 13874,
+     "rule": "split"
+    },
+    {
+     "event": "cancelled",
+     "job": 28,
+     "node": 18,
+     "paid": 13874,
+     "rule": "split"
+    },
+    {
+     "event": "resumed",
+     "job": 7,
+     "node": 5,
+     "paid": 13874,
+     "rule": "product"
+    },
+    {
+     "event": "open_hole",
+     "job": 7,
+     "node": 5,
+     "paid": 13878,
+     "rule": "product"
+    },
+    {
+     "event": "open_obligation",
+     "kind": "finite",
+     "node": 67,
+     "paid": 13878
+    },
+    {
+     "event": "proposed",
+     "job": 68,
+     "node": 67,
+     "paid": 13878,
+     "rule": "expand"
+    },
+    {
+     "event": "started",
+     "job": 68,
+     "node": 67,
+     "paid": 13878,
+     "rule": "expand"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 68,
+     "node": 67,
+     "paid": 13888,
+     "rule": "expand"
+    },
+    {
+     "event": "proposed",
+     "job": 69,
+     "node": 67,
+     "paid": 13888,
+     "rule": "project"
+    }
+   ]
+  },
+  "answer": 38893001220,
+  "certificate": {
+   "kind": "v190_agenda",
+   "program": {
+    "body": {
+     "children": [
+      {
+       "body": {
+        "op": "network",
+        "proof": {
+         "materials": [
+          {
+           "op": "fibre",
+           "slot": 4
+          },
+          {
+           "op": "fibre",
+           "slot": 3
+          },
+          {
+           "op": "table"
+          },
+          {
+           "op": "table"
+          }
+         ],
+         "reductions": [
+          {
+           "joins": [
+            [
+             1,
+             2
+            ]
+           ],
+           "slot": 0
+          },
+          {
+           "joins": [
+            [
+             0,
+             5
+            ]
+           ],
+           "slot": 1
+          },
+          {
+           "joins": [
+            [
+             3,
+             7
+            ]
+           ],
+           "slot": 2
+          },
+          {
+           "joins": [],
+           "slot": 3
+          }
+         ]
+        }
+       },
+       "op": "project",
+       "trace": [
+        {
+         "coordinates": [
+          [
+           7,
+           3
+          ],
+          [
+           31,
+           4
+          ]
+         ],
+         "demands": [
+          7,
+          31
+         ],
+         "full_cycles": 230,
+         "modulus": 217,
+         "objective_endpoint": false,
+         "op": "congruence_carrier",
+         "range": [
+          1,
+          50001
+         ],
+         "remainder": 90,
+         "source": 0
+        },
+        {
+         "coordinates": [
+          [
+           7,
+           5
+          ],
+          [
+           31,
+           6
+          ]
+         ],
+         "demands": [
+          7,
+          31
+         ],
+         "full_cycles": 230,
+         "modulus": 217,
+         "objective_endpoint": false,
+         "op": "congruence_carrier",
+         "range": [
+          1,
+          50001
+         ],
+         "remainder": 90,
+         "source": 1
+        }
+       ]
+      },
+      {
+       "op": "fibre",
+       "slot": 2
+      }
+     ],
+     "op": "product"
+    },
+    "op": "lower"
+   },
+   "task_digest": "813773d58c48bf32b9c1a5fe2a749e2ca91a720d5bbee9d741ecddd38d72e2f3",
+   "value": [
+    "int",
+    38893001220
+   ]
+  },
+  "chosen": "agenda",
+  "elapsed": 0.171662662000017,
+  "replay_memo_hits": 1,
+  "replay_paid": 192,
+  "status": "certified_exact",
+  "structure": {
+   "depth": 4,
+   "operations": {
+    "fibre": 1,
+    "lower": 1,
+    "network": 1,
+    "product": 1,
+    "project": 1
+   }
+  },
+  "task_digest": "813773d58c48bf32b9c1a5fe2a749e2ca91a720d5bbee9d741ecddd38d72e2f3",
+  "total_paid": 17244,
+  "verified": true
+ },
+ "score": {
+  "agenda_proposed": 69,
+  "agenda_started": 28,
+  "answer": 38893001220,
+  "checked": true,
+  "chosen": "agenda",
+  "cohort": "v190_fresh",
+  "correct": true,
+  "cpu": 1.227402,
+  "depth": 4,
+  "exit": 0,
+  "failure": null,
+  "holes": 7,
+  "id": "02",
+  "memo_hits": 4,
+  "merged": null,
+  "mode": "agenda",
+  "operations": {
+   "fibre": 1,
+   "lower": 1,
+   "network": 1,
+   "product": 1,
+   "project": 1
+  },
+  "paid": 17244,
+  "proposal_failure": null,
+  "proposal_paid": 0,
+  "reference": 38893001220,
+  "replay_error": null,
+  "resumptions": 17,
+  "search_reuse": 0,
+  "shared_open": 0,
+  "solved_obligations": 5,
+  "stage": null,
+  "states": null,
+  "status": "certified_exact",
+  "suspensions": 13,
+  "template_calls": 0,
+  "training_overlap": false,
+  "transformation": null,
+  "verified": true,
+  "wall": 1.239392452000061,
+  "watchdog": false
+ },
+ "statement": "Count ordered triples with two coupled residue demands and a separate quartic congruence fibre.",
+ "work_cap": 300000
+}

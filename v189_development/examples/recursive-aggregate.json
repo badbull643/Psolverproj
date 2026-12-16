@@ -1,0 +1,1232 @@
+{
+  "case_id": "v189_breadth/15",
+  "input": {
+    "kind": "evaluate",
+    "parameters": {},
+    "schema": "psolver-v185",
+    "term": [
+      "term",
+      "count",
+      [
+        [
+          "term",
+          "var",
+          [
+            [
+              "str",
+              "m"
+            ]
+          ]
+        ],
+        [
+          "term",
+          "dom_integers",
+          [
+            [
+              "term",
+              "const",
+              [
+                [
+                  "int",
+                  1
+                ]
+              ]
+            ],
+            [
+              "term",
+              "const",
+              [
+                [
+                  "int",
+                  20
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "term",
+          "le",
+          [
+            [
+              "term",
+              "const",
+              [
+                [
+                  "int",
+                  5
+                ]
+              ]
+            ],
+            [
+              "term",
+              "count",
+              [
+                [
+                  "term",
+                  "var",
+                  [
+                    [
+                      "str",
+                      "x"
+                    ]
+                  ]
+                ],
+                [
+                  "term",
+                  "dom_integers",
+                  [
+                    [
+                      "term",
+                      "const",
+                      [
+                        [
+                          "int",
+                          1
+                        ]
+                      ]
+                    ],
+                    [
+                      "term",
+                      "var",
+                      [
+                        [
+                          "str",
+                          "m"
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "term",
+                  "eq",
+                  [
+                    [
+                      "term",
+                      "mod",
+                      [
+                        [
+                          "term",
+                          "mul",
+                          [
+                            [
+                              "term",
+                              "var",
+                              [
+                                [
+                                  "str",
+                                  "x"
+                                ]
+                              ]
+                            ],
+                            [
+                              "term",
+                              "var",
+                              [
+                                [
+                                  "str",
+                                  "x"
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "term",
+                          "const",
+                          [
+                            [
+                              "int",
+                              7
+                            ]
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "term",
+                      "const",
+                      [
+                        [
+                          "int",
+                          2
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  "mode": "empty",
+  "result": {
+    "answer": 4,
+    "certificate": {
+      "kind": "v189_composition",
+      "program": {
+        "children": [
+          {
+            "children": [
+              {
+                "op": "scalar"
+              },
+              {
+                "body": {
+                  "op": "network",
+                  "proof": {
+                    "materials": [
+                      {
+                        "op": "table"
+                      }
+                    ],
+                    "reductions": [
+                      {
+                        "joins": [],
+                        "slot": 0
+                      }
+                    ]
+                  }
+                },
+                "op": "lower"
+              }
+            ],
+            "op": "logic"
+          },
+          {
+            "children": [
+              {
+                "op": "scalar"
+              },
+              {
+                "body": {
+                  "op": "network",
+                  "proof": {
+                    "materials": [
+                      {
+                        "op": "table"
+                      }
+                    ],
+                    "reductions": [
+                      {
+                        "joins": [],
+                        "slot": 0
+                      }
+                    ]
+                  }
+                },
+                "op": "lower"
+              }
+            ],
+            "op": "logic"
+          },
+          {
+            "children": [
+              {
+                "op": "scalar"
+              },
+              {
+                "body": {
+                  "op": "network",
+                  "proof": {
+                    "materials": [
+                      {
+                        "op": "table"
+                      }
+                    ],
+                    "reductions": [
+                      {
+                        "joins": [],
+                        "slot": 0
+                      }
+                    ]
+                  }
+                },
+                "op": "lower"
+              }
+            ],
+            "op": "logic"
+          },
+          {
+            "children": [
+              {
+                "op": "scalar"
+              },
+              {
+                "body": {
+                  "op": "network",
+                  "proof": {
+                    "materials": [
+                      {
+                        "op": "table"
+                      }
+                    ],
+                    "reductions": [
+                      {
+                        "joins": [],
+                        "slot": 0
+                      }
+                    ]
+                  }
+                },
+                "op": "lower"
+              }
+            ],
+            "op": "logic"
+          },
+          {
+            "children": [
+              {
+                "op": "scalar"
+              },
+              {
+                "body": {
+                  "op": "network",
+                  "proof": {
+                    "materials": [
+                      {
+                        "op": "table"
+                      }
+                    ],
+                    "reductions": [
+                      {
+                        "joins": [],
+                        "slot": 0
+                      }
+                    ]
+                  }
+                },
+                "op": "lower"
+              }
+            ],
+            "op": "logic"
+          },
+          {
+            "children": [
+              {
+                "op": "scalar"
+              },
+              {
+                "body": {
+                  "op": "network",
+                  "proof": {
+                    "materials": [
+                      {
+                        "op": "table"
+                      }
+                    ],
+                    "reductions": [
+                      {
+                        "joins": [],
+                        "slot": 0
+                      }
+                    ]
+                  }
+                },
+                "op": "lower"
+              }
+            ],
+            "op": "logic"
+          },
+          {
+            "children": [
+              {
+                "op": "scalar"
+              },
+              {
+                "body": {
+                  "op": "network",
+                  "proof": {
+                    "materials": [
+                      {
+                        "op": "table"
+                      }
+                    ],
+                    "reductions": [
+                      {
+                        "joins": [],
+                        "slot": 0
+                      }
+                    ]
+                  }
+                },
+                "op": "lower"
+              }
+            ],
+            "op": "logic"
+          },
+          {
+            "children": [
+              {
+                "op": "scalar"
+              },
+              {
+                "body": {
+                  "body": {
+                    "op": "network",
+                    "proof": {
+                      "materials": [
+                        {
+                          "op": "table"
+                        },
+                        {
+                          "op": "table"
+                        }
+                      ],
+                      "reductions": [
+                        {
+                          "joins": [
+                            [
+                              0,
+                              1
+                            ]
+                          ],
+                          "slot": 0
+                        }
+                      ]
+                    }
+                  },
+                  "op": "project",
+                  "trace": [
+                    {
+                      "coordinates": [
+                        [
+                          7,
+                          1
+                        ]
+                      ],
+                      "demands": [
+                        7
+                      ],
+                      "full_cycles": 1,
+                      "modulus": 7,
+                      "objective_endpoint": false,
+                      "op": "congruence_carrier",
+                      "range": [
+                        1,
+                        9
+                      ],
+                      "remainder": 1,
+                      "source": 0
+                    }
+                  ]
+                },
+                "op": "lower"
+              }
+            ],
+            "op": "logic"
+          },
+          {
+            "children": [
+              {
+                "op": "scalar"
+              },
+              {
+                "body": {
+                  "body": {
+                    "op": "network",
+                    "proof": {
+                      "materials": [
+                        {
+                          "op": "table"
+                        },
+                        {
+                          "op": "table"
+                        }
+                      ],
+                      "reductions": [
+                        {
+                          "joins": [
+                            [
+                              0,
+                              1
+                            ]
+                          ],
+                          "slot": 0
+                        }
+                      ]
+                    }
+                  },
+                  "op": "project",
+                  "trace": [
+                    {
+                      "coordinates": [
+                        [
+                          7,
+                          1
+                        ]
+                      ],
+                      "demands": [
+                        7
+                      ],
+                      "full_cycles": 1,
+                      "modulus": 7,
+                      "objective_endpoint": false,
+                      "op": "congruence_carrier",
+                      "range": [
+                        1,
+                        10
+                      ],
+                      "remainder": 2,
+                      "source": 0
+                    }
+                  ]
+                },
+                "op": "lower"
+              }
+            ],
+            "op": "logic"
+          },
+          {
+            "children": [
+              {
+                "op": "scalar"
+              },
+              {
+                "body": {
+                  "body": {
+                    "op": "network",
+                    "proof": {
+                      "materials": [
+                        {
+                          "op": "table"
+                        },
+                        {
+                          "op": "table"
+                        }
+                      ],
+                      "reductions": [
+                        {
+                          "joins": [
+                            [
+                              0,
+                              1
+                            ]
+                          ],
+                          "slot": 0
+                        }
+                      ]
+                    }
+                  },
+                  "op": "project",
+                  "trace": [
+                    {
+                      "coordinates": [
+                        [
+                          7,
+                          1
+                        ]
+                      ],
+                      "demands": [
+                        7
+                      ],
+                      "full_cycles": 1,
+                      "modulus": 7,
+                      "objective_endpoint": false,
+                      "op": "congruence_carrier",
+                      "range": [
+                        1,
+                        11
+                      ],
+                      "remainder": 3,
+                      "source": 0
+                    }
+                  ]
+                },
+                "op": "lower"
+              }
+            ],
+            "op": "logic"
+          },
+          {
+            "children": [
+              {
+                "op": "scalar"
+              },
+              {
+                "body": {
+                  "body": {
+                    "op": "network",
+                    "proof": {
+                      "materials": [
+                        {
+                          "op": "table"
+                        },
+                        {
+                          "op": "table"
+                        }
+                      ],
+                      "reductions": [
+                        {
+                          "joins": [
+                            [
+                              0,
+                              1
+                            ]
+                          ],
+                          "slot": 0
+                        }
+                      ]
+                    }
+                  },
+                  "op": "project",
+                  "trace": [
+                    {
+                      "coordinates": [
+                        [
+                          7,
+                          1
+                        ]
+                      ],
+                      "demands": [
+                        7
+                      ],
+                      "full_cycles": 1,
+                      "modulus": 7,
+                      "objective_endpoint": false,
+                      "op": "congruence_carrier",
+                      "range": [
+                        1,
+                        12
+                      ],
+                      "remainder": 4,
+                      "source": 0
+                    }
+                  ]
+                },
+                "op": "lower"
+              }
+            ],
+            "op": "logic"
+          },
+          {
+            "children": [
+              {
+                "op": "scalar"
+              },
+              {
+                "body": {
+                  "body": {
+                    "op": "network",
+                    "proof": {
+                      "materials": [
+                        {
+                          "op": "table"
+                        },
+                        {
+                          "op": "table"
+                        }
+                      ],
+                      "reductions": [
+                        {
+                          "joins": [
+                            [
+                              0,
+                              1
+                            ]
+                          ],
+                          "slot": 0
+                        }
+                      ]
+                    }
+                  },
+                  "op": "project",
+                  "trace": [
+                    {
+                      "coordinates": [
+                        [
+                          7,
+                          1
+                        ]
+                      ],
+                      "demands": [
+                        7
+                      ],
+                      "full_cycles": 1,
+                      "modulus": 7,
+                      "objective_endpoint": false,
+                      "op": "congruence_carrier",
+                      "range": [
+                        1,
+                        13
+                      ],
+                      "remainder": 5,
+                      "source": 0
+                    }
+                  ]
+                },
+                "op": "lower"
+              }
+            ],
+            "op": "logic"
+          },
+          {
+            "children": [
+              {
+                "op": "scalar"
+              },
+              {
+                "body": {
+                  "body": {
+                    "op": "network",
+                    "proof": {
+                      "materials": [
+                        {
+                          "op": "table"
+                        },
+                        {
+                          "op": "table"
+                        }
+                      ],
+                      "reductions": [
+                        {
+                          "joins": [
+                            [
+                              0,
+                              1
+                            ]
+                          ],
+                          "slot": 0
+                        }
+                      ]
+                    }
+                  },
+                  "op": "project",
+                  "trace": [
+                    {
+                      "coordinates": [
+                        [
+                          7,
+                          1
+                        ]
+                      ],
+                      "demands": [
+                        7
+                      ],
+                      "full_cycles": 1,
+                      "modulus": 7,
+                      "objective_endpoint": false,
+                      "op": "congruence_carrier",
+                      "range": [
+                        1,
+                        14
+                      ],
+                      "remainder": 6,
+                      "source": 0
+                    }
+                  ]
+                },
+                "op": "lower"
+              }
+            ],
+            "op": "logic"
+          },
+          {
+            "children": [
+              {
+                "op": "scalar"
+              },
+              {
+                "body": {
+                  "body": {
+                    "op": "network",
+                    "proof": {
+                      "materials": [
+                        {
+                          "op": "table"
+                        },
+                        {
+                          "op": "table"
+                        }
+                      ],
+                      "reductions": [
+                        {
+                          "joins": [
+                            [
+                              0,
+                              1
+                            ]
+                          ],
+                          "slot": 0
+                        }
+                      ]
+                    }
+                  },
+                  "op": "project",
+                  "trace": [
+                    {
+                      "coordinates": [
+                        [
+                          7,
+                          1
+                        ]
+                      ],
+                      "demands": [
+                        7
+                      ],
+                      "full_cycles": 2,
+                      "modulus": 7,
+                      "objective_endpoint": false,
+                      "op": "congruence_carrier",
+                      "range": [
+                        1,
+                        15
+                      ],
+                      "remainder": 0,
+                      "source": 0
+                    }
+                  ]
+                },
+                "op": "lower"
+              }
+            ],
+            "op": "logic"
+          },
+          {
+            "children": [
+              {
+                "op": "scalar"
+              },
+              {
+                "body": {
+                  "body": {
+                    "op": "network",
+                    "proof": {
+                      "materials": [
+                        {
+                          "op": "table"
+                        },
+                        {
+                          "op": "table"
+                        }
+                      ],
+                      "reductions": [
+                        {
+                          "joins": [
+                            [
+                              0,
+                              1
+                            ]
+                          ],
+                          "slot": 0
+                        }
+                      ]
+                    }
+                  },
+                  "op": "project",
+                  "trace": [
+                    {
+                      "coordinates": [
+                        [
+                          7,
+                          1
+                        ]
+                      ],
+                      "demands": [
+                        7
+                      ],
+                      "full_cycles": 2,
+                      "modulus": 7,
+                      "objective_endpoint": false,
+                      "op": "congruence_carrier",
+                      "range": [
+                        1,
+                        16
+                      ],
+                      "remainder": 1,
+                      "source": 0
+                    }
+                  ]
+                },
+                "op": "lower"
+              }
+            ],
+            "op": "logic"
+          },
+          {
+            "children": [
+              {
+                "op": "scalar"
+              },
+              {
+                "body": {
+                  "body": {
+                    "op": "network",
+                    "proof": {
+                      "materials": [
+                        {
+                          "op": "table"
+                        },
+                        {
+                          "op": "table"
+                        }
+                      ],
+                      "reductions": [
+                        {
+                          "joins": [
+                            [
+                              0,
+                              1
+                            ]
+                          ],
+                          "slot": 0
+                        }
+                      ]
+                    }
+                  },
+                  "op": "project",
+                  "trace": [
+                    {
+                      "coordinates": [
+                        [
+                          7,
+                          1
+                        ]
+                      ],
+                      "demands": [
+                        7
+                      ],
+                      "full_cycles": 2,
+                      "modulus": 7,
+                      "objective_endpoint": false,
+                      "op": "congruence_carrier",
+                      "range": [
+                        1,
+                        17
+                      ],
+                      "remainder": 2,
+                      "source": 0
+                    }
+                  ]
+                },
+                "op": "lower"
+              }
+            ],
+            "op": "logic"
+          },
+          {
+            "children": [
+              {
+                "op": "scalar"
+              },
+              {
+                "body": {
+                  "body": {
+                    "op": "network",
+                    "proof": {
+                      "materials": [
+                        {
+                          "op": "table"
+                        },
+                        {
+                          "op": "table"
+                        }
+                      ],
+                      "reductions": [
+                        {
+                          "joins": [
+                            [
+                              0,
+                              1
+                            ]
+                          ],
+                          "slot": 0
+                        }
+                      ]
+                    }
+                  },
+                  "op": "project",
+                  "trace": [
+                    {
+                      "coordinates": [
+                        [
+                          7,
+                          1
+                        ]
+                      ],
+                      "demands": [
+                        7
+                      ],
+                      "full_cycles": 2,
+                      "modulus": 7,
+                      "objective_endpoint": false,
+                      "op": "congruence_carrier",
+                      "range": [
+                        1,
+                        18
+                      ],
+                      "remainder": 3,
+                      "source": 0
+                    }
+                  ]
+                },
+                "op": "lower"
+              }
+            ],
+            "op": "logic"
+          },
+          {
+            "children": [
+              {
+                "op": "scalar"
+              },
+              {
+                "body": {
+                  "body": {
+                    "op": "network",
+                    "proof": {
+                      "materials": [
+                        {
+                          "op": "table"
+                        },
+                        {
+                          "op": "table"
+                        }
+                      ],
+                      "reductions": [
+                        {
+                          "joins": [
+                            [
+                              0,
+                              1
+                            ]
+                          ],
+                          "slot": 0
+                        }
+                      ]
+                    }
+                  },
+                  "op": "project",
+                  "trace": [
+                    {
+                      "coordinates": [
+                        [
+                          7,
+                          1
+                        ]
+                      ],
+                      "demands": [
+                        7
+                      ],
+                      "full_cycles": 2,
+                      "modulus": 7,
+                      "objective_endpoint": false,
+                      "op": "congruence_carrier",
+                      "range": [
+                        1,
+                        19
+                      ],
+                      "remainder": 4,
+                      "source": 0
+                    }
+                  ]
+                },
+                "op": "lower"
+              }
+            ],
+            "op": "logic"
+          },
+          {
+            "children": [
+              {
+                "op": "scalar"
+              },
+              {
+                "body": {
+                  "body": {
+                    "op": "network",
+                    "proof": {
+                      "materials": [
+                        {
+                          "op": "table"
+                        },
+                        {
+                          "op": "table"
+                        }
+                      ],
+                      "reductions": [
+                        {
+                          "joins": [
+                            [
+                              0,
+                              1
+                            ]
+                          ],
+                          "slot": 0
+                        }
+                      ]
+                    }
+                  },
+                  "op": "project",
+                  "trace": [
+                    {
+                      "coordinates": [
+                        [
+                          7,
+                          1
+                        ]
+                      ],
+                      "demands": [
+                        7
+                      ],
+                      "full_cycles": 2,
+                      "modulus": 7,
+                      "objective_endpoint": false,
+                      "op": "congruence_carrier",
+                      "range": [
+                        1,
+                        20
+                      ],
+                      "remainder": 5,
+                      "source": 0
+                    }
+                  ]
+                },
+                "op": "lower"
+              }
+            ],
+            "op": "logic"
+          },
+          {
+            "children": [
+              {
+                "op": "scalar"
+              },
+              {
+                "body": {
+                  "body": {
+                    "op": "network",
+                    "proof": {
+                      "materials": [
+                        {
+                          "op": "table"
+                        },
+                        {
+                          "op": "table"
+                        }
+                      ],
+                      "reductions": [
+                        {
+                          "joins": [
+                            [
+                              0,
+                              1
+                            ]
+                          ],
+                          "slot": 0
+                        }
+                      ]
+                    }
+                  },
+                  "op": "project",
+                  "trace": [
+                    {
+                      "coordinates": [
+                        [
+                          7,
+                          1
+                        ]
+                      ],
+                      "demands": [
+                        7
+                      ],
+                      "full_cycles": 2,
+                      "modulus": 7,
+                      "objective_endpoint": false,
+                      "op": "congruence_carrier",
+                      "range": [
+                        1,
+                        21
+                      ],
+                      "remainder": 6,
+                      "source": 0
+                    }
+                  ]
+                },
+                "op": "lower"
+              }
+            ],
+            "op": "logic"
+          }
+        ],
+        "op": "aggregate"
+      },
+      "task_digest": "1f0f776bd3df912c07e7162db96746a4f6d60e51d201799a297f1cdf5d09f55b",
+      "value": [
+        "int",
+        4
+      ]
+    },
+    "chosen": "composed",
+    "elapsed": 0.12017768599980627,
+    "observations": [],
+    "paid": 2987,
+    "replay_paid": 2505,
+    "stats": {
+      "aggregate_rows": 20,
+      "local_table": 33,
+      "network": 20,
+      "peak_rows": 7,
+      "project": 13,
+      "projected_coordinates": 13,
+      "template_calls": 0
+    },
+    "status": "certified_exact",
+    "structure": {
+      "depth": 5,
+      "operations": {
+        "aggregate": 1,
+        "logic": 20,
+        "lower": 20,
+        "network": 20,
+        "project": 13,
+        "scalar": 20
+      }
+    },
+    "task_digest": "1f0f776bd3df912c07e7162db96746a4f6d60e51d201799a297f1cdf5d09f55b",
+    "total_paid": 5492,
+    "verified": true
+  },
+  "score": {
+    "answer": 4,
+    "checked": true,
+    "chosen": "composed",
+    "cohort": "v189_breadth",
+    "correct": true,
+    "cpu": 0.9458179999999999,
+    "depth": 5,
+    "exit": 0,
+    "failure": null,
+    "id": "15",
+    "merged": null,
+    "mode": "empty",
+    "operations": {
+      "aggregate": 1,
+      "logic": 20,
+      "lower": 20,
+      "network": 20,
+      "project": 13,
+      "scalar": 20
+    },
+    "paid": 5492,
+    "proposal_failure": null,
+    "proposal_paid": 2987,
+    "reference": 4,
+    "replay_error": null,
+    "stage": null,
+    "states": null,
+    "status": "certified_exact",
+    "template_calls": 0,
+    "training_overlap": false,
+    "transformation": null,
+    "verified": true,
+    "wall": 0.962175218000084,
+    "watchdog": false
+  },
+  "statement": "Count m in 1..20 such that at least five x in 1..m satisfy x^2%7=2.",
+  "work_cap": 300000
+}

@@ -1,0 +1,4597 @@
+{
+ "B_nodes": 379,
+ "B_stats": {
+  "checked": 24,
+  "chosen_restrictions": 3,
+  "evidence_checked-refinement": 1,
+  "evidence_discharged-premise": 16,
+  "evidence_missing-premise": 16,
+  "evidence_observed-rejection": 1,
+  "evidence_rejected-proposal": 11,
+  "opened": 37,
+  "proposed": 42,
+  "rejected": 18,
+  "strategy_expanded": 2,
+  "subtask": 36
+ },
+ "B_trace": [
+  {
+   "event": "opened",
+   "paid": 366,
+   "task": "task/evaluate"
+  },
+  {
+   "event": "proposed",
+   "operation": "eval-reduce",
+   "paid": 367,
+   "task": "task/evaluate"
+  },
+  {
+   "event": "subtask",
+   "paid": 463,
+   "task": "task/reduce"
+  },
+  {
+   "event": "opened",
+   "paid": 464,
+   "task": "task/reduce"
+  },
+  {
+   "event": "proposed",
+   "operation": "ring-normalize",
+   "paid": 465,
+   "task": "task/reduce"
+  },
+  {
+   "event": "rejected",
+   "operation": "ring-normalize",
+   "paid": 467,
+   "reason": "outside ring expression",
+   "task": "task/reduce"
+  },
+  {
+   "event": "proposed",
+   "operation": "compose",
+   "paid": 468,
+   "task": "task/reduce"
+  },
+  {
+   "event": "rejected",
+   "operation": "compose",
+   "paid": 468,
+   "reason": "not compositional ring syntax",
+   "task": "task/reduce"
+  },
+  {
+   "event": "proposed",
+   "operation": "telescope",
+   "paid": 469,
+   "task": "task/reduce"
+  },
+  {
+   "event": "rejected",
+   "operation": "telescope",
+   "paid": 470,
+   "reason": "expected term/total",
+   "task": "task/reduce"
+  },
+  {
+   "event": "subtask",
+   "paid": 736,
+   "task": "task/refine-carriers"
+  },
+  {
+   "event": "opened",
+   "paid": 737,
+   "task": "task/refine-carriers"
+  },
+  {
+   "event": "proposed",
+   "operation": "refine-carriers",
+   "paid": 738,
+   "task": "task/refine-carriers"
+  },
+  {
+   "event": "subtask",
+   "paid": 950,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "opened",
+   "paid": 951,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "proposed",
+   "operation": "restrict-carrier",
+   "paid": 952,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "subtask",
+   "paid": 967,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "opened",
+   "paid": 968,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "proposed",
+   "operation": "necessary-interval",
+   "paid": 969,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "checked",
+   "operation": "necessary-interval",
+   "paid": 1951,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "checked",
+   "operation": "restrict-carrier",
+   "paid": 2108,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "subtask",
+   "paid": 2211,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "opened",
+   "paid": 2212,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "proposed",
+   "operation": "restrict-carrier",
+   "paid": 2213,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "subtask",
+   "paid": 2228,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "opened",
+   "paid": 2229,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "proposed",
+   "operation": "necessary-interval",
+   "paid": 2230,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "checked",
+   "operation": "necessary-interval",
+   "paid": 2520,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "rejected",
+   "operation": "restrict-carrier",
+   "paid": 2651,
+   "reason": "nonimproving restriction",
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "subtask",
+   "paid": 2667,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "opened",
+   "paid": 2668,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "proposed",
+   "operation": "restrict-carrier",
+   "paid": 2669,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "subtask",
+   "paid": 2684,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "opened",
+   "paid": 2685,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "proposed",
+   "operation": "necessary-interval",
+   "paid": 2686,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "checked",
+   "operation": "necessary-interval",
+   "paid": 3674,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "checked",
+   "operation": "restrict-carrier",
+   "paid": 3831,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "subtask",
+   "paid": 3934,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "opened",
+   "paid": 3935,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "proposed",
+   "operation": "restrict-carrier",
+   "paid": 3936,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "subtask",
+   "paid": 3951,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "opened",
+   "paid": 3952,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "proposed",
+   "operation": "necessary-interval",
+   "paid": 3953,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "checked",
+   "operation": "necessary-interval",
+   "paid": 4243,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "rejected",
+   "operation": "restrict-carrier",
+   "paid": 4374,
+   "reason": "nonimproving restriction",
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "subtask",
+   "paid": 4580,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "opened",
+   "paid": 4581,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "proposed",
+   "operation": "restrict-carrier",
+   "paid": 4582,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "subtask",
+   "paid": 4597,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "opened",
+   "paid": 4598,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "proposed",
+   "operation": "necessary-interval",
+   "paid": 4599,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "checked",
+   "operation": "necessary-interval",
+   "paid": 5570,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "checked",
+   "operation": "restrict-carrier",
+   "paid": 5720,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "subtask",
+   "paid": 5816,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "opened",
+   "paid": 5817,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "proposed",
+   "operation": "restrict-carrier",
+   "paid": 5818,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "subtask",
+   "paid": 5833,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "opened",
+   "paid": 5834,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "proposed",
+   "operation": "necessary-interval",
+   "paid": 5835,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "checked",
+   "operation": "necessary-interval",
+   "paid": 6143,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "checked",
+   "operation": "restrict-carrier",
+   "paid": 6293,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "subtask",
+   "paid": 6389,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "opened",
+   "paid": 6390,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "proposed",
+   "operation": "restrict-carrier",
+   "paid": 6391,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "subtask",
+   "paid": 6406,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "opened",
+   "paid": 6407,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "proposed",
+   "operation": "necessary-interval",
+   "paid": 6408,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "checked",
+   "operation": "necessary-interval",
+   "paid": 6896,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "rejected",
+   "operation": "restrict-carrier",
+   "paid": 7020,
+   "reason": "nonimproving restriction",
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "subtask",
+   "paid": 7036,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "opened",
+   "paid": 7037,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "proposed",
+   "operation": "restrict-carrier",
+   "paid": 7038,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "subtask",
+   "paid": 7053,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "opened",
+   "paid": 7054,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "proposed",
+   "operation": "necessary-interval",
+   "paid": 7055,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "checked",
+   "operation": "necessary-interval",
+   "paid": 7319,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "rejected",
+   "operation": "restrict-carrier",
+   "paid": 7443,
+   "reason": "nonimproving restriction",
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "subtask",
+   "paid": 7635,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "opened",
+   "paid": 7636,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "proposed",
+   "operation": "restrict-carrier",
+   "paid": 7637,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "subtask",
+   "paid": 7652,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "opened",
+   "paid": 7653,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "proposed",
+   "operation": "necessary-interval",
+   "paid": 7654,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "checked",
+   "operation": "necessary-interval",
+   "paid": 8154,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "rejected",
+   "operation": "restrict-carrier",
+   "paid": 8271,
+   "reason": "nonimproving restriction",
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "subtask",
+   "paid": 8287,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "opened",
+   "paid": 8288,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "proposed",
+   "operation": "restrict-carrier",
+   "paid": 8289,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "subtask",
+   "paid": 8304,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "opened",
+   "paid": 8305,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "proposed",
+   "operation": "necessary-interval",
+   "paid": 8306,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "checked",
+   "operation": "necessary-interval",
+   "paid": 8574,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "checked",
+   "operation": "restrict-carrier",
+   "paid": 8717,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "subtask",
+   "paid": 8813,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "opened",
+   "paid": 8814,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "proposed",
+   "operation": "restrict-carrier",
+   "paid": 8815,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "subtask",
+   "paid": 8830,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "opened",
+   "paid": 8831,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "proposed",
+   "operation": "necessary-interval",
+   "paid": 8832,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "checked",
+   "operation": "necessary-interval",
+   "paid": 9303,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "rejected",
+   "operation": "restrict-carrier",
+   "paid": 9420,
+   "reason": "nonimproving restriction",
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "subtask",
+   "paid": 9436,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "opened",
+   "paid": 9437,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "proposed",
+   "operation": "restrict-carrier",
+   "paid": 9438,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "subtask",
+   "paid": 9453,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "opened",
+   "paid": 9454,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "proposed",
+   "operation": "necessary-interval",
+   "paid": 9455,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "checked",
+   "operation": "necessary-interval",
+   "paid": 9705,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "rejected",
+   "operation": "restrict-carrier",
+   "paid": 9822,
+   "reason": "nonimproving restriction",
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "subtask",
+   "paid": 10014,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "opened",
+   "paid": 10015,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "proposed",
+   "operation": "restrict-carrier",
+   "paid": 10016,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "subtask",
+   "paid": 10031,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "opened",
+   "paid": 10032,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "proposed",
+   "operation": "necessary-interval",
+   "paid": 10033,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "checked",
+   "operation": "necessary-interval",
+   "paid": 10508,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "rejected",
+   "operation": "restrict-carrier",
+   "paid": 10625,
+   "reason": "nonimproving restriction",
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "subtask",
+   "paid": 10641,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "opened",
+   "paid": 10642,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "proposed",
+   "operation": "restrict-carrier",
+   "paid": 10643,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "subtask",
+   "paid": 10658,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "opened",
+   "paid": 10659,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "proposed",
+   "operation": "necessary-interval",
+   "paid": 10660,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "checked",
+   "operation": "necessary-interval",
+   "paid": 10910,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "rejected",
+   "operation": "restrict-carrier",
+   "paid": 11027,
+   "reason": "nonimproving restriction",
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "subtask",
+   "paid": 11043,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "opened",
+   "paid": 11044,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "proposed",
+   "operation": "restrict-carrier",
+   "paid": 11045,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "subtask",
+   "paid": 11060,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "opened",
+   "paid": 11061,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "proposed",
+   "operation": "necessary-interval",
+   "paid": 11062,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "checked",
+   "operation": "necessary-interval",
+   "paid": 11533,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "rejected",
+   "operation": "restrict-carrier",
+   "paid": 11650,
+   "reason": "nonimproving restriction",
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "subtask",
+   "paid": 11666,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "opened",
+   "paid": 11667,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "proposed",
+   "operation": "restrict-carrier",
+   "paid": 11668,
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "subtask",
+   "paid": 11683,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "opened",
+   "paid": 11684,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "proposed",
+   "operation": "necessary-interval",
+   "paid": 11685,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "checked",
+   "operation": "necessary-interval",
+   "paid": 11935,
+   "task": "task/necessary-interval"
+  },
+  {
+   "event": "rejected",
+   "operation": "restrict-carrier",
+   "paid": 12052,
+   "reason": "nonimproving restriction",
+   "task": "task/restrict-carrier"
+  },
+  {
+   "event": "checked",
+   "operation": "refine-carriers",
+   "paid": 12101,
+   "task": "task/refine-carriers"
+  },
+  {
+   "event": "subtask",
+   "paid": 12113,
+   "task": "task/evaluate"
+  },
+  {
+   "event": "opened",
+   "paid": 12114,
+   "task": "task/evaluate"
+  },
+  {
+   "event": "proposed",
+   "operation": "eval-reduce",
+   "paid": 12115,
+   "task": "task/evaluate"
+  },
+  {
+   "event": "subtask",
+   "paid": 12203,
+   "task": "task/reduce"
+  },
+  {
+   "event": "opened",
+   "paid": 12204,
+   "task": "task/reduce"
+  },
+  {
+   "event": "proposed",
+   "operation": "ring-normalize",
+   "paid": 12205,
+   "task": "task/reduce"
+  },
+  {
+   "event": "rejected",
+   "operation": "ring-normalize",
+   "paid": 12207,
+   "reason": "outside ring expression",
+   "task": "task/reduce"
+  },
+  {
+   "event": "proposed",
+   "operation": "compose",
+   "paid": 12208,
+   "task": "task/reduce"
+  },
+  {
+   "event": "rejected",
+   "operation": "compose",
+   "paid": 12208,
+   "reason": "not compositional ring syntax",
+   "task": "task/reduce"
+  },
+  {
+   "event": "proposed",
+   "operation": "telescope",
+   "paid": 12209,
+   "task": "task/reduce"
+  },
+  {
+   "event": "rejected",
+   "operation": "telescope",
+   "paid": 12210,
+   "reason": "expected term/total",
+   "task": "task/reduce"
+  },
+  {
+   "event": "rejected",
+   "operation": "eval-reduce",
+   "paid": 12362,
+   "reason": "B planning: strategy graph exhausted; native: no checked B proof: outside ring expression; not compo",
+   "task": "task/evaluate"
+  },
+  {
+   "event": "proposed",
+   "operation": "inherited",
+   "paid": 12363,
+   "task": "task/evaluate"
+  },
+  {
+   "event": "checked",
+   "operation": "inherited",
+   "paid": 24386,
+   "task": "task/evaluate"
+  },
+  {
+   "event": "checked",
+   "operation": "eval-reduce",
+   "paid": 24499,
+   "task": "task/evaluate"
+  }
+ ],
+ "answer": 12,
+ "certificate": {
+  "nodes": [
+   [
+    "symbol",
+    [
+     "str",
+     "proof"
+    ],
+    []
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "task/evaluate"
+    ],
+    []
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "term/count"
+    ],
+    []
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "term/var"
+    ],
+    []
+   ],
+   [
+    "atom",
+    [
+     "str",
+     "q"
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "term/dom_tuples"
+    ],
+    []
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "term/dom_integers"
+    ],
+    []
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "term/neg"
+    ],
+    []
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "term/const"
+    ],
+    []
+   ],
+   [
+    "atom",
+    [
+     "int",
+     200
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     8,
+     11
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     7,
+     12,
+     11
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     6,
+     13,
+     13
+    ]
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "term/and"
+    ],
+    []
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "term/eq"
+    ],
+    []
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "term/add"
+    ],
+    []
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "term/pow"
+    ],
+    []
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "term/index"
+    ],
+    []
+   ],
+   [
+    "atom",
+    [
+     "int",
+     0
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     9,
+     20
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     19,
+     5,
+     21
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     2
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     9,
+     23
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     18,
+     22,
+     24
+    ]
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "term/mul"
+    ],
+    []
+   ],
+   [
+    "atom",
+    [
+     "int",
+     3
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     9,
+     27
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     1
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     9,
+     29
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     19,
+     5,
+     30
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     18,
+     31,
+     24
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     26,
+     28,
+     32
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     17,
+     25,
+     33
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     1092
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     9,
+     35
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     16,
+     34,
+     36
+    ]
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "term/le"
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     17,
+     22,
+     31
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     38,
+     21,
+     39
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     15,
+     37,
+     40
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     2,
+     5,
+     14,
+     41
+    ]
+   ],
+   [
+    "record",
+    [
+     "none"
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     1,
+     42,
+     43
+    ]
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "proof/refined-evaluate"
+    ],
+    []
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "task/refine-carriers"
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     46,
+     42
+    ]
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "proof/refine-carriers"
+    ],
+    []
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "task/restrict-carrier"
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     49,
+     42,
+     29,
+     20
+    ]
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "proof/restrict-carrier"
+    ],
+    []
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "task/necessary-interval"
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     52,
+     42,
+     29,
+     20
+    ]
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "proof/necessary-interval"
+    ],
+    []
+   ],
+   [
+    "atom",
+    [
+     "int",
+     -19
+    ],
+    []
+   ],
+   [
+    "atom",
+    [
+     "int",
+     19
+    ],
+    []
+   ],
+   [
+    "tuple",
+    [
+     "none"
+    ],
+    [
+     55,
+     56
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     54,
+     57
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     0,
+     53,
+     58
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     51,
+     59
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     0,
+     50,
+     60
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     9,
+     55
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     9,
+     56
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     7,
+     62,
+     63
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     6,
+     13,
+     64
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     2,
+     5,
+     65,
+     41
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     49,
+     66,
+     20,
+     20
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     52,
+     66,
+     20,
+     20
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     -33
+    ],
+    []
+   ],
+   [
+    "atom",
+    [
+     "int",
+     33
+    ],
+    []
+   ],
+   [
+    "tuple",
+    [
+     "none"
+    ],
+    [
+     69,
+     70
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     54,
+     71
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     0,
+     68,
+     72
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     51,
+     73
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     0,
+     67,
+     74
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     9,
+     69
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     9,
+     70
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     7,
+     76,
+     77
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     6,
+     78,
+     64
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     2,
+     5,
+     79,
+     41
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     49,
+     80,
+     20,
+     29
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     52,
+     80,
+     20,
+     29
+    ]
+   ],
+   [
+    "tuple",
+    [
+     "none"
+    ],
+    [
+     55,
+     70
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     54,
+     83
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     0,
+     82,
+     84
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     51,
+     85
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     0,
+     81,
+     86
+    ]
+   ],
+   [
+    "tuple",
+    [
+     "none"
+    ],
+    [
+     61,
+     75,
+     87
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     48,
+     88
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     0,
+     47,
+     89
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     7,
+     62,
+     77
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     6,
+     91,
+     64
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     2,
+     5,
+     92,
+     41
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     1,
+     93,
+     43
+    ]
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "proof/inherited"
+    ],
+    []
+   ],
+   [
+    "atom",
+    [
+     "str",
+     "discover"
+    ],
+    []
+   ],
+   [
+    "atom",
+    [
+     "str",
+     "kind"
+    ],
+    []
+   ],
+   [
+    "atom",
+    [
+     "str",
+     "v191_discovery"
+    ],
+    []
+   ],
+   [
+    "pair",
+    [
+     "none"
+    ],
+    [
+     97,
+     98
+    ]
+   ],
+   [
+    "atom",
+    [
+     "str",
+     "program"
+    ],
+    []
+   ],
+   [
+    "atom",
+    [
+     "str",
+     "body"
+    ],
+    []
+   ],
+   [
+    "atom",
+    [
+     "str",
+     "op"
+    ],
+    []
+   ],
+   [
+    "atom",
+    [
+     "str",
+     "fibre"
+    ],
+    []
+   ],
+   [
+    "pair",
+    [
+     "none"
+    ],
+    [
+     102,
+     103
+    ]
+   ],
+   [
+    "atom",
+    [
+     "str",
+     "slot"
+    ],
+    []
+   ],
+   [
+    "pair",
+    [
+     "none"
+    ],
+    [
+     105,
+     20
+    ]
+   ],
+   [
+    "record",
+    [
+     "none"
+    ],
+    [
+     104,
+     106
+    ]
+   ],
+   [
+    "pair",
+    [
+     "none"
+    ],
+    [
+     101,
+     107
+    ]
+   ],
+   [
+    "atom",
+    [
+     "str",
+     "lower"
+    ],
+    []
+   ],
+   [
+    "pair",
+    [
+     "none"
+    ],
+    [
+     102,
+     109
+    ]
+   ],
+   [
+    "record",
+    [
+     "none"
+    ],
+    [
+     108,
+     110
+    ]
+   ],
+   [
+    "pair",
+    [
+     "none"
+    ],
+    [
+     100,
+     111
+    ]
+   ],
+   [
+    "atom",
+    [
+     "str",
+     "task_digest"
+    ],
+    []
+   ],
+   [
+    "atom",
+    [
+     "str",
+     "7804f71da39210dd0d2a79b738b400b5adb355efb0a0b95dbe6d75d40c05a49a"
+    ],
+    []
+   ],
+   [
+    "pair",
+    [
+     "none"
+    ],
+    [
+     113,
+     114
+    ]
+   ],
+   [
+    "atom",
+    [
+     "str",
+     "value"
+    ],
+    []
+   ],
+   [
+    "atom",
+    [
+     "str",
+     "int"
+    ],
+    []
+   ],
+   [
+    "atom",
+    [
+     "int",
+     12
+    ],
+    []
+   ],
+   [
+    "list",
+    [
+     "none"
+    ],
+    [
+     117,
+     118
+    ]
+   ],
+   [
+    "pair",
+    [
+     "none"
+    ],
+    [
+     116,
+     119
+    ]
+   ],
+   [
+    "record",
+    [
+     "none"
+    ],
+    [
+     99,
+     112,
+     115,
+     120
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     95,
+     96,
+     121,
+     118
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     0,
+     94,
+     122
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     45,
+     90,
+     123
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     0,
+     44,
+     124
+    ]
+   ]
+  ],
+  "root": 125
+ },
+ "chosen": "obligation",
+ "elapsed": 0.2977074319996973,
+ "evidence": {
+  "nodes": [
+   [
+    "symbol",
+    [
+     "str",
+     "evidence/observed-rejection"
+    ],
+    []
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "task/evaluate"
+    ],
+    []
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "term/count"
+    ],
+    []
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "term/var"
+    ],
+    []
+   ],
+   [
+    "atom",
+    [
+     "str",
+     "q"
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "term/dom_tuples"
+    ],
+    []
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "term/dom_integers"
+    ],
+    []
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "term/neg"
+    ],
+    []
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "term/const"
+    ],
+    []
+   ],
+   [
+    "atom",
+    [
+     "int",
+     200
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     8,
+     11
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     7,
+     12,
+     11
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     6,
+     13,
+     13
+    ]
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "term/and"
+    ],
+    []
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "term/eq"
+    ],
+    []
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "term/add"
+    ],
+    []
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "term/pow"
+    ],
+    []
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "term/index"
+    ],
+    []
+   ],
+   [
+    "atom",
+    [
+     "int",
+     0
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     9,
+     20
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     19,
+     5,
+     21
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     2
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     9,
+     23
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     18,
+     22,
+     24
+    ]
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "term/mul"
+    ],
+    []
+   ],
+   [
+    "atom",
+    [
+     "int",
+     3
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     9,
+     27
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     1
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     9,
+     29
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     19,
+     5,
+     30
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     18,
+     31,
+     24
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     26,
+     28,
+     32
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     17,
+     25,
+     33
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     1092
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     9,
+     35
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     16,
+     34,
+     36
+    ]
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "term/le"
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     17,
+     22,
+     31
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     38,
+     21,
+     39
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     15,
+     37,
+     40
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     2,
+     5,
+     14,
+     41
+    ]
+   ],
+   [
+    "record",
+    [
+     "none"
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     1,
+     42,
+     43
+    ]
+   ],
+   [
+    "atom",
+    [
+     "str",
+     "B planning: strategy graph exhausted; native: no checked B proof: outside ring expression; not compositional ring syntax; expected term/total"
+    ],
+    []
+   ],
+   [
+    "atom",
+    [
+     "int",
+     725
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     0,
+     44,
+     45,
+     46
+    ]
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "evidence/missing-premise"
+    ],
+    []
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "task/restrict-carrier"
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     49,
+     42,
+     20,
+     20
+    ]
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "task/necessary-interval"
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     51,
+     42,
+     20,
+     20
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     960
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     48,
+     50,
+     52,
+     53
+    ]
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "evidence/discharged-premise"
+    ],
+    []
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "proof"
+    ],
+    []
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "proof/necessary-interval"
+    ],
+    []
+   ],
+   [
+    "atom",
+    [
+     "int",
+     -33
+    ],
+    []
+   ],
+   [
+    "atom",
+    [
+     "int",
+     33
+    ],
+    []
+   ],
+   [
+    "tuple",
+    [
+     "none"
+    ],
+    [
+     58,
+     59
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     57,
+     60
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     56,
+     52,
+     61
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     1951
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     55,
+     54,
+     62,
+     63
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     49,
+     42,
+     20,
+     29
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     51,
+     42,
+     20,
+     29
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     2221
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     48,
+     65,
+     66,
+     67
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     -200
+    ],
+    []
+   ],
+   [
+    "tuple",
+    [
+     "none"
+    ],
+    [
+     69,
+     10
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     57,
+     70
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     56,
+     66,
+     71
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     2520
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     55,
+     68,
+     72,
+     73
+    ]
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "evidence/rejected-proposal"
+    ],
+    []
+   ],
+   [
+    "atom",
+    [
+     "str",
+     "no checked B proof: nonimproving restriction"
+    ],
+    []
+   ],
+   [
+    "atom",
+    [
+     "int",
+     2652
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     75,
+     65,
+     76,
+     77
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     49,
+     42,
+     29,
+     20
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     51,
+     42,
+     29,
+     20
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     2677
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     48,
+     79,
+     80,
+     81
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     -19
+    ],
+    []
+   ],
+   [
+    "atom",
+    [
+     "int",
+     19
+    ],
+    []
+   ],
+   [
+    "tuple",
+    [
+     "none"
+    ],
+    [
+     83,
+     84
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     57,
+     85
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     56,
+     80,
+     86
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     3674
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     55,
+     82,
+     87,
+     88
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     49,
+     42,
+     29,
+     29
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     51,
+     42,
+     29,
+     29
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     3944
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     48,
+     90,
+     91,
+     92
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     56,
+     91,
+     71
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     4243
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     55,
+     93,
+     94,
+     95
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     4375
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     75,
+     90,
+     76,
+     97
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     9,
+     83
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     9,
+     84
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     7,
+     99,
+     100
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     6,
+     13,
+     101
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     2,
+     5,
+     102,
+     41
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     49,
+     103,
+     20,
+     20
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     51,
+     103,
+     20,
+     20
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     4590
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     48,
+     104,
+     105,
+     106
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     56,
+     105,
+     61
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     5570
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     55,
+     107,
+     108,
+     109
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     49,
+     103,
+     20,
+     29
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     51,
+     103,
+     20,
+     29
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     5826
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     48,
+     111,
+     112,
+     113
+    ]
+   ],
+   [
+    "tuple",
+    [
+     "none"
+    ],
+    [
+     83,
+     10
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     57,
+     115
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     56,
+     112,
+     116
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     6143
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     55,
+     114,
+     117,
+     118
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     49,
+     103,
+     29,
+     20
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     51,
+     103,
+     29,
+     20
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     6399
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     48,
+     120,
+     121,
+     122
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     56,
+     121,
+     86
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     6896
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     55,
+     123,
+     124,
+     125
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     7021
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     75,
+     120,
+     76,
+     127
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     49,
+     103,
+     29,
+     29
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     51,
+     103,
+     29,
+     29
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     7046
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     48,
+     129,
+     130,
+     131
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     56,
+     130,
+     86
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     7319
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     55,
+     132,
+     133,
+     134
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     7444
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     75,
+     129,
+     76,
+     136
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     9,
+     58
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     9,
+     59
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     7,
+     138,
+     139
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     6,
+     140,
+     101
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     2,
+     5,
+     141,
+     41
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     49,
+     142,
+     20,
+     20
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     51,
+     142,
+     20,
+     20
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     7645
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     48,
+     143,
+     144,
+     145
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     56,
+     144,
+     61
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     8154
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     55,
+     146,
+     147,
+     148
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     8272
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     75,
+     143,
+     76,
+     150
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     49,
+     142,
+     20,
+     29
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     51,
+     142,
+     20,
+     29
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     8297
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     48,
+     152,
+     153,
+     154
+    ]
+   ],
+   [
+    "tuple",
+    [
+     "none"
+    ],
+    [
+     83,
+     59
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     57,
+     156
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     56,
+     153,
+     157
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     8574
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     55,
+     155,
+     158,
+     159
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     49,
+     142,
+     29,
+     20
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     51,
+     142,
+     29,
+     20
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     8823
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     48,
+     161,
+     162,
+     163
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     56,
+     162,
+     86
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     9303
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     55,
+     164,
+     165,
+     166
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     9421
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     75,
+     161,
+     76,
+     168
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     49,
+     142,
+     29,
+     29
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     51,
+     142,
+     29,
+     29
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     9446
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     48,
+     170,
+     171,
+     172
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     56,
+     171,
+     86
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     9705
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     55,
+     173,
+     174,
+     175
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     9823
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     75,
+     170,
+     76,
+     177
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     7,
+     99,
+     139
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     6,
+     179,
+     101
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     2,
+     5,
+     180,
+     41
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     49,
+     181,
+     20,
+     20
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     51,
+     181,
+     20,
+     20
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     10024
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     48,
+     182,
+     183,
+     184
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     56,
+     183,
+     157
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     10508
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     55,
+     185,
+     186,
+     187
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     10626
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     75,
+     182,
+     76,
+     189
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     49,
+     181,
+     20,
+     29
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     51,
+     181,
+     20,
+     29
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     10651
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     48,
+     191,
+     192,
+     193
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     56,
+     192,
+     157
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     10910
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     55,
+     194,
+     195,
+     196
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     11028
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     75,
+     191,
+     76,
+     198
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     49,
+     181,
+     29,
+     20
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     51,
+     181,
+     29,
+     20
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     11053
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     48,
+     200,
+     201,
+     202
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     56,
+     201,
+     86
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     11533
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     55,
+     203,
+     204,
+     205
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     11651
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     75,
+     200,
+     76,
+     207
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     49,
+     181,
+     29,
+     29
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     51,
+     181,
+     29,
+     29
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     11676
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     48,
+     209,
+     210,
+     211
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     56,
+     210,
+     86
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     11935
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     55,
+     212,
+     213,
+     214
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     12053
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     75,
+     209,
+     76,
+     216
+    ]
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "evidence/checked-refinement"
+    ],
+    []
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "task/refine-carriers"
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     219,
+     42
+    ]
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "proof/refine-carriers"
+    ],
+    []
+   ],
+   [
+    "symbol",
+    [
+     "str",
+     "proof/restrict-carrier"
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     222,
+     87
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     56,
+     79,
+     223
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     222,
+     108
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     56,
+     104,
+     225
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     222,
+     158
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     56,
+     152,
+     227
+    ]
+   ],
+   [
+    "tuple",
+    [
+     "none"
+    ],
+    [
+     224,
+     226,
+     228
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     221,
+     229
+    ]
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     56,
+     220,
+     230
+    ]
+   ],
+   [
+    "atom",
+    [
+     "int",
+     12101
+    ],
+    []
+   ],
+   [
+    "apply",
+    [
+     "none"
+    ],
+    [
+     218,
+     231,
+     232
+    ]
+   ],
+   [
+    "tuple",
+    [
+     "none"
+    ],
+    [
+     47,
+     54,
+     64,
+     68,
+     74,
+     78,
+     82,
+     89,
+     93,
+     96,
+     98,
+     107,
+     110,
+     114,
+     119,
+     123,
+     126,
+     128,
+     132,
+     135,
+     137,
+     146,
+     149,
+     151,
+     155,
+     160,
+     164,
+     167,
+     169,
+     173,
+     176,
+     178,
+     185,
+     188,
+     190,
+     194,
+     197,
+     199,
+     203,
+     206,
+     208,
+     212,
+     215,
+     217,
+     233
+    ]
+   ]
+  ],
+  "root": 234
+ },
+ "inherited": [
+  {
+   "chosen": "discover",
+   "elapsed": 0.011759385999539518,
+   "reason": null,
+   "status": "certified_exact",
+   "total_paid": 11812
+  }
+ ],
+ "mode": "guided",
+ "status": "certified_exact",
+ "task_digest": "ddf1ecaefa35d54f711dd07736460efdb30666591429e14dd47fde63ad6db2d4",
+ "total_paid": 24907,
+ "verified": true,
+ "work": {
+  "B_export": 361,
+  "B_node": 6118,
+  "B_proposal": 42,
+  "B_read": 147,
+  "B_task": 37,
+  "B_term_read": 104,
+  "B_verify": 22,
+  "difference_coefficients": 282,
+  "envelope_monomial": 176,
+  "envelope_power": 80,
+  "guard_scan": 183,
+  "inherited_work": 11812,
+  "obligation_check": 34,
+  "obligation_type": 1325,
+  "polynomial_value": 3098,
+  "ring_add": 80,
+  "ring_pow": 64,
+  "ring_product": 240,
+  "ring_scale": 44,
+  "ring_visit": 514,
+  "strategy_agenda": 2,
+  "strategy_context": 2,
+  "strategy_proposal": 2,
+  "strategy_rule": 2,
+  "strategy_walk": 136
+ }
+}

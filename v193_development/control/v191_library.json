@@ -1,0 +1,73 @@
+[
+ {
+  "input": "finite_goal",
+  "layouts": [
+   [
+    "rank"
+   ]
+  ],
+  "ops": [
+   "path_relation",
+   "forbidden_events",
+   "indicator_complement",
+   "contract_paths",
+   "frontier_profile",
+   "factorial_pairing"
+  ]
+ },
+ {
+  "input": "ground",
+  "layouts": [
+   [
+    "mod",
+    [
+     "mul",
+     [
+      "rank"
+     ],
+     [
+      "parameter"
+     ]
+    ],
+    [
+     "size"
+    ]
+   ],
+   [
+    "mod",
+    [
+     "rank"
+    ],
+    [
+     "parameter"
+    ]
+   ]
+  ],
+  "ops": [
+   "coordinate_layout",
+   "maxplus_frontier"
+  ]
+ },
+ {
+  "input": "real_goal",
+  "layouts": [],
+  "ops": [
+   "polynomial_denotation",
+   "active_equalities",
+   "algebraic_intersection",
+   "linear_dual",
+   "support_identity"
+  ]
+ },
+ {
+  "input": "subset_goal",
+  "layouts": [],
+  "ops": [
+   "project_violation_scope",
+   "ground_clauses",
+   "absorb_supersets",
+   "natural_layout",
+   "maxplus_frontier"
+  ]
+ }
+]

@@ -1,0 +1,361 @@
+cohort,id,mode,status,correct,checked,verified,answer,reference,chosen,wall,cpu,paid,replay_error,watchdog,exit,training_overlap,calls,complete_calls,macro_steps,partial_calls,derived_slots,source_assignments,eliminations,quotients,stage,failure
+regression_exposed,A1,empty,certified_exact,True,True,True,2,2,program,0.558765024999957,0.554572,2833,,False,0,True,0,0,0,0,2,101,3,0,,
+regression_exposed,A1,learned,certified_exact,True,True,True,2,2,program,0.5203081119998387,0.5080210000000001,2862,,False,0,True,1,0,0,1,2,101,3,0,,
+regression_exposed,A1,v185,certified_exact,True,True,True,2,2,residual,0.8993527249999715,0.8747289999999999,5312,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,A2,empty,certified_exact,True,True,True,1570,1570,program,0.3529894729999796,0.348227,2736,,False,0,True,0,0,0,0,0,81,1,0,,
+regression_exposed,A2,learned,certified_exact,True,True,True,1570,1570,program,0.28950961199984704,0.277663,2736,,False,0,True,0,0,0,0,0,81,1,0,,
+regression_exposed,A2,v185,certified_exact,True,True,True,1570,1570,residual,0.6111345120000351,0.598403,3968,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,A3,empty,unresolved,False,False,False,,0,program,0.5754364750000605,0.55799,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,A3,learned,unresolved,False,False,False,,0,program,0.48240355500001897,0.47656899999999996,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,A3,v185,unresolved,False,False,False,,0,residual,6.132427943000039,6.381276,150000,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,A4,empty,unresolved,False,False,False,,1,program,0.9357921280000028,0.923233,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,A4,learned,unresolved,False,False,False,,1,program,0.9889521009999953,0.9736229999999999,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,A4,v185,certified_exact,True,True,True,1,1,inherited,1.8906436540000868,1.8477139999999999,150000,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,A5,empty,unresolved,False,False,False,,-12,program,0.3046368440000151,0.296281,9,,False,0,True,0,0,0,0,0,0,0,0,compile,nonfinite domain
+regression_exposed,A5,learned,unresolved,False,False,False,,-12,program,0.3495692959997996,0.335831,9,,False,0,True,0,0,0,0,0,0,0,0,compile,nonfinite domain
+regression_exposed,A5,v185,unresolved,False,False,False,,-12,residual,6.590513071000032,4.789674,5,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,A6,empty,unresolved,False,False,False,,5,program,0.3786367299999256,0.365813,9,,False,0,True,0,0,0,0,0,0,0,0,compile,nonfinite domain
+regression_exposed,A6,learned,unresolved,False,False,False,,5,program,0.3051300330000686,0.30067,9,,False,0,True,0,0,0,0,0,0,0,0,compile,nonfinite domain
+regression_exposed,A6,v185,unresolved,False,False,False,,5,residual,3.9899255699999685,4.623874,5,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,C1,empty,certified_exact,True,True,True,210,210,program,0.32051405100014563,0.305529,5219,,False,0,True,0,0,0,0,22,1024,32,0,,
+regression_exposed,C1,learned,certified_exact,True,True,True,210,210,program,0.6130188980000639,0.602299,5232,,False,0,True,21,10,20,11,22,1024,32,0,,
+regression_exposed,C1,v185,certified_exact,True,True,True,210,210,residual,0.8208286859999134,0.813484,5158,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,C2,empty,certified_exact,True,True,True,31,31,program,0.7612782430001062,0.725189,22065,,False,0,True,0,0,0,0,50,4096,62,0,,
+regression_exposed,C2,learned,certified_exact,True,True,True,31,31,program,0.4809721660001287,0.459383,22586,,False,0,True,49,12,25,37,50,4096,62,0,,
+regression_exposed,C2,v185,certified_exact,True,True,True,31,31,residual,0.9227159230001689,0.906971,45236,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,C3,empty,certified_exact,True,True,True,121393,121393,program,0.35591830200019103,0.346457,7503,,False,0,True,0,0,0,0,0,16777216,24,0,,
+regression_exposed,C3,learned,certified_exact,True,True,True,121393,121393,program,0.3851819919998434,0.37219599999999997,6950,,False,0,True,4,1,12,3,0,16777216,24,0,,
+regression_exposed,C3,v185,certified_exact,True,True,True,121393,121393,residual,0.947135358000196,0.935584,8792,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,C4,empty,certified_exact,True,True,True,16,16,program,1.3179020019999825,1.308816,148086,,False,0,True,0,0,0,0,0,268435456,28,0,,
+regression_exposed,C4,learned,certified_exact,True,True,True,16,16,program,0.7723874959999648,0.769214,147702,,False,0,True,12,12,24,0,0,268435456,28,0,,
+regression_exposed,C4,v185,certified_exact,True,True,True,16,16,inherited,2.2837370940001165,2.210114,150000,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,C5,empty,unresolved,False,False,False,,19521035238,program,0.8929700839998986,0.882074,149929,,False,0,True,0,0,0,0,0,0,0,0,synthesize,paid cap
+regression_exposed,C5,learned,unresolved,False,False,False,,19521035238,program,0.7236619249999876,0.7217359999999999,150000,,False,0,True,0,0,0,0,0,0,0,0,synthesize,paid cap
+regression_exposed,C5,v185,unresolved,False,False,False,,19521035238,residual,6.6742766200000005,7.130687,150000,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,C6,empty,unresolved,False,False,False,,28,program,0.7873199420000674,0.777187,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,C6,learned,unresolved,False,False,False,,28,program,1.4905696230000558,1.473539,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,C6,v185,unresolved,False,False,False,,28,residual,6.4307850790000884,5.954251,150000,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,D1,empty,certified_exact,True,True,True,30,30,program,0.5564349710000442,0.5442549999999999,16815,,False,0,True,0,0,0,0,26,4096,38,0,,
+regression_exposed,D1,learned,certified_exact,True,True,True,30,30,program,0.5342600080000466,0.524218,18557,,False,0,True,25,12,24,13,26,4096,38,0,,
+regression_exposed,D1,v185,certified_exact,True,True,True,30,30,residual,0.9672929849998582,0.923911,24504,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,D2,empty,certified_exact,True,True,True,97,97,program,0.43835040699991623,0.424144,11822,,False,0,True,0,0,0,0,5,9261,8,0,,
+regression_exposed,D2,learned,certified_exact,True,True,True,97,97,program,0.44209529699992345,0.428455,11853,,False,0,True,4,3,6,1,5,9261,8,0,,
+regression_exposed,D2,v185,certified_exact,True,True,True,97,97,residual,1.0871316790000947,1.068421,132246,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,D3,empty,unresolved,False,False,False,,129,program,0.5758539570001631,0.561819,149921,,False,0,True,0,0,0,0,0,0,0,0,synthesize,paid cap
+regression_exposed,D3,learned,unresolved,False,False,False,,129,program,0.7278709690001506,0.7166210000000001,150000,,False,0,True,0,0,0,0,0,0,0,0,synthesize,paid cap
+regression_exposed,D3,v185,certified_exact,True,True,True,129,129,inherited,1.521884203000127,1.4467,150000,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,D4,empty,unresolved,False,False,False,,6,program,1.1164958990000287,1.10605,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,D4,learned,unresolved,False,False,False,,6,program,1.2358653859998867,1.2209009999999998,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,D4,v185,certified_exact,True,True,True,6,6,inherited,2.455083032999937,2.369878,150000,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,D5,empty,unresolved,False,False,False,,50,program,0.9526168509999025,0.944224,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,D5,learned,unresolved,False,False,False,,50,program,0.9573735960000249,0.9273199999999999,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,D5,v185,unresolved,False,False,False,,50,residual,6.5398198800000955,6.449434999999999,150000,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,D6,empty,unresolved,False,False,False,,401,program,0.7893663720001314,0.7813309999999999,149915,,False,0,True,0,0,0,0,0,0,0,0,synthesize,paid cap
+regression_exposed,D6,learned,unresolved,False,False,False,,401,program,0.5300572979999743,0.518083,150000,,False,0,True,0,0,0,0,0,0,0,0,synthesize,paid cap
+regression_exposed,D6,v185,certified_exact,True,True,True,401,401,inherited,1.8632803570001215,1.795739,150000,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,G1,empty,certified_exact,True,True,True,197,197,program,0.39631448999989516,0.39391099999999996,8425,,False,0,True,0,0,0,0,2,361,4,0,,
+regression_exposed,G1,learned,certified_exact,True,True,True,197,197,program,0.24335208599995894,0.23315499999999997,8556,,False,0,True,2,1,2,1,2,361,4,0,,
+regression_exposed,G1,v185,certified_exact,True,True,True,197,197,residual,0.6583633830000508,0.6351929999999999,7208,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,G2,empty,certified_exact,True,True,True,160,160,literal,0.30881890000000567,0.29637199999999997,96849,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,G2,learned,certified_exact,True,True,True,160,160,literal,0.3525689489999877,0.351856,96849,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,G2,v185,certified_exact,True,True,True,160,160,inherited,1.3865995149999435,1.351388,217,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,G3,empty,unresolved,False,False,False,,29097,program,0.9557157579999966,0.9498739999999999,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,G3,learned,unresolved,False,False,False,,29097,program,0.6135566970001491,0.6048209999999999,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,G3,v185,legacy_exact_claim,True,False,False,29097,29097,inherited,4.026678673999868,5.178555,150000,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,G4,empty,unresolved,False,False,False,,8,program,1.0457677249999051,1.039794,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,G4,learned,unresolved,False,False,False,,8,program,1.2405488160000004,1.228388,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,G4,v185,certified_exact,True,True,True,8,8,inherited,2.6900441919999594,2.538004,150000,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,G5,empty,unresolved,False,False,False,,5*sqrt(2),program,0.2672447010002088,0.249552,11,,False,0,True,0,0,0,0,0,0,0,0,compile,nonfinite domain
+regression_exposed,G5,learned,unresolved,False,False,False,,5*sqrt(2),program,0.6270005050000691,0.616139,11,,False,0,True,0,0,0,0,0,0,0,0,compile,nonfinite domain
+regression_exposed,G5,v185,unresolved,False,False,False,,5*sqrt(2),residual,1.605660417000081,1.465824,6,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,G6,empty,unresolved,False,False,False,,32,program,1.5208483859998978,1.502668,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,G6,learned,unresolved,False,False,False,,32,program,1.285789431000012,1.275231,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,G6,v185,certified_exact,True,True,True,32,32,inherited,2.971591333999868,2.926145,150000,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,H1,empty,certified_exact,True,True,True,4,4,program,0.6205746180000915,0.605305,34083,,False,0,True,0,0,0,0,27,512,36,0,,
+regression_exposed,H1,learned,certified_exact,True,True,True,4,4,program,0.517616475000068,0.43895599999999996,34892,,False,0,True,31,1,2,30,27,512,36,0,,
+regression_exposed,H1,v185,certified_exact,True,True,True,4,4,residual,1.082580329999928,1.03776,30990,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,H2,empty,certified_exact,True,True,True,126,126,program,0.3853645320000396,0.371933,29350,,False,0,True,0,0,0,0,28,2187,35,0,,
+regression_exposed,H2,learned,certified_exact,True,True,True,126,126,program,0.5376788180001313,0.530614,30091,,False,0,True,30,1,6,29,28,2187,35,0,,
+regression_exposed,H2,v185,certified_exact,True,True,True,126,126,residual,0.6856893479998689,0.667186,28126,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,H3,empty,unresolved,False,False,False,,18,program,1.0961289520000719,1.069368,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,H3,learned,unresolved,False,False,False,,18,program,1.206868034000081,1.190255,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,H3,v185,certified_exact,True,True,True,18,18,inherited,1.950773474000016,1.8163619999999998,150000,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,H4,empty,certified_exact,True,True,True,196608,196608,program,0.5512890340000922,0.545582,89757,,False,0,True,0,0,0,0,60,129140163,77,0,,
+regression_exposed,H4,learned,certified_exact,True,True,True,196608,196608,program,0.5659561680001843,0.556897,86826,,False,0,True,33,2,26,31,60,129140163,77,0,,
+regression_exposed,H4,v185,certified_exact,True,True,True,196608,196608,residual,1.1356193659999008,1.111146,83228,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,H5,empty,unresolved,False,False,False,,45,program,1.0964064830000098,1.085093,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,H5,learned,unresolved,False,False,False,,45,program,1.0930420849999791,1.088888,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,H5,v185,certified_exact,True,True,True,45,45,inherited,2.339809083999853,2.309685,150000,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,H6,empty,unresolved,False,False,False,,9,program,1.1093410680000488,1.0974760000000001,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,H6,learned,unresolved,False,False,False,,9,program,1.189653423999971,1.187867,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,H6,v185,certified_exact,True,True,True,9,9,inherited,2.7237334680000913,2.6731030000000002,150000,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,L1,empty,certified_exact,True,True,True,64,64,program,0.24471910900001603,0.24125499999999997,373,,False,0,True,0,0,0,0,0,256,8,0,,
+regression_exposed,L1,learned,certified_exact,True,True,True,64,64,program,0.27553407999994306,0.27007899999999996,389,,False,0,True,1,0,0,1,0,256,8,0,,
+regression_exposed,L1,v185,certified_exact,True,True,True,64,64,residual,0.6591433510000115,0.636058,396,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,L2,empty,certified_exact,True,True,True,True,True,program,0.3123087569999825,0.31038,554,,False,0,True,0,0,0,0,0,128,7,0,,
+regression_exposed,L2,learned,certified_exact,True,True,True,True,True,program,0.2889179779999722,0.273659,577,,False,0,True,2,1,2,1,0,128,7,0,,
+regression_exposed,L2,v185,certified_exact,True,True,True,True,True,residual,0.5238640809998287,0.496351,670,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,L3,empty,certified_exact,True,True,True,3,3,program,0.38893176600004153,0.375382,6476,,False,0,True,0,0,0,0,0,262144,18,0,,
+regression_exposed,L3,learned,certified_exact,True,True,True,3,3,program,0.44426743799999713,0.403175,7139,,False,0,True,17,1,2,16,0,262144,18,0,,
+regression_exposed,L3,v185,certified_exact,True,True,True,3,3,residual,0.7672315279999111,0.6769329999999999,9454,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,L4,empty,certified_exact,True,True,True,1198,1198,program,0.42673569599992334,0.41746099999999997,12545,,False,0,True,0,0,0,0,13,531441,25,0,,
+regression_exposed,L4,learned,certified_exact,True,True,True,1198,1198,program,0.3539050290000887,0.349856,12741,,False,0,True,16,4,13,12,13,531441,25,0,,
+regression_exposed,L4,v185,certified_exact,True,True,True,1198,1198,residual,1.0311773790001553,1.009059,24256,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,L5,empty,unresolved,False,False,False,,9259217,program,0.9400121890000719,0.926527,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,L5,learned,unresolved,False,False,False,,9259217,program,1.062654842999791,1.056018,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,L5,v185,certified_exact,True,True,True,9259217,9259217,inherited,3.1025782650001474,3.0661379999999996,150000,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,L6,empty,unresolved,False,False,False,,True,program,0.4595294040000226,0.456368,11,,False,0,True,0,0,0,0,0,0,0,0,compile,nonfinite domain
+regression_exposed,L6,learned,unresolved,False,False,False,,True,program,0.4999099379999734,0.49172499999999997,11,,False,0,True,0,0,0,0,0,0,0,0,compile,nonfinite domain
+regression_exposed,L6,v185,unresolved,False,False,False,,True,residual,2.815262040000107,2.928622,6,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,N1,empty,certified_exact,True,True,True,26,26,program,0.4539506460000666,0.436022,3421,,False,0,True,0,0,0,0,2,180,3,0,,
+regression_exposed,N1,learned,certified_exact,True,True,True,26,26,program,0.6127424740000151,0.6045280000000001,3594,,False,0,True,1,0,0,1,2,180,3,0,,
+regression_exposed,N1,v185,certified_exact,True,True,True,26,26,residual,0.9724361480000425,0.939314,6520,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,N2,empty,certified_exact,True,True,True,26,26,program,0.31968881700004204,0.31377700000000003,13889,,False,0,True,0,0,0,0,0,400,1,0,,
+regression_exposed,N2,learned,certified_exact,True,True,True,26,26,program,0.4967711290000807,0.49058999999999997,13889,,False,0,True,0,0,0,0,0,400,1,0,,
+regression_exposed,N2,v185,certified_exact,True,True,True,26,26,residual,1.1490505589999884,1.1075050000000002,21672,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,N3,empty,unresolved,False,False,False,,1122,program,1.0543730619999678,0.987113,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,N3,learned,unresolved,False,False,False,,1122,program,0.8021975840001687,0.792223,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,N3,v185,certified_exact,True,True,True,1122,1122,inherited,1.8891717730000437,1.829645,150000,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,N4,empty,certified_exact,True,True,True,64,64,literal,0.5680468689999998,0.5535669999999999,129380,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,N4,learned,certified_exact,True,True,True,64,64,literal,0.6408846059998723,0.580898,129380,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,N4,v185,certified_exact,True,True,True,64,64,inherited,1.2805410559999473,1.261584,18492,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,N5,empty,unresolved,False,False,False,,2597402,program,0.6952470460000768,0.686344,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,N5,learned,unresolved,False,False,False,,2597402,program,0.7135056779998195,0.700113,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,N5,v185,certified_exact,True,True,True,2597402,2597402,inherited,1.0245789509999668,0.988848,150000,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,N6,empty,unresolved,False,False,False,,8070109,program,0.36498538000000735,0.362193,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,N6,learned,unresolved,False,False,False,,8070109,program,0.30451835200005917,0.302946,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,N6,v185,unresolved,False,False,False,,8070109,residual,6.422363818000122,6.915258,100011,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,S1,empty,certified_exact,True,True,True,70,70,program,0.27649192600006245,0.264003,3683,,False,0,True,0,0,0,0,18,256,26,0,,
+regression_exposed,S1,learned,certified_exact,True,True,True,70,70,program,0.5409838339999169,0.537025,3747,,False,0,True,17,8,16,9,18,256,26,0,,
+regression_exposed,S1,v185,certified_exact,True,True,True,70,70,residual,0.6505949830000191,0.5595659999999999,3416,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,S2,empty,unresolved,False,False,False,,3,program,0.7824743450000824,0.775596,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,expected static value
+regression_exposed,S2,learned,unresolved,False,False,False,,3,program,0.840742782999996,0.831487,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,expected static value
+regression_exposed,S2,v185,certified_exact,True,True,True,3,3,inherited,1.597272951999912,1.419591,36,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,S3,empty,certified_exact,True,True,True,11,11,program,0.3898808999999801,0.38442699999999996,74114,,False,0,True,0,0,0,0,34,65536,50,0,,
+regression_exposed,S3,learned,certified_exact,True,True,True,11,11,program,0.8493633380001029,0.83701,79842,,False,0,True,33,16,32,17,34,65536,50,0,,
+regression_exposed,S3,v185,certified_exact,True,True,True,11,11,residual,1.2378882760001488,1.165579,104788,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,S4,empty,unresolved,False,False,False,,10,program,1.3312073010001768,1.316711,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,S4,learned,unresolved,False,False,False,,10,program,1.3765836290001516,1.369811,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,S4,v185,certified_exact,True,True,True,10,10,inherited,2.355886066000039,2.202459,150000,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,S5,empty,unresolved,False,False,False,,48,program,1.1450097960000676,1.130623,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,S5,learned,unresolved,False,False,False,,48,program,1.4826111270001547,1.470513,150000,,False,0,True,0,0,0,0,0,0,0,0,compile,paid cap
+regression_exposed,S5,v185,certified_exact,True,True,True,48,48,inherited,3.814203386999907,3.66965,150000,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_exposed,S6,empty,unresolved,False,False,False,,148994166750,program,1.0774028309999721,1.0661,150000,,False,0,True,0,0,0,0,0,0,0,0,synthesize,paid cap
+regression_exposed,S6,learned,unresolved,False,False,False,,148994166750,program,1.0993572499999118,1.098122,149969,,False,0,True,0,0,0,0,0,0,0,0,synthesize,paid cap
+regression_exposed,S6,v185,certified_exact,True,True,True,148994166750,148994166750,residual,1.8518552349999027,1.871434,296352,,False,0,True,0,0,0,0,0,0,0,0,,
+regression_fresh,A1,empty,certified_exact,True,True,True,2,2,program,0.5682930220000344,0.547603,2313,,False,0,False,0,0,0,0,2,81,3,0,,
+regression_fresh,A1,learned,certified_exact,True,True,True,2,2,program,0.6855315380000775,0.656176,2342,,False,0,False,1,0,0,1,2,81,3,0,,
+regression_fresh,A1,v185,certified_exact,True,True,True,2,2,residual,1.0152346820000275,0.98066,4272,,False,0,False,0,0,0,0,0,0,0,0,,
+regression_fresh,A2,empty,unresolved,False,False,False,,32,program,0.5788089569998647,0.5695020000000001,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+regression_fresh,A2,learned,unresolved,False,False,False,,32,program,0.9847283219999099,0.976629,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+regression_fresh,A2,v185,certified_exact,True,True,True,32,32,inherited,1.84249214700003,1.7842810000000002,150000,,False,0,False,0,0,0,0,0,0,0,0,,
+regression_fresh,A3,empty,unresolved,False,False,False,,-40,program,0.39457258400011597,0.390425,9,,False,0,False,0,0,0,0,0,0,0,0,compile,nonfinite domain
+regression_fresh,A3,learned,unresolved,False,False,False,,-40,program,0.6401018420001492,0.6368349999999999,9,,False,0,False,0,0,0,0,0,0,0,0,compile,nonfinite domain
+regression_fresh,A3,v185,unresolved,False,False,False,,-40,residual,6.5184175589999995,5.281254,5,,False,0,False,0,0,0,0,0,0,0,0,,
+regression_fresh,A4,empty,unresolved,False,False,False,,5,program,0.4309112329999607,0.42707999999999996,9,,False,0,False,0,0,0,0,0,0,0,0,compile,nonfinite domain
+regression_fresh,A4,learned,unresolved,False,False,False,,5,program,0.41926608799985843,0.413556,9,,False,0,False,0,0,0,0,0,0,0,0,compile,nonfinite domain
+regression_fresh,A4,v185,unresolved,False,False,False,,5,residual,4.358607326000083,6.191297,5,,False,0,False,0,0,0,0,0,0,0,0,,
+regression_fresh,C1,empty,certified_exact,True,True,True,21,21,program,0.31872780700018666,0.311313,55227,,False,0,False,0,0,0,0,58,16384,72,1,,
+regression_fresh,C1,learned,certified_exact,True,True,True,21,21,program,0.5144577659998504,0.504872,55703,,False,0,False,57,13,26,44,58,16384,72,1,,
+regression_fresh,C1,v185,certified_exact,True,True,True,21,21,residual,1.4026067659999626,1.379232,78774,,False,0,False,0,0,0,0,0,0,0,0,,
+regression_fresh,C2,empty,certified_exact,True,True,True,21,21,program,1.2022934819999591,1.1892399999999999,242691,,False,0,False,0,0,0,0,0,68719476736,36,0,,
+regression_fresh,C2,learned,certified_exact,True,True,True,21,21,program,1.9976694800000132,1.981633,242031,,False,0,False,15,15,30,0,0,68719476736,36,0,,
+regression_fresh,C2,v185,certified_exact,True,True,True,21,21,inherited,2.360423566999998,2.3536140000000003,150000,,False,0,False,0,0,0,0,0,0,0,0,,
+regression_fresh,C3,empty,unresolved,False,False,False,,31,program,1.1061754719999044,1.102496,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+regression_fresh,C3,learned,unresolved,False,False,False,,31,program,1.5615407749999122,1.541851,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+regression_fresh,C3,v185,unresolved,False,False,False,,31,residual,6.433201017999863,6.104754,150000,,False,0,False,0,0,0,0,0,0,0,0,,
+regression_fresh,C4,empty,unresolved,False,False,False,,99133496,program,0.5643686010000692,0.554678,150000,,False,0,False,0,0,0,0,0,0,0,0,synthesize,paid cap
+regression_fresh,C4,learned,unresolved,False,False,False,,99133496,program,0.9193042009999317,0.9062749999999999,150000,,False,0,False,0,0,0,0,0,0,0,0,synthesize,paid cap
+regression_fresh,C4,v185,certified_exact,True,True,True,99133496,99133496,inherited,4.4056250860001,4.338608,150000,,False,0,False,0,0,0,0,0,0,0,0,,
+regression_fresh,D1,empty,certified_exact,True,True,True,177,177,program,0.3672556940000504,0.35469799999999996,17388,,False,0,False,0,0,0,0,5,17576,8,0,,
+regression_fresh,D1,learned,certified_exact,True,True,True,177,177,program,0.29862492600000223,0.286386,17419,,False,0,False,4,3,6,1,5,17576,8,0,,
+regression_fresh,D1,v185,certified_exact,True,True,True,177,177,residual,1.7460744490001616,1.729062,232668,,False,0,False,0,0,0,0,0,0,0,0,,
+regression_fresh,D2,empty,unresolved,False,False,False,,8,program,1.475832778999802,1.4717069999999999,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+regression_fresh,D2,learned,unresolved,False,False,False,,8,program,0.917733589999898,0.9104949999999999,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+regression_fresh,D2,v185,unresolved,False,False,False,,8,residual,6.405142469000111,6.600157,150000,,False,0,False,0,0,0,0,0,0,0,0,,
+regression_fresh,D3,empty,unresolved,False,False,False,,43,program,0.8524964429998363,0.841827,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+regression_fresh,D3,learned,unresolved,False,False,False,,43,program,0.962253070000088,0.955676,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+regression_fresh,D3,v185,unresolved,False,False,False,,43,residual,6.430140993999885,6.388824,150000,,False,0,False,0,0,0,0,0,0,0,0,,
+regression_fresh,D4,empty,unresolved,False,False,False,,540,program,1.0462593810000271,1.037887,149998,,False,0,False,0,0,0,0,0,0,0,0,synthesize,paid cap
+regression_fresh,D4,learned,unresolved,False,False,False,,540,program,0.9153911150001477,0.902878,149999,,False,0,False,0,0,0,0,0,0,0,0,synthesize,paid cap
+regression_fresh,D4,v185,certified_exact,True,True,True,540,540,inherited,1.7053180929999598,1.642034,150000,,False,0,False,0,0,0,0,0,0,0,0,,
+regression_fresh,G1,empty,certified_exact,True,True,True,149,149,program,0.6309295599999132,0.6301239999999999,13757,,False,0,False,0,0,0,0,2,441,4,0,,
+regression_fresh,G1,learned,certified_exact,True,True,True,149,149,program,0.2892176579998704,0.275408,13876,,False,0,False,2,1,2,1,2,441,4,0,,
+regression_fresh,G1,v185,certified_exact,True,True,True,149,149,residual,0.5790988470000684,0.519434,10328,,False,0,False,0,0,0,0,0,0,0,0,,
+regression_fresh,G2,empty,unresolved,False,False,False,,10,program,0.8703948209999908,0.854004,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+regression_fresh,G2,learned,unresolved,False,False,False,,10,program,0.8864721449999706,0.8823089999999999,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+regression_fresh,G2,v185,certified_exact,True,True,True,10,10,inherited,1.9133634959998744,1.84451,150000,,False,0,False,0,0,0,0,0,0,0,0,,
+regression_fresh,G3,empty,unresolved,False,False,False,,50,program,0.9900714110001445,0.9765889999999999,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+regression_fresh,G3,learned,unresolved,False,False,False,,50,program,1.2581319820001227,1.249413,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+regression_fresh,G3,v185,certified_exact,True,True,True,50,50,inherited,2.2705278609998913,2.201265,150000,,False,0,False,0,0,0,0,0,0,0,0,,
+regression_fresh,G4,empty,unresolved,False,False,False,,7*sqrt(13),program,0.29671899699997084,0.283914,11,,False,0,False,0,0,0,0,0,0,0,0,compile,nonfinite domain
+regression_fresh,G4,learned,unresolved,False,False,False,,7*sqrt(13),program,0.36831112300001223,0.36256,11,,False,0,False,0,0,0,0,0,0,0,0,compile,nonfinite domain
+regression_fresh,G4,v185,unresolved,False,False,False,,7*sqrt(13),residual,1.5086244020001232,1.445325,6,,False,0,False,0,0,0,0,0,0,0,0,,
+regression_fresh,H1,empty,certified_exact,True,True,True,258,258,program,0.469196145000069,0.454652,37538,,False,0,False,0,0,0,0,32,6561,40,0,,
+regression_fresh,H1,learned,certified_exact,True,True,True,258,258,program,0.5596622169998682,0.549282,38402,,False,0,False,35,1,5,34,32,6561,40,0,,
+regression_fresh,H1,v185,certified_exact,True,True,True,258,258,residual,0.7874667290000161,0.7588889999999999,35974,,False,0,False,0,0,0,0,0,0,0,0,,
+regression_fresh,H2,empty,unresolved,False,False,False,,18,program,0.7828097470001012,0.7801149999999999,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+regression_fresh,H2,learned,unresolved,False,False,False,,18,program,0.7466520840000612,0.730609,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+regression_fresh,H2,v185,certified_exact,True,True,True,18,18,inherited,3.4615300539999225,3.469363,150000,,False,0,False,0,0,0,0,0,0,0,0,,
+regression_fresh,H3,empty,unresolved,False,False,False,,55,program,1.2242003149999618,1.220065,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+regression_fresh,H3,learned,unresolved,False,False,False,,55,program,0.9714051290000043,0.961105,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+regression_fresh,H3,v185,certified_exact,True,True,True,55,55,inherited,2.211906085999999,2.062503,150000,,False,0,False,0,0,0,0,0,0,0,0,,
+regression_fresh,H4,empty,unresolved,False,False,False,,11,program,0.6682622159999028,0.6556799999999999,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+regression_fresh,H4,learned,unresolved,False,False,False,,11,program,1.8012791950000064,1.794914,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+regression_fresh,H4,v185,certified_exact,True,True,True,11,11,inherited,2.7233151099999304,2.6472119999999997,150000,,False,0,False,0,0,0,0,0,0,0,0,,
+regression_fresh,L1,empty,certified_exact,True,True,True,True,True,program,0.279373385000099,0.26531,597,,False,0,False,0,0,0,0,0,512,9,0,,
+regression_fresh,L1,learned,certified_exact,True,True,True,True,True,program,0.5183076270000129,0.512836,626,,False,0,False,2,1,2,1,0,512,9,0,,
+regression_fresh,L1,v185,certified_exact,True,True,True,True,True,residual,1.1100541050000174,1.0623019999999999,482,,False,0,False,0,0,0,0,0,0,0,0,,
+regression_fresh,L2,empty,certified_exact,True,True,True,666,666,program,0.4266464909999286,0.416081,78105,,False,0,False,0,0,0,0,14,1594323,27,0,,
+regression_fresh,L2,learned,certified_exact,True,True,True,666,666,program,0.4736768350001057,0.460771,78422,,False,0,False,16,1,2,15,14,1594323,27,0,,
+regression_fresh,L2,v185,certified_exact,True,True,True,666,666,residual,0.6700286139998752,0.639577,28886,,False,0,False,0,0,0,0,0,0,0,0,,
+regression_fresh,L3,empty,unresolved,False,False,False,,36218929,program,0.9280654780000077,0.916729,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+regression_fresh,L3,learned,unresolved,False,False,False,,36218929,program,0.8685373490000075,0.856946,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+regression_fresh,L3,v185,certified_exact,True,True,True,36218929,36218929,inherited,3.715840226999944,3.61845,150000,,False,0,False,0,0,0,0,0,0,0,0,,
+regression_fresh,L4,empty,unresolved,False,False,False,,False,program,0.2896507630000542,0.272081,11,,False,0,False,0,0,0,0,0,0,0,0,compile,nonfinite domain
+regression_fresh,L4,learned,unresolved,False,False,False,,False,program,0.753139610000062,0.74003,11,,False,0,False,0,0,0,0,0,0,0,0,compile,nonfinite domain
+regression_fresh,L4,v185,certified_exact,True,True,True,False,False,inherited,2.273961694000036,2.209451,6,,False,0,False,0,0,0,0,0,0,0,0,,
+regression_fresh,N1,empty,certified_exact,True,True,True,42,42,program,0.6431932230000257,0.623736,6007,,False,0,False,0,0,0,0,2,193,3,0,,
+regression_fresh,N1,learned,certified_exact,True,True,True,42,42,program,0.3258046649998505,0.32145599999999996,6276,,False,0,False,1,0,0,1,2,193,3,0,,
+regression_fresh,N1,v185,certified_exact,True,True,True,42,42,residual,1.1615645659999245,1.089321,11648,,False,0,False,0,0,0,0,0,0,0,0,,
+regression_fresh,N2,empty,unresolved,False,False,False,,1052,program,0.622956171999931,0.612602,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+regression_fresh,N2,learned,unresolved,False,False,False,,1052,program,0.6448878940000213,0.6259520000000001,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+regression_fresh,N2,v185,certified_exact,True,True,True,1052,1052,inherited,1.6760639389999596,1.6214799999999998,150000,,False,0,False,0,0,0,0,0,0,0,0,,
+regression_fresh,N3,empty,unresolved,False,False,False,,7417582,program,0.4434210809999968,0.42253799999999997,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+regression_fresh,N3,learned,unresolved,False,False,False,,7417582,program,0.35008744900005695,0.33765599999999996,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+regression_fresh,N3,v185,certified_exact,True,True,True,7417582,7417582,inherited,2.7108214140000655,2.7126349999999997,150000,,False,0,False,0,0,0,0,0,0,0,0,,
+regression_fresh,N4,empty,unresolved,False,False,False,,6466057,program,2.365889846000073,2.351301,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+regression_fresh,N4,learned,unresolved,False,False,False,,6466057,program,0.4796105309999348,0.474126,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+regression_fresh,N4,v185,unresolved,False,False,False,,6466057,residual,5.801531706999867,6.033874,80011,,False,0,False,0,0,0,0,0,0,0,0,,
+regression_fresh,S1,empty,unresolved,False,False,False,,3,program,0.3788102020000679,0.375694,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,expected static value
+regression_fresh,S1,learned,unresolved,False,False,False,,3,program,0.3585729399999309,0.35006699999999996,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,expected static value
+regression_fresh,S1,v185,certified_exact,True,True,True,3,3,inherited,0.9255133740000474,0.869037,38,,False,0,False,0,0,0,0,0,0,0,0,,
+regression_fresh,S2,empty,unresolved,False,False,False,,10,program,1.3032865519999177,1.294526,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+regression_fresh,S2,learned,unresolved,False,False,False,,10,program,1.3693576709999888,1.364965,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+regression_fresh,S2,v185,certified_exact,True,True,True,10,10,inherited,1.5037433659999806,1.4684270000000001,150000,,False,0,False,0,0,0,0,0,0,0,0,,
+regression_fresh,S3,empty,unresolved,False,False,False,,52,program,0.9111176939998131,0.9062629999999999,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+regression_fresh,S3,learned,unresolved,False,False,False,,52,program,0.7774071169999388,0.7752589999999999,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+regression_fresh,S3,v185,certified_exact,True,True,True,52,52,inherited,2.1735599129999628,2.099816,150000,,False,0,False,0,0,0,0,0,0,0,0,,
+regression_fresh,S4,empty,unresolved,False,False,False,,1950596573640,program,0.5060727919999408,0.49344499999999997,149666,,False,0,False,0,0,0,0,0,0,0,0,synthesize,paid cap
+regression_fresh,S4,learned,unresolved,False,False,False,,1950596573640,program,0.6584150819999195,0.648604,150000,,False,0,False,0,0,0,0,0,0,0,0,synthesize,paid cap
+regression_fresh,S4,v185,certified_exact,True,True,True,1950596573640,1950596573640,inherited,1.3553074679998645,1.310235,150000,,False,0,False,0,0,0,0,0,0,0,0,,
+new_evaluate,01,empty,certified_exact,True,True,True,57,57,program,0.30517264899981456,0.29857399999999995,8357,,False,0,False,0,0,0,0,2,371,3,0,,
+new_evaluate,01,learned,certified_exact,True,True,True,57,57,program,0.34822179699995104,0.34573699999999996,8716,,False,0,False,1,0,0,1,2,371,3,0,,
+new_evaluate,01,v185,certified_exact,True,True,True,57,57,residual,0.7446970179998971,0.690279,16374,,False,0,False,0,0,0,0,0,0,0,0,,
+new_evaluate,02,empty,certified_exact,True,True,True,294,294,program,0.4238228750000417,0.41662299999999997,33055,,False,0,False,0,0,0,0,0,961,1,0,,
+new_evaluate,02,learned,certified_exact,True,True,True,294,294,program,0.27287054099997476,0.263443,33055,,False,0,False,0,0,0,0,0,961,1,0,,
+new_evaluate,02,v185,certified_exact,True,True,True,294,294,residual,0.7302197440001237,0.67658,51966,,False,0,False,0,0,0,0,0,0,0,0,,
+new_evaluate,03,empty,certified_exact,True,True,True,48,48,program,0.3340518519999023,0.326504,22469,,False,0,False,0,0,0,0,4,729,7,0,,
+new_evaluate,03,learned,certified_exact,True,True,True,48,48,program,0.27593609899986404,0.27031099999999997,22519,,False,0,False,4,2,5,2,4,729,7,0,,
+new_evaluate,03,v185,certified_exact,True,True,True,48,48,residual,0.594085701999802,0.547473,17608,,False,0,False,0,0,0,0,0,0,0,0,,
+new_evaluate,04,empty,certified_exact,True,True,True,6020,6020,literal,0.30535168000005797,0.297768,1270,,False,0,False,0,0,0,0,0,0,0,0,,
+new_evaluate,04,learned,certified_exact,True,True,True,6020,6020,literal,0.2284098840000297,0.225126,1270,,False,0,False,0,0,0,0,0,0,0,0,,
+new_evaluate,04,v185,legacy_exact_claim,True,False,False,6020,6020,inherited,1.4277429670000856,1.73095,44,,False,0,False,0,0,0,0,0,0,0,0,,
+new_evaluate,05,empty,certified_exact,True,True,True,816,816,program,0.34312440899998364,0.337628,17220,,False,0,False,0,0,0,0,0,4194304,22,0,,
+new_evaluate,05,learned,certified_exact,True,True,True,816,816,program,0.3330897850000838,0.319145,17312,,False,0,False,2,0,0,2,0,4194304,22,0,,
+new_evaluate,05,v185,certified_exact,True,True,True,816,816,residual,0.7732849760000136,0.658361,18408,,False,0,False,0,0,0,0,0,0,0,0,,
+new_evaluate,06,empty,certified_exact,True,True,True,1050,1050,program,0.2590031159998034,0.253063,19841,,False,0,False,0,0,0,0,53,2187,60,0,,
+new_evaluate,06,learned,certified_exact,True,True,True,1050,1050,program,0.4162726740000835,0.40963299999999997,20459,,False,0,False,26,0,0,26,53,2187,60,0,,
+new_evaluate,06,v185,certified_exact,True,True,True,1050,1050,residual,1.1117760829999952,1.018715,20592,,False,0,False,0,0,0,0,0,0,0,0,,
+new_evaluate,07,empty,unresolved,False,False,False,,32,program,0.505631079000068,0.49874,149908,,False,0,False,0,0,0,0,0,0,0,0,synthesize,paid cap
+new_evaluate,07,learned,unresolved,False,False,False,,32,program,0.5440763789999892,0.54103,149968,,False,0,False,0,0,0,0,0,0,0,0,synthesize,paid cap
+new_evaluate,07,v185,certified_exact,True,True,True,32,32,residual,0.6583974709999438,0.624687,76482,,False,0,False,0,0,0,0,0,0,0,0,,
+new_evaluate,08,empty,certified_exact,True,True,True,506,506,program,0.6425364130000162,0.639465,69358,,False,0,False,0,0,0,0,34,65536,50,0,,
+new_evaluate,08,learned,certified_exact,True,True,True,506,506,program,0.6978452809998998,0.691962,79902,,False,0,False,33,16,32,17,34,65536,50,0,,
+new_evaluate,08,v185,certified_exact,True,True,True,506,506,inherited,1.3090352690001055,1.272768,150000,,False,0,False,0,0,0,0,0,0,0,0,,
+new_evaluate,09,empty,certified_exact,True,True,True,53,53,program,0.6126477830000567,0.605466,66743,,False,0,False,0,0,0,0,58,16384,72,1,,
+new_evaluate,09,learned,certified_exact,True,True,True,53,53,program,0.5203096669999923,0.510263,67219,,False,0,False,57,13,26,44,58,16384,72,1,,
+new_evaluate,09,v185,certified_exact,True,True,True,53,53,residual,1.0335664579999957,0.969839,78774,,False,0,False,0,0,0,0,0,0,0,0,,
+new_evaluate,10,empty,certified_exact,True,True,True,8,8,program,0.7437590970000656,0.729231,183624,,False,0,False,0,0,0,0,88,262144,106,0,,
+new_evaluate,10,learned,certified_exact,True,True,True,8,8,program,0.9516906470000777,0.939327,185586,,False,0,False,64,0,0,64,88,262144,106,0,,
+new_evaluate,10,v185,certified_exact,True,True,True,8,8,residual,1.5519660869999825,1.482146,131380,,False,0,False,0,0,0,0,0,0,0,0,,
+new_evaluate,11,empty,certified_exact,True,True,True,510,510,program,0.3658735639999122,0.36070199999999997,47115,,False,0,False,0,0,0,0,36,19683,45,0,,
+new_evaluate,11,learned,certified_exact,True,True,True,510,510,program,0.4315124680001645,0.42167199999999994,47668,,False,0,False,40,1,5,39,36,19683,45,0,,
+new_evaluate,11,v185,certified_exact,True,True,True,510,510,residual,0.5673788260000947,0.5437879999999999,44740,,False,0,False,0,0,0,0,0,0,0,0,,
+new_evaluate,12,empty,certified_exact,True,True,True,8,8,program,1.1049171370000295,1.09992,138635,,False,0,False,0,0,0,0,68,65536,84,0,,
+new_evaluate,12,learned,certified_exact,True,True,True,8,8,program,0.6536237469999833,0.648115,140311,,False,0,False,54,0,0,54,68,65536,84,0,,
+new_evaluate,12,v185,certified_exact,True,True,True,8,8,residual,0.7861564589998125,0.756079,123816,,False,0,False,0,0,0,0,0,0,0,0,,
+new_evaluate,13,empty,certified_exact,True,True,True,761/280,761/280,literal,0.21243304199992963,0.19819299999999998,119,,False,0,False,0,0,0,0,0,0,0,0,,
+new_evaluate,13,learned,certified_exact,True,True,True,761/280,761/280,literal,0.30368419299998095,0.29626899999999995,119,,False,0,False,0,0,0,0,0,0,0,0,,
+new_evaluate,13,v185,legacy_exact_claim,True,False,False,761/280,761/280,inherited,2.0288483009999254,2.3787819999999997,31,,False,0,False,0,0,0,0,0,0,0,0,,
+new_evaluate,14,empty,certified_exact,True,True,True,False,False,program,0.3641334569999799,0.362789,683,,False,0,False,0,0,0,0,2,19,3,0,,
+new_evaluate,14,learned,certified_exact,True,True,True,False,False,program,0.41110876400011875,0.40005799999999997,706,,False,0,False,1,0,0,1,2,19,3,0,,
+new_evaluate,14,v185,certified_exact,True,True,True,False,False,residual,0.5018011960000877,0.487813,1052,,False,0,False,0,0,0,0,0,0,0,0,,
+new_evaluate,15,empty,unresolved,False,False,False,,False,program,0.27300088200013306,0.26843799999999995,9,,False,0,False,0,0,0,0,0,0,0,0,compile,nonfinite domain
+new_evaluate,15,learned,unresolved,False,False,False,,False,program,0.3545326109999678,0.35014599999999996,9,,False,0,False,0,0,0,0,0,0,0,0,compile,nonfinite domain
+new_evaluate,15,v185,certified_exact,True,True,True,False,False,inherited,1.3612190190001456,1.300278,5,,False,0,False,0,0,0,0,0,0,0,0,,
+new_evaluate,16,empty,unresolved,False,False,False,,2,program,0.3099514680000084,0.286316,9,,False,0,False,0,0,0,0,0,0,0,0,compile,nonfinite domain
+new_evaluate,16,learned,unresolved,False,False,False,,2,program,0.3059432549998746,0.293182,9,,False,0,False,0,0,0,0,0,0,0,0,compile,nonfinite domain
+new_evaluate,16,v185,unresolved,False,False,False,,2,residual,6.408974972999886,4.941088,5,,False,0,False,0,0,0,0,0,0,0,0,,
+new_design,01,compatibility,certified_construction,True,True,True,,construction,v185-construction,0.2732001209999453,0.271265,5424,,False,0,False,0,0,0,0,0,0,0,0,,verified construction
+new_design,02,compatibility,certified_construction,True,True,True,,construction,v185-construction,0.2899341419999928,0.279225,8524,,False,0,False,0,0,0,0,0,0,0,0,,verified construction
+new_design,03,compatibility,certified_construction,True,True,True,,construction,v185-construction,0.27387889300007373,0.26070599999999994,894,,False,0,False,0,0,0,0,0,0,0,0,,verified construction
+new_design,04,compatibility,unresolved,False,False,False,,construction,v185-construction,1.0410697639999853,1.02794,30000,,False,0,False,0,0,0,0,0,0,0,0,,paid cap
+new_design,05,compatibility,certified_construction,True,True,True,,construction,v185-construction,0.3341672510000535,0.321558,63,,False,0,False,0,0,0,0,0,0,0,0,,verified construction
+new_design,06,compatibility,certified_construction,True,True,True,,construction,v185-construction,0.22718454699997892,0.219772,41,,False,0,False,0,0,0,0,0,0,0,0,,verified construction
+new_design,07,compatibility,certified_construction,True,True,True,,construction,v185-construction,0.22937662999993336,0.224511,171,,False,0,False,0,0,0,0,0,0,0,0,,verified construction
+new_design,08,compatibility,certified_construction,True,True,True,,construction,v185-construction,0.24266551799996705,0.236482,624,,False,0,False,0,0,0,0,0,0,0,0,,verified construction
+new_design,09,compatibility,certified_construction,True,True,True,,construction,v185-construction,0.31952884999986964,0.31879399999999997,432,,False,0,False,0,0,0,0,0,0,0,0,,verified construction
+new_design,10,compatibility,unresolved,False,False,False,,construction,v185-construction,0.39377534100003686,0.38960599999999995,30000,,False,0,False,0,0,0,0,0,0,0,0,,paid cap
+new_design,11,compatibility,certified_construction,True,True,True,,construction,v185-construction,0.48877281699992636,0.48475999999999997,3860,,False,0,False,0,0,0,0,0,0,0,0,,verified construction
+new_design,12,compatibility,unresolved,False,False,False,,construction,v185-construction,0.39496911000014734,0.387224,30000,,False,0,False,0,0,0,0,0,0,0,0,,paid cap
+fresh_transfer,01,empty,certified_exact,True,True,True,12582912,12582912,program,0.2582911869999407,0.24539299999999997,18057,,False,0,False,0,0,0,0,0,2954312706550833698643,45,0,,
+fresh_transfer,01,learned,certified_exact,True,True,True,12582912,12582912,program,0.27302501700000903,0.269218,15692,,False,0,False,6,3,36,3,0,2954312706550833698643,45,0,,
+fresh_transfer,01,v185,certified_exact,True,True,True,12582912,12582912,residual,0.5338368170000649,0.518015,43470,,False,0,False,0,0,0,0,0,0,0,0,,
+fresh_transfer,02,empty,certified_exact,True,True,True,21192497,21192497,program,0.4124435030000768,0.403358,22506,,False,0,False,0,0,0,0,0,1099511627776,40,0,,
+fresh_transfer,02,learned,certified_exact,True,True,True,21192497,21192497,program,0.27404134500011423,0.272056,23529,,False,0,False,36,1,2,35,0,1099511627776,40,0,,
+fresh_transfer,02,v185,certified_exact,True,True,True,21192497,21192497,residual,0.6556021649998911,0.6286039999999999,39362,,False,0,False,0,0,0,0,0,0,0,0,,
+fresh_transfer,03,empty,certified_exact,True,True,True,1006632960,1006632960,program,0.22751596700004484,0.212646,9657,,False,0,False,0,0,0,0,0,282429536481,24,0,,
+fresh_transfer,03,learned,certified_exact,True,True,True,1006632960,1006632960,program,0.2731489600000714,0.271049,9721,,False,0,False,2,0,0,2,0,282429536481,24,0,,
+fresh_transfer,03,v185,certified_exact,True,True,True,1006632960,1006632960,residual,0.6773265450001418,0.6473369999999999,101588,,False,0,False,0,0,0,0,0,0,0,0,,
+fresh_transfer,04,empty,certified_exact,True,True,True,66,66,program,0.34894812499987893,0.34846499999999997,28859,,False,0,False,0,0,0,0,0,274877906944,38,0,,
+fresh_transfer,04,learned,certified_exact,True,True,True,66,66,program,0.3497397040000578,0.345526,28893,,False,0,False,2,1,2,1,0,274877906944,38,0,,
+fresh_transfer,04,v185,certified_exact,True,True,True,66,66,residual,0.994159499999796,0.9499319999999999,273328,,False,0,False,0,0,0,0,0,0,0,0,,
+fresh_transfer,05,empty,certified_exact,True,True,True,19944,19944,program,0.24316635299987865,0.23529899999999998,23277,,False,0,False,0,0,0,0,17,43046721,33,0,,
+fresh_transfer,05,learned,certified_exact,True,True,True,19944,19944,program,0.4426089349999529,0.43231899999999995,23494,,False,0,False,21,4,13,17,17,43046721,33,0,,
+fresh_transfer,05,v185,certified_exact,True,True,True,19944,19944,residual,0.6716918889999306,0.625047,45882,,False,0,False,0,0,0,0,0,0,0,0,,
+fresh_transfer,06,empty,unresolved,False,False,False,,3784770539550,program,0.5402254749999429,0.53151,150000,,False,0,False,0,0,0,0,0,0,0,0,synthesize,paid cap
+fresh_transfer,06,learned,unresolved,False,False,False,,3784770539550,program,0.6056281809999291,0.5987509999999999,149994,,False,0,False,0,0,0,0,0,0,0,0,synthesize,paid cap
+fresh_transfer,06,v185,certified_exact,True,True,True,3784770539550,3784770539550,inherited,1.2417794559999038,1.198579,150000,,False,0,False,0,0,0,0,0,0,0,0,,
+fresh_transfer,07,empty,certified_exact,True,True,True,2176782336,2176782336,program,0.32445415699999103,0.32151199999999996,4846,,False,0,False,0,0,0,0,0,282429536481,24,0,,
+fresh_transfer,07,learned,certified_exact,True,True,True,2176782336,2176782336,program,0.42695023400005994,0.417444,5038,,False,0,False,12,0,0,12,0,282429536481,24,0,,
+fresh_transfer,07,v185,certified_exact,True,True,True,2176782336,2176782336,residual,0.4405451740001354,0.424851,7390,,False,0,False,0,0,0,0,0,0,0,0,,
+fresh_transfer,08,empty,certified_exact,True,True,True,14348907,14348907,program,0.37899373000004744,0.374067,8819,,False,0,False,0,0,0,0,0,35184372088832,45,0,,
+fresh_transfer,08,learned,certified_exact,True,True,True,14348907,14348907,program,0.2755171920000521,0.264016,9299,,False,0,False,30,0,0,30,0,35184372088832,45,0,,
+fresh_transfer,08,v185,certified_exact,True,True,True,14348907,14348907,residual,0.4698107369999889,0.43439099999999997,12752,,False,0,False,0,0,0,0,0,0,0,0,,
+fresh_transfer,09,empty,certified_exact,True,True,True,9565938,9565938,program,0.35215503799986436,0.34133899999999995,13629,,False,0,False,0,0,0,0,0,22876792454961,28,0,,
+fresh_transfer,09,learned,certified_exact,True,True,True,9565938,9565938,program,0.29881082699989747,0.291329,14272,,False,0,False,15,0,0,15,0,22876792454961,28,0,,
+fresh_transfer,09,v185,certified_exact,True,True,True,9565938,9565938,residual,0.5625218149998545,0.514848,41480,,False,0,False,0,0,0,0,0,0,0,0,,
+fresh_transfer,10,empty,unresolved,False,False,False,,49,program,0.714917812000067,0.69974,150000,,False,0,False,0,0,0,0,0,0,0,0,synthesize,paid cap
+fresh_transfer,10,learned,unresolved,False,False,False,,49,program,0.7953342499999962,0.7847329999999999,149999,,False,0,False,0,0,0,0,0,0,0,0,synthesize,paid cap
+fresh_transfer,10,v185,unresolved,False,False,False,,49,residual,5.761206821000087,5.987597,150000,,False,0,False,0,0,0,0,0,0,0,0,,
+fresh_breadth,11,empty,certified_exact,True,True,True,49734,49734,literal,0.2274873789999674,0.227131,11512,,False,0,False,0,0,0,0,0,0,0,0,,
+fresh_breadth,11,learned,certified_exact,True,True,True,49734,49734,literal,0.4109095609999258,0.406724,11512,,False,0,False,0,0,0,0,0,0,0,0,,
+fresh_breadth,11,v185,legacy_exact_claim,True,False,False,49734,49734,inherited,1.3360492399999657,1.541399,86,,False,0,False,0,0,0,0,0,0,0,0,,
+fresh_breadth,12,empty,certified_exact,True,True,True,122032839973446667/33335865828037825,122032839973446667/33335865828037825,literal,0.3511096089998773,0.350848,398,,False,0,False,0,0,0,0,0,0,0,0,,
+fresh_breadth,12,learned,certified_exact,True,True,True,122032839973446667/33335865828037825,122032839973446667/33335865828037825,literal,0.36437023799999224,0.363166,398,,False,0,False,0,0,0,0,0,0,0,0,,
+fresh_breadth,12,v185,legacy_exact_claim,True,False,False,122032839973446667/33335865828037825,122032839973446667/33335865828037825,inherited,1.525129829999969,1.8135819999999998,60,,False,0,False,0,0,0,0,0,0,0,0,,
+fresh_breadth,13,empty,unresolved,False,False,False,,1,program,0.4761395989999073,0.46168,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+fresh_breadth,13,learned,unresolved,False,False,False,,1,program,0.4420951080001032,0.43263499999999994,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+fresh_breadth,13,v185,certified_exact,True,True,True,1,1,inherited,1.3976836790000107,1.331832,150000,,False,0,False,0,0,0,0,0,0,0,0,,
+fresh_breadth,14,empty,unresolved,False,False,False,,480,program,0.4703178550000757,0.45686,150000,,False,0,False,0,0,0,0,0,0,0,0,synthesize,paid cap
+fresh_breadth,14,learned,unresolved,False,False,False,,480,program,0.761565826999913,0.755969,150000,,False,0,False,0,0,0,0,0,0,0,0,synthesize,paid cap
+fresh_breadth,14,v185,certified_exact,True,True,True,480,480,residual,0.8037722999999914,0.748929,128260,,False,0,False,0,0,0,0,0,0,0,0,,
+fresh_breadth,15,empty,unresolved,False,False,False,,120,program,1.0065521710000667,0.9942799999999999,149998,,False,0,False,0,0,0,0,0,0,0,0,synthesize,paid cap
+fresh_breadth,15,learned,unresolved,False,False,False,,120,program,1.017141021000043,1.015806,150000,,False,0,False,0,0,0,0,0,0,0,0,synthesize,paid cap
+fresh_breadth,15,v185,certified_exact,True,True,True,120,120,residual,1.3775200939999195,1.344393,274848,,False,0,False,0,0,0,0,0,0,0,0,,
+fresh_breadth,16,empty,certified_exact,True,True,True,63,63,program,0.25818891800008714,0.25447699999999995,50237,,False,0,False,0,0,0,0,11,38416,15,0,,
+fresh_breadth,16,learned,certified_exact,True,True,True,63,63,program,0.31897250399993027,0.305038,50500,,False,0,False,13,2,4,11,11,38416,15,0,,
+fresh_breadth,16,v185,unresolved,False,False,False,,63,residual,5.640363626999942,5.91423,150000,,False,0,False,0,0,0,0,0,0,0,0,,
+fresh_breadth,17,empty,unresolved,False,False,False,,51837,program,0.4097468499999195,0.408782,149951,,False,0,False,0,0,0,0,0,0,0,0,synthesize,paid cap
+fresh_breadth,17,learned,unresolved,False,False,False,,51837,program,0.47078286099986144,0.464105,149998,,False,0,False,0,0,0,0,0,0,0,0,synthesize,paid cap
+fresh_breadth,17,v185,certified_exact,True,True,True,51837,51837,inherited,1.3314980819998254,1.2427279999999998,150000,,False,0,False,0,0,0,0,0,0,0,0,,
+fresh_breadth,18,empty,unresolved,False,False,False,,4,program,0.29603673699989486,0.268081,13,,False,0,False,0,0,0,0,0,0,0,0,compile,nonfinite domain
+fresh_breadth,18,learned,unresolved,False,False,False,,4,program,0.24578365599995777,0.23878699999999997,13,,False,0,False,0,0,0,0,0,0,0,0,compile,nonfinite domain
+fresh_breadth,18,v185,unresolved,False,False,False,,4,residual,5.514974153999901,5.762698,8,,False,0,False,0,0,0,0,0,0,0,0,,
+fresh_breadth,19,empty,unresolved,False,False,False,,4,program,0.3045587770000111,0.29057,13,,False,0,False,0,0,0,0,0,0,0,0,compile,nonfinite domain
+fresh_breadth,19,learned,unresolved,False,False,False,,4,program,0.3176735929998813,0.315679,13,,False,0,False,0,0,0,0,0,0,0,0,compile,nonfinite domain
+fresh_breadth,19,v185,unresolved,False,False,False,,4,residual,2.5038316110001233,2.8316860000000004,8,,False,0,False,0,0,0,0,0,0,0,0,,
+fresh_breadth,20,empty,unresolved,False,False,False,,108108,program,0.3212931230000322,0.315812,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+fresh_breadth,20,learned,unresolved,False,False,False,,108108,program,0.2743168480001259,0.273144,150000,,False,0,False,0,0,0,0,0,0,0,0,compile,paid cap
+fresh_breadth,20,v185,certified_exact,True,True,True,108108,108108,inherited,0.8949781450000955,0.816953,150000,,False,0,False,0,0,0,0,0,0,0,0,,

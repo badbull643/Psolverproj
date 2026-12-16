@@ -1,0 +1,68 @@
+{
+ "condition": [
+  "term",
+  "eq",
+  [
+   [
+    "term",
+    "var",
+    [
+     [
+      "str",
+      "result"
+     ]
+    ]
+   ],
+   [
+    "term",
+    "mul",
+    [
+     [
+      "term",
+      "var",
+      [
+       [
+        "str",
+        "x0"
+       ]
+      ]
+     ],
+     [
+      "term",
+      "var",
+      [
+       [
+        "str",
+        "x1"
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ ],
+ "inputs": [
+  {
+   "type": "int",
+   "values": [
+    -5,
+    -2,
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "type": "int",
+   "values": [
+    -4,
+    -1,
+    0,
+    2,
+    6
+   ]
+  }
+ ],
+ "kind": "design",
+ "output": "int"
+}

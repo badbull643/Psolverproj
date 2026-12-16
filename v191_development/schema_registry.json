@@ -1,0 +1,116 @@
+[
+  {
+    "name": "path_relation",
+    "input": "finite_goal",
+    "output": "path_relation",
+    "cost_prior": 1
+  },
+  {
+    "name": "forbidden_events",
+    "input": "path_relation",
+    "output": "event_graph",
+    "cost_prior": 1
+  },
+  {
+    "name": "indicator_complement",
+    "input": "event_graph",
+    "output": "alternating_subsets",
+    "cost_prior": 1
+  },
+  {
+    "name": "contract_paths",
+    "input": "alternating_subsets",
+    "output": "linear_forest_spec",
+    "cost_prior": 1
+  },
+  {
+    "name": "frontier_profile",
+    "input": "linear_forest_spec",
+    "output": "profile",
+    "cost_prior": 2
+  },
+  {
+    "name": "explicit_profile",
+    "input": "linear_forest_spec",
+    "output": "profile",
+    "cost_prior": 4
+  },
+  {
+    "name": "factorial_pairing",
+    "input": "profile",
+    "output": "scalar",
+    "cost_prior": 1
+  },
+  {
+    "name": "coordinate_layout",
+    "input": "ground",
+    "output": "ordered_ground",
+    "cost_prior": 2
+  },
+  {
+    "name": "project_violation_scope",
+    "input": "subset_goal",
+    "output": "projected_clauses",
+    "cost_prior": 1
+  },
+  {
+    "name": "ground_clauses",
+    "input": "projected_clauses",
+    "output": "projected_ground",
+    "cost_prior": 1
+  },
+  {
+    "name": "absorb_supersets",
+    "input": "projected_ground",
+    "output": "minimal_ground",
+    "cost_prior": 1
+  },
+  {
+    "name": "natural_layout",
+    "input": "minimal_ground",
+    "output": "ordered_ground",
+    "cost_prior": 1
+  },
+  {
+    "name": "projected_layout",
+    "input": "minimal_ground",
+    "output": "ordered_ground",
+    "cost_prior": 2
+  },
+  {
+    "name": "maxplus_frontier",
+    "input": "ordered_ground",
+    "output": "scalar",
+    "cost_prior": 1
+  },
+  {
+    "name": "polynomial_denotation",
+    "input": "real_goal",
+    "output": "real_polynomials",
+    "cost_prior": 1
+  },
+  {
+    "name": "active_equalities",
+    "input": "real_polynomials",
+    "output": "active_polynomials",
+    "cost_prior": 1
+  },
+  {
+    "name": "algebraic_intersection",
+    "input": "active_polynomials",
+    "output": "attaining_candidate",
+    "cost_prior": 1
+  },
+  {
+    "name": "linear_dual",
+    "input": "attaining_candidate",
+    "output": "dual_candidate",
+    "cost_prior": 1
+  },
+  {
+    "name": "support_identity",
+    "input": "dual_candidate",
+    "output": "scalar",
+    "cost_prior": 1
+  }
+]

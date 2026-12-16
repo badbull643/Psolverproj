@@ -1,0 +1,1258 @@
+{
+ "attempts": 58,
+ "checked": 12,
+ "methods": [
+  {
+   "input": "finite_goal",
+   "layouts": [
+    [
+     "rank"
+    ]
+   ],
+   "ops": [
+    "path_relation",
+    "forbidden_events",
+    "indicator_complement",
+    "contract_paths",
+    "frontier_profile",
+    "factorial_pairing"
+   ],
+   "origins": [
+    "regression_exposed/C5",
+    "curriculum/01",
+    "curriculum/02",
+    "curriculum/03"
+   ]
+  },
+  {
+   "input": "ground",
+   "layouts": [
+    [
+     "mod",
+     [
+      "mul",
+      [
+       "rank"
+      ],
+      [
+       "parameter"
+      ]
+     ],
+     [
+      "size"
+     ]
+    ],
+    [
+     "mod",
+     [
+      "rank"
+     ],
+     [
+      "parameter"
+     ]
+    ]
+   ],
+   "ops": [
+    "coordinate_layout",
+    "maxplus_frontier"
+   ],
+   "origins": [
+    "regression_exposed/C4",
+    "regression_exposed/D4",
+    "regression_exposed/H6",
+    "curriculum/06"
+   ]
+  },
+  {
+   "input": "real_goal",
+   "layouts": [],
+   "ops": [
+    "polynomial_denotation",
+    "active_equalities",
+    "algebraic_intersection",
+    "linear_dual",
+    "support_identity"
+   ],
+   "origins": [
+    "curriculum/07",
+    "curriculum/08"
+   ]
+  },
+  {
+   "input": "subset_goal",
+   "layouts": [],
+   "ops": [
+    "project_violation_scope",
+    "ground_clauses",
+    "absorb_supersets",
+    "natural_layout",
+    "maxplus_frontier"
+   ],
+   "origins": [
+    "curriculum/04",
+    "curriculum/05"
+   ]
+  }
+ ],
+ "records": [
+  {
+   "input": "finite_goal",
+   "origin": "regression_exposed/A1",
+   "paid": 55,
+   "reason": "not common bijection carrier",
+   "status": "unresolved"
+  },
+  {
+   "input": "finite_goal",
+   "origin": "regression_exposed/A3",
+   "paid": 89,
+   "reason": "not common bijection carrier",
+   "status": "unresolved"
+  },
+  {
+   "input": "finite_goal",
+   "origin": "regression_exposed/A6",
+   "paid": 11,
+   "reason": "nonfinite domain",
+   "status": "unresolved"
+  },
+  {
+   "input": "finite_goal",
+   "origin": "regression_exposed/C1",
+   "paid": 220,
+   "reason": "not common bijection carrier",
+   "status": "unresolved"
+  },
+  {
+   "input": "finite_goal",
+   "origin": "regression_exposed/C2",
+   "paid": 223,
+   "reason": "not common bijection carrier",
+   "status": "unresolved"
+  },
+  {
+   "input": "finite_goal",
+   "origin": "regression_exposed/C3",
+   "paid": 704,
+   "reason": "not common bijection carrier",
+   "status": "unresolved"
+  },
+  {
+   "input": "subset_goal",
+   "origin": "regression_exposed/C4",
+   "paid": 443,
+   "reason": "no inferred program: no vacuous violation coordinate; no vacuous violation coordinate",
+   "status": "unresolved"
+  },
+  {
+   "certificate": {
+    "kind": "v191_discovery",
+    "program": {
+     "grounding": [
+      {
+       "slot": 0
+      }
+     ],
+     "op": "inference",
+     "proof": {
+      "input": "ground",
+      "learned": false,
+      "steps": [
+       {
+        "arg": {
+         "expr": [
+          "mod",
+          [
+           "mul",
+           [
+            "rank"
+           ],
+           [
+            "parameter"
+           ]
+          ],
+          [
+           "size"
+          ]
+         ],
+         "parameter": 25
+        },
+        "rule": "coordinate_layout"
+       },
+       {
+        "arg": null,
+        "rule": "maxplus_frontier"
+       }
+      ]
+     }
+    },
+    "task_digest": "54bff2ae374fe42841a9410ce0be5e604b1c7cc957c7b4758f1dabd0db4d4f2d",
+    "value": [
+     "int",
+     16
+    ]
+   },
+   "fragment": {
+    "input": "ground",
+    "layouts": [
+     [
+      "mod",
+      [
+       "mul",
+       [
+        "rank"
+       ],
+       [
+        "parameter"
+       ]
+      ],
+      [
+       "size"
+      ]
+     ]
+    ],
+    "ops": [
+     "coordinate_layout",
+     "maxplus_frontier"
+    ]
+   },
+   "input": "ground",
+   "origin": "regression_exposed/C4",
+   "paid": 13830,
+   "status": "checked"
+  },
+  {
+   "certificate": {
+    "kind": "v191_discovery",
+    "program": {
+     "body": {
+      "op": "inference",
+      "proof": {
+       "input": "finite_goal",
+       "learned": false,
+       "steps": [
+        {
+         "arg": null,
+         "rule": "path_relation"
+        },
+        {
+         "arg": null,
+         "rule": "forbidden_events"
+        },
+        {
+         "arg": null,
+         "rule": "indicator_complement"
+        },
+        {
+         "arg": null,
+         "rule": "contract_paths"
+        },
+        {
+         "arg": {
+          "expr": [
+           "rank"
+          ],
+          "parameter": 1
+         },
+         "rule": "frontier_profile"
+        },
+        {
+         "arg": null,
+         "rule": "factorial_pairing"
+        }
+       ]
+      }
+     },
+     "op": "lower"
+    },
+    "task_digest": "f5279f2638062f6efb932768af42593fb649b352677fce49a3dd1b40388fa4af",
+    "value": [
+     "int",
+     19521035238
+    ]
+   },
+   "fragment": {
+    "input": "finite_goal",
+    "layouts": [
+     [
+      "rank"
+     ]
+    ],
+    "ops": [
+     "path_relation",
+     "forbidden_events",
+     "indicator_complement",
+     "contract_paths",
+     "frontier_profile",
+     "factorial_pairing"
+    ]
+   },
+   "input": "finite_goal",
+   "origin": "regression_exposed/C5",
+   "paid": 11306,
+   "status": "checked"
+  },
+  {
+   "input": "subset_goal",
+   "origin": "regression_exposed/C6",
+   "paid": 793,
+   "reason": "no inferred program: no vacuous violation coordinate; no vacuous violation coordinate",
+   "status": "unresolved"
+  },
+  {
+   "input": "ground",
+   "origin": "regression_exposed/C6",
+   "paid": 87166,
+   "reason": "no inferred program: unclosed premises",
+   "status": "unresolved"
+  },
+  {
+   "input": "subset_goal",
+   "origin": "regression_exposed/D4",
+   "paid": 511,
+   "reason": "no inferred program: no vacuous violation coordinate; no vacuous violation coordinate",
+   "status": "unresolved"
+  },
+  {
+   "certificate": {
+    "kind": "v191_discovery",
+    "program": {
+     "grounding": [
+      {
+       "slot": 0
+      }
+     ],
+     "op": "inference",
+     "proof": {
+      "input": "ground",
+      "learned": false,
+      "steps": [
+       {
+        "arg": {
+         "expr": [
+          "mod",
+          [
+           "rank"
+          ],
+          [
+           "parameter"
+          ]
+         ],
+         "parameter": 6
+        },
+        "rule": "coordinate_layout"
+       },
+       {
+        "arg": null,
+        "rule": "maxplus_frontier"
+       }
+      ]
+     }
+    },
+    "task_digest": "ccb503461cbc346969d8aa9c3f0d9a6f1f21360be84c0b65dbbd2204cce5328e",
+    "value": [
+     "int",
+     6
+    ]
+   },
+   "fragment": {
+    "input": "ground",
+    "layouts": [
+     [
+      "mod",
+      [
+       "rank"
+      ],
+      [
+       "parameter"
+      ]
+     ]
+    ],
+    "ops": [
+     "coordinate_layout",
+     "maxplus_frontier"
+    ]
+   },
+   "input": "ground",
+   "origin": "regression_exposed/D4",
+   "paid": 17999,
+   "status": "checked"
+  },
+  {
+   "input": "subset_goal",
+   "origin": "regression_exposed/D5",
+   "paid": 2435,
+   "reason": "no inferred program: no vacuous violation coordinate; no vacuous violation coordinate",
+   "status": "unresolved"
+  },
+  {
+   "input": "ground",
+   "origin": "regression_exposed/D5",
+   "paid": 44550,
+   "reason": "no inferred program: unclosed premises",
+   "status": "unresolved"
+  },
+  {
+   "input": "finite_goal",
+   "origin": "regression_exposed/G1",
+   "paid": 80,
+   "reason": "not common bijection carrier",
+   "status": "unresolved"
+  },
+  {
+   "input": "finite_goal",
+   "origin": "regression_exposed/G2",
+   "paid": 325,
+   "reason": "not common bijection carrier",
+   "status": "unresolved"
+  },
+  {
+   "input": "finite_goal",
+   "origin": "regression_exposed/G3",
+   "paid": 114,
+   "reason": "not common bijection carrier",
+   "status": "unresolved"
+  },
+  {
+   "input": "subset_goal",
+   "origin": "regression_exposed/G4",
+   "paid": 95,
+   "reason": "no inferred program: ground integer set; ground integer set",
+   "status": "unresolved"
+  },
+  {
+   "input": "ground",
+   "origin": "regression_exposed/G4",
+   "paid": 40,
+   "reason": "ground integer set",
+   "status": "unresolved"
+  },
+  {
+   "input": "subset_goal",
+   "origin": "regression_exposed/G6",
+   "paid": 151,
+   "reason": "no inferred program: ground integer set; ground integer set",
+   "status": "unresolved"
+  },
+  {
+   "input": "ground",
+   "origin": "regression_exposed/G6",
+   "paid": 68,
+   "reason": "ground integer set",
+   "status": "unresolved"
+  },
+  {
+   "input": "subset_goal",
+   "origin": "regression_exposed/H1",
+   "paid": 1481,
+   "reason": "no inferred program: no vacuous violation coordinate; no vacuous violation coordinate",
+   "status": "unresolved"
+  },
+  {
+   "input": "ground",
+   "origin": "regression_exposed/H1",
+   "paid": 736,
+   "reason": "no inferred program: no economical new layout",
+   "status": "unresolved"
+  },
+  {
+   "input": "finite_goal",
+   "origin": "regression_exposed/H2",
+   "paid": 477,
+   "reason": "not common bijection carrier",
+   "status": "unresolved"
+  },
+  {
+   "input": "subset_goal",
+   "origin": "regression_exposed/H3",
+   "paid": 2281,
+   "reason": "no inferred program: no vacuous violation coordinate; no vacuous violation coordinate",
+   "status": "unresolved"
+  },
+  {
+   "input": "ground",
+   "origin": "regression_exposed/H3",
+   "paid": 16396,
+   "reason": "no inferred program: unclosed premises",
+   "status": "unresolved"
+  },
+  {
+   "input": "finite_goal",
+   "origin": "regression_exposed/H4",
+   "paid": 1733,
+   "reason": "not common bijection carrier",
+   "status": "unresolved"
+  },
+  {
+   "input": "subset_goal",
+   "origin": "regression_exposed/H5",
+   "paid": 3091,
+   "reason": "no inferred program: no vacuous violation coordinate; no vacuous violation coordinate",
+   "status": "unresolved"
+  },
+  {
+   "input": "ground",
+   "origin": "regression_exposed/H5",
+   "paid": 34976,
+   "reason": "no inferred program: unclosed premises",
+   "status": "unresolved"
+  },
+  {
+   "input": "subset_goal",
+   "origin": "regression_exposed/H6",
+   "paid": 1331,
+   "reason": "no inferred program: no vacuous violation coordinate; no vacuous violation coordinate",
+   "status": "unresolved"
+  },
+  {
+   "certificate": {
+    "kind": "v191_discovery",
+    "program": {
+     "grounding": [
+      {
+       "slot": 0
+      },
+      {
+       "slot": 0
+      },
+      {
+       "slot": 0
+      }
+     ],
+     "op": "inference",
+     "proof": {
+      "input": "ground",
+      "learned": false,
+      "steps": [
+       {
+        "arg": {
+         "expr": [
+          "mod",
+          [
+           "rank"
+          ],
+          [
+           "parameter"
+          ]
+         ],
+         "parameter": 9
+        },
+        "rule": "coordinate_layout"
+       },
+       {
+        "arg": null,
+        "rule": "maxplus_frontier"
+       }
+      ]
+     }
+    },
+    "task_digest": "11510fc4e999edd4f9259cd203d44deb754d2a7b9d00fe06e44c9b0fd63d1717",
+    "value": [
+     "int",
+     9
+    ]
+   },
+   "fragment": {
+    "input": "ground",
+    "layouts": [
+     [
+      "mod",
+      [
+       "rank"
+      ],
+      [
+       "parameter"
+      ]
+     ]
+    ],
+    "ops": [
+     "coordinate_layout",
+     "maxplus_frontier"
+    ]
+   },
+   "input": "ground",
+   "origin": "regression_exposed/H6",
+   "paid": 137376,
+   "status": "checked"
+  },
+  {
+   "input": "finite_goal",
+   "origin": "regression_exposed/L1",
+   "paid": 89,
+   "reason": "not common bijection carrier",
+   "status": "unresolved"
+  },
+  {
+   "input": "finite_goal",
+   "origin": "regression_exposed/L3",
+   "paid": 527,
+   "reason": "not common bijection carrier",
+   "status": "unresolved"
+  },
+  {
+   "input": "finite_goal",
+   "origin": "regression_exposed/L4",
+   "paid": 343,
+   "reason": "not common bijection carrier",
+   "status": "unresolved"
+  },
+  {
+   "input": "finite_goal",
+   "origin": "regression_exposed/L5",
+   "paid": 8013,
+   "reason": "not common bijection carrier",
+   "status": "unresolved"
+  },
+  {
+   "input": "finite_goal",
+   "origin": "regression_exposed/N1",
+   "paid": 37,
+   "reason": "not common bijection carrier",
+   "status": "unresolved"
+  },
+  {
+   "input": "finite_goal",
+   "origin": "regression_exposed/N3",
+   "paid": 70,
+   "reason": "not common bijection carrier",
+   "status": "unresolved"
+  },
+  {
+   "input": "finite_goal",
+   "origin": "regression_exposed/N4",
+   "paid": 37,
+   "reason": "not common bijection carrier",
+   "status": "unresolved"
+  },
+  {
+   "input": "finite_goal",
+   "origin": "regression_exposed/N5",
+   "paid": 46,
+   "reason": "not common bijection carrier",
+   "status": "unresolved"
+  },
+  {
+   "input": "finite_goal",
+   "origin": "regression_exposed/N6",
+   "paid": 110,
+   "reason": "not common bijection carrier",
+   "status": "unresolved"
+  },
+  {
+   "input": "finite_goal",
+   "origin": "regression_exposed/S1",
+   "paid": 184,
+   "reason": "not common bijection carrier",
+   "status": "unresolved"
+  },
+  {
+   "input": "subset_goal",
+   "origin": "regression_exposed/S4",
+   "paid": 487,
+   "reason": "no inferred program: no vacuous violation coordinate; no vacuous violation coordinate",
+   "status": "unresolved"
+  },
+  {
+   "input": "ground",
+   "origin": "regression_exposed/S4",
+   "paid": 1927,
+   "reason": "no inferred program: no economical new layout",
+   "status": "unresolved"
+  },
+  {
+   "input": "subset_goal",
+   "origin": "regression_exposed/S5",
+   "paid": 1671,
+   "reason": "no inferred program: no vacuous violation coordinate; no vacuous violation coordinate",
+   "status": "unresolved"
+  },
+  {
+   "input": "ground",
+   "origin": "regression_exposed/S5",
+   "paid": 33881,
+   "reason": "no inferred program: unclosed premises",
+   "status": "unresolved"
+  },
+  {
+   "input": "finite_goal",
+   "origin": "regression_exposed/S6",
+   "paid": 1000,
+   "reason": "not common bijection carrier",
+   "status": "unresolved"
+  },
+  {
+   "certificate": {
+    "kind": "v191_discovery",
+    "program": {
+     "body": {
+      "op": "inference",
+      "proof": {
+       "input": "finite_goal",
+       "learned": false,
+       "steps": [
+        {
+         "arg": null,
+         "rule": "path_relation"
+        },
+        {
+         "arg": null,
+         "rule": "forbidden_events"
+        },
+        {
+         "arg": null,
+         "rule": "indicator_complement"
+        },
+        {
+         "arg": null,
+         "rule": "contract_paths"
+        },
+        {
+         "arg": {
+          "expr": [
+           "rank"
+          ],
+          "parameter": 1
+         },
+         "rule": "frontier_profile"
+        },
+        {
+         "arg": null,
+         "rule": "factorial_pairing"
+        }
+       ]
+      }
+     },
+     "op": "lower"
+    },
+    "task_digest": "bed4aa347551339603b0325273e7da3add573e9610b0159368aa5eea759a43d4",
+    "value": [
+     "int",
+     646
+    ]
+   },
+   "fragment": {
+    "input": "finite_goal",
+    "layouts": [
+     [
+      "rank"
+     ]
+    ],
+    "ops": [
+     "path_relation",
+     "forbidden_events",
+     "indicator_complement",
+     "contract_paths",
+     "frontier_profile",
+     "factorial_pairing"
+    ]
+   },
+   "input": "finite_goal",
+   "origin": "curriculum/01",
+   "paid": 1488,
+   "status": "checked"
+  },
+  {
+   "certificate": {
+    "kind": "v191_discovery",
+    "program": {
+     "body": {
+      "op": "inference",
+      "proof": {
+       "input": "finite_goal",
+       "learned": false,
+       "steps": [
+        {
+         "arg": null,
+         "rule": "path_relation"
+        },
+        {
+         "arg": null,
+         "rule": "forbidden_events"
+        },
+        {
+         "arg": null,
+         "rule": "indicator_complement"
+        },
+        {
+         "arg": null,
+         "rule": "contract_paths"
+        },
+        {
+         "arg": {
+          "expr": [
+           "rank"
+          ],
+          "parameter": 1
+         },
+         "rule": "frontier_profile"
+        },
+        {
+         "arg": null,
+         "rule": "factorial_pairing"
+        }
+       ]
+      }
+     },
+     "op": "lower"
+    },
+    "task_digest": "43ebb6ec17f677a18f735ba4849ef470a686003e818c1bc3d1bc3e8ec7f9c21f",
+    "value": [
+     "int",
+     3984
+    ]
+   },
+   "fragment": {
+    "input": "finite_goal",
+    "layouts": [
+     [
+      "rank"
+     ]
+    ],
+    "ops": [
+     "path_relation",
+     "forbidden_events",
+     "indicator_complement",
+     "contract_paths",
+     "frontier_profile",
+     "factorial_pairing"
+    ]
+   },
+   "input": "finite_goal",
+   "origin": "curriculum/02",
+   "paid": 3836,
+   "status": "checked"
+  },
+  {
+   "certificate": {
+    "kind": "v191_discovery",
+    "program": {
+     "body": {
+      "op": "inference",
+      "proof": {
+       "input": "finite_goal",
+       "learned": false,
+       "steps": [
+        {
+         "arg": null,
+         "rule": "path_relation"
+        },
+        {
+         "arg": null,
+         "rule": "forbidden_events"
+        },
+        {
+         "arg": null,
+         "rule": "indicator_complement"
+        },
+        {
+         "arg": null,
+         "rule": "contract_paths"
+        },
+        {
+         "arg": {
+          "expr": [
+           "rank"
+          ],
+          "parameter": 1
+         },
+         "rule": "frontier_profile"
+        },
+        {
+         "arg": null,
+         "rule": "factorial_pairing"
+        }
+       ]
+      }
+     },
+     "op": "lower"
+    },
+    "task_digest": "f2c4b47e75cc9eb22c752d9c739837ce047ad5b954083ab6e477585789c97798",
+    "value": [
+     "int",
+     605864
+    ]
+   },
+   "fragment": {
+    "input": "finite_goal",
+    "layouts": [
+     [
+      "rank"
+     ]
+    ],
+    "ops": [
+     "path_relation",
+     "forbidden_events",
+     "indicator_complement",
+     "contract_paths",
+     "frontier_profile",
+     "factorial_pairing"
+    ]
+   },
+   "input": "finite_goal",
+   "origin": "curriculum/03",
+   "paid": 2728,
+   "status": "checked"
+  },
+  {
+   "certificate": {
+    "kind": "v191_discovery",
+    "program": {
+     "op": "inference",
+     "proof": {
+      "input": "subset_goal",
+      "learned": false,
+      "steps": [
+       {
+        "arg": null,
+        "rule": "project_violation_scope"
+       },
+       {
+        "arg": [
+         {
+          "slot": 0
+         },
+         {
+          "slot": 0
+         },
+         {
+          "slot": 0
+         }
+        ],
+        "rule": "ground_clauses"
+       },
+       {
+        "arg": null,
+        "rule": "absorb_supersets"
+       },
+       {
+        "arg": null,
+        "rule": "natural_layout"
+       },
+       {
+        "arg": null,
+        "rule": "maxplus_frontier"
+       }
+      ]
+     }
+    },
+    "task_digest": "a20a3204877adc90428f62e99e475f99309329f0788231afadbc7a27e2073483",
+    "value": [
+     "int",
+     12
+    ]
+   },
+   "fragment": {
+    "input": "subset_goal",
+    "layouts": [],
+    "ops": [
+     "project_violation_scope",
+     "ground_clauses",
+     "absorb_supersets",
+     "natural_layout",
+     "maxplus_frontier"
+    ]
+   },
+   "input": "subset_goal",
+   "origin": "curriculum/04",
+   "paid": 8846,
+   "status": "checked"
+  },
+  {
+   "input": "ground",
+   "origin": "curriculum/04",
+   "paid": 18337,
+   "reason": "no inferred program: unclosed premises",
+   "status": "unresolved"
+  },
+  {
+   "certificate": {
+    "kind": "v191_discovery",
+    "program": {
+     "op": "inference",
+     "proof": {
+      "input": "subset_goal",
+      "learned": false,
+      "steps": [
+       {
+        "arg": null,
+        "rule": "project_violation_scope"
+       },
+       {
+        "arg": [
+         {
+          "slot": 0
+         },
+         {
+          "slot": 0
+         },
+         {
+          "slot": 0
+         }
+        ],
+        "rule": "ground_clauses"
+       },
+       {
+        "arg": null,
+        "rule": "absorb_supersets"
+       },
+       {
+        "arg": null,
+        "rule": "natural_layout"
+       },
+       {
+        "arg": null,
+        "rule": "maxplus_frontier"
+       }
+      ]
+     }
+    },
+    "task_digest": "3eccf1a0f69e6c9126e5c901af3c2c67aadbfca7916cae439daf50813bb6718b",
+    "value": [
+     "int",
+     47
+    ]
+   },
+   "fragment": {
+    "input": "subset_goal",
+    "layouts": [],
+    "ops": [
+     "project_violation_scope",
+     "ground_clauses",
+     "absorb_supersets",
+     "natural_layout",
+     "maxplus_frontier"
+    ]
+   },
+   "input": "subset_goal",
+   "origin": "curriculum/05",
+   "paid": 17782,
+   "status": "checked"
+  },
+  {
+   "input": "ground",
+   "origin": "curriculum/05",
+   "paid": 35141,
+   "reason": "no inferred program: unclosed premises",
+   "status": "unresolved"
+  },
+  {
+   "input": "subset_goal",
+   "origin": "curriculum/06",
+   "paid": 1143,
+   "reason": "no inferred program: no vacuous violation coordinate; no vacuous violation coordinate",
+   "status": "unresolved"
+  },
+  {
+   "certificate": {
+    "kind": "v191_discovery",
+    "program": {
+     "grounding": [
+      {
+       "slot": 0
+      },
+      {
+       "slot": 0
+      },
+      {
+       "slot": 0
+      },
+      {
+       "slot": 0
+      }
+     ],
+     "op": "inference",
+     "proof": {
+      "input": "ground",
+      "learned": false,
+      "steps": [
+       {
+        "arg": {
+         "expr": [
+          "mod",
+          [
+           "rank"
+          ],
+          [
+           "parameter"
+          ]
+         ],
+         "parameter": 12
+        },
+        "rule": "coordinate_layout"
+       },
+       {
+        "arg": null,
+        "rule": "maxplus_frontier"
+       }
+      ]
+     }
+    },
+    "task_digest": "517a9ccbfa088a024f67c2cd2ed0b3504568ba51997cbce0afb75e799d4b3a3e",
+    "value": [
+     "int",
+     24
+    ]
+   },
+   "fragment": {
+    "input": "ground",
+    "layouts": [
+     [
+      "mod",
+      [
+       "rank"
+      ],
+      [
+       "parameter"
+      ]
+     ]
+    ],
+    "ops": [
+     "coordinate_layout",
+     "maxplus_frontier"
+    ]
+   },
+   "input": "ground",
+   "origin": "curriculum/06",
+   "paid": 16448,
+   "status": "checked"
+  },
+  {
+   "certificate": {
+    "kind": "v191_discovery",
+    "program": {
+     "op": "inference",
+     "proof": {
+      "input": "real_goal",
+      "learned": false,
+      "steps": [
+       {
+        "arg": null,
+        "rule": "polynomial_denotation"
+       },
+       {
+        "arg": [
+         4,
+         5
+        ],
+        "rule": "active_equalities"
+       },
+       {
+        "arg": [
+         [
+          "q",
+          3,
+          1
+         ],
+         [
+          "q",
+          4,
+          1
+         ]
+        ],
+        "rule": "algebraic_intersection"
+       },
+       {
+        "arg": null,
+        "rule": "linear_dual"
+       },
+       {
+        "arg": null,
+        "rule": "support_identity"
+       }
+      ]
+     }
+    },
+    "task_digest": "09e9eabfc9eb5117dd0915e52823e0fd61abf3241e9b18f9ea7fd3946bfac8a0",
+    "value": [
+     "int",
+     11
+    ]
+   },
+   "fragment": {
+    "input": "real_goal",
+    "layouts": [],
+    "ops": [
+     "polynomial_denotation",
+     "active_equalities",
+     "algebraic_intersection",
+     "linear_dual",
+     "support_identity"
+    ]
+   },
+   "input": "real_goal",
+   "origin": "curriculum/07",
+   "paid": 372,
+   "status": "checked"
+  },
+  {
+   "certificate": {
+    "kind": "v191_discovery",
+    "program": {
+     "op": "inference",
+     "proof": {
+      "input": "real_goal",
+      "learned": false,
+      "steps": [
+       {
+        "arg": null,
+        "rule": "polynomial_denotation"
+       },
+       {
+        "arg": [
+         4,
+         5
+        ],
+        "rule": "active_equalities"
+       },
+       {
+        "arg": [
+         [
+          "q",
+          3,
+          1
+         ],
+         [
+          "q",
+          4,
+          1
+         ]
+        ],
+        "rule": "algebraic_intersection"
+       },
+       {
+        "arg": null,
+        "rule": "linear_dual"
+       },
+       {
+        "arg": null,
+        "rule": "support_identity"
+       }
+      ]
+     }
+    },
+    "task_digest": "22e995323165650954be182ed38889af839b6faea8fed46945c0fc54167fb198",
+    "value": [
+     "int",
+     18
+    ]
+   },
+   "fragment": {
+    "input": "real_goal",
+    "layouts": [],
+    "ops": [
+     "polynomial_denotation",
+     "active_equalities",
+     "algebraic_intersection",
+     "linear_dual",
+     "support_identity"
+    ]
+   },
+   "input": "real_goal",
+   "origin": "curriculum/08",
+   "paid": 400,
+   "status": "checked"
+  }
+ ],
+ "total_paid": 536029,
+ "training_tasks": 56
+}

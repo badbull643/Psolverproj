@@ -1,0 +1,60 @@
+{
+  "archive": {
+    "path": "v183_complete.tar.xz",
+    "bytes": 564320,
+    "sha256": "a75a329fa383d49786a98e947165a6dcbadfabda74c49d4c324ddd45c974fe91",
+    "git_blob_sha1": "b34d6d315d16b89f2da25cf31e133047c4b5aa84"
+  },
+  "parts": [
+    {
+      "path": "raw_archive/part-000",
+      "bytes": 80000,
+      "sha256": "cc31511eb00d6f3dcd3be6a7bc134480ffbf64ff2d576675200cede0b9d560db",
+      "git_blob_sha1": "23900d43f8c5447316f8eef5f95e2f99fa9c4513"
+    },
+    {
+      "path": "raw_archive/part-001",
+      "bytes": 80000,
+      "sha256": "6b42ea8a061ead6ddf64d2988fb08149e336dd8baa9277384499ed80f0e7a2eb",
+      "git_blob_sha1": "5f4b141ed2595714db0b09fe2bbe364d490a5b53"
+    },
+    {
+      "path": "raw_archive/part-002",
+      "bytes": 80000,
+      "sha256": "550889cd2ee369055d50b89ea8934c87f8c7e5bde5cc1ab306c702db415c8473",
+      "git_blob_sha1": "77bc70ac75815fbd053b526441f4d30ffcc7de16"
+    },
+    {
+      "path": "raw_archive/part-003",
+      "bytes": 80000,
+      "sha256": "13a31ccd14081a5af74f7a10dc438f09f8a265d5b19105a79a04b2f565f98630",
+      "git_blob_sha1": "fdb694bdfff8a423058e1a1eaf465a11120e9071"
+    },
+    {
+      "path": "raw_archive/part-004",
+      "bytes": 80000,
+      "sha256": "d967998d5f4fc1cd13b98c688c4563efecc04b0423fe24308c1c4c82357efc3c",
+      "git_blob_sha1": "ee075126d1eb0485786658511163cc488e079686"
+    },
+    {
+      "path": "raw_archive/part-005",
+      "bytes": 80000,
+      "sha256": "7aba5693193e9c24ac8d666a4994cd60f5e545f2f5fbd0ed5906a77fc7317754",
+      "git_blob_sha1": "3fbb0b02d8d2068d8d3829a1417b8e1d65e3cb68"
+    },
+    {
+      "path": "raw_archive/part-006",
+      "bytes": 80000,
+      "sha256": "444613532d70132be79b4f240569089c04b702f85478f0d1dd128032c58c5e69",
+      "git_blob_sha1": "ee64b1eed5079e29979903fbc10349f6a7db8feb"
+    },
+    {
+      "path": "raw_archive/part-007",
+      "bytes": 4320,
+      "sha256": "66f269ecba62d7cde49c69b321913da45882f40a05d7cd7fea1c2bdc234b25ab",
+      "git_blob_sha1": "dad84ee847732ec602953be2b19f8c4a3a8a4fbd"
+    }
+  ],
+  "reconstruct": "cat raw_archive/part-* > v183_complete.tar.xz; sha256sum v183_complete.tar.xz; tar -xJf v183_complete.tar.xz; cd v183_development; sha256sum -c MANIFEST.sha256",
+  "notes": "Archive contains source, inputs, all 192 cold runs, 15 exposed pilots, replay checks, tests, logs, reports and manifest; archive parts/index excluded by construction."
+}

@@ -1,0 +1,1665 @@
+{
+ "case_id": "regression_exposed/N6",
+ "input": {
+  "kind": "evaluate",
+  "parameters": {
+   "hi": 100000,
+   "k": 19,
+   "lo": 1,
+   "m": 127,
+   "zero": 0
+  },
+  "schema": "psolver-v185",
+  "term": [
+   "term",
+   "count",
+   [
+    [
+     "term",
+     "var",
+     [
+      [
+       "str",
+       "q"
+      ]
+     ]
+    ],
+    [
+     "term",
+     "dom_tuples",
+     [
+      [
+       "term",
+       "dom_integers",
+       [
+        [
+         "term",
+         "param",
+         [
+          [
+           "str",
+           "lo"
+          ]
+         ]
+        ],
+        [
+         "term",
+         "param",
+         [
+          [
+           "str",
+           "hi"
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "term",
+       "dom_integers",
+       [
+        [
+         "term",
+         "param",
+         [
+          [
+           "str",
+           "lo"
+          ]
+         ]
+        ],
+        [
+         "term",
+         "param",
+         [
+          [
+           "str",
+           "hi"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "term",
+     "and",
+     [
+      [
+       "term",
+       "eq",
+       [
+        [
+         "term",
+         "mod",
+         [
+          [
+           "term",
+           "add",
+           [
+            [
+             "term",
+             "index",
+             [
+              [
+               "term",
+               "var",
+               [
+                [
+                 "str",
+                 "q"
+                ]
+               ]
+              ],
+              [
+               "term",
+               "const",
+               [
+                [
+                 "int",
+                 0
+                ]
+               ]
+              ]
+             ]
+            ],
+            [
+             "term",
+             "index",
+             [
+              [
+               "term",
+               "var",
+               [
+                [
+                 "str",
+                 "q"
+                ]
+               ]
+              ],
+              [
+               "term",
+               "const",
+               [
+                [
+                 "int",
+                 1
+                ]
+               ]
+              ]
+             ]
+            ]
+           ]
+          ],
+          [
+           "term",
+           "param",
+           [
+            [
+             "str",
+             "m"
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "term",
+         "param",
+         [
+          [
+           "str",
+           "zero"
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "term",
+       "eq",
+       [
+        [
+         "term",
+         "mod",
+         [
+          [
+           "term",
+           "mul",
+           [
+            [
+             "term",
+             "index",
+             [
+              [
+               "term",
+               "var",
+               [
+                [
+                 "str",
+                 "q"
+                ]
+               ]
+              ],
+              [
+               "term",
+               "const",
+               [
+                [
+                 "int",
+                 0
+                ]
+               ]
+              ]
+             ]
+            ],
+            [
+             "term",
+             "index",
+             [
+              [
+               "term",
+               "var",
+               [
+                [
+                 "str",
+                 "q"
+                ]
+               ]
+              ],
+              [
+               "term",
+               "const",
+               [
+                [
+                 "int",
+                 1
+                ]
+               ]
+              ]
+             ]
+            ]
+           ]
+          ],
+          [
+           "term",
+           "param",
+           [
+            [
+             "str",
+             "k"
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "term",
+         "param",
+         [
+          [
+           "str",
+           "zero"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ },
+ "result": {
+  "agenda": {
+   "counts": {
+    "agenda_expand": 3,
+    "arena_snapshot": 8,
+    "closed_scalar": 24,
+    "closed_scalar_instruction": 8,
+    "coefficient_node": 18,
+    "coefficient_product": 12,
+    "compiled_instruction": 86,
+    "component_scope": 18,
+    "conjunct_instruction": 18,
+    "contract_row": 19304,
+    "contraction": 8,
+    "demand": 24,
+    "domain_descriptor": 12,
+    "factor_record": 64,
+    "fibre_coefficient": 1130,
+    "fibre_guard": 292,
+    "finish": 2,
+    "finite_instruction": 6,
+    "intern": 102,
+    "join_candidate": 3,
+    "join_emit": 19050,
+    "join_index": 5154,
+    "join_probe": 14478,
+    "lexical_compile": 60,
+    "local_fibre_emit": 328,
+    "local_fibre_row": 292,
+    "local_table_row": 9652,
+    "lower": 84,
+    "obligation_identity": 34,
+    "plan_score": 29,
+    "proof_instruction": 2,
+    "proof_memo": 5,
+    "quotient_construction": 8,
+    "quotient_group": 8,
+    "rewrite": 92,
+    "rewrite_demand": 24,
+    "ring_rule": 8,
+    "rule_instantiation": 19,
+    "template_node": 8
+   },
+   "errors": {
+    "product: no independent scopes": 2
+   },
+   "quantum": 1024,
+   "reuse": true,
+   "rules": {
+    "completed:check": 1,
+    "completed:expand": 3,
+    "completed:local_check": 2,
+    "completed:lower": 1,
+    "completed:network": 1,
+    "completed:project": 1,
+    "failed:product": 2,
+    "proposed:aggregate": 1,
+    "proposed:check": 1,
+    "proposed:expand": 3,
+    "proposed:fibre": 2,
+    "proposed:injective": 1,
+    "proposed:lazy": 2,
+    "proposed:legacy": 1,
+    "proposed:local_check": 2,
+    "proposed:lower": 1,
+    "proposed:network": 2,
+    "proposed:product": 2,
+    "proposed:project": 1,
+    "proposed:split": 6,
+    "proposed:statistic": 1
+   },
+   "stats": {
+    "accepted_program": 1,
+    "cancelled": 15,
+    "checked_memo_hits": 1,
+    "completed_candidate": 9,
+    "failed_candidate": 2,
+    "open_hole": 2,
+    "open_obligation": 3,
+    "proposed": 26,
+    "resumed": 70,
+    "solved_obligation": 2,
+    "started": 11,
+    "suspended": 68
+   },
+   "trace": [
+    {
+     "event": "open_obligation",
+     "kind": "closed",
+     "node": 0,
+     "paid": 0
+    },
+    {
+     "event": "proposed",
+     "job": 1,
+     "node": 0,
+     "paid": 0,
+     "rule": "expand"
+    },
+    {
+     "event": "proposed",
+     "job": 2,
+     "node": 0,
+     "paid": 4,
+     "rule": "legacy"
+    },
+    {
+     "event": "started",
+     "job": 1,
+     "node": 0,
+     "paid": 4,
+     "rule": "expand"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 1,
+     "node": 0,
+     "paid": 11,
+     "rule": "expand"
+    },
+    {
+     "event": "proposed",
+     "job": 3,
+     "node": 0,
+     "paid": 11,
+     "rule": "lower"
+    },
+    {
+     "event": "proposed",
+     "job": 4,
+     "node": 0,
+     "paid": 11,
+     "rule": "aggregate"
+    },
+    {
+     "event": "started",
+     "job": 3,
+     "node": 0,
+     "paid": 11,
+     "rule": "lower"
+    },
+    {
+     "event": "open_hole",
+     "job": 3,
+     "node": 0,
+     "paid": 125,
+     "rule": "lower"
+    },
+    {
+     "event": "open_obligation",
+     "kind": "finite",
+     "node": 5,
+     "paid": 125
+    },
+    {
+     "event": "proposed",
+     "job": 6,
+     "node": 5,
+     "paid": 125,
+     "rule": "expand"
+    },
+    {
+     "event": "started",
+     "job": 6,
+     "node": 5,
+     "paid": 125,
+     "rule": "expand"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 6,
+     "node": 5,
+     "paid": 140,
+     "rule": "expand"
+    },
+    {
+     "event": "proposed",
+     "job": 7,
+     "node": 5,
+     "paid": 140,
+     "rule": "product"
+    },
+    {
+     "event": "proposed",
+     "job": 8,
+     "node": 5,
+     "paid": 140,
+     "rule": "project"
+    },
+    {
+     "event": "proposed",
+     "job": 9,
+     "node": 5,
+     "paid": 140,
+     "rule": "fibre"
+    },
+    {
+     "event": "proposed",
+     "job": 10,
+     "node": 5,
+     "paid": 140,
+     "rule": "fibre"
+    },
+    {
+     "event": "proposed",
+     "job": 11,
+     "node": 5,
+     "paid": 140,
+     "rule": "network"
+    },
+    {
+     "event": "proposed",
+     "job": 12,
+     "node": 5,
+     "paid": 140,
+     "rule": "injective"
+    },
+    {
+     "event": "proposed",
+     "job": 13,
+     "node": 5,
+     "paid": 140,
+     "rule": "statistic"
+    },
+    {
+     "event": "proposed",
+     "job": 14,
+     "node": 5,
+     "paid": 140,
+     "rule": "lazy"
+    },
+    {
+     "event": "proposed",
+     "job": 15,
+     "node": 5,
+     "paid": 140,
+     "rule": "split"
+    },
+    {
+     "event": "proposed",
+     "job": 16,
+     "node": 5,
+     "paid": 140,
+     "rule": "split"
+    },
+    {
+     "event": "started",
+     "job": 7,
+     "node": 5,
+     "paid": 140,
+     "rule": "product"
+    },
+    {
+     "event": "failed_candidate",
+     "job": 7,
+     "node": 5,
+     "paid": 151,
+     "reason": "no independent scopes",
+     "rule": "product"
+    },
+    {
+     "event": "started",
+     "job": 8,
+     "node": 5,
+     "paid": 151,
+     "rule": "project"
+    },
+    {
+     "event": "open_hole",
+     "job": 8,
+     "node": 5,
+     "paid": 262,
+     "rule": "project"
+    },
+    {
+     "event": "open_obligation",
+     "kind": "finite",
+     "node": 17,
+     "paid": 262
+    },
+    {
+     "event": "proposed",
+     "job": 18,
+     "node": 17,
+     "paid": 262,
+     "rule": "expand"
+    },
+    {
+     "event": "started",
+     "job": 18,
+     "node": 17,
+     "paid": 262,
+     "rule": "expand"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 18,
+     "node": 17,
+     "paid": 274,
+     "rule": "expand"
+    },
+    {
+     "event": "proposed",
+     "job": 19,
+     "node": 17,
+     "paid": 274,
+     "rule": "product"
+    },
+    {
+     "event": "proposed",
+     "job": 20,
+     "node": 17,
+     "paid": 274,
+     "rule": "network"
+    },
+    {
+     "event": "proposed",
+     "job": 21,
+     "node": 17,
+     "paid": 274,
+     "rule": "lazy"
+    },
+    {
+     "event": "proposed",
+     "job": 22,
+     "node": 17,
+     "paid": 274,
+     "rule": "split"
+    },
+    {
+     "event": "proposed",
+     "job": 23,
+     "node": 17,
+     "paid": 274,
+     "rule": "split"
+    },
+    {
+     "event": "proposed",
+     "job": 24,
+     "node": 17,
+     "paid": 274,
+     "rule": "split"
+    },
+    {
+     "event": "proposed",
+     "job": 25,
+     "node": 17,
+     "paid": 274,
+     "rule": "split"
+    },
+    {
+     "event": "started",
+     "job": 19,
+     "node": 17,
+     "paid": 274,
+     "rule": "product"
+    },
+    {
+     "event": "failed_candidate",
+     "job": 19,
+     "node": 17,
+     "paid": 291,
+     "reason": "no independent scopes",
+     "rule": "product"
+    },
+    {
+     "event": "started",
+     "job": 20,
+     "node": 17,
+     "paid": 291,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 1315,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 1315,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 2339,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 2339,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 3363,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 3363,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 4387,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 4387,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 5411,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 5411,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 6435,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 6435,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 7459,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 7459,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 8483,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 8483,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 9507,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 9507,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 10531,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 10531,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 11555,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 11555,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 12579,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 12579,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 13603,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 13603,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 14627,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 14627,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 15651,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 15651,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 16675,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 16675,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 17699,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 17699,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 18723,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 18723,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 19747,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 19747,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 20771,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 20771,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 21795,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 21795,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 22819,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 22819,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 23843,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 23843,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 24867,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 24867,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 25891,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 25891,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 26915,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 26915,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 27939,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 27939,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 28963,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 28963,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 29987,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 29987,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 31011,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 31011,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 32035,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 32035,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 33059,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 33059,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 34083,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 34083,
+     "rule": "network"
+    },
+    {
+     "event": "suspended",
+     "job": 20,
+     "node": 17,
+     "paid": 35107,
+     "rule": "network"
+    },
+    {
+     "event": "resumed",
+     "job": 20,
+     "node": 17,
+     "paid": 35107,
+     "rule": "network"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 20,
+     "node": 17,
+     "paid": 35284,
+     "rule": "network"
+    },
+    {
+     "event": "proposed",
+     "job": 26,
+     "node": 17,
+     "paid": 35284,
+     "rule": "local_check"
+    },
+    {
+     "event": "started",
+     "job": 26,
+     "node": 17,
+     "paid": 35284,
+     "rule": "local_check"
+    },
+    {
+     "event": "suspended",
+     "job": 26,
+     "node": 17,
+     "paid": 36308,
+     "rule": "local_check"
+    },
+    {
+     "event": "resumed",
+     "job": 26,
+     "node": 17,
+     "paid": 36308,
+     "rule": "local_check"
+    },
+    {
+     "event": "suspended",
+     "job": 26,
+     "node": 17,
+     "paid": 37332,
+     "rule": "local_check"
+    },
+    {
+     "event": "resumed",
+     "job": 26,
+     "node": 17,
+     "paid": 37332,
+     "rule": "local_check"
+    },
+    {
+     "event": "suspended",
+     "job": 26,
+     "node": 17,
+     "paid": 38356,
+     "rule": "local_check"
+    },
+    {
+     "event": "resumed",
+     "job": 26,
+     "node": 17,
+     "paid": 38356,
+     "rule": "local_check"
+    },
+    {
+     "event": "suspended",
+     "job": 26,
+     "node": 17,
+     "paid": 39380,
+     "rule": "local_check"
+    },
+    {
+     "event": "resumed",
+     "job": 26,
+     "node": 17,
+     "paid": 39380,
+     "rule": "local_check"
+    },
+    {
+     "event": "suspended",
+     "job": 26,
+     "node": 17,
+     "paid": 40404,
+     "rule": "local_check"
+    },
+    {
+     "event": "resumed",
+     "job": 26,
+     "node": 17,
+     "paid": 40404,
+     "rule": "local_check"
+    },
+    {
+     "event": "suspended",
+     "job": 26,
+     "node": 17,
+     "paid": 41428,
+     "rule": "local_check"
+    },
+    {
+     "event": "resumed",
+     "job": 26,
+     "node": 17,
+     "paid": 41428,
+     "rule": "local_check"
+    },
+    {
+     "event": "suspended",
+     "job": 26,
+     "node": 17,
+     "paid": 42452,
+     "rule": "local_check"
+    },
+    {
+     "event": "resumed",
+     "job": 26,
+     "node": 17,
+     "paid": 42452,
+     "rule": "local_check"
+    },
+    {
+     "event": "suspended",
+     "job": 26,
+     "node": 17,
+     "paid": 43476,
+     "rule": "local_check"
+    },
+    {
+     "event": "resumed",
+     "job": 26,
+     "node": 17,
+     "paid": 43476,
+     "rule": "local_check"
+    },
+    {
+     "event": "suspended",
+     "job": 26,
+     "node": 17,
+     "paid": 44500,
+     "rule": "local_check"
+    },
+    {
+     "event": "resumed",
+     "job": 26,
+     "node": 17,
+     "paid": 44500,
+     "rule": "local_check"
+    },
+    {
+     "event": "suspended",
+     "job": 26,
+     "node": 17,
+     "paid": 45524,
+     "rule": "local_check"
+    },
+    {
+     "event": "resumed",
+     "job": 26,
+     "node": 17,
+     "paid": 45524,
+     "rule": "local_check"
+    },
+    {
+     "event": "suspended",
+     "job": 26,
+     "node": 17,
+     "paid": 46548,
+     "rule": "local_check"
+    },
+    {
+     "event": "resumed",
+     "job": 26,
+     "node": 17,
+     "paid": 46548,
+     "rule": "local_check"
+    },
+    {
+     "event": "suspended",
+     "job": 26,
+     "node": 17,
+     "paid": 47572,
+     "rule": "local_check"
+    },
+    {
+     "event": "resumed",
+     "job": 26,
+     "node": 17,
+     "paid": 47572,
+     "rule": "local_check"
+    },
+    {
+     "event": "suspended",
+     "job": 26,
+     "node": 17,
+     "paid": 48596,
+     "rule": "local_check"
+    },
+    {
+     "event": "resumed",
+     "job": 26,
+     "node": 17,
+     "paid": 48596,
+     "rule": "local_check"
+    },
+    {
+     "event": "suspended",
+     "job": 26,
+     "node": 17,
+     "paid": 49620,
+     "rule": "local_check"
+    },
+    {
+     "event": "resumed",
+     "job": 26,
+     "node": 17,
+     "paid": 49620,
+     "rule": "local_check"
+    },
+    {
+     "event": "suspended",
+     "job": 26,
+     "node": 17,
+     "paid": 50644,
+     "rule": "local_check"
+    },
+    {
+     "event": "resumed",
+     "job": 26,
+     "node": 17,
+     "paid": 50644,
+     "rule": "local_check"
+    },
+    {
+     "event": "suspended",
+     "job": 26,
+     "node": 17,
+     "paid": 51668,
+     "rule": "local_check"
+    },
+    {
+     "event": "resumed",
+     "job": 26,
+     "node": 17,
+     "paid": 51668,
+     "rule": "local_check"
+    },
+    {
+     "event": "suspended",
+     "job": 26,
+     "node": 17,
+     "paid": 52692,
+     "rule": "local_check"
+    },
+    {
+     "event": "resumed",
+     "job": 26,
+     "node": 17,
+     "paid": 52692,
+     "rule": "local_check"
+    },
+    {
+     "event": "suspended",
+     "job": 26,
+     "node": 17,
+     "paid": 53716,
+     "rule": "local_check"
+    },
+    {
+     "event": "resumed",
+     "job": 26,
+     "node": 17,
+     "paid": 53716,
+     "rule": "local_check"
+    },
+    {
+     "event": "suspended",
+     "job": 26,
+     "node": 17,
+     "paid": 54740,
+     "rule": "local_check"
+    },
+    {
+     "event": "resumed",
+     "job": 26,
+     "node": 17,
+     "paid": 54740,
+     "rule": "local_check"
+    },
+    {
+     "event": "suspended",
+     "job": 26,
+     "node": 17,
+     "paid": 55764,
+     "rule": "local_check"
+    },
+    {
+     "event": "resumed",
+     "job": 26,
+     "node": 17,
+     "paid": 55764,
+     "rule": "local_check"
+    },
+    {
+     "event": "suspended",
+     "job": 26,
+     "node": 17,
+     "paid": 56788,
+     "rule": "local_check"
+    },
+    {
+     "event": "resumed",
+     "job": 26,
+     "node": 17,
+     "paid": 56788,
+     "rule": "local_check"
+    },
+    {
+     "event": "suspended",
+     "job": 26,
+     "node": 17,
+     "paid": 57812,
+     "rule": "local_check"
+    },
+    {
+     "event": "resumed",
+     "job": 26,
+     "node": 17,
+     "paid": 57812,
+     "rule": "local_check"
+    },
+    {
+     "event": "suspended",
+     "job": 26,
+     "node": 17,
+     "paid": 58836,
+     "rule": "local_check"
+    },
+    {
+     "event": "resumed",
+     "job": 26,
+     "node": 17,
+     "paid": 58836,
+     "rule": "local_check"
+    },
+    {
+     "event": "suspended",
+     "job": 26,
+     "node": 17,
+     "paid": 59860,
+     "rule": "local_check"
+    },
+    {
+     "event": "resumed",
+     "job": 26,
+     "node": 17,
+     "paid": 59860,
+     "rule": "local_check"
+    }
+   ]
+  },
+  "answer": 8070109,
+  "certificate": {
+   "kind": "v190_agenda",
+   "program": {
+    "body": {
+     "body": {
+      "op": "network",
+      "proof": {
+       "materials": [
+        {
+         "op": "fibre",
+         "slot": 3
+        },
+        {
+         "op": "fibre",
+         "slot": 2
+        },
+        {
+         "op": "table"
+        },
+        {
+         "op": "table"
+        }
+       ],
+       "reductions": [
+        {
+         "joins": [
+          [
+           1,
+           2
+          ]
+         ],
+         "slot": 0
+        },
+        {
+         "joins": [
+          [
+           0,
+           5
+          ]
+         ],
+         "slot": 1
+        },
+        {
+         "joins": [
+          [
+           3,
+           7
+          ]
+         ],
+         "slot": 2
+        },
+        {
+         "joins": [],
+         "slot": 3
+        }
+       ]
+      }
+     },
+     "op": "project",
+     "trace": [
+      {
+       "coordinates": [
+        [
+         19,
+         2
+        ],
+        [
+         127,
+         3
+        ]
+       ],
+       "demands": [
+        19,
+        127
+       ],
+       "full_cycles": 41,
+       "modulus": 2413,
+       "objective_endpoint": false,
+       "op": "congruence_carrier",
+       "range": [
+        1,
+        100001
+       ],
+       "remainder": 1067,
+       "source": 0
+      },
+      {
+       "coordinates": [
+        [
+         19,
+         4
+        ],
+        [
+         127,
+         5
+        ]
+       ],
+       "demands": [
+        19,
+        127
+       ],
+       "full_cycles": 41,
+       "modulus": 2413,
+       "objective_endpoint": false,
+       "op": "congruence_carrier",
+       "range": [
+        1,
+        100001
+       ],
+       "remainder": 1067,
+       "source": 1
+      }
+     ]
+    },
+    "op": "lower"
+   },
+   "task_digest": "c794ea3195504054975edef43bc7015eab881af2410d4dd8bddd2dc2d8a7cb3f",
+   "value": [
+    "int",
+    8070109
+   ]
+  },
+  "chosen": "agenda",
+  "elapsed": 0.3068461949999346,
+  "replay_memo_hits": 1,
+  "replay_paid": 117,
+  "status": "certified_exact",
+  "structure": {
+   "depth": 3,
+   "operations": {
+    "lower": 1,
+    "network": 1,
+    "project": 1
+   }
+  },
+  "task_digest": "c794ea3195504054975edef43bc7015eab881af2410d4dd8bddd2dc2d8a7cb3f",
+  "total_paid": 70477,
+  "verified": true
+ },
+ "score": {
+  "agenda_proposed": 26,
+  "agenda_started": 11,
+  "answer": 8070109,
+  "checked": true,
+  "chosen": "agenda",
+  "cohort": "regression_exposed",
+  "correct": true,
+  "cpu": 1.067535,
+  "depth": 3,
+  "exit": 0,
+  "failure": null,
+  "holes": 2,
+  "id": "N6",
+  "memo_hits": 2,
+  "merged": null,
+  "mode": "agenda",
+  "operations": {
+   "lower": 1,
+   "network": 1,
+   "project": 1
+  },
+  "paid": 70477,
+  "proposal_failure": null,
+  "proposal_paid": 0,
+  "reference": 8070109,
+  "replay_error": null,
+  "resumptions": 70,
+  "search_reuse": 0,
+  "shared_open": 0,
+  "solved_obligations": 2,
+  "stage": null,
+  "states": null,
+  "status": "certified_exact",
+  "suspensions": 68,
+  "template_calls": 0,
+  "training_overlap": true,
+  "transformation": null,
+  "verified": true,
+  "wall": 1.0744413899999472,
+  "watchdog": false
+ },
+ "statement": "Count ordered pairs x,y in 1 through 100,000 with x+y divisible by 127 and xy divisible by 19.",
+ "work_cap": 300000
+}

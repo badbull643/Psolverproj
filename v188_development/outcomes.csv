@@ -1,0 +1,457 @@
+cohort,id,mode,status,correct,checked,verified,answer,reference,chosen,transformation,wall,cpu,paid,replay_error,watchdog,exit,training_overlap,template_calls,proof_patterns,states,merged,coverage_source,fibre_rows,stage,failure,proposal_failure,proposal_paid
+regression_exposed,A1,baseline,certified_exact,True,True,True,2,2,lazy,,0.7879156290000537,0.775982,572,,False,0,True,0,0,,,,,,,,0
+regression_exposed,A1,empty,certified_exact,True,True,True,2,2,lazy,,0.8029752249999547,0.788807,663,,False,0,True,0,0,,,,,,,no economical verified transformation,91
+regression_exposed,A1,learned,certified_exact,True,True,True,2,2,lazy,,0.5761792610001066,0.573627,663,,False,0,True,0,0,,,,,,,no economical verified transformation,91
+regression_exposed,A2,baseline,certified_exact,True,True,True,1570,1570,lazy,,0.7241166119999889,0.7114419999999999,1338,,False,0,True,0,0,,,,,,,,0
+regression_exposed,A2,empty,certified_exact,True,True,True,1570,1570,lazy,,0.5754934060000778,0.5661200000000001,1445,,False,0,True,0,0,,,,,,,no economical verified transformation,107
+regression_exposed,A2,learned,certified_exact,True,True,True,1570,1570,lazy,,0.6242886180000369,0.609435,1445,,False,0,True,0,0,,,,,,,no economical verified transformation,107
+regression_exposed,A3,baseline,certified_exact,True,True,True,0,0,lazy,,1.1001434059999156,1.08968,16482,,False,0,True,0,0,,,,,,,,0
+regression_exposed,A3,empty,certified_exact,True,True,True,0,0,lazy,,1.3972311770000942,1.3876229999999998,116482,,False,0,True,0,0,,,,,,,paid cap,100000
+regression_exposed,A3,learned,certified_exact,True,True,True,0,0,lazy,,1.5843336970001474,1.56964,116482,,False,0,True,0,0,,,,,,,paid cap,100000
+regression_exposed,A4,baseline,certified_exact,True,True,True,1,1,lazy,,2.534662036999862,2.521022,150828,,False,0,True,0,0,,,,,,,,0
+regression_exposed,A4,empty,certified_exact,True,True,True,1,1,lazy,,2.133489526999938,2.124648,151544,,False,0,True,0,0,,,,,,,no economical verified transformation,716
+regression_exposed,A4,learned,certified_exact,True,True,True,1,1,lazy,,3.858465401999865,3.8422929999999997,151544,,False,0,True,0,0,,,,,,,no economical verified transformation,716
+regression_exposed,A5,baseline,certified_exact,True,True,True,-12,-12,real-cells,,2.182392234999952,2.169542,361,,False,0,True,0,0,,,,,,,,0
+regression_exposed,A5,empty,certified_exact,True,True,True,-12,-12,real-cells,,2.1954472859999896,2.1828969999999996,386,,False,0,True,0,0,,,,,,,nonaffine objective,25
+regression_exposed,A5,learned,certified_exact,True,True,True,-12,-12,real-cells,,1.108485150000206,1.09387,386,,False,0,True,0,0,,,,,,,nonaffine objective,25
+regression_exposed,A6,baseline,certified_exact,True,True,True,5,5,real-cells,,1.5579759029999423,1.539987,943,,False,0,True,0,0,,,,,,,,0
+regression_exposed,A6,empty,certified_exact,True,True,True,5,5,real-cells,,1.6625746939998862,1.654789,943,,False,0,True,0,0,,,,,,,,0
+regression_exposed,A6,learned,certified_exact,True,True,True,5,5,real-cells,,1.4360346200001004,1.429303,943,,False,0,True,0,0,,,,,,,,0
+regression_exposed,C1,baseline,certified_exact,True,True,True,210,210,lazy,,0.4288230890001614,0.413249,2280,,False,0,True,0,0,,,,,,,,0
+regression_exposed,C1,empty,certified_exact,True,True,True,210,210,synthesized,residual_statistic,0.42877706599983867,0.41656899999999997,1373,,False,0,True,0,0,34,23,,,,,,730
+regression_exposed,C1,learned,certified_exact,True,True,True,210,210,synthesized,residual_statistic,0.31910403300003054,0.304401,1373,,False,0,True,0,0,34,23,,,,,,730
+regression_exposed,C2,baseline,certified_exact,True,True,True,31,31,lazy,,0.3215311199999178,0.31877999999999995,10424,,False,0,True,0,0,,,,,,,,0
+regression_exposed,C2,empty,certified_exact,True,True,True,31,31,synthesized,residual_statistic,0.6251920239999436,0.6224989999999999,4403,,False,0,True,0,0,333,136,,,,,,2260
+regression_exposed,C2,learned,certified_exact,True,True,True,31,31,synthesized,residual_statistic,0.31894743800012293,0.315628,4403,,False,0,True,0,0,333,136,,,,,,2260
+regression_exposed,C3,baseline,certified_exact,True,True,True,121393,121393,lazy,,0.2743247370001427,0.26545799999999997,6152,,False,0,True,0,0,,,,,,,,0
+regression_exposed,C3,empty,certified_exact,True,True,True,121393,121393,synthesized,residual_statistic,0.31924758399986786,0.314604,4424,,False,0,True,0,0,47,22,,,,,,2445
+regression_exposed,C3,learned,certified_exact,True,True,True,121393,121393,synthesized,residual_statistic,0.7645772109999598,0.7393069999999999,4424,,False,0,True,0,0,47,22,,,,,,2445
+regression_exposed,C4,baseline,certified_exact,True,True,True,16,16,lazy,,0.5625081830000909,0.5511839999999999,8468,,False,0,True,0,0,,,,,,,,0
+regression_exposed,C4,empty,certified_exact,True,True,True,16,16,synthesized,preferred_cover,0.9991945469998882,0.9840059999999999,7844,,False,0,True,0,12,1,,268435456,,,,,3960
+regression_exposed,C4,learned,certified_exact,True,True,True,16,16,synthesized,preferred_cover,0.36678511900004196,0.35353699999999993,7844,,False,0,True,0,12,1,,268435456,,,,,3960
+regression_exposed,C5,baseline,unresolved,False,False,False,,19521035238,lazy,,2.466116047000014,2.461083,149999,,False,0,True,0,0,,,,,continuation,paid cap,,0
+regression_exposed,C5,empty,unresolved,False,False,False,,19521035238,lazy,,2.353693938999868,2.339656,199999,,False,0,True,0,0,,,,,continuation,paid cap,paid cap,100000
+regression_exposed,C5,learned,unresolved,False,False,False,,19521035238,lazy,,1.9572181710000223,1.94764,199999,,False,0,True,0,0,,,,,continuation,paid cap,paid cap,100000
+regression_exposed,C6,baseline,unresolved,False,False,False,,28,lazy,,2.610566781999978,2.593979,150000,,False,0,True,0,0,,,,,lower,paid cap,,0
+regression_exposed,C6,empty,unresolved,False,False,False,,28,lazy,,2.531887147999896,2.525828,200000,,False,0,True,0,0,,,,,lower,paid cap,paid cap,100000
+regression_exposed,C6,learned,unresolved,False,False,False,,28,lazy,,2.4860162089998994,2.469458,200000,,False,0,True,0,0,,,,,lower,paid cap,paid cap,100000
+regression_exposed,D1,baseline,certified_exact,True,True,True,30,30,lazy,,0.4739220110000133,0.46983099999999994,8504,,False,0,True,0,0,,,,,,,,0
+regression_exposed,D1,empty,certified_exact,True,True,True,30,30,lazy,,0.7298117359998741,0.722143,108504,,False,0,True,0,0,,,,,,,paid cap,100000
+regression_exposed,D1,learned,certified_exact,True,True,True,30,30,lazy,,0.44034060599983604,0.42675299999999994,108504,,False,0,True,0,0,,,,,,,paid cap,100000
+regression_exposed,D2,baseline,certified_exact,True,True,True,97,97,lazy,,0.3392341829999168,0.32564699999999996,4080,,False,0,True,0,0,,,,,,,,0
+regression_exposed,D2,empty,certified_exact,True,True,True,97,97,synthesized,residual_statistic,0.32033147099991766,0.31205099999999997,4463,,False,0,True,0,0,37,153,,,,,,2294
+regression_exposed,D2,learned,certified_exact,True,True,True,97,97,synthesized,residual_statistic,0.5229465940001319,0.514128,4463,,False,0,True,0,0,37,153,,,,,,2294
+regression_exposed,D3,baseline,certified_exact,True,True,True,129,129,lazy,,1.0613671029998386,1.05839,38982,,False,0,True,0,0,,,,,,,,0
+regression_exposed,D3,empty,certified_exact,True,True,True,129,129,lazy,,1.197725513000023,1.197175,138982,,False,0,True,0,0,,,,,,,paid cap,100000
+regression_exposed,D3,learned,certified_exact,True,True,True,129,129,lazy,,0.962720033000096,0.950677,138982,,False,0,True,0,0,,,,,,,paid cap,100000
+regression_exposed,D4,baseline,certified_exact,True,True,True,6,6,lazy,,0.4185316900000089,0.412838,28772,,False,0,True,0,0,,,,,,,,0
+regression_exposed,D4,empty,certified_exact,True,True,True,6,6,synthesized,preferred_cover,0.8035727709998355,0.772044,35106,,False,0,True,0,1,1,,281474976710656,,,,,17586
+regression_exposed,D4,learned,certified_exact,True,True,True,6,6,synthesized,preferred_cover,0.7065970630001175,0.7020649999999999,35106,,False,0,True,0,1,1,,281474976710656,,,,,17586
+regression_exposed,D5,baseline,unresolved,False,False,False,,50,lazy,,1.6322006830000646,1.62243,150000,,False,0,True,0,0,,,,,continuation,paid cap,,0
+regression_exposed,D5,empty,unresolved,False,False,False,,50,lazy,,2.626966259000028,2.614843,224999,,False,0,True,0,3,,,,,continuation,paid cap,paid cap,150000
+regression_exposed,D5,learned,unresolved,False,False,False,,50,lazy,,1.4600569980000273,1.446206,224999,,False,0,True,4449,3,,,,,continuation,paid cap,paid cap,150000
+regression_exposed,D6,baseline,certified_exact,True,True,True,401,401,lazy,,2.7356620840000687,2.725138,118198,,False,0,True,0,0,,,,,,,,0
+regression_exposed,D6,empty,certified_exact,True,True,True,401,401,lazy,,4.131429463000131,4.1060110000000005,218198,,False,0,True,0,0,,,,,,,paid cap,100000
+regression_exposed,D6,learned,certified_exact,True,True,True,401,401,lazy,,2.9162415079999846,2.903106,218198,,False,0,True,0,0,,,,,,,paid cap,100000
+regression_exposed,G1,baseline,certified_exact,True,True,True,197,197,lazy,,0.4127960430000712,0.40271999999999997,1792,,False,0,True,0,0,,,,,,,,0
+regression_exposed,G1,empty,certified_exact,True,True,True,197,197,synthesized,residual_statistic,0.6244855429999916,0.6119859999999999,7166,,False,0,True,0,0,7,11,,,,,,3613
+regression_exposed,G1,learned,certified_exact,True,True,True,197,197,synthesized,residual_statistic,0.6444220319999658,0.6302979999999999,7166,,False,0,True,0,0,7,11,,,,,,3613
+regression_exposed,G2,baseline,certified_exact,True,True,True,160,160,lazy,,1.1301735590000135,1.110521,18272,,False,0,True,0,0,,,,,,,,0
+regression_exposed,G2,empty,certified_exact,True,True,True,160,160,synthesized,residual_statistic,0.9138872870000796,0.9090079999999999,56102,,False,0,True,0,0,37,,,,,,,28057
+regression_exposed,G2,learned,certified_exact,True,True,True,160,160,synthesized,residual_statistic,0.5045500860001084,0.49180799999999997,56102,,False,0,True,0,0,37,,,,,,,28057
+regression_exposed,G3,baseline,certified_exact,True,True,True,29097,29097,lazy,,1.3537251770001149,1.341015,38388,,False,0,True,0,0,,,,,,,,0
+regression_exposed,G3,empty,certified_exact,True,True,True,29097,29097,synthesized,integer_fibre,1.0613743270000668,1.054619,11346,,False,0,True,0,0,,,251001,501,,,,5673
+regression_exposed,G3,learned,certified_exact,True,True,True,29097,29097,synthesized,integer_fibre,0.48697901099990304,0.46427799999999997,11346,,False,0,True,0,0,,,251001,501,,,,5673
+regression_exposed,G4,baseline,unresolved,False,False,False,,8,lazy,,1.8972835649999524,1.888539,150000,,False,0,True,0,0,,,,,continuation,paid cap,,0
+regression_exposed,G4,empty,certified_exact,True,True,True,8,8,synthesized,preferred_cover,0.7338964020000276,0.7296630000000001,28850,,False,0,True,0,19,19,,68719476736,,,,,15133
+regression_exposed,G4,learned,certified_exact,True,True,True,8,8,synthesized,preferred_cover,0.5950686599999244,0.591822,29228,,False,0,True,134,19,19,,68719476736,,,,,15511
+regression_exposed,G5,baseline,unresolved,False,False,False,,5*sqrt(2),lazy,,0.4484516210000038,0.43852399999999997,14,,False,0,True,0,0,,,,,lower,nonfinite domain,,0
+regression_exposed,G5,empty,certified_exact,True,True,True,5*sqrt(2),5*sqrt(2),synthesized,quadratic_identity,1.9927326080000967,1.97409,124,,False,0,True,0,0,,,,,,,,74
+regression_exposed,G5,learned,certified_exact,True,True,True,5*sqrt(2),5*sqrt(2),synthesized,quadratic_identity,1.2440087279999261,1.23686,124,,False,0,True,0,0,,,,,,,,74
+regression_exposed,G6,baseline,unresolved,False,False,False,,32,lazy,,1.2528794810000363,1.237692,149999,,False,0,True,0,0,,,,,continuation,paid cap,,0
+regression_exposed,G6,empty,certified_exact,True,True,True,32,32,synthesized,preferred_cover,0.9377833529999862,0.923065,59378,,False,0,True,0,1,1,,18446744073709551616,,,,,29833
+regression_exposed,G6,learned,certified_exact,True,True,True,32,32,synthesized,preferred_cover,0.515929093000068,0.505586,59378,,False,0,True,0,1,1,,18446744073709551616,,,,,29833
+regression_exposed,H1,baseline,certified_exact,True,True,True,4,4,lazy,,0.3040695920001326,0.29673499999999997,2322,,False,0,True,0,0,,,,,,,,0
+regression_exposed,H1,empty,certified_exact,True,True,True,4,4,synthesized,preferred_cover,0.47443165599997883,0.461082,2177,,False,0,True,0,1,3,,512,,,,,1118
+regression_exposed,H1,learned,certified_exact,True,True,True,4,4,synthesized,preferred_cover,0.4903986490000989,0.485108,2193,,False,0,True,4,1,3,,512,,,,,1134
+regression_exposed,H2,baseline,certified_exact,True,True,True,126,126,lazy,,0.3232136049998644,0.31721099999999997,3244,,False,0,True,0,0,,,,,,,,0
+regression_exposed,H2,empty,certified_exact,True,True,True,126,126,synthesized,residual_statistic,0.4564897689999725,0.45143,2670,,False,0,True,0,0,43,33,,,,,,1381
+regression_exposed,H2,learned,certified_exact,True,True,True,126,126,synthesized,residual_statistic,0.4252185609998378,0.417424,2670,,False,0,True,0,0,43,33,,,,,,1381
+regression_exposed,H3,baseline,unresolved,False,False,False,,18,lazy,,0.9155871319999278,0.907539,150000,,False,0,True,0,0,,,,,continuation,paid cap,,0
+regression_exposed,H3,empty,certified_exact,True,True,True,18,18,synthesized,preferred_cover,0.7163407599998663,0.712193,37436,,False,0,True,0,3,79,,35184372088832,,,,,22674
+regression_exposed,H3,learned,certified_exact,True,True,True,18,18,synthesized,preferred_cover,0.8080782099998487,0.794847,40136,,False,0,True,626,3,79,,35184372088832,,,,,25374
+regression_exposed,H4,baseline,certified_exact,True,True,True,196608,196608,lazy,,0.33458820800001376,0.331389,9800,,False,0,True,0,0,,,,,,,,0
+regression_exposed,H4,empty,certified_exact,True,True,True,196608,196608,synthesized,residual_statistic,0.32124494100003176,0.319067,6945,,False,0,True,0,0,49,45,,,,,,3622
+regression_exposed,H4,learned,certified_exact,True,True,True,196608,196608,synthesized,residual_statistic,0.4455470919999698,0.435886,6945,,False,0,True,0,0,49,45,,,,,,3622
+regression_exposed,H5,baseline,unresolved,False,False,False,,45,lazy,,1.022842295999908,1.020734,150000,,False,0,True,0,0,,,,,continuation,paid cap,,0
+regression_exposed,H5,empty,certified_exact,True,True,True,45,45,synthesized,preferred_cover,0.6082206009998572,0.6044759999999999,81327,,False,0,True,0,1,1,,1237940039285380274899124224,,,,,40866
+regression_exposed,H5,learned,certified_exact,True,True,True,45,45,synthesized,preferred_cover,0.5651020010000138,0.552548,81327,,False,0,True,0,1,1,,1237940039285380274899124224,,,,,40866
+regression_exposed,H6,baseline,unresolved,False,False,False,,9,lazy,,1.2865852009999799,1.283135,149999,,False,0,True,0,0,,,,,continuation,paid cap,,0
+regression_exposed,H6,empty,certified_exact,True,True,True,9,9,synthesized,preferred_cover,1.0675519400001576,1.054316,120225,,False,0,True,0,2,1,,79228162514264337593543950336,,,,,60174
+regression_exposed,H6,learned,certified_exact,True,True,True,9,9,synthesized,preferred_cover,0.6570008119999784,0.655596,120225,,False,0,True,0,2,1,,79228162514264337593543950336,,,,,60174
+regression_exposed,L1,baseline,certified_exact,True,True,True,64,64,lazy,,0.32023677099982706,0.314783,406,,False,0,True,0,0,,,,,,,,0
+regression_exposed,L1,empty,certified_exact,True,True,True,64,64,synthesized,residual_statistic,0.2922080680000363,0.283348,393,,False,0,True,0,0,9,5,,,,,,228
+regression_exposed,L1,learned,certified_exact,True,True,True,64,64,synthesized,residual_statistic,0.2735381770000913,0.269651,393,,False,0,True,0,0,9,5,,,,,,228
+regression_exposed,L2,baseline,certified_exact,True,True,True,True,True,lazy,,0.4333035500001188,0.42844499999999996,600,,False,0,True,0,0,,,,,,,,0
+regression_exposed,L2,empty,certified_exact,True,True,True,True,True,synthesized,residual_statistic,0.35593063499982236,0.34160999999999997,524,,False,0,True,0,0,9,1,,,,,,288
+regression_exposed,L2,learned,certified_exact,True,True,True,True,True,synthesized,residual_statistic,0.31909415799987073,0.31304899999999997,524,,False,0,True,0,0,9,1,,,,,,288
+regression_exposed,L3,baseline,certified_exact,True,True,True,3,3,lazy,,0.4562220759999036,0.449262,6412,,False,0,True,0,0,,,,,,,,0
+regression_exposed,L3,empty,certified_exact,True,True,True,3,3,synthesized,residual_statistic,0.3226485990001038,0.32074499999999995,4380,,False,0,True,0,0,50,1,,,,,,2319
+regression_exposed,L3,learned,certified_exact,True,True,True,3,3,synthesized,residual_statistic,0.36772226699986277,0.356709,4380,,False,0,True,0,0,50,1,,,,,,2319
+regression_exposed,L4,baseline,certified_exact,True,True,True,1198,1198,lazy,,0.4024330120000741,0.40119199999999994,5776,,False,0,True,0,0,,,,,,,,0
+regression_exposed,L4,empty,certified_exact,True,True,True,1198,1198,synthesized,residual_statistic,0.3827170419999675,0.377649,4070,,False,0,True,0,0,148,102,,,,,,2104
+regression_exposed,L4,learned,certified_exact,True,True,True,1198,1198,synthesized,residual_statistic,0.27964693100011573,0.271958,4070,,False,0,True,0,0,148,102,,,,,,2104
+regression_exposed,L5,baseline,certified_exact,True,True,True,9259217,9259217,lazy,,0.7178579540000101,0.702766,61152,,False,0,True,0,0,,,,,,,,0
+regression_exposed,L5,empty,certified_exact,True,True,True,9259217,9259217,synthesized,residual_statistic,0.76364887800014,0.742653,30114,,False,0,True,0,0,142,70,,,,,,15650
+regression_exposed,L5,learned,certified_exact,True,True,True,9259217,9259217,synthesized,residual_statistic,0.44021957099994324,0.43550799999999995,30114,,False,0,True,0,0,142,70,,,,,,15650
+regression_exposed,L6,baseline,certified_exact,True,True,True,True,True,real-box,,0.4272293689998605,0.416775,2990,,False,0,True,0,0,,,,,,,,0
+regression_exposed,L6,empty,certified_exact,True,True,True,True,True,real-box,,0.35452356099995086,0.34849399999999997,2990,,False,0,True,0,0,,,,,,,,0
+regression_exposed,L6,learned,certified_exact,True,True,True,True,True,real-box,,0.3695160400000077,0.357643,2990,,False,0,True,0,0,,,,,,,,0
+regression_exposed,N1,baseline,certified_exact,True,True,True,26,26,lazy,,0.6222499210000478,0.612807,270,,False,0,True,0,0,,,,,,,,0
+regression_exposed,N1,empty,certified_exact,True,True,True,26,26,synthesized,integer_fibre,0.6198474669999996,0.603488,94,,False,0,True,0,0,,,180,1,,,,47
+regression_exposed,N1,learned,certified_exact,True,True,True,26,26,synthesized,integer_fibre,0.3523658860001433,0.34207899999999997,94,,False,0,True,0,0,,,180,1,,,,47
+regression_exposed,N2,baseline,certified_exact,True,True,True,26,26,lazy,,0.3424654670000109,0.33640299999999995,584,,False,0,True,0,0,,,,,,,,0
+regression_exposed,N2,empty,certified_exact,True,True,True,26,26,synthesized,integer_fibre,0.47716067200008183,0.46712299999999995,164,,False,0,True,0,0,,,400,1,,,,82
+regression_exposed,N2,learned,certified_exact,True,True,True,26,26,synthesized,integer_fibre,0.3210760689999006,0.305275,164,,False,0,True,0,0,,,400,1,,,,82
+regression_exposed,N3,baseline,certified_exact,True,True,True,1122,1122,lazy,,0.46044051199987734,0.443561,20344,,False,0,True,0,0,,,,,,,,0
+regression_exposed,N3,empty,certified_exact,True,True,True,1122,1122,synthesized,integer_fibre,0.44487204300003214,0.437435,3538,,False,0,True,0,0,,,57600,240,,,,1769
+regression_exposed,N3,learned,certified_exact,True,True,True,1122,1122,synthesized,integer_fibre,0.31887544599999273,0.307069,3538,,False,0,True,0,0,,,57600,240,,,,1769
+regression_exposed,N4,baseline,certified_exact,True,True,True,64,64,lazy,,2.598864039000091,2.591858,185888,,False,0,True,0,0,,,,,,,,0
+regression_exposed,N4,empty,certified_exact,True,True,True,64,64,lazy,,2.349429136000026,2.3438559999999997,185928,,False,0,True,0,0,,,,,,,no economical verified transformation,40
+regression_exposed,N4,learned,certified_exact,True,True,True,64,64,lazy,,2.645737080000117,2.635034,185928,,False,0,True,0,0,,,,,,,no economical verified transformation,40
+regression_exposed,N5,baseline,certified_exact,True,True,True,2597402,2597402,lazy,,0.2599437499998203,0.250011,2146,,False,0,True,0,0,,,,,,,,0
+regression_exposed,N5,empty,certified_exact,True,True,True,2597402,2597402,lazy,,0.28904290000014043,0.26969099999999996,2210,,False,0,True,0,0,,,,,,,no economical verified transformation,64
+regression_exposed,N5,learned,certified_exact,True,True,True,2597402,2597402,lazy,,0.3675128439999753,0.355789,2210,,False,0,True,0,0,,,,,,,no economical verified transformation,64
+regression_exposed,N6,baseline,unresolved,False,False,False,,8070109,lazy,,3.387529359999917,3.372846,150000,,False,0,True,0,0,,,,,continuation,paid cap,,0
+regression_exposed,N6,empty,unresolved,False,False,False,,8070109,lazy,,2.2409505000000536,2.224313,150056,,False,0,True,0,0,,,,,continuation,paid cap,no economical verified transformation,113
+regression_exposed,N6,learned,unresolved,False,False,False,,8070109,lazy,,2.8400765330000013,2.835896,150056,,False,0,True,0,0,,,,,continuation,paid cap,no economical verified transformation,113
+regression_exposed,S1,baseline,certified_exact,True,True,True,70,70,lazy,,0.7499462400000994,0.7442209999999999,1714,,False,0,True,0,0,,,,,,,,0
+regression_exposed,S1,empty,certified_exact,True,True,True,70,70,synthesized,residual_statistic,0.7198363789998439,0.718424,1052,,False,0,True,0,0,24,15,,,,,,557
+regression_exposed,S1,learned,certified_exact,True,True,True,70,70,synthesized,residual_statistic,0.6184138590001567,0.60127,1052,,False,0,True,0,0,24,15,,,,,,557
+regression_exposed,S2,baseline,unresolved,False,False,False,,3,lazy,,1.017715454999916,1.003394,150000,,False,0,True,0,0,,,,,lower,expected static value,,0
+regression_exposed,S2,empty,unresolved,False,False,False,,3,lazy,,0.8894326180000007,0.8840399999999999,150018,,False,0,True,0,0,,,,,lower,expected static value,expected static value,37
+regression_exposed,S2,learned,unresolved,False,False,False,,3,lazy,,0.9307775180000135,0.915212,150018,,False,0,True,0,0,,,,,lower,expected static value,expected static value,37
+regression_exposed,S3,baseline,certified_exact,True,True,True,11,11,lazy,,1.2489944999999807,1.233994,18986,,False,0,True,0,0,,,,,,,,0
+regression_exposed,S3,empty,certified_exact,True,True,True,11,11,lazy,,1.9103398299998844,1.88947,118986,,False,0,True,0,0,,,,,,,paid cap,100000
+regression_exposed,S3,learned,certified_exact,True,True,True,11,11,lazy,,0.9669961780000449,0.94778,118986,,False,0,True,0,0,,,,,,,paid cap,100000
+regression_exposed,S4,baseline,certified_exact,True,True,True,10,10,lazy,,2.0967186559998936,2.067441,51328,,False,0,True,0,0,,,,,,,,0
+regression_exposed,S4,empty,certified_exact,True,True,True,10,10,synthesized,preferred_cover,1.0926697089998925,1.0793679999999999,24566,,False,0,True,0,1,1,,1099511627776,,,,,12318
+regression_exposed,S4,learned,certified_exact,True,True,True,10,10,synthesized,preferred_cover,1.6967110709999815,1.6850610000000001,24566,,False,0,True,0,1,1,,1099511627776,,,,,12318
+regression_exposed,S5,baseline,unresolved,False,False,False,,48,lazy,,2.4899607079998987,2.47735,150000,,False,0,True,0,0,,,,,continuation,paid cap,,0
+regression_exposed,S5,empty,certified_exact,True,True,True,48,48,synthesized,preferred_cover,0.9987043450000783,0.997166,91080,,False,0,True,0,2,13,,1267650600228229401496703205376,,,,,47609
+regression_exposed,S5,learned,certified_exact,True,True,True,48,48,synthesized,preferred_cover,0.7950151500001539,0.791288,92888,,False,0,True,288,2,13,,1267650600228229401496703205376,,,,,49417
+regression_exposed,S6,baseline,certified_exact,True,True,True,148994166750,148994166750,lazy,,1.4428363160000117,1.432655,36040,,False,0,True,0,0,,,,,,,,0
+regression_exposed,S6,empty,certified_exact,True,True,True,148994166750,148994166750,synthesized,residual_statistic,0.6946657720000076,0.68842,21677,,False,0,True,0,0,990,1681,,,,,,11042
+regression_exposed,S6,learned,certified_exact,True,True,True,148994166750,148994166750,synthesized,residual_statistic,0.5376791500000309,0.5268559999999999,21677,,False,0,True,0,0,990,1681,,,,,,11042
+regression_fresh,A1,baseline,certified_exact,True,True,True,2,2,lazy,,0.38625871299996106,0.38181,656,,False,0,False,0,0,,,,,,,,0
+regression_fresh,A1,empty,certified_exact,True,True,True,2,2,lazy,,0.5213652429999911,0.514819,747,,False,0,False,0,0,,,,,,,no economical verified transformation,91
+regression_fresh,A1,learned,certified_exact,True,True,True,2,2,lazy,,0.3695380340000156,0.35357299999999997,747,,False,0,False,0,0,,,,,,,no economical verified transformation,91
+regression_fresh,A2,baseline,certified_exact,True,True,True,32,32,lazy,,0.5090431270000408,0.505935,25026,,False,0,False,0,0,,,,,,,,0
+regression_fresh,A2,empty,certified_exact,True,True,True,32,32,synthesized,integer_fibre,0.5567985970001246,0.546747,2186,,False,0,False,0,0,,,40401,201,,,,1093
+regression_fresh,A2,learned,certified_exact,True,True,True,32,32,synthesized,integer_fibre,0.5519877410001754,0.5375399999999999,2186,,False,0,False,0,0,,,40401,201,,,,1093
+regression_fresh,A3,baseline,certified_exact,True,True,True,-40,-40,real-cells,,1.0213728100000026,1.0062179999999998,361,,False,0,False,0,0,,,,,,,,0
+regression_fresh,A3,empty,certified_exact,True,True,True,-40,-40,real-cells,,1.079519651000055,1.0612519999999999,386,,False,0,False,0,0,,,,,,,nonaffine objective,25
+regression_fresh,A3,learned,certified_exact,True,True,True,-40,-40,real-cells,,1.375920142999803,1.364913,386,,False,0,False,0,0,,,,,,,nonaffine objective,25
+regression_fresh,A4,baseline,certified_exact,True,True,True,5,5,real-cells,,1.361080414999833,1.356876,857,,False,0,False,0,0,,,,,,,,0
+regression_fresh,A4,empty,certified_exact,True,True,True,5,5,real-cells,,1.0160171160000573,1.0012299999999998,857,,False,0,False,0,0,,,,,,,,0
+regression_fresh,A4,learned,certified_exact,True,True,True,5,5,real-cells,,0.9233792610000364,0.921554,857,,False,0,False,0,0,,,,,,,,0
+regression_fresh,C1,baseline,certified_exact,True,True,True,21,21,lazy,,0.5497307549999277,0.5448810000000001,11610,,False,0,False,0,0,,,,,,,,0
+regression_fresh,C1,empty,certified_exact,True,True,True,21,21,synthesized,residual_statistic,0.5199841720000222,0.504649,4968,,False,0,False,0,0,354,113,,,,,,2559
+regression_fresh,C1,learned,certified_exact,True,True,True,21,21,synthesized,residual_statistic,0.3344233319999148,0.320248,4968,,False,0,False,0,0,354,113,,,,,,2559
+regression_fresh,C2,baseline,certified_exact,True,True,True,21,21,lazy,,0.4393533950001256,0.42614399999999997,12818,,False,0,False,0,0,,,,,,,,0
+regression_fresh,C2,empty,certified_exact,True,True,True,21,21,synthesized,preferred_cover,0.546578411000155,0.538239,11725,,False,0,False,0,15,1,,68719476736,,,,,5912
+regression_fresh,C2,learned,certified_exact,True,True,True,21,21,synthesized,preferred_cover,0.5994005790000756,0.595425,11725,,False,0,False,0,15,1,,68719476736,,,,,5912
+regression_fresh,C3,baseline,unresolved,False,False,False,,31,lazy,,1.25586346099999,1.242296,150000,,False,0,False,0,0,,,,,lower,paid cap,,0
+regression_fresh,C3,empty,unresolved,False,False,False,,31,lazy,,1.799694190999844,1.796568,200000,,False,0,False,0,0,,,,,lower,paid cap,paid cap,100000
+regression_fresh,C3,learned,unresolved,False,False,False,,31,lazy,,2.6653902099999414,2.632147,200000,,False,0,False,0,0,,,,,lower,paid cap,paid cap,100000
+regression_fresh,C4,baseline,unresolved,False,False,False,,99133496,lazy,,3.000375646000066,2.924873,149999,,False,0,False,0,0,,,,,continuation,paid cap,,0
+regression_fresh,C4,empty,unresolved,False,False,False,,99133496,lazy,,2.3748141260000466,2.3700989999999997,199999,,False,0,False,0,0,,,,,continuation,paid cap,paid cap,100000
+regression_fresh,C4,learned,unresolved,False,False,False,,99133496,lazy,,1.5892063389999294,1.583315,199999,,False,0,False,0,0,,,,,continuation,paid cap,paid cap,100000
+regression_fresh,D1,baseline,certified_exact,True,True,True,177,177,lazy,,0.4543763039998794,0.451241,6552,,False,0,False,0,0,,,,,,,,0
+regression_fresh,D1,empty,certified_exact,True,True,True,177,177,synthesized,residual_statistic,0.45371151499989537,0.441393,6661,,False,0,False,0,0,49,276,,,,,,3393
+regression_fresh,D1,learned,certified_exact,True,True,True,177,177,synthesized,residual_statistic,0.4292340389999936,0.419423,6661,,False,0,False,0,0,49,276,,,,,,3393
+regression_fresh,D2,baseline,unresolved,False,False,False,,8,lazy,,1.22290979100012,1.166439,149999,,False,0,False,0,0,,,,,continuation,paid cap,,0
+regression_fresh,D2,empty,certified_exact,True,True,True,8,8,synthesized,preferred_cover,0.599950046999993,0.599399,46552,,False,0,False,0,1,1,,72057594037927936,,,,,23316
+regression_fresh,D2,learned,certified_exact,True,True,True,8,8,synthesized,preferred_cover,0.4130207739999605,0.40752499999999997,46552,,False,0,False,0,1,1,,72057594037927936,,,,,23316
+regression_fresh,D3,baseline,unresolved,False,False,False,,43,lazy,,1.310021615000096,1.3029570000000001,150000,,False,0,False,0,0,,,,,continuation,paid cap,,0
+regression_fresh,D3,empty,unresolved,False,False,False,,43,lazy,,1.3448177190000479,1.334015,225000,,False,0,False,0,5,,,,,continuation,paid cap,paid cap,150000
+regression_fresh,D3,learned,unresolved,False,False,False,,43,lazy,,1.6632796450001024,1.6529079999999998,225000,,False,0,False,1943,5,,,,,continuation,paid cap,paid cap,150000
+regression_fresh,D4,baseline,certified_exact,True,True,True,540,540,lazy,,6.254916756000057,6.233301,188566,,False,0,False,0,0,,,,,,,,0
+regression_fresh,D4,empty,certified_exact,True,True,True,540,540,lazy,,6.642919372000051,6.639816,288566,,False,0,False,0,0,,,,,,,paid cap,100000
+regression_fresh,D4,learned,certified_exact,True,True,True,540,540,lazy,,4.52917483300007,4.524070999999999,288566,,False,0,False,0,0,,,,,,,paid cap,100000
+regression_fresh,G1,baseline,certified_exact,True,True,True,149,149,lazy,,0.7596158769999874,0.7497429999999999,1926,,False,0,False,0,0,,,,,,,,0
+regression_fresh,G1,empty,certified_exact,True,True,True,149,149,synthesized,residual_statistic,0.3878716629999417,0.372744,11287,,False,0,False,0,0,7,9,,,,,,5685
+regression_fresh,G1,learned,certified_exact,True,True,True,149,149,synthesized,residual_statistic,0.6600706369999898,0.649849,11287,,False,0,False,0,0,7,9,,,,,,5685
+regression_fresh,G2,baseline,unresolved,False,False,False,,10,lazy,,1.9591753320000862,1.9520229999999998,150000,,False,0,False,0,0,,,,,continuation,paid cap,,0
+regression_fresh,G2,empty,certified_exact,True,True,True,10,10,synthesized,preferred_cover,0.6253373820002253,0.6207999999999999,66665,,False,0,False,0,23,319,,562949953421312,,,,,44084
+regression_fresh,G2,learned,certified_exact,True,True,True,10,10,synthesized,preferred_cover,1.090972825000108,1.087808,77193,,False,0,False,1332,23,319,,562949953421312,,,,,54612
+regression_fresh,G3,baseline,unresolved,False,False,False,,50,lazy,,1.589688256999807,1.5739589999999999,150000,,False,0,False,0,0,,,,,continuation,paid cap,,0
+regression_fresh,G3,empty,certified_exact,True,True,True,50,50,synthesized,preferred_cover,1.0950037499999326,1.093399,117608,,False,0,False,0,1,1,,1267650600228229401496703205376,,,,,59029
+regression_fresh,G3,learned,certified_exact,True,True,True,50,50,synthesized,preferred_cover,0.9894134789999498,0.9807959999999999,117608,,False,0,False,0,1,1,,1267650600228229401496703205376,,,,,59029
+regression_fresh,G4,baseline,unresolved,False,False,False,,7*sqrt(13),lazy,,0.2835992880000049,0.281466,14,,False,0,False,0,0,,,,,lower,nonfinite domain,,0
+regression_fresh,G4,empty,certified_exact,True,True,True,7*sqrt(13),7*sqrt(13),synthesized,quadratic_identity,1.1180627630001254,1.109853,132,,False,0,False,0,0,,,,,,,,78
+regression_fresh,G4,learned,certified_exact,True,True,True,7*sqrt(13),7*sqrt(13),synthesized,quadratic_identity,1.2372162920000846,1.225321,132,,False,0,False,0,0,,,,,,,,78
+regression_fresh,H1,baseline,certified_exact,True,True,True,258,258,lazy,,0.33960198399995534,0.3284,4072,,False,0,False,0,0,,,,,,,,0
+regression_fresh,H1,empty,certified_exact,True,True,True,258,258,synthesized,residual_statistic,0.28808695399993667,0.275701,3141,,False,0,False,0,0,52,42,,,,,,1625
+regression_fresh,H1,learned,certified_exact,True,True,True,258,258,synthesized,residual_statistic,0.357244984999852,0.343112,3141,,False,0,False,0,0,52,42,,,,,,1625
+regression_fresh,H2,baseline,unresolved,False,False,False,,18,lazy,,0.8224491620001118,0.804557,150000,,False,0,False,0,0,,,,,continuation,paid cap,,0
+regression_fresh,H2,empty,certified_exact,True,True,True,18,18,synthesized,preferred_cover,0.981404386000122,0.972788,140313,,False,0,False,0,3,1043,,9007199254740992,,,,,114076
+regression_fresh,H2,learned,unresolved,False,False,False,,18,lazy,,1.1870383739999397,1.1757739999999999,225000,,False,0,False,4991,3,,,,,continuation,paid cap,paid cap,150000
+regression_fresh,H3,baseline,unresolved,False,False,False,,55,lazy,,1.02136702100006,1.0166199999999999,149999,,False,0,False,0,0,,,,,continuation,paid cap,,0
+regression_fresh,H3,empty,certified_exact,True,True,True,55,55,synthesized,preferred_cover,1.1322713460001523,1.10992,112509,,False,0,False,0,1,1,,1298074214633706907132624082305024,,,,,56502
+regression_fresh,H3,learned,certified_exact,True,True,True,55,55,synthesized,preferred_cover,0.9251527899998564,0.921271,112509,,False,0,False,0,1,1,,1298074214633706907132624082305024,,,,,56502
+regression_fresh,H4,baseline,unresolved,False,False,False,,11,lazy,,1.1166384539999399,1.100705,149999,,False,0,False,0,0,,,,,continuation,paid cap,,0
+regression_fresh,H4,empty,certified_exact,True,True,True,11,11,synthesized,preferred_cover,1.4654272239999955,1.459095,158815,,False,0,False,0,2,1,,83076749736557242056487941267521536,,,,,79482
+regression_fresh,H4,learned,certified_exact,True,True,True,11,11,synthesized,preferred_cover,1.469289093000043,1.457603,158815,,False,0,False,0,2,1,,83076749736557242056487941267521536,,,,,79482
+regression_fresh,L1,baseline,certified_exact,True,True,True,True,True,lazy,,0.37884097300002395,0.372981,612,,False,0,False,0,0,,,,,,,,0
+regression_fresh,L1,empty,certified_exact,True,True,True,True,True,synthesized,residual_statistic,0.38462681999999404,0.37074399999999996,539,,False,0,False,0,0,9,,,,,,,307
+regression_fresh,L1,learned,certified_exact,True,True,True,True,True,synthesized,residual_statistic,0.2935011479999048,0.281813,539,,False,0,False,0,0,9,,,,,,,307
+regression_fresh,L2,baseline,certified_exact,True,True,True,666,666,lazy,,0.4040745570000581,0.39631099999999997,6202,,False,0,False,0,0,,,,,,,,0
+regression_fresh,L2,empty,certified_exact,True,True,True,666,666,synthesized,residual_statistic,0.3226755680000224,0.320579,4410,,False,0,False,0,0,158,108,,,,,,2283
+regression_fresh,L2,learned,certified_exact,True,True,True,666,666,synthesized,residual_statistic,0.3216100480001387,0.309247,4410,,False,0,False,0,0,158,108,,,,,,2283
+regression_fresh,L3,baseline,certified_exact,True,True,True,36218929,36218929,lazy,,0.8709725040000649,0.8668689999999999,200040,,False,0,False,0,0,,,,,,,,0
+regression_fresh,L3,empty,certified_exact,True,True,True,36218929,36218929,synthesized,residual_statistic,0.4404887130001498,0.433873,35441,,False,0,False,0,0,264,113,,,,,,18417
+regression_fresh,L3,learned,certified_exact,True,True,True,36218929,36218929,synthesized,residual_statistic,0.5870859219999147,0.573882,35441,,False,0,False,0,0,264,113,,,,,,18417
+regression_fresh,L4,baseline,certified_exact,True,True,True,False,False,real-box,,0.4109879869999986,0.398178,3582,,False,0,False,0,0,,,,,,,,0
+regression_fresh,L4,empty,certified_exact,True,True,True,False,False,real-box,,0.41642711500003315,0.41273499999999996,3582,,False,0,False,0,0,,,,,,,,0
+regression_fresh,L4,learned,certified_exact,True,True,True,False,False,real-box,,0.3277987700000722,0.314277,3582,,False,0,False,0,0,,,,,,,,0
+regression_fresh,N1,baseline,certified_exact,True,True,True,42,42,lazy,,0.32260110899983374,0.31251999999999996,1424,,False,0,False,0,0,,,,,,,,0
+regression_fresh,N1,empty,certified_exact,True,True,True,42,42,lazy,,0.29244240800016996,0.288715,1489,,False,0,False,0,0,,,,,,,no economical verified transformation,65
+regression_fresh,N1,learned,certified_exact,True,True,True,42,42,lazy,,0.2968658229999619,0.292435,1489,,False,0,False,0,0,,,,,,,no economical verified transformation,65
+regression_fresh,N2,baseline,certified_exact,True,True,True,1052,1052,lazy,,0.7964003580000281,0.788391,27374,,False,0,False,0,0,,,,,,,,0
+regression_fresh,N2,empty,certified_exact,True,True,True,1052,1052,synthesized,integer_fibre,0.5963408169998274,0.59284,3118,,False,0,False,0,0,,,44100,210,,,,1559
+regression_fresh,N2,learned,certified_exact,True,True,True,1052,1052,synthesized,integer_fibre,0.289286680000032,0.283324,3118,,False,0,False,0,0,,,44100,210,,,,1559
+regression_fresh,N3,baseline,certified_exact,True,True,True,7417582,7417582,lazy,,0.2742421960001593,0.270772,2644,,False,0,False,0,0,,,,,,,,0
+regression_fresh,N3,empty,certified_exact,True,True,True,7417582,7417582,lazy,,0.35595421200014243,0.35539899999999996,2712,,False,0,False,0,0,,,,,,,no economical verified transformation,68
+regression_fresh,N3,learned,certified_exact,True,True,True,7417582,7417582,lazy,,0.49597454800004925,0.487432,2712,,False,0,False,0,0,,,,,,,no economical verified transformation,68
+regression_fresh,N4,baseline,certified_exact,True,True,True,6466057,6466057,lazy,,4.626632186000052,4.6095310000000005,275484,,False,0,False,0,0,,,,,,,,0
+regression_fresh,N4,empty,certified_exact,True,True,True,6466057,6466057,lazy,,2.3787213690000044,2.3687720000000003,275597,,False,0,False,0,0,,,,,,,no economical verified transformation,113
+regression_fresh,N4,learned,certified_exact,True,True,True,6466057,6466057,lazy,,4.456863113999816,4.4356100000000005,275597,,False,0,False,0,0,,,,,,,no economical verified transformation,113
+regression_fresh,S1,baseline,unresolved,False,False,False,,3,lazy,,0.4409089490000042,0.43836899999999995,150000,,False,0,False,0,0,,,,,lower,expected static value,,0
+regression_fresh,S1,empty,unresolved,False,False,False,,3,lazy,,0.45499282300011146,0.45184899999999995,150018,,False,0,False,0,0,,,,,lower,expected static value,expected static value,37
+regression_fresh,S1,learned,unresolved,False,False,False,,3,lazy,,0.39583423299995957,0.383834,150018,,False,0,False,0,0,,,,,lower,expected static value,expected static value,37
+regression_fresh,S2,baseline,certified_exact,True,True,True,10,10,lazy,,0.699414010000055,0.686179,112482,,False,0,False,0,0,,,,,,,,0
+regression_fresh,S2,empty,certified_exact,True,True,True,10,10,synthesized,preferred_cover,0.4710318180000286,0.466741,38804,,False,0,False,0,1,1,,1125899906842624,,,,,19442
+regression_fresh,S2,learned,certified_exact,True,True,True,10,10,synthesized,preferred_cover,0.4112548630000674,0.397803,38804,,False,0,False,0,1,1,,1125899906842624,,,,,19442
+regression_fresh,S3,baseline,unresolved,False,False,False,,52,lazy,,1.643240083000137,1.635302,150000,,False,0,False,0,0,,,,,continuation,paid cap,,0
+regression_fresh,S3,empty,certified_exact,True,True,True,52,52,synthesized,preferred_cover,1.330823774999999,1.324478,119182,,False,0,False,0,2,45,,1298074214633706907132624082305024,,,,,67055
+regression_fresh,S3,learned,certified_exact,True,True,True,52,52,synthesized,preferred_cover,1.451231215000007,1.4374,124588,,False,0,False,1080,2,45,,1298074214633706907132624082305024,,,,,72461
+regression_fresh,S4,baseline,certified_exact,True,True,True,1950596573640,1950596573640,lazy,,0.9820358560000386,0.9773759999999999,43940,,False,0,False,0,0,,,,,,,,0
+regression_fresh,S4,empty,certified_exact,True,True,True,1950596573640,1950596573640,synthesized,residual_statistic,1.0560486710000987,1.0435889999999999,26644,,False,0,False,0,0,1311,2260,,,,,,13555
+regression_fresh,S4,learned,certified_exact,True,True,True,1950596573640,1950596573640,synthesized,residual_statistic,1.0546031930000481,1.030254,26644,,False,0,False,0,0,1311,2260,,,,,,13555
+new_evaluate,01,baseline,certified_exact,True,True,True,57,57,lazy,,0.5754667909998261,0.566158,586,,False,0,False,0,0,,,,,,,,0
+new_evaluate,01,empty,certified_exact,True,True,True,57,57,lazy,,0.4336963250000281,0.429832,651,,False,0,False,0,0,,,,,,,no economical verified transformation,65
+new_evaluate,01,learned,certified_exact,True,True,True,57,57,lazy,,0.62198801500017,0.616947,651,,False,0,False,0,0,,,,,,,no economical verified transformation,65
+new_evaluate,02,baseline,certified_exact,True,True,True,294,294,lazy,,0.598234218000016,0.594648,606,,False,0,False,0,0,,,,,,,,0
+new_evaluate,02,empty,certified_exact,True,True,True,294,294,synthesized,integer_fibre,0.6361469060000218,0.6283259999999999,166,,False,0,False,0,0,,,961,1,,,,83
+new_evaluate,02,learned,certified_exact,True,True,True,294,294,synthesized,integer_fibre,0.7507962480001424,0.739565,166,,False,0,False,0,0,,,961,1,,,,83
+new_evaluate,03,baseline,certified_exact,True,True,True,48,48,lazy,,0.4481341660000453,0.44484199999999996,3790,,False,0,False,0,0,,,,,,,,0
+new_evaluate,03,empty,certified_exact,True,True,True,48,48,synthesized,residual_statistic,0.4600448959999994,0.450395,2405,,False,0,False,0,0,41,27,,,,,,1271
+new_evaluate,03,learned,certified_exact,True,True,True,48,48,synthesized,residual_statistic,0.4000378829998681,0.387938,2405,,False,0,False,0,0,41,27,,,,,,1271
+new_evaluate,04,baseline,certified_exact,True,True,True,6020,6020,literal,,0.29339011000001847,0.286363,1255,,False,0,False,0,0,,,,,,,,0
+new_evaluate,04,empty,certified_exact,True,True,True,6020,6020,literal,,0.4808546449999085,0.471648,1284,,False,0,False,0,0,,,,,,,expected static value,29
+new_evaluate,04,learned,certified_exact,True,True,True,6020,6020,literal,,0.7610381059998872,0.750497,1284,,False,0,False,0,0,,,,,,,expected static value,29
+new_evaluate,05,baseline,certified_exact,True,True,True,816,816,lazy,,0.40172250099999474,0.38563699999999995,12860,,False,0,False,0,0,,,,,,,,0
+new_evaluate,05,empty,certified_exact,True,True,True,816,816,lazy,,0.44544269700008954,0.443984,14770,,False,0,False,0,0,,,,,,,no economical verified transformation,1910
+new_evaluate,05,learned,certified_exact,True,True,True,816,816,lazy,,0.382609180000145,0.367855,14770,,False,0,False,0,0,,,,,,,no economical verified transformation,1910
+new_evaluate,06,baseline,certified_exact,True,True,True,1050,1050,lazy,,0.3212065109999003,0.31585199999999997,4872,,False,0,False,0,0,,,,,,,,0
+new_evaluate,06,empty,certified_exact,True,True,True,1050,1050,synthesized,residual_statistic,0.35936279599991394,0.345954,4330,,False,0,False,0,0,54,61,,,,,,2196
+new_evaluate,06,learned,certified_exact,True,True,True,1050,1050,synthesized,residual_statistic,0.33336875300005886,0.332389,4330,,False,0,False,0,0,54,61,,,,,,2196
+new_evaluate,07,baseline,certified_exact,True,True,True,32,32,lazy,,0.791492400000152,0.7882349999999999,21498,,False,0,False,0,0,,,,,,,,0
+new_evaluate,07,empty,certified_exact,True,True,True,32,32,synthesized,residual_statistic,0.671470526000121,0.6604629999999999,14787,,False,0,False,0,0,137,49,,,,,,7435
+new_evaluate,07,learned,certified_exact,True,True,True,32,32,synthesized,residual_statistic,0.3512321210000664,0.33819,14787,,False,0,False,0,0,137,49,,,,,,7435
+new_evaluate,08,baseline,certified_exact,True,True,True,506,506,lazy,,0.33678012999985185,0.333127,15802,,False,0,False,0,0,,,,,,,,0
+new_evaluate,08,empty,certified_exact,True,True,True,506,506,lazy,,0.5458599339999637,0.5400590000000001,115802,,False,0,False,0,0,,,,,,,paid cap,100000
+new_evaluate,08,learned,certified_exact,True,True,True,506,506,lazy,,0.4712540909999916,0.456413,115802,,False,0,False,0,0,,,,,,,paid cap,100000
+new_evaluate,09,baseline,certified_exact,True,True,True,53,53,lazy,,0.4308840470000632,0.41544,14274,,False,0,False,0,0,,,,,,,,0
+new_evaluate,09,empty,certified_exact,True,True,True,53,53,synthesized,residual_statistic,0.2909223290000682,0.284399,6080,,False,0,False,0,0,493,210,,,,,,3115
+new_evaluate,09,learned,certified_exact,True,True,True,53,53,synthesized,residual_statistic,0.3569843780001065,0.35405699999999996,6080,,False,0,False,0,0,493,210,,,,,,3115
+new_evaluate,10,baseline,certified_exact,True,True,True,8,8,lazy,,0.4810451190001004,0.46377599999999997,28338,,False,0,False,0,0,,,,,,,,0
+new_evaluate,10,empty,certified_exact,True,True,True,8,8,synthesized,preferred_cover,0.4489638739999009,0.43282,6577,,False,0,False,0,2,5,,262144,,,,,3412
+new_evaluate,10,learned,certified_exact,True,True,True,8,8,synthesized,preferred_cover,0.49509370700002364,0.474275,6697,,False,0,False,16,2,5,,262144,,,,,3532
+new_evaluate,11,baseline,certified_exact,True,True,True,510,510,lazy,,0.558839541999987,0.5536099999999999,4990,,False,0,False,0,0,,,,,,,,0
+new_evaluate,11,empty,certified_exact,True,True,True,510,510,synthesized,residual_statistic,0.42968383700008417,0.420358,3629,,False,0,False,0,0,61,51,,,,,,1878
+new_evaluate,11,learned,certified_exact,True,True,True,510,510,synthesized,residual_statistic,0.3685117889999674,0.35427699999999995,3629,,False,0,False,0,0,61,51,,,,,,1878
+new_evaluate,12,baseline,certified_exact,True,True,True,8,8,lazy,,0.5349651940000513,0.519771,14994,,False,0,False,0,0,,,,,,,,0
+new_evaluate,12,empty,certified_exact,True,True,True,8,8,synthesized,preferred_cover,0.3672328729999208,0.365316,5330,,False,0,False,0,1,1,,65536,,,,,2701
+new_evaluate,12,learned,certified_exact,True,True,True,8,8,synthesized,preferred_cover,0.45612608499982343,0.45270699999999997,5330,,False,0,False,0,1,1,,65536,,,,,2701
+new_evaluate,13,baseline,certified_exact,True,True,True,761/280,761/280,lazy,,0.5180171849999624,0.510741,202,,False,0,False,0,0,,,,,,,,0
+new_evaluate,13,empty,certified_exact,True,True,True,761/280,761/280,lazy,,0.4028721739998673,0.388019,234,,False,0,False,0,0,,,,,,,no economical verified transformation,32
+new_evaluate,13,learned,certified_exact,True,True,True,761/280,761/280,lazy,,0.32339076000016576,0.32208899999999996,234,,False,0,False,0,0,,,,,,,no economical verified transformation,32
+new_evaluate,14,baseline,certified_exact,True,True,True,False,False,lazy,,0.36703041999999186,0.352761,354,,False,0,False,0,0,,,,,,,,0
+new_evaluate,14,empty,certified_exact,True,True,True,False,False,lazy,,0.3363982850000866,0.33055999999999996,445,,False,0,False,0,0,,,,,,,no economical verified transformation,91
+new_evaluate,14,learned,certified_exact,True,True,True,False,False,lazy,,0.39425285499987694,0.38098,445,,False,0,False,0,0,,,,,,,no economical verified transformation,91
+new_evaluate,15,baseline,certified_exact,True,True,True,False,False,real-cells,,0.6106222880000587,0.599332,151,,False,0,False,0,0,,,,,,,,0
+new_evaluate,15,empty,certified_exact,True,True,True,False,False,real-cells,,1.0388526939998428,1.026691,151,,False,0,False,0,0,,,,,,,,0
+new_evaluate,15,learned,certified_exact,True,True,True,False,False,real-cells,,0.9189323160001095,0.905048,151,,False,0,False,0,0,,,,,,,,0
+new_evaluate,16,baseline,certified_exact,True,True,True,2,2,real-cells,,1.0343237330000647,1.0200479999999998,361,,False,0,False,0,0,,,,,,,,0
+new_evaluate,16,empty,certified_exact,True,True,True,2,2,real-cells,,0.7187272720000237,0.707943,386,,False,0,False,0,0,,,,,,,nonaffine objective,25
+new_evaluate,16,learned,certified_exact,True,True,True,2,2,real-cells,,0.915856678999944,0.9039119999999999,386,,False,0,False,0,0,,,,,,,nonaffine objective,25
+new_design,01,compatibility,certified_construction,True,True,True,,construction,v185-construction,,0.4526726190001682,0.442605,5424,,False,0,False,0,0,427,,,,,verified construction,,0
+new_design,02,compatibility,certified_construction,True,True,True,,construction,v185-construction,,0.3866135299999769,0.37274599999999997,8524,,False,0,False,0,0,847,,,,,verified construction,,0
+new_design,03,compatibility,certified_construction,True,True,True,,construction,v185-construction,,0.29449565999993865,0.290388,894,,False,0,False,0,0,112,,,,,verified construction,,0
+new_design,04,compatibility,unresolved,False,False,False,,construction,v185-construction,,0.9419150239998544,0.929661,30000,,False,0,False,0,0,5373,,,,,paid cap,,0
+new_design,05,compatibility,certified_construction,True,True,True,,construction,v185-construction,,0.280669319000026,0.26470699999999997,63,,False,0,False,0,0,14,,,,,verified construction,,0
+new_design,06,compatibility,certified_construction,True,True,True,,construction,v185-construction,,0.2756519089998619,0.269823,41,,False,0,False,0,0,12,,,,,verified construction,,0
+new_design,07,compatibility,certified_construction,True,True,True,,construction,v185-construction,,0.33868423300009454,0.32928199999999996,171,,False,0,False,0,0,22,,,,,verified construction,,0
+new_design,08,compatibility,certified_construction,True,True,True,,construction,v185-construction,,0.33853693500009285,0.326285,624,,False,0,False,0,0,110,,,,,verified construction,,0
+new_design,09,compatibility,certified_construction,True,True,True,,construction,v185-construction,,0.3811305110000376,0.36780399999999996,432,,False,0,False,0,0,53,,,,,verified construction,,0
+new_design,10,compatibility,unresolved,False,False,False,,construction,v185-construction,,0.4334286840000914,0.426346,30000,,False,0,False,0,0,3872,,,,,paid cap,,0
+new_design,11,compatibility,certified_construction,True,True,True,,construction,v185-construction,,0.25881646999982877,0.254232,3860,,False,0,False,0,0,269,,,,,verified construction,,0
+new_design,12,compatibility,unresolved,False,False,False,,construction,v185-construction,,0.5018341449999753,0.493301,30000,,False,0,False,0,0,3408,,,,,paid cap,,0
+fresh_transfer,01,baseline,certified_exact,True,True,True,12582912,12582912,lazy,,0.3988319549998778,0.388664,24778,,False,0,False,0,0,,,,,,,,0
+fresh_transfer,01,empty,certified_exact,True,True,True,12582912,12582912,synthesized,residual_statistic,0.3823343639999166,0.36440599999999995,10453,,False,0,False,0,0,89,44,,,,,,5856
+fresh_transfer,01,learned,certified_exact,True,True,True,12582912,12582912,synthesized,residual_statistic,0.29783970700009377,0.29009599999999997,10453,,False,0,False,0,0,89,44,,,,,,5856
+fresh_transfer,02,baseline,certified_exact,True,True,True,21192497,21192497,lazy,,0.5021252869998989,0.496534,52446,,False,0,False,0,0,,,,,,,,0
+fresh_transfer,02,empty,certified_exact,True,True,True,21192497,21192497,synthesized,residual_statistic,0.3263292200001615,0.321663,9779,,False,0,False,0,0,150,74,,,,,,5436
+fresh_transfer,02,learned,certified_exact,True,True,True,21192497,21192497,synthesized,residual_statistic,0.30326728899990485,0.29022299999999995,9779,,False,0,False,0,0,150,74,,,,,,5436
+fresh_transfer,03,baseline,certified_exact,True,True,True,1006632960,1006632960,lazy,,0.27631510500009426,0.268132,8106,,False,0,False,0,0,,,,,,,,0
+fresh_transfer,03,empty,certified_exact,True,True,True,1006632960,1006632960,synthesized,residual_statistic,0.27616306499999155,0.275721,5189,,False,0,False,0,0,70,66,,,,,,2804
+fresh_transfer,03,learned,certified_exact,True,True,True,1006632960,1006632960,synthesized,residual_statistic,0.33974925799998346,0.32122,5189,,False,0,False,0,0,70,66,,,,,,2804
+fresh_transfer,04,baseline,certified_exact,True,True,True,66,66,lazy,,0.7345458650002001,0.731729,146330,,False,0,False,0,0,,,,,,,,0
+fresh_transfer,04,empty,certified_exact,True,True,True,66,66,synthesized,preferred_cover,0.3787199920000148,0.372,16224,,False,0,False,0,2,129,,274877906944,,,,,11301
+fresh_transfer,04,learned,certified_exact,True,True,True,66,66,synthesized,preferred_cover,0.31875468099997306,0.314767,19426,,False,0,False,544,2,129,,274877906944,,,,,14503
+fresh_transfer,05,baseline,certified_exact,True,True,True,19944,19944,lazy,,0.4001280570000745,0.39354199999999995,9308,,False,0,False,0,0,,,,,,,,0
+fresh_transfer,05,empty,certified_exact,True,True,True,19944,19944,synthesized,residual_statistic,0.36750950100008595,0.365651,6382,,False,0,False,0,0,265,203,,,,,,3299
+fresh_transfer,05,learned,certified_exact,True,True,True,19944,19944,synthesized,residual_statistic,0.29326913800014154,0.29051699999999997,6382,,False,0,False,0,0,265,203,,,,,,3299
+fresh_transfer,06,baseline,certified_exact,True,True,True,3784770539550,3784770539550,lazy,,0.8254811599999812,0.81243,48546,,False,0,False,0,0,,,,,,,,0
+fresh_transfer,06,empty,certified_exact,True,True,True,3784770539550,3784770539550,synthesized,residual_statistic,0.3507932319998872,0.344558,28563,,False,0,False,0,0,1286,2214,,,,,,14561
+fresh_transfer,06,learned,certified_exact,True,True,True,3784770539550,3784770539550,synthesized,residual_statistic,0.42624448299989126,0.424109,28563,,False,0,False,0,0,1286,2214,,,,,,14561
+fresh_transfer,07,baseline,certified_exact,True,True,True,2176782336,2176782336,lazy,,0.25833717799991973,0.254273,3188,,False,0,False,0,0,,,,,,,,0
+fresh_transfer,07,empty,certified_exact,True,True,True,2176782336,2176782336,synthesized,residual_statistic,0.3234726509999746,0.31160999999999994,3115,,False,0,False,0,0,48,55,,,,,,1756
+fresh_transfer,07,learned,certified_exact,True,True,True,2176782336,2176782336,synthesized,residual_statistic,0.28901732099984656,0.28200699999999995,3115,,False,0,False,0,0,48,55,,,,,,1756
+fresh_transfer,08,baseline,certified_exact,True,True,True,14348907,14348907,lazy,,0.47522054600017327,0.469529,6596,,False,0,False,0,0,,,,,,,,0
+fresh_transfer,08,empty,certified_exact,True,True,True,14348907,14348907,synthesized,residual_statistic,0.46137578399998347,0.45246899999999995,8065,,False,0,False,0,0,75,29,,,,,,4633
+fresh_transfer,08,learned,certified_exact,True,True,True,14348907,14348907,synthesized,residual_statistic,0.42096655099999225,0.41920899999999994,8065,,False,0,False,0,0,75,29,,,,,,4633
+fresh_transfer,09,baseline,certified_exact,True,True,True,9565938,9565938,lazy,,0.4566821060000166,0.452027,21164,,False,0,False,0,0,,,,,,,,0
+fresh_transfer,09,empty,certified_exact,True,True,True,9565938,9565938,synthesized,residual_statistic,0.4585986580000281,0.447625,7165,,False,0,False,0,0,196,114,,,,,,3868
+fresh_transfer,09,learned,certified_exact,True,True,True,9565938,9565938,synthesized,residual_statistic,0.3676495449999493,0.35988099999999995,7165,,False,0,False,0,0,196,114,,,,,,3868
+fresh_transfer,10,baseline,unresolved,False,False,False,,49,lazy,,1.0951707570000053,1.079909,150000,,False,0,False,0,0,,,,,continuation,paid cap,,0
+fresh_transfer,10,empty,certified_exact,True,True,True,49,49,synthesized,preferred_cover,0.3875591450000684,0.372158,12982,,False,0,False,0,2,15,,268435456,,,,,6904
+fresh_transfer,10,learned,certified_exact,True,True,True,49,49,synthesized,preferred_cover,0.3207641499998317,0.317332,13809,,False,0,False,0,2,15,,268435456,,,,,7731
+fresh_breadth,11,baseline,certified_exact,True,True,True,49734,49734,literal,,0.2736400720000347,0.258782,11455,,False,0,False,0,0,,,,,,,,0
+fresh_breadth,11,empty,certified_exact,True,True,True,49734,49734,literal,,0.44241752999982964,0.438899,11484,,False,0,False,0,0,,,,,,,expected static value,29
+fresh_breadth,11,learned,certified_exact,True,True,True,49734,49734,literal,,0.3499626210000315,0.336566,11484,,False,0,False,0,0,,,,,,,expected static value,29
+fresh_breadth,12,baseline,certified_exact,True,True,True,122032839973446667/33335865828037825,122032839973446667/33335865828037825,lazy,,0.26020350199996756,0.254386,608,,False,0,False,0,0,,,,,,,,0
+fresh_breadth,12,empty,certified_exact,True,True,True,122032839973446667/33335865828037825,122032839973446667/33335865828037825,lazy,,0.27434059199981675,0.26545199999999997,667,,False,0,False,0,0,,,,,,,no economical verified transformation,59
+fresh_breadth,12,learned,certified_exact,True,True,True,122032839973446667/33335865828037825,122032839973446667/33335865828037825,lazy,,0.4311577240000588,0.41916,667,,False,0,False,0,0,,,,,,,no economical verified transformation,59
+fresh_breadth,13,baseline,certified_exact,True,True,True,1,1,lazy,,0.38019404799979384,0.367463,17126,,False,0,False,0,0,,,,,,,,0
+fresh_breadth,13,empty,certified_exact,True,True,True,1,1,lazy,,0.5021296750001056,0.48783999999999994,117126,,False,0,False,0,0,,,,,,,paid cap,100000
+fresh_breadth,13,learned,certified_exact,True,True,True,1,1,lazy,,0.4565929870000218,0.445502,117126,,False,0,False,0,0,,,,,,,paid cap,100000
+fresh_breadth,14,baseline,certified_exact,True,True,True,480,480,lazy,,0.6741582940001081,0.672688,48516,,False,0,False,0,0,,,,,,,,0
+fresh_breadth,14,empty,certified_exact,True,True,True,480,480,synthesized,residual_statistic,0.4892380950000188,0.47779799999999994,17223,,False,0,False,0,0,206,242,,,,,,8653
+fresh_breadth,14,learned,certified_exact,True,True,True,480,480,synthesized,residual_statistic,0.35428881000007095,0.353573,17223,,False,0,False,0,0,206,242,,,,,,8653
+fresh_breadth,15,baseline,certified_exact,True,True,True,120,120,lazy,,0.48864714800015463,0.475118,15342,,False,0,False,0,0,,,,,,,,0
+fresh_breadth,15,empty,certified_exact,True,True,True,120,120,synthesized,residual_statistic,0.46982976899994355,0.46528699999999995,22484,,False,0,False,0,0,486,100,,,,,,11593
+fresh_breadth,15,learned,certified_exact,True,True,True,120,120,synthesized,residual_statistic,0.36555066500000066,0.360233,22484,,False,0,False,0,0,486,100,,,,,,11593
+fresh_breadth,16,baseline,certified_exact,True,True,True,63,63,lazy,,0.33521134900001925,0.31827300000000003,13526,,False,0,False,0,0,,,,,,,,0
+fresh_breadth,16,empty,certified_exact,True,True,True,63,63,lazy,,0.3678611259999798,0.353564,14209,,False,0,False,0,0,,,,,,,no economical verified transformation,683
+fresh_breadth,16,learned,certified_exact,True,True,True,63,63,lazy,,0.4122243910001089,0.402626,14209,,False,0,False,0,0,,,,,,,no economical verified transformation,683
+fresh_breadth,17,baseline,certified_exact,True,True,True,51837,51837,lazy,,1.2534798330000285,1.238759,95144,,False,0,False,0,0,,,,,,,,0
+fresh_breadth,17,empty,certified_exact,True,True,True,51837,51837,synthesized,residual_statistic,0.4556104220000634,0.44712799999999997,46917,,False,0,False,0,0,5282,3695,,,,,,23646
+fresh_breadth,17,learned,certified_exact,True,True,True,51837,51837,synthesized,residual_statistic,0.3960668209999767,0.39275099999999996,46917,,False,0,False,0,0,5282,3695,,,,,,23646
+fresh_breadth,18,baseline,certified_exact,True,True,True,4,4,real-cells,,1.0434649100000115,1.032989,345,,False,0,False,0,0,,,,,,,,0
+fresh_breadth,18,empty,certified_exact,True,True,True,4,4,real-cells,,1.0382673660001274,1.0320079999999998,364,,False,0,False,0,0,,,,,,,nonaffine objective,19
+fresh_breadth,18,learned,certified_exact,True,True,True,4,4,real-cells,,0.7636184649998086,0.7547470000000001,364,,False,0,False,0,0,,,,,,,nonaffine objective,19
+fresh_breadth,19,baseline,certified_exact,True,True,True,4,4,real-cells,,0.8478648039999825,0.8398319999999999,555,,False,0,False,0,0,,,,,,,,0
+fresh_breadth,19,empty,certified_exact,True,True,True,4,4,real-cells,,0.9376567300000715,0.9217629999999999,555,,False,0,False,0,0,,,,,,,,0
+fresh_breadth,19,learned,certified_exact,True,True,True,4,4,real-cells,,1.6367560809999304,1.6237570000000001,555,,False,0,False,0,0,,,,,,,,0
+fresh_breadth,20,baseline,certified_exact,True,True,True,108108,108108,lazy,,0.3814833619999263,0.367499,1356,,False,0,False,0,0,,,,,,,,0
+fresh_breadth,20,empty,certified_exact,True,True,True,108108,108108,lazy,,0.3716518680000718,0.368515,1427,,False,0,False,0,0,,,,,,,no economical verified transformation,71
+fresh_breadth,20,learned,certified_exact,True,True,True,108108,108108,lazy,,0.3490298110000367,0.333588,1427,,False,0,False,0,0,,,,,,,no economical verified transformation,71
+v187_symbolic,01,baseline,certified_exact,True,True,True,19801980198,19801980198,lazy,,0.31181152999988626,0.30423999999999995,4012,,False,0,False,0,0,,,,,,,,0
+v187_symbolic,01,empty,certified_exact,True,True,True,19801980198,19801980198,lazy,,0.3390479279998999,0.33180899999999997,4114,,False,0,False,0,0,,,,,,,no economical verified transformation,102
+v187_symbolic,01,learned,certified_exact,True,True,True,19801980198,19801980198,lazy,,0.367941478000148,0.353888,4114,,False,0,False,0,0,,,,,,,no economical verified transformation,102
+v187_symbolic,02,baseline,certified_exact,True,True,True,133333333,133333333,lazy,,0.39568635099999483,0.391445,1272,,False,0,False,0,0,,,,,,,,0
+v187_symbolic,02,empty,certified_exact,True,True,True,133333333,133333333,lazy,,0.29854974399995626,0.288676,1371,,False,0,False,0,0,,,,,,,no economical verified transformation,99
+v187_symbolic,02,learned,certified_exact,True,True,True,133333333,133333333,lazy,,0.6682273910000731,0.648985,1371,,False,0,False,0,0,,,,,,,no economical verified transformation,99
+v187_symbolic,03,baseline,certified_exact,True,True,True,737900234,737900234,lazy,,0.586613970000144,0.5810339999999999,9918,,False,0,False,0,0,,,,,,,,0
+v187_symbolic,03,empty,certified_exact,True,True,True,737900234,737900234,lazy,,0.8812299450000864,0.8794059999999999,10032,,False,0,False,0,0,,,,,,,no economical verified transformation,114
+v187_symbolic,03,learned,certified_exact,True,True,True,737900234,737900234,lazy,,0.8223390450000352,0.81035,10032,,False,0,False,0,0,,,,,,,no economical verified transformation,114
+v187_symbolic,04,baseline,certified_exact,True,True,True,-999999999830,-999999999830,lazy,,0.38773236700012603,0.385352,618,,False,0,False,0,0,,,,,,,,0
+v187_symbolic,04,empty,certified_exact,True,True,True,-999999999830,-999999999830,synthesized,integer_fibre,0.5459379730000364,0.540214,166,,False,0,False,0,0,,,2000000000001,1,,,,83
+v187_symbolic,04,learned,certified_exact,True,True,True,-999999999830,-999999999830,synthesized,integer_fibre,0.4396417810000912,0.435563,166,,False,0,False,0,0,,,2000000000001,1,,,,83
+v187_symbolic,05,baseline,certified_exact,True,True,True,123076923,123076923,lazy,,0.9363355160000992,0.9247719999999999,1376,,False,0,False,0,0,,,,,,,,0
+v187_symbolic,05,empty,certified_exact,True,True,True,123076923,123076923,lazy,,0.3964846500000476,0.393499,1447,,False,0,False,0,0,,,,,,,no economical verified transformation,71
+v187_symbolic,05,learned,certified_exact,True,True,True,123076923,123076923,lazy,,0.3829865320001318,0.37034100000000003,1447,,False,0,False,0,0,,,,,,,no economical verified transformation,71
+v187_symbolic,06,baseline,certified_exact,True,True,True,5,5,real-cells,,0.960773897000081,0.949301,795,,False,0,False,0,0,,,,,,,,0
+v187_symbolic,06,empty,certified_exact,True,True,True,5,5,real-cells,,1.2034626350000508,1.191986,795,,False,0,False,0,0,,,,,,,,0
+v187_symbolic,06,learned,certified_exact,True,True,True,5,5,real-cells,,1.3860436969998773,1.376343,795,,False,0,False,0,0,,,,,,,,0
+v187_symbolic,07,baseline,certified_exact,True,True,True,9,9,real-cells,,1.3126503629998751,1.298233,661,,False,0,False,0,0,,,,,,,,0
+v187_symbolic,07,empty,certified_exact,True,True,True,9,9,real-cells,,1.223559122999859,1.209465,680,,False,0,False,0,0,,,,,,,nonaffine objective,19
+v187_symbolic,07,learned,certified_exact,True,True,True,9,9,real-cells,,1.063751381999964,1.052417,680,,False,0,False,0,0,,,,,,,nonaffine objective,19
+v187_symbolic,08,baseline,certified_exact,True,True,True,True,True,real-box,,0.5360800660000677,0.5299139999999999,7124,,False,0,False,0,0,,,,,,,,0
+v187_symbolic,08,empty,certified_exact,True,True,True,True,True,real-box,,0.553724733000081,0.541449,7124,,False,0,False,0,0,,,,,,,,0
+v187_symbolic,08,learned,certified_exact,True,True,True,True,True,real-box,,0.29159398200022224,0.281033,7124,,False,0,False,0,0,,,,,,,,0
+v187_breadth,09,baseline,unresolved,False,False,False,,32486,lazy,,1.857556698000053,1.844856,150000,,False,0,False,0,0,,,,,continuation,paid cap,,0
+v187_breadth,09,empty,certified_exact,True,True,True,32486,32486,synthesized,integer_fibre,0.8000605599997925,0.794082,37040,,False,0,False,0,0,,,2253001,1501,,,,18520
+v187_breadth,09,learned,certified_exact,True,True,True,32486,32486,synthesized,integer_fibre,0.7557136179998452,0.751495,37040,,False,0,False,0,0,,,2253001,1501,,,,18520
+v187_breadth,10,baseline,certified_exact,True,True,True,9301544,9301544,lazy,,0.669610227000021,0.665082,23326,,False,0,False,0,0,,,,,,,,0
+v187_breadth,10,empty,certified_exact,True,True,True,9301544,9301544,synthesized,residual_statistic,0.4040109620000294,0.39574299999999996,15424,,False,0,False,0,0,751,640,,,,,,7985
+v187_breadth,10,learned,certified_exact,True,True,True,9301544,9301544,synthesized,residual_statistic,0.3846278879998408,0.377859,15424,,False,0,False,0,0,751,640,,,,,,7985
+v187_breadth,11,baseline,certified_exact,True,True,True,63,63,lazy,,0.7210228239998742,0.7105409999999999,27808,,False,0,False,0,0,,,,,,,,0
+v187_breadth,11,empty,certified_exact,True,True,True,63,63,synthesized,preferred_cover,0.47035300500010635,0.464711,17023,,False,0,False,0,1,1,,34359738368,,,,,8571
+v187_breadth,11,learned,certified_exact,True,True,True,63,63,synthesized,preferred_cover,0.4588411330000781,0.442695,17023,,False,0,False,0,1,1,,34359738368,,,,,8571
+v187_breadth,12,baseline,unresolved,False,False,False,,479306,lazy,,1.7152350569999726,1.6959089999999999,150000,,False,0,False,0,0,,,,,continuation,paid cap,,0
+v187_breadth,12,empty,certified_exact,True,True,True,479306,479306,synthesized,residual_statistic,0.44211430900008963,0.42994999999999994,161579,,False,0,False,0,0,3769,10200,,,,,,80864
+v187_breadth,12,learned,certified_exact,True,True,True,479306,479306,synthesized,residual_statistic,0.5197508909998305,0.516875,161579,,False,0,False,0,0,3769,10200,,,,,,80864
+v187_breadth,13,baseline,certified_exact,True,True,True,403354,403354,literal,,0.3294295709999915,0.326851,42485,,False,0,False,0,0,,,,,,,,0
+v187_breadth,13,empty,certified_exact,True,True,True,403354,403354,literal,,0.4138336529999833,0.406187,42514,,False,0,False,0,0,,,,,,,expected static value,29
+v187_breadth,13,learned,certified_exact,True,True,True,403354,403354,literal,,0.5650043309999546,0.562599,42514,,False,0,False,0,0,,,,,,,expected static value,29
+v187_breadth,14,baseline,certified_exact,True,True,True,2907,2907,lazy,,0.844282757999963,0.841709,52104,,False,0,False,0,0,,,,,,,,0
+v187_breadth,14,empty,certified_exact,True,True,True,2907,2907,synthesized,residual_statistic,0.5042659629998525,0.497013,52691,,False,0,False,0,0,149,2701,,,,,,26418
+v187_breadth,14,learned,certified_exact,True,True,True,2907,2907,synthesized,residual_statistic,0.4616407190001155,0.45418,52691,,False,0,False,0,0,149,2701,,,,,,26418
+v187_breadth,15,baseline,certified_exact,True,True,True,720,720,lazy,,1.399423679000165,1.382477,32258,,False,0,False,0,0,,,,,,,,0
+v187_breadth,15,empty,certified_exact,True,True,True,720,720,synthesized,residual_statistic,0.50494125299997,0.48706699999999997,45680,,False,0,False,0,0,1443,329,,,,,,23480
+v187_breadth,15,learned,certified_exact,True,True,True,720,720,synthesized,residual_statistic,0.39878490799992505,0.39015299999999997,45680,,False,0,False,0,0,1443,329,,,,,,23480
+v187_breadth,16,baseline,certified_exact,True,True,True,True,True,real-box,,0.6278887230000691,0.6251869999999999,75810,,False,0,False,0,0,,,,,,,,0
+v187_breadth,16,empty,certified_exact,True,True,True,True,True,real-box,,0.548760934000029,0.535999,75810,,False,0,False,0,0,,,,,,,,0
+v187_breadth,16,learned,certified_exact,True,True,True,True,True,real-box,,0.5476711109999997,0.54521,75810,,False,0,False,0,0,,,,,,,,0
+v188_representation,01,baseline,unresolved,False,False,False,,2136752568371122332707540089125729,lazy,,2.227770868000107,2.211813,150000,,False,0,False,0,0,,,,,continuation,paid cap,,0
+v188_representation,01,empty,certified_exact,True,True,True,2136752568371122332707540089125729,2136752568371122332707540089125729,synthesized,integer_fibre,0.46247332200005076,0.460264,410,,False,0,False,0,0,,,2000000001,1,,,,205
+v188_representation,01,learned,certified_exact,True,True,True,2136752568371122332707540089125729,2136752568371122332707540089125729,synthesized,integer_fibre,0.33406588699995154,0.316159,410,,False,0,False,0,0,,,2000000001,1,,,,205
+v188_representation,02,baseline,unresolved,False,False,False,,2235432100,lazy,,1.4420741280000584,1.438034,150000,,False,0,False,0,0,,,,,continuation,paid cap,,0
+v188_representation,02,empty,certified_exact,True,True,True,2235432100,2235432100,synthesized,integer_fibre,0.3049962030002007,0.298742,1214,,False,0,False,0,0,,,82000000041,41,,,,607
+v188_representation,02,learned,certified_exact,True,True,True,2235432100,2235432100,synthesized,integer_fibre,0.3647084219999215,0.354502,1214,,False,0,False,0,0,,,82000000041,41,,,,607
+v188_representation,03,baseline,unresolved,False,False,False,,3639977303,lazy,,1.2782822860001488,1.273993,150000,,False,0,False,0,0,,,,,continuation,paid cap,,0
+v188_representation,03,empty,certified_exact,True,True,True,3639977303,3639977303,synthesized,integer_fibre,0.49107363799998893,0.487351,36448,,False,0,False,0,0,,,1001000000000,1001,,,,18224
+v188_representation,03,learned,certified_exact,True,True,True,3639977303,3639977303,synthesized,integer_fibre,0.3942607470000894,0.38214499999999996,36448,,False,0,False,0,0,,,1001000000000,1001,,,,18224
+v188_representation,04,baseline,certified_exact,True,True,True,-87676,-87676,lazy,,0.4550329410001268,0.444743,2972,,False,0,False,0,0,,,,,,,,0
+v188_representation,04,empty,certified_exact,True,True,True,-87676,-87676,synthesized,integer_fibre,0.2906838250000874,0.274436,4786,,False,0,False,0,0,,,1600000000080,80,,,,2393
+v188_representation,04,learned,certified_exact,True,True,True,-87676,-87676,synthesized,integer_fibre,0.3205023010000332,0.308068,4786,,False,0,False,0,0,,,1600000000080,80,,,,2393
+v188_representation,05,baseline,unresolved,False,False,False,,21640618,lazy,,1.5905562709999685,1.573534,150000,,False,0,False,0,0,,,,,continuation,paid cap,,0
+v188_representation,05,empty,certified_exact,True,True,True,21640618,21640618,synthesized,integer_fibre,0.3055332029998681,0.290427,6674,,False,0,False,0,0,,,22500000000,225,,,,3337
+v188_representation,05,learned,certified_exact,True,True,True,21640618,21640618,synthesized,integer_fibre,0.3487893260000874,0.33587,6674,,False,0,False,0,0,,,22500000000,225,,,,3337
+v188_representation,06,baseline,unresolved,False,False,False,,16466961223856,lazy,,6.344554807000122,6.3341840000000005,141334,,False,0,False,0,0,,,,,,,,0
+v188_representation,06,empty,unresolved,False,False,False,,16466961223856,lazy,,3.4646143489999304,3.463247,200000,,False,0,False,0,0,,,,,continuation,paid cap,paid cap,100000
+v188_representation,06,learned,unresolved,False,False,False,,16466961223856,lazy,,4.188857095000003,4.174678999999999,200000,,False,0,False,0,0,,,,,continuation,paid cap,paid cap,100000
+v188_representation,07,baseline,certified_exact,True,True,True,1134728,1134728,lazy,,0.9498208330001034,0.9379759999999999,38622,,False,0,False,0,0,,,,,,,,0
+v188_representation,07,empty,certified_exact,True,True,True,1134728,1134728,synthesized,residual_statistic,0.6551123599999755,0.6532769999999999,12947,,False,0,False,0,0,636,519,,,,,,6668
+v188_representation,07,learned,certified_exact,True,True,True,1134728,1134728,synthesized,residual_statistic,0.38002531300003284,0.37193,12947,,False,0,False,0,0,636,519,,,,,,6668
+v188_representation,08,baseline,unresolved,False,False,False,,521606,lazy,,1.4648949729999003,1.458452,149999,,False,0,False,0,0,,,,,continuation,paid cap,,0
+v188_representation,08,empty,unresolved,False,False,False,,521606,lazy,,1.3776966790001097,1.3749829999999998,199999,,False,0,False,0,0,,,,,continuation,paid cap,paid cap,100000
+v188_representation,08,learned,unresolved,False,False,False,,521606,lazy,,1.0878789650000726,1.0785719999999999,199999,,False,0,False,0,0,,,,,continuation,paid cap,paid cap,100000
+v188_breadth,09,baseline,unresolved,False,False,False,,128,lazy,,1.4036578199998075,1.3895019999999998,150000,,False,0,False,0,0,,,,,continuation,paid cap,,0
+v188_breadth,09,empty,certified_exact,True,True,True,128,128,synthesized,preferred_cover,0.5526284160000614,0.539407,41435,,False,0,False,0,3,19,,36028797018963968,,,,,21860
+v188_breadth,09,learned,certified_exact,True,True,True,128,128,synthesized,preferred_cover,0.8206096520000301,0.809099,42914,,False,0,False,190,3,19,,36028797018963968,,,,,23339
+v188_breadth,10,baseline,certified_exact,True,True,True,52,52,lazy,,1.1768713559999924,1.164109,90350,,False,0,False,0,0,,,,,,,,0
+v188_breadth,10,empty,certified_exact,True,True,True,52,52,synthesized,preferred_cover,0.611065698999937,0.60531,13349,,False,0,False,0,1,39,,1073741824,,,,,8299
+v188_breadth,10,learned,certified_exact,True,True,True,52,52,synthesized,preferred_cover,0.30487680800001726,0.29635599999999995,15330,,False,0,False,0,1,39,,1073741824,,,,,10280
+v188_breadth,11,baseline,certified_exact,True,True,True,718000,718000,lazy,,0.5937335189998976,0.584788,30294,,False,0,False,0,0,,,,,,,,0
+v188_breadth,11,empty,certified_exact,True,True,True,718000,718000,synthesized,residual_statistic,0.3339145700001609,0.329388,29024,,False,0,False,0,0,1221,513,,,,,,14961
+v188_breadth,11,learned,certified_exact,True,True,True,718000,718000,synthesized,residual_statistic,0.36720493200004967,0.35896100000000003,29024,,False,0,False,0,0,1221,513,,,,,,14961
+v188_breadth,12,baseline,unresolved,False,False,False,,7 + 8*sqrt(943)/23,lazy,,0.33550264400014385,0.335019,14,,False,0,False,0,0,,,,,lower,nonfinite domain,,0
+v188_breadth,12,empty,certified_exact,True,True,True,7 + 8*sqrt(943)/23,7 + 8*sqrt(943)/23,synthesized,quadratic_identity,1.1538393770001676,1.142815,185,,False,0,False,0,0,,,,,,,,106
+v188_breadth,12,learned,certified_exact,True,True,True,7 + 8*sqrt(943)/23,7 + 8*sqrt(943)/23,synthesized,quadratic_identity,0.9648375239999041,0.9637009999999999,185,,False,0,False,0,0,,,,,,,,106
+v188_breadth,13,baseline,unresolved,False,False,False,,-5*sqrt(94)/4,lazy,,0.2905316189999212,0.284895,14,,False,0,False,0,0,,,,,lower,nonfinite domain,,0
+v188_breadth,13,empty,certified_exact,True,True,True,-5*sqrt(94)/4,-5*sqrt(94)/4,synthesized,quadratic_identity,1.2154446429999552,1.198994,275,,False,0,False,0,0,,,,,,,,163
+v188_breadth,13,learned,certified_exact,True,True,True,-5*sqrt(94)/4,-5*sqrt(94)/4,synthesized,quadratic_identity,0.9856650089998311,0.979035,275,,False,0,False,0,0,,,,,,,,163
+v188_breadth,14,baseline,unresolved,False,False,False,,1 + 2*sqrt(6),lazy,,0.27309168800002226,0.26601800000000003,14,,False,0,False,0,0,,,,,lower,nonfinite domain,,0
+v188_breadth,14,empty,unresolved,False,False,False,,1 + 2*sqrt(6),lazy,,0.9861477209999521,0.97317,97,,False,0,False,0,0,,,,,lower,nonfinite domain,no verified quadratic bound program,83
+v188_breadth,14,learned,unresolved,False,False,False,,1 + 2*sqrt(6),lazy,,0.9764655629999197,0.968544,97,,False,0,False,0,0,,,,,lower,nonfinite domain,no verified quadratic bound program,83
+v188_breadth,15,baseline,unresolved,False,False,False,,3,lazy,,0.3956053030001385,0.39347999999999994,150000,,False,0,False,0,0,,,,,lower,expected static value,,0
+v188_breadth,15,empty,unresolved,False,False,False,,3,lazy,,0.642067748000045,0.6335689999999999,150018,,False,0,False,0,0,,,,,lower,expected static value,expected static value,37
+v188_breadth,15,learned,unresolved,False,False,False,,3,lazy,,0.4161410099998193,0.41185799999999995,150018,,False,0,False,0,0,,,,,lower,expected static value,expected static value,37
+v188_breadth,16,baseline,unresolved,False,False,False,,3725,lazy,,1.1844829230001324,1.1830379999999998,150000,,False,0,False,0,0,,,,,continuation,paid cap,,0
+v188_breadth,16,empty,unresolved,False,False,False,,3725,lazy,,1.4858035029999428,1.468881,150711,,False,0,False,0,0,,,,,continuation,paid cap,no economical verified transformation,1422
+v188_breadth,16,learned,unresolved,False,False,False,,3725,lazy,,1.3848238240000228,1.383375,150711,,False,0,False,0,0,,,,,continuation,paid cap,no economical verified transformation,1422

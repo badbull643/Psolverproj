@@ -1,0 +1,433 @@
+cohort,mode,id,phase,description,cpu,wall,status,paid,reason,rows,possible,checked_cut_rows,interfaces,rejected_interfaces,collision_interfaces,strict_interfaces,witnessed_skips,offers,started,events,planner_paid,search_paid,score_rows,primitive_rows,primitive_cost,grammar_cost,used_definitions,depth,layers_completed,states,call_trials,seed_count,best_loss
+regression,v180-raw,01,direct,Direct negative threshold with unrelated guard,0.406022,0.4087215470008232,certified_cut,929,certified cut,75,True,75,8,4,4,0,0,0,0,0,0,27,0,105,1,1,,,,,,,
+regression,v180-raw,02,direct,Asymmetric interval with independent guard,0.26754,0.27366443699975207,certified_cut,710,certified cut,25,True,25,4,2,2,0,0,0,0,0,0,517,0,2555,2,2,,,,,,,
+regression,v180-raw,03,linear,Shifted difference under Boolean guard,0.203311,0.212673881000228,certified_cut,668,certified cut,50,True,50,8,6,6,0,0,0,0,0,0,32,0,625,1,1,,,,,,,
+regression,v180-raw,04,nonlinear,Squared total with shifted boundary,0.446874,0.4544053539993911,unresolved,30000,paid trial cap,25,True,0,4,3,3,0,0,0,0,0,0,29787,0,744500,,,,,,,,,
+regression,v180-raw,05,nonlinear,Sign of shifted product with guard,0.33913499999999996,0.3490775809987099,certified_cut,2179,certified cut,75,True,75,8,6,6,0,0,0,0,0,0,1257,0,31250,3,3,,,,,,,
+regression,v180-raw,06,nonlinear,Squared distance against shifted independent coordinate,0.6929139999999999,0.6973018890003004,unresolved,30000,paid trial cap,75,True,0,8,7,7,0,0,0,0,0,0,29028,0,2176500,,,,,,,,,
+regression,v180-raw,07,interaction,Difference of product and independent threshold,0.22838,0.242823036000118,certified_cut,2166,certified cut,75,True,75,8,7,7,0,0,0,0,0,0,1194,0,88950,2,2,,,,,,,
+regression,v180-raw,08,interaction,Four-input difference cross multiplication,0.25854699999999997,0.27314278300036676,certified_cut,3760,certified cut,81,True,81,16,15,15,0,0,0,0,0,0,1961,0,158112,3,3,,,,,,,
+regression,v180-raw,09,interaction,Three-input signed sum with repeated variable,0.5817140000000001,0.5923829700004717,unresolved,30000,paid trial cap,75,True,0,8,7,7,0,0,0,0,0,0,29028,0,2176500,,,,,,,,,
+regression,v180-raw,10,interaction,Product of difference with independent coordinate,0.237534,0.242596890000641,certified_cut,3232,certified cut,75,True,75,8,7,7,0,0,0,0,0,0,2260,0,168900,3,3,,,,,,,
+regression,v180-raw,11,interaction,Nested comparison and alternative equality,0.568441,0.5756634839999606,unresolved,30000,paid trial cap,75,True,0,8,7,7,0,0,0,0,0,0,29028,0,2176500,,,,,,,,,
+regression,v180-raw,12,interaction,Comparison of pair-product and signed sum,1.210422,1.2132783489996655,unresolved,30000,paid trial cap,81,True,0,16,15,15,0,0,0,0,0,0,28201,0,2283552,,,,,,,,,
+regression,v180-raw,13,boolean,Boolean disequality implication,0.24701499999999998,0.2581378359991504,certified_cut,467,certified cut,16,True,16,16,12,12,0,0,0,0,0,0,90,0,332,1,1,,,,,,,
+regression,v180-raw,14,boolean,Boolean agreement on guard,0.24250899999999997,0.24370547000035003,certified_cut,702,certified cut,16,True,16,16,12,12,0,0,0,0,0,0,325,0,1272,2,2,,,,,,,
+regression,v180-raw,15,pair,Pair sum compared to shifted threshold,0.457985,0.46972742800062406,unresolved,30000,paid trial cap,30,True,0,4,3,3,0,0,0,0,0,0,29746,0,892170,,,,,,,,,
+regression,v180-raw,16,pair,Pair product with cross coordinate guard,0.485893,0.5011948289993597,unresolved,30000,paid trial cap,30,True,0,4,3,3,0,0,0,0,0,0,29746,0,892170,,,,,,,,,
+regression,v180-raw,17,pair,Two pairs opposing coordinate inequalities,0.483498,0.4847934070003248,unresolved,30000,paid trial cap,30,True,0,4,3,3,0,0,0,0,0,0,29746,0,892170,,,,,,,,,
+regression,v180-raw,18,strict,Strict middle within two pair values,0.425161,0.4368040280005516,certified_cut,2443,certified cut,12,True,12,4,3,2,1,0,0,0,0,0,2336,0,27948,4,4,,,,,,,
+regression,v180-raw,19,strict,Empty antecedent and bounded conclusion,0.320439,0.33519842800160404,certified_cut,220,certified cut,25,True,25,4,1,0,1,0,0,0,0,0,27,0,105,1,1,,,,,,,
+regression,v180-raw,20,strict,Universal conclusion with masked integer guard,0.25833,0.2736410529996647,certified_cut,89,certified cut,10,True,10,4,1,0,1,0,0,0,0,0,7,0,2,1,1,,,,,,,
+regression,v180-raw,21,negative,Alternative violates comparison,0.32639599999999996,0.33326080400001956,certified_obstruction,1,certified global obstruction,25,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+regression,v180-raw,22,negative,Antecedent violates pair threshold,0.309291,0.3181811549984559,certified_obstruction,5,certified global obstruction,18,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+regression,v180-raw,23,negative,Only one middle row,0.21658099999999997,0.22825691899925005,certified_obstruction,3,certified global obstruction,3,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+regression,v180-raw,24,negative,Empty strict gap on Boolean,0.321084,0.3332671680000203,certified_obstruction,8,certified global obstruction,8,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+regression,v180-witness,01,direct,Direct negative threshold with unrelated guard,0.33225899999999997,0.3348202830002265,certified_cut,3934,certified cut,75,True,75,42,17,15,2,55,0,0,0,0,1,0,0,1,0,,,,,,,
+regression,v180-witness,02,direct,Asymmetric interval with independent guard,0.505556,0.5145076680000784,certified_cut,21309,certified cut,25,True,25,62,21,21,0,35,0,0,0,0,18658,0,56316,4,2,,,,,,,
+regression,v180-witness,03,linear,Shifted difference under Boolean guard,0.231477,0.24293228200076555,certified_cut,3266,certified cut,50,True,50,49,41,41,0,48,0,0,0,0,7,0,2,2,1,,,,,,,
+regression,v180-witness,04,nonlinear,Squared total with shifted boundary,0.216009,0.22782975699919916,certified_cut,2453,certified cut,25,True,25,46,38,37,1,51,0,0,0,0,302,0,4440,5,2,,,,,,,
+regression,v180-witness,05,nonlinear,Sign of shifted product with guard,0.44936899999999996,0.4557034580011532,unresolved,30000,paid trial cap,75,True,0,37,32,32,0,60,0,0,0,0,26262,0,376090,,,,,,,,,
+regression,v180-witness,06,nonlinear,Squared distance against shifted independent coordinate,0.718212,0.7273142019985244,unresolved,30000,paid trial cap,75,True,0,107,84,82,2,85,0,0,0,0,18482,0,1384575,,,,,,,,,
+regression,v180-witness,07,interaction,Difference of product and independent threshold,0.770226,0.7732206180007779,unresolved,30000,paid trial cap,75,True,0,66,41,41,0,126,0,0,0,0,21726,0,1263125,,,,,,,,,
+regression,v180-witness,08,interaction,Four-input difference cross multiplication,0.595685,0.6084469950001221,unresolved,30000,paid trial cap,81,True,0,67,64,64,0,125,0,0,0,0,22847,0,1503234,,,,,,,,,
+regression,v180-witness,09,interaction,Three-input signed sum with repeated variable,0.256552,0.2576321230008034,certified_cut,11010,certified cut,75,True,75,97,62,62,0,95,0,0,0,0,471,0,16240,5,3,,,,,,,
+regression,v180-witness,10,interaction,Product of difference with independent coordinate,0.23339,0.24274830300055328,certified_cut,9661,certified cut,75,True,75,70,41,41,0,122,0,0,0,0,1273,0,34182,5,3,,,,,,,
+regression,v180-witness,11,interaction,Nested comparison and alternative equality,0.749536,0.7579759710006329,unresolved,30000,paid trial cap,75,True,0,70,47,45,2,122,0,0,0,0,21216,0,1589625,,,,,,,,,
+regression,v180-witness,12,interaction,Comparison of pair-product and signed sum,0.458476,0.47040031500000623,unresolved,30000,paid trial cap,81,True,0,60,56,56,0,132,0,0,0,0,23073,0,1308672,,,,,,,,,
+regression,v180-witness,13,boolean,Boolean disequality implication,0.227433,0.2280474810013402,certified_cut,944,certified cut,16,True,16,27,25,24,1,70,0,0,0,0,7,0,2,2,1,,,,,,,
+regression,v180-witness,14,boolean,Boolean agreement on guard,0.330286,0.3339776789998723,certified_cut,1358,certified cut,16,True,16,50,49,48,1,47,0,0,0,0,7,0,2,2,1,,,,,,,
+regression,v180-witness,15,pair,Pair sum compared to shifted threshold,0.705442,0.7134797059989069,unresolved,30000,paid trial cap,30,True,0,65,64,64,0,32,0,0,0,0,26959,0,808590,,,,,,,,,
+regression,v180-witness,16,pair,Pair product with cross coordinate guard,0.867578,0.8775607330007915,unresolved,30000,paid trial cap,30,True,0,95,66,66,0,61,0,0,0,0,25372,0,304212,,,,,,,,,
+regression,v180-witness,17,pair,Two pairs opposing coordinate inequalities,0.43299299999999996,0.44406309999976656,unresolved,30000,paid trial cap,30,True,0,64,39,39,0,92,0,0,0,0,26469,0,661200,,,,,,,,,
+regression,v180-witness,18,strict,Strict middle within two pair values,0.254501,0.2593366169985529,certified_cut,6072,certified cut,12,True,12,131,126,21,105,61,0,0,0,0,3188,0,22267,7,3,,,,,,,
+regression,v180-witness,19,strict,Empty antecedent and bounded conclusion,0.33259099999999997,0.33426558899918746,certified_cut,3505,certified cut,25,True,25,97,16,0,16,0,0,0,0,0,1,0,0,1,0,,,,,,,
+regression,v180-witness,20,strict,Universal conclusion with masked integer guard,0.233142,0.24489439399985713,certified_cut,1719,certified cut,10,True,10,97,12,0,12,0,0,0,0,0,7,0,2,1,1,,,,,,,
+regression,v180-witness,21,negative,Alternative violates comparison,0.211001,0.21351520300049742,certified_obstruction,1,certified global obstruction,25,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+regression,v180-witness,22,negative,Antecedent violates pair threshold,0.22378,0.22733525599869608,certified_obstruction,5,certified global obstruction,18,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+regression,v180-witness,23,negative,Only one middle row,0.325082,0.3327842689996032,certified_obstruction,3,certified global obstruction,3,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+regression,v180-witness,24,negative,Empty strict gap on Boolean,0.224519,0.2280500610013405,certified_obstruction,8,certified global obstruction,8,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+regression,v181-direct,01,direct,Direct negative threshold with unrelated guard,0.39833799999999997,0.41075624200129823,certified_cut,259,certified cut,75,True,75,1,0,0,0,0,1,1,1,0,31,375,1725,1,1,,,,,,,
+regression,v181-direct,02,direct,Asymmetric interval with independent guard,0.338302,0.34906764199877216,certified_cut,1195,certified cut,25,True,25,1,0,0,0,0,1,1,5,0,1118,2050,27775,2,2,,,,,,,
+regression,v181-direct,03,linear,Shifted difference under Boolean guard,0.30570200000000003,0.3187527960017178,certified_cut,188,certified cut,50,True,50,1,0,0,0,0,1,1,1,0,35,400,1350,1,1,,,,,,,
+regression,v181-direct,04,nonlinear,Squared total with shifted boundary,0.7442249999999999,0.7573929539994424,unresolved,30000,paid cap,25,True,0,1,0,0,0,0,1,1,117,0,29923,40525,747900,,,,,,,,,
+regression,v181-direct,05,nonlinear,Sign of shifted product with guard,0.24109499999999998,0.24333631099943887,certified_cut,2595,certified cut,75,True,75,1,0,0,0,0,1,1,10,0,2367,27975,176925,3,3,,,,,,,
+regression,v181-direct,06,nonlinear,Squared distance against shifted independent coordinate,0.616122,0.6207616889987548,unresolved,30000,paid cap,75,True,0,1,0,0,0,0,1,1,117,0,29772,152550,2232300,,,,,,,,,
+regression,v181-direct,07,interaction,Difference of product and independent threshold,0.24648099999999998,0.2600086990005366,certified_cut,1437,certified cut,75,True,75,1,0,0,0,0,1,1,5,0,1209,6825,90075,2,2,,,,,,,
+regression,v181-direct,08,interaction,Four-input difference cross multiplication,0.271894,0.27378205800050637,certified_cut,2280,certified cut,81,True,81,1,0,0,0,0,1,1,8,0,2033,24138,163944,3,3,,,,,,,
+regression,v181-direct,09,interaction,Three-input signed sum with repeated variable,1.026905,1.0363092320003489,unresolved,30000,paid cap,75,True,0,1,0,0,0,0,1,1,117,0,29772,152550,2232300,,,,,,,,,
+regression,v181-direct,10,interaction,Product of difference with independent coordinate,0.366444,0.3794819960003224,certified_cut,2546,certified cut,75,True,75,1,0,0,0,0,1,1,10,0,2318,24900,173250,3,3,,,,,,,
+regression,v181-direct,11,interaction,Nested comparison and alternative equality,0.66211,0.675045449001118,unresolved,30000,paid cap,75,True,0,1,0,0,0,0,1,1,117,0,29772,152550,2232300,,,,,,,,,
+regression,v181-direct,12,interaction,Comparison of pair-product and signed sum,1.180199,1.1869975539993902,unresolved,30000,paid cap,81,True,0,1,0,0,0,0,1,1,117,0,29753,170181,2409264,,,,,,,,,
+regression,v181-direct,13,boolean,Boolean disequality implication,0.215021,0.22815349799930118,certified_cut,215,certified cut,16,True,16,1,0,0,0,0,1,1,1,0,163,800,2464,1,1,,,,,,,
+regression,v181-direct,14,boolean,Boolean agreement on guard,0.22386799999999998,0.23053452400017704,certified_cut,783,certified cut,16,True,16,1,0,0,0,0,1,1,3,0,731,1424,11552,2,2,,,,,,,
+regression,v181-direct,15,pair,Pair sum compared to shifted threshold,0.47751499999999997,0.4847262639996188,unresolved,30000,paid cap,30,True,0,1,0,0,0,0,1,1,117,0,29908,33930,897030,,,,,,,,,
+regression,v181-direct,16,pair,Pair product with cross coordinate guard,0.61074,0.6186157749998529,unresolved,30000,paid cap,30,True,0,1,0,0,0,0,1,1,117,0,29908,20250,897030,,,,,,,,,
+regression,v181-direct,17,pair,Two pairs opposing coordinate inequalities,0.834991,0.8436705990006885,unresolved,30000,paid cap,30,True,0,1,0,0,0,0,1,1,117,0,29908,20250,897030,,,,,,,,,
+regression,v181-direct,18,strict,Strict middle within two pair values,0.321097,0.3315660080006637,certified_cut,2374,certified cut,12,True,12,1,0,0,0,0,1,1,10,0,2336,1476,27948,4,4,,,,,,,
+regression,v181-direct,19,strict,Empty antecedent and bounded conclusion,0.21817199999999998,0.22745371900055034,certified_cut,105,certified cut,25,True,25,1,0,0,0,0,1,1,1,0,28,75,525,1,1,,,,,,,
+regression,v181-direct,20,strict,Universal conclusion with masked integer guard,0.240335,0.2431253850008943,certified_cut,40,certified cut,10,True,10,1,0,0,0,0,1,1,1,0,8,40,10,1,1,,,,,,,
+regression,v181-direct,21,negative,Alternative violates comparison,0.33013099999999995,0.33385774599992146,certified_obstruction,1,certified global obstruction,25,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+regression,v181-direct,22,negative,Antecedent violates pair threshold,0.237566,0.24276697800087277,certified_obstruction,5,certified global obstruction,18,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+regression,v181-direct,23,negative,Only one middle row,0.31368999999999997,0.31918469500124047,certified_obstruction,3,certified global obstruction,3,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+regression,v181-direct,24,negative,Empty strict gap on Boolean,0.31005499999999997,0.3180108910000854,certified_obstruction,8,certified global obstruction,8,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+regression,v181-adaptive,01,direct,Direct negative threshold with unrelated guard,0.31715,0.32007555899872386,certified_cut,259,certified cut,75,True,75,1,0,0,0,0,1,1,1,0,31,375,1725,1,1,,,,,,,
+regression,v181-adaptive,02,direct,Asymmetric interval with independent guard,0.28087799999999996,0.28875739599970984,certified_cut,4385,certified cut,25,True,25,39,14,14,0,34,24,10,16,1535,2773,1025,22440,4,3,,,,,,,
+regression,v181-adaptive,03,linear,Shifted difference under Boolean guard,0.303094,0.31795342700024776,certified_cut,188,certified cut,50,True,50,1,0,0,0,0,1,1,1,0,35,400,1350,1,1,,,,,,,
+regression,v181-adaptive,04,nonlinear,Squared total with shifted boundary,0.365902,0.3794925729998795,certified_cut,3963,certified cut,25,True,25,36,33,32,1,51,3,3,15,1536,2350,4735,52815,5,2,,,,,,,
+regression,v181-adaptive,05,nonlinear,Sign of shifted product with guard,0.368618,0.37874122699940926,certified_cut,5267,certified cut,75,True,75,27,25,25,0,49,2,2,19,2406,2633,8250,103450,3,3,,,,,,,
+regression,v181-adaptive,06,nonlinear,Squared distance against shifted independent coordinate,0.651425,0.665366406999965,unresolved,30000,paid cap,75,True,0,104,90,88,2,80,14,9,111,10000,19772,164475,1478100,,,,,,,,,
+regression,v181-adaptive,07,interaction,Difference of product and independent threshold,0.357345,0.3713307039997744,certified_cut,2612,certified cut,75,True,75,12,11,11,0,15,1,1,9,1175,1209,6825,90075,2,2,,,,,,,
+regression,v181-adaptive,08,interaction,Four-input difference cross multiplication,0.248588,0.2588840509997681,certified_cut,4368,certified cut,81,True,81,22,21,21,0,11,1,1,15,2088,2033,24138,163944,3,3,,,,,,,
+regression,v181-adaptive,09,interaction,Three-input signed sum with repeated variable,0.353057,0.3642781529997592,certified_cut,15996,certified cut,75,True,75,81,68,68,0,57,13,9,57,7361,8407,72675,535955,5,3,,,,,,,
+regression,v181-adaptive,10,interaction,Product of difference with independent coordinate,0.27160999999999996,0.2725724519987125,certified_cut,4291,certified cut,75,True,75,19,18,18,0,32,1,1,16,1745,2318,24900,173250,3,3,,,,,,,
+regression,v181-adaptive,11,interaction,Nested comparison and alternative equality,0.7261129999999999,0.7301620559992443,unresolved,30000,paid cap,75,True,0,77,53,51,2,122,24,9,113,8777,20995,120150,1569825,,,,,,,,,
+regression,v181-adaptive,12,interaction,Comparison of pair-product and signed sum,0.44948699999999997,0.45478997899954265,unresolved,30000,paid cap,81,True,0,75,70,70,0,132,5,5,112,7740,22013,133146,1289808,,,,,,,,,
+regression,v181-adaptive,13,boolean,Boolean disequality implication,0.244912,0.2597819630009326,certified_cut,215,certified cut,16,True,16,1,0,0,0,0,1,1,1,0,163,800,2464,1,1,,,,,,,
+regression,v181-adaptive,14,boolean,Boolean agreement on guard,0.230151,0.24284396300026856,certified_cut,2239,certified cut,16,True,16,30,25,24,1,7,5,5,9,900,1287,1836,13014,2,1,,,,,,,
+regression,v181-adaptive,15,pair,Pair sum compared to shifted threshold,0.7977920000000001,0.8009545619988785,unresolved,30000,paid cap,30,True,0,68,66,66,0,32,2,2,116,3022,26886,43170,806190,,,,,,,,,
+regression,v181-adaptive,16,pair,Pair product with cross coordinate guard,0.48221200000000003,0.49082219599949894,unresolved,30000,paid cap,30,True,0,98,68,68,0,61,29,9,116,4543,25365,34056,513594,,,,,,,,,
+regression,v181-adaptive,17,pair,Two pairs opposing coordinate inequalities,0.716671,0.7196283470002527,unresolved,30000,paid cap,30,True,0,67,41,41,0,92,25,9,116,3407,26501,44145,681395,,,,,,,,,
+regression,v181-adaptive,18,strict,Strict middle within two pair values,0.323948,0.3273229659989738,certified_cut,4855,certified cut,12,True,12,112,111,22,89,61,1,1,18,2481,2336,1476,27948,4,4,,,,,,,
+regression,v181-adaptive,19,strict,Empty antecedent and bounded conclusion,0.234329,0.2438086399997701,certified_cut,105,certified cut,25,True,25,1,0,0,0,0,1,1,1,0,28,75,525,1,1,,,,,,,
+regression,v181-adaptive,20,strict,Universal conclusion with masked integer guard,0.20326399999999997,0.21260487200015632,certified_cut,40,certified cut,10,True,10,1,0,0,0,0,1,1,1,0,8,40,10,1,1,,,,,,,
+regression,v181-adaptive,21,negative,Alternative violates comparison,0.227177,0.24280297099903692,certified_obstruction,1,certified global obstruction,25,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+regression,v181-adaptive,22,negative,Antecedent violates pair threshold,0.31762599999999996,0.3183189299998048,certified_obstruction,5,certified global obstruction,18,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+regression,v181-adaptive,23,negative,Only one middle row,0.217955,0.22761340599936375,certified_obstruction,3,certified global obstruction,3,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+regression,v181-adaptive,24,negative,Empty strict gap on Boolean,0.219265,0.2281676160000643,certified_obstruction,8,certified global obstruction,8,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+regression,v183-debt,01,direct,Direct negative threshold with unrelated guard,0.255148,0.25873593100004655,certified_cut,259,certified cut,75,True,75,1,0,0,0,0,1,1,1,0,31,375,1725,1,1,,,,,,,
+regression,v183-debt,02,direct,Asymmetric interval with independent guard,0.22964299999999999,0.2440874089988938,certified_cut,2424,certified cut,25,True,25,13,11,11,0,8,2,2,9,717,1630,2130,30305,2,2,,,,,,,
+regression,v183-debt,03,linear,Shifted difference under Boolean guard,0.207675,0.21291096599998127,certified_cut,188,certified cut,50,True,50,1,0,0,0,0,1,1,1,0,35,400,1350,1,1,,,,,,,
+regression,v183-debt,04,nonlinear,Squared total with shifted boundary,0.279834,0.2876644560001296,certified_cut,4475,certified cut,25,True,25,36,33,32,1,51,3,3,17,1536,2862,10795,68265,5,2,,,,,,,
+regression,v183-debt,05,nonlinear,Sign of shifted product with guard,0.38344,0.39443046000087634,certified_cut,4602,certified cut,75,True,75,16,14,14,0,23,2,2,17,1495,2879,28675,189550,3,3,,,,,,,
+regression,v183-debt,06,nonlinear,Squared distance against shifted independent coordinate,0.5233519999999999,0.5306175109999458,unresolved,30000,paid cap,75,True,0,104,90,88,2,80,14,14,111,10000,19772,179100,1477050,,,,,,,,,
+regression,v183-debt,07,interaction,Difference of product and independent threshold,0.226593,0.22837095699833299,certified_cut,1751,certified cut,75,True,75,5,4,4,0,0,1,1,6,314,1209,6825,90075,2,2,,,,,,,
+regression,v183-debt,08,interaction,Four-input difference cross multiplication,0.244164,0.2578198940009315,certified_cut,3454,certified cut,81,True,81,14,13,13,0,0,1,1,12,1174,2033,24138,163944,3,3,,,,,,,
+regression,v183-debt,09,interaction,Three-input signed sum with repeated variable,0.419153,0.42444476499986195,certified_cut,23243,certified cut,75,True,75,98,68,68,0,90,30,11,84,10000,13015,153885,920040,5,3,,,,,,,
+regression,v183-debt,10,interaction,Product of difference with independent coordinate,0.24384299999999998,0.25816830599978857,certified_cut,3140,certified cut,75,True,75,8,7,7,0,0,1,1,12,594,2318,24900,173250,3,3,,,,,,,
+regression,v183-debt,11,interaction,Nested comparison and alternative equality,0.5361109999999999,0.5455393579995871,unresolved,30000,paid cap,75,True,0,77,53,51,2,122,24,21,113,8777,20995,185175,1567725,,,,,,,,,
+regression,v183-debt,12,interaction,Comparison of pair-product and signed sum,0.568088,0.5776699650014052,unresolved,30000,paid cap,81,True,0,75,70,70,0,132,5,5,113,7740,22013,166896,1574037,,,,,,,,,
+regression,v183-debt,13,boolean,Boolean disequality implication,0.22450799999999999,0.23114055699988967,certified_cut,215,certified cut,16,True,16,1,0,0,0,0,1,1,1,0,163,800,2464,1,1,,,,,,,
+regression,v183-debt,14,boolean,Boolean agreement on guard,0.339048,0.3492905809998774,certified_cut,783,certified cut,16,True,16,1,0,0,0,0,1,1,3,0,731,1424,11552,2,2,,,,,,,
+regression,v183-debt,15,pair,Pair sum compared to shifted threshold,0.594,0.6047852739993687,unresolved,30000,paid cap,30,True,0,68,66,66,0,32,2,2,116,3022,26886,39150,806190,,,,,,,,,
+regression,v183-debt,16,pair,Pair product with cross coordinate guard,0.983771,0.9851535830002831,unresolved,30000,paid cap,30,True,0,98,68,68,0,61,29,29,116,4543,25365,34926,683610,,,,,,,,,
+regression,v183-debt,17,pair,Two pairs opposing coordinate inequalities,0.44689999999999996,0.45550129799994465,unresolved,30000,paid cap,30,True,0,67,41,41,0,92,25,25,116,3407,26501,43040,759690,,,,,,,,,
+regression,v183-debt,18,strict,Strict middle within two pair values,0.38442899999999997,0.39548916700005066,certified_cut,4329,certified cut,12,True,12,80,79,22,57,61,1,1,16,1955,2336,1476,27948,4,4,,,,,,,
+regression,v183-debt,19,strict,Empty antecedent and bounded conclusion,0.330057,0.3353329630008375,certified_cut,105,certified cut,25,True,25,1,0,0,0,0,1,1,1,0,28,75,525,1,1,,,,,,,
+regression,v183-debt,20,strict,Universal conclusion with masked integer guard,0.304829,0.3179601600004389,certified_cut,40,certified cut,10,True,10,1,0,0,0,0,1,1,1,0,8,40,10,1,1,,,,,,,
+regression,v183-debt,21,negative,Alternative violates comparison,0.21694899999999998,0.22820632900038618,certified_obstruction,1,certified global obstruction,25,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+regression,v183-debt,22,negative,Antecedent violates pair threshold,0.22461699999999998,0.22801985799924296,certified_obstruction,5,certified global obstruction,18,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+regression,v183-debt,23,negative,Only one middle row,0.233456,0.24326261399983196,certified_obstruction,3,certified global obstruction,3,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+regression,v183-debt,24,negative,Empty strict gap on Boolean,0.22258299999999998,0.22774457100058498,certified_obstruction,8,certified global obstruction,8,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+regression,v184-open,01,direct,Direct negative threshold with unrelated guard,0.25471699999999997,0.257589345001179,certified_cut,146,certified cut,75,True,75,,,,,,,,,,,,3225,1,1,0,1,0,29,0,8,0
+regression,v184-open,02,direct,Asymmetric interval with independent guard,0.321196,0.3234530839999934,certified_cut,629,certified cut,25,True,25,,,,,,,,,,,,13250,2,2,0,2,1,160,0,7,0
+regression,v184-open,03,linear,Shifted difference under Boolean guard,0.214487,0.22800775900032022,certified_cut,147,certified cut,50,True,50,,,,,,,,,,,,3350,1,1,0,1,0,37,0,8,0
+regression,v184-open,04,nonlinear,Squared total with shifted boundary,0.43422299999999997,0.4405265410005086,unresolved,30000,paid cap,25,True,0,,,,,,,,,,,,640600,,,0,3,2,6170,0,7,1
+regression,v184-open,05,nonlinear,Sign of shifted product with guard,0.5625469999999999,0.5766424310004368,certified_cut,25989,certified cut,75,True,75,,,,,,,,,,,,1749000,3,3,0,3,2,9004,0,8,0
+regression,v184-open,06,nonlinear,Squared distance against shifted independent coordinate,0.5990989999999999,0.6060840390000521,unresolved,30000,paid cap,75,True,0,,,,,,,,,,,,2002500,,,0,3,2,10212,0,8,10
+regression,v184-open,07,interaction,Difference of product and independent threshold,0.222961,0.2277648279996356,certified_cut,1519,certified cut,75,True,75,,,,,,,,,,,,100650,2,2,0,2,1,432,0,8,0
+regression,v184-open,08,interaction,Four-input difference cross multiplication,1.001185,1.0077760469994246,unresolved,30000,paid cap,81,True,0,,,,,,,,,,,,2239569,,,0,3,2,10434,0,9,6
+regression,v184-open,09,interaction,Three-input signed sum with repeated variable,0.930489,0.9402978369998891,certified_cut,27606,certified cut,75,True,75,,,,,,,,,,,,1855650,3,3,0,3,2,9592,0,8,0
+regression,v184-open,10,interaction,Product of difference with independent coordinate,0.607649,0.620493340999019,certified_cut,14723,certified cut,75,True,75,,,,,,,,,,,,1000650,3,3,0,3,2,4298,0,8,0
+regression,v184-open,11,interaction,Nested comparison and alternative equality,0.705897,0.7153618579995964,unresolved,30000,paid cap,75,True,0,,,,,,,,,,,,2002500,,,0,3,2,10212,0,8,1
+regression,v184-open,12,interaction,Comparison of pair-product and signed sum,0.69544,0.6974267699988559,unresolved,30000,paid cap,81,True,0,,,,,,,,,,,,2241513,,,0,3,2,10435,0,9,7
+regression,v184-open,13,boolean,Boolean disequality implication,0.31038,0.31844824600011634,certified_cut,422,certified cut,16,True,16,,,,,,,,,,,,5216,1,1,0,1,0,103,0,9,0
+regression,v184-open,14,boolean,Boolean agreement on guard,0.213974,0.2279908880009316,certified_cut,1457,certified cut,16,True,16,,,,,,,,,,,,21504,2,2,0,2,1,255,0,9,0
+regression,v184-open,15,pair,Pair sum compared to shifted threshold,0.503894,0.5212831930002721,unresolved,30000,paid cap,30,True,0,,,,,,,,,,,,806430,,,0,4,3,5627,0,7,1
+regression,v184-open,16,pair,Pair product with cross coordinate guard,0.8474019999999999,0.8501653460007219,unresolved,30000,paid cap,30,True,0,,,,,,,,,,,,792240,,,0,5,4,4529,0,7,3
+regression,v184-open,17,pair,Two pairs opposing coordinate inequalities,0.467462,0.4704979819998698,unresolved,30000,paid cap,30,True,0,,,,,,,,,,,,790710,,,0,5,4,4506,0,7,1
+regression,v184-open,18,strict,Strict middle within two pair values,0.41497399999999995,0.42541069100116147,certified_cut,9759,certified cut,12,True,12,,,,,,,,,,,,106680,4,4,0,4,3,1219,0,7,0
+regression,v184-open,19,strict,Empty antecedent and bounded conclusion,0.206765,0.21261435400083428,certified_cut,68,certified cut,25,True,25,,,,,,,,,,,,475,1,1,0,1,0,16,0,7,0
+regression,v184-open,20,strict,Universal conclusion with masked integer guard,0.22990699999999997,0.24359826500040072,certified_cut,57,certified cut,10,True,10,,,,,,,,,,,,220,1,1,0,1,0,15,0,7,0
+regression,v184-open,21,negative,Alternative violates comparison,0.32626299999999997,0.33297244399909687,certified_obstruction,1,certified global obstruction,25,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,
+regression,v184-open,22,negative,Antecedent violates pair threshold,0.215444,0.22824485400087724,certified_obstruction,5,certified global obstruction,18,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,
+regression,v184-open,23,negative,Only one middle row,0.21559799999999998,0.22737400899859495,certified_obstruction,3,certified global obstruction,3,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,
+regression,v184-open,24,negative,Empty strict gap on Boolean,0.32693799999999995,0.33370548600032635,certified_obstruction,8,certified global obstruction,8,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,
+regression,v184-obligation,01,direct,Direct negative threshold with unrelated guard,0.311835,0.3183722840003611,certified_cut,90,certified cut,75,True,75,,,,,,,,,,,,75,1,1,0,0,0,9,0,9,0
+regression,v184-obligation,02,direct,Asymmetric interval with independent guard,0.20437,0.21424428200043621,certified_cut,39,certified cut,25,True,25,,,,,,,,,,,,25,1,1,0,0,0,9,0,9,0
+regression,v184-obligation,03,linear,Shifted difference under Boolean guard,0.303396,0.31869076099974336,certified_cut,69,certified cut,50,True,50,,,,,,,,,,,,100,2,2,0,0,0,11,0,11,0
+regression,v184-obligation,04,nonlinear,Squared total with shifted boundary,0.381223,0.3847426459997223,certified_cut,142,certified cut,25,True,25,,,,,,,,,,,,1275,13,13,0,1,0,39,0,13,0
+regression,v184-obligation,05,nonlinear,Sign of shifted product with guard,0.23749099999999998,0.24557333200027642,certified_cut,101,certified cut,75,True,75,,,,,,,,,,,,300,4,4,0,0,0,12,0,12,0
+regression,v184-obligation,06,nonlinear,Squared distance against shifted independent coordinate,0.250254,0.258222148000641,certified_cut,1989,certified cut,75,True,75,,,,,,,,,,,,120075,8,8,0,2,1,731,0,15,0
+regression,v184-obligation,07,interaction,Difference of product and independent threshold,0.252442,0.26051331300004676,certified_cut,173,certified cut,75,True,75,,,,,,,,,,,,3000,10,10,0,1,0,38,0,14,0
+regression,v184-obligation,08,interaction,Four-input difference cross multiplication,0.22334299999999999,0.22767085200030124,certified_cut,1588,certified cut,81,True,81,,,,,,,,,,,,102546,13,13,0,2,1,638,0,15,0
+regression,v184-obligation,09,interaction,Three-input signed sum with repeated variable,0.210386,0.21250055500058807,certified_cut,181,certified cut,75,True,75,,,,,,,,,,,,3075,13,13,0,1,0,39,0,15,0
+regression,v184-obligation,10,interaction,Product of difference with independent coordinate,0.34071799999999997,0.34846162000030745,certified_cut,718,certified cut,75,True,75,,,,,,,,,,,,37275,4,4,0,1,0,244,0,13,0
+regression,v184-obligation,11,interaction,Nested comparison and alternative equality,0.39895400000000003,0.4102580320013658,certified_cut,2878,certified cut,75,True,75,,,,,,,,,,,,193500,5,5,0,2,1,848,0,15,0
+regression,v184-obligation,12,interaction,Comparison of pair-product and signed sum,0.265849,0.2728867860005266,certified_cut,1530,certified cut,81,True,81,,,,,,,,,,,,97686,9,9,0,2,1,576,0,14,0
+regression,v184-obligation,13,boolean,Boolean disequality implication,0.238726,0.24338990700016438,certified_cut,34,certified cut,16,True,16,,,,,,,,,,,,32,2,2,0,0,0,11,0,11,0
+regression,v184-obligation,14,boolean,Boolean agreement on guard,0.31715699999999997,0.3184826110009453,certified_cut,38,certified cut,16,True,16,,,,,,,,,,,,48,3,3,0,0,0,12,0,12,0
+regression,v184-obligation,15,pair,Pair sum compared to shifted threshold,0.327829,0.3385521260006499,certified_cut,1322,certified cut,30,True,30,,,,,,,,,,,,31830,13,13,0,2,1,431,0,14,0
+regression,v184-obligation,16,pair,Pair product with cross coordinate guard,0.234012,0.2426981339995109,certified_cut,59,certified cut,30,True,30,,,,,,,,,,,,150,5,5,0,0,0,12,0,12,0
+regression,v184-obligation,17,pair,Two pairs opposing coordinate inequalities,0.23748999999999998,0.2432893730001524,certified_cut,196,certified cut,30,True,30,,,,,,,,,,,,2280,22,22,0,1,0,43,0,19,0
+regression,v184-obligation,18,strict,Strict middle within two pair values,0.243142,0.2448423340010777,certified_cut,707,certified cut,12,True,12,,,,,,,,,,,,6648,5,5,0,1,0,172,0,13,0
+regression,v184-obligation,19,strict,Empty antecedent and bounded conclusion,0.325584,0.3339933539991762,certified_cut,39,certified cut,25,True,25,,,,,,,,,,,,25,1,1,0,0,0,8,0,8,0
+regression,v184-obligation,20,strict,Universal conclusion with masked integer guard,0.331555,0.3355639040000824,certified_cut,23,certified cut,10,True,10,,,,,,,,,,,,10,1,1,0,0,0,8,0,8,0
+regression,v184-obligation,21,negative,Alternative violates comparison,0.31046899999999994,0.3190463329992781,certified_obstruction,1,certified global obstruction,25,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,
+regression,v184-obligation,22,negative,Antecedent violates pair threshold,0.319963,0.3334230389991717,certified_obstruction,5,certified global obstruction,18,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,
+regression,v184-obligation,23,negative,Only one middle row,0.217104,0.22783302400057437,certified_obstruction,3,certified global obstruction,3,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,
+regression,v184-obligation,24,negative,Empty strict gap on Boolean,0.237449,0.24240254200049094,certified_obstruction,8,certified global obstruction,8,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,
+regression,v184-open-transfer,01,direct,Direct negative threshold with unrelated guard,0.32516500000000004,0.33404632299971126,certified_cut,1100,certified cut,75,True,75,,,,,,,,,,,,32700,1,1,0,1,0,86,93,8,0
+regression,v184-open-transfer,02,direct,Asymmetric interval with independent guard,0.247695,0.2587069439996412,certified_cut,920,certified cut,25,True,25,,,,,,,,,,,,8250,4,1,1,1,0,58,70,7,0
+regression,v184-open-transfer,03,linear,Shifted difference under Boolean guard,0.21404299999999998,0.2276523479995376,certified_cut,743,certified cut,50,True,50,,,,,,,,,,,,8250,2,1,1,1,0,36,35,8,0
+regression,v184-open-transfer,04,nonlinear,Squared total with shifted boundary,0.514964,0.5277933580000536,certified_cut,22880,certified cut,25,True,25,,,,,,,,,,,,468025,4,2,2,2,1,408,3504,7,0
+regression,v184-open-transfer,05,nonlinear,Sign of shifted product with guard,0.673415,0.6837511119992996,unresolved,30000,paid cap,75,True,0,,,,,,,,,,,,1854225,,,0,1,0,637,4661,8,2
+regression,v184-open-transfer,06,nonlinear,Squared distance against shifted independent coordinate,0.483722,0.4843744700010575,unresolved,30000,paid cap,75,True,0,,,,,,,,,,,,1854225,,,0,1,0,637,4661,8,10
+regression,v184-open-transfer,07,interaction,Difference of product and independent threshold,0.430602,0.44126909699843964,certified_cut,26062,certified cut,75,True,75,,,,,,,,,,,,1598325,10,1,2,1,0,624,4135,8,0
+regression,v184-open-transfer,08,interaction,Four-input difference cross multiplication,0.45921499999999993,0.4705150270001468,unresolved,30000,paid cap,81,True,0,,,,,,,,,,,,1975104,,,0,1,0,866,4975,9,10
+regression,v184-open-transfer,09,interaction,Three-input signed sum with repeated variable,0.407956,0.4091982640002243,unresolved,30000,paid cap,75,True,0,,,,,,,,,,,,1854225,,,0,1,0,637,4661,8,4
+regression,v184-open-transfer,10,interaction,Product of difference with independent coordinate,0.397871,0.40962725699864677,unresolved,30000,paid cap,75,True,0,,,,,,,,,,,,1854225,,,0,1,0,637,4661,8,9
+regression,v184-open-transfer,11,interaction,Nested comparison and alternative equality,0.665098,0.6659707279995928,unresolved,30000,paid cap,75,True,0,,,,,,,,,,,,1854225,,,0,1,0,637,4661,8,8
+regression,v184-open-transfer,12,interaction,Comparison of pair-product and signed sum,0.6979829999999999,0.6999117049999768,unresolved,30000,paid cap,81,True,0,,,,,,,,,,,,1975104,,,0,1,0,866,4975,9,10
+regression,v184-open-transfer,13,boolean,Boolean disequality implication,0.264513,0.27302832799978205,certified_cut,2217,certified cut,16,True,16,,,,,,,,,,,,22416,2,1,1,1,0,38,285,9,0
+regression,v184-open-transfer,14,boolean,Boolean agreement on guard,0.267368,0.27303130400105147,certified_cut,17651,certified cut,16,True,16,,,,,,,,,,,,226928,2,2,0,2,1,297,2756,9,0
+regression,v184-open-transfer,15,pair,Pair sum compared to shifted threshold,0.365533,0.37856554099926143,unresolved,30000,paid cap,30,True,0,,,,,,,,,,,,735120,,,0,2,1,633,4585,7,5
+regression,v184-open-transfer,16,pair,Pair product with cross coordinate guard,0.33310999999999996,0.3336432930009323,unresolved,30000,paid cap,30,True,0,,,,,,,,,,,,733260,,,0,2,1,377,4638,7,3
+regression,v184-open-transfer,17,pair,Two pairs opposing coordinate inequalities,0.257803,0.2586619600006088,certified_cut,1001,certified cut,30,True,30,,,,,,,,,,,,12060,22,1,1,1,0,23,77,7,0
+regression,v184-open-transfer,18,strict,Strict middle within two pair values,0.301133,0.30367325299994263,unresolved,30000,paid cap,12,True,0,,,,,,,,,,,,293292,,,0,2,1,338,4722,7,1
+regression,v184-open-transfer,19,strict,Empty antecedent and bounded conclusion,0.228213,0.24367591900045227,certified_cut,492,certified cut,25,True,25,,,,,,,,,,,,400,1,1,1,1,0,13,2,7,0
+regression,v184-open-transfer,20,strict,Universal conclusion with masked integer guard,0.23959499999999997,0.24428286199872673,certified_cut,500,certified cut,10,True,10,,,,,,,,,,,,330,13,1,1,1,0,14,5,7,0
+regression,v184-open-transfer,21,negative,Alternative violates comparison,0.22653299999999998,0.22760676899997634,certified_obstruction,1,certified global obstruction,25,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,
+regression,v184-open-transfer,22,negative,Antecedent violates pair threshold,0.30952599999999997,0.3188462830003118,certified_obstruction,5,certified global obstruction,18,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,
+regression,v184-open-transfer,23,negative,Only one middle row,0.235639,0.24265047799963213,certified_obstruction,3,certified global obstruction,3,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,
+regression,v184-open-transfer,24,negative,Empty strict gap on Boolean,0.334232,0.34832199000084074,certified_obstruction,8,certified global obstruction,8,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,
+regression,v184-obligation-transfer,01,direct,Direct negative threshold with unrelated guard,0.225484,0.2276074269993842,certified_cut,513,certified cut,75,True,75,,,,,,,,,,,,75,1,1,0,0,0,9,0,9,0
+regression,v184-obligation-transfer,02,direct,Asymmetric interval with independent guard,0.320277,0.3352053699982207,certified_cut,462,certified cut,25,True,25,,,,,,,,,,,,25,1,1,0,0,0,9,0,9,0
+regression,v184-obligation-transfer,03,linear,Shifted difference under Boolean guard,0.310982,0.3190536920010345,certified_cut,492,certified cut,50,True,50,,,,,,,,,,,,100,2,2,0,0,0,11,0,11,0
+regression,v184-obligation-transfer,04,nonlinear,Squared total with shifted boundary,0.293732,0.3037040689996502,certified_cut,1096,certified cut,25,True,25,,,,,,,,,,,,11100,13,13,0,1,0,71,93,13,0
+regression,v184-obligation-transfer,05,nonlinear,Sign of shifted product with guard,0.317745,0.31975394599976426,certified_cut,524,certified cut,75,True,75,,,,,,,,,,,,300,4,4,0,0,0,12,0,12,0
+regression,v184-obligation-transfer,06,nonlinear,Squared distance against shifted independent coordinate,0.470673,0.4844889960004366,unresolved,30000,paid cap,75,True,0,,,,,,,,,,,,1826175,,,0,1,0,1742,4878,15,1
+regression,v184-obligation-transfer,07,interaction,Difference of product and independent threshold,0.344147,0.35046770100052527,certified_cut,965,certified cut,75,True,75,,,,,,,,,,,,22650,10,10,0,1,0,72,62,14,0
+regression,v184-obligation-transfer,08,interaction,Four-input difference cross multiplication,0.45898,0.4704830150003545,certified_cut,10451,certified cut,81,True,81,,,,,,,,,,,,659259,19,4,1,1,0,908,1623,15,0
+regression,v184-obligation-transfer,09,interaction,Three-input signed sum with repeated variable,0.21392699999999998,0.22789365099924908,certified_cut,973,certified cut,75,True,75,,,,,,,,,,,,22725,13,13,0,1,0,73,62,15,0
+regression,v184-obligation-transfer,10,interaction,Product of difference with independent coordinate,0.24151899999999998,0.24297484599992458,certified_cut,4406,certified cut,75,True,75,,,,,,,,,,,,235425,4,2,1,1,0,419,637,13,0
+regression,v184-obligation-transfer,11,interaction,Nested comparison and alternative equality,0.469177,0.47106025900029636,unresolved,30000,paid cap,75,True,0,,,,,,,,,,,,1853025,,,0,1,0,846,4544,15,1
+regression,v184-obligation-transfer,12,interaction,Comparison of pair-product and signed sum,0.708657,0.7155908199983969,unresolved,30000,paid cap,81,True,0,,,,,,,,,,,,1973970,,,0,1,0,1806,4891,14,1
+regression,v184-obligation-transfer,13,boolean,Boolean disequality implication,0.329575,0.33609880800031533,certified_cut,457,certified cut,16,True,16,,,,,,,,,,,,32,2,2,0,0,0,11,0,11,0
+regression,v184-obligation-transfer,14,boolean,Boolean agreement on guard,0.33610899999999994,0.3491003119997913,certified_cut,461,certified cut,16,True,16,,,,,,,,,,,,48,3,3,0,0,0,12,0,12,0
+regression,v184-obligation-transfer,15,pair,Pair sum compared to shifted threshold,0.6175189999999999,0.620741660000931,unresolved,30000,paid cap,30,True,0,,,,,,,,,,,,732960,,,0,1,0,956,4892,14,1
+regression,v184-obligation-transfer,16,pair,Pair product with cross coordinate guard,0.220574,0.23006555900064996,certified_cut,482,certified cut,30,True,30,,,,,,,,,,,,150,5,5,0,0,0,12,0,12,0
+regression,v184-obligation-transfer,17,pair,Two pairs opposing coordinate inequalities,0.341806,0.3691845369994553,certified_cut,1070,certified cut,30,True,30,,,,,,,,,,,,12330,22,1,1,1,0,34,77,19,0
+regression,v184-obligation-transfer,18,strict,Strict middle within two pair values,0.28827899999999995,0.3039430059998267,certified_cut,14859,certified cut,12,True,12,,,,,,,,,,,,142488,5,5,0,1,0,231,2364,13,0
+regression,v184-obligation-transfer,19,strict,Empty antecedent and bounded conclusion,0.213274,0.22777492199929839,certified_cut,462,certified cut,25,True,25,,,,,,,,,,,,25,1,1,0,0,0,8,0,8,0
+regression,v184-obligation-transfer,20,strict,Universal conclusion with masked integer guard,0.223013,0.22805558199979714,certified_cut,446,certified cut,10,True,10,,,,,,,,,,,,10,1,1,0,0,0,8,0,8,0
+regression,v184-obligation-transfer,21,negative,Alternative violates comparison,0.214305,0.22857934400053637,certified_obstruction,1,certified global obstruction,25,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,
+regression,v184-obligation-transfer,22,negative,Antecedent violates pair threshold,0.22417099999999998,0.2271510059999855,certified_obstruction,5,certified global obstruction,18,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,
+regression,v184-obligation-transfer,23,negative,Only one middle row,0.253629,0.2577981259983062,certified_obstruction,3,certified global obstruction,3,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,
+regression,v184-obligation-transfer,24,negative,Empty strict gap on Boolean,0.21869199999999997,0.22787368200079072,certified_obstruction,8,certified global obstruction,8,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,
+fresh,v180-raw,01,direct,Mixed sign and guarded magnitude,0.23082399999999997,0.2434361790001276,certified_cut,929,certified cut,75,True,75,8,4,4,0,0,0,0,0,0,27,0,105,1,1,,,,,,,
+fresh,v180-raw,02,nonlinear,Absolute sum threshold,0.463133,0.47077683599854936,unresolved,30000,paid trial cap,25,True,0,4,3,3,0,0,0,0,0,0,29787,0,744500,,,,,,,,,
+fresh,v180-raw,03,pair,Pair endpoint cross comparison,0.698388,0.7034973770005308,unresolved,30000,paid trial cap,30,True,0,4,3,3,0,0,0,0,0,0,29746,0,892170,,,,,,,,,
+fresh,v180-raw,04,unsupported,Remainder with independent guard,0.592201,0.6053639159999875,unresolved,30000,paid trial cap,75,True,0,8,6,6,0,0,0,0,0,0,28928,0,1441875,,,,,,,,,
+fresh,v180-raw,05,conditional,Conditional choice between signed sums,0.884427,0.8952517390007415,unresolved,30000,paid trial cap,50,True,0,8,7,7,0,0,0,0,0,0,29339,0,1466550,,,,,,,,,
+fresh,v180-raw,06,pair,Pair sum and independent Boolean selector,0.363687,0.36414106099982746,certified_cut,3765,certified cut,12,True,12,4,3,2,1,0,0,0,0,0,3658,0,43812,5,5,,,,,,,
+fresh,v180-raw,07,nonlinear,Difference of squared terms,0.620146,0.6347410139987915,unresolved,30000,paid trial cap,75,True,0,8,7,7,0,0,0,0,0,0,29028,0,2176500,,,,,,,,,
+fresh,v180-raw,08,boolean,Boolean conditional with strict guard,0.248775,0.259670654000729,certified_cut,2067,certified cut,16,True,16,16,15,14,1,0,0,0,0,0,1678,0,26704,2,2,,,,,,,
+fresh,v180-raw,09,pair,Two pair product comparison,0.48380999999999996,0.48482796200005396,unresolved,30000,paid trial cap,30,True,0,4,3,3,0,0,0,0,0,0,29746,0,892170,,,,,,,,,
+fresh,v180-raw,10,interaction,Cross product of shifted differences,0.265845,0.273499756000092,certified_cut,3782,certified cut,81,True,81,16,15,15,0,0,0,0,0,0,1983,0,159894,3,3,,,,,,,
+fresh,v180-raw,11,interaction,Repeated factor and shifted threshold,0.94875,0.9527650079999148,unresolved,30000,paid trial cap,75,True,0,8,7,7,0,0,0,0,0,0,29028,0,2176500,,,,,,,,,
+fresh,v180-raw,12,unsupported,Absolute difference against independent value,0.587772,0.5911744500008353,unresolved,30000,paid trial cap,75,True,0,8,7,7,0,0,0,0,0,0,29028,0,2176500,,,,,,,,,
+fresh,v180-raw,13,boolean,Boolean agreement and guard,0.220301,0.22818503999951645,certified_cut,424,certified cut,16,True,16,16,12,12,0,0,0,0,0,0,47,0,160,1,1,,,,,,,
+fresh,v180-raw,14,pair,Pair product with guarded comparison,0.525762,0.530731195000044,unresolved,30000,paid trial cap,30,True,0,4,3,3,0,0,0,0,0,0,29746,0,892170,,,,,,,,,
+fresh,v180-raw,15,unsupported,Integer quotient threshold,0.6486719999999999,0.6525779270014027,unresolved,30000,paid trial cap,75,True,0,8,7,7,0,0,0,0,0,0,29028,0,2176500,,,,,,,,,
+fresh,v180-raw,16,conditional,Integer selector with two independent comparisons,0.386467,0.39497953499994765,certified_cut,8267,certified cut,150,True,150,16,15,15,0,0,0,0,0,0,4981,0,745800,2,2,,,,,,,
+fresh,v180-raw,17,interaction,Nested nonlinear sum and product,0.799476,0.8212811069988675,unresolved,30000,paid trial cap,75,True,0,8,7,7,0,0,0,0,0,0,29028,0,2176500,,,,,,,,,
+fresh,v180-raw,18,strict,"Empty antecedent, composite conclusion",0.227259,0.22774674100037373,certified_cut,288,certified cut,30,True,30,4,1,0,1,0,0,0,0,0,59,0,265,1,1,,,,,,,
+fresh,v180-raw,19,strict,"Universal conclusion, nested guard",0.304278,0.3175449509999453,certified_cut,260,certified cut,20,True,20,8,1,0,1,0,0,0,0,0,1,0,0,0,0,,,,,,,
+fresh,v180-raw,20,strict,Two middle points within pair domain,0.298411,0.3038349139987986,certified_cut,2528,certified cut,12,True,12,4,3,2,1,0,0,0,0,0,2421,0,28968,4,4,,,,,,,
+fresh,v180-raw,21,negative,Alternative outside conditional conclusion,0.253068,0.2591762709998875,certified_obstruction,1,certified global obstruction,50,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+fresh,v180-raw,22,negative,Antecedent violates pair-product conclusion,0.281334,0.289949104999323,certified_obstruction,2,certified global obstruction,30,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+fresh,v180-raw,23,negative,Exactly one strict middle point,0.23602399999999998,0.24291405999974813,certified_obstruction,3,certified global obstruction,3,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+fresh,v180-raw,24,negative,No strict middle on Boolean agreement,0.222387,0.22767399600161298,certified_obstruction,8,certified global obstruction,8,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+fresh,v180-witness,01,direct,Mixed sign and guarded magnitude,0.32623599999999997,0.33416886899976816,certified_cut,3854,certified cut,75,True,75,41,15,15,0,56,0,0,0,0,1,0,0,1,0,,,,,,,
+fresh,v180-witness,02,nonlinear,Absolute sum threshold,0.259167,0.2727838470000279,certified_cut,4574,certified cut,25,True,25,47,37,37,0,50,0,0,0,0,2386,0,33320,6,4,,,,,,,
+fresh,v180-witness,03,pair,Pair endpoint cross comparison,0.452885,0.4565760479999881,unresolved,30000,paid trial cap,30,True,0,66,41,41,0,94,0,0,0,0,26298,0,788310,,,,,,,,,
+fresh,v180-witness,04,unsupported,Remainder with independent guard,0.404258,0.4100581290003902,unresolved,30000,paid trial cap,75,True,0,32,29,29,0,65,0,0,0,0,26634,0,567082,,,,,,,,,
+fresh,v180-witness,05,conditional,Conditional choice between signed sums,0.45192,0.45445943099912256,unresolved,30000,paid trial cap,50,True,0,82,62,62,0,110,0,0,0,0,23524,0,1057635,,,,,,,,,
+fresh,v180-witness,06,pair,Pair sum and independent Boolean selector,0.39658,0.4096404510000866,unresolved,30000,paid trial cap,12,True,0,127,72,7,65,65,0,0,0,0,26669,0,293128,,,,,,,,,
+fresh,v180-witness,07,nonlinear,Difference of squared terms,0.5598,0.5612792720003199,unresolved,30000,paid trial cap,75,True,0,72,49,49,0,120,0,0,0,0,21060,0,1577925,,,,,,,,,
+fresh,v180-witness,08,boolean,Boolean conditional with strict guard,0.324754,0.33885992400064424,certified_cut,2878,certified cut,16,True,16,122,110,26,84,70,0,0,0,0,47,0,160,3,1,,,,,,,
+fresh,v180-witness,09,pair,Two pair product comparison,0.697981,0.7116001549984503,unresolved,30000,paid trial cap,30,True,0,62,37,37,0,98,0,0,0,0,26434,0,792390,,,,,,,,,
+fresh,v180-witness,10,interaction,Cross product of shifted differences,0.755115,0.7632581769994431,unresolved,30000,paid trial cap,81,True,0,71,68,68,0,121,0,0,0,0,22502,0,1480464,,,,,,,,,
+fresh,v180-witness,11,interaction,Repeated factor and shifted threshold,0.477574,0.48469994500010216,unresolved,30000,paid trial cap,75,True,0,67,44,44,0,125,0,0,0,0,21620,0,1619925,,,,,,,,,
+fresh,v180-witness,12,unsupported,Absolute difference against independent value,0.47088199999999997,0.48498027399909915,unresolved,30000,paid trial cap,75,True,0,68,44,44,0,124,0,0,0,0,21588,0,1617525,,,,,,,,,
+fresh,v180-witness,13,boolean,Boolean agreement and guard,0.219944,0.22856934600167733,certified_cut,938,certified cut,16,True,16,27,26,25,1,70,0,0,0,0,1,0,0,1,0,,,,,,,
+fresh,v180-witness,14,pair,Pair product with guarded comparison,0.488909,0.5010021639991464,unresolved,30000,paid trial cap,30,True,0,26,24,24,0,71,0,0,0,0,28247,0,847050,,,,,,,,,
+fresh,v180-witness,15,unsupported,Integer quotient threshold,0.467641,0.47098488499977975,unresolved,30000,paid trial cap,75,True,0,94,66,66,0,98,0,0,0,0,19558,0,586110,,,,,,,,,
+fresh,v180-witness,16,conditional,Integer selector with two independent comparisons,0.36261199999999993,0.3640194599993265,unresolved,15000,no feasible inspected interface,150,True,0,78,78,78,0,119,0,0,0,0,0,0,0,,,,,,,,,
+fresh,v180-witness,17,interaction,Nested nonlinear sum and product,0.430855,0.4428215679999994,unresolved,30000,paid trial cap,75,True,0,92,67,67,0,100,0,0,0,0,19571,0,1333930,,,,,,,,,
+fresh,v180-witness,18,strict,"Empty antecedent, composite conclusion",0.302851,0.30545303399958357,certified_cut,3984,certified cut,30,True,30,97,25,0,25,0,0,0,0,0,1,0,0,1,0,,,,,,,
+fresh,v180-witness,19,strict,"Universal conclusion, nested guard",0.24268499999999998,0.25768182300089393,certified_cut,2731,certified cut,20,True,20,97,1,0,1,0,0,0,0,0,1,0,0,0,0,,,,,,,
+fresh,v180-witness,20,strict,Two middle points within pair domain,0.291173,0.30344504400090955,certified_cut,6065,certified cut,12,True,12,131,125,8,117,61,0,0,0,0,3186,0,22253,7,3,,,,,,,
+fresh,v180-witness,21,negative,Alternative outside conditional conclusion,0.237144,0.24445185900003708,certified_obstruction,1,certified global obstruction,50,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+fresh,v180-witness,22,negative,Antecedent violates pair-product conclusion,0.218853,0.22780654900088848,certified_obstruction,2,certified global obstruction,30,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+fresh,v180-witness,23,negative,Exactly one strict middle point,0.233449,0.24248425399855478,certified_obstruction,3,certified global obstruction,3,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+fresh,v180-witness,24,negative,No strict middle on Boolean agreement,0.23813499999999999,0.24557735399866942,certified_obstruction,8,certified global obstruction,8,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+fresh,v181-direct,01,direct,Mixed sign and guarded magnitude,0.21172899999999997,0.21278558099947986,certified_cut,259,certified cut,75,True,75,1,0,0,0,0,1,1,1,0,31,375,1725,1,1,,,,,,,
+fresh,v181-direct,02,nonlinear,Absolute sum threshold,0.726535,0.7298695869994845,unresolved,30000,paid cap,25,True,0,1,0,0,0,0,1,1,117,0,29923,40150,747900,,,,,,,,,
+fresh,v181-direct,03,pair,Pair endpoint cross comparison,0.50787,0.5173353600002883,unresolved,30000,paid cap,30,True,0,1,0,0,0,0,1,1,117,0,29908,21420,897030,,,,,,,,,
+fresh,v181-direct,04,unsupported,Remainder with independent guard,0.972853,0.9848079500006861,unresolved,30000,paid cap,75,True,0,1,0,0,0,0,1,1,117,0,29772,152775,2232300,,,,,,,,,
+fresh,v181-direct,05,conditional,Conditional choice between signed sums,0.5814050000000001,0.5899763469988102,unresolved,30000,paid cap,50,True,0,1,0,0,0,0,1,1,117,0,29847,124250,1491950,,,,,,,,,
+fresh,v181-direct,06,pair,Pair sum and independent Boolean selector,0.25558899999999996,0.25813538299917127,certified_cut,3700,certified cut,12,True,12,1,0,0,0,0,1,1,15,0,3662,3744,43860,5,5,,,,,,,
+fresh,v181-direct,07,nonlinear,Difference of squared terms,0.6303949999999999,0.6401753619993542,unresolved,30000,paid cap,75,True,0,1,0,0,0,0,1,1,117,0,29772,152775,2232300,,,,,,,,,
+fresh,v181-direct,08,boolean,Boolean conditional with strict guard,0.26588999999999996,0.2745528840005136,certified_cut,1737,certified cut,16,True,16,1,0,0,0,0,1,1,7,0,1685,4752,26816,2,2,,,,,,,
+fresh,v181-direct,09,pair,Two pair product comparison,0.506857,0.5156806129998586,unresolved,30000,paid cap,30,True,0,1,0,0,0,0,1,1,117,0,29908,21420,897030,,,,,,,,,
+fresh,v181-direct,10,interaction,Cross product of shifted differences,0.259826,0.27342667000084475,certified_cut,2302,certified cut,81,True,81,1,0,0,0,0,1,1,9,0,2055,24462,165726,3,3,,,,,,,
+fresh,v181-direct,11,interaction,Repeated factor and shifted threshold,0.619331,0.6208123050000722,unresolved,30000,paid cap,75,True,0,1,0,0,0,0,1,1,117,0,29772,152775,2232300,,,,,,,,,
+fresh,v181-direct,12,unsupported,Absolute difference against independent value,0.650953,0.6551703830009501,unresolved,30000,paid cap,75,True,0,1,0,0,0,0,1,1,117,0,29772,152775,2232300,,,,,,,,,
+fresh,v181-direct,13,boolean,Boolean agreement and guard,0.28306200000000004,0.2902156960008142,certified_cut,114,certified cut,16,True,16,1,0,0,0,0,1,1,1,0,62,272,848,1,1,,,,,,,
+fresh,v181-direct,14,pair,Pair product with guarded comparison,0.49708399999999997,0.5005671570015693,unresolved,30000,paid cap,30,True,0,1,0,0,0,0,1,1,117,0,29908,39660,897030,,,,,,,,,
+fresh,v181-direct,15,unsupported,Integer quotient threshold,0.683523,0.685487106000437,unresolved,30000,paid cap,75,True,0,1,0,0,0,0,1,1,117,0,29772,152775,2232300,,,,,,,,,
+fresh,v181-direct,16,conditional,Integer selector with two independent comparisons,0.36762599999999995,0.3789045720004651,certified_cut,5764,certified cut,150,True,150,1,0,0,0,0,1,1,21,0,5310,206400,795150,2,2,,,,,,,
+fresh,v181-direct,17,interaction,Nested nonlinear sum and product,0.628846,0.6389717969996127,unresolved,30000,paid cap,75,True,0,1,0,0,0,0,1,1,117,0,29772,152775,2232300,,,,,,,,,
+fresh,v181-direct,18,strict,"Empty antecedent, composite conclusion",0.239993,0.24312326400104212,certified_cut,152,certified cut,30,True,30,1,0,0,0,0,1,1,1,0,60,270,1590,1,1,,,,,,,
+fresh,v181-direct,19,strict,"Universal conclusion, nested guard",0.21357199999999998,0.22761483099930047,certified_cut,65,certified cut,20,True,20,1,0,0,0,0,1,1,1,0,2,20,0,0,0,,,,,,,
+fresh,v181-direct,20,strict,Two middle points within pair domain,0.24867499999999998,0.25812888700056646,certified_cut,2462,certified cut,12,True,12,1,0,0,0,0,1,1,10,0,2424,1752,29004,4,4,,,,,,,
+fresh,v181-direct,21,negative,Alternative outside conditional conclusion,0.33131,0.34624847099985345,certified_obstruction,1,certified global obstruction,50,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+fresh,v181-direct,22,negative,Antecedent violates pair-product conclusion,0.235613,0.2429869499992492,certified_obstruction,2,certified global obstruction,30,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+fresh,v181-direct,23,negative,Exactly one strict middle point,0.268982,0.27353837299961015,certified_obstruction,3,certified global obstruction,3,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+fresh,v181-direct,24,negative,No strict middle on Boolean agreement,0.23454799999999998,0.24291889900086971,certified_obstruction,8,certified global obstruction,8,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+fresh,v181-adaptive,01,direct,Mixed sign and guarded magnitude,0.31301,0.3185428460001276,certified_cut,259,certified cut,75,True,75,1,0,0,0,0,1,1,1,0,31,375,1725,1,1,,,,,,,
+fresh,v181-adaptive,02,nonlinear,Absolute sum threshold,0.6629999999999999,0.6699393580001924,certified_cut,29490,certified cut,25,True,25,50,39,39,0,50,11,9,115,2184,27229,35216,538279,6,4,,,,,,,
+fresh,v181-adaptive,03,pair,Pair endpoint cross comparison,0.6972169999999999,0.7165683709990844,unresolved,30000,paid cap,30,True,0,69,43,43,0,94,25,9,115,3563,26345,44370,788460,,,,,,,,,
+fresh,v181-adaptive,04,unsupported,Remainder with independent guard,0.7240340000000001,0.7279879920006351,unresolved,30000,paid cap,75,True,0,39,34,34,0,65,5,5,116,3520,26252,99744,839717,,,,,,,,,
+fresh,v181-adaptive,05,conditional,Conditional choice between signed sums,0.722796,0.724131265998949,unresolved,30000,paid cap,50,True,0,89,68,68,0,110,21,9,114,6498,23349,87000,1164250,,,,,,,,,
+fresh,v181-adaptive,06,pair,Pair sum and independent Boolean selector,0.559236,0.5603008299985959,unresolved,30000,paid cap,12,True,0,130,74,8,66,65,55,9,116,3282,26680,18612,319404,,,,,,,,,
+fresh,v181-adaptive,07,nonlinear,Difference of squared terms,0.5457179999999999,0.5476438679997955,unresolved,30000,paid cap,75,True,0,79,55,55,0,120,24,9,112,8933,20839,128850,1558125,,,,,,,,,
+fresh,v181-adaptive,08,boolean,Boolean conditional with strict guard,0.25199499999999997,0.2585000900016894,certified_cut,3322,certified cut,16,True,16,67,65,39,26,70,2,2,13,1687,1583,4464,24592,3,1,,,,,,,
+fresh,v181-adaptive,09,pair,Two pair product comparison,0.690101,0.6957260290000704,unresolved,30000,paid cap,30,True,0,65,39,39,0,98,25,9,116,3427,26481,53160,792540,,,,,,,,,
+fresh,v181-adaptive,10,interaction,Cross product of shifted differences,0.264864,0.27370833300119557,certified_cut,4398,certified cut,81,True,81,22,21,21,0,9,1,1,16,2096,2055,24462,165726,3,3,,,,,,,
+fresh,v181-adaptive,11,interaction,Repeated factor and shifted threshold,0.768133,0.7738182440007222,unresolved,30000,paid cap,75,True,0,74,50,50,0,125,24,9,112,8373,21399,122700,1600125,,,,,,,,,
+fresh,v181-adaptive,12,unsupported,Absolute difference against independent value,0.48408599999999996,0.48664772200027073,unresolved,30000,paid cap,75,True,0,75,50,50,0,124,25,9,113,8405,21367,128325,1597725,,,,,,,,,
+fresh,v181-adaptive,13,boolean,Boolean agreement and guard,0.21553699999999998,0.22765108200110262,certified_cut,114,certified cut,16,True,16,1,0,0,0,0,1,1,1,0,62,272,848,1,1,,,,,,,
+fresh,v181-adaptive,14,pair,Pair product with guarded comparison,0.487681,0.4996641189991351,unresolved,30000,paid cap,30,True,0,29,26,26,0,71,3,3,117,1674,28234,56640,846450,,,,,,,,,
+fresh,v181-adaptive,15,unsupported,Integer quotient threshold,0.469956,0.486996925999847,unresolved,30000,paid cap,75,True,0,97,72,72,0,97,25,9,111,10000,19772,107910,1223220,,,,,,,,,
+fresh,v181-adaptive,16,conditional,Integer selector with two independent comparisons,0.350709,0.3635618410007737,certified_cut,11954,certified cut,150,True,150,38,37,37,0,46,1,1,40,6190,5310,206400,795150,2,2,,,,,,,
+fresh,v181-adaptive,17,interaction,Nested nonlinear sum and product,0.5547190000000001,0.5637013300001854,unresolved,30000,paid cap,75,True,0,96,73,73,0,100,23,9,112,10000,19772,125025,1478100,,,,,,,,,
+fresh,v181-adaptive,18,strict,"Empty antecedent, composite conclusion",0.242053,0.24241889400036598,certified_cut,152,certified cut,30,True,30,1,0,0,0,0,1,1,1,0,60,270,1590,1,1,,,,,,,
+fresh,v181-adaptive,19,strict,"Universal conclusion, nested guard",0.228183,0.2427283550005086,certified_cut,65,certified cut,20,True,20,1,0,0,0,0,1,1,1,0,2,20,0,0,0,,,,,,,
+fresh,v181-adaptive,20,strict,Two middle points within pair domain,0.30355299999999996,0.31931102499947883,certified_cut,7390,certified cut,12,True,12,134,127,9,118,61,7,7,28,2880,4472,2489,43544,4,4,,,,,,,
+fresh,v181-adaptive,21,negative,Alternative outside conditional conclusion,0.326275,0.3335563100008585,certified_obstruction,1,certified global obstruction,50,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+fresh,v181-adaptive,22,negative,Antecedent violates pair-product conclusion,0.238596,0.24516156099889486,certified_obstruction,2,certified global obstruction,30,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+fresh,v181-adaptive,23,negative,Exactly one strict middle point,0.289653,0.3193454739994195,certified_obstruction,3,certified global obstruction,3,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+fresh,v181-adaptive,24,negative,No strict middle on Boolean agreement,0.230476,0.2444233410005836,certified_obstruction,8,certified global obstruction,8,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+fresh,v183-debt,01,direct,Mixed sign and guarded magnitude,0.248865,0.2576401899987104,certified_cut,259,certified cut,75,True,75,1,0,0,0,0,1,1,1,0,31,375,1725,1,1,,,,,,,
+fresh,v183-debt,02,nonlinear,Absolute sum threshold,0.504729,0.5177533210007823,unresolved,30000,paid cap,25,True,0,50,39,39,0,50,11,11,117,2184,27739,39659,636152,,,,,,,,,
+fresh,v183-debt,03,pair,Pair endpoint cross comparison,0.499162,0.5134854360003374,unresolved,30000,paid cap,30,True,0,69,43,43,0,94,25,25,116,3563,26345,44070,785310,,,,,,,,,
+fresh,v183-debt,04,unsupported,Remainder with independent guard,0.582097,0.5926562810000178,unresolved,30000,paid cap,75,True,0,39,34,34,0,65,5,5,116,3520,26252,165683,1589629,,,,,,,,,
+fresh,v183-debt,05,conditional,Conditional choice between signed sums,0.530041,0.5324608789997001,unresolved,30000,paid cap,50,True,0,89,68,68,0,110,21,21,114,6498,23349,131660,1151000,,,,,,,,,
+fresh,v183-debt,06,pair,Pair sum and independent Boolean selector,0.407392,0.40947609199974977,certified_cut,7494,certified cut,12,True,12,130,74,8,66,65,55,10,28,3282,4174,4152,49920,5,5,,,,,,,
+fresh,v183-debt,07,nonlinear,Difference of squared terms,0.9125489999999999,0.9233275309998135,unresolved,30000,paid cap,75,True,0,79,55,55,0,120,24,21,113,8933,20839,183900,1556025,,,,,,,,,
+fresh,v183-debt,08,boolean,Boolean conditional with strict guard,0.360486,0.3639610329992138,certified_cut,2632,certified cut,16,True,16,29,28,26,2,21,1,1,10,895,1685,4752,26816,2,2,,,,,,,
+fresh,v183-debt,09,pair,Two pair product comparison,0.44644999999999996,0.45443907199842215,unresolved,30000,paid cap,30,True,0,65,39,39,0,98,25,25,116,3427,26481,44910,789390,,,,,,,,,
+fresh,v183-debt,10,interaction,Cross product of shifted differences,0.260702,0.2726791260010941,certified_cut,3476,certified cut,81,True,81,14,13,13,0,0,1,1,13,1174,2055,24462,165726,3,3,,,,,,,
+fresh,v183-debt,11,interaction,Repeated factor and shifted threshold,0.543546,0.5444815849987208,unresolved,30000,paid cap,75,True,0,74,50,50,0,125,24,22,113,8373,21399,188775,1597500,,,,,,,,,
+fresh,v183-debt,12,unsupported,Absolute difference against independent value,0.5472049999999999,0.5623499510002148,unresolved,30000,paid cap,75,True,0,75,50,50,0,124,25,22,114,8405,21367,188550,1595100,,,,,,,,,
+fresh,v183-debt,13,boolean,Boolean agreement and guard,0.32512399999999997,0.33405967699945904,certified_cut,114,certified cut,16,True,16,1,0,0,0,0,1,1,1,0,62,272,848,1,1,,,,,,,
+fresh,v183-debt,14,pair,Pair product with guarded comparison,0.6046039999999999,0.6073031989999436,unresolved,30000,paid cap,30,True,0,29,26,26,0,71,3,3,117,1674,28234,54450,846450,,,,,,,,,
+fresh,v183-debt,15,unsupported,Integer quotient threshold,0.531285,0.5459562960004405,unresolved,30000,paid cap,75,True,0,97,72,72,0,97,25,18,111,10000,19772,170190,1386150,,,,,,,,,
+fresh,v183-debt,16,conditional,Integer selector with two independent comparisons,0.552855,0.5620125850000477,certified_cut,11017,certified cut,150,True,150,32,31,31,0,45,1,1,37,5253,5310,206400,795150,2,2,,,,,,,
+fresh,v183-debt,17,interaction,Nested nonlinear sum and product,0.606757,0.6105963009995321,unresolved,30000,paid cap,75,True,0,96,73,73,0,100,23,18,112,10000,19772,178800,1477050,,,,,,,,,
+fresh,v183-debt,18,strict,"Empty antecedent, composite conclusion",0.227355,0.23458090600070136,certified_cut,152,certified cut,30,True,30,1,0,0,0,0,1,1,1,0,60,270,1590,1,1,,,,,,,
+fresh,v183-debt,19,strict,"Universal conclusion, nested guard",0.27498999999999996,0.2831121079998411,certified_cut,65,certified cut,20,True,20,1,0,0,0,0,1,1,1,0,2,20,0,0,0,,,,,,,
+fresh,v183-debt,20,strict,Two middle points within pair domain,0.349423,0.36354565500005265,certified_cut,4413,certified cut,12,True,12,80,79,9,70,61,1,1,16,1951,2424,1752,29004,4,4,,,,,,,
+fresh,v183-debt,21,negative,Alternative outside conditional conclusion,0.328536,0.3305575129998033,certified_obstruction,1,certified global obstruction,50,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+fresh,v183-debt,22,negative,Antecedent violates pair-product conclusion,0.21852799999999997,0.22915909299990744,certified_obstruction,2,certified global obstruction,30,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+fresh,v183-debt,23,negative,Exactly one strict middle point,0.285731,0.28778119100024924,certified_obstruction,3,certified global obstruction,3,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+fresh,v183-debt,24,negative,No strict middle on Boolean agreement,0.235395,0.24823922299947299,certified_obstruction,8,certified global obstruction,8,False,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+fresh,v184-open,01,direct,Mixed sign and guarded magnitude,0.21301499999999998,0.22804292299952067,certified_cut,146,certified cut,75,True,75,,,,,,,,,,,,3225,1,1,0,1,0,29,0,8,0
+fresh,v184-open,02,nonlinear,Absolute sum threshold,0.571444,0.5785861310014297,unresolved,30000,paid cap,25,True,0,,,,,,,,,,,,640550,,,0,3,2,6204,0,7,1
+fresh,v184-open,03,pair,Pair endpoint cross comparison,0.644049,0.6452907849998155,unresolved,30000,paid cap,30,True,0,,,,,,,,,,,,792990,,,0,5,4,4656,0,7,3
+fresh,v184-open,04,unsupported,Remainder with independent guard,0.6824649999999999,0.6973932399996556,unresolved,30000,paid cap,75,True,0,,,,,,,,,,,,2003025,,,0,3,2,10310,0,8,10
+fresh,v184-open,05,conditional,Conditional choice between signed sums,0.551463,0.564855530999921,unresolved,30000,paid cap,50,True,0,,,,,,,,,,,,1336850,,,0,3,2,7431,0,8,3
+fresh,v184-open,06,pair,Pair sum and independent Boolean selector,0.385463,0.3947098669996194,unresolved,30000,paid cap,12,True,0,,,,,,,,,,,,299796,,,0,4,3,3654,0,7,1
+fresh,v184-open,07,nonlinear,Difference of squared terms,1.027424,1.030672394001158,unresolved,30000,paid cap,75,True,0,,,,,,,,,,,,2003025,,,0,3,2,10310,0,8,13
+fresh,v184-open,08,boolean,Boolean conditional with strict guard,0.27544799999999997,0.2892454299999372,certified_cut,7501,certified cut,16,True,16,,,,,,,,,,,,94112,2,2,0,2,1,1362,0,9,0
+fresh,v184-open,09,pair,Two pair product comparison,0.442399,0.45496926300074847,unresolved,30000,paid cap,30,True,0,,,,,,,,,,,,790650,,,0,5,4,4638,0,7,3
+fresh,v184-open,10,interaction,Cross product of shifted differences,0.952526,0.9546094629986328,certified_cut,29988,certified cut,81,True,81,,,,,,,,,,,,2238111,3,3,0,3,2,10523,0,9,0
+fresh,v184-open,11,interaction,Repeated factor and shifted threshold,0.971891,0.9845457459996396,unresolved,30000,paid cap,75,True,0,,,,,,,,,,,,2003025,,,0,3,2,10310,0,8,11
+fresh,v184-open,12,unsupported,Absolute difference against independent value,0.60019,0.6073154730001988,unresolved,30000,paid cap,75,True,0,,,,,,,,,,,,2003025,,,0,3,2,10310,0,8,13
+fresh,v184-open,13,boolean,Boolean agreement and guard,0.221433,0.2276404679996631,certified_cut,66,certified cut,16,True,16,,,,,,,,,,,,384,1,1,0,1,0,14,0,9,0
+fresh,v184-open,14,pair,Pair product with guarded comparison,0.47311299999999995,0.4872565330006182,certified_cut,16707,certified cut,30,True,30,,,,,,,,,,,,441390,4,4,0,4,3,3021,0,7,0
+fresh,v184-open,15,unsupported,Integer quotient threshold,0.6534399999999999,0.6665365030003159,certified_cut,28015,certified cut,75,True,75,,,,,,,,,,,,1884525,3,3,0,3,2,9798,0,8,0
+fresh,v184-open,16,conditional,Integer selector with two independent comparisons,0.412423,0.42428848200142966,certified_cut,2777,certified cut,150,True,150,,,,,,,,,,,,354750,2,2,0,2,1,1034,0,9,0
+fresh,v184-open,17,interaction,Nested nonlinear sum and product,0.7102839999999999,0.7219015099999524,unresolved,30000,paid cap,75,True,0,,,,,,,,,,,,2003025,,,0,3,2,10310,0,8,5
+fresh,v184-open,18,strict,"Empty antecedent, composite conclusion",0.30442699999999995,0.3198171900003217,certified_cut,77,certified cut,30,True,30,,,,,,,,,,,,690,1,1,0,1,0,16,0,7,0
+fresh,v184-open,19,strict,"Universal conclusion, nested guard",0.268785,0.28396446999977343,certified_cut,22,certified cut,20,True,20,,,,,,,,,,,,0,0,0,0,0,0,2,0,2,0
+fresh,v184-open,20,strict,Two middle points within pair domain,0.314839,0.3186306900006457,certified_cut,10101,certified cut,12,True,12,,,,,,,,,,,,111000,4,4,0,4,3,1265,0,7,0
+fresh,v184-open,21,negative,Alternative outside conditional conclusion,0.380183,0.38323099599983834,certified_obstruction,1,certified global obstruction,50,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,
+fresh,v184-open,22,negative,Antecedent violates pair-product conclusion,0.219449,0.22885240499999782,certified_obstruction,2,certified global obstruction,30,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,
+fresh,v184-open,23,negative,Exactly one strict middle point,0.232123,0.24259355399954075,certified_obstruction,3,certified global obstruction,3,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,
+fresh,v184-open,24,negative,No strict middle on Boolean agreement,0.253833,0.2612226830005966,certified_obstruction,8,certified global obstruction,8,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,
+fresh,v184-obligation,01,direct,Mixed sign and guarded magnitude,0.32265099999999997,0.3333921609992103,certified_cut,90,certified cut,75,True,75,,,,,,,,,,,,75,1,1,0,0,0,9,0,9,0
+fresh,v184-obligation,02,nonlinear,Absolute sum threshold,0.249053,0.2599208989995532,certified_cut,4516,certified cut,25,True,25,,,,,,,,,,,,102000,4,4,0,2,1,1015,0,10,0
+fresh,v184-obligation,03,pair,Pair endpoint cross comparison,0.219057,0.22865069200088328,certified_cut,67,certified cut,30,True,30,,,,,,,,,,,,210,7,7,0,0,0,14,0,14,0
+fresh,v184-obligation,04,unsupported,Remainder with independent guard,0.5502809999999999,0.5604883820014948,unresolved,30000,paid cap,75,True,0,,,,,,,,,,,,1876950,,,0,2,1,7477,0,12,8
+fresh,v184-obligation,05,conditional,Conditional choice between signed sums,0.324613,0.3352624020008079,certified_cut,158,certified cut,50,True,50,,,,,,,,,,,,2050,13,13,0,1,0,33,0,14,0
+fresh,v184-obligation,06,pair,Pair sum and independent Boolean selector,0.25116,0.2575794889999088,certified_cut,1199,certified cut,12,True,12,,,,,,,,,,,,11808,8,8,0,2,1,257,0,14,0
+fresh,v184-obligation,07,nonlinear,Difference of squared terms,0.293203,0.3044987779994699,certified_cut,3346,certified cut,75,True,75,,,,,,,,,,,,205875,9,9,0,2,1,1365,0,15,0
+fresh,v184-obligation,08,boolean,Boolean conditional with strict guard,0.324146,0.333648482001081,certified_cut,203,certified cut,16,True,16,,,,,,,,,,,,1760,5,5,0,1,0,48,0,13,0
+fresh,v184-obligation,09,pair,Two pair product comparison,0.324226,0.33527501600110554,certified_cut,67,certified cut,30,True,30,,,,,,,,,,,,210,7,7,0,0,0,14,0,14,0
+fresh,v184-obligation,10,interaction,Cross product of shifted differences,0.242677,0.2438085379999393,certified_cut,1588,certified cut,81,True,81,,,,,,,,,,,,102546,13,13,0,2,1,638,0,15,0
+fresh,v184-obligation,11,interaction,Repeated factor and shifted threshold,0.246713,0.2584886210006516,certified_cut,2151,certified cut,75,True,75,,,,,,,,,,,,129300,13,13,0,2,1,779,0,15,0
+fresh,v184-obligation,12,unsupported,Absolute difference against independent value,0.6327119999999999,0.6516827779996675,unresolved,30000,paid cap,75,True,0,,,,,,,,,,,,2029650,,,0,3,2,8336,0,11,8
+fresh,v184-obligation,13,boolean,Boolean agreement and guard,0.232605,0.24479003599844873,certified_cut,31,certified cut,16,True,16,,,,,,,,,,,,16,1,1,0,0,0,10,0,10,0
+fresh,v184-obligation,14,pair,Pair product with guarded comparison,0.23055299999999998,0.2427404080008273,certified_cut,55,certified cut,30,True,30,,,,,,,,,,,,120,4,4,0,0,0,11,0,11,0
+fresh,v184-obligation,15,unsupported,Integer quotient threshold,0.28746399999999994,0.28774484700079483,certified_cut,5183,certified cut,75,True,75,,,,,,,,,,,,333750,3,3,0,2,1,1995,0,11,0
+fresh,v184-obligation,16,conditional,Integer selector with two independent comparisons,0.23759799999999998,0.24266868399899977,certified_cut,170,certified cut,150,True,150,,,,,,,,,,,,300,2,2,0,0,0,11,0,11,0
+fresh,v184-obligation,17,interaction,Nested nonlinear sum and product,0.232978,0.24577165300070192,certified_cut,180,certified cut,75,True,75,,,,,,,,,,,,3075,13,13,0,1,0,38,0,14,0
+fresh,v184-obligation,18,strict,"Empty antecedent, composite conclusion",0.231282,0.24674204099937924,certified_cut,75,certified cut,30,True,30,,,,,,,,,,,,210,4,4,0,0,0,12,0,14,0
+fresh,v184-obligation,19,strict,"Universal conclusion, nested guard",0.244192,0.25941253199925995,certified_cut,22,certified cut,20,True,20,,,,,,,,,,,,0,0,0,0,0,0,2,0,2,0
+fresh,v184-obligation,20,strict,Two middle points within pair domain,0.32091,0.33336354899984144,certified_cut,707,certified cut,12,True,12,,,,,,,,,,,,6648,5,5,0,1,0,174,0,13,0
+fresh,v184-obligation,21,negative,Alternative outside conditional conclusion,0.313392,0.3235824449984648,certified_obstruction,1,certified global obstruction,50,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,
+fresh,v184-obligation,22,negative,Antecedent violates pair-product conclusion,0.24367099999999997,0.2577731670007779,certified_obstruction,2,certified global obstruction,30,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,
+fresh,v184-obligation,23,negative,Exactly one strict middle point,0.24331099999999997,0.24392604800050322,certified_obstruction,3,certified global obstruction,3,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,
+fresh,v184-obligation,24,negative,No strict middle on Boolean agreement,0.23388199999999998,0.24947291500029678,certified_obstruction,8,certified global obstruction,8,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,
+fresh,v184-open-transfer,01,direct,Mixed sign and guarded magnitude,0.331999,0.33370523799931107,certified_cut,1100,certified cut,75,True,75,,,,,,,,,,,,32700,1,1,0,1,0,86,93,8,0
+fresh,v184-open-transfer,02,nonlinear,Absolute sum threshold,0.228235,0.24351231199943868,certified_cut,731,certified cut,25,True,25,,,,,,,,,,,,4375,13,1,1,1,0,35,36,7,0
+fresh,v184-open-transfer,03,pair,Pair endpoint cross comparison,0.530285,0.5466100269986782,unresolved,30000,paid cap,30,True,0,,,,,,,,,,,,733440,,,0,2,1,376,4638,7,4
+fresh,v184-open-transfer,04,unsupported,Remainder with independent guard,0.419029,0.4251551350007503,unresolved,30000,paid cap,75,True,0,,,,,,,,,,,,1854225,,,0,1,0,635,4661,8,5
+fresh,v184-open-transfer,05,conditional,Conditional choice between signed sums,0.397776,0.41011183699993126,unresolved,30000,paid cap,50,True,0,,,,,,,,,,,,1226650,,,0,2,1,973,4690,8,7
+fresh,v184-open-transfer,06,pair,Pair sum and independent Boolean selector,0.317153,0.32428643700040993,unresolved,30000,paid cap,12,True,0,,,,,,,,,,,,293184,,,0,2,1,362,4722,7,1
+fresh,v184-open-transfer,07,nonlinear,Difference of squared terms,0.45064699999999996,0.456516449999981,unresolved,30000,paid cap,75,True,0,,,,,,,,,,,,1854225,,,0,1,0,635,4661,8,7
+fresh,v184-open-transfer,08,boolean,Boolean conditional with strict guard,0.338808,0.3488295589995687,unresolved,30000,paid cap,16,True,0,,,,,,,,,,,,390496,,,0,2,1,714,4761,9,1
+fresh,v184-open-transfer,09,pair,Two pair product comparison,0.5357959999999999,0.5454846279990306,unresolved,30000,paid cap,30,True,0,,,,,,,,,,,,733440,,,0,2,1,376,4638,7,3
+fresh,v184-open-transfer,10,interaction,Cross product of shifted differences,0.426444,0.43954649699844595,unresolved,30000,paid cap,81,True,0,,,,,,,,,,,,1975104,,,0,1,0,906,4975,9,10
+fresh,v184-open-transfer,11,interaction,Repeated factor and shifted threshold,0.649025,0.6520725680002215,unresolved,30000,paid cap,75,True,0,,,,,,,,,,,,1854225,,,0,1,0,635,4661,8,16
+fresh,v184-open-transfer,12,unsupported,Absolute difference against independent value,0.424403,0.4393286629983777,unresolved,30000,paid cap,75,True,0,,,,,,,,,,,,1854225,,,0,1,0,635,4661,8,13
+fresh,v184-open-transfer,13,boolean,Boolean agreement and guard,0.31477299999999997,0.3178219809997245,certified_cut,696,certified cut,16,True,16,,,,,,,,,,,,2480,1,1,0,1,0,14,31,9,0
+fresh,v184-open-transfer,14,pair,Pair product with guarded comparison,0.45725,0.4609827040003438,unresolved,30000,paid cap,30,True,0,,,,,,,,,,,,735150,,,0,2,1,641,4584,7,3
+fresh,v184-open-transfer,15,unsupported,Integer quotient threshold,0.47554099999999994,0.489626706999843,unresolved,30000,paid cap,75,True,0,,,,,,,,,,,,1854225,,,0,1,0,635,4661,8,2
+fresh,v184-open-transfer,16,conditional,Integer selector with two independent comparisons,0.607424,0.6220488340004522,unresolved,30000,paid cap,150,True,0,,,,,,,,,,,,3698700,,,0,1,0,667,4644,9,12
+fresh,v184-open-transfer,17,interaction,Nested nonlinear sum and product,0.51627,0.5301740729992162,unresolved,30000,paid cap,75,True,0,,,,,,,,,,,,1854225,,,0,1,0,635,4661,8,12
+fresh,v184-open-transfer,18,strict,"Empty antecedent, composite conclusion",0.21551499999999998,0.22836982999979227,certified_cut,499,certified cut,30,True,30,,,,,,,,,,,,540,1,1,1,1,0,15,2,7,0
+fresh,v184-open-transfer,19,strict,"Universal conclusion, nested guard",0.29340599999999994,0.3022749530009605,certified_cut,445,certified cut,20,True,20,,,,,,,,,,,,0,0,0,0,0,0,2,0,2,0
+fresh,v184-open-transfer,20,strict,Two middle points within pair domain,0.35100899999999996,0.3637283239986573,unresolved,30000,paid cap,12,True,0,,,,,,,,,,,,293184,,,0,2,1,343,4722,7,1
+fresh,v184-open-transfer,21,negative,Alternative outside conditional conclusion,0.222333,0.22818707700025698,certified_obstruction,1,certified global obstruction,50,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,
+fresh,v184-open-transfer,22,negative,Antecedent violates pair-product conclusion,0.219491,0.2314887339998677,certified_obstruction,2,certified global obstruction,30,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,
+fresh,v184-open-transfer,23,negative,Exactly one strict middle point,0.218848,0.22851989499940828,certified_obstruction,3,certified global obstruction,3,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,
+fresh,v184-open-transfer,24,negative,No strict middle on Boolean agreement,0.22435899999999998,0.227688904000388,certified_obstruction,8,certified global obstruction,8,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,
+fresh,v184-obligation-transfer,01,direct,Mixed sign and guarded magnitude,0.232336,0.24273893700046756,certified_cut,513,certified cut,75,True,75,,,,,,,,,,,,75,1,1,0,0,0,9,0,9,0
+fresh,v184-obligation-transfer,02,nonlinear,Absolute sum threshold,0.226924,0.22822842899950047,certified_cut,753,certified cut,25,True,25,,,,,,,,,,,,4400,13,1,1,1,0,37,36,10,0
+fresh,v184-obligation-transfer,03,pair,Pair endpoint cross comparison,0.21917999999999999,0.2280525009991834,certified_cut,490,certified cut,30,True,30,,,,,,,,,,,,210,7,7,0,0,0,14,0,14,0
+fresh,v184-obligation-transfer,04,unsupported,Remainder with independent guard,0.648343,0.6497962180001196,unresolved,30000,paid cap,75,True,0,,,,,,,,,,,,1827750,,,0,1,0,1304,4916,12,5
+fresh,v184-obligation-transfer,05,conditional,Conditional choice between signed sums,0.333463,0.33958152000013797,certified_cut,950,certified cut,50,True,50,,,,,,,,,,,,15150,13,13,0,1,0,67,62,14,0
+fresh,v184-obligation-transfer,06,pair,Pair sum and independent Boolean selector,0.427711,0.43998040900078195,unresolved,30000,paid cap,12,True,0,,,,,,,,,,,,297048,,,0,1,0,310,4631,14,1
+fresh,v184-obligation-transfer,07,nonlinear,Difference of squared terms,0.438875,0.4393055740001728,unresolved,30000,paid cap,75,True,0,,,,,,,,,,,,1826250,,,0,1,0,1880,4877,15,1
+fresh,v184-obligation-transfer,08,boolean,Boolean conditional with strict guard,0.323434,0.3333999290007341,certified_cut,2336,certified cut,16,True,16,,,,,,,,,,,,23600,5,5,0,1,0,53,300,13,0
+fresh,v184-obligation-transfer,09,pair,Two pair product comparison,0.23770099999999997,0.24290900099913415,certified_cut,490,certified cut,30,True,30,,,,,,,,,,,,210,7,7,0,0,0,14,0,14,0
+fresh,v184-obligation-transfer,10,interaction,Cross product of shifted differences,0.475031,0.4870944319991395,unresolved,30000,paid cap,81,True,0,,,,,,,,,,,,1972269,,,0,1,0,2271,4878,15,1
+fresh,v184-obligation-transfer,11,interaction,Repeated factor and shifted threshold,0.42470399999999997,0.438891698999214,unresolved,30000,paid cap,75,True,0,,,,,,,,,,,,1826175,,,0,1,0,1783,4878,15,1
+fresh,v184-obligation-transfer,12,unsupported,Absolute difference against independent value,0.43878399999999995,0.44532464199983224,unresolved,30000,paid cap,75,True,0,,,,,,,,,,,,1827075,,,0,1,0,1341,4933,11,8
+fresh,v184-obligation-transfer,13,boolean,Boolean agreement and guard,0.21520799999999998,0.22736371100108954,certified_cut,454,certified cut,16,True,16,,,,,,,,,,,,16,1,1,0,0,0,10,0,10,0
+fresh,v184-obligation-transfer,14,pair,Pair product with guarded comparison,0.223293,0.22724978200130863,certified_cut,478,certified cut,30,True,30,,,,,,,,,,,,120,4,4,0,0,0,11,0,11,0
+fresh,v184-obligation-transfer,15,unsupported,Integer quotient threshold,0.37860900000000003,0.3826608559993474,certified_cut,20633,certified cut,75,True,75,,,,,,,,,,,,1245225,13,2,1,1,0,1044,3341,11,0
+fresh,v184-obligation-transfer,16,conditional,Integer selector with two independent comparisons,0.229317,0.24386684499950206,certified_cut,593,certified cut,150,True,150,,,,,,,,,,,,300,2,2,0,0,0,11,0,11,0
+fresh,v184-obligation-transfer,17,interaction,Nested nonlinear sum and product,0.261942,0.2728482959992107,certified_cut,972,certified cut,75,True,75,,,,,,,,,,,,22725,13,13,0,1,0,73,62,14,0
+fresh,v184-obligation-transfer,18,strict,"Empty antecedent, composite conclusion",0.22235899999999997,0.22897608000130276,certified_cut,498,certified cut,30,True,30,,,,,,,,,,,,210,4,4,0,0,0,12,0,14,0
+fresh,v184-obligation-transfer,19,strict,"Universal conclusion, nested guard",0.229894,0.24230952899961267,certified_cut,445,certified cut,20,True,20,,,,,,,,,,,,0,0,0,0,0,0,2,0,2,0
+fresh,v184-obligation-transfer,20,strict,Two middle points within pair domain,0.299098,0.30504837700027565,certified_cut,14859,certified cut,12,True,12,,,,,,,,,,,,142488,5,5,0,1,0,242,2364,13,0
+fresh,v184-obligation-transfer,21,negative,Alternative outside conditional conclusion,0.234731,0.24308868099979009,certified_obstruction,1,certified global obstruction,50,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,
+fresh,v184-obligation-transfer,22,negative,Antecedent violates pair-product conclusion,0.21822799999999998,0.2283356919997459,certified_obstruction,2,certified global obstruction,30,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,
+fresh,v184-obligation-transfer,23,negative,Exactly one strict middle point,0.213673,0.22777198599942494,certified_obstruction,3,certified global obstruction,3,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,
+fresh,v184-obligation-transfer,24,negative,No strict middle on Boolean agreement,0.24500699999999997,0.25840065000011236,certified_obstruction,8,certified global obstruction,8,False,0,,,,,,,,,,,,0,,,0,0,0,0,0,0,

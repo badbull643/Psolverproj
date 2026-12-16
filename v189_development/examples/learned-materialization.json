@@ -1,0 +1,641 @@
+{
+  "case_id": "v189_composition/01",
+  "input": {
+    "kind": "evaluate",
+    "parameters": {},
+    "schema": "psolver-v185",
+    "term": [
+      "term",
+      "count",
+      [
+        [
+          "term",
+          "var",
+          [
+            [
+              "str",
+              "q"
+            ]
+          ]
+        ],
+        [
+          "term",
+          "dom_tuples",
+          [
+            [
+              "term",
+              "dom_integers",
+              [
+                [
+                  "term",
+                  "const",
+                  [
+                    [
+                      "int",
+                      1
+                    ]
+                  ]
+                ],
+                [
+                  "term",
+                  "const",
+                  [
+                    [
+                      "int",
+                      100000
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "term",
+              "dom_integers",
+              [
+                [
+                  "term",
+                  "const",
+                  [
+                    [
+                      "int",
+                      1
+                    ]
+                  ]
+                ],
+                [
+                  "term",
+                  "const",
+                  [
+                    [
+                      "int",
+                      100000
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "term",
+              "dom_integers",
+              [
+                [
+                  "term",
+                  "const",
+                  [
+                    [
+                      "int",
+                      1
+                    ]
+                  ]
+                ],
+                [
+                  "term",
+                  "const",
+                  [
+                    [
+                      "int",
+                      10000000000
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "term",
+          "and",
+          [
+            [
+              "term",
+              "and",
+              [
+                [
+                  "term",
+                  "and",
+                  [
+                    [
+                      "term",
+                      "eq",
+                      [
+                        [
+                          "term",
+                          "mod",
+                          [
+                            [
+                              "term",
+                              "add",
+                              [
+                                [
+                                  "term",
+                                  "index",
+                                  [
+                                    [
+                                      "term",
+                                      "var",
+                                      [
+                                        [
+                                          "str",
+                                          "q"
+                                        ]
+                                      ]
+                                    ],
+                                    [
+                                      "term",
+                                      "const",
+                                      [
+                                        [
+                                          "int",
+                                          0
+                                        ]
+                                      ]
+                                    ]
+                                  ]
+                                ],
+                                [
+                                  "term",
+                                  "index",
+                                  [
+                                    [
+                                      "term",
+                                      "var",
+                                      [
+                                        [
+                                          "str",
+                                          "q"
+                                        ]
+                                      ]
+                                    ],
+                                    [
+                                      "term",
+                                      "const",
+                                      [
+                                        [
+                                          "int",
+                                          1
+                                        ]
+                                      ]
+                                    ]
+                                  ]
+                                ]
+                              ]
+                            ],
+                            [
+                              "term",
+                              "const",
+                              [
+                                [
+                                  "int",
+                                  127
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "term",
+                          "const",
+                          [
+                            [
+                              "int",
+                              0
+                            ]
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "term",
+                      "eq",
+                      [
+                        [
+                          "term",
+                          "mod",
+                          [
+                            [
+                              "term",
+                              "mul",
+                              [
+                                [
+                                  "term",
+                                  "index",
+                                  [
+                                    [
+                                      "term",
+                                      "var",
+                                      [
+                                        [
+                                          "str",
+                                          "q"
+                                        ]
+                                      ]
+                                    ],
+                                    [
+                                      "term",
+                                      "const",
+                                      [
+                                        [
+                                          "int",
+                                          0
+                                        ]
+                                      ]
+                                    ]
+                                  ]
+                                ],
+                                [
+                                  "term",
+                                  "index",
+                                  [
+                                    [
+                                      "term",
+                                      "var",
+                                      [
+                                        [
+                                          "str",
+                                          "q"
+                                        ]
+                                      ]
+                                    ],
+                                    [
+                                      "term",
+                                      "const",
+                                      [
+                                        [
+                                          "int",
+                                          1
+                                        ]
+                                      ]
+                                    ]
+                                  ]
+                                ]
+                              ]
+                            ],
+                            [
+                              "term",
+                              "const",
+                              [
+                                [
+                                  "int",
+                                  19
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "term",
+                          "const",
+                          [
+                            [
+                              "int",
+                              0
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "term",
+                  "le",
+                  [
+                    [
+                      "term",
+                      "pow",
+                      [
+                        [
+                          "term",
+                          "index",
+                          [
+                            [
+                              "term",
+                              "var",
+                              [
+                                [
+                                  "str",
+                                  "q"
+                                ]
+                              ]
+                            ],
+                            [
+                              "term",
+                              "const",
+                              [
+                                [
+                                  "int",
+                                  2
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "term",
+                          "const",
+                          [
+                            [
+                              "int",
+                              2
+                            ]
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "term",
+                      "const",
+                      [
+                        [
+                          "int",
+                          1000000000000
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "term",
+              "eq",
+              [
+                [
+                  "term",
+                  "mod",
+                  [
+                    [
+                      "term",
+                      "index",
+                      [
+                        [
+                          "term",
+                          "var",
+                          [
+                            [
+                              "str",
+                              "q"
+                            ]
+                          ]
+                        ],
+                        [
+                          "term",
+                          "const",
+                          [
+                            [
+                              "int",
+                              2
+                            ]
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "term",
+                      "const",
+                      [
+                        [
+                          "int",
+                          23
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "term",
+                  "const",
+                  [
+                    [
+                      "int",
+                      5
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  "mode": "learned",
+  "result": {
+    "answer": 350880269211,
+    "certificate": {
+      "kind": "v189_composition",
+      "program": {
+        "body": {
+          "children": [
+            {
+              "body": {
+                "op": "network",
+                "proof": {
+                  "materials": [
+                    {
+                      "op": "fibre",
+                      "slot": 4
+                    },
+                    {
+                      "op": "fibre",
+                      "slot": 3
+                    },
+                    {
+                      "op": "table"
+                    },
+                    {
+                      "op": "table"
+                    }
+                  ],
+                  "reductions": [
+                    {
+                      "joins": [
+                        [
+                          1,
+                          2
+                        ]
+                      ],
+                      "slot": 0
+                    },
+                    {
+                      "joins": [
+                        [
+                          0,
+                          5
+                        ]
+                      ],
+                      "slot": 1
+                    },
+                    {
+                      "joins": [
+                        [
+                          3,
+                          7
+                        ]
+                      ],
+                      "slot": 2
+                    },
+                    {
+                      "joins": [],
+                      "slot": 3
+                    }
+                  ]
+                }
+              },
+              "op": "project",
+              "trace": [
+                {
+                  "coordinates": [
+                    [
+                      19,
+                      3
+                    ],
+                    [
+                      127,
+                      4
+                    ]
+                  ],
+                  "demands": [
+                    19,
+                    127
+                  ],
+                  "full_cycles": 41,
+                  "modulus": 2413,
+                  "objective_endpoint": false,
+                  "op": "congruence_carrier",
+                  "range": [
+                    1,
+                    100001
+                  ],
+                  "remainder": 1067,
+                  "source": 0
+                },
+                {
+                  "coordinates": [
+                    [
+                      19,
+                      5
+                    ],
+                    [
+                      127,
+                      6
+                    ]
+                  ],
+                  "demands": [
+                    19,
+                    127
+                  ],
+                  "full_cycles": 41,
+                  "modulus": 2413,
+                  "objective_endpoint": false,
+                  "op": "congruence_carrier",
+                  "range": [
+                    1,
+                    100001
+                  ],
+                  "remainder": 1067,
+                  "source": 1
+                }
+              ]
+            },
+            {
+              "op": "fibre",
+              "slot": 2
+            }
+          ],
+          "op": "product"
+        },
+        "op": "lower"
+      },
+      "task_digest": "32b283b159769f747a5687eaf479896a4ff64b38e8e1e1ee06c39fac31dda11c",
+      "value": [
+        "int",
+        350880269211
+      ]
+    },
+    "chosen": "composed",
+    "elapsed": 0.09443397399991227,
+    "observations": [
+      {
+        "arity": 2,
+        "dense": 16129,
+        "relative_slot": 0,
+        "root": "eq",
+        "rows": 127
+      },
+      {
+        "arity": 2,
+        "dense": 361,
+        "relative_slot": 0,
+        "root": "eq",
+        "rows": 37
+      }
+    ],
+    "paid": 35752,
+    "replay_paid": 35645,
+    "stats": {
+      "fibre": 1,
+      "local_fibre": 2,
+      "local_table": 2,
+      "network": 1,
+      "peak_rows": 4699,
+      "pieces": 1,
+      "product": 1,
+      "project": 1,
+      "projected_coordinates": 2,
+      "rows": 1,
+      "template_calls": 2
+    },
+    "status": "certified_exact",
+    "structure": {
+      "depth": 4,
+      "operations": {
+        "fibre": 1,
+        "lower": 1,
+        "network": 1,
+        "product": 1,
+        "project": 1
+      }
+    },
+    "task_digest": "32b283b159769f747a5687eaf479896a4ff64b38e8e1e1ee06c39fac31dda11c",
+    "total_paid": 71397,
+    "verified": true
+  },
+  "score": {
+    "answer": 350880269211,
+    "checked": true,
+    "chosen": "composed",
+    "cohort": "v189_composition",
+    "correct": true,
+    "cpu": 0.34281199999999995,
+    "depth": 4,
+    "exit": 0,
+    "failure": null,
+    "id": "01",
+    "merged": null,
+    "mode": "learned",
+    "operations": {
+      "fibre": 1,
+      "lower": 1,
+      "network": 1,
+      "product": 1,
+      "project": 1
+    },
+    "paid": 71397,
+    "proposal_failure": null,
+    "proposal_paid": 35752,
+    "reference": 350880269211,
+    "replay_error": null,
+    "stage": null,
+    "states": null,
+    "status": "certified_exact",
+    "template_calls": 2,
+    "training_overlap": false,
+    "transformation": null,
+    "verified": true,
+    "wall": 0.34929298699989886,
+    "watchdog": false
+  },
+  "statement": "Count x,y in 1..100000 and z in 1..10^10 with x+y divisible by 127, xy divisible by 19, z squared<=10^12 and z%23=5.",
+  "work_cap": 300000
+}

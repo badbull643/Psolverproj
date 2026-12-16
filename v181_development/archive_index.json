@@ -1,0 +1,48 @@
+{
+  "archive": {
+    "path": "v181_complete.tar.xz",
+    "bytes": 475688,
+    "sha256": "e210ff0bc282bb63d2748e2cf1cc6d7b333f1f77a6a0a1b8f14cbb8b87cb70af",
+    "git_blob_sha1": "fc8ae6c53cb58757e8cdfec23c38d3dfe2c50a5a"
+  },
+  "parts": [
+    {
+      "path": "raw_archive/part-000",
+      "bytes": 80000,
+      "sha256": "677c54e5e1913d70350c134e8416163dfbdfa195c2578cc4a5139e613e8427ec",
+      "git_blob_sha1": "3f87ad7ca8753f61778e3ffa837a6760e340dde7"
+    },
+    {
+      "path": "raw_archive/part-001",
+      "bytes": 80000,
+      "sha256": "6ef09ad2c011cd7cdf58770b17c07868f43f3b03aa3686fca6b16023064fa9d6",
+      "git_blob_sha1": "7b21e866274e47e9776ffcf9448b8c165016c507"
+    },
+    {
+      "path": "raw_archive/part-002",
+      "bytes": 80000,
+      "sha256": "ba5aaf6d326f2c775160d6a0c15c4a930f4c82b1703c7f391de6feec8cce2926",
+      "git_blob_sha1": "48b02017881d0017a4756687b2bafd6d4966ad81"
+    },
+    {
+      "path": "raw_archive/part-003",
+      "bytes": 80000,
+      "sha256": "851f3ec8448d96ca5e850ad6a41ebe00ef0a3d11600cb055699f0ef4203a654e",
+      "git_blob_sha1": "fee0714b865321be85070020cac11a7b301cb2fe"
+    },
+    {
+      "path": "raw_archive/part-004",
+      "bytes": 80000,
+      "sha256": "a96c28efa50aa51ce9a4a38b14efe740b826d03eeecc513c991da60a635acc43",
+      "git_blob_sha1": "42b20c2cb6e7ced1aed5dabe0dcb66dfefce809c"
+    },
+    {
+      "path": "raw_archive/part-005",
+      "bytes": 75688,
+      "sha256": "f0a46e12eadd14b999e9292b29db290a18f34e5eccce9edf2dce2520d714adca",
+      "git_blob_sha1": "b00b16067fc8a0bd300228431047858bb32f17f8"
+    }
+  ],
+  "reconstruct": "cat raw_archive/part-* > v181_complete.tar.xz; sha256sum v181_complete.tar.xz; tar -xJf v181_complete.tar.xz; cd v181_development; sha256sum -c MANIFEST.sha256",
+  "notes": "Archive contains source, inputs, all raw 144 cold runs, 15 exposed pilots, replay checks, tests, logs, reports and manifest. Archive parts and index excluded by construction."
+}

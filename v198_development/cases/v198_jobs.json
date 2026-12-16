@@ -1,0 +1,1134 @@
+[
+ {
+  "cap": 30000,
+  "cohort": "new_design",
+  "expected": "construction",
+  "id": "01",
+  "input": "cases/new_design/01.json",
+  "modes": [
+   "baseline",
+   "strategy_learned"
+  ],
+  "statement": "Construct an integer between the two supplied integers, equal to the lower one whenever they differ.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "new_design",
+  "expected": "construction",
+  "id": "02",
+  "input": "cases/new_design/02.json",
+  "modes": [
+   "baseline",
+   "strategy_learned"
+  ],
+  "statement": "Construct an integer whose square equals the square of the input, and which is nonnegative.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "new_design",
+  "expected": "construction",
+  "id": "03",
+  "input": "cases/new_design/03.json",
+  "modes": [
+   "baseline",
+   "strategy_learned"
+  ],
+  "statement": "Construct an integer equal to the first input squared plus the second input.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "new_design",
+  "expected": "construction",
+  "id": "04",
+  "input": "cases/new_design/04.json",
+  "modes": [
+   "baseline",
+   "strategy_learned"
+  ],
+  "statement": "Construct the middle value of three supplied integers, allowing equality.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "new_design",
+  "expected": "construction",
+  "id": "05",
+  "input": "cases/new_design/05.json",
+  "modes": [
+   "baseline",
+   "strategy_learned"
+  ],
+  "statement": "Construct a Boolean indicating whether the two supplied integers have different strict signs (positive versus negative).",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "new_design",
+  "expected": "construction",
+  "id": "06",
+  "input": "cases/new_design/06.json",
+  "modes": [
+   "baseline",
+   "strategy_learned"
+  ],
+  "statement": "Construct a Boolean that is true exactly when the supplied pair has equal components or their sum is positive.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "new_design",
+  "expected": "construction",
+  "id": "07",
+  "input": "cases/new_design/07.json",
+  "modes": [
+   "baseline",
+   "strategy_learned"
+  ],
+  "statement": "Construct a Boolean agreeing with the first flag if the second flag is false, and with its negation if the second is true.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "new_design",
+  "expected": "construction",
+  "id": "08",
+  "input": "cases/new_design/08.json",
+  "modes": [
+   "baseline",
+   "strategy_learned"
+  ],
+  "statement": "Construct a pair whose first component is the sum of two integers and whose second is their difference.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "new_design",
+  "expected": "construction",
+  "id": "09",
+  "input": "cases/new_design/09.json",
+  "modes": [
+   "baseline",
+   "strategy_learned"
+  ],
+  "statement": "Construct a pair with the same two components as the given pair in reverse order.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "new_design",
+  "expected": "construction",
+  "id": "10",
+  "input": "cases/new_design/10.json",
+  "modes": [
+   "baseline",
+   "strategy_learned"
+  ],
+  "statement": "Construct an ordered pair containing both input integers in nondescending order.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "new_design",
+  "expected": "construction",
+  "id": "11",
+  "input": "cases/new_design/11.json",
+  "modes": [
+   "baseline",
+   "strategy_learned"
+  ],
+  "statement": "Construct an integer that is 1 when the input is odd and 0 when it is even.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "new_design",
+  "expected": "construction",
+  "id": "12",
+  "input": "cases/new_design/12.json",
+  "modes": [
+   "baseline",
+   "strategy_learned"
+  ],
+  "statement": "Construct an integer equal to the absolute difference of two integers.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_regression",
+  "expected": "construction",
+  "git_blob": "962cf9f3be1dac7aef1666e5653acbdbfb92c1ea",
+  "id": "01",
+  "input": "cases/cut_regression/01.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Direct negative threshold with unrelated guard"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_regression",
+  "expected": "construction",
+  "git_blob": "20f1b849104475c228c3f128b9b873d9809ef2a0",
+  "id": "02",
+  "input": "cases/cut_regression/02.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Asymmetric interval with independent guard"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_regression",
+  "expected": "construction",
+  "git_blob": "fbc106753902d3dc137c23614b80047d924583bf",
+  "id": "03",
+  "input": "cases/cut_regression/03.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Shifted difference under Boolean guard"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_regression",
+  "expected": "construction",
+  "git_blob": "f8ccff1f7aad38ae44137d2cea9d6848bb1db506",
+  "id": "04",
+  "input": "cases/cut_regression/04.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Squared total with shifted boundary"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_regression",
+  "expected": "construction",
+  "git_blob": "611cbf80e1c763335029695d328abf4eb1bab93e",
+  "id": "05",
+  "input": "cases/cut_regression/05.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Sign of shifted product with guard"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_regression",
+  "expected": "construction",
+  "git_blob": "5f5bf823bbce69c631739f2a99407e7e402c678e",
+  "id": "06",
+  "input": "cases/cut_regression/06.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Squared distance against shifted independent coordinate"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_regression",
+  "expected": "construction",
+  "git_blob": "a76e70446a83772bb248cae297d001e2c9da1158",
+  "id": "07",
+  "input": "cases/cut_regression/07.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Difference of product and independent threshold"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_regression",
+  "expected": "construction",
+  "git_blob": "074c1e3df2edbfb7b74ff8c2dbb9ef96de7fdb13",
+  "id": "08",
+  "input": "cases/cut_regression/08.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Four-input difference cross multiplication"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_regression",
+  "expected": "construction",
+  "git_blob": "a0fdd9444721d3f6d00d2b533c8fde22326f07b1",
+  "id": "09",
+  "input": "cases/cut_regression/09.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Three-input signed sum with repeated variable"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_regression",
+  "expected": "construction",
+  "git_blob": "5344185708f4b17e1eebb481431518eb07281993",
+  "id": "10",
+  "input": "cases/cut_regression/10.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Product of difference with independent coordinate"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_regression",
+  "expected": "construction",
+  "git_blob": "57b09175519a32dc3304dbea2e4e8bdb4d48b8f9",
+  "id": "11",
+  "input": "cases/cut_regression/11.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Nested comparison and alternative equality"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_regression",
+  "expected": "construction",
+  "git_blob": "245e63752e48d3945c3772c9dd91d6187427c8ba",
+  "id": "12",
+  "input": "cases/cut_regression/12.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Comparison of pair-product and signed sum"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_regression",
+  "expected": "construction",
+  "git_blob": "7239bef7ddce1e19b691f8d75393430056c75b02",
+  "id": "13",
+  "input": "cases/cut_regression/13.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Boolean disequality implication"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_regression",
+  "expected": "construction",
+  "git_blob": "87e67a42d6de6796c8b3c1607922b88ae67e93fb",
+  "id": "14",
+  "input": "cases/cut_regression/14.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Boolean agreement on guard"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_regression",
+  "expected": "construction",
+  "git_blob": "ed7b060084cb20a802c2b081d61c842b8b3472cc",
+  "id": "15",
+  "input": "cases/cut_regression/15.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Pair sum compared to shifted threshold"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_regression",
+  "expected": "construction",
+  "git_blob": "00bdd676c25ce4389b6d806b785b618b40ccf2fb",
+  "id": "16",
+  "input": "cases/cut_regression/16.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Pair product with cross coordinate guard"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_regression",
+  "expected": "construction",
+  "git_blob": "0b5f97d74c80ed5a86a33546e13df0deb7fe46c2",
+  "id": "17",
+  "input": "cases/cut_regression/17.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Two pairs opposing coordinate inequalities"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_regression",
+  "expected": "construction",
+  "git_blob": "1fe991c6eaec9745fa81878ee57f056af59fd87b",
+  "id": "18",
+  "input": "cases/cut_regression/18.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Strict middle within two pair values"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_regression",
+  "expected": "construction",
+  "git_blob": "6e73d1d0c83b4b0d0db807737bef164e3db921a0",
+  "id": "19",
+  "input": "cases/cut_regression/19.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Empty antecedent and bounded conclusion"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_regression",
+  "expected": "construction",
+  "git_blob": "b14355c65b31e1ba015a470f459d8640c5455ab8",
+  "id": "20",
+  "input": "cases/cut_regression/20.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Universal conclusion with masked integer guard"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_regression",
+  "expected": "obstruction",
+  "git_blob": "3575788ac163bf71771b7cd8bf8674db30462121",
+  "id": "21",
+  "input": "cases/cut_regression/21.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Alternative violates comparison"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_regression",
+  "expected": "obstruction",
+  "git_blob": "dd753cda3b5099fe291091569936e409fbf17472",
+  "id": "22",
+  "input": "cases/cut_regression/22.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Antecedent violates pair threshold"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_regression",
+  "expected": "obstruction",
+  "git_blob": "f2e4378c57d55fdb86302b2f8ec116abc50a0120",
+  "id": "23",
+  "input": "cases/cut_regression/23.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Only one middle row"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_regression",
+  "expected": "obstruction",
+  "git_blob": "1ec6fedbaf895398caea970255abd91d4c1cc786",
+  "id": "24",
+  "input": "cases/cut_regression/24.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Empty strict gap on Boolean"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_fresh",
+  "expected": "construction",
+  "git_blob": "1fb7bae2dd26225fa4e7b8c72aa1186e4fd93709",
+  "id": "01",
+  "input": "cases/cut_fresh/01.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Mixed sign and guarded magnitude"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_fresh",
+  "expected": "construction",
+  "git_blob": "76ca38f6c43714cb7b2344f7a7dcb86f554ead2c",
+  "id": "02",
+  "input": "cases/cut_fresh/02.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Absolute sum threshold"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_fresh",
+  "expected": "construction",
+  "git_blob": "438c93689e64885624f7c94fc9f17efc290580e5",
+  "id": "03",
+  "input": "cases/cut_fresh/03.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Pair endpoint cross comparison"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_fresh",
+  "expected": "construction",
+  "git_blob": "e339040208080e24c349590b4b18d9d563bdb5fa",
+  "id": "04",
+  "input": "cases/cut_fresh/04.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Remainder with independent guard"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_fresh",
+  "expected": "construction",
+  "git_blob": "821a23b1afe02baf51e2a93a3f264dc38dd41bda",
+  "id": "05",
+  "input": "cases/cut_fresh/05.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Conditional choice between signed sums"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_fresh",
+  "expected": "construction",
+  "git_blob": "62056bd885b48a881adc475e0fdb9c10e497951c",
+  "id": "06",
+  "input": "cases/cut_fresh/06.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Pair sum and independent Boolean selector"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_fresh",
+  "expected": "construction",
+  "git_blob": "a6cb3e37c90807b078c655d1614afb47b0b011e8",
+  "id": "07",
+  "input": "cases/cut_fresh/07.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Difference of squared terms"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_fresh",
+  "expected": "construction",
+  "git_blob": "5f9205f186a21196f630ff10f2007291af6d1ba7",
+  "id": "08",
+  "input": "cases/cut_fresh/08.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Boolean conditional with strict guard"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_fresh",
+  "expected": "construction",
+  "git_blob": "a597cfe6abf4cda392ee5fa8ef0f2ac0eef45e3c",
+  "id": "09",
+  "input": "cases/cut_fresh/09.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Two pair product comparison"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_fresh",
+  "expected": "construction",
+  "git_blob": "f45b72d65ca66797b158c13f6fca1bef7d7bf03e",
+  "id": "10",
+  "input": "cases/cut_fresh/10.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Cross product of shifted differences"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_fresh",
+  "expected": "construction",
+  "git_blob": "743307295259116ada7be6026674addf698b29ca",
+  "id": "11",
+  "input": "cases/cut_fresh/11.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Repeated factor and shifted threshold"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_fresh",
+  "expected": "construction",
+  "git_blob": "82f3ea6ffefe3a2f81bd91a3d17cc982c4e9298e",
+  "id": "12",
+  "input": "cases/cut_fresh/12.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Absolute difference against independent value"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_fresh",
+  "expected": "construction",
+  "git_blob": "21c900a8d62c2cd36219d05a77f3e830b9860984",
+  "id": "13",
+  "input": "cases/cut_fresh/13.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Boolean agreement and guard"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_fresh",
+  "expected": "construction",
+  "git_blob": "0f3e5948ba3da7addd2d85d3792eaa76be5bcb15",
+  "id": "14",
+  "input": "cases/cut_fresh/14.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Pair product with guarded comparison"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_fresh",
+  "expected": "construction",
+  "git_blob": "085e1b85e427819fb02a232f68459c945ad1a06e",
+  "id": "15",
+  "input": "cases/cut_fresh/15.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Integer quotient threshold"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_fresh",
+  "expected": "construction",
+  "git_blob": "04ec80a68a2825d76efd235ba7ddd2db122e26e0",
+  "id": "16",
+  "input": "cases/cut_fresh/16.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Integer selector with two independent comparisons"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_fresh",
+  "expected": "construction",
+  "git_blob": "53bb9089416260b517bf66afb68c227ea13bdd60",
+  "id": "17",
+  "input": "cases/cut_fresh/17.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Nested nonlinear sum and product"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_fresh",
+  "expected": "construction",
+  "git_blob": "608d222215c3bf12253f5c67938c900dcd03ae6c",
+  "id": "18",
+  "input": "cases/cut_fresh/18.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Empty antecedent, composite conclusion"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_fresh",
+  "expected": "construction",
+  "git_blob": "876ed6a29c8035d58623ca10db67313ebb525798",
+  "id": "19",
+  "input": "cases/cut_fresh/19.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Universal conclusion, nested guard"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_fresh",
+  "expected": "construction",
+  "git_blob": "9e9649a376d00998f0fbfb063724c9ee528c29f7",
+  "id": "20",
+  "input": "cases/cut_fresh/20.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Two middle points within pair domain"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_fresh",
+  "expected": "obstruction",
+  "git_blob": "120f79869214e47a4d4e31fa4c370968528262d0",
+  "id": "21",
+  "input": "cases/cut_fresh/21.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Alternative outside conditional conclusion"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_fresh",
+  "expected": "obstruction",
+  "git_blob": "ce3520d7cbab24aefad8f6e061f909a9e49a200b",
+  "id": "22",
+  "input": "cases/cut_fresh/22.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Antecedent violates pair-product conclusion"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_fresh",
+  "expected": "obstruction",
+  "git_blob": "75bae6a220d769f6a23aa0c4f03d1ab797443b74",
+  "id": "23",
+  "input": "cases/cut_fresh/23.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "Exactly one strict middle point"
+ },
+ {
+  "cap": 30000,
+  "cohort": "cut_fresh",
+  "expected": "obstruction",
+  "git_blob": "177b00b8cf0de63dc2b31ea69b4461718a77fe94",
+  "id": "24",
+  "input": "cases/cut_fresh/24.json",
+  "modes": [
+   "v184",
+   "integrated"
+  ],
+  "source_ref": "psolver-v193-strategy-objects",
+  "statement": "No strict middle on Boolean agreement"
+ },
+ {
+  "cap": 300000,
+  "cohort": "v193_fresh",
+  "control": false,
+  "expected": null,
+  "id": "02",
+  "input": "cases/v193_fresh/02.json",
+  "modes": [
+   "baseline",
+   "strategy_empty",
+   "strategy_learned"
+  ],
+  "statement": "Overlapping residue classes with quintic weights",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "new_evaluate",
+  "expected": null,
+  "id": "07",
+  "input": "cases/new_evaluate/07.json",
+  "modes": [
+   "baseline",
+   "strategy_learned"
+  ],
+  "statement": "Count permutations of integers 1 through 7 whose neighboring entries differ by at least 3.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v187_symbolic",
+  "expected": null,
+  "id": "07",
+  "input": "cases/v187_symbolic/07.json",
+  "modes": [
+   "baseline",
+   "strategy_learned"
+  ],
+  "statement": "Maximise 9-(x squared-5) squared over real x in [-4,4] with x nonnegative.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v195_fresh",
+  "expected": null,
+  "id": "08",
+  "input": "cases/v195_fresh/08.json",
+  "statement": "Count integer pairs in [-500,500]\u00b2 where x\u00b2+10xy+26y\u00b2<=100 and x+y>=0.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v190_fresh",
+  "expected": null,
+  "id": "04",
+  "input": "cases/v190_fresh/04.json",
+  "modes": [
+   "baseline",
+   "strategy_learned"
+  ],
+  "statement": "Maximum nonnegative weight on a 140-vertex forbidden-distance set.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "fresh_breadth",
+  "expected": null,
+  "id": "14",
+  "input": "cases/fresh_breadth/14.json",
+  "modes": [
+   "baseline",
+   "strategy_learned"
+  ],
+  "statement": "Count permutations of 0 through 6 such that every neighboring sum is not divisible by 3.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "regression_fresh",
+  "expected": null,
+  "id": "C1",
+  "input": "cases/regression_fresh/C1.json",
+  "modes": [
+   "baseline",
+   "strategy_learned"
+  ],
+  "statement": "Count three-element subsets of 1 through 14 whose elements sum to 21.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v190_fresh",
+  "expected": null,
+  "id": "10",
+  "input": "cases/v190_fresh/10.json",
+  "modes": [
+   "baseline",
+   "strategy_learned"
+  ],
+  "statement": "Count labeled cyclic permutations satisfying adjacent separation.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v196_fresh",
+  "expected": null,
+  "id": "07",
+  "input": "cases/v196_fresh/07.json",
+  "statement": "Count triples in [-31,31]^3 satisfying x\u00b2+2y\u00b2+5z\u00b2<=84 and x+y-z congruent to 2 modulo 5.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v188_breadth",
+  "expected": null,
+  "id": "13",
+  "input": "cases/v188_breadth/13.json",
+  "modes": [
+   "baseline",
+   "strategy_learned"
+  ],
+  "statement": "Minimise x+2y-3z on [-10,10]^3 where 3x^2+2xy+3y^2+2z^2<=25.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v188_breadth",
+  "expected": null,
+  "id": "12",
+  "input": "cases/v188_breadth/12.json",
+  "modes": [
+   "baseline",
+   "strategy_learned"
+  ],
+  "statement": "Maximise 3x-2y on [-12,12]^2 with 2(x-1)^2+(x-1)(y+2)+3(y+2)^2<=16.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v188_representation",
+  "expected": null,
+  "id": "02",
+  "input": "cases/v188_representation/02.json",
+  "modes": [
+   "baseline",
+   "strategy_learned"
+  ],
+  "statement": "Count x from -10^9 to 10^9 and y from -20 to 20 with (x*y+3)%17=4 and 2x+y<=123456.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "v198_fresh_design",
+  "expected": "construction",
+  "id": "01",
+  "input": "cases/v198_fresh_design/01.json",
+  "raw_parameters": {},
+  "statement": "Choose the supplied integer of greater absolute magnitude, preferring the first in a tie.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "v198_fresh_design",
+  "expected": "construction",
+  "id": "02",
+  "input": "cases/v198_fresh_design/02.json",
+  "raw_parameters": {
+   "b": 2,
+   "z": 0
+  },
+  "statement": "Construct a nonnegative integer whose square equals the square of the sum of the two inputs.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "v198_fresh_design",
+  "expected": "construction",
+  "id": "03",
+  "input": "cases/v198_fresh_design/03.json",
+  "raw_parameters": {
+   "i": 0,
+   "j": 1
+  },
+  "statement": "Construct a pair whose coordinates are each equal to one of the corresponding coordinates of the two supplied pairs and no greater than either corresponding coordinate.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "v198_fresh_design",
+  "expected": "construction",
+  "id": "04",
+  "input": "cases/v198_fresh_design/04.json",
+  "raw_parameters": {
+   "i": 0,
+   "j": 1
+  },
+  "statement": "Construct a pair whose component sum equals the input sum and whose first component minus the second equals the absolute difference of the inputs.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "v198_fresh_design",
+  "expected": "construction",
+  "id": "05",
+  "input": "cases/v198_fresh_design/05.json",
+  "raw_parameters": {
+   "z": 0
+  },
+  "statement": "Construct a Boolean that is true exactly when exactly one of the three input integers is negative.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "v198_fresh_design",
+  "expected": "construction",
+  "id": "06",
+  "input": "cases/v198_fresh_design/06.json",
+  "raw_parameters": {
+   "b": 2,
+   "z": 0
+  },
+  "statement": "Construct a nonnegative integer whose square equals one of the two input squares and is no greater than either input square.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "v198_fresh_cut",
+  "expected": null,
+  "id": "01",
+  "input": "cases/v198_fresh_cut/01.json",
+  "raw_parameters": {
+   "a": -2,
+   "b": 3
+  },
+  "statement": "Find a strict intermediate predicate between (sum less than -2 and flag true) and (sum at most 3); the alternative is sum equal to 3.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "v198_fresh_cut",
+  "expected": null,
+  "id": "02",
+  "input": "cases/v198_fresh_cut/02.json",
+  "raw_parameters": {
+   "a": 1,
+   "b": 4
+  },
+  "statement": "Find a strict intermediate predicate between equal input integers and input absolute difference less than 4; alternative absolute difference at most 1.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "v198_fresh_cut",
+  "expected": null,
+  "id": "03",
+  "input": "cases/v198_fresh_cut/03.json",
+  "raw_parameters": {
+   "b": 2,
+   "z": 0
+  },
+  "statement": "Find a strict intermediate predicate between (product negative and flag true) and product at most 2; alternative product nonpositive with flag false.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "v198_fresh_cut",
+  "expected": null,
+  "id": "04",
+  "input": "cases/v198_fresh_cut/04.json",
+  "raw_parameters": {
+   "a": -1,
+   "i": 0,
+   "j": 1,
+   "z": 0
+  },
+  "statement": "Find a strict intermediate predicate between (first component less than second and flag true) and (first less than second or sum nonpositive); alternative component sum at most -1.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "v198_fresh_cut",
+  "expected": null,
+  "id": "05",
+  "input": "cases/v198_fresh_cut/05.json",
+  "raw_parameters": {
+   "a": 1,
+   "z": 0
+  },
+  "statement": "Find a strict intermediate predicate between x greater than 1 and x nonnegative; alternative x negative.",
+  "training_overlap": false
+ },
+ {
+  "cap": 30000,
+  "cohort": "v198_fresh_cut",
+  "expected": null,
+  "id": "06",
+  "input": "cases/v198_fresh_cut/06.json",
+  "raw_parameters": {
+   "a": 1,
+   "z": 0
+  },
+  "statement": "Find a strict intermediate predicate between x nonpositive and x at most 1; alternative x equal to 1.",
+  "training_overlap": false
+ }
+]

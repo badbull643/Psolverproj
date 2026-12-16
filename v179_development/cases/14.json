@@ -1,0 +1,139 @@
+{
+ "allowed_inputs": [
+  0
+ ],
+ "alternative": [
+  "term",
+  "eq",
+  [
+   [
+    "term",
+    "var",
+    [
+     [
+      "str",
+      "x0"
+     ]
+    ]
+   ],
+   [
+    "term",
+    "const",
+    [
+     [
+      "int",
+      0
+     ]
+    ]
+   ]
+  ]
+ ],
+ "antecedent": [
+  "term",
+  "and",
+  [
+   [
+    "term",
+    "lt",
+    [
+     [
+      "term",
+      "const",
+      [
+       [
+        "int",
+        1
+       ]
+      ]
+     ],
+     [
+      "term",
+      "var",
+      [
+       [
+        "str",
+        "x0"
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "term",
+    "le",
+    [
+     [
+      "term",
+      "const",
+      [
+       [
+        "int",
+        0
+       ]
+      ]
+     ],
+     [
+      "term",
+      "var",
+      [
+       [
+        "str",
+        "x1"
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ ],
+ "conclusion": [
+  "term",
+  "le",
+  [
+   [
+    "term",
+    "const",
+    [
+     [
+      "int",
+      0
+     ]
+    ]
+   ],
+   [
+    "term",
+    "var",
+    [
+     [
+      "str",
+      "x0"
+     ]
+    ]
+   ]
+  ]
+ ],
+ "inputs": [
+  {
+   "type": "int",
+   "values": [
+    -5,
+    -2,
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "type": "int",
+   "values": [
+    -4,
+    -1,
+    0,
+    2,
+    6
+   ]
+  }
+ ],
+ "kind": "cut",
+ "output": "bool"
+}

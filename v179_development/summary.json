@@ -1,0 +1,4373 @@
+{
+ "aggregates": {
+  "v179-fixed": {
+   "total": 24,
+   "certified": 13,
+   "transfer": 7,
+   "failures": 0,
+   "calls": 0,
+   "independent_rows": 180,
+   "cpu": 14.139888,
+   "wall": 14.371216329998788,
+   "paid_trials": 324094,
+   "trials": 324094,
+   "primitive_row_evaluations": 7497433,
+   "contract_row_checks": 22277,
+   "forward_candidate": 324094,
+   "probe_candidate": 0,
+   "projection_tuple": 0,
+   "projection_scan": 0,
+   "completed_projections": 0,
+   "operand_rejections": 0
+  },
+  "v179-name": {
+   "total": 24,
+   "certified": 13,
+   "transfer": 7,
+   "failures": 0,
+   "calls": 0,
+   "independent_rows": 180,
+   "cpu": 16.783183,
+   "wall": 17.001851329999226,
+   "paid_trials": 324094,
+   "trials": 324094,
+   "primitive_row_evaluations": 7497433,
+   "contract_row_checks": 22277,
+   "forward_candidate": 324094,
+   "probe_candidate": 0,
+   "projection_tuple": 0,
+   "projection_scan": 0,
+   "completed_projections": 0,
+   "operand_rejections": 0
+  },
+  "global": {
+   "total": 24,
+   "certified": 13,
+   "transfer": 7,
+   "failures": 0,
+   "calls": 7,
+   "independent_rows": 155,
+   "cpu": 13.341693,
+   "wall": 13.523725228998956,
+   "paid_trials": 294927,
+   "trials": 294927,
+   "primitive_row_evaluations": 16595266,
+   "contract_row_checks": 20642,
+   "forward_candidate": 294927,
+   "probe_candidate": 0,
+   "projection_tuple": 0,
+   "projection_scan": 0,
+   "completed_projections": 0,
+   "operand_rejections": 0
+  },
+  "ordered": {
+   "total": 24,
+   "certified": 16,
+   "transfer": 9,
+   "failures": 0,
+   "calls": 9,
+   "independent_rows": 216,
+   "cpu": 18.170024,
+   "wall": 18.38350286200057,
+   "paid_trials": 208123,
+   "trials": 208123,
+   "primitive_row_evaluations": 13639809,
+   "contract_row_checks": 45900,
+   "forward_candidate": 154913,
+   "probe_candidate": 53210,
+   "projection_tuple": 0,
+   "projection_scan": 0,
+   "completed_projections": 0,
+   "operand_rejections": 0
+  },
+  "obligation": {
+   "total": 24,
+   "certified": 16,
+   "transfer": 9,
+   "failures": 0,
+   "calls": 9,
+   "independent_rows": 216,
+   "cpu": 9.732866999999999,
+   "wall": 9.936098372998458,
+   "paid_trials": 213538,
+   "trials": 199531,
+   "primitive_row_evaluations": 13270778,
+   "contract_row_checks": 45550,
+   "forward_candidate": 154856,
+   "probe_candidate": 44675,
+   "projection_tuple": 4451,
+   "projection_scan": 9556,
+   "completed_projections": 310,
+   "operand_rejections": 1802
+  }
+ },
+ "rows": [
+  {
+   "id": "01",
+   "mode": "v179-fixed",
+   "kind": "design",
+   "phase": "acquisition",
+   "status": "certified",
+   "cpu": 0.393435,
+   "wall": 0.4086739500007752,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 693,
+    "trial_cap": 30000,
+    "trials": 693,
+    "forward_candidate": 693,
+    "primitive_row_evaluations": 3435,
+    "contract_row_checks": 47,
+    "depth": 2,
+    "per_cost": {
+     "0": 6,
+     "1": 149,
+     "2": 538
+    },
+    "registers": 73,
+    "production_count": 16
+   },
+   "independent_rows": 5,
+   "names": [],
+   "grammar_cost": 2,
+   "expanded_cost": 2,
+   "new_names": [],
+   "catalogue_size": 0
+  },
+  {
+   "id": "02",
+   "mode": "v179-fixed",
+   "kind": "design",
+   "phase": "acquisition",
+   "status": "certified",
+   "cpu": 0.503634,
+   "wall": 0.5161373119999553,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 690,
+    "trial_cap": 30000,
+    "trials": 690,
+    "forward_candidate": 690,
+    "primitive_row_evaluations": 3420,
+    "contract_row_checks": 44,
+    "depth": 2,
+    "per_cost": {
+     "0": 6,
+     "1": 149,
+     "2": 535
+    },
+    "registers": 70,
+    "production_count": 16
+   },
+   "independent_rows": 5,
+   "names": [],
+   "grammar_cost": 2,
+   "expanded_cost": 2,
+   "new_names": [],
+   "catalogue_size": 0
+  },
+  {
+   "id": "03",
+   "mode": "v179-fixed",
+   "kind": "design",
+   "phase": "acquisition",
+   "status": "certified",
+   "cpu": 0.388813,
+   "wall": 0.4004405269997733,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 593,
+    "trial_cap": 30000,
+    "trials": 593,
+    "forward_candidate": 593,
+    "primitive_row_evaluations": 2344,
+    "contract_row_checks": 28,
+    "depth": 2,
+    "per_cost": {
+     "0": 7,
+     "1": 191,
+     "2": 395
+    },
+    "registers": 58,
+    "production_count": 16
+   },
+   "independent_rows": 4,
+   "names": [],
+   "grammar_cost": 2,
+   "expanded_cost": 2,
+   "new_names": [],
+   "catalogue_size": 0
+  },
+  {
+   "id": "04",
+   "mode": "v179-fixed",
+   "kind": "design",
+   "phase": "acquisition",
+   "status": "unresolved",
+   "cpu": 0.8165720000000001,
+   "wall": 0.8336072319998493,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 30000,
+    "forward_candidate": 30000,
+    "primitive_row_evaluations": 749825,
+    "contract_row_checks": 226,
+    "depth": 3,
+    "per_cost": {
+     "0": 7,
+     "1": 219,
+     "2": 2494,
+     "3": 27280
+    },
+    "registers": 4769,
+    "production_count": 16
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 0
+  },
+  {
+   "id": "05",
+   "mode": "v179-fixed",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.534947,
+   "wall": 0.5386410009996325,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 4533,
+    "trial_cap": 30000,
+    "trials": 4533,
+    "forward_candidate": 4533,
+    "primitive_row_evaluations": 113150,
+    "contract_row_checks": 1423,
+    "depth": 3,
+    "per_cost": {
+     "0": 7,
+     "1": 219,
+     "2": 2494,
+     "3": 1813
+    },
+    "registers": 1628,
+    "production_count": 16
+   },
+   "independent_rows": 25,
+   "names": [],
+   "grammar_cost": 3,
+   "expanded_cost": 3,
+   "new_names": [],
+   "catalogue_size": 0
+  },
+  {
+   "id": "06",
+   "mode": "v179-fixed",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "unresolved",
+   "cpu": 0.8192329999999999,
+   "wall": 0.8330335740001829,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 30000,
+    "forward_candidate": 30000,
+    "primitive_row_evaluations": 149970,
+    "contract_row_checks": 783,
+    "depth": 4,
+    "per_cost": {
+     "0": 6,
+     "1": 149,
+     "2": 861,
+     "3": 6409,
+     "4": 22575
+    },
+    "registers": 2722,
+    "production_count": 16
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 0
+  },
+  {
+   "id": "07",
+   "mode": "v179-fixed",
+   "kind": "design",
+   "phase": "relational",
+   "status": "certified",
+   "cpu": 0.407792,
+   "wall": 0.4150857200002065,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 33,
+    "trial_cap": 30000,
+    "trials": 33,
+    "forward_candidate": 33,
+    "primitive_row_evaluations": 135,
+    "contract_row_checks": 34,
+    "depth": 1,
+    "per_cost": {
+     "0": 6,
+     "1": 27
+    },
+    "registers": 15,
+    "production_count": 16
+   },
+   "independent_rows": 5,
+   "names": [],
+   "grammar_cost": 1,
+   "expanded_cost": 1,
+   "new_names": [],
+   "catalogue_size": 0
+  },
+  {
+   "id": "08",
+   "mode": "v179-fixed",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.343557,
+   "wall": 0.3559925790004854,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 2029,
+    "trial_cap": 30000,
+    "trials": 2029,
+    "forward_candidate": 2029,
+    "primitive_row_evaluations": 10115,
+    "contract_row_checks": 388,
+    "depth": 3,
+    "per_cost": {
+     "0": 6,
+     "1": 149,
+     "2": 861,
+     "3": 1013
+    },
+    "registers": 448,
+    "production_count": 16
+   },
+   "independent_rows": 5,
+   "names": [],
+   "grammar_cost": 3,
+   "expanded_cost": 3,
+   "new_names": [],
+   "catalogue_size": 0
+  },
+  {
+   "id": "09",
+   "mode": "v179-fixed",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.48882499999999995,
+   "wall": 0.4926857440004824,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 18640,
+    "trial_cap": 30000,
+    "trials": 18640,
+    "forward_candidate": 18640,
+    "primitive_row_evaluations": 465825,
+    "contract_row_checks": 2159,
+    "depth": 3,
+    "per_cost": {
+     "0": 7,
+     "1": 219,
+     "2": 2494,
+     "3": 15920
+    },
+    "registers": 3772,
+    "production_count": 16
+   },
+   "independent_rows": 25,
+   "names": [],
+   "grammar_cost": 3,
+   "expanded_cost": 3,
+   "new_names": [],
+   "catalogue_size": 0
+  },
+  {
+   "id": "10",
+   "mode": "v179-fixed",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "unresolved",
+   "cpu": 0.41873499999999997,
+   "wall": 0.41979400099990016,
+   "stats": {
+    "reason": "cost limit",
+    "paid_trials": 29462,
+    "trial_cap": 30000,
+    "trials": 29462,
+    "forward_candidate": 29462,
+    "primitive_row_evaluations": 176736,
+    "contract_row_checks": 3085,
+    "depth": 5,
+    "per_cost": {
+     "0": 6,
+     "1": 96,
+     "2": 202,
+     "3": 1146,
+     "4": 4882,
+     "5": 23130
+    },
+    "registers": 4652,
+    "production_count": 16
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 0
+  },
+  {
+   "id": "11",
+   "mode": "v179-fixed",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.270437,
+   "wall": 0.27312620699922263,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 849,
+    "trial_cap": 30000,
+    "trials": 849,
+    "forward_candidate": 849,
+    "primitive_row_evaluations": 6728,
+    "contract_row_checks": 73,
+    "depth": 2,
+    "per_cost": {
+     "0": 8,
+     "1": 277,
+     "2": 564
+    },
+    "registers": 94,
+    "production_count": 16
+   },
+   "independent_rows": 8,
+   "names": [],
+   "grammar_cost": 2,
+   "expanded_cost": 2,
+   "new_names": [],
+   "catalogue_size": 0
+  },
+  {
+   "id": "12",
+   "mode": "v179-fixed",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "unresolved",
+   "cpu": 0.40132899999999994,
+   "wall": 0.41649924800003646,
+   "stats": {
+    "reason": "cost limit",
+    "paid_trials": 29462,
+    "trial_cap": 30000,
+    "trials": 29462,
+    "forward_candidate": 29462,
+    "primitive_row_evaluations": 176736,
+    "contract_row_checks": 3083,
+    "depth": 5,
+    "per_cost": {
+     "0": 6,
+     "1": 96,
+     "2": 202,
+     "3": 1146,
+     "4": 4882,
+     "5": 23130
+    },
+    "registers": 4652,
+    "production_count": 16
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 0
+  },
+  {
+   "id": "13",
+   "mode": "v179-fixed",
+   "kind": "design",
+   "phase": "control",
+   "status": "certified",
+   "cpu": 0.266238,
+   "wall": 0.2731565829999454,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 49,
+    "trial_cap": 30000,
+    "trials": 49,
+    "forward_candidate": 49,
+    "primitive_row_evaluations": 1050,
+    "contract_row_checks": 48,
+    "depth": 1,
+    "per_cost": {
+     "0": 7,
+     "1": 42
+    },
+    "registers": 26,
+    "production_count": 16
+   },
+   "independent_rows": 25,
+   "names": [],
+   "grammar_cost": 1,
+   "expanded_cost": 1,
+   "new_names": [],
+   "catalogue_size": 0
+  },
+  {
+   "id": "14",
+   "mode": "v179-fixed",
+   "kind": "cut",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.25374199999999997,
+   "wall": 0.2572998550003831,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 51,
+    "trial_cap": 30000,
+    "trials": 51,
+    "forward_candidate": 51,
+    "primitive_row_evaluations": 1125,
+    "contract_row_checks": 51,
+    "depth": 1,
+    "per_cost": {
+     "0": 6,
+     "1": 45
+    },
+    "registers": 18,
+    "production_count": 16
+   },
+   "independent_rows": 25,
+   "names": [],
+   "grammar_cost": 1,
+   "expanded_cost": 1,
+   "new_names": [],
+   "catalogue_size": 0
+  },
+  {
+   "id": "15",
+   "mode": "v179-fixed",
+   "kind": "cut",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.33755199999999996,
+   "wall": 0.3480415029998767,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 157,
+    "trial_cap": 30000,
+    "trials": 157,
+    "forward_candidate": 157,
+    "primitive_row_evaluations": 2718,
+    "contract_row_checks": 25,
+    "depth": 2,
+    "per_cost": {
+     "0": 6,
+     "1": 96,
+     "2": 55
+    },
+    "registers": 32,
+    "production_count": 16
+   },
+   "independent_rows": 18,
+   "names": [],
+   "grammar_cost": 2,
+   "expanded_cost": 2,
+   "new_names": [],
+   "catalogue_size": 0
+  },
+  {
+   "id": "16",
+   "mode": "v179-fixed",
+   "kind": "design",
+   "phase": "relational",
+   "status": "unresolved",
+   "cpu": 2.0802650000000003,
+   "wall": 2.092704902999685,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 30000,
+    "forward_candidate": 30000,
+    "primitive_row_evaluations": 749825,
+    "contract_row_checks": 4284,
+    "depth": 3,
+    "per_cost": {
+     "0": 7,
+     "1": 219,
+     "2": 2494,
+     "3": 27280
+    },
+    "registers": 4769,
+    "production_count": 16
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 0
+  },
+  {
+   "id": "17",
+   "mode": "v179-fixed",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 1.571433,
+   "wall": 1.5834343229998922,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 26853,
+    "trial_cap": 30000,
+    "trials": 26853,
+    "forward_candidate": 26853,
+    "primitive_row_evaluations": 805380,
+    "contract_row_checks": 348,
+    "depth": 4,
+    "per_cost": {
+     "0": 7,
+     "1": 151,
+     "2": 983,
+     "3": 8845,
+     "4": 16867
+    },
+    "registers": 5721,
+    "production_count": 16
+   },
+   "independent_rows": 30,
+   "names": [],
+   "grammar_cost": 4,
+   "expanded_cost": 4,
+   "new_names": [],
+   "catalogue_size": 0
+  },
+  {
+   "id": "18",
+   "mode": "v179-fixed",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "unresolved",
+   "cpu": 0.7556769999999999,
+   "wall": 0.7584518819994628,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 30000,
+    "forward_candidate": 30000,
+    "primitive_row_evaluations": 749825,
+    "contract_row_checks": 3526,
+    "depth": 3,
+    "per_cost": {
+     "0": 7,
+     "1": 219,
+     "2": 2494,
+     "3": 27280
+    },
+    "registers": 4769,
+    "production_count": 16
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 0
+  },
+  {
+   "id": "19",
+   "mode": "v179-fixed",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "unresolved",
+   "cpu": 1.092773,
+   "wall": 1.1064769479999086,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 30000,
+    "forward_candidate": 30000,
+    "primitive_row_evaluations": 2429271,
+    "contract_row_checks": 636,
+    "depth": 3,
+    "per_cost": {
+     "0": 9,
+     "1": 404,
+     "2": 9222,
+     "3": 20365
+    },
+    "registers": 15572,
+    "production_count": 16
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 0
+  },
+  {
+   "id": "20",
+   "mode": "v179-fixed",
+   "kind": "proof",
+   "phase": "acquisition",
+   "status": "certified",
+   "cpu": 0.295189,
+   "wall": 0.3088358229997539,
+   "stats": {
+    "status": "proved_fact",
+    "stats": {
+     "generated": 4,
+     "checked": 3,
+     "edges": 3,
+     "duplicates": 0,
+     "max_depth_reached": 2
+    },
+    "reason": "",
+    "production_count": 3
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 0
+  },
+  {
+   "id": "21",
+   "mode": "v179-fixed",
+   "kind": "proof",
+   "phase": "transfer",
+   "status": "unresolved",
+   "cpu": 0.288581,
+   "wall": 0.2894458049995592,
+   "stats": {
+    "status": "no_program_within_depth",
+    "stats": {
+     "generated": 4,
+     "checked": 4,
+     "edges": 3,
+     "duplicates": 0,
+     "max_depth_reached": 2
+    },
+    "reason": "",
+    "production_count": 3
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 0
+  },
+  {
+   "id": "22",
+   "mode": "v179-fixed",
+   "kind": "design",
+   "phase": "negative",
+   "status": "unresolved",
+   "cpu": 0.426637,
+   "wall": 0.4400070270003198,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 30000,
+    "forward_candidate": 30000,
+    "primitive_row_evaluations": 149970,
+    "contract_row_checks": 1954,
+    "depth": 4,
+    "per_cost": {
+     "0": 6,
+     "1": 149,
+     "2": 861,
+     "3": 6409,
+     "4": 22575
+    },
+    "registers": 2723,
+    "production_count": 16
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 0
+  },
+  {
+   "id": "23",
+   "mode": "v179-fixed",
+   "kind": "cut",
+   "phase": "negative",
+   "status": "unresolved",
+   "cpu": 0.673623,
+   "wall": 0.6904321049996724,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 30000,
+    "forward_candidate": 30000,
+    "primitive_row_evaluations": 749850,
+    "contract_row_checks": 32,
+    "depth": 4,
+    "per_cost": {
+     "0": 6,
+     "1": 149,
+     "2": 861,
+     "3": 6409,
+     "4": 22575
+    },
+    "registers": 2723,
+    "production_count": 16
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 0
+  },
+  {
+   "id": "24",
+   "mode": "v179-fixed",
+   "kind": "proof",
+   "phase": "negative",
+   "status": "unresolved",
+   "cpu": 0.310869,
+   "wall": 0.31921247799982666,
+   "stats": {
+    "status": "no_program_within_depth",
+    "stats": {
+     "generated": 2,
+     "checked": 2,
+     "edges": 1,
+     "duplicates": 0,
+     "max_depth_reached": 1
+    },
+    "reason": "",
+    "production_count": 3
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 0
+  },
+  {
+   "id": "01",
+   "mode": "v179-name",
+   "kind": "design",
+   "phase": "acquisition",
+   "status": "certified",
+   "cpu": 0.37021099999999996,
+   "wall": 0.3798144239999601,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 693,
+    "trial_cap": 30000,
+    "trials": 693,
+    "forward_candidate": 693,
+    "primitive_row_evaluations": 3435,
+    "contract_row_checks": 47,
+    "depth": 2,
+    "per_cost": {
+     "0": 6,
+     "1": 149,
+     "2": 538
+    },
+    "registers": 73,
+    "production_count": 16
+   },
+   "independent_rows": 5,
+   "names": [],
+   "grammar_cost": 2,
+   "expanded_cost": 2,
+   "new_names": [
+    "object_cfeeee72702497b1489a0136"
+   ],
+   "catalogue_size": 1
+  },
+  {
+   "id": "02",
+   "mode": "v179-name",
+   "kind": "design",
+   "phase": "acquisition",
+   "status": "certified",
+   "cpu": 0.215384,
+   "wall": 0.2282323859999451,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 690,
+    "trial_cap": 30000,
+    "trials": 690,
+    "forward_candidate": 690,
+    "primitive_row_evaluations": 3420,
+    "contract_row_checks": 44,
+    "depth": 2,
+    "per_cost": {
+     "0": 6,
+     "1": 149,
+     "2": 535
+    },
+    "registers": 70,
+    "production_count": 16
+   },
+   "independent_rows": 5,
+   "names": [],
+   "grammar_cost": 2,
+   "expanded_cost": 2,
+   "new_names": [
+    "object_c668da89571e0862062e8826"
+   ],
+   "catalogue_size": 2
+  },
+  {
+   "id": "03",
+   "mode": "v179-name",
+   "kind": "design",
+   "phase": "acquisition",
+   "status": "certified",
+   "cpu": 0.220018,
+   "wall": 0.22777102300005936,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 593,
+    "trial_cap": 30000,
+    "trials": 593,
+    "forward_candidate": 593,
+    "primitive_row_evaluations": 2344,
+    "contract_row_checks": 28,
+    "depth": 2,
+    "per_cost": {
+     "0": 7,
+     "1": 191,
+     "2": 395
+    },
+    "registers": 58,
+    "production_count": 16
+   },
+   "independent_rows": 4,
+   "names": [],
+   "grammar_cost": 2,
+   "expanded_cost": 2,
+   "new_names": [
+    "object_8346ef50b94b24904a633bd3"
+   ],
+   "catalogue_size": 3
+  },
+  {
+   "id": "04",
+   "mode": "v179-name",
+   "kind": "design",
+   "phase": "acquisition",
+   "status": "unresolved",
+   "cpu": 0.41798799999999997,
+   "wall": 0.424374049999642,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 30000,
+    "forward_candidate": 30000,
+    "primitive_row_evaluations": 749825,
+    "contract_row_checks": 226,
+    "depth": 3,
+    "per_cost": {
+     "0": 7,
+     "1": 219,
+     "2": 2494,
+     "3": 27280
+    },
+    "registers": 4769,
+    "production_count": 16
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 3
+  },
+  {
+   "id": "05",
+   "mode": "v179-name",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.3732,
+   "wall": 0.3811823320002077,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 4533,
+    "trial_cap": 30000,
+    "trials": 4533,
+    "forward_candidate": 4533,
+    "primitive_row_evaluations": 113150,
+    "contract_row_checks": 1423,
+    "depth": 3,
+    "per_cost": {
+     "0": 7,
+     "1": 219,
+     "2": 2494,
+     "3": 1813
+    },
+    "registers": 1628,
+    "production_count": 16
+   },
+   "independent_rows": 25,
+   "names": [],
+   "grammar_cost": 3,
+   "expanded_cost": 3,
+   "new_names": [
+    "object_183ca9b3ad0ee67c6ff23a0b",
+    "object_643aa3acf7ec8c48d2fed955"
+   ],
+   "catalogue_size": 5
+  },
+  {
+   "id": "06",
+   "mode": "v179-name",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "unresolved",
+   "cpu": 0.478481,
+   "wall": 0.48454096499972366,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 30000,
+    "forward_candidate": 30000,
+    "primitive_row_evaluations": 149970,
+    "contract_row_checks": 783,
+    "depth": 4,
+    "per_cost": {
+     "0": 6,
+     "1": 149,
+     "2": 861,
+     "3": 6409,
+     "4": 22575
+    },
+    "registers": 2722,
+    "production_count": 16
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 5
+  },
+  {
+   "id": "07",
+   "mode": "v179-name",
+   "kind": "design",
+   "phase": "relational",
+   "status": "certified",
+   "cpu": 0.324189,
+   "wall": 0.33596939600010955,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 33,
+    "trial_cap": 30000,
+    "trials": 33,
+    "forward_candidate": 33,
+    "primitive_row_evaluations": 135,
+    "contract_row_checks": 34,
+    "depth": 1,
+    "per_cost": {
+     "0": 6,
+     "1": 27
+    },
+    "registers": 15,
+    "production_count": 16
+   },
+   "independent_rows": 5,
+   "names": [],
+   "grammar_cost": 1,
+   "expanded_cost": 1,
+   "new_names": [],
+   "catalogue_size": 5
+  },
+  {
+   "id": "08",
+   "mode": "v179-name",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.437384,
+   "wall": 0.4408909000003405,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 2029,
+    "trial_cap": 30000,
+    "trials": 2029,
+    "forward_candidate": 2029,
+    "primitive_row_evaluations": 10115,
+    "contract_row_checks": 388,
+    "depth": 3,
+    "per_cost": {
+     "0": 6,
+     "1": 149,
+     "2": 861,
+     "3": 1013
+    },
+    "registers": 448,
+    "production_count": 16
+   },
+   "independent_rows": 5,
+   "names": [],
+   "grammar_cost": 3,
+   "expanded_cost": 3,
+   "new_names": [
+    "object_e96ccedaf682bbcdb11fabfc",
+    "object_093f3520175c129a9e4f21a3"
+   ],
+   "catalogue_size": 7
+  },
+  {
+   "id": "09",
+   "mode": "v179-name",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.392692,
+   "wall": 0.39506030600023223,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 18640,
+    "trial_cap": 30000,
+    "trials": 18640,
+    "forward_candidate": 18640,
+    "primitive_row_evaluations": 465825,
+    "contract_row_checks": 2159,
+    "depth": 3,
+    "per_cost": {
+     "0": 7,
+     "1": 219,
+     "2": 2494,
+     "3": 15920
+    },
+    "registers": 3772,
+    "production_count": 16
+   },
+   "independent_rows": 25,
+   "names": [],
+   "grammar_cost": 3,
+   "expanded_cost": 3,
+   "new_names": [
+    "object_5d4d07781cf8dfb35a82fe57"
+   ],
+   "catalogue_size": 8
+  },
+  {
+   "id": "10",
+   "mode": "v179-name",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "unresolved",
+   "cpu": 0.434629,
+   "wall": 0.4405385469999601,
+   "stats": {
+    "reason": "cost limit",
+    "paid_trials": 29462,
+    "trial_cap": 30000,
+    "trials": 29462,
+    "forward_candidate": 29462,
+    "primitive_row_evaluations": 176736,
+    "contract_row_checks": 3085,
+    "depth": 5,
+    "per_cost": {
+     "0": 6,
+     "1": 96,
+     "2": 202,
+     "3": 1146,
+     "4": 4882,
+     "5": 23130
+    },
+    "registers": 4652,
+    "production_count": 16
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 8
+  },
+  {
+   "id": "11",
+   "mode": "v179-name",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.266205,
+   "wall": 0.2753892770006132,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 849,
+    "trial_cap": 30000,
+    "trials": 849,
+    "forward_candidate": 849,
+    "primitive_row_evaluations": 6728,
+    "contract_row_checks": 73,
+    "depth": 2,
+    "per_cost": {
+     "0": 8,
+     "1": 277,
+     "2": 564
+    },
+    "registers": 94,
+    "production_count": 16
+   },
+   "independent_rows": 8,
+   "names": [],
+   "grammar_cost": 2,
+   "expanded_cost": 2,
+   "new_names": [
+    "object_d3ace5f6805e5f945ba87b84"
+   ],
+   "catalogue_size": 9
+  },
+  {
+   "id": "12",
+   "mode": "v179-name",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "unresolved",
+   "cpu": 1.04691,
+   "wall": 1.0605382399999144,
+   "stats": {
+    "reason": "cost limit",
+    "paid_trials": 29462,
+    "trial_cap": 30000,
+    "trials": 29462,
+    "forward_candidate": 29462,
+    "primitive_row_evaluations": 176736,
+    "contract_row_checks": 3083,
+    "depth": 5,
+    "per_cost": {
+     "0": 6,
+     "1": 96,
+     "2": 202,
+     "3": 1146,
+     "4": 4882,
+     "5": 23130
+    },
+    "registers": 4652,
+    "production_count": 16
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 9
+  },
+  {
+   "id": "13",
+   "mode": "v179-name",
+   "kind": "design",
+   "phase": "control",
+   "status": "certified",
+   "cpu": 2.298537,
+   "wall": 2.3162099829996805,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 49,
+    "trial_cap": 30000,
+    "trials": 49,
+    "forward_candidate": 49,
+    "primitive_row_evaluations": 1050,
+    "contract_row_checks": 48,
+    "depth": 1,
+    "per_cost": {
+     "0": 7,
+     "1": 42
+    },
+    "registers": 26,
+    "production_count": 16
+   },
+   "independent_rows": 25,
+   "names": [],
+   "grammar_cost": 1,
+   "expanded_cost": 1,
+   "new_names": [],
+   "catalogue_size": 9
+  },
+  {
+   "id": "14",
+   "mode": "v179-name",
+   "kind": "cut",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.294822,
+   "wall": 0.3059149089995117,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 51,
+    "trial_cap": 30000,
+    "trials": 51,
+    "forward_candidate": 51,
+    "primitive_row_evaluations": 1125,
+    "contract_row_checks": 51,
+    "depth": 1,
+    "per_cost": {
+     "0": 6,
+     "1": 45
+    },
+    "registers": 18,
+    "production_count": 16
+   },
+   "independent_rows": 25,
+   "names": [],
+   "grammar_cost": 1,
+   "expanded_cost": 1,
+   "new_names": [],
+   "catalogue_size": 9
+  },
+  {
+   "id": "15",
+   "mode": "v179-name",
+   "kind": "cut",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.647082,
+   "wall": 0.6546455159996185,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 157,
+    "trial_cap": 30000,
+    "trials": 157,
+    "forward_candidate": 157,
+    "primitive_row_evaluations": 2718,
+    "contract_row_checks": 25,
+    "depth": 2,
+    "per_cost": {
+     "0": 6,
+     "1": 96,
+     "2": 55
+    },
+    "registers": 32,
+    "production_count": 16
+   },
+   "independent_rows": 18,
+   "names": [],
+   "grammar_cost": 2,
+   "expanded_cost": 2,
+   "new_names": [
+    "object_8138373f14f4eed30ac9507b"
+   ],
+   "catalogue_size": 10
+  },
+  {
+   "id": "16",
+   "mode": "v179-name",
+   "kind": "design",
+   "phase": "relational",
+   "status": "unresolved",
+   "cpu": 0.880222,
+   "wall": 0.8969374450007308,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 30000,
+    "forward_candidate": 30000,
+    "primitive_row_evaluations": 749825,
+    "contract_row_checks": 4284,
+    "depth": 3,
+    "per_cost": {
+     "0": 7,
+     "1": 219,
+     "2": 2494,
+     "3": 27280
+    },
+    "registers": 4769,
+    "production_count": 16
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 10
+  },
+  {
+   "id": "17",
+   "mode": "v179-name",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 1.673622,
+   "wall": 1.6765823329997147,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 26853,
+    "trial_cap": 30000,
+    "trials": 26853,
+    "forward_candidate": 26853,
+    "primitive_row_evaluations": 805380,
+    "contract_row_checks": 348,
+    "depth": 4,
+    "per_cost": {
+     "0": 7,
+     "1": 151,
+     "2": 983,
+     "3": 8845,
+     "4": 16867
+    },
+    "registers": 5721,
+    "production_count": 16
+   },
+   "independent_rows": 30,
+   "names": [],
+   "grammar_cost": 4,
+   "expanded_cost": 4,
+   "new_names": [
+    "object_4ff9e9b0c27a700e6f284f83",
+    "object_f7e7231da274309775c05ace"
+   ],
+   "catalogue_size": 12
+  },
+  {
+   "id": "18",
+   "mode": "v179-name",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "unresolved",
+   "cpu": 2.220894,
+   "wall": 2.2329876949997924,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 30000,
+    "forward_candidate": 30000,
+    "primitive_row_evaluations": 749825,
+    "contract_row_checks": 3526,
+    "depth": 3,
+    "per_cost": {
+     "0": 7,
+     "1": 219,
+     "2": 2494,
+     "3": 27280
+    },
+    "registers": 4769,
+    "production_count": 16
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 12
+  },
+  {
+   "id": "19",
+   "mode": "v179-name",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "unresolved",
+   "cpu": 1.4292900000000002,
+   "wall": 1.4357755490000272,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 30000,
+    "forward_candidate": 30000,
+    "primitive_row_evaluations": 2429271,
+    "contract_row_checks": 636,
+    "depth": 3,
+    "per_cost": {
+     "0": 9,
+     "1": 404,
+     "2": 9222,
+     "3": 20365
+    },
+    "registers": 15572,
+    "production_count": 16
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 12
+  },
+  {
+   "id": "20",
+   "mode": "v179-name",
+   "kind": "proof",
+   "phase": "acquisition",
+   "status": "certified",
+   "cpu": 0.296029,
+   "wall": 0.30297343599977467,
+   "stats": {
+    "status": "proved_fact",
+    "stats": {
+     "generated": 4,
+     "checked": 3,
+     "edges": 3,
+     "duplicates": 0,
+     "max_depth_reached": 2
+    },
+    "reason": "",
+    "production_count": 3
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [
+    "procedure_de2036991c0777f7e0a2"
+   ],
+   "catalogue_size": 13
+  },
+  {
+   "id": "21",
+   "mode": "v179-name",
+   "kind": "proof",
+   "phase": "transfer",
+   "status": "unresolved",
+   "cpu": 0.317337,
+   "wall": 0.32372813900019537,
+   "stats": {
+    "status": "no_program_within_depth",
+    "stats": {
+     "generated": 4,
+     "checked": 4,
+     "edges": 3,
+     "duplicates": 0,
+     "max_depth_reached": 2
+    },
+    "reason": "",
+    "production_count": 3
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 13
+  },
+  {
+   "id": "22",
+   "mode": "v179-name",
+   "kind": "design",
+   "phase": "negative",
+   "status": "unresolved",
+   "cpu": 0.39922399999999997,
+   "wall": 0.4129659239997636,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 30000,
+    "forward_candidate": 30000,
+    "primitive_row_evaluations": 149970,
+    "contract_row_checks": 1954,
+    "depth": 4,
+    "per_cost": {
+     "0": 6,
+     "1": 149,
+     "2": 861,
+     "3": 6409,
+     "4": 22575
+    },
+    "registers": 2723,
+    "production_count": 16
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 13
+  },
+  {
+   "id": "23",
+   "mode": "v179-name",
+   "kind": "cut",
+   "phase": "negative",
+   "status": "unresolved",
+   "cpu": 0.5863900000000001,
+   "wall": 0.5972581260002698,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 30000,
+    "forward_candidate": 30000,
+    "primitive_row_evaluations": 749850,
+    "contract_row_checks": 32,
+    "depth": 4,
+    "per_cost": {
+     "0": 6,
+     "1": 149,
+     "2": 861,
+     "3": 6409,
+     "4": 22575
+    },
+    "registers": 2723,
+    "production_count": 16
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 13
+  },
+  {
+   "id": "24",
+   "mode": "v179-name",
+   "kind": "proof",
+   "phase": "negative",
+   "status": "unresolved",
+   "cpu": 0.762443,
+   "wall": 0.7715704289994392,
+   "stats": {
+    "status": "no_program_within_depth",
+    "stats": {
+     "generated": 2,
+     "checked": 2,
+     "edges": 1,
+     "duplicates": 0,
+     "max_depth_reached": 1
+    },
+    "reason": "",
+    "production_count": 3
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 13
+  },
+  {
+   "id": "01",
+   "mode": "global",
+   "kind": "design",
+   "phase": "acquisition",
+   "status": "certified",
+   "cpu": 1.180483,
+   "wall": 1.2020411359999343,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 693,
+    "trial_cap": 30000,
+    "trials": 693,
+    "forward_candidate": 693,
+    "primitive_row_evaluations": 3435,
+    "contract_row_checks": 47,
+    "depth": 2,
+    "per_cost": {
+     "0": 6,
+     "1": 149,
+     "2": 538
+    },
+    "registers": 73,
+    "production_count": 16
+   },
+   "independent_rows": 5,
+   "names": [],
+   "grammar_cost": 2,
+   "expanded_cost": 2,
+   "new_names": [
+    "object_cfeeee72702497b1489a0136"
+   ],
+   "catalogue_size": 1
+  },
+  {
+   "id": "02",
+   "mode": "global",
+   "kind": "design",
+   "phase": "acquisition",
+   "status": "certified",
+   "cpu": 0.8133710000000001,
+   "wall": 0.8252885319998313,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 210,
+    "trial_cap": 30000,
+    "trials": 210,
+    "forward_candidate": 210,
+    "call_trials": 14,
+    "primitive_row_evaluations": 1090,
+    "contract_row_checks": 46,
+    "depth": 2,
+    "per_cost": {
+     "0": 6,
+     "1": 153,
+     "2": 51
+    },
+    "registers": 62,
+    "production_count": 17
+   },
+   "independent_rows": 5,
+   "names": [
+    "object_cfeeee72702497b1489a0136"
+   ],
+   "grammar_cost": 2,
+   "expanded_cost": 3,
+   "new_names": [
+    "object_093837c0c93f9695bf21dc6d"
+   ],
+   "catalogue_size": 2
+  },
+  {
+   "id": "03",
+   "mode": "global",
+   "kind": "design",
+   "phase": "acquisition",
+   "status": "certified",
+   "cpu": 0.228452,
+   "wall": 0.2287837550002223,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 627,
+    "trial_cap": 30000,
+    "trials": 627,
+    "forward_candidate": 627,
+    "call_trials": 34,
+    "primitive_row_evaluations": 2684,
+    "contract_row_checks": 28,
+    "depth": 2,
+    "per_cost": {
+     "0": 7,
+     "1": 197,
+     "2": 423
+    },
+    "registers": 58,
+    "production_count": 18
+   },
+   "independent_rows": 4,
+   "names": [],
+   "grammar_cost": 2,
+   "expanded_cost": 2,
+   "new_names": [
+    "object_8346ef50b94b24904a633bd3"
+   ],
+   "catalogue_size": 3
+  },
+  {
+   "id": "04",
+   "mode": "global",
+   "kind": "design",
+   "phase": "acquisition",
+   "status": "unresolved",
+   "cpu": 0.44518599999999997,
+   "wall": 0.454801390999819,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 30000,
+    "forward_candidate": 30000,
+    "call_trials": 1681,
+    "primitive_row_evaluations": 801850,
+    "contract_row_checks": 266,
+    "depth": 3,
+    "per_cost": {
+     "0": 7,
+     "1": 233,
+     "2": 2930,
+     "3": 26830
+    },
+    "registers": 4822,
+    "production_count": 19
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 3
+  },
+  {
+   "id": "05",
+   "mode": "global",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.22308299999999998,
+   "wall": 0.22840030400038813,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 254,
+    "trial_cap": 30000,
+    "trials": 254,
+    "forward_candidate": 254,
+    "call_trials": 28,
+    "primitive_row_evaluations": 7000,
+    "contract_row_checks": 63,
+    "depth": 2,
+    "per_cost": {
+     "0": 7,
+     "1": 233,
+     "2": 14
+    },
+    "registers": 85,
+    "production_count": 19
+   },
+   "independent_rows": 25,
+   "names": [
+    "object_cfeeee72702497b1489a0136"
+   ],
+   "grammar_cost": 2,
+   "expanded_cost": 4,
+   "new_names": [
+    "object_d71a1c6c194a20847ac6e306"
+   ],
+   "catalogue_size": 4
+  },
+  {
+   "id": "06",
+   "mode": "global",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.5884689999999999,
+   "wall": 0.590137741000035,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 13636,
+    "trial_cap": 30000,
+    "trials": 13636,
+    "forward_candidate": 13636,
+    "call_trials": 1788,
+    "primitive_row_evaluations": 91560,
+    "contract_row_checks": 678,
+    "depth": 3,
+    "per_cost": {
+     "0": 6,
+     "1": 177,
+     "2": 1480,
+     "3": 11973
+    },
+    "registers": 1498,
+    "production_count": 20
+   },
+   "independent_rows": 5,
+   "names": [
+    "object_093837c0c93f9695bf21dc6d",
+    "object_cfeeee72702497b1489a0136"
+   ],
+   "grammar_cost": 3,
+   "expanded_cost": 6,
+   "new_names": [
+    "object_211093164c63cdc7397e7a3e"
+   ],
+   "catalogue_size": 5
+  },
+  {
+   "id": "07",
+   "mode": "global",
+   "kind": "design",
+   "phase": "relational",
+   "status": "certified",
+   "cpu": 0.261249,
+   "wall": 0.2627326530000573,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 7,
+    "trial_cap": 30000,
+    "trials": 7,
+    "forward_candidate": 7,
+    "call_trials": 1,
+    "primitive_row_evaluations": 10,
+    "contract_row_checks": 16,
+    "depth": 1,
+    "per_cost": {
+     "0": 6,
+     "1": 1
+    },
+    "registers": 7,
+    "production_count": 21
+   },
+   "independent_rows": 5,
+   "names": [
+    "object_cfeeee72702497b1489a0136"
+   ],
+   "grammar_cost": 1,
+   "expanded_cost": 2,
+   "new_names": [],
+   "catalogue_size": 5
+  },
+  {
+   "id": "08",
+   "mode": "global",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.237973,
+   "wall": 0.24310708899974998,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 2023,
+    "trial_cap": 30000,
+    "trials": 2023,
+    "forward_candidate": 2023,
+    "call_trials": 578,
+    "primitive_row_evaluations": 15545,
+    "contract_row_checks": 176,
+    "depth": 3,
+    "per_cost": {
+     "0": 6,
+     "1": 181,
+     "2": 1498,
+     "3": 338
+    },
+    "registers": 332,
+    "production_count": 21
+   },
+   "independent_rows": 5,
+   "names": [
+    "object_093837c0c93f9695bf21dc6d",
+    "object_d71a1c6c194a20847ac6e306"
+   ],
+   "grammar_cost": 3,
+   "expanded_cost": 16,
+   "new_names": [
+    "object_e7a1e1ac498930fb0f03ab1d",
+    "object_38f150afb7f658c0b1cd0315"
+   ],
+   "catalogue_size": 7
+  },
+  {
+   "id": "09",
+   "mode": "global",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.356691,
+   "wall": 0.35773253599927557,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 6569,
+    "trial_cap": 30000,
+    "trials": 6569,
+    "forward_candidate": 6569,
+    "call_trials": 2325,
+    "primitive_row_evaluations": 284700,
+    "contract_row_checks": 560,
+    "depth": 3,
+    "per_cost": {
+     "0": 7,
+     "1": 273,
+     "2": 4702,
+     "3": 1587
+    },
+    "registers": 1678,
+    "production_count": 23
+   },
+   "independent_rows": 25,
+   "names": [
+    "object_8346ef50b94b24904a633bd3"
+   ],
+   "grammar_cost": 3,
+   "expanded_cost": 4,
+   "new_names": [
+    "object_36f190aaa7471a6e58e5cb8f"
+   ],
+   "catalogue_size": 8
+  },
+  {
+   "id": "10",
+   "mode": "global",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "unresolved",
+   "cpu": 1.284351,
+   "wall": 1.3019626990007964,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 30000,
+    "forward_candidate": 30000,
+    "call_trials": 16478,
+    "primitive_row_evaluations": 544290,
+    "contract_row_checks": 2348,
+    "depth": 5,
+    "per_cost": {
+     "0": 6,
+     "1": 133,
+     "2": 270,
+     "3": 2643,
+     "4": 14768,
+     "5": 12180
+    },
+    "registers": 4659,
+    "production_count": 24
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 8
+  },
+  {
+   "id": "11",
+   "mode": "global",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.256949,
+   "wall": 0.2572400140006721,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 387,
+    "trial_cap": 30000,
+    "trials": 387,
+    "forward_candidate": 387,
+    "call_trials": 102,
+    "primitive_row_evaluations": 4848,
+    "contract_row_checks": 83,
+    "depth": 2,
+    "per_cost": {
+     "0": 8,
+     "1": 335,
+     "2": 44
+    },
+    "registers": 71,
+    "production_count": 24
+   },
+   "independent_rows": 8,
+   "names": [
+    "object_8346ef50b94b24904a633bd3"
+   ],
+   "grammar_cost": 2,
+   "expanded_cost": 4,
+   "new_names": [
+    "object_23890ae1f14c06699af382fb"
+   ],
+   "catalogue_size": 9
+  },
+  {
+   "id": "12",
+   "mode": "global",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "unresolved",
+   "cpu": 0.44410099999999997,
+   "wall": 0.45419208600014827,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 30000,
+    "forward_candidate": 30000,
+    "call_trials": 16478,
+    "primitive_row_evaluations": 544290,
+    "contract_row_checks": 2342,
+    "depth": 5,
+    "per_cost": {
+     "0": 6,
+     "1": 141,
+     "2": 270,
+     "3": 2823,
+     "4": 14924,
+     "5": 11836
+    },
+    "registers": 4659,
+    "production_count": 25
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 9
+  },
+  {
+   "id": "13",
+   "mode": "global",
+   "kind": "design",
+   "phase": "control",
+   "status": "certified",
+   "cpu": 0.42395099999999997,
+   "wall": 0.43913710700053343,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 136,
+    "trial_cap": 30000,
+    "trials": 136,
+    "forward_candidate": 136,
+    "call_trials": 87,
+    "primitive_row_evaluations": 11175,
+    "contract_row_checks": 68,
+    "depth": 1,
+    "per_cost": {
+     "0": 7,
+     "1": 129
+    },
+    "registers": 56,
+    "production_count": 25
+   },
+   "independent_rows": 25,
+   "names": [],
+   "grammar_cost": 1,
+   "expanded_cost": 1,
+   "new_names": [],
+   "catalogue_size": 9
+  },
+  {
+   "id": "14",
+   "mode": "global",
+   "kind": "cut",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.9906739999999999,
+   "wall": 0.9973014299994247,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 115,
+    "trial_cap": 30000,
+    "trials": 115,
+    "forward_candidate": 115,
+    "call_trials": 64,
+    "primitive_row_evaluations": 8625,
+    "contract_row_checks": 76,
+    "depth": 1,
+    "per_cost": {
+     "0": 6,
+     "1": 109
+    },
+    "registers": 32,
+    "production_count": 25
+   },
+   "independent_rows": 25,
+   "names": [],
+   "grammar_cost": 1,
+   "expanded_cost": 1,
+   "new_names": [],
+   "catalogue_size": 9
+  },
+  {
+   "id": "15",
+   "mode": "global",
+   "kind": "cut",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.280437,
+   "wall": 0.28778605199931917,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 270,
+    "trial_cap": 30000,
+    "trials": 270,
+    "forward_candidate": 270,
+    "call_trials": 113,
+    "primitive_row_evaluations": 12348,
+    "contract_row_checks": 57,
+    "depth": 2,
+    "per_cost": {
+     "0": 6,
+     "1": 141,
+     "2": 123
+    },
+    "registers": 59,
+    "production_count": 25
+   },
+   "independent_rows": 18,
+   "names": [],
+   "grammar_cost": 2,
+   "expanded_cost": 2,
+   "new_names": [
+    "object_8138373f14f4eed30ac9507b"
+   ],
+   "catalogue_size": 10
+  },
+  {
+   "id": "16",
+   "mode": "global",
+   "kind": "design",
+   "phase": "relational",
+   "status": "unresolved",
+   "cpu": 0.7842779999999999,
+   "wall": 0.790118514999449,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 30000,
+    "forward_candidate": 30000,
+    "call_trials": 25712,
+    "primitive_row_evaluations": 2834200,
+    "contract_row_checks": 3966,
+    "depth": 3,
+    "per_cost": {
+     "0": 7,
+     "1": 306,
+     "2": 5441,
+     "3": 24246
+    },
+    "registers": 5450,
+    "production_count": 26
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 10
+  },
+  {
+   "id": "17",
+   "mode": "global",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "unresolved",
+   "cpu": 0.5847389999999999,
+   "wall": 0.5870695479998176,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 30000,
+    "forward_candidate": 30000,
+    "call_trials": 9735,
+    "primitive_row_evaluations": 1693500,
+    "contract_row_checks": 733,
+    "depth": 4,
+    "per_cost": {
+     "0": 7,
+     "1": 216,
+     "2": 2150,
+     "3": 24717,
+     "4": 2910
+    },
+    "registers": 5120,
+    "production_count": 26
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 10
+  },
+  {
+   "id": "18",
+   "mode": "global",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "unresolved",
+   "cpu": 1.090012,
+   "wall": 1.110613502999513,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 30000,
+    "forward_candidate": 30000,
+    "call_trials": 25712,
+    "primitive_row_evaluations": 2834200,
+    "contract_row_checks": 3846,
+    "depth": 3,
+    "per_cost": {
+     "0": 7,
+     "1": 306,
+     "2": 5441,
+     "3": 24246
+    },
+    "registers": 5450,
+    "production_count": 26
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 10
+  },
+  {
+   "id": "19",
+   "mode": "global",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "unresolved",
+   "cpu": 1.181475,
+   "wall": 1.1860760639992804,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 30000,
+    "forward_candidate": 30000,
+    "call_trials": 14861,
+    "primitive_row_evaluations": 4688766,
+    "contract_row_checks": 3407,
+    "depth": 3,
+    "per_cost": {
+     "0": 9,
+     "1": 549,
+     "2": 19041,
+     "3": 10401
+    },
+    "registers": 9161,
+    "production_count": 26
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 10
+  },
+  {
+   "id": "20",
+   "mode": "global",
+   "kind": "proof",
+   "phase": "acquisition",
+   "status": "certified",
+   "cpu": 0.24184699999999998,
+   "wall": 0.24251174900018668,
+   "stats": {
+    "status": "proved_fact",
+    "stats": {
+     "generated": 4,
+     "checked": 3,
+     "edges": 3,
+     "duplicates": 0,
+     "max_depth_reached": 2
+    },
+    "reason": "",
+    "production_count": 3
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [
+    "procedure_de2036991c0777f7e0a2"
+   ],
+   "catalogue_size": 11
+  },
+  {
+   "id": "21",
+   "mode": "global",
+   "kind": "proof",
+   "phase": "transfer",
+   "status": "unresolved",
+   "cpu": 0.223494,
+   "wall": 0.23454863000006299,
+   "stats": {
+    "status": "no_program_within_depth",
+    "stats": {
+     "generated": 7,
+     "checked": 7,
+     "edges": 8,
+     "duplicates": 2,
+     "max_depth_reached": 2
+    },
+    "reason": "",
+    "production_count": 4
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 11
+  },
+  {
+   "id": "22",
+   "mode": "global",
+   "kind": "design",
+   "phase": "negative",
+   "status": "unresolved",
+   "cpu": 0.436102,
+   "wall": 0.44266135200086865,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 30000,
+    "forward_candidate": 30000,
+    "call_trials": 15003,
+    "primitive_row_evaluations": 368525,
+    "contract_row_checks": 1805,
+    "depth": 4,
+    "per_cost": {
+     "0": 6,
+     "1": 213,
+     "2": 1935,
+     "3": 17812,
+     "4": 10034
+    },
+    "registers": 3536,
+    "production_count": 26
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 11
+  },
+  {
+   "id": "23",
+   "mode": "global",
+   "kind": "cut",
+   "phase": "negative",
+   "status": "unresolved",
+   "cpu": 0.5485599999999999,
+   "wall": 0.562212111000008,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 30000,
+    "forward_candidate": 30000,
+    "call_trials": 15003,
+    "primitive_row_evaluations": 1842625,
+    "contract_row_checks": 31,
+    "depth": 4,
+    "per_cost": {
+     "0": 6,
+     "1": 213,
+     "2": 1935,
+     "3": 17812,
+     "4": 10034
+    },
+    "registers": 3536,
+    "production_count": 26
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 11
+  },
+  {
+   "id": "24",
+   "mode": "global",
+   "kind": "proof",
+   "phase": "negative",
+   "status": "unresolved",
+   "cpu": 0.23576599999999998,
+   "wall": 0.23726923199956218,
+   "stats": {
+    "status": "no_program_within_depth",
+    "stats": {
+     "generated": 2,
+     "checked": 2,
+     "edges": 1,
+     "duplicates": 0,
+     "max_depth_reached": 1
+    },
+    "reason": "",
+    "production_count": 4
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 11
+  },
+  {
+   "id": "01",
+   "mode": "ordered",
+   "kind": "design",
+   "phase": "acquisition",
+   "status": "certified",
+   "cpu": 0.332041,
+   "wall": 0.33579758500036405,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 561,
+    "trial_cap": 30000,
+    "trials": 561,
+    "forward_candidate": 155,
+    "probe_groups": 17,
+    "probe_candidate": 406,
+    "primitive_row_evaluations": 2775,
+    "contract_row_checks": 100,
+    "depth": 2,
+    "per_cost": {
+     "0": 6,
+     "1": 221,
+     "2": 334
+    },
+    "registers": 39,
+    "production_count": 16
+   },
+   "independent_rows": 5,
+   "names": [],
+   "grammar_cost": 2,
+   "expanded_cost": 2,
+   "new_names": [
+    "object_cfeeee72702497b1489a0136"
+   ],
+   "catalogue_size": 1
+  },
+  {
+   "id": "02",
+   "mode": "ordered",
+   "kind": "design",
+   "phase": "acquisition",
+   "status": "certified",
+   "cpu": 0.20143099999999997,
+   "wall": 0.21276186700015387,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 328,
+    "trial_cap": 30000,
+    "trials": 328,
+    "forward_candidate": 159,
+    "probe_groups": 13,
+    "probe_candidate": 169,
+    "call_trials": 18,
+    "primitive_row_evaluations": 1700,
+    "contract_row_checks": 69,
+    "depth": 2,
+    "per_cost": {
+     "0": 6,
+     "1": 229,
+     "2": 93
+    },
+    "registers": 40,
+    "production_count": 17
+   },
+   "independent_rows": 5,
+   "names": [
+    "object_cfeeee72702497b1489a0136"
+   ],
+   "grammar_cost": 2,
+   "expanded_cost": 3,
+   "new_names": [
+    "object_093837c0c93f9695bf21dc6d"
+   ],
+   "catalogue_size": 2
+  },
+  {
+   "id": "03",
+   "mode": "ordered",
+   "kind": "design",
+   "phase": "acquisition",
+   "status": "certified",
+   "cpu": 0.43885499999999994,
+   "wall": 0.4537045560000479,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 327,
+    "trial_cap": 30000,
+    "trials": 327,
+    "forward_candidate": 204,
+    "probe_groups": 9,
+    "probe_candidate": 123,
+    "call_trials": 6,
+    "primitive_row_evaluations": 1316,
+    "contract_row_checks": 72,
+    "depth": 2,
+    "per_cost": {
+     "0": 7,
+     "1": 319,
+     "2": 1
+    },
+    "registers": 39,
+    "production_count": 18
+   },
+   "independent_rows": 4,
+   "names": [],
+   "grammar_cost": 2,
+   "expanded_cost": 2,
+   "new_names": [
+    "object_7ca8f96d8bc8724c9d1d6f0f"
+   ],
+   "catalogue_size": 3
+  },
+  {
+   "id": "04",
+   "mode": "ordered",
+   "kind": "design",
+   "phase": "acquisition",
+   "status": "certified",
+   "cpu": 0.370224,
+   "wall": 0.38172204500006046,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 639,
+    "trial_cap": 30000,
+    "trials": 639,
+    "forward_candidate": 240,
+    "probe_groups": 4,
+    "probe_candidate": 399,
+    "call_trials": 14,
+    "primitive_row_evaluations": 16275,
+    "contract_row_checks": 449,
+    "depth": 2,
+    "per_cost": {
+     "0": 7,
+     "1": 258,
+     "2": 240,
+     "3": 134
+    },
+    "registers": 77,
+    "production_count": 19
+   },
+   "independent_rows": 25,
+   "names": [],
+   "grammar_cost": 3,
+   "expanded_cost": 3,
+   "new_names": [
+    "object_31b5381662c191634fff0b14"
+   ],
+   "catalogue_size": 4
+  },
+  {
+   "id": "05",
+   "mode": "ordered",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.269576,
+   "wall": 0.2757097250005245,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 399,
+    "trial_cap": 30000,
+    "trials": 399,
+    "forward_candidate": 265,
+    "probe_groups": 8,
+    "probe_candidate": 134,
+    "call_trials": 63,
+    "primitive_row_evaluations": 12250,
+    "contract_row_checks": 98,
+    "depth": 2,
+    "per_cost": {
+     "0": 7,
+     "1": 378,
+     "2": 14
+    },
+    "registers": 95,
+    "production_count": 20
+   },
+   "independent_rows": 25,
+   "names": [
+    "object_cfeeee72702497b1489a0136"
+   ],
+   "grammar_cost": 2,
+   "expanded_cost": 4,
+   "new_names": [
+    "object_d71a1c6c194a20847ac6e306"
+   ],
+   "catalogue_size": 5
+  },
+  {
+   "id": "06",
+   "mode": "ordered",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.45839499999999994,
+   "wall": 0.4649963249994471,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 745,
+    "trial_cap": 30000,
+    "trials": 745,
+    "forward_candidate": 199,
+    "probe_groups": 8,
+    "probe_candidate": 546,
+    "call_trials": 444,
+    "primitive_row_evaluations": 8175,
+    "contract_row_checks": 588,
+    "depth": 2,
+    "per_cost": {
+     "0": 6,
+     "1": 225,
+     "2": 256,
+     "3": 258
+    },
+    "registers": 56,
+    "production_count": 21
+   },
+   "independent_rows": 5,
+   "names": [
+    "object_093837c0c93f9695bf21dc6d",
+    "object_cfeeee72702497b1489a0136"
+   ],
+   "grammar_cost": 3,
+   "expanded_cost": 6,
+   "new_names": [
+    "object_211093164c63cdc7397e7a3e"
+   ],
+   "catalogue_size": 6
+  },
+  {
+   "id": "07",
+   "mode": "ordered",
+   "kind": "design",
+   "phase": "relational",
+   "status": "certified",
+   "cpu": 0.37450199999999995,
+   "wall": 0.38022730900047463,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 7,
+    "trial_cap": 30000,
+    "trials": 7,
+    "forward_candidate": 6,
+    "probe_groups": 1,
+    "probe_candidate": 1,
+    "call_trials": 1,
+    "primitive_row_evaluations": 10,
+    "contract_row_checks": 16,
+    "depth": 1,
+    "per_cost": {
+     "0": 6,
+     "1": 1
+    },
+    "registers": 6,
+    "production_count": 22
+   },
+   "independent_rows": 5,
+   "names": [
+    "object_cfeeee72702497b1489a0136"
+   ],
+   "grammar_cost": 1,
+   "expanded_cost": 2,
+   "new_names": [],
+   "catalogue_size": 6
+  },
+  {
+   "id": "08",
+   "mode": "ordered",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.282088,
+   "wall": 0.29179305999969074,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 1171,
+    "trial_cap": 30000,
+    "trials": 1171,
+    "forward_candidate": 203,
+    "probe_groups": 25,
+    "probe_candidate": 968,
+    "call_trials": 234,
+    "primitive_row_evaluations": 8895,
+    "contract_row_checks": 370,
+    "depth": 2,
+    "per_cost": {
+     "0": 6,
+     "1": 293,
+     "2": 870,
+     "3": 2
+    },
+    "registers": 57,
+    "production_count": 22
+   },
+   "independent_rows": 5,
+   "names": [
+    "object_093837c0c93f9695bf21dc6d",
+    "object_cfeeee72702497b1489a0136",
+    "object_d71a1c6c194a20847ac6e306"
+   ],
+   "grammar_cost": 3,
+   "expanded_cost": 14,
+   "new_names": [
+    "object_5cea4f665ed1e8cd6a7aa70f"
+   ],
+   "catalogue_size": 7
+  },
+  {
+   "id": "09",
+   "mode": "ordered",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.742047,
+   "wall": 0.7574119169994447,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 1686,
+    "trial_cap": 30000,
+    "trials": 1686,
+    "forward_candidate": 300,
+    "probe_groups": 28,
+    "probe_candidate": 1386,
+    "call_trials": 195,
+    "truncated_probe_groups": 4,
+    "primitive_row_evaluations": 50850,
+    "contract_row_checks": 761,
+    "depth": 2,
+    "per_cost": {
+     "0": 7,
+     "1": 381,
+     "2": 1265,
+     "3": 33
+    },
+    "registers": 111,
+    "production_count": 23
+   },
+   "independent_rows": 25,
+   "names": [
+    "object_7ca8f96d8bc8724c9d1d6f0f"
+   ],
+   "grammar_cost": 3,
+   "expanded_cost": 4,
+   "new_names": [
+    "object_abf5bb3f737d152be65ac71c"
+   ],
+   "catalogue_size": 8
+  },
+  {
+   "id": "10",
+   "mode": "ordered",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "unresolved",
+   "cpu": 0.976383,
+   "wall": 0.9804333259999112,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 30000,
+    "forward_candidate": 21515,
+    "probe_groups": 35,
+    "probe_candidate": 8485,
+    "call_trials": 13833,
+    "truncated_probe_groups": 12,
+    "primitive_row_evaluations": 384642,
+    "contract_row_checks": 13976,
+    "depth": 5,
+    "per_cost": {
+     "0": 6,
+     "1": 160,
+     "2": 350,
+     "3": 3046,
+     "4": 16145,
+     "5": 10293
+    },
+    "registers": 6533,
+    "production_count": 24
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 8
+  },
+  {
+   "id": "11",
+   "mode": "ordered",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.631477,
+   "wall": 0.6395553519996611,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 1039,
+    "trial_cap": 30000,
+    "trials": 1039,
+    "forward_candidate": 349,
+    "probe_groups": 20,
+    "probe_candidate": 690,
+    "call_trials": 222,
+    "primitive_row_evaluations": 12856,
+    "contract_row_checks": 242,
+    "depth": 2,
+    "per_cost": {
+     "0": 8,
+     "1": 574,
+     "2": 457
+    },
+    "registers": 74,
+    "production_count": 24
+   },
+   "independent_rows": 8,
+   "names": [
+    "object_7ca8f96d8bc8724c9d1d6f0f"
+   ],
+   "grammar_cost": 2,
+   "expanded_cost": 4,
+   "new_names": [
+    "object_126b3db34072e3cd47cae736"
+   ],
+   "catalogue_size": 9
+  },
+  {
+   "id": "12",
+   "mode": "ordered",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 1.63119,
+   "wall": 1.6376645509999435,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 238,
+    "trial_cap": 30000,
+    "trials": 238,
+    "forward_candidate": 153,
+    "probe_groups": 9,
+    "probe_candidate": 85,
+    "call_trials": 103,
+    "primitive_row_evaluations": 3120,
+    "contract_row_checks": 99,
+    "depth": 2,
+    "per_cost": {
+     "0": 6,
+     "1": 168,
+     "2": 52,
+     "3": 12
+    },
+    "registers": 23,
+    "production_count": 25
+   },
+   "independent_rows": 6,
+   "names": [
+    "object_31b5381662c191634fff0b14"
+   ],
+   "grammar_cost": 3,
+   "expanded_cost": 7,
+   "new_names": [
+    "object_6a67fd25be6f4dd062208af1"
+   ],
+   "catalogue_size": 10
+  },
+  {
+   "id": "13",
+   "mode": "ordered",
+   "kind": "design",
+   "phase": "control",
+   "status": "certified",
+   "cpu": 1.2784719999999998,
+   "wall": 1.2838085029998183,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 94,
+    "trial_cap": 30000,
+    "trials": 94,
+    "forward_candidate": 7,
+    "probe_groups": 8,
+    "probe_candidate": 87,
+    "call_trials": 40,
+    "primitive_row_evaluations": 6050,
+    "contract_row_checks": 77,
+    "depth": 1,
+    "per_cost": {
+     "0": 7,
+     "1": 87
+    },
+    "registers": 7,
+    "production_count": 26
+   },
+   "independent_rows": 25,
+   "names": [],
+   "grammar_cost": 1,
+   "expanded_cost": 1,
+   "new_names": [],
+   "catalogue_size": 10
+  },
+  {
+   "id": "14",
+   "mode": "ordered",
+   "kind": "cut",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.218295,
+   "wall": 0.22788019000017812,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 58,
+    "trial_cap": 30000,
+    "trials": 58,
+    "forward_candidate": 6,
+    "probe_groups": 9,
+    "probe_candidate": 52,
+    "call_trials": 28,
+    "primitive_row_evaluations": 3200,
+    "contract_row_checks": 154,
+    "depth": 1,
+    "per_cost": {
+     "0": 6,
+     "1": 52
+    },
+    "registers": 6,
+    "production_count": 26
+   },
+   "independent_rows": 25,
+   "names": [],
+   "grammar_cost": 1,
+   "expanded_cost": 1,
+   "new_names": [],
+   "catalogue_size": 10
+  },
+  {
+   "id": "15",
+   "mode": "ordered",
+   "kind": "cut",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.452962,
+   "wall": 0.4558391170003233,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 245,
+    "trial_cap": 30000,
+    "trials": 245,
+    "forward_candidate": 154,
+    "probe_groups": 14,
+    "probe_candidate": 91,
+    "call_trials": 97,
+    "primitive_row_evaluations": 9630,
+    "contract_row_checks": 127,
+    "depth": 2,
+    "per_cost": {
+     "0": 6,
+     "1": 212,
+     "2": 27
+    },
+    "registers": 24,
+    "production_count": 26
+   },
+   "independent_rows": 18,
+   "names": [],
+   "grammar_cost": 2,
+   "expanded_cost": 2,
+   "new_names": [
+    "object_8138373f14f4eed30ac9507b"
+   ],
+   "catalogue_size": 11
+  },
+  {
+   "id": "16",
+   "mode": "ordered",
+   "kind": "design",
+   "phase": "relational",
+   "status": "unresolved",
+   "cpu": 1.6372,
+   "wall": 1.6526052449999042,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 30000,
+    "forward_candidate": 23850,
+    "probe_groups": 75,
+    "probe_candidate": 6150,
+    "call_trials": 20868,
+    "truncated_probe_groups": 56,
+    "primitive_row_evaluations": 2088725,
+    "contract_row_checks": 7478,
+    "depth": 3,
+    "per_cost": {
+     "0": 7,
+     "1": 476,
+     "2": 7380,
+     "3": 20215,
+     "4": 1185,
+     "5": 737
+    },
+    "registers": 12143,
+    "production_count": 27
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 11
+  },
+  {
+   "id": "17",
+   "mode": "ordered",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 2.4560060000000004,
+   "wall": 2.468826401000115,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 20586,
+    "trial_cap": 30000,
+    "trials": 20586,
+    "forward_candidate": 14496,
+    "probe_groups": 124,
+    "probe_candidate": 6090,
+    "call_trials": 11096,
+    "truncated_probe_groups": 80,
+    "primitive_row_evaluations": 1582560,
+    "contract_row_checks": 3947,
+    "depth": 3,
+    "per_cost": {
+     "0": 7,
+     "1": 319,
+     "2": 3137,
+     "3": 14740,
+     "4": 1523,
+     "5": 860
+    },
+    "registers": 4034,
+    "production_count": 27
+   },
+   "independent_rows": 30,
+   "names": [
+    "object_6a67fd25be6f4dd062208af1"
+   ],
+   "grammar_cost": 3,
+   "expanded_cost": 9,
+   "new_names": [
+    "object_c3065fe0708d0510339148d1",
+    "object_0ae10b02cdd70e283d94cff5"
+   ],
+   "catalogue_size": 13
+  },
+  {
+   "id": "18",
+   "mode": "ordered",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "unresolved",
+   "cpu": 1.778957,
+   "wall": 1.7920770279997669,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 30000,
+    "forward_candidate": 23850,
+    "probe_groups": 77,
+    "probe_candidate": 6150,
+    "call_trials": 20960,
+    "truncated_probe_groups": 57,
+    "primitive_row_evaluations": 2113600,
+    "contract_row_checks": 6808,
+    "depth": 3,
+    "per_cost": {
+     "0": 7,
+     "1": 476,
+     "2": 7676,
+     "3": 19959,
+     "4": 1162,
+     "5": 720
+    },
+    "registers": 11935,
+    "production_count": 29
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 13
+  },
+  {
+   "id": "19",
+   "mode": "ordered",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "unresolved",
+   "cpu": 0.840523,
+   "wall": 0.8494034409995947,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 30000,
+    "forward_candidate": 23794,
+    "probe_groups": 129,
+    "probe_candidate": 6206,
+    "call_trials": 11441,
+    "truncated_probe_groups": 114,
+    "primitive_row_evaluations": 5074245,
+    "contract_row_checks": 5324,
+    "depth": 3,
+    "per_cost": {
+     "0": 9,
+     "1": 797,
+     "2": 22424,
+     "3": 4593,
+     "4": 1337,
+     "5": 840
+    },
+    "registers": 7656,
+    "production_count": 29
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 13
+  },
+  {
+   "id": "20",
+   "mode": "ordered",
+   "kind": "proof",
+   "phase": "acquisition",
+   "status": "certified",
+   "cpu": 0.30591999999999997,
+   "wall": 0.32050141699983214,
+   "stats": {
+    "status": "proved_fact",
+    "stats": {
+     "generated": 4,
+     "checked": 3,
+     "edges": 3,
+     "duplicates": 0,
+     "max_depth_reached": 2
+    },
+    "reason": "",
+    "production_count": 3
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [
+    "procedure_de2036991c0777f7e0a2"
+   ],
+   "catalogue_size": 14
+  },
+  {
+   "id": "21",
+   "mode": "ordered",
+   "kind": "proof",
+   "phase": "transfer",
+   "status": "unresolved",
+   "cpu": 0.290785,
+   "wall": 0.29217687400068826,
+   "stats": {
+    "status": "no_program_within_depth",
+    "stats": {
+     "generated": 7,
+     "checked": 7,
+     "edges": 8,
+     "duplicates": 2,
+     "max_depth_reached": 2
+    },
+    "reason": "",
+    "production_count": 4
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 14
+  },
+  {
+   "id": "22",
+   "mode": "ordered",
+   "kind": "design",
+   "phase": "negative",
+   "status": "unresolved",
+   "cpu": 0.809868,
+   "wall": 0.8225360400001591,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 30000,
+    "forward_candidate": 22504,
+    "probe_groups": 109,
+    "probe_candidate": 7496,
+    "call_trials": 9845,
+    "truncated_probe_groups": 79,
+    "primitive_row_evaluations": 352285,
+    "contract_row_checks": 4130,
+    "depth": 4,
+    "per_cost": {
+     "0": 6,
+     "1": 325,
+     "2": 3121,
+     "3": 23127,
+     "4": 2085,
+     "5": 1336
+    },
+    "registers": 3984,
+    "production_count": 29
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 14
+  },
+  {
+   "id": "23",
+   "mode": "ordered",
+   "kind": "cut",
+   "phase": "negative",
+   "status": "unresolved",
+   "cpu": 1.061614,
+   "wall": 1.0716872259999946,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 30000,
+    "forward_candidate": 22504,
+    "probe_groups": 184,
+    "probe_candidate": 7496,
+    "call_trials": 11648,
+    "truncated_probe_groups": 94,
+    "primitive_row_evaluations": 1906650,
+    "contract_row_checks": 1015,
+    "depth": 4,
+    "per_cost": {
+     "0": 6,
+     "1": 314,
+     "2": 3055,
+     "3": 22569,
+     "4": 2176,
+     "5": 1880
+    },
+    "registers": 3984,
+    "production_count": 29
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 14
+  },
+  {
+   "id": "24",
+   "mode": "ordered",
+   "kind": "proof",
+   "phase": "negative",
+   "status": "unresolved",
+   "cpu": 0.331213,
+   "wall": 0.3343837620004706,
+   "stats": {
+    "status": "no_program_within_depth",
+    "stats": {
+     "generated": 2,
+     "checked": 2,
+     "edges": 1,
+     "duplicates": 0,
+     "max_depth_reached": 1
+    },
+    "reason": "",
+    "production_count": 4
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 14
+  },
+  {
+   "id": "01",
+   "mode": "obligation",
+   "kind": "design",
+   "phase": "acquisition",
+   "status": "certified",
+   "cpu": 0.296803,
+   "wall": 0.3066281840001466,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 1553,
+    "trial_cap": 30000,
+    "trials": 236,
+    "forward_candidate": 155,
+    "probe_groups": 17,
+    "probe_candidate": 81,
+    "projection_scan": 649,
+    "projection_tuple": 668,
+    "operand_rejections": 116,
+    "completed_projections": 34,
+    "empty_support_groups": 7,
+    "primitive_row_evaluations": 1818,
+    "contract_row_checks": 696,
+    "depth": 2,
+    "per_cost": {
+     "0": 6,
+     "1": 189,
+     "2": 41
+    },
+    "registers": 39,
+    "production_count": 16
+   },
+   "independent_rows": 5,
+   "names": [],
+   "grammar_cost": 2,
+   "expanded_cost": 2,
+   "new_names": [
+    "object_cfeeee72702497b1489a0136"
+   ],
+   "catalogue_size": 1
+  },
+  {
+   "id": "02",
+   "mode": "obligation",
+   "kind": "design",
+   "phase": "acquisition",
+   "status": "certified",
+   "cpu": 0.208447,
+   "wall": 0.2145177739994324,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 927,
+    "trial_cap": 30000,
+    "trials": 230,
+    "forward_candidate": 159,
+    "probe_groups": 13,
+    "probe_candidate": 71,
+    "call_trials": 18,
+    "projection_scan": 368,
+    "projection_tuple": 329,
+    "operand_rejections": 76,
+    "completed_projections": 23,
+    "empty_support_groups": 4,
+    "primitive_row_evaluations": 1539,
+    "contract_row_checks": 372,
+    "depth": 2,
+    "per_cost": {
+     "0": 6,
+     "1": 194,
+     "2": 30
+    },
+    "registers": 40,
+    "production_count": 17
+   },
+   "independent_rows": 5,
+   "names": [
+    "object_cfeeee72702497b1489a0136"
+   ],
+   "grammar_cost": 2,
+   "expanded_cost": 3,
+   "new_names": [
+    "object_093837c0c93f9695bf21dc6d"
+   ],
+   "catalogue_size": 2
+  },
+  {
+   "id": "03",
+   "mode": "obligation",
+   "kind": "design",
+   "phase": "acquisition",
+   "status": "certified",
+   "cpu": 0.27020299999999997,
+   "wall": 0.27294190200063895,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 565,
+    "trial_cap": 30000,
+    "trials": 308,
+    "forward_candidate": 204,
+    "probe_groups": 9,
+    "probe_candidate": 104,
+    "projection_scan": 200,
+    "projection_tuple": 57,
+    "completed_projections": 12,
+    "operand_rejections": 14,
+    "empty_support_groups": 1,
+    "call_trials": 6,
+    "primitive_row_evaluations": 1297,
+    "contract_row_checks": 123,
+    "depth": 2,
+    "per_cost": {
+     "0": 7,
+     "1": 300,
+     "2": 1
+    },
+    "registers": 39,
+    "production_count": 18
+   },
+   "independent_rows": 4,
+   "names": [],
+   "grammar_cost": 2,
+   "expanded_cost": 2,
+   "new_names": [
+    "object_7ca8f96d8bc8724c9d1d6f0f"
+   ],
+   "catalogue_size": 3
+  },
+  {
+   "id": "04",
+   "mode": "obligation",
+   "kind": "design",
+   "phase": "acquisition",
+   "status": "certified",
+   "cpu": 0.22935399999999997,
+   "wall": 0.24080724299983558,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 871,
+    "trial_cap": 30000,
+    "trials": 318,
+    "forward_candidate": 240,
+    "probe_groups": 4,
+    "projection_scan": 312,
+    "projection_tuple": 241,
+    "operand_rejections": 88,
+    "completed_projections": 5,
+    "empty_support_groups": 3,
+    "call_trials": 14,
+    "probe_candidate": 78,
+    "primitive_row_evaluations": 8491,
+    "contract_row_checks": 368,
+    "depth": 2,
+    "per_cost": {
+     "0": 7,
+     "1": 233,
+     "3": 78
+    },
+    "registers": 77,
+    "production_count": 19
+   },
+   "independent_rows": 25,
+   "names": [],
+   "grammar_cost": 3,
+   "expanded_cost": 3,
+   "new_names": [
+    "object_31b5381662c191634fff0b14"
+   ],
+   "catalogue_size": 4
+  },
+  {
+   "id": "05",
+   "mode": "obligation",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.27971199999999996,
+   "wall": 0.28851590900012525,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 734,
+    "trial_cap": 30000,
+    "trials": 282,
+    "forward_candidate": 265,
+    "probe_groups": 8,
+    "probe_candidate": 17,
+    "call_trials": 50,
+    "projection_scan": 222,
+    "projection_tuple": 230,
+    "operand_rejections": 63,
+    "completed_projections": 13,
+    "empty_support_groups": 3,
+    "primitive_row_evaluations": 9250,
+    "contract_row_checks": 294,
+    "depth": 2,
+    "per_cost": {
+     "0": 7,
+     "1": 274,
+     "2": 1
+    },
+    "registers": 95,
+    "production_count": 20
+   },
+   "independent_rows": 25,
+   "names": [
+    "object_cfeeee72702497b1489a0136"
+   ],
+   "grammar_cost": 2,
+   "expanded_cost": 4,
+   "new_names": [
+    "object_d71a1c6c194a20847ac6e306"
+   ],
+   "catalogue_size": 5
+  },
+  {
+   "id": "06",
+   "mode": "obligation",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 1.03593,
+   "wall": 1.067560677000074,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 1031,
+    "trial_cap": 30000,
+    "trials": 200,
+    "forward_candidate": 199,
+    "probe_groups": 8,
+    "projection_scan": 368,
+    "projection_tuple": 463,
+    "operand_rejections": 158,
+    "completed_projections": 17,
+    "empty_support_groups": 7,
+    "call_trials": 44,
+    "probe_candidate": 1,
+    "primitive_row_evaluations": 2365,
+    "contract_row_checks": 497,
+    "depth": 2,
+    "per_cost": {
+     "0": 6,
+     "1": 193,
+     "3": 1
+    },
+    "registers": 56,
+    "production_count": 21
+   },
+   "independent_rows": 5,
+   "names": [
+    "object_093837c0c93f9695bf21dc6d",
+    "object_cfeeee72702497b1489a0136"
+   ],
+   "grammar_cost": 3,
+   "expanded_cost": 6,
+   "new_names": [
+    "object_211093164c63cdc7397e7a3e"
+   ],
+   "catalogue_size": 6
+  },
+  {
+   "id": "07",
+   "mode": "obligation",
+   "kind": "design",
+   "phase": "relational",
+   "status": "certified",
+   "cpu": 0.41052599999999995,
+   "wall": 0.41389226200044504,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 7,
+    "trial_cap": 30000,
+    "trials": 7,
+    "forward_candidate": 6,
+    "probe_groups": 1,
+    "probe_candidate": 1,
+    "call_trials": 1,
+    "primitive_row_evaluations": 10,
+    "contract_row_checks": 16,
+    "depth": 1,
+    "per_cost": {
+     "0": 6,
+     "1": 1
+    },
+    "registers": 6,
+    "production_count": 22
+   },
+   "independent_rows": 5,
+   "names": [
+    "object_cfeeee72702497b1489a0136"
+   ],
+   "grammar_cost": 1,
+   "expanded_cost": 2,
+   "new_names": [],
+   "catalogue_size": 6
+  },
+  {
+   "id": "08",
+   "mode": "obligation",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.428643,
+   "wall": 0.43944828499934374,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 1993,
+    "trial_cap": 30000,
+    "trials": 890,
+    "forward_candidate": 203,
+    "probe_groups": 25,
+    "probe_candidate": 687,
+    "call_trials": 186,
+    "projection_scan": 850,
+    "projection_tuple": 253,
+    "operand_rejections": 112,
+    "completed_projections": 24,
+    "empty_support_groups": 9,
+    "truncated_probe_groups": 2,
+    "primitive_row_evaluations": 7353,
+    "contract_row_checks": 486,
+    "depth": 2,
+    "per_cost": {
+     "0": 6,
+     "1": 209,
+     "2": 673,
+     "3": 2
+    },
+    "registers": 57,
+    "production_count": 22
+   },
+   "independent_rows": 5,
+   "names": [
+    "object_093837c0c93f9695bf21dc6d",
+    "object_cfeeee72702497b1489a0136",
+    "object_d71a1c6c194a20847ac6e306"
+   ],
+   "grammar_cost": 3,
+   "expanded_cost": 14,
+   "new_names": [
+    "object_5cea4f665ed1e8cd6a7aa70f"
+   ],
+   "catalogue_size": 7
+  },
+  {
+   "id": "09",
+   "mode": "obligation",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.224038,
+   "wall": 0.2276019829996585,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 2370,
+    "trial_cap": 30000,
+    "trials": 1421,
+    "forward_candidate": 300,
+    "probe_groups": 28,
+    "probe_candidate": 1121,
+    "call_trials": 195,
+    "projection_scan": 730,
+    "projection_tuple": 219,
+    "operand_rejections": 40,
+    "completed_projections": 21,
+    "truncated_probe_groups": 8,
+    "primitive_row_evaluations": 44452,
+    "contract_row_checks": 890,
+    "depth": 2,
+    "per_cost": {
+     "0": 7,
+     "1": 365,
+     "2": 1016,
+     "3": 33
+    },
+    "registers": 111,
+    "production_count": 23
+   },
+   "independent_rows": 25,
+   "names": [
+    "object_7ca8f96d8bc8724c9d1d6f0f"
+   ],
+   "grammar_cost": 3,
+   "expanded_cost": 4,
+   "new_names": [
+    "object_abf5bb3f737d152be65ac71c"
+   ],
+   "catalogue_size": 8
+  },
+  {
+   "id": "10",
+   "mode": "obligation",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "unresolved",
+   "cpu": 0.8631179999999999,
+   "wall": 0.8645011939997858,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 28495,
+    "forward_candidate": 22379,
+    "probe_groups": 35,
+    "probe_candidate": 6116,
+    "call_trials": 13501,
+    "projection_scan": 1072,
+    "projection_tuple": 433,
+    "operand_rejections": 385,
+    "completed_projections": 21,
+    "empty_support_groups": 9,
+    "truncated_probe_groups": 12,
+    "primitive_row_evaluations": 372034,
+    "contract_row_checks": 12916,
+    "depth": 5,
+    "per_cost": {
+     "0": 6,
+     "1": 160,
+     "2": 350,
+     "3": 2651,
+     "4": 15699,
+     "5": 9629
+    },
+    "registers": 7393,
+    "production_count": 24
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 8
+  },
+  {
+   "id": "11",
+   "mode": "obligation",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.26835899999999996,
+   "wall": 0.27432061699983024,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 1592,
+    "trial_cap": 30000,
+    "trials": 1022,
+    "forward_candidate": 349,
+    "probe_groups": 20,
+    "probe_candidate": 673,
+    "call_trials": 222,
+    "projection_scan": 498,
+    "projection_tuple": 72,
+    "completed_projections": 15,
+    "operand_rejections": 8,
+    "primitive_row_evaluations": 12804,
+    "contract_row_checks": 305,
+    "depth": 2,
+    "per_cost": {
+     "0": 8,
+     "1": 557,
+     "2": 457
+    },
+    "registers": 74,
+    "production_count": 24
+   },
+   "independent_rows": 8,
+   "names": [
+    "object_7ca8f96d8bc8724c9d1d6f0f"
+   ],
+   "grammar_cost": 2,
+   "expanded_cost": 4,
+   "new_names": [
+    "object_126b3db34072e3cd47cae736"
+   ],
+   "catalogue_size": 9
+  },
+  {
+   "id": "12",
+   "mode": "obligation",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.222604,
+   "wall": 0.22715883000000758,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 265,
+    "trial_cap": 30000,
+    "trials": 227,
+    "forward_candidate": 153,
+    "probe_groups": 9,
+    "probe_candidate": 74,
+    "call_trials": 92,
+    "projection_scan": 26,
+    "projection_tuple": 12,
+    "operand_rejections": 6,
+    "completed_projections": 3,
+    "primitive_row_evaluations": 2958,
+    "contract_row_checks": 99,
+    "depth": 2,
+    "per_cost": {
+     "0": 6,
+     "1": 168,
+     "2": 52,
+     "3": 1
+    },
+    "registers": 23,
+    "production_count": 25
+   },
+   "independent_rows": 6,
+   "names": [
+    "object_31b5381662c191634fff0b14"
+   ],
+   "grammar_cost": 3,
+   "expanded_cost": 7,
+   "new_names": [
+    "object_6a67fd25be6f4dd062208af1"
+   ],
+   "catalogue_size": 10
+  },
+  {
+   "id": "13",
+   "mode": "obligation",
+   "kind": "design",
+   "phase": "control",
+   "status": "certified",
+   "cpu": 0.30794699999999997,
+   "wall": 0.3186002599995845,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 230,
+    "trial_cap": 30000,
+    "trials": 29,
+    "forward_candidate": 7,
+    "probe_groups": 8,
+    "probe_candidate": 22,
+    "call_trials": 15,
+    "projection_scan": 96,
+    "projection_tuple": 105,
+    "operand_rejections": 36,
+    "completed_projections": 6,
+    "empty_support_groups": 3,
+    "primitive_row_evaluations": 2730,
+    "contract_row_checks": 144,
+    "depth": 1,
+    "per_cost": {
+     "0": 7,
+     "1": 22
+    },
+    "registers": 7,
+    "production_count": 26
+   },
+   "independent_rows": 25,
+   "names": [],
+   "grammar_cost": 1,
+   "expanded_cost": 1,
+   "new_names": [],
+   "catalogue_size": 10
+  },
+  {
+   "id": "14",
+   "mode": "obligation",
+   "kind": "cut",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.25571499999999997,
+   "wall": 0.2588138010005423,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 232,
+    "trial_cap": 30000,
+    "trials": 54,
+    "forward_candidate": 6,
+    "probe_groups": 9,
+    "probe_candidate": 48,
+    "call_trials": 28,
+    "projection_scan": 96,
+    "projection_tuple": 82,
+    "completed_projections": 6,
+    "operand_rejections": 2,
+    "primitive_row_evaluations": 3305,
+    "contract_row_checks": 233,
+    "depth": 1,
+    "per_cost": {
+     "0": 6,
+     "1": 48
+    },
+    "registers": 6,
+    "production_count": 26
+   },
+   "independent_rows": 25,
+   "names": [],
+   "grammar_cost": 1,
+   "expanded_cost": 1,
+   "new_names": [],
+   "catalogue_size": 10
+  },
+  {
+   "id": "15",
+   "mode": "obligation",
+   "kind": "cut",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.217518,
+   "wall": 0.22759152700018603,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 245,
+    "trial_cap": 30000,
+    "trials": 245,
+    "forward_candidate": 154,
+    "probe_groups": 14,
+    "probe_candidate": 91,
+    "call_trials": 97,
+    "primitive_row_evaluations": 9630,
+    "contract_row_checks": 127,
+    "depth": 2,
+    "per_cost": {
+     "0": 6,
+     "1": 212,
+     "2": 27
+    },
+    "registers": 24,
+    "production_count": 26
+   },
+   "independent_rows": 18,
+   "names": [],
+   "grammar_cost": 2,
+   "expanded_cost": 2,
+   "new_names": [
+    "object_8138373f14f4eed30ac9507b"
+   ],
+   "catalogue_size": 11
+  },
+  {
+   "id": "16",
+   "mode": "obligation",
+   "kind": "design",
+   "phase": "relational",
+   "status": "unresolved",
+   "cpu": 0.625604,
+   "wall": 0.6362457830000494,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 29515,
+    "forward_candidate": 23473,
+    "probe_groups": 75,
+    "probe_candidate": 6042,
+    "call_trials": 20466,
+    "projection_scan": 242,
+    "projection_tuple": 243,
+    "operand_rejections": 34,
+    "completed_projections": 13,
+    "empty_support_groups": 2,
+    "truncated_probe_groups": 56,
+    "primitive_row_evaluations": 2015518,
+    "contract_row_checks": 7621,
+    "depth": 3,
+    "per_cost": {
+     "0": 7,
+     "1": 400,
+     "2": 7348,
+     "3": 19838,
+     "4": 1185,
+     "5": 737
+    },
+    "registers": 11830,
+    "production_count": 27
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 11
+  },
+  {
+   "id": "17",
+   "mode": "obligation",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "certified",
+   "cpu": 0.484942,
+   "wall": 0.49214101300003676,
+   "stats": {
+    "reason": "found",
+    "paid_trials": 20923,
+    "trial_cap": 30000,
+    "trials": 19533,
+    "forward_candidate": 14496,
+    "probe_groups": 124,
+    "probe_candidate": 5037,
+    "call_trials": 10654,
+    "projection_scan": 1073,
+    "projection_tuple": 317,
+    "completed_projections": 38,
+    "operand_rejections": 30,
+    "truncated_probe_groups": 86,
+    "primitive_row_evaluations": 1513187,
+    "contract_row_checks": 3563,
+    "depth": 3,
+    "per_cost": {
+     "0": 7,
+     "1": 305,
+     "2": 3097,
+     "3": 13850,
+     "4": 1414,
+     "5": 860
+    },
+    "registers": 4034,
+    "production_count": 27
+   },
+   "independent_rows": 30,
+   "names": [
+    "object_6a67fd25be6f4dd062208af1"
+   ],
+   "grammar_cost": 3,
+   "expanded_cost": 9,
+   "new_names": [
+    "object_c3065fe0708d0510339148d1",
+    "object_0ae10b02cdd70e283d94cff5"
+   ],
+   "catalogue_size": 13
+  },
+  {
+   "id": "18",
+   "mode": "obligation",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "unresolved",
+   "cpu": 0.5967349999999999,
+   "wall": 0.6053708439994807,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 29714,
+    "forward_candidate": 23726,
+    "probe_groups": 77,
+    "probe_candidate": 5988,
+    "call_trials": 20811,
+    "projection_scan": 136,
+    "projection_tuple": 150,
+    "operand_rejections": 52,
+    "completed_projections": 5,
+    "empty_support_groups": 5,
+    "truncated_probe_groups": 57,
+    "primitive_row_evaluations": 2089300,
+    "contract_row_checks": 6890,
+    "depth": 3,
+    "per_cost": {
+     "0": 7,
+     "1": 346,
+     "2": 7644,
+     "3": 19835,
+     "4": 1162,
+     "5": 720
+    },
+    "registers": 11815,
+    "production_count": 29
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 13
+  },
+  {
+   "id": "19",
+   "mode": "obligation",
+   "kind": "design",
+   "phase": "transfer",
+   "status": "unresolved",
+   "cpu": 0.816093,
+   "wall": 0.8191105040004913,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 29535,
+    "forward_candidate": 23374,
+    "probe_groups": 129,
+    "probe_candidate": 6161,
+    "call_trials": 11021,
+    "projection_scan": 314,
+    "projection_tuple": 151,
+    "completed_projections": 12,
+    "operand_rejections": 10,
+    "truncated_probe_groups": 114,
+    "primitive_row_evaluations": 5002834,
+    "contract_row_checks": 5423,
+    "depth": 3,
+    "per_cost": {
+     "0": 9,
+     "1": 752,
+     "2": 22424,
+     "3": 4173,
+     "4": 1337,
+     "5": 840
+    },
+    "registers": 7472,
+    "production_count": 29
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 13
+  },
+  {
+   "id": "20",
+   "mode": "obligation",
+   "kind": "proof",
+   "phase": "acquisition",
+   "status": "certified",
+   "cpu": 0.204848,
+   "wall": 0.21197091399972123,
+   "stats": {
+    "status": "proved_fact",
+    "stats": {
+     "generated": 4,
+     "checked": 3,
+     "edges": 3,
+     "duplicates": 0,
+     "max_depth_reached": 2
+    },
+    "reason": "",
+    "production_count": 3
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [
+    "procedure_de2036991c0777f7e0a2"
+   ],
+   "catalogue_size": 14
+  },
+  {
+   "id": "21",
+   "mode": "obligation",
+   "kind": "proof",
+   "phase": "transfer",
+   "status": "unresolved",
+   "cpu": 0.21562299999999998,
+   "wall": 0.22700800300026458,
+   "stats": {
+    "status": "no_program_within_depth",
+    "stats": {
+     "generated": 7,
+     "checked": 7,
+     "edges": 8,
+     "duplicates": 2,
+     "max_depth_reached": 2
+    },
+    "reason": "",
+    "production_count": 4
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 14
+  },
+  {
+   "id": "22",
+   "mode": "obligation",
+   "kind": "design",
+   "phase": "negative",
+   "status": "unresolved",
+   "cpu": 0.41007899999999997,
+   "wall": 0.4237523109995891,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 28650,
+    "forward_candidate": 22504,
+    "probe_groups": 109,
+    "probe_candidate": 6146,
+    "call_trials": 9650,
+    "projection_scan": 1148,
+    "projection_tuple": 202,
+    "operand_rejections": 168,
+    "completed_projections": 12,
+    "empty_support_groups": 12,
+    "truncated_probe_groups": 81,
+    "primitive_row_evaluations": 342276,
+    "contract_row_checks": 3592,
+    "depth": 4,
+    "per_cost": {
+     "0": 6,
+     "1": 241,
+     "2": 2857,
+     "3": 22380,
+     "4": 1872,
+     "5": 1294
+    },
+    "registers": 3984,
+    "production_count": 29
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 14
+  },
+  {
+   "id": "23",
+   "mode": "obligation",
+   "kind": "cut",
+   "phase": "negative",
+   "status": "unresolved",
+   "cpu": 0.6377659999999999,
+   "wall": 0.6506451089999246,
+   "stats": {
+    "reason": "paid trial cap",
+    "paid_trials": 30000,
+    "trial_cap": 30000,
+    "trials": 28620,
+    "forward_candidate": 22504,
+    "probe_groups": 184,
+    "probe_candidate": 6116,
+    "call_trials": 10979,
+    "projection_scan": 1156,
+    "projection_tuple": 224,
+    "operand_rejections": 404,
+    "completed_projections": 30,
+    "empty_support_groups": 30,
+    "truncated_probe_groups": 91,
+    "primitive_row_evaluations": 1827627,
+    "contract_row_checks": 895,
+    "depth": 4,
+    "per_cost": {
+     "0": 6,
+     "1": 256,
+     "2": 2782,
+     "3": 21628,
+     "4": 1890,
+     "5": 2058
+    },
+    "registers": 3984,
+    "production_count": 29
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 14
+  },
+  {
+   "id": "24",
+   "mode": "obligation",
+   "kind": "proof",
+   "phase": "negative",
+   "status": "unresolved",
+   "cpu": 0.22225999999999999,
+   "wall": 0.22695344399926398,
+   "stats": {
+    "status": "no_program_within_depth",
+    "stats": {
+     "generated": 2,
+     "checked": 2,
+     "edges": 1,
+     "duplicates": 0,
+     "max_depth_reached": 1
+    },
+    "reason": "",
+    "production_count": 4
+   },
+   "independent_rows": 0,
+   "names": [],
+   "grammar_cost": null,
+   "expanded_cost": null,
+   "new_names": [],
+   "catalogue_size": 14
+  }
+ ]
+}

@@ -1,0 +1,830 @@
+{
+ "cap": 600000,
+ "input": "cases/v193_fresh/15.json",
+ "replay": {
+  "answer": 12,
+  "paid": 61818
+ },
+ "result": {
+  "B_nodes": 132,
+  "B_stats": {
+   "checked": 1,
+   "opened": 2,
+   "proposed": 5,
+   "rejected": 4,
+   "strategy_expanded": 1,
+   "subtask": 1
+  },
+  "B_trace": [
+   {
+    "event": "opened",
+    "paid": 339,
+    "task": "task/evaluate"
+   },
+   {
+    "event": "proposed",
+    "operation": "eval-reduce",
+    "paid": 340,
+    "task": "task/evaluate"
+   },
+   {
+    "event": "subtask",
+    "paid": 436,
+    "task": "task/reduce"
+   },
+   {
+    "event": "opened",
+    "paid": 437,
+    "task": "task/reduce"
+   },
+   {
+    "event": "proposed",
+    "operation": "ring-normalize",
+    "paid": 438,
+    "task": "task/reduce"
+   },
+   {
+    "event": "rejected",
+    "operation": "ring-normalize",
+    "paid": 440,
+    "reason": "outside ring expression",
+    "task": "task/reduce"
+   },
+   {
+    "event": "proposed",
+    "operation": "compose",
+    "paid": 441,
+    "task": "task/reduce"
+   },
+   {
+    "event": "rejected",
+    "operation": "compose",
+    "paid": 441,
+    "reason": "not compositional ring syntax",
+    "task": "task/reduce"
+   },
+   {
+    "event": "proposed",
+    "operation": "telescope",
+    "paid": 442,
+    "task": "task/reduce"
+   },
+   {
+    "event": "rejected",
+    "operation": "telescope",
+    "paid": 443,
+    "reason": "expected term/total",
+    "task": "task/reduce"
+   },
+   {
+    "event": "rejected",
+    "operation": "eval-reduce",
+    "paid": 607,
+    "reason": "B planning: strategy graph exhausted; native: no checked B proof: outside ring expression; not compo",
+    "task": "task/evaluate"
+   },
+   {
+    "event": "proposed",
+    "operation": "inherited",
+    "paid": 608,
+    "task": "task/evaluate"
+   },
+   {
+    "event": "checked",
+    "operation": "inherited",
+    "paid": 439925,
+    "task": "task/evaluate"
+   }
+  ],
+  "answer": 12,
+  "certificate": {
+   "nodes": [
+    [
+     "symbol",
+     [
+      "str",
+      "proof"
+     ],
+     []
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "task/evaluate"
+     ],
+     []
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "term/count"
+     ],
+     []
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "term/var"
+     ],
+     []
+    ],
+    [
+     "atom",
+     [
+      "str",
+      "q"
+     ],
+     []
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "term/dom_tuples"
+     ],
+     []
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "term/dom_integers"
+     ],
+     []
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "term/neg"
+     ],
+     []
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "term/const"
+     ],
+     []
+    ],
+    [
+     "atom",
+     [
+      "int",
+      200
+     ],
+     []
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      9,
+      10
+     ]
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      8,
+      11
+     ]
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      7,
+      12,
+      11
+     ]
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      6,
+      13,
+      13
+     ]
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "term/and"
+     ],
+     []
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "term/eq"
+     ],
+     []
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "term/add"
+     ],
+     []
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "term/pow"
+     ],
+     []
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "term/index"
+     ],
+     []
+    ],
+    [
+     "atom",
+     [
+      "int",
+      0
+     ],
+     []
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      9,
+      20
+     ]
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      19,
+      5,
+      21
+     ]
+    ],
+    [
+     "atom",
+     [
+      "int",
+      2
+     ],
+     []
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      9,
+      23
+     ]
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      18,
+      22,
+      24
+     ]
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "term/mul"
+     ],
+     []
+    ],
+    [
+     "atom",
+     [
+      "int",
+      3
+     ],
+     []
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      9,
+      27
+     ]
+    ],
+    [
+     "atom",
+     [
+      "int",
+      1
+     ],
+     []
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      9,
+      29
+     ]
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      19,
+      5,
+      30
+     ]
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      18,
+      31,
+      24
+     ]
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      26,
+      28,
+      32
+     ]
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      17,
+      25,
+      33
+     ]
+    ],
+    [
+     "atom",
+     [
+      "int",
+      1092
+     ],
+     []
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      9,
+      35
+     ]
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      16,
+      34,
+      36
+     ]
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "term/le"
+     ],
+     []
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      17,
+      22,
+      31
+     ]
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      38,
+      21,
+      39
+     ]
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      15,
+      37,
+      40
+     ]
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      2,
+      5,
+      14,
+      41
+     ]
+    ],
+    [
+     "record",
+     [
+      "none"
+     ],
+     []
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      1,
+      42,
+      43
+     ]
+    ],
+    [
+     "symbol",
+     [
+      "str",
+      "proof/inherited"
+     ],
+     []
+    ],
+    [
+     "atom",
+     [
+      "str",
+      "discover"
+     ],
+     []
+    ],
+    [
+     "atom",
+     [
+      "str",
+      "kind"
+     ],
+     []
+    ],
+    [
+     "atom",
+     [
+      "str",
+      "v191_discovery"
+     ],
+     []
+    ],
+    [
+     "pair",
+     [
+      "none"
+     ],
+     [
+      47,
+      48
+     ]
+    ],
+    [
+     "atom",
+     [
+      "str",
+      "program"
+     ],
+     []
+    ],
+    [
+     "atom",
+     [
+      "str",
+      "body"
+     ],
+     []
+    ],
+    [
+     "atom",
+     [
+      "str",
+      "op"
+     ],
+     []
+    ],
+    [
+     "atom",
+     [
+      "str",
+      "fibre"
+     ],
+     []
+    ],
+    [
+     "pair",
+     [
+      "none"
+     ],
+     [
+      52,
+      53
+     ]
+    ],
+    [
+     "atom",
+     [
+      "str",
+      "slot"
+     ],
+     []
+    ],
+    [
+     "pair",
+     [
+      "none"
+     ],
+     [
+      55,
+      20
+     ]
+    ],
+    [
+     "record",
+     [
+      "none"
+     ],
+     [
+      54,
+      56
+     ]
+    ],
+    [
+     "pair",
+     [
+      "none"
+     ],
+     [
+      51,
+      57
+     ]
+    ],
+    [
+     "atom",
+     [
+      "str",
+      "lower"
+     ],
+     []
+    ],
+    [
+     "pair",
+     [
+      "none"
+     ],
+     [
+      52,
+      59
+     ]
+    ],
+    [
+     "record",
+     [
+      "none"
+     ],
+     [
+      58,
+      60
+     ]
+    ],
+    [
+     "pair",
+     [
+      "none"
+     ],
+     [
+      50,
+      61
+     ]
+    ],
+    [
+     "atom",
+     [
+      "str",
+      "task_digest"
+     ],
+     []
+    ],
+    [
+     "atom",
+     [
+      "str",
+      "ddf1ecaefa35d54f711dd07736460efdb30666591429e14dd47fde63ad6db2d4"
+     ],
+     []
+    ],
+    [
+     "pair",
+     [
+      "none"
+     ],
+     [
+      63,
+      64
+     ]
+    ],
+    [
+     "atom",
+     [
+      "str",
+      "value"
+     ],
+     []
+    ],
+    [
+     "atom",
+     [
+      "str",
+      "int"
+     ],
+     []
+    ],
+    [
+     "atom",
+     [
+      "int",
+      12
+     ],
+     []
+    ],
+    [
+     "list",
+     [
+      "none"
+     ],
+     [
+      67,
+      68
+     ]
+    ],
+    [
+     "pair",
+     [
+      "none"
+     ],
+     [
+      66,
+      69
+     ]
+    ],
+    [
+     "record",
+     [
+      "none"
+     ],
+     [
+      49,
+      62,
+      65,
+      70
+     ]
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      45,
+      46,
+      71,
+      68
+     ]
+    ],
+    [
+     "apply",
+     [
+      "none"
+     ],
+     [
+      0,
+      44,
+      72
+     ]
+    ]
+   ],
+   "root": 73
+  },
+  "chosen": "strategy",
+  "elapsed": 0.9457123459997092,
+  "inherited": [
+   {
+    "chosen": "discover",
+    "elapsed": 0.7298551510002653,
+    "reason": null,
+    "status": "certified_exact",
+    "total_paid": 439102
+   }
+  ],
+  "status": "certified_exact",
+  "task_digest": "ddf1ecaefa35d54f711dd07736460efdb30666591429e14dd47fde63ad6db2d4",
+  "total_paid": 440000,
+  "verified": true,
+  "work": {
+   "B_export": 74,
+   "B_node": 588,
+   "B_proposal": 5,
+   "B_read": 45,
+   "B_task": 2,
+   "B_term_read": 108,
+   "B_verify": 1,
+   "inherited_work": 439102,
+   "ring_visit": 1,
+   "strategy_agenda": 1,
+   "strategy_context": 1,
+   "strategy_proposal": 1,
+   "strategy_rule": 1,
+   "strategy_walk": 70
+  }
+ },
+ "scope": "post-primary diagnostic repeat; not frozen benchmark",
+ "seconds": 6,
+ "underlying_program": {
+  "body": {
+   "op": "fibre",
+   "slot": 0
+  },
+  "op": "lower"
+ },
+ "underlying_route": "discover"
+}

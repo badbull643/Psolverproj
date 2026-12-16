@@ -1,0 +1,217 @@
+mode,id,phase,status,paid,reason,rows,fibers,dimensions,feature_cost,separator_cost,expanded_cost,transformed,offers,started,planner_paid,search_paid,class_paid,class_checks,deferred,direct_trials,events,score_rows,primitive_rows,cpu,wall
+v180-direct,01,direct,certified_cut,424,certified cut,75,75,3,0,1,1,False,0,0,0,46,0,0,0,0,0,0,2850,0.36358,0.36908771299931686
+v180-direct,02,direct,certified_cut,206,certified cut,25,25,2,0,1,1,False,0,0,0,79,0,0,0,0,0,0,1800,0.462898,0.47225798799991026
+v180-direct,03,linear,certified_cut,1622,certified cut,75,75,3,0,2,2,False,0,0,0,1244,0,0,0,0,0,0,92700,0.297764,0.303788342000189
+v180-direct,04,linear,certified_cut,412,certified cut,75,75,3,0,1,1,False,0,0,0,34,0,0,0,0,0,0,1950,0.234231,0.24367750900000829
+v180-direct,05,nonlinear,unresolved,30000,paid trial cap,25,,,,,,,0,0,0,29873,0,0,0,0,0,0,746650,0.7428259999999999,0.7493977220001398
+v180-direct,06,nonlinear,certified_cut,6741,certified cut,25,25,2,0,4,4,False,0,0,0,6614,0,0,0,0,0,0,165175,0.259963,0.27309594899998046
+v180-direct,07,nonlinear,certified_cut,2704,certified cut,75,75,3,0,3,3,False,0,0,0,2326,0,0,0,0,0,0,173850,0.39224299999999995,0.39419973799977015
+v180-direct,08,interaction,unresolved,30000,paid trial cap,81,,,,,,,0,0,0,29591,0,0,0,0,0,0,2396142,1.1702659999999998,1.177601749999667
+v180-direct,09,interaction,certified_cut,10405,certified cut,75,75,3,0,4,4,False,0,0,0,10027,0,0,0,0,0,0,751425,0.38945799999999997,0.39319573100056004
+v180-direct,10,interaction,unresolved,30000,paid trial cap,75,,,,,,,0,0,0,29622,0,0,0,0,0,0,2221050,1.3041449999999999,1.307138422999742
+v180-direct,11,interaction,certified_cut,3296,certified cut,75,75,3,0,3,3,False,0,0,0,2918,0,0,0,0,0,0,218250,0.369572,0.3794857030006824
+v180-direct,12,interaction,unresolved,30000,paid trial cap,81,,,,,,,0,0,0,29591,0,0,0,0,0,0,2396142,1.45402,1.4647924359996978
+v180-direct,13,boolean,certified_cut,86,certified cut,16,16,4,0,0,0,False,0,0,0,2,0,0,0,0,0,0,0,0.49015299999999995,0.4933266019997973
+v180-direct,14,boolean,certified_cut,247,certified cut,16,16,4,0,1,1,False,0,0,0,163,0,0,0,0,0,0,2464,0.400755,0.40908281300016824
+v180-direct,15,pair,unresolved,30000,paid trial cap,30,,,,,,,0,0,0,29848,0,0,0,0,0,0,895230,1.296282,1.3056806280001183
+v180-direct,16,pair,unresolved,30000,paid trial cap,30,,,,,,,0,0,0,29848,0,0,0,0,0,0,895230,0.6646340000000001,0.6698622580006486
+v180-direct,17,pair,unresolved,30000,paid trial cap,30,,,,,,,0,0,0,29848,0,0,0,0,0,0,895230,0.694541,0.7025784550005483
+v180-direct,18,strict,certified_cut,558,certified cut,12,12,2,0,3,3,False,0,0,0,496,0,0,0,0,0,0,5868,0.23643599999999998,0.24297726599979796
+v180-direct,19,strict,certified_cut,212,certified cut,30,30,2,0,1,1,False,0,0,0,60,0,0,0,0,0,0,1590,0.275102,0.2878789970000071
+v180-direct,20,strict,certified_cut,64,certified cut,12,12,2,0,0,0,False,0,0,0,2,0,0,0,0,0,0,0,0.631195,0.6441072400002668
+v180-direct,21,negative,certified_obstruction,1,certified global obstruction,25,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.32549599999999995,0.326715554000657
+v180-direct,22,negative,certified_obstruction,1,certified global obstruction,18,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.269796,0.2738337649998357
+v180-direct,23,negative,certified_obstruction,3,certified global obstruction,3,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.38183599999999995,0.390982552999958
+v180-direct,24,negative,certified_obstruction,8,certified global obstruction,8,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.376094,0.3875068529996497
+v180-raw,01,direct,certified_cut,932,certified cut,75,5,1,0,1,1,False,0,0,0,30,0,0,0,0,0,0,120,0.498173,0.5059443930003908
+v180-raw,02,direct,certified_cut,252,certified cut,25,5,1,0,1,1,False,0,0,0,59,0,0,0,0,0,0,265,0.389667,0.39527101000021503
+v180-raw,03,linear,certified_cut,1645,certified cut,75,25,2,0,2,2,False,0,0,0,723,0,0,0,0,0,0,17900,0.380321,0.39555127499988885
+v180-raw,04,linear,certified_cut,954,certified cut,75,25,2,0,1,1,False,0,0,0,32,0,0,0,0,0,0,625,0.21331699999999998,0.22805181600051583
+v180-raw,05,nonlinear,unresolved,30000,paid trial cap,25,,,,,,,0,0,0,29787,0,0,0,0,0,0,744500,0.5854090000000001,0.5924427509999077
+v180-raw,06,nonlinear,certified_cut,6814,certified cut,25,25,2,0,4,4,False,0,0,0,6601,0,0,0,0,0,0,164850,0.27742,0.2778069559999494
+v180-raw,07,nonlinear,certified_cut,2169,certified cut,75,25,2,0,3,3,False,0,0,0,1247,0,0,0,0,0,0,31000,0.221285,0.2272940650000237
+v180-raw,08,interaction,unresolved,30000,paid trial cap,81,,,,,,,0,0,0,28201,0,0,0,0,0,0,2283552,0.804335,0.8143143060005968
+v180-raw,09,interaction,certified_cut,10913,certified cut,75,75,3,0,4,4,False,0,0,0,9941,0,0,0,0,0,0,744975,0.493281,0.5017068560000553
+v180-raw,10,interaction,unresolved,30000,paid trial cap,75,,,,,,,0,0,0,29028,0,0,0,0,0,0,2176500,0.8753629999999999,0.8865998600003877
+v180-raw,11,interaction,certified_cut,3842,certified cut,75,75,3,0,3,3,False,0,0,0,2870,0,0,0,0,0,0,214650,0.656734,0.6717475989999002
+v180-raw,12,interaction,unresolved,30000,paid trial cap,81,,,,,,,0,0,0,28201,0,0,0,0,0,0,2283552,2.276363,2.289585622999766
+v180-raw,13,boolean,certified_cut,382,certified cut,16,2,1,0,1,1,False,0,0,0,7,0,0,0,0,0,0,2,0.398895,0.4100628179994601
+v180-raw,14,boolean,certified_cut,467,certified cut,16,4,2,0,1,1,False,0,0,0,90,0,0,0,0,0,0,332,0.359052,0.3614834449999762
+v180-raw,15,pair,unresolved,30000,paid trial cap,30,,,,,,,0,0,0,29746,0,0,0,0,0,0,892170,1.078457,1.0950598529998388
+v180-raw,16,pair,unresolved,30000,paid trial cap,30,,,,,,,0,0,0,29746,0,0,0,0,0,0,892170,1.240097,1.2430741430007402
+v180-raw,17,pair,unresolved,30000,paid trial cap,30,,,,,,,0,0,0,29746,0,0,0,0,0,0,892170,0.6705949999999999,0.6848563730000023
+v180-raw,18,strict,certified_cut,603,certified cut,12,12,2,0,3,3,False,0,0,0,496,0,0,0,0,0,0,5868,0.268951,0.27917017500021757
+v180-raw,19,strict,certified_cut,288,certified cut,30,5,1,0,1,1,False,0,0,0,59,0,0,0,0,0,0,265,0.35915199999999997,0.36822597500031407
+v180-raw,20,strict,certified_cut,98,certified cut,12,2,1,0,0,0,False,0,0,0,1,0,0,0,0,0,0,0,0.231631,0.243169513999419
+v180-raw,21,negative,certified_obstruction,1,certified global obstruction,25,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.241258,0.2429359839998142
+v180-raw,22,negative,certified_obstruction,1,certified global obstruction,18,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.239598,0.24750012999993487
+v180-raw,23,negative,certified_obstruction,3,certified global obstruction,3,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.38379399999999997,0.3922943869993105
+v180-raw,24,negative,certified_obstruction,8,certified global obstruction,8,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.37983199999999995,0.3949842330002866
+v180-witness,01,direct,certified_cut,6110,certified cut,75,2,1,1,1,2,True,0,0,0,7,0,0,0,0,0,0,2,0.43538299999999996,0.44398162699962995
+v180-witness,02,direct,certified_cut,2543,certified cut,25,2,1,1,0,1,True,0,0,0,1,0,0,0,0,0,0,0,0.391082,0.3953482269998858
+v180-witness,03,linear,certified_cut,3977,certified cut,75,14,1,1,1,2,True,0,0,0,34,0,0,0,0,0,0,392,0.375184,0.37941581799987034
+v180-witness,04,linear,certified_cut,5552,certified cut,75,2,1,1,1,2,True,0,0,0,7,0,0,0,0,0,0,2,0.306989,0.3192034700005024
+v180-witness,05,nonlinear,certified_cut,4727,certified cut,25,14,1,1,4,6,True,0,0,0,2378,0,0,0,0,0,0,33208,0.26342499999999996,0.276314450999962
+v180-witness,06,nonlinear,unresolved,30000,paid trial cap,25,,,,,,,0,0,0,27705,0,0,0,0,0,0,655127,0.5980439999999999,0.6080463790003705
+v180-witness,07,nonlinear,certified_cut,15131,certified cut,75,25,1,1,5,7,True,0,0,0,9089,0,0,0,0,0,0,138782,0.46571599999999996,0.46950270399975125
+v180-witness,08,interaction,unresolved,30000,paid trial cap,81,,,,,,,0,0,0,20796,0,0,0,0,0,0,1178883,0.6344,0.6375393170001189
+v180-witness,09,interaction,unresolved,30000,paid trial cap,75,,,,,,,0,0,0,19390,0,0,0,0,0,0,1126850,0.676071,0.6808773689999725
+v180-witness,10,interaction,certified_cut,17427,certified cut,75,75,2,2,4,6,True,0,0,0,9757,0,0,0,0,0,0,730725,0.37909,0.37949539100009133
+v180-witness,11,interaction,unresolved,30000,paid trial cap,75,,,,,,,0,0,0,21003,0,0,0,0,0,0,839280,0.8613879999999999,0.8698930460004703
+v180-witness,12,interaction,unresolved,30000,paid trial cap,81,,,,,,,0,0,0,18993,0,0,0,0,0,0,1363068,0.857378,0.8610896620002677
+v180-witness,13,boolean,certified_cut,1340,certified cut,16,2,1,0,1,1,False,0,0,0,7,0,0,0,0,0,0,2,0.388496,0.40073111499987135
+v180-witness,14,boolean,certified_cut,1286,certified cut,16,2,1,1,1,2,True,0,0,0,7,0,0,0,0,0,0,2,0.255135,0.261959609000769
+v180-witness,15,pair,unresolved,30000,paid trial cap,30,,,,,,,0,0,0,26782,0,0,0,0,0,0,803100,0.759528,0.7765512019996095
+v180-witness,16,pair,unresolved,30000,paid trial cap,30,,,,,,,0,0,0,26744,0,0,0,0,0,0,801690,0.689935,0.7013653269996212
+v180-witness,17,pair,unresolved,30000,paid trial cap,30,,,,,,,0,0,0,28414,0,0,0,0,0,0,852060,1.641217,1.6599495159998696
+v180-witness,18,strict,certified_cut,3214,certified cut,12,7,2,4,2,6,True,0,0,0,314,0,0,0,0,0,0,2149,0.31469299999999994,0.3192235599999549
+v180-witness,19,strict,certified_cut,3967,certified cut,30,2,1,1,0,1,True,0,0,0,1,0,0,0,0,0,0,0,0.352147,0.35268814000028215
+v180-witness,20,strict,certified_cut,2075,certified cut,12,2,1,0,0,0,False,0,0,0,1,0,0,0,0,0,0,0,0.234635,0.24324508199970296
+v180-witness,21,negative,certified_obstruction,1,certified global obstruction,25,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.236693,0.2430586089994904
+v180-witness,22,negative,certified_obstruction,1,certified global obstruction,18,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.590028,0.591747409999698
+v180-witness,23,negative,certified_obstruction,3,certified global obstruction,3,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.261582,0.2755480079995323
+v180-witness,24,negative,certified_obstruction,8,certified global obstruction,8,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.257965,0.258207004999349
+v181-direct,01,direct,certified_cut,274,certified cut,75,75,3,0,1,1,False,1,1,0,46,0,0,0,46,1,1125,2850,0.532808,0.5350347619996683
+v181-direct,02,direct,certified_cut,156,certified cut,25,25,2,0,1,1,False,1,1,0,79,0,0,0,79,1,500,1800,0.25083099999999997,0.2579989480000222
+v181-direct,03,linear,certified_cut,1478,certified cut,75,75,3,0,2,2,False,1,1,0,1250,0,0,0,1250,5,7650,93150,0.30768199999999996,0.31845130100009555
+v181-direct,04,linear,certified_cut,262,certified cut,75,75,3,0,1,1,False,1,1,0,34,0,0,0,34,1,525,1950,0.464535,0.47033175799970195
+v181-direct,05,nonlinear,unresolved,30000,paid cap,25,,,,,,,1,1,0,29923,0,0,0,29923,117,37600,747900,0.736932,0.741899138000008
+v181-direct,06,nonlinear,certified_cut,6711,certified cut,25,25,2,0,4,4,False,1,1,0,6634,0,0,0,6634,26,13525,165675,0.527315,0.5338895270006105
+v181-direct,07,nonlinear,certified_cut,2576,certified cut,75,75,3,0,3,3,False,1,1,0,2348,0,0,0,2348,10,26175,175500,0.411344,0.42452252399925783
+v181-direct,08,interaction,unresolved,30000,paid cap,81,,,,,,,1,1,0,29753,0,0,0,29753,117,170343,2409264,1.406467,1.414347947999886
+v181-direct,09,interaction,certified_cut,10313,certified cut,75,75,3,0,4,4,False,1,1,0,10085,0,0,0,10085,40,100725,755775,0.594718,0.6068456309994872
+v181-direct,10,interaction,unresolved,30000,paid cap,75,,,,,,,1,1,0,29772,0,0,0,29772,117,144375,2232300,0.77548,0.7780376299997442
+v181-direct,11,interaction,certified_cut,3178,certified cut,75,75,3,0,3,3,False,1,1,0,2950,0,0,0,2950,12,49500,220650,0.347083,0.3495288470003288
+v181-direct,12,interaction,unresolved,30000,paid cap,81,,,,,,,1,1,0,29753,0,0,0,29753,117,170343,2409264,2.6629759999999996,2.6689078620001965
+v181-direct,13,boolean,certified_cut,54,certified cut,16,16,4,0,0,0,False,1,1,0,2,0,0,0,2,1,32,0,0.381721,0.387509031999798
+v181-direct,14,boolean,certified_cut,215,certified cut,16,16,4,0,1,1,False,1,1,0,163,0,0,0,163,1,800,2464,0.401645,0.41284341600021435
+v181-direct,15,pair,unresolved,30000,paid cap,30,,,,,,,1,1,0,29908,0,0,0,29908,117,40290,897030,0.6875819999999999,0.6984879460005686
+v181-direct,16,pair,unresolved,30000,paid cap,30,,,,,,,1,1,0,29908,0,0,0,29908,117,22290,897030,0.7253780000000001,0.7475427830004264
+v181-direct,17,pair,unresolved,30000,paid cap,30,,,,,,,1,1,0,29908,0,0,0,29908,117,40290,897030,0.9321929999999999,0.9417978349993064
+v181-direct,18,strict,certified_cut,534,certified cut,12,12,2,0,3,3,False,1,1,0,496,0,0,0,496,2,384,5868,0.336613,0.34961043399925984
+v181-direct,19,strict,certified_cut,152,certified cut,30,30,2,0,1,1,False,1,1,0,60,0,0,0,60,1,330,1590,0.6843629999999999,0.6892310510002062
+v181-direct,20,strict,certified_cut,40,certified cut,12,12,2,0,0,0,False,1,1,0,2,0,0,0,2,1,12,0,0.22717199999999999,0.2296886429994629
+v181-direct,21,negative,certified_obstruction,1,certified global obstruction,25,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.749726,0.7546695950004505
+v181-direct,22,negative,certified_obstruction,1,certified global obstruction,18,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.405671,0.41217122099988046
+v181-direct,23,negative,certified_obstruction,3,certified global obstruction,3,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.453608,0.4600427209998088
+v181-direct,24,negative,certified_obstruction,8,certified global obstruction,8,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.29727,0.3069700930000181
+v181-fixed,01,direct,certified_cut,274,certified cut,75,75,3,0,1,1,False,1,1,0,46,0,0,0,46,1,1125,2850,0.268947,0.28261769599976105
+v181-fixed,02,direct,certified_cut,156,certified cut,25,25,2,0,1,1,False,1,1,0,79,0,0,0,79,1,500,1800,0.423863,0.42884130400034337
+v181-fixed,03,linear,certified_cut,2328,certified cut,75,75,3,0,2,2,False,2,2,594,1506,0,0,0,1250,8,8225,99375,0.260611,0.27405106800051726
+v181-fixed,04,linear,certified_cut,262,certified cut,75,75,3,0,1,1,False,1,1,0,34,0,0,0,34,1,525,1950,0.460325,0.471277024000301
+v181-fixed,05,nonlinear,unresolved,30000,paid cap,25,,,,,,,10,9,2345,27578,0,0,0,6656,116,38110,598931,0.533404,0.5454061880000154
+v181-fixed,06,nonlinear,certified_cut,19647,certified cut,25,25,2,0,4,4,False,7,7,2184,17386,0,0,0,6634,76,35854,426431,0.636587,0.6481527779997123
+v181-fixed,07,nonlinear,certified_cut,5669,certified cut,75,75,3,0,3,3,False,2,2,1557,3884,0,0,0,2348,21,29475,213725,0.392114,0.3953832669994881
+v181-fixed,08,interaction,unresolved,30000,paid cap,81,,,,,,,1,1,8152,21601,0,0,0,21601,113,170343,1748952,1.098157,1.107217323000441
+v181-fixed,09,interaction,certified_cut,14433,certified cut,75,75,3,0,4,4,False,1,1,4120,10085,0,0,0,10085,53,100725,755775,0.403588,0.40856538800017006
+v181-fixed,10,interaction,unresolved,30000,paid cap,75,,,,,,,25,9,7813,21959,0,0,0,11776,113,195150,1642125,1.079778,1.091595978999976
+v181-fixed,11,interaction,certified_cut,4424,certified cut,75,75,3,0,3,3,False,1,1,1246,2950,0,0,0,2950,16,49500,220650,0.876874,0.8848549020003702
+v181-fixed,12,interaction,unresolved,30000,paid cap,81,,,,,,,1,1,8146,21607,0,0,0,21607,113,170343,1749438,0.953124,0.9603902329999983
+v181-fixed,13,boolean,certified_cut,54,certified cut,16,16,4,0,0,0,False,1,1,0,2,0,0,0,2,1,32,0,0.29869399999999996,0.3062888069998735
+v181-fixed,14,boolean,certified_cut,215,certified cut,16,16,4,0,1,1,False,1,1,0,163,0,0,0,163,1,800,2464,0.646794,0.6564173200004007
+v181-fixed,15,pair,unresolved,30000,paid cap,30,,,,,,,3,3,3139,26769,0,0,0,13568,116,51750,802500,1.336906,1.3384053919999133
+v181-fixed,16,pair,unresolved,30000,paid cap,30,,,,,,,25,9,3117,26791,0,0,0,6400,115,46020,801840,0.7561370000000001,0.7621429600003466
+v181-fixed,17,pair,unresolved,30000,paid cap,30,,,,,,,3,3,1507,28401,0,0,0,11249,116,59790,851460,0.836031,0.8366762050000034
+v181-fixed,18,strict,certified_cut,1145,certified cut,12,12,2,0,3,3,False,1,1,611,496,0,0,0,496,3,384,5868,0.920165,0.9260009330000685
+v181-fixed,19,strict,certified_cut,152,certified cut,30,30,2,0,1,1,False,1,1,0,60,0,0,0,60,1,330,1590,0.369756,0.37083693200020207
+v181-fixed,20,strict,certified_cut,40,certified cut,12,12,2,0,0,0,False,1,1,0,2,0,0,0,2,1,12,0,0.28439,0.29081360300006054
+v181-fixed,21,negative,certified_obstruction,1,certified global obstruction,25,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.253645,0.2645336629993835
+v181-fixed,22,negative,certified_obstruction,1,certified global obstruction,18,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.391611,0.39675367699965136
+v181-fixed,23,negative,certified_obstruction,3,certified global obstruction,3,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.345972,0.35131135800020274
+v181-fixed,24,negative,certified_obstruction,8,certified global obstruction,8,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.26769200000000004,0.2782468580007844
+v181-adaptive,01,direct,certified_cut,274,certified cut,75,75,3,0,1,1,False,1,1,0,46,0,0,0,46,1,1125,2850,0.28432999999999997,0.2921456180001769
+v181-adaptive,02,direct,certified_cut,156,certified cut,25,25,2,0,1,1,False,1,1,0,79,0,0,0,79,1,500,1800,0.232814,0.24370358800024405
+v181-adaptive,03,linear,certified_cut,3013,certified cut,75,25,2,0,2,2,False,2,2,1246,1539,0,0,0,768,11,4600,76100,0.278678,0.28971181199995044
+v181-adaptive,04,linear,certified_cut,262,certified cut,75,75,3,0,1,1,False,1,1,0,34,0,0,0,34,1,525,1950,0.34605899999999995,0.3515216309997413
+v181-adaptive,05,nonlinear,unresolved,30000,paid cap,25,,,,,,,10,9,2345,27578,0,0,0,4352,116,37830,564719,0.421406,0.42400290799923823
+v181-adaptive,06,nonlinear,certified_cut,14271,certified cut,25,25,2,0,4,4,False,7,7,2184,12010,0,0,0,6634,55,19140,295103,0.489723,0.498338342000352
+v181-adaptive,07,nonlinear,certified_cut,5351,certified cut,75,25,2,0,3,3,False,2,2,2500,2623,0,0,0,768,19,7975,103200,0.414309,0.424097955000434
+v181-adaptive,08,interaction,unresolved,30000,paid cap,81,,,,,,,5,5,10000,19753,0,0,0,15145,112,176301,1505340,0.6954629999999999,0.7120814030004112
+v181-adaptive,09,interaction,unresolved,30000,paid cap,75,,,,,,,22,9,10000,19772,0,0,0,9216,111,119375,1406550,0.457353,0.47141689299951395
+v181-adaptive,10,interaction,unresolved,30000,paid cap,75,,,,,,,25,9,7813,21959,0,0,0,8647,113,128625,1642125,0.87969,0.8855189920004705
+v181-adaptive,11,interaction,certified_cut,6246,certified cut,75,75,3,0,3,3,False,1,1,3068,2950,0,0,0,2950,22,49500,220650,0.5532309999999999,0.5683166660001007
+v181-adaptive,12,interaction,unresolved,30000,paid cap,81,,,,,,,2,2,10000,19753,0,0,0,18729,112,176661,1571238,1.076965,1.0811924310000904
+v181-adaptive,13,boolean,certified_cut,54,certified cut,16,16,4,0,0,0,False,1,1,0,2,0,0,0,2,1,32,0,0.286365,0.292885386999842
+v181-adaptive,14,boolean,certified_cut,215,certified cut,16,16,4,0,1,1,False,1,1,0,163,0,0,0,163,1,800,2464,0.261437,0.26270498799931374
+v181-adaptive,15,pair,unresolved,30000,paid cap,30,,,,,,,3,3,3139,26769,0,0,0,20736,116,60510,802500,0.99117,0.9972198519999438
+v181-adaptive,16,pair,unresolved,30000,paid cap,30,,,,,,,25,9,3117,26791,0,0,0,7591,115,41730,801840,0.7189779999999999,0.7233484019998286
+v181-adaptive,17,pair,unresolved,30000,paid cap,30,,,,,,,3,3,1507,28401,0,0,0,16896,116,54360,851460,1.230864,1.2331968349999443
+v181-adaptive,18,strict,certified_cut,1145,certified cut,12,12,2,0,3,3,False,1,1,611,496,0,0,0,496,3,384,5868,0.33852,0.3495166259999678
+v181-adaptive,19,strict,certified_cut,152,certified cut,30,30,2,0,1,1,False,1,1,0,60,0,0,0,60,1,330,1590,0.287025,0.2980761099997835
+v181-adaptive,20,strict,certified_cut,40,certified cut,12,12,2,0,0,0,False,1,1,0,2,0,0,0,2,1,12,0,0.45555599999999996,0.47205759699954797
+v181-adaptive,21,negative,certified_obstruction,1,certified global obstruction,25,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.227202,0.24266555699978198
+v181-adaptive,22,negative,certified_obstruction,1,certified global obstruction,18,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.38095599999999996,0.3829698749996169
+v181-adaptive,23,negative,certified_obstruction,3,certified global obstruction,3,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.34743199999999996,0.35309137999956874
+v181-adaptive,24,negative,certified_obstruction,8,certified global obstruction,8,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.281726,0.29575076600031025
+v182-protected,01,direct,certified_cut,274,certified cut,75,75,3,0,1,1,False,1,1,0,46,0,0,0,46,1,1125,2850,0.360237,0.36751536000065244
+v182-protected,02,direct,certified_cut,156,certified cut,25,25,2,0,1,1,False,1,1,0,79,0,0,0,79,1,500,1800,0.36273299999999997,0.38145224699928804
+v182-protected,03,linear,certified_cut,1792,certified cut,75,75,3,0,2,2,False,1,1,314,1250,0,0,0,1250,6,7650,93150,0.500539,0.5230656969997654
+v182-protected,04,linear,certified_cut,262,certified cut,75,75,3,0,1,1,False,1,1,0,34,0,0,0,34,1,525,1950,0.242337,0.2430337249998047
+v182-protected,05,nonlinear,unresolved,30000,paid cap,25,,,,,,,10,9,2345,27578,0,0,0,15034,116,37760,634769,0.719869,0.7317104499998095
+v182-protected,06,nonlinear,certified_cut,13247,certified cut,25,25,2,0,4,4,False,7,7,2184,10986,0,0,0,6634,51,18601,270527,0.619756,0.6243778649995875
+v182-protected,07,nonlinear,certified_cut,4389,certified cut,75,75,3,0,3,3,False,2,2,1557,2604,0,0,0,2348,16,26750,181725,0.299057,0.30367783300062
+v182-protected,08,interaction,unresolved,30000,paid cap,81,,,,,,,5,5,10000,19753,0,0,0,16425,112,186561,1530684,0.6407780000000001,0.6509443269997064
+v182-protected,09,interaction,certified_cut,20313,certified cut,75,75,3,0,4,4,False,22,9,10000,10085,0,0,0,10085,73,100725,755775,0.429374,0.4402004510002371
+v182-protected,10,interaction,unresolved,30000,paid cap,75,,,,,,,25,9,7813,21959,0,0,0,14886,114,185325,1642125,1.708024,1.7088395359996866
+v182-protected,11,interaction,certified_cut,5335,certified cut,75,75,3,0,3,3,False,1,1,2157,2950,0,0,0,2950,19,49500,220650,0.587384,0.59962889200051
+v182-protected,12,interaction,unresolved,30000,paid cap,81,,,,,,,2,2,10000,19753,0,0,0,18729,112,176661,1571238,1.4317719999999998,1.4369319079996785
+v182-protected,13,boolean,certified_cut,54,certified cut,16,16,4,0,0,0,False,1,1,0,2,0,0,0,2,1,32,0,0.724865,0.728656867000609
+v182-protected,14,boolean,certified_cut,215,certified cut,16,16,4,0,1,1,False,1,1,0,163,0,0,0,163,1,800,2464,0.289022,0.29376544900060253
+v182-protected,15,pair,unresolved,30000,paid cap,30,,,,,,,3,3,3139,26769,0,0,0,20992,116,60750,802500,0.618344,0.638885322000533
+v182-protected,16,pair,unresolved,30000,paid cap,30,,,,,,,25,9,3117,26791,0,0,0,15015,115,44700,801840,0.7520319999999999,0.7835780349996639
+v182-protected,17,pair,unresolved,30000,paid cap,30,,,,,,,3,3,1507,28401,0,0,0,17408,116,54360,851460,0.478088,0.49116965000030177
+v182-protected,18,strict,certified_cut,534,certified cut,12,12,2,0,3,3,False,1,1,0,496,0,0,0,496,2,384,5868,0.23480199999999998,0.24286962199948903
+v182-protected,19,strict,certified_cut,152,certified cut,30,30,2,0,1,1,False,1,1,0,60,0,0,0,60,1,330,1590,0.351454,0.3578301720008312
+v182-protected,20,strict,certified_cut,40,certified cut,12,12,2,0,0,0,False,1,1,0,2,0,0,0,2,1,12,0,0.279061,0.29301031900013186
+v182-protected,21,negative,certified_obstruction,1,certified global obstruction,25,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.262843,0.27469511500021326
+v182-protected,22,negative,certified_obstruction,1,certified global obstruction,18,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.355171,0.3692822980001438
+v182-protected,23,negative,certified_obstruction,3,certified global obstruction,3,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.349563,0.35587697899973136
+v182-protected,24,negative,certified_obstruction,8,certified global obstruction,8,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.26854500000000003,0.27384838499983744
+v182-gated,01,direct,certified_cut,274,certified cut,75,75,3,0,1,1,False,1,1,0,46,0,0,0,46,1,1125,2850,0.35973,0.3657953140000245
+v182-gated,02,direct,certified_cut,156,certified cut,25,25,2,0,1,1,False,1,1,0,79,0,0,0,79,1,500,1800,0.24565299999999998,0.2586012909996498
+v182-gated,03,linear,certified_cut,1792,certified cut,75,75,3,0,2,2,False,1,1,314,1250,0,0,0,1250,6,7650,93150,0.496648,0.5154982269996253
+v182-gated,04,linear,certified_cut,262,certified cut,75,75,3,0,1,1,False,1,1,0,34,0,0,0,34,1,525,1950,0.23383199999999998,0.2431780440001603
+v182-gated,05,nonlinear,unresolved,30000,paid cap,25,,,,,,,10,9,2345,27578,0,0,0,15034,116,37760,634769,0.465412,0.4700175349998972
+v182-gated,06,nonlinear,certified_cut,11967,certified cut,25,25,2,0,4,4,False,7,7,2184,9706,0,0,0,6634,46,18601,239551,0.590857,0.5932217390000005
+v182-gated,07,nonlinear,certified_cut,4075,certified cut,75,75,3,0,3,3,False,2,2,1243,2604,0,0,0,2348,15,26750,181725,0.562285,0.5761342160003551
+v182-gated,08,interaction,unresolved,30000,paid cap,81,,,,,,,5,5,10000,19753,0,0,0,16681,112,184869,1542204,0.704743,0.7125507020000441
+v182-gated,09,interaction,certified_cut,20331,certified cut,75,75,3,0,4,4,False,22,9,9762,10341,0,0,0,10085,73,100925,768225,0.8300449999999999,0.8348848929999804
+v182-gated,10,interaction,unresolved,30000,paid cap,75,,,,,,,25,9,7813,21959,0,0,0,14886,114,185325,1642125,0.713385,0.7304492450002726
+v182-gated,11,interaction,certified_cut,4999,certified cut,75,75,3,0,3,3,False,1,1,1821,2950,0,0,0,2950,18,49500,220650,0.470543,0.4888376609997067
+v182-gated,12,interaction,unresolved,30000,paid cap,81,,,,,,,2,2,10000,19753,0,0,0,18985,112,174285,1578150,1.92736,1.9412895569994362
+v182-gated,13,boolean,certified_cut,54,certified cut,16,16,4,0,0,0,False,1,1,0,2,0,0,0,2,1,32,0,0.327684,0.338151132999883
+v182-gated,14,boolean,certified_cut,215,certified cut,16,16,4,0,1,1,False,1,1,0,163,0,0,0,163,1,800,2464,0.334713,0.3358599299999696
+v182-gated,15,pair,unresolved,30000,paid cap,30,,,,,,,3,3,3139,26769,0,0,0,23697,116,44040,802500,1.810454,1.829467709999335
+v182-gated,16,pair,unresolved,30000,paid cap,30,,,,,,,25,9,3117,26791,0,0,0,15015,115,44700,801840,0.7754989999999999,0.776485311000215
+v182-gated,17,pair,unresolved,30000,paid cap,30,,,,,,,3,3,1507,28401,0,0,0,24561,116,52410,851460,0.738907,0.7505261339993012
+v182-gated,18,strict,certified_cut,534,certified cut,12,12,2,0,3,3,False,1,1,0,496,0,0,0,496,2,384,5868,0.346316,0.3650466349999988
+v182-gated,19,strict,certified_cut,152,certified cut,30,30,2,0,1,1,False,1,1,0,60,0,0,0,60,1,330,1590,0.317789,0.31952827500026615
+v182-gated,20,strict,certified_cut,40,certified cut,12,12,2,0,0,0,False,1,1,0,2,0,0,0,2,1,12,0,0.322517,0.32605578000038804
+v182-gated,21,negative,certified_obstruction,1,certified global obstruction,25,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.358415,0.36424317700038955
+v182-gated,22,negative,certified_obstruction,1,certified global obstruction,18,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.43628100000000003,0.4490028379996147
+v182-gated,23,negative,certified_obstruction,3,certified global obstruction,3,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.819237,0.8264416720003283
+v182-gated,24,negative,certified_obstruction,8,certified global obstruction,8,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.27169299999999996,0.2730672469997444
+v182-classes,01,direct,certified_cut,274,certified cut,75,75,3,0,1,1,False,1,1,0,46,0,0,0,46,1,1125,2850,0.300562,0.3042346610000095
+v182-classes,02,direct,certified_cut,156,certified cut,25,25,2,0,1,1,False,1,1,0,79,0,0,0,79,1,500,1800,0.270542,0.2746572070000184
+v182-classes,03,linear,certified_cut,1792,certified cut,75,75,3,0,2,2,False,1,1,314,1250,0,0,0,1250,6,7650,93150,0.268359,0.27689812000062375
+v182-classes,04,linear,certified_cut,262,certified cut,75,75,3,0,1,1,False,1,1,0,34,0,0,0,34,1,525,1950,0.333638,0.33511239899962675
+v182-classes,05,nonlinear,unresolved,30000,paid cap,25,,,,,,,10,9,3495,26428,1150,11,1,14961,115,38052,625665,0.724509,0.7287375229998361
+v182-classes,06,nonlinear,certified_cut,12967,certified cut,25,25,2,0,4,4,False,7,7,3184,9706,1000,10,0,6634,48,18601,239551,0.46820599999999996,0.47065594699961366
+v182-classes,07,nonlinear,certified_cut,4075,certified cut,75,75,3,0,3,3,False,2,2,1243,2604,0,0,0,2348,15,26750,181725,0.30139499999999997,0.30468403799932275
+v182-classes,08,interaction,unresolved,30000,paid cap,81,,,,,,,5,5,10000,19753,0,1,0,16681,112,184869,1542204,0.58519,0.5899447869996948
+v182-classes,09,interaction,certified_cut,20444,certified cut,75,75,3,0,4,4,False,13,9,9875,10341,1500,2,2,10085,69,100925,768225,0.37629399999999996,0.3849658350000027
+v182-classes,10,interaction,unresolved,30000,paid cap,75,,,,,,,25,9,9313,20459,1500,2,1,14886,109,173025,1529625,2.077076,2.0841234700001223
+v182-classes,11,interaction,certified_cut,4999,certified cut,75,75,3,0,3,3,False,1,1,1821,2950,0,0,0,2950,18,49500,220650,0.935033,0.9455243590000464
+v182-classes,12,interaction,unresolved,30000,paid cap,81,,,,,,,2,2,10000,19753,0,0,0,18985,112,174285,1578150,1.3097210000000001,1.3205188199999611
+v182-classes,13,boolean,certified_cut,54,certified cut,16,16,4,0,0,0,False,1,1,0,2,0,0,0,2,1,32,0,0.362656,0.3709356540002773
+v182-classes,14,boolean,certified_cut,215,certified cut,16,16,4,0,1,1,False,1,1,0,163,0,0,0,163,1,800,2464,0.25775699999999996,0.2590921099999832
+v182-classes,15,pair,unresolved,30000,paid cap,30,,,,,,,3,3,3259,26649,120,1,0,23577,116,44040,798900,0.660615,0.6692040979996818
+v182-classes,16,pair,unresolved,30000,paid cap,30,,,,,,,25,9,4557,25351,1440,134,1,14954,113,41040,758640,1.569443,1.5806646699993507
+v182-classes,17,pair,unresolved,30000,paid cap,30,,,,,,,3,3,1627,28281,120,1,0,24441,116,52410,847860,0.7450060000000001,0.7509930029991665
+v182-classes,18,strict,certified_cut,534,certified cut,12,12,2,0,3,3,False,1,1,0,496,0,0,0,496,2,384,5868,0.9419879999999999,0.9543077230000563
+v182-classes,19,strict,certified_cut,152,certified cut,30,30,2,0,1,1,False,1,1,0,60,0,0,0,60,1,330,1590,0.288283,0.29215818800003035
+v182-classes,20,strict,certified_cut,40,certified cut,12,12,2,0,0,0,False,1,1,0,2,0,0,0,2,1,12,0,0.25550399999999995,0.26952354700006254
+v182-classes,21,negative,certified_obstruction,1,certified global obstruction,25,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.24189099999999997,0.24479734800024744
+v182-classes,22,negative,certified_obstruction,1,certified global obstruction,18,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.404867,0.4122818189998725
+v182-classes,23,negative,certified_obstruction,3,certified global obstruction,3,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.244776,0.2515426589998242
+v182-classes,24,negative,certified_obstruction,8,certified global obstruction,8,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0.515417,0.5158250380000027

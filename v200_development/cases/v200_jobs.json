@@ -1,0 +1,146 @@
+[
+ {
+  "cap": 300000,
+  "cohort": "v200_fresh",
+  "expected": null,
+  "id": "01",
+  "input": "cases/v200_fresh/01.json",
+  "statement": "Count labeled permutations of 0 through 9 whose successive entries, including the closing pair, differ in absolute value by at least 3, and whose first entry is even.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v200_fresh",
+  "expected": null,
+  "id": "02",
+  "input": "cases/v200_fresh/02.json",
+  "statement": "Count permutations of 0 through 10 with successive absolute differences at least 3, first entry at most 4 and last entry at least 7.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v200_fresh",
+  "expected": null,
+  "id": "03",
+  "input": "cases/v200_fresh/03.json",
+  "statement": "Count permutations of 0 through 10 with entries four positions apart differing by at least 3, and entries at indices 3 and 7 summing to at most 8 (indices start at 0).",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v200_fresh",
+  "expected": null,
+  "id": "04",
+  "input": "cases/v200_fresh/04.json",
+  "statement": "Count permutations of 0 through 9 whose first value is at most 5; for adjacent positions i and i+1, if i is even their values differ by at least 3, otherwise they sum to at most 12 (indices start at 0).",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v200_fresh",
+  "expected": null,
+  "id": "05",
+  "input": "cases/v200_fresh/05.json",
+  "statement": "Find the largest subset of 0 through 41 having no distinct pair with absolute difference 4, 9 or 13.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v200_fresh",
+  "expected": null,
+  "id": "06",
+  "input": "cases/v200_fresh/06.json",
+  "statement": "Find the largest subset of 0 through 49 having no distinct pair with absolute difference 5, 8 or 14.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v200_fresh",
+  "expected": null,
+  "id": "07",
+  "input": "cases/v200_fresh/07.json",
+  "statement": "Maximize the sum of 1+(x modulo 5) over subsets of 0 through 34 in which no distinct pair has absolute difference 2, 7 or 12.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v200_fresh",
+  "expected": null,
+  "id": "08",
+  "input": "cases/v200_fresh/08.json",
+  "statement": "Find the largest subset of 0 through 34 such that no distinct pair differs by 5 or sums to 17 or 37.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v200_fresh",
+  "expected": null,
+  "id": "09",
+  "input": "cases/v200_fresh/09.json",
+  "statement": "Count sequences of length 16 from 1 through 4 with unequal entries one or four positions apart, first entry 1 and last entry not 1.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v200_fresh",
+  "expected": null,
+  "id": "10",
+  "input": "cases/v200_fresh/10.json",
+  "statement": "Maximize the sum of a sequence of length 16 with entries from 1 through 4; adjacent entries differ, and entries three positions apart sum to at most 5.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v200_fresh",
+  "expected": null,
+  "id": "11",
+  "input": "cases/v200_fresh/11.json",
+  "statement": "Sum the entry sums of all sequences of length 12 with entries from -1 through 2, entries three positions apart unequal, and first plus last at most 1.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v200_fresh",
+  "expected": null,
+  "id": "12",
+  "input": "cases/v200_fresh/12.json",
+  "statement": "Does a sequence of length 15 from 0 through 1 exist with every adjacent pair distinct including the closing pair?",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v200_fresh",
+  "expected": null,
+  "id": "13",
+  "input": "cases/v200_fresh/13.json",
+  "statement": "Count integer triples in [0,30]^3 with x+y at most 12 or y+z=23.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v200_fresh",
+  "expected": null,
+  "id": "14",
+  "input": "cases/v200_fresh/14.json",
+  "statement": "Maximize 27-2(x+3)^2 over real x between -8 and 6.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v200_fresh",
+  "expected": null,
+  "id": "15",
+  "input": "cases/v200_fresh/15.json",
+  "statement": "Count sequences of length 8 with values from 1 through 4, whose entry sum is 18, with first entry not equal to last.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v200_fresh",
+  "expected": null,
+  "id": "16",
+  "input": "cases/v200_fresh/16.json",
+  "statement": "Count pairs of integers from -100 through 100 with 3x^2+2y^2<=653 and x+y divisible by 7.",
+  "training_overlap": false
+ }
+]

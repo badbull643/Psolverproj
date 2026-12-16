@@ -1,0 +1,1111 @@
+{
+ "case_id": "v190_fresh/01",
+ "input": {
+  "kind": "evaluate",
+  "parameters": {},
+  "schema": "psolver-v185",
+  "term": [
+   "term",
+   "and",
+   [
+    [
+     "term",
+     "eq",
+     [
+      [
+       "term",
+       "count",
+       [
+        [
+         "term",
+         "var",
+         [
+          [
+           "str",
+           "x"
+          ]
+         ]
+        ],
+        [
+         "term",
+         "dom_integers",
+         [
+          [
+           "term",
+           "const",
+           [
+            [
+             "int",
+             1
+            ]
+           ]
+          ],
+          [
+           "term",
+           "const",
+           [
+            [
+             "int",
+             1000000000
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "term",
+         "eq",
+         [
+          [
+           "term",
+           "mod",
+           [
+            [
+             "term",
+             "var",
+             [
+              [
+               "str",
+               "x"
+              ]
+             ]
+            ],
+            [
+             "term",
+             "const",
+             [
+              [
+               "int",
+               17
+              ]
+             ]
+            ]
+           ]
+          ],
+          [
+           "term",
+           "const",
+           [
+            [
+             "int",
+             3
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "term",
+       "const",
+       [
+        [
+         "int",
+         58823530
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "term",
+     "lt",
+     [
+      [
+       "term",
+       "const",
+       [
+        [
+         "int",
+         50000000
+        ]
+       ]
+      ],
+      [
+       "term",
+       "count",
+       [
+        [
+         "term",
+         "var",
+         [
+          [
+           "str",
+           "x"
+          ]
+         ]
+        ],
+        [
+         "term",
+         "dom_integers",
+         [
+          [
+           "term",
+           "const",
+           [
+            [
+             "int",
+             1
+            ]
+           ]
+          ],
+          [
+           "term",
+           "const",
+           [
+            [
+             "int",
+             1000000000
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "term",
+         "eq",
+         [
+          [
+           "term",
+           "mod",
+           [
+            [
+             "term",
+             "var",
+             [
+              [
+               "str",
+               "x"
+              ]
+             ]
+            ],
+            [
+             "term",
+             "const",
+             [
+              [
+               "int",
+               17
+              ]
+             ]
+            ]
+           ]
+          ],
+          [
+           "term",
+           "const",
+           [
+            [
+             "int",
+             3
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ },
+ "result": {
+  "agenda": {
+   "counts": {
+    "agenda_expand": 7,
+    "arena_snapshot": 3,
+    "closed_scalar": 8,
+    "closed_scalar_instruction": 6,
+    "coefficient_node": 2,
+    "compiled_instruction": 8,
+    "conjunct_instruction": 6,
+    "domain_descriptor": 2,
+    "fibre_coefficient": 8,
+    "fibre_guard": 2,
+    "fibre_row": 2,
+    "finite_instruction": 2,
+    "intern": 20,
+    "lexical_compile": 16,
+    "lower": 22,
+    "obligation_identity": 24,
+    "proof_instruction": 12,
+    "proof_memo": 14,
+    "rewrite": 8,
+    "rule_instantiation": 13
+   },
+   "errors": {},
+   "quantum": 1024,
+   "reuse": true,
+   "rules": {
+    "completed:check": 1,
+    "completed:expand": 7,
+    "completed:fibre": 1,
+    "completed:local_check": 6,
+    "completed:logic": 3,
+    "completed:lower": 1,
+    "completed:scalar": 2,
+    "proposed:aggregate": 1,
+    "proposed:check": 1,
+    "proposed:expand": 7,
+    "proposed:fibre": 1,
+    "proposed:lazy": 1,
+    "proposed:legacy": 1,
+    "proposed:local_check": 6,
+    "proposed:logic": 3,
+    "proposed:lower": 1,
+    "proposed:network": 1,
+    "proposed:project": 1,
+    "proposed:scalar": 2,
+    "proposed:split": 1,
+    "proposed:statistic": 1
+   },
+   "stats": {
+    "accepted_program": 1,
+    "cancelled": 7,
+    "checked_memo_hits": 5,
+    "completed_candidate": 21,
+    "open_hole": 7,
+    "open_obligation": 7,
+    "proposed": 28,
+    "resumed": 7,
+    "reused_subproof": 1,
+    "solved_obligation": 6,
+    "started": 21
+   },
+   "trace": [
+    {
+     "event": "open_obligation",
+     "kind": "closed",
+     "node": 0,
+     "paid": 0
+    },
+    {
+     "event": "proposed",
+     "job": 1,
+     "node": 0,
+     "paid": 0,
+     "rule": "expand"
+    },
+    {
+     "event": "proposed",
+     "job": 2,
+     "node": 0,
+     "paid": 0,
+     "rule": "legacy"
+    },
+    {
+     "event": "started",
+     "job": 1,
+     "node": 0,
+     "paid": 0,
+     "rule": "expand"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 1,
+     "node": 0,
+     "paid": 2,
+     "rule": "expand"
+    },
+    {
+     "event": "proposed",
+     "job": 3,
+     "node": 0,
+     "paid": 2,
+     "rule": "logic"
+    },
+    {
+     "event": "started",
+     "job": 3,
+     "node": 0,
+     "paid": 2,
+     "rule": "logic"
+    },
+    {
+     "event": "open_hole",
+     "job": 3,
+     "node": 0,
+     "paid": 4,
+     "rule": "logic"
+    },
+    {
+     "event": "open_obligation",
+     "kind": "closed",
+     "node": 4,
+     "paid": 4
+    },
+    {
+     "event": "proposed",
+     "job": 5,
+     "node": 4,
+     "paid": 4,
+     "rule": "expand"
+    },
+    {
+     "event": "started",
+     "job": 5,
+     "node": 4,
+     "paid": 4,
+     "rule": "expand"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 5,
+     "node": 4,
+     "paid": 6,
+     "rule": "expand"
+    },
+    {
+     "event": "proposed",
+     "job": 6,
+     "node": 4,
+     "paid": 6,
+     "rule": "logic"
+    },
+    {
+     "event": "started",
+     "job": 6,
+     "node": 4,
+     "paid": 6,
+     "rule": "logic"
+    },
+    {
+     "event": "open_hole",
+     "job": 6,
+     "node": 4,
+     "paid": 8,
+     "rule": "logic"
+    },
+    {
+     "event": "open_obligation",
+     "kind": "closed",
+     "node": 7,
+     "paid": 8
+    },
+    {
+     "event": "proposed",
+     "job": 8,
+     "node": 7,
+     "paid": 8,
+     "rule": "expand"
+    },
+    {
+     "event": "started",
+     "job": 8,
+     "node": 7,
+     "paid": 8,
+     "rule": "expand"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 8,
+     "node": 7,
+     "paid": 13,
+     "rule": "expand"
+    },
+    {
+     "event": "proposed",
+     "job": 9,
+     "node": 7,
+     "paid": 13,
+     "rule": "lower"
+    },
+    {
+     "event": "proposed",
+     "job": 10,
+     "node": 7,
+     "paid": 13,
+     "rule": "aggregate"
+    },
+    {
+     "event": "started",
+     "job": 9,
+     "node": 7,
+     "paid": 13,
+     "rule": "lower"
+    },
+    {
+     "event": "open_hole",
+     "job": 9,
+     "node": 7,
+     "paid": 53,
+     "rule": "lower"
+    },
+    {
+     "event": "open_obligation",
+     "kind": "finite",
+     "node": 11,
+     "paid": 53
+    },
+    {
+     "event": "proposed",
+     "job": 12,
+     "node": 11,
+     "paid": 53,
+     "rule": "expand"
+    },
+    {
+     "event": "started",
+     "job": 12,
+     "node": 11,
+     "paid": 53,
+     "rule": "expand"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 12,
+     "node": 11,
+     "paid": 63,
+     "rule": "expand"
+    },
+    {
+     "event": "proposed",
+     "job": 13,
+     "node": 11,
+     "paid": 63,
+     "rule": "project"
+    },
+    {
+     "event": "proposed",
+     "job": 14,
+     "node": 11,
+     "paid": 63,
+     "rule": "fibre"
+    },
+    {
+     "event": "proposed",
+     "job": 15,
+     "node": 11,
+     "paid": 63,
+     "rule": "network"
+    },
+    {
+     "event": "proposed",
+     "job": 16,
+     "node": 11,
+     "paid": 63,
+     "rule": "statistic"
+    },
+    {
+     "event": "proposed",
+     "job": 17,
+     "node": 11,
+     "paid": 63,
+     "rule": "lazy"
+    },
+    {
+     "event": "proposed",
+     "job": 18,
+     "node": 11,
+     "paid": 63,
+     "rule": "split"
+    },
+    {
+     "event": "started",
+     "job": 14,
+     "node": 11,
+     "paid": 63,
+     "rule": "fibre"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 14,
+     "node": 11,
+     "paid": 79,
+     "rule": "fibre"
+    },
+    {
+     "event": "proposed",
+     "job": 19,
+     "node": 11,
+     "paid": 79,
+     "rule": "local_check"
+    },
+    {
+     "event": "started",
+     "job": 19,
+     "node": 11,
+     "paid": 79,
+     "rule": "local_check"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 19,
+     "node": 11,
+     "paid": 98,
+     "rule": "local_check"
+    },
+    {
+     "event": "solved_obligation",
+     "node": 11,
+     "paid": 98
+    },
+    {
+     "event": "cancelled",
+     "job": 13,
+     "node": 11,
+     "paid": 98,
+     "rule": "project"
+    },
+    {
+     "event": "cancelled",
+     "job": 15,
+     "node": 11,
+     "paid": 98,
+     "rule": "network"
+    },
+    {
+     "event": "cancelled",
+     "job": 16,
+     "node": 11,
+     "paid": 98,
+     "rule": "statistic"
+    },
+    {
+     "event": "cancelled",
+     "job": 17,
+     "node": 11,
+     "paid": 98,
+     "rule": "lazy"
+    },
+    {
+     "event": "cancelled",
+     "job": 18,
+     "node": 11,
+     "paid": 98,
+     "rule": "split"
+    },
+    {
+     "event": "resumed",
+     "job": 9,
+     "node": 7,
+     "paid": 98,
+     "rule": "lower"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 9,
+     "node": 7,
+     "paid": 98,
+     "rule": "lower"
+    },
+    {
+     "event": "proposed",
+     "job": 20,
+     "node": 7,
+     "paid": 98,
+     "rule": "local_check"
+    },
+    {
+     "event": "started",
+     "job": 20,
+     "node": 7,
+     "paid": 98,
+     "rule": "local_check"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 20,
+     "node": 7,
+     "paid": 141,
+     "rule": "local_check"
+    },
+    {
+     "event": "solved_obligation",
+     "node": 7,
+     "paid": 141
+    },
+    {
+     "event": "cancelled",
+     "job": 10,
+     "node": 7,
+     "paid": 141,
+     "rule": "aggregate"
+    },
+    {
+     "event": "resumed",
+     "job": 6,
+     "node": 4,
+     "paid": 141,
+     "rule": "logic"
+    },
+    {
+     "event": "open_hole",
+     "job": 6,
+     "node": 4,
+     "paid": 142,
+     "rule": "logic"
+    },
+    {
+     "event": "open_obligation",
+     "kind": "closed",
+     "node": 21,
+     "paid": 142
+    },
+    {
+     "event": "proposed",
+     "job": 22,
+     "node": 21,
+     "paid": 142,
+     "rule": "expand"
+    },
+    {
+     "event": "started",
+     "job": 22,
+     "node": 21,
+     "paid": 142,
+     "rule": "expand"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 22,
+     "node": 21,
+     "paid": 144,
+     "rule": "expand"
+    },
+    {
+     "event": "proposed",
+     "job": 23,
+     "node": 21,
+     "paid": 144,
+     "rule": "scalar"
+    },
+    {
+     "event": "started",
+     "job": 23,
+     "node": 21,
+     "paid": 144,
+     "rule": "scalar"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 23,
+     "node": 21,
+     "paid": 146,
+     "rule": "scalar"
+    },
+    {
+     "event": "proposed",
+     "job": 24,
+     "node": 21,
+     "paid": 146,
+     "rule": "local_check"
+    },
+    {
+     "event": "started",
+     "job": 24,
+     "node": 21,
+     "paid": 146,
+     "rule": "local_check"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 24,
+     "node": 21,
+     "paid": 150,
+     "rule": "local_check"
+    },
+    {
+     "event": "solved_obligation",
+     "node": 21,
+     "paid": 150
+    },
+    {
+     "event": "resumed",
+     "job": 6,
+     "node": 4,
+     "paid": 150,
+     "rule": "logic"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 6,
+     "node": 4,
+     "paid": 150,
+     "rule": "logic"
+    },
+    {
+     "event": "proposed",
+     "job": 25,
+     "node": 4,
+     "paid": 150,
+     "rule": "local_check"
+    },
+    {
+     "event": "started",
+     "job": 25,
+     "node": 4,
+     "paid": 150,
+     "rule": "local_check"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 25,
+     "node": 4,
+     "paid": 157,
+     "rule": "local_check"
+    },
+    {
+     "event": "solved_obligation",
+     "node": 4,
+     "paid": 157
+    },
+    {
+     "event": "resumed",
+     "job": 3,
+     "node": 0,
+     "paid": 157,
+     "rule": "logic"
+    },
+    {
+     "event": "open_hole",
+     "job": 3,
+     "node": 0,
+     "paid": 158,
+     "rule": "logic"
+    },
+    {
+     "event": "open_obligation",
+     "kind": "closed",
+     "node": 26,
+     "paid": 158
+    },
+    {
+     "event": "proposed",
+     "job": 27,
+     "node": 26,
+     "paid": 158,
+     "rule": "expand"
+    },
+    {
+     "event": "started",
+     "job": 27,
+     "node": 26,
+     "paid": 158,
+     "rule": "expand"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 27,
+     "node": 26,
+     "paid": 160,
+     "rule": "expand"
+    },
+    {
+     "event": "proposed",
+     "job": 28,
+     "node": 26,
+     "paid": 160,
+     "rule": "logic"
+    },
+    {
+     "event": "started",
+     "job": 28,
+     "node": 26,
+     "paid": 160,
+     "rule": "logic"
+    },
+    {
+     "event": "open_hole",
+     "job": 28,
+     "node": 26,
+     "paid": 162,
+     "rule": "logic"
+    },
+    {
+     "event": "open_obligation",
+     "kind": "closed",
+     "node": 29,
+     "paid": 162
+    },
+    {
+     "event": "proposed",
+     "job": 30,
+     "node": 29,
+     "paid": 162,
+     "rule": "expand"
+    },
+    {
+     "event": "started",
+     "job": 30,
+     "node": 29,
+     "paid": 162,
+     "rule": "expand"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 30,
+     "node": 29,
+     "paid": 164,
+     "rule": "expand"
+    },
+    {
+     "event": "proposed",
+     "job": 31,
+     "node": 29,
+     "paid": 164,
+     "rule": "scalar"
+    },
+    {
+     "event": "started",
+     "job": 31,
+     "node": 29,
+     "paid": 164,
+     "rule": "scalar"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 31,
+     "node": 29,
+     "paid": 166,
+     "rule": "scalar"
+    },
+    {
+     "event": "proposed",
+     "job": 32,
+     "node": 29,
+     "paid": 166,
+     "rule": "local_check"
+    },
+    {
+     "event": "started",
+     "job": 32,
+     "node": 29,
+     "paid": 166,
+     "rule": "local_check"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 32,
+     "node": 29,
+     "paid": 170,
+     "rule": "local_check"
+    },
+    {
+     "event": "solved_obligation",
+     "node": 29,
+     "paid": 170
+    },
+    {
+     "event": "resumed",
+     "job": 28,
+     "node": 26,
+     "paid": 170,
+     "rule": "logic"
+    },
+    {
+     "event": "open_hole",
+     "job": 28,
+     "node": 26,
+     "paid": 171,
+     "rule": "logic"
+    },
+    {
+     "event": "reused_subproof",
+     "job": 28,
+     "node": 26,
+     "paid": 171,
+     "rule": "logic",
+     "source": 7
+    },
+    {
+     "event": "resumed",
+     "job": 28,
+     "node": 26,
+     "paid": 171,
+     "rule": "logic"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 28,
+     "node": 26,
+     "paid": 171,
+     "rule": "logic"
+    },
+    {
+     "event": "proposed",
+     "job": 33,
+     "node": 26,
+     "paid": 171,
+     "rule": "local_check"
+    },
+    {
+     "event": "started",
+     "job": 33,
+     "node": 26,
+     "paid": 171,
+     "rule": "local_check"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 33,
+     "node": 26,
+     "paid": 178,
+     "rule": "local_check"
+    },
+    {
+     "event": "solved_obligation",
+     "node": 26,
+     "paid": 178
+    },
+    {
+     "event": "resumed",
+     "job": 3,
+     "node": 0,
+     "paid": 178,
+     "rule": "logic"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 3,
+     "node": 0,
+     "paid": 178,
+     "rule": "logic"
+    },
+    {
+     "event": "proposed",
+     "job": 34,
+     "node": 0,
+     "paid": 178,
+     "rule": "check"
+    },
+    {
+     "event": "started",
+     "job": 34,
+     "node": 0,
+     "paid": 178,
+     "rule": "check"
+    },
+    {
+     "event": "completed_candidate",
+     "job": 34,
+     "node": 0,
+     "paid": 185,
+     "rule": "check"
+    },
+    {
+     "event": "accepted_program",
+     "job": 34,
+     "node": 0,
+     "paid": 185,
+     "rule": "check"
+    },
+    {
+     "event": "cancelled",
+     "job": 2,
+     "node": 0,
+     "paid": 185,
+     "rule": "legacy"
+    }
+   ]
+  },
+  "answer": true,
+  "certificate": {
+   "kind": "v190_agenda",
+   "program": {
+    "children": [
+     {
+      "children": [
+       {
+        "body": {
+         "op": "fibre",
+         "slot": 0
+        },
+        "op": "lower"
+       },
+       {
+        "op": "scalar"
+       }
+      ],
+      "op": "logic"
+     },
+     {
+      "children": [
+       {
+        "op": "scalar"
+       },
+       {
+        "body": {
+         "op": "fibre",
+         "slot": 0
+        },
+        "op": "lower"
+       }
+      ],
+      "op": "logic"
+     }
+    ],
+    "op": "logic"
+   },
+   "task_digest": "2f2d6a1dc9a0531ef5dae9ca9a43a5b9640fff5bb67f09b1e550bef768581690",
+   "value": [
+    "bool",
+    true
+   ]
+  },
+  "chosen": "agenda",
+  "elapsed": 0.01907185599998229,
+  "replay_memo_hits": 2,
+  "replay_paid": 7,
+  "status": "certified_exact",
+  "structure": {
+   "depth": 4,
+   "operations": {
+    "fibre": 2,
+    "logic": 3,
+    "lower": 2,
+    "scalar": 2
+   }
+  },
+  "task_digest": "2f2d6a1dc9a0531ef5dae9ca9a43a5b9640fff5bb67f09b1e550bef768581690",
+  "total_paid": 185,
+  "verified": true
+ },
+ "score": {
+  "agenda_proposed": 28,
+  "agenda_started": 21,
+  "answer": true,
+  "checked": true,
+  "chosen": "agenda",
+  "cohort": "v190_fresh",
+  "correct": true,
+  "cpu": 0.929836,
+  "depth": 4,
+  "exit": 0,
+  "failure": null,
+  "holes": 7,
+  "id": "01",
+  "memo_hits": 7,
+  "merged": null,
+  "mode": "agenda",
+  "operations": {
+   "fibre": 2,
+   "logic": 3,
+   "lower": 2,
+   "scalar": 2
+  },
+  "paid": 185,
+  "proposal_failure": null,
+  "proposal_paid": 0,
+  "reference": true,
+  "replay_error": null,
+  "resumptions": 7,
+  "search_reuse": 1,
+  "shared_open": 0,
+  "solved_obligations": 6,
+  "stage": null,
+  "states": null,
+  "status": "certified_exact",
+  "suspensions": 0,
+  "template_calls": 0,
+  "training_overlap": false,
+  "transformation": null,
+  "verified": true,
+  "wall": 0.9433671030000141,
+  "watchdog": false
+ },
+ "statement": "Repeated large modular subquery under a root conjunction.",
+ "work_cap": 300000
+}

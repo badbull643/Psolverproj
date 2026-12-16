@@ -1,0 +1,380 @@
+agenda_proposed,agenda_started,suspensions,resumptions,holes,solved_obligations,search_reuse,shared_open,memo_hits,cohort,id,mode,status,correct,checked,verified,answer,reference,chosen,transformation,wall,cpu,paid,replay_error,watchdog,exit,training_overlap,template_calls,depth,operations,states,merged,stage,failure,proposal_failure,proposal_paid
+0,0,0,0,0,0,0,0,0,regression_exposed,A1,baseline,certified_exact,True,True,True,2,2,composed,,1.089961497000104,1.079969,458,,False,0,True,0,2,"{'fibre': 1, 'lower': 1}",,,,,,241
+13,6,0,1,1,1,0,0,1,regression_exposed,A1,agenda,certified_exact,True,True,True,2,2,agenda,,1.279285151999943,1.2639289999999999,463,,False,0,True,0,2,"{'fibre': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,A2,baseline,certified_exact,True,True,True,1570,1570,composed,,0.8994871579999426,0.8942889999999999,336,,False,0,True,0,2,"{'fibre': 1, 'lower': 1}",,,,,,181
+12,6,0,1,1,1,0,0,1,regression_exposed,A2,agenda,certified_exact,True,True,True,1570,1570,agenda,,0.7787971479999669,0.764206,337,,False,0,True,0,2,"{'fibre': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,A3,baseline,certified_exact,True,True,True,0,0,composed,,0.6835556330000827,0.6777869999999999,66579,,False,0,True,0,2,"{'fibre': 1, 'lower': 1}",,,,,,33305
+17,11,141,139,1,1,0,0,1,regression_exposed,A3,agenda,certified_exact,True,True,True,0,0,agenda,,1.8490753620000078,1.834504,146051,,False,0,True,0,2,"{'injective': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,A4,baseline,certified_exact,True,True,True,1,1,composed,,1.0665480209999032,1.061104,20164,,False,0,True,0,2,"{'fibre': 1, 'lower': 1}",,,,,,10100
+14,10,21,21,1,1,0,0,1,regression_exposed,A4,agenda,certified_exact,True,True,True,1,1,agenda,,1.176797671999907,1.161657,23685,,False,0,True,0,2,"{'fibre': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,A5,baseline,certified_exact,True,True,True,-12,-12,real-cells,,1.6608939459999874,1.645484,386,,False,0,True,0,0,{},,,,,,0
+4,4,0,0,0,0,0,0,0,regression_exposed,A5,agenda,certified_exact,True,True,True,-12,-12,real-cells,,3.710145345000001,3.6939949999999997,441,,False,0,True,0,0,{},,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,A6,baseline,certified_exact,True,True,True,5,5,real-cells,,3.627541361999988,3.626703,943,,False,0,True,0,0,{},,,,,,0
+4,4,0,0,0,0,0,0,0,regression_exposed,A6,agenda,certified_exact,True,True,True,5,5,real-cells,,2.8543980110000575,2.838906,948,,False,0,True,0,0,{},,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,C1,baseline,certified_exact,True,True,True,210,210,composed,,0.5772422520000191,0.5750660000000001,1284,,False,0,True,0,2,"{'lower': 1, 'statistic': 1}",34,23,,,,692
+31,8,0,1,1,1,0,0,1,regression_exposed,C1,agenda,certified_exact,True,True,True,210,210,agenda,,0.699678648000031,0.693499,1456,,False,0,True,0,2,"{'lower': 1, 'statistic': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,C2,baseline,certified_exact,True,True,True,31,31,synthesized,residual_statistic,0.6264461080000956,0.603452,4404,,False,0,True,0,0,{},,,,,not ground aggregate carrier,1
+23,8,3,4,1,1,0,0,1,regression_exposed,C2,agenda,certified_exact,True,True,True,31,31,agenda,,0.6755495520000068,0.668109,4433,,False,0,True,0,2,"{'lower': 1, 'statistic': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,C3,baseline,certified_exact,True,True,True,121393,121393,composed,,0.6456640200000265,0.633467,3097,,False,0,True,0,2,"{'lower': 1, 'statistic': 1}",47,22,,,,1816
+59,8,1,2,1,1,0,0,1,regression_exposed,C3,agenda,certified_exact,True,True,True,121393,121393,agenda,,0.6537450049999052,0.651462,4408,,False,0,True,0,2,"{'lower': 1, 'network': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,C4,baseline,certified_exact,True,True,True,16,16,composed,,0.9233043059999773,0.917126,830,,False,0,True,0,1,{'hyper': 1},1,,,,,463
+10,8,1,2,2,1,1,0,1,regression_exposed,C4,agenda,certified_exact,True,True,True,16,16,agenda,,1.3443432369999755,1.336358,1872,,False,0,True,0,1,{'hyper': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,C5,baseline,unresolved,False,False,False,,19521035238,lazy,,4.37132675600003,4.364554,249999,,False,0,True,0,0,{},,,continuation,paid cap,paid cap,150000
+40,7,291,290,1,0,0,0,0,regression_exposed,C5,agenda,unresolved,False,False,False,,19521035238,agenda,,1.3582885360000319,1.342932,300000,,False,0,True,0,0,{},,,,paid cap,,0
+40,7,291,290,1,0,0,0,0,regression_exposed,C5,no_reuse,unresolved,False,False,False,,19521035238,agenda,,2.204893401999925,2.1878979999999997,300000,,False,0,True,0,0,{},,,,paid cap,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,C6,baseline,certified_exact,True,True,True,28,28,composed,,2.530648143999997,2.5229899999999996,66097,,False,0,True,0,1,{'hyper': 1},53,,,,,34569
+10,9,80,80,2,1,0,1,1,regression_exposed,C6,agenda,certified_exact,True,True,True,28,28,agenda,,1.0970655370000486,1.0786989999999999,83523,,False,0,True,0,1,{'hyper': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,D1,baseline,certified_exact,True,True,True,30,30,lazy,,1.2749392910000097,1.260094,108504,,False,0,True,0,0,{},,,,,not ground aggregate carrier,1
+12,10,12,11,1,1,0,0,1,regression_exposed,D1,agenda,certified_exact,True,True,True,30,30,agenda,,0.8226931149999928,0.8110700000000001,13368,,False,0,True,0,2,"{'lower': 1, 'statistic': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,D2,baseline,certified_exact,True,True,True,97,97,composed,,0.7876628549998941,0.769741,4682,,False,0,True,0,2,"{'fibre': 1, 'lower': 1}",,,,,,2363
+15,8,2,3,1,1,0,0,1,regression_exposed,D2,agenda,certified_exact,True,True,True,97,97,agenda,,1.3341809920000287,1.327213,2618,,False,0,True,0,2,"{'lower': 1, 'statistic': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,D3,baseline,certified_exact,True,True,True,129,129,lazy,,2.555414058999986,2.542896,138982,,False,0,True,0,0,{},,,,,not ground aggregate carrier,1
+12,9,39,39,1,1,0,0,1,regression_exposed,D3,agenda,certified_exact,True,True,True,129,129,agenda,,0.7738648989999319,0.77167,42235,,False,0,True,0,2,"{'lower': 1, 'statistic': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,D4,baseline,certified_exact,True,True,True,6,6,composed,,1.3450246200000038,1.332778,1750,,False,0,True,0,1,{'hyper': 1},1,,,,,902
+10,8,1,2,2,1,1,0,1,regression_exposed,D4,agenda,certified_exact,True,True,True,6,6,agenda,,1.1847870439999042,1.168345,2792,,False,0,True,0,1,{'hyper': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,D5,baseline,unresolved,False,False,False,,50,lazy,,7.081273741000018,7.072225,219205,,False,0,True,0,0,{},,,lower,wall deadline,paid cap,150000
+9,8,291,291,2,1,0,1,0,regression_exposed,D5,agenda,unresolved,False,False,False,,50,agenda,,2.719349088999934,2.703642,300000,,False,0,True,0,0,{},,,,paid cap,,0
+12,11,290,290,2,2,0,0,1,regression_exposed,D5,no_reuse,unresolved,False,False,False,,50,agenda,,4.611008979000076,4.594985,300000,,False,0,True,0,0,{},,,,paid cap,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,D6,baseline,certified_exact,True,True,True,401,401,lazy,,6.547956182999997,6.543768999999999,218198,,False,0,True,0,0,{},,,,,not ground aggregate carrier,1
+12,9,136,136,1,1,0,0,1,regression_exposed,D6,agenda,certified_exact,True,True,True,401,401,agenda,,1.0664801870000247,1.049318,143506,,False,0,True,0,2,"{'lower': 1, 'statistic': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,G1,baseline,certified_exact,True,True,True,197,197,composed,,0.6829160680000541,0.672086,3463,,False,0,True,0,2,"{'fibre': 1, 'lower': 1}",,,,,,1745
+17,11,2,1,1,1,0,0,1,regression_exposed,G1,agenda,certified_exact,True,True,True,197,197,agenda,,0.6102186190000793,0.6006889999999999,4071,,False,0,True,0,2,"{'lower': 1, 'statistic': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,G2,baseline,certified_exact,True,True,True,160,160,composed,,0.717140201999996,0.7078829999999999,9485,,False,0,True,0,2,"{'lower': 1, 'network': 1}",,,,,,4753
+14,8,5,5,1,1,0,0,1,regression_exposed,G2,agenda,certified_exact,True,True,True,160,160,agenda,,0.6412128389999907,0.633004,7610,,False,0,True,0,2,"{'injective': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,G3,baseline,certified_exact,True,True,True,29097,29097,composed,,1.1989950120000685,1.184874,5606,,False,0,True,0,2,"{'fibre': 1, 'lower': 1}",,,,,,2826
+17,11,32,30,1,1,0,0,1,regression_exposed,G3,agenda,certified_exact,True,True,True,29097,29097,agenda,,0.8853943919999665,0.872714,34320,,False,0,True,0,2,"{'fibre': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,G4,baseline,certified_exact,True,True,True,8,8,synthesized,preferred_cover,1.2454942030000211,1.238376,28891,,False,0,True,0,0,{},,,,,ground integer set,41
+18,14,26,29,3,1,0,0,1,regression_exposed,G4,agenda,certified_exact,True,True,True,8,8,agenda,,0.9531630440000072,0.945553,29660,,False,0,True,0,2,"{'cover': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,G5,baseline,certified_exact,True,True,True,5*sqrt(2),5*sqrt(2),composed,,2.3556787129999748,2.32135,131,,False,0,True,0,1,{'chart': 1},,,,,,80
+5,3,0,0,0,0,0,0,0,regression_exposed,G5,agenda,certified_exact,True,True,True,5*sqrt(2),5*sqrt(2),agenda,,2.0882406570000285,2.0497959999999997,136,,False,0,True,0,1,{'chart': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,G6,baseline,certified_exact,True,True,True,32,32,synthesized,preferred_cover,1.6084188720000157,1.593092,59447,,False,0,True,0,0,{},,,,,ground integer set,69
+18,14,56,59,3,1,0,0,1,regression_exposed,G6,agenda,certified_exact,True,True,True,32,32,agenda,,1.818103343999951,1.798356,60778,,False,0,True,0,2,"{'cover': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,H1,baseline,certified_exact,True,True,True,4,4,composed,,0.5937341889999743,0.5869179999999999,1487,,False,0,True,0,1,{'hyper': 1},3,,,,,762
+10,7,0,1,1,1,0,0,1,regression_exposed,H1,agenda,certified_exact,True,True,True,4,4,agenda,,0.6473367040000539,0.633698,1582,,False,0,True,0,1,{'hyper_frontier': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,H2,baseline,certified_exact,True,True,True,126,126,composed,,1.296499911000069,1.285515,27474,,False,0,True,0,2,"{'fibre': 1, 'lower': 1}",,,,,,13801
+25,8,0,1,1,1,0,0,1,regression_exposed,H2,agenda,certified_exact,True,True,True,126,126,agenda,,0.9502844050000476,0.93963,2857,,False,0,True,0,2,"{'lower': 1, 'network': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,H3,baseline,certified_exact,True,True,True,18,18,composed,,2.039944761000015,2.015308,26154,,False,0,True,0,1,{'hyper': 1},421,,,,,20162
+10,9,14,14,2,1,0,1,1,regression_exposed,H3,agenda,certified_exact,True,True,True,18,18,agenda,,0.6437379920000694,0.635467,15698,,False,0,True,0,1,{'hyper_frontier': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,H4,baseline,certified_exact,True,True,True,196608,196608,composed,,0.9977579830000423,0.9828919999999999,5284,,False,0,True,0,2,"{'lower': 1, 'statistic': 1}",49,45,,,,2887
+45,9,7,7,1,1,0,0,1,regression_exposed,H4,agenda,certified_exact,True,True,True,196608,196608,agenda,,0.6671308239999689,0.663415,9629,,False,0,True,0,2,"{'lower': 1, 'network': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,H5,baseline,certified_exact,True,True,True,45,45,composed,,1.415314798000054,1.3962620000000001,12232,,False,0,True,0,1,{'hyper': 1},1,,,,,6339
+10,9,12,12,2,1,0,1,1,regression_exposed,H5,agenda,certified_exact,True,True,True,45,45,agenda,,0.7307220820000566,0.7291749999999999,14298,,False,0,True,0,1,{'hyper': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,H6,baseline,certified_exact,True,True,True,9,9,composed,,1.0146150289999696,1.000056,6914,,False,0,True,0,1,{'hyper': 1},1,,,,,3538
+10,9,8,8,2,1,0,1,1,regression_exposed,H6,agenda,certified_exact,True,True,True,9,9,agenda,,0.6290469420000591,0.6252260000000001,8980,,False,0,True,0,1,{'hyper': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,L1,baseline,certified_exact,True,True,True,64,64,composed,,1.295489138999983,1.289885,425,,False,0,True,0,2,"{'lower': 1, 'statistic': 1}",9,5,,,,244
+28,7,0,1,2,1,0,0,1,regression_exposed,L1,agenda,certified_exact,True,True,True,64,64,agenda,,1.322777348000045,1.319975,427,,False,0,True,0,2,"{'lower': 1, 'network': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,L2,baseline,certified_exact,True,True,True,True,True,composed,,0.5661860270000716,0.551184,468,,False,0,True,0,2,"{'lower': 1, 'statistic': 1}",9,1,,,,293
+38,8,0,1,2,1,0,0,1,regression_exposed,L2,agenda,certified_exact,True,True,True,True,True,agenda,,0.9508724999999458,0.948526,537,,False,0,True,0,2,"{'lower': 1, 'network': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,L3,baseline,certified_exact,True,True,True,3,3,composed,,0.5713857299999745,0.5657289999999999,4503,,False,0,True,0,2,"{'lower': 1, 'statistic': 1}",50,1,,,,2541
+47,8,1,2,1,1,0,0,1,regression_exposed,L3,agenda,certified_exact,True,True,True,3,3,agenda,,1.0727939219999598,1.0564449999999999,3425,,False,0,True,0,2,"{'lower': 1, 'network': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,L4,baseline,certified_exact,True,True,True,1198,1198,composed,,1.0587241470000208,1.0440749999999999,2868,,False,0,True,0,2,"{'lower': 1, 'statistic': 1}",148,116,,,,1538
+35,8,1,2,1,1,0,0,1,regression_exposed,L4,agenda,certified_exact,True,True,True,1198,1198,agenda,,1.0111443280000003,1.0021529999999998,3036,,False,0,True,0,2,"{'lower': 1, 'statistic': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,L5,baseline,certified_exact,True,True,True,9259217,9259217,composed,,0.9532797059999893,0.937686,22843,,False,0,True,0,2,"{'lower': 1, 'statistic': 1}",142,70,,,,12430
+87,8,31,32,1,1,0,0,1,regression_exposed,L5,agenda,certified_exact,True,True,True,9259217,9259217,agenda,,1.670562446999952,1.654123,35970,,False,0,True,0,2,"{'lower': 1, 'network': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,L6,baseline,certified_exact,True,True,True,True,True,real-box,,1.301918334999982,1.2958880000000002,2990,,False,0,True,0,0,{},,,,,,0
+4,4,2,2,0,0,0,0,0,regression_exposed,L6,agenda,certified_exact,True,True,True,True,True,real-box,,2.500475510000001,2.4931140000000003,2995,,False,0,True,0,0,{},,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,N1,baseline,certified_exact,True,True,True,26,26,composed,,0.5790903560000515,0.572992,277,,False,0,True,0,3,"{'lower': 1, 'network': 1, 'project': 1}",,,,,,143
+13,6,0,1,1,1,0,0,1,regression_exposed,N1,agenda,certified_exact,True,True,True,26,26,agenda,,0.6149116340000091,0.601732,135,,False,0,True,0,2,"{'fibre': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,N2,baseline,certified_exact,True,True,True,26,26,composed,,0.8213422690000698,0.8066949999999999,1345,,False,0,True,0,3,"{'lower': 1, 'network': 1, 'project': 1}",,,,,,725
+12,6,0,1,1,1,0,0,1,regression_exposed,N2,agenda,certified_exact,True,True,True,26,26,agenda,,0.6303228680000075,0.619853,209,,False,0,True,0,2,"{'fibre': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,N3,baseline,certified_exact,True,True,True,1122,1122,composed,,1.1790733679999903,1.167058,1480,,False,0,True,0,3,"{'lower': 1, 'network': 1, 'project': 1}",,,,,,758
+24,16,9,6,2,2,0,0,2,regression_exposed,N3,agenda,certified_exact,True,True,True,1122,1122,agenda,,0.6558085350000056,0.644584,10764,,False,0,True,0,3,"{'lower': 1, 'network': 1, 'project': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,N4,baseline,certified_exact,True,True,True,64,64,composed,,1.0357885979999537,1.029367,18732,,False,0,True,0,2,"{'lower': 1, 'network': 1}",,,,,,9377
+13,10,55,54,1,1,0,0,1,regression_exposed,N4,agenda,certified_exact,True,True,True,64,64,agenda,,1.9961550790000047,1.9751159999999999,56651,,False,0,True,0,2,"{'lower': 1, 'network': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,N5,baseline,certified_exact,True,True,True,2597402,2597402,composed,,0.616361781999899,0.601957,763,,False,0,True,0,3,"{'lower': 1, 'network': 1, 'project': 1}",,,,,,393
+18,10,0,2,2,2,0,0,2,regression_exposed,N5,agenda,certified_exact,True,True,True,2597402,2597402,agenda,,1.082808089000082,1.0631490000000001,2219,,False,0,True,0,3,"{'lazy': 1, 'lower': 1, 'project': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,N6,baseline,certified_exact,True,True,True,8070109,8070109,composed,,1.463460054000052,1.453413,70398,,False,0,True,0,3,"{'lower': 1, 'network': 1, 'project': 1}",,,,,,35235
+26,11,68,70,2,2,0,0,2,regression_exposed,N6,agenda,certified_exact,True,True,True,8070109,8070109,agenda,,1.0744413899999472,1.067535,70477,,False,0,True,0,3,"{'lower': 1, 'network': 1, 'project': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,S1,baseline,certified_exact,True,True,True,70,70,composed,,0.7239582949999885,0.7130139999999999,993,,False,0,True,0,2,"{'lower': 1, 'statistic': 1}",24,15,,,,533
+27,8,0,1,1,1,0,0,1,regression_exposed,S1,agenda,certified_exact,True,True,True,70,70,agenda,,0.579268447000004,0.573544,1136,,False,0,True,0,2,"{'lower': 1, 'statistic': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,S2,baseline,certified_exact,True,True,True,3,3,composed,,1.0485896509999293,1.033096,4302,,False,0,True,0,3,"{'aggregate': 1, 'lower': 3, 'statistic': 3}",9,,,,,2609
+70,27,0,6,6,6,0,0,6,regression_exposed,S2,agenda,certified_exact,True,True,True,3,3,agenda,,0.6357938749999903,0.630676,4629,,False,0,True,0,3,"{'aggregate': 1, 'lower': 3, 'network': 1, 'statistic': 2}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,S3,baseline,certified_exact,True,True,True,11,11,lazy,,1.0676488230000132,1.056446,118986,,False,0,True,0,0,{},,,,,not ground aggregate carrier,1
+12,9,20,20,1,1,0,0,1,regression_exposed,S3,agenda,certified_exact,True,True,True,11,11,agenda,,0.6922279259999868,0.676539,22507,,False,0,True,0,2,"{'lower': 1, 'statistic': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,S4,baseline,certified_exact,True,True,True,10,10,composed,,0.5953661370000418,0.584216,3616,,False,0,True,0,1,{'hyper': 1},1,,,,,1855
+10,9,3,3,2,1,0,1,1,regression_exposed,S4,agenda,certified_exact,True,True,True,10,10,agenda,,1.1283952250000766,1.1132689999999998,5405,,False,0,True,0,1,{'hyper_frontier': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,S5,baseline,certified_exact,True,True,True,48,48,composed,,2.6161035690000745,2.609687,68101,,False,0,True,0,1,{'hyper': 1},359,,,,,56177
+10,9,272,272,2,1,0,1,1,regression_exposed,S5,agenda,certified_exact,True,True,True,48,48,agenda,,2.035365879999972,2.022749,281088,,False,0,True,0,1,{'hyper_frontier': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,regression_exposed,S6,baseline,certified_exact,True,True,True,148994166750,148994166750,composed,,0.8249170249999906,0.8076119999999999,17066,,False,0,True,0,2,"{'lower': 1, 'statistic': 1}",990,1681,,,,9007
+61,9,18,18,1,1,0,0,1,regression_exposed,S6,agenda,certified_exact,True,True,True,148994166750,148994166750,agenda,,1.3158262629999626,1.3026440000000001,20871,,False,0,True,0,2,"{'lower': 1, 'statistic': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,A1,baseline,certified_exact,True,True,True,2,2,composed,,0.8736282059999212,0.8699509999999999,452,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,238
+13,6,0,1,1,1,0,0,1,regression_fresh,A1,agenda,certified_exact,True,True,True,2,2,agenda,,0.9010243799999671,0.882155,457,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,A2,baseline,certified_exact,True,True,True,32,32,composed,,0.6017012580000483,0.5934569999999999,1815,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,918
+17,9,7,7,1,1,0,0,1,regression_fresh,A2,agenda,certified_exact,True,True,True,32,32,agenda,,1.1196505429999206,1.1114259999999998,9025,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,A3,baseline,certified_exact,True,True,True,-40,-40,real-cells,,2.2411939730000086,2.2279459999999998,386,,False,0,False,0,0,{},,,,,,0
+4,4,0,0,0,0,0,0,0,regression_fresh,A3,agenda,certified_exact,True,True,True,-40,-40,real-cells,,1.6380382590000409,1.627827,441,,False,0,False,0,0,{},,,,,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,A4,baseline,certified_exact,True,True,True,5,5,real-cells,,1.8602840759999708,1.8541389999999998,857,,False,0,False,0,0,{},,,,,,0
+4,4,0,0,0,0,0,0,0,regression_fresh,A4,agenda,certified_exact,True,True,True,5,5,real-cells,,1.9851820719999296,1.9819539999999998,862,,False,0,False,0,0,{},,,,,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,C1,baseline,certified_exact,True,True,True,21,21,synthesized,residual_statistic,1.0147887200000696,1.005056,4969,,False,0,False,0,0,{},,,,,not ground aggregate carrier,1
+25,8,4,5,1,1,0,0,1,regression_fresh,C1,agenda,certified_exact,True,True,True,21,21,agenda,,0.6058521029999611,0.5966739999999999,5084,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,C2,baseline,certified_exact,True,True,True,21,21,composed,,0.5522089309999956,0.5378259999999999,994,,False,0,False,0,1,{'hyper': 1},1,,,,,560
+10,8,1,2,2,1,1,0,1,regression_fresh,C2,agenda,certified_exact,True,True,True,21,21,agenda,,0.5978660170000012,0.59385,2036,,False,0,False,0,1,{'hyper': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,C3,baseline,certified_exact,True,True,True,31,31,composed,,0.9404535479999367,0.930741,81571,,False,0,False,0,1,{'hyper': 1},59,,,,,42671
+10,9,100,100,2,1,0,1,1,regression_fresh,C3,agenda,certified_exact,True,True,True,31,31,agenda,,1.8901801409999734,1.874013,104118,,False,0,False,0,1,{'hyper': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,C4,baseline,unresolved,False,False,False,,99133496,lazy,,1.7817876049999768,1.760861,250000,,False,0,False,0,0,{},,,continuation,paid cap,paid cap,150000
+38,7,291,290,1,0,0,0,0,regression_fresh,C4,agenda,unresolved,False,False,False,,99133496,agenda,,1.6547864970000319,1.64379,300000,,False,0,False,0,0,{},,,,paid cap,,0
+38,7,291,290,1,0,0,0,0,regression_fresh,C4,no_reuse,unresolved,False,False,False,,99133496,agenda,,1.519088422999971,1.514577,300000,,False,0,False,0,0,{},,,,paid cap,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,D1,baseline,certified_exact,True,True,True,177,177,composed,,0.9579666520000956,0.945441,7078,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,3561
+15,8,2,3,1,1,0,0,1,regression_fresh,D1,agenda,certified_exact,True,True,True,177,177,agenda,,1.0686576440000408,1.0655780000000001,3758,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,D2,baseline,certified_exact,True,True,True,8,8,composed,,0.8738655109999627,0.854621,3930,,False,0,False,0,1,{'hyper': 1},1,,,,,2002
+10,9,4,4,2,1,0,1,1,regression_fresh,D2,agenda,certified_exact,True,True,True,8,8,agenda,,0.732125930000052,0.7164069999999999,5996,,False,0,False,0,1,{'hyper': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,D3,baseline,unresolved,False,False,False,,43,lazy,,4.511799767999946,4.497657,250000,,False,0,False,0,0,{},,,lower,paid cap,paid cap,150000
+9,8,290,290,2,1,0,1,0,regression_fresh,D3,agenda,unresolved,False,False,False,,43,agenda,,4.836328634000097,4.825435000000001,300000,,False,0,False,0,0,{},,,,paid cap,,0
+12,11,289,289,2,2,0,0,1,regression_fresh,D3,no_reuse,unresolved,False,False,False,,43,agenda,,3.2539866450000545,3.246297,300000,,False,0,False,0,0,{},,,,paid cap,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,D4,baseline,certified_exact,True,True,True,540,540,lazy,,5.807668400000011,5.792272,288566,,False,0,False,0,0,{},,,,,not ground aggregate carrier,1
+12,9,177,177,1,1,0,0,1,regression_fresh,D4,agenda,certified_exact,True,True,True,540,540,agenda,,2.515542142000072,2.501545,185920,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,G1,baseline,certified_exact,True,True,True,149,149,composed,,0.5962467909999987,0.5854689999999999,3667,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,1850
+17,11,2,1,1,1,0,0,1,regression_fresh,G1,agenda,certified_exact,True,True,True,149,149,agenda,,1.3365693800000145,1.3280079999999999,4332,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,G2,baseline,certified_exact,True,True,True,10,10,synthesized,preferred_cover,0.9334767579999834,0.920047,66719,,False,0,False,0,0,{},,,,,ground integer set,54
+18,15,65,68,3,1,0,0,1,regression_fresh,G2,agenda,certified_exact,True,True,True,10,10,agenda,,1.0925437999999303,1.0772680000000001,67926,,False,0,False,0,2,"{'cover': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,G3,baseline,certified_exact,True,True,True,50,50,synthesized,preferred_cover,2.4688111570000046,2.458597,117713,,False,0,False,0,0,{},,,,,ground integer set,105
+18,14,115,118,3,1,0,0,1,regression_fresh,G3,agenda,certified_exact,True,True,True,50,50,agenda,,1.704025496999975,1.6882519999999999,119828,,False,0,False,0,2,"{'cover': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,G4,baseline,certified_exact,True,True,True,7*sqrt(13),7*sqrt(13),composed,,3.764134127000034,3.7531890000000003,139,,False,0,False,0,1,{'chart': 1},,,,,,84
+5,3,0,0,0,0,0,0,0,regression_fresh,G4,agenda,certified_exact,True,True,True,7*sqrt(13),7*sqrt(13),agenda,,3.5864378050000596,3.5632390000000003,144,,False,0,False,0,1,{'chart': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,H1,baseline,certified_exact,True,True,True,258,258,composed,,0.8278932990000385,0.814206,81568,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,40857
+27,9,2,2,1,1,0,0,1,regression_fresh,H1,agenda,certified_exact,True,True,True,258,258,agenda,,0.7048109450000766,0.6838569999999999,4386,,False,0,False,0,2,"{'lower': 1, 'network': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,H2,baseline,unresolved,False,False,False,,18,lazy,,4.775949321999974,4.765315,262500,,False,0,False,0,0,{},,,continuation,paid cap,paid cap,150000
+10,9,12,12,2,1,0,1,1,regression_fresh,H2,agenda,certified_exact,True,True,True,18,18,agenda,,0.6904684149999412,0.677746,15706,,False,0,False,0,1,{'hyper_frontier': 1},,,,,,0
+13,12,14,14,2,2,0,0,2,regression_fresh,H2,no_reuse,certified_exact,True,True,True,18,18,agenda,,0.7014931820000356,0.689255,18670,,False,0,False,0,1,{'hyper_frontier': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,H3,baseline,certified_exact,True,True,True,55,55,composed,,0.6668276670000068,0.661759,14576,,False,0,False,0,1,{'hyper': 1},1,,,,,7585
+10,9,14,14,2,1,0,1,1,regression_fresh,H3,agenda,certified_exact,True,True,True,55,55,agenda,,1.3049985069999366,1.290037,16642,,False,0,False,0,1,{'hyper': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,H4,baseline,certified_exact,True,True,True,11,11,composed,,0.5969972899999902,0.5912339999999999,8207,,False,0,False,0,1,{'hyper': 1},1,,,,,4209
+10,9,8,8,2,1,0,1,1,regression_fresh,H4,agenda,certified_exact,True,True,True,11,11,agenda,,0.6433310510000183,0.6297969999999999,10273,,False,0,False,0,1,{'hyper': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,L1,baseline,certified_exact,True,True,True,True,True,composed,,0.5868424039999809,0.5712579999999999,501,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",9,,,,,326
+42,8,0,1,2,1,0,0,1,regression_fresh,L1,agenda,certified_exact,True,True,True,True,True,agenda,,1.3778791410001077,1.361266,588,,False,0,False,0,2,"{'lower': 1, 'network': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,L2,baseline,certified_exact,True,True,True,666,666,composed,,0.5648744740000211,0.550311,3112,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",158,124,,,,1672
+37,8,2,3,1,1,0,0,1,regression_fresh,L2,agenda,certified_exact,True,True,True,666,666,agenda,,1.3480102969999734,1.336821,3291,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,L3,baseline,certified_exact,True,True,True,36218929,36218929,composed,,0.7625221959999635,0.748879,27889,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",264,113,,,,15097
+95,8,38,39,1,1,0,0,1,regression_fresh,L3,agenda,certified_exact,True,True,True,36218929,36218929,agenda,,1.9882186380000348,1.977607,43814,,False,0,False,0,2,"{'lower': 1, 'network': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,L4,baseline,certified_exact,True,True,True,False,False,real-box,,0.7202893469999481,0.707193,3582,,False,0,False,0,0,{},,,,,,0
+4,4,3,3,0,0,0,0,0,regression_fresh,L4,agenda,certified_exact,True,True,True,False,False,real-box,,2.9846044540000776,2.967402,3587,,False,0,False,0,0,{},,,,,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,N1,baseline,certified_exact,True,True,True,42,42,composed,,0.9003617390000045,0.8919139999999999,949,,False,0,False,0,3,"{'lower': 1, 'network': 1, 'project': 1}",,,,,,485
+20,11,0,2,2,2,0,0,2,regression_fresh,N1,agenda,certified_exact,True,True,True,42,42,agenda,,0.5932586760000049,0.585313,1497,,False,0,False,0,3,"{'lazy': 1, 'lower': 1, 'project': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,N2,baseline,certified_exact,True,True,True,1052,1052,composed,,0.9335678420000022,0.919436,1820,,False,0,False,0,3,"{'lower': 1, 'network': 1, 'project': 1}",,,,,,928
+23,13,8,6,2,1,0,0,1,regression_fresh,N2,agenda,certified_exact,True,True,True,1052,1052,agenda,,0.7109319710000364,0.696719,8999,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,N3,baseline,certified_exact,True,True,True,7417582,7417582,composed,,1.3882394669999485,1.370907,880,,False,0,False,0,3,"{'lower': 1, 'network': 1, 'project': 1}",,,,,,454
+18,10,2,4,2,2,0,0,2,regression_fresh,N3,agenda,certified_exact,True,True,True,7417582,7417582,agenda,,1.0027064539999628,0.9875259999999999,2722,,False,0,False,0,3,"{'lazy': 1, 'lower': 1, 'project': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,N4,baseline,certified_exact,True,True,True,6466057,6466057,composed,,0.7452935819999311,0.7133109999999999,56390,,False,0,False,0,3,"{'lower': 1, 'network': 1, 'project': 1}",,,,,,28231
+26,11,54,56,2,2,0,0,2,regression_fresh,N4,agenda,certified_exact,True,True,True,6466057,6466057,agenda,,0.9510778329999994,0.9269,56469,,False,0,False,0,3,"{'lower': 1, 'network': 1, 'project': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,S1,baseline,certified_exact,True,True,True,3,3,composed,,1.3162039369999547,1.292299,4755,,False,0,False,0,3,"{'aggregate': 1, 'lower': 3, 'statistic': 3}",10,,,,,2905
+74,27,0,6,6,6,0,0,6,regression_fresh,S1,agenda,certified_exact,True,True,True,3,3,agenda,,0.6408207299999731,0.6388889999999999,5089,,False,0,False,0,3,"{'aggregate': 1, 'lower': 3, 'network': 1, 'statistic': 2}",,,,,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,S2,baseline,certified_exact,True,True,True,10,10,composed,,1.1738853969999354,1.159503,5454,,False,0,False,0,1,{'hyper': 1},1,,,,,2783
+10,9,5,5,2,1,0,1,1,regression_fresh,S2,agenda,certified_exact,True,True,True,10,10,agenda,,0.6866445160000012,0.677962,7721,,False,0,False,0,1,{'hyper_frontier': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,S3,baseline,unresolved,False,False,False,,52,composed,,7.400153793999948,7.383569,96508,,False,0,False,0,0,{},,,,wall deadline,wall deadline,0
+10,9,126,126,2,1,0,1,1,regression_fresh,S3,agenda,certified_exact,True,True,True,52,52,agenda,,1.5415769859999955,1.517361,131756,,False,0,False,0,1,{'hyper_frontier': 1},,,,,,0
+13,12,129,129,2,2,0,0,2,regression_fresh,S3,no_reuse,certified_exact,True,True,True,52,52,agenda,,3.5966832029999978,3.583824,135401,,False,0,False,0,1,{'hyper_frontier': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,regression_fresh,S4,baseline,certified_exact,True,True,True,1950596573640,1950596573640,composed,,0.6535603350000656,0.640234,20769,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",1311,2260,,,,10909
+65,9,21,21,1,1,0,0,1,regression_fresh,S4,agenda,certified_exact,True,True,True,1950596573640,1950596573640,agenda,,0.6680556469999601,0.659175,24887,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,new_evaluate,01,baseline,certified_exact,True,True,True,57,57,composed,,0.9716788709999946,0.96256,371,,False,0,False,0,3,"{'lower': 1, 'network': 1, 'project': 1}",,,,,,197
+18,10,0,2,2,2,0,0,2,new_evaluate,01,agenda,certified_exact,True,True,True,57,57,agenda,,0.6085511950000182,0.6021669999999999,660,,False,0,False,0,3,"{'lazy': 1, 'lower': 1, 'project': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,new_evaluate,02,baseline,certified_exact,True,True,True,294,294,composed,,1.01913533000004,1.011436,1903,,False,0,False,0,3,"{'lower': 1, 'network': 1, 'project': 1}",,,,,,1004
+12,6,0,1,1,1,0,0,1,new_evaluate,02,agenda,certified_exact,True,True,True,294,294,agenda,,0.6065049940000335,0.594893,211,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,new_evaluate,03,baseline,certified_exact,True,True,True,48,48,composed,,0.6884242959999938,0.670997,1884,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,966
+18,8,0,1,1,1,0,0,1,new_evaluate,03,agenda,certified_exact,True,True,True,48,48,agenda,,1.1903959049999457,1.170301,2033,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,new_evaluate,04,baseline,certified_exact,True,True,True,6020,6020,literal,,0.9334330479999835,0.9159529999999999,1302,,False,0,False,0,0,{},,,,,not closed scalar,18
+4,4,1,1,0,0,0,0,0,new_evaluate,04,agenda,certified_exact,True,True,True,6020,6020,literal,,1.429180806999966,1.419833,1337,,False,0,False,0,0,{},,,,,,0
+0,0,0,0,0,0,0,0,0,new_evaluate,05,baseline,certified_exact,True,True,True,816,816,lazy,,0.6700774949999868,0.6607149999999999,16568,,False,0,False,0,0,{},,,,,nonadditive global constraint,1798
+55,8,6,7,1,1,0,0,1,new_evaluate,05,agenda,certified_exact,True,True,True,816,816,agenda,,1.2601198889999523,1.2474120000000002,8395,,False,0,False,0,2,"{'lower': 1, 'network': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,new_evaluate,06,baseline,certified_exact,True,True,True,1050,1050,composed,,1.345549424000069,1.3286179999999999,3662,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",54,61,,,,2106
+25,8,2,3,1,1,0,0,1,new_evaluate,06,agenda,certified_exact,True,True,True,1050,1050,agenda,,1.4498366049999731,1.445465,3752,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,new_evaluate,07,baseline,certified_exact,True,True,True,32,32,composed,,1.2838615150000123,1.263082,3998,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",137,49,,,,2331
+26,8,0,1,1,1,0,0,1,new_evaluate,07,agenda,certified_exact,True,True,True,32,32,agenda,,1.1304443289999426,1.115302,2319,,False,0,False,0,2,"{'injective': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,new_evaluate,08,baseline,certified_exact,True,True,True,506,506,lazy,,2.3700267780000104,2.360671,115802,,False,0,False,0,0,{},,,,,not ground aggregate carrier,1
+12,9,20,20,1,1,0,0,1,new_evaluate,08,agenda,certified_exact,True,True,True,506,506,agenda,,1.6800712900000008,1.6688609999999997,21586,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,new_evaluate,09,baseline,certified_exact,True,True,True,53,53,synthesized,residual_statistic,0.6127432320000707,0.605216,6081,,False,0,False,0,0,{},,,,,not ground aggregate carrier,1
+25,8,4,5,1,1,0,0,1,new_evaluate,09,agenda,certified_exact,True,True,True,53,53,agenda,,1.035081009999999,1.015293,6002,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,new_evaluate,10,baseline,certified_exact,True,True,True,8,8,composed,,0.7202155699999366,0.708206,2295,,False,0,False,0,1,{'hyper': 1},11,,,,,1255
+10,7,0,1,1,1,0,0,1,new_evaluate,10,agenda,certified_exact,True,True,True,8,8,agenda,,1.3095613169999751,1.302564,2858,,False,0,False,0,1,{'hyper_frontier': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,new_evaluate,11,baseline,certified_exact,True,True,True,510,510,composed,,1.419092255999999,1.39775,244950,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,122557
+29,9,2,2,1,1,0,0,1,new_evaluate,11,agenda,certified_exact,True,True,True,510,510,agenda,,0.6281196950000094,0.620451,4904,,False,0,False,0,2,"{'lower': 1, 'network': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,new_evaluate,12,baseline,certified_exact,True,True,True,8,8,synthesized,preferred_cover,1.2336722949999057,1.232402,5331,,False,0,False,0,0,{},,,,,not ground aggregate carrier,1
+18,14,4,7,3,1,0,0,1,new_evaluate,12,agenda,certified_exact,True,True,True,8,8,agenda,,1.0774469609999642,1.045616,5577,,False,0,False,0,2,"{'cover': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,new_evaluate,13,baseline,certified_exact,True,True,True,761/280,761/280,composed,,1.3026844349999465,1.294732,135,,False,0,False,0,2,"{'lower': 1, 'network': 1}",,,,,,75
+13,7,0,1,1,1,0,0,1,new_evaluate,13,agenda,certified_exact,True,True,True,761/280,761/280,agenda,,1.0157048570000597,1.00888,155,,False,0,False,0,2,"{'lower': 1, 'network': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,new_evaluate,14,baseline,certified_exact,True,True,True,False,False,composed,,1.2066046659999756,1.188002,356,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,190
+13,6,0,1,1,1,0,0,1,new_evaluate,14,agenda,certified_exact,True,True,True,False,False,agenda,,0.5766955779999989,0.574479,361,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,new_evaluate,15,baseline,certified_exact,True,True,True,False,False,real-cells,,3.4014921330000334,3.39131,151,,False,0,False,0,0,{},,,,,,0
+4,4,0,0,0,0,0,0,0,new_evaluate,15,agenda,certified_exact,True,True,True,False,False,real-cells,,3.393214600999954,3.388719,156,,False,0,False,0,0,{},,,,,,0
+0,0,0,0,0,0,0,0,0,new_evaluate,16,baseline,certified_exact,True,True,True,2,2,real-cells,,1.6736905249999836,1.65645,386,,False,0,False,0,0,{},,,,,,0
+4,4,0,0,0,0,0,0,0,new_evaluate,16,agenda,certified_exact,True,True,True,2,2,real-cells,,2.345124329999976,2.326602,441,,False,0,False,0,0,{},,,,,,0
+0,0,0,0,0,0,0,0,0,new_design,01,compatibility,certified_construction,True,True,True,,construction,v185-construction,,0.6123837799999592,0.604527,5424,,False,0,False,0,0,{},,,,verified construction,,0
+0,0,0,0,0,0,0,0,0,new_design,02,compatibility,certified_construction,True,True,True,,construction,v185-construction,,0.6677215430000842,0.661871,8524,,False,0,False,0,0,{},,,,verified construction,,0
+0,0,0,0,0,0,0,0,0,new_design,03,compatibility,certified_construction,True,True,True,,construction,v185-construction,,0.7913242859999627,0.777644,894,,False,0,False,0,0,{},,,,verified construction,,0
+0,0,0,0,0,0,0,0,0,new_design,04,compatibility,unresolved,False,False,False,,construction,v185-construction,,1.993574921000004,1.982481,30000,,False,0,False,0,0,{},,,,paid cap,,0
+0,0,0,0,0,0,0,0,0,new_design,05,compatibility,certified_construction,True,True,True,,construction,v185-construction,,0.8151483309999321,0.80092,63,,False,0,False,0,0,{},,,,verified construction,,0
+0,0,0,0,0,0,0,0,0,new_design,06,compatibility,certified_construction,True,True,True,,construction,v185-construction,,1.0890984760000038,1.077002,41,,False,0,False,0,0,{},,,,verified construction,,0
+0,0,0,0,0,0,0,0,0,new_design,07,compatibility,certified_construction,True,True,True,,construction,v185-construction,,0.6390432680000231,0.629033,171,,False,0,False,0,0,{},,,,verified construction,,0
+0,0,0,0,0,0,0,0,0,new_design,08,compatibility,certified_construction,True,True,True,,construction,v185-construction,,1.2138774439999906,1.2114889999999998,624,,False,0,False,0,0,{},,,,verified construction,,0
+0,0,0,0,0,0,0,0,0,new_design,09,compatibility,certified_construction,True,True,True,,construction,v185-construction,,0.8441481780000686,0.8422069999999999,432,,False,0,False,0,0,{},,,,verified construction,,0
+0,0,0,0,0,0,0,0,0,new_design,10,compatibility,unresolved,False,False,False,,construction,v185-construction,,2.1660111169999254,2.162967,30000,,False,0,False,0,0,{},,,,paid cap,,0
+0,0,0,0,0,0,0,0,0,new_design,11,compatibility,certified_construction,True,True,True,,construction,v185-construction,,0.6368158110000195,0.6303679999999999,3860,,False,0,False,0,0,{},,,,verified construction,,0
+0,0,0,0,0,0,0,0,0,new_design,12,compatibility,unresolved,False,False,False,,construction,v185-construction,,1.4912099029999126,1.478695,30000,,False,0,False,0,0,{},,,,paid cap,,0
+0,0,0,0,0,0,0,0,0,fresh_transfer,01,baseline,certified_exact,True,True,True,12582912,12582912,composed,,1.481436189999954,1.471663,6054,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",89,44,,,,3767
+101,8,7,8,1,1,0,0,1,fresh_transfer,01,agenda,certified_exact,True,True,True,12582912,12582912,agenda,,0.6417323020000367,0.628345,10195,,False,0,False,0,2,"{'lower': 1, 'network': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,fresh_transfer,02,baseline,certified_exact,True,True,True,21192497,21192497,composed,,0.8571729610000602,0.8479709999999999,7900,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",150,74,,,,4687
+91,8,12,13,1,1,0,0,1,fresh_transfer,02,agenda,certified_exact,True,True,True,21192497,21192497,agenda,,1.3106295189999173,1.304929,15179,,False,0,False,0,2,"{'lower': 1, 'network': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,fresh_transfer,03,baseline,certified_exact,True,True,True,1006632960,1006632960,composed,,0.825354233999974,0.8229879999999999,3829,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",70,66,,,,2206
+59,8,3,4,1,1,0,0,1,fresh_transfer,03,agenda,certified_exact,True,True,True,1006632960,1006632960,agenda,,1.040729252999995,1.028186,6298,,False,0,False,0,2,"{'lower': 1, 'network': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,fresh_transfer,04,baseline,certified_exact,True,True,True,66,66,synthesized,preferred_cover,1.6107481480000843,1.605689,16224,,False,0,False,0,0,{},,,,,,0
+50,9,15,15,1,1,0,0,1,fresh_transfer,04,agenda,certified_exact,True,True,True,66,66,agenda,,0.8401053510000338,0.824479,19758,,False,0,False,0,2,"{'cover': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,fresh_transfer,05,baseline,certified_exact,True,True,True,19944,19944,composed,,1.0036526019999883,0.992756,4338,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",265,223,,,,2324
+43,8,2,3,1,1,0,0,1,fresh_transfer,05,agenda,certified_exact,True,True,True,19944,19944,agenda,,1.4398175329999958,1.431463,4563,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,fresh_transfer,06,baseline,certified_exact,True,True,True,3784770539550,3784770539550,composed,,0.6570402259999355,0.653651,22899,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",1286,2214,,,,12187
+71,8,18,19,1,1,0,0,1,fresh_transfer,06,agenda,certified_exact,True,True,True,3784770539550,3784770539550,agenda,,1.1619791740000665,1.143138,23764,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,fresh_transfer,07,baseline,certified_exact,True,True,True,2176782336,2176782336,composed,,0.5845115140000416,0.5686450000000001,1787,,False,0,False,0,3,"{'fibre': 12, 'lower': 1, 'product': 1}",,,,,,948
+191,67,0,13,13,13,0,0,13,fresh_transfer,07,agenda,certified_exact,True,True,True,2176782336,2176782336,agenda,,1.430298375999996,1.424246,3496,,False,0,False,0,3,"{'lower': 1, 'network': 12, 'product': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,fresh_transfer,08,baseline,certified_exact,True,True,True,14348907,14348907,composed,,1.3504606840000406,1.339727,2937,,False,0,False,0,3,"{'lower': 1, 'network': 15, 'product': 1}",,,,,,1634
+281,67,0,16,16,16,0,0,16,fresh_transfer,08,agenda,certified_exact,True,True,True,14348907,14348907,agenda,,0.6146240450000278,0.599312,6189,,False,0,False,0,3,"{'lower': 1, 'network': 15, 'product': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,fresh_transfer,09,baseline,certified_exact,True,True,True,9565938,9565938,composed,,0.923229096,0.91901,5556,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",196,114,,,,3164
+67,8,5,6,1,1,0,0,1,fresh_transfer,09,agenda,certified_exact,True,True,True,9565938,9565938,agenda,,0.6326473719999512,0.6216209999999999,8550,,False,0,False,0,2,"{'lower': 1, 'network': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,fresh_transfer,10,baseline,certified_exact,True,True,True,49,49,synthesized,preferred_cover,1.5747359499999902,1.560685,16617,,False,0,False,0,0,{},79,,,,hyper bound,3635
+10,9,6,6,2,1,0,1,1,fresh_transfer,10,agenda,certified_exact,True,True,True,49,49,agenda,,1.4693658810000443,1.460215,8070,,False,0,False,0,1,{'hyper_frontier': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,fresh_breadth,11,baseline,certified_exact,True,True,True,49734,49734,literal,,0.9495460219999359,0.930352,11523,,False,0,False,0,0,{},,,,,not closed scalar,39
+4,4,11,11,0,0,0,0,0,fresh_breadth,11,agenda,certified_exact,True,True,True,49734,49734,literal,,0.5999707280000166,0.589433,11558,,False,0,False,0,0,{},,,,,,0
+0,0,0,0,0,0,0,0,0,fresh_breadth,12,baseline,certified_exact,True,True,True,122032839973446667/33335865828037825,122032839973446667/33335865828037825,composed,,0.6023117779999438,0.586962,233,,False,0,False,0,2,"{'lower': 1, 'network': 1}",,,,,,129
+13,8,0,1,1,1,0,0,1,fresh_breadth,12,agenda,certified_exact,True,True,True,122032839973446667/33335865828037825,122032839973446667/33335865828037825,agenda,,0.6187800399999333,0.617821,628,,False,0,False,0,2,"{'lazy': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,fresh_breadth,13,baseline,certified_exact,True,True,True,1,1,composed,,0.9832672599999341,0.972587,38653,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,19351
+17,12,99,96,1,1,0,0,1,fresh_breadth,13,agenda,certified_exact,True,True,True,1,1,agenda,,2.823696361999964,2.81645,102608,,False,0,False,0,2,"{'injective': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,fresh_breadth,14,baseline,certified_exact,True,True,True,480,480,composed,,1.3532757279999714,1.339095,6156,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",206,242,,,,3420
+26,8,2,3,1,1,0,0,1,fresh_breadth,14,agenda,certified_exact,True,True,True,480,480,agenda,,0.6244273679999424,0.6039129999999999,3508,,False,0,False,0,2,"{'injective': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,fresh_breadth,15,baseline,certified_exact,True,True,True,120,120,synthesized,residual_statistic,1.111085342000024,1.0927850000000001,22485,,False,0,False,0,0,{},,,,,not ground aggregate carrier,1
+34,7,23,23,1,0,0,0,0,fresh_breadth,15,agenda,certified_exact,True,True,True,120,120,synthesized,residual_statistic,0.7526463210000429,0.736857,25466,,False,0,False,0,0,{},,,,,,0
+0,0,0,0,0,0,0,0,0,fresh_breadth,16,baseline,certified_exact,True,True,True,63,63,composed,,1.8612533980000308,1.849754,33607,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,16831
+14,7,13,13,1,0,0,0,0,fresh_breadth,16,agenda,certified_exact,True,True,True,63,63,lazy,,0.7821238239999957,0.771689,14606,,False,0,False,0,0,{},,,,,,0
+0,0,0,0,0,0,0,0,0,fresh_breadth,17,baseline,certified_exact,True,True,True,51837,51837,synthesized,residual_statistic,1.299000183999965,1.285705,46918,,False,0,False,0,0,{},,,,,not ground aggregate carrier,1
+35,8,39,40,1,1,0,0,1,fresh_breadth,17,agenda,certified_exact,True,True,True,51837,51837,agenda,,0.7929285090000349,0.780173,40083,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,fresh_breadth,18,baseline,certified_exact,True,True,True,4,4,real-cells,,3.320981448999987,3.306576,364,,False,0,False,0,0,{},,,,,,0
+4,4,0,0,0,0,0,0,0,fresh_breadth,18,agenda,certified_exact,True,True,True,4,4,real-cells,,1.6672886989999824,1.638424,407,,False,0,False,0,0,{},,,,,,0
+0,0,0,0,0,0,0,0,0,fresh_breadth,19,baseline,certified_exact,True,True,True,4,4,real-cells,,1.5072036760000174,1.493696,555,,False,0,False,0,0,{},,,,,,0
+4,4,0,0,0,0,0,0,0,fresh_breadth,19,agenda,certified_exact,True,True,True,4,4,real-cells,,3.195458578000057,3.186663,560,,False,0,False,0,0,{},,,,,,0
+0,0,0,0,0,0,0,0,0,fresh_breadth,20,baseline,certified_exact,True,True,True,108108,108108,composed,,0.9949480980000089,0.9698589999999999,536,,False,0,False,0,3,"{'lower': 1, 'network': 1, 'project': 1}",,,,,,280
+18,10,0,2,2,2,0,0,2,fresh_breadth,20,agenda,certified_exact,True,True,True,108108,108108,agenda,,0.6110210550000374,0.610467,1431,,False,0,False,0,3,"{'lazy': 1, 'lower': 1, 'project': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,v187_symbolic,01,baseline,certified_exact,True,True,True,19801980198,19801980198,composed,,0.5630557150000186,0.552203,999,,False,0,False,0,3,"{'lower': 1, 'network': 1, 'project': 1}",,,,,,518
+18,10,2,4,2,2,0,0,2,v187_symbolic,01,agenda,certified_exact,True,True,True,19801980198,19801980198,agenda,,0.6383889920000456,0.6327699999999999,4100,,False,0,False,0,3,"{'lazy': 1, 'lower': 1, 'project': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,v187_symbolic,02,baseline,certified_exact,True,True,True,133333333,133333333,composed,,1.065113991999965,1.0496629999999998,1893,,False,0,False,0,3,"{'lower': 1, 'network': 1, 'project': 1}",,,,,,969
+20,11,0,2,2,2,0,0,2,v187_symbolic,02,agenda,certified_exact,True,True,True,133333333,133333333,agenda,,0.5968636799999558,0.586462,1372,,False,0,False,0,3,"{'lazy': 1, 'lower': 1, 'project': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,v187_symbolic,03,baseline,certified_exact,True,True,True,737900234,737900234,composed,,0.5535704789999727,0.552389,2808,,False,0,False,0,3,"{'lower': 1, 'network': 1, 'project': 1}",,,,,,1440
+26,11,2,4,2,2,0,0,2,v187_symbolic,03,agenda,certified_exact,True,True,True,737900234,737900234,agenda,,1.2752800010000556,1.264418,2887,,False,0,False,0,3,"{'lower': 1, 'network': 1, 'project': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,v187_symbolic,04,baseline,certified_exact,True,True,True,-999999999830,-999999999830,composed,,0.5373153629999479,0.528062,2199,,False,0,False,0,3,"{'lower': 1, 'network': 1, 'project': 1}",,,,,,1152
+12,6,0,1,1,1,0,0,1,v187_symbolic,04,agenda,certified_exact,True,True,True,-999999999830,-999999999830,agenda,,1.374554689999968,1.367888,213,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,v187_symbolic,05,baseline,certified_exact,True,True,True,123076923,123076923,composed,,0.9658830660000604,0.9436789999999999,1545,,False,0,False,0,3,"{'lower': 1, 'network': 1, 'project': 1}",,,,,,785
+20,11,0,2,2,2,0,0,2,v187_symbolic,05,agenda,certified_exact,True,True,True,123076923,123076923,agenda,,0.6930629619999991,0.6865829999999999,1457,,False,0,False,0,3,"{'lazy': 1, 'lower': 1, 'project': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,v187_symbolic,06,baseline,certified_exact,True,True,True,5,5,real-cells,,3.210085726000102,3.19679,795,,False,0,False,0,0,{},,,,,,0
+4,4,0,0,0,0,0,0,0,v187_symbolic,06,agenda,certified_exact,True,True,True,5,5,real-cells,,1.4272375230000307,1.41819,800,,False,0,False,0,0,{},,,,,,0
+0,0,0,0,0,0,0,0,0,v187_symbolic,07,baseline,certified_exact,True,True,True,9,9,real-cells,,1.7845449710000594,1.7663369999999998,680,,False,0,False,0,0,{},,,,,,0
+4,4,0,0,0,0,0,0,0,v187_symbolic,07,agenda,certified_exact,True,True,True,9,9,real-cells,,3.4569238919999634,3.445366,723,,False,0,False,0,0,{},,,,,,0
+0,0,0,0,0,0,0,0,0,v187_symbolic,08,baseline,certified_exact,True,True,True,True,True,real-box,,1.0387617620000356,1.025426,7124,,False,0,False,0,0,{},,,,,,0
+4,4,6,6,0,0,0,0,0,v187_symbolic,08,agenda,certified_exact,True,True,True,True,True,real-box,,2.9130760949999512,2.89801,7129,,False,0,False,0,0,{},,,,,,0
+0,0,0,0,0,0,0,0,0,v187_breadth,09,baseline,certified_exact,True,True,True,32486,32486,composed,,1.462776491999989,1.444724,20932,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,10500
+17,10,27,27,1,1,0,0,1,v187_breadth,09,agenda,certified_exact,True,True,True,32486,32486,agenda,,1.6466205689999924,1.638033,27061,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,v187_breadth,10,baseline,certified_exact,True,True,True,9301544,9301544,composed,,1.3999914240000635,1.3933650000000002,10050,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",751,676,,,,5381
+67,8,6,7,1,1,0,0,1,v187_breadth,10,agenda,certified_exact,True,True,True,9301544,9301544,agenda,,0.9399534120000226,0.922533,10410,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,v187_breadth,11,baseline,certified_exact,True,True,True,63,63,composed,,1.3767524990000766,1.3641189999999999,5343,,False,0,False,0,1,{'hyper': 1},53,,,,,3594
+10,9,6,6,2,1,0,1,1,v187_breadth,11,agenda,certified_exact,True,True,True,63,63,agenda,,1.4593545840000388,1.457732,7660,,False,0,False,0,1,{'hyper_frontier': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,v187_breadth,12,baseline,certified_exact,True,True,True,479306,479306,composed,,2.075197440000011,2.063701,129291,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",3769,10200,,,,64928
+32,8,44,45,1,1,0,0,1,v187_breadth,12,agenda,certified_exact,True,True,True,479306,479306,agenda,,1.6282968320000464,1.61366,47658,,False,0,False,0,2,"{'injective': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,v187_breadth,13,baseline,certified_exact,True,True,True,403354,403354,literal,,1.4011206150000817,1.387684,42588,,False,0,False,0,0,{},,,,,not closed scalar,74
+4,4,41,41,0,0,0,0,0,v187_breadth,13,agenda,certified_exact,True,True,True,403354,403354,literal,,1.599393483999961,1.594869,42623,,False,0,False,0,0,{},,,,,,0
+0,0,0,0,0,0,0,0,0,v187_breadth,14,baseline,certified_exact,True,True,True,2907,2907,composed,,2.088639624000052,2.0812880000000002,64100,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,32075
+15,8,26,27,1,1,0,0,1,v187_breadth,14,agenda,certified_exact,True,True,True,2907,2907,agenda,,1.2856551940000145,1.264994,27246,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,v187_breadth,15,baseline,certified_exact,True,True,True,720,720,synthesized,residual_statistic,1.4160619010000346,1.3984489999999998,45681,,False,0,False,0,0,{},,,,,not ground aggregate carrier,1
+45,7,48,48,1,0,0,0,0,v187_breadth,15,agenda,certified_exact,True,True,True,720,720,synthesized,residual_statistic,2.217391799999973,2.216362,51210,,False,0,False,0,0,{},,,,,,0
+0,0,0,0,0,0,0,0,0,v187_breadth,16,baseline,certified_exact,True,True,True,True,True,real-box,,1.8720519220000824,1.844036,75810,,False,0,False,0,0,{},,,,,,0
+4,4,74,74,0,0,0,0,0,v187_breadth,16,agenda,certified_exact,True,True,True,True,True,real-box,,4.580038504999948,4.575977,75815,,False,0,False,0,0,{},,,,,,0
+0,0,0,0,0,0,0,0,0,v188_representation,01,baseline,certified_exact,True,True,True,2136752568371122332707540089125729,2136752568371122332707540089125729,composed,,0.5849938829999246,0.57661,449,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,249
+13,6,0,1,1,1,0,0,1,v188_representation,01,agenda,certified_exact,True,True,True,2136752568371122332707540089125729,2136752568371122332707540089125729,agenda,,0.7685056560000021,0.7572019999999999,433,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,v188_representation,02,baseline,certified_exact,True,True,True,2235432100,2235432100,composed,,1.030534755000076,1.013563,1135,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,595
+16,8,0,1,1,1,0,0,1,v188_representation,02,agenda,certified_exact,True,True,True,2235432100,2235432100,agenda,,1.4340733370000862,1.419149,1180,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,v188_representation,03,baseline,certified_exact,True,True,True,3639977303,3639977303,composed,,0.6613221050000675,0.655895,22536,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,11302
+16,8,20,21,1,1,0,0,1,v188_representation,03,agenda,certified_exact,True,True,True,3639977303,3639977303,agenda,,0.6759755809999888,0.658208,22579,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,v188_representation,04,baseline,certified_exact,True,True,True,-87676,-87676,composed,,0.8659263560000454,0.85578,3474,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,1776
+14,8,2,3,1,1,0,0,1,v188_representation,04,agenda,certified_exact,True,True,True,-87676,-87676,agenda,,1.488136553000004,1.4872260000000002,3515,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,v188_representation,05,baseline,certified_exact,True,True,True,21640618,21640618,composed,,0.5975964940000722,0.593852,4509,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,2282
+18,8,4,5,1,1,0,0,1,v188_representation,05,agenda,certified_exact,True,True,True,21640618,21640618,agenda,,0.6179195910000317,0.6023059999999999,4559,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,v188_representation,06,baseline,certified_exact,True,True,True,16466961223856,16466961223856,composed,,1.0285049010000193,1.015124,124919,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",13480,25529,,,,63444
+83,8,118,119,1,1,0,0,1,v188_representation,06,agenda,certified_exact,True,True,True,16466961223856,16466961223856,agenda,,2.102816477000033,2.0694719999999998,125630,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,v188_representation,07,baseline,certified_exact,True,True,True,1134728,1134728,composed,,1.081492561999994,1.08093,8492,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",636,563,,,,4506
+57,8,6,7,1,1,0,0,1,v188_representation,07,agenda,certified_exact,True,True,True,1134728,1134728,agenda,,0.7829864390000694,0.768544,8841,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,v188_representation,08,baseline,certified_exact,True,True,True,521606,521606,composed,,1.259952400999964,1.245605,233116,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",7635,17137,,,,116891
+34,9,82,82,1,1,0,0,1,v188_representation,08,agenda,certified_exact,True,True,True,521606,521606,agenda,,1.6846048520000068,1.672376,85978,,False,0,False,0,2,"{'injective': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,v188_breadth,09,baseline,certified_exact,True,True,True,128,128,composed,,0.7498377130000335,0.736039,8606,,False,0,False,0,1,{'hyper': 1},45,,,,,5462
+10,9,19,19,2,1,0,1,1,v188_breadth,09,agenda,certified_exact,True,True,True,128,128,agenda,,1.6639300929999763,1.660968,21256,,False,0,False,0,1,{'hyper_frontier': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,v188_breadth,10,baseline,certified_exact,True,True,True,52,52,synthesized,preferred_cover,0.9638804740000069,0.953534,13349,,False,0,False,0,0,{},,,,,,0
+42,9,12,12,1,1,0,0,1,v188_breadth,10,agenda,certified_exact,True,True,True,52,52,agenda,,0.7440821510000433,0.738024,15606,,False,0,False,0,2,"{'cover': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,v188_breadth,11,baseline,certified_exact,True,True,True,718000,718000,synthesized,residual_statistic,0.8395598309999741,0.8335509999999999,29025,,False,0,False,0,0,{},,,,,not ground aggregate carrier,1
+43,7,32,32,1,0,0,0,0,v188_breadth,11,agenda,certified_exact,True,True,True,718000,718000,synthesized,residual_statistic,1.0483655990000216,1.013701,33979,,False,0,False,0,0,{},,,,,,0
+0,0,0,0,0,0,0,0,0,v188_breadth,12,baseline,certified_exact,True,True,True,7 + 8*sqrt(943)/23,7 + 8*sqrt(943)/23,composed,,4.430847680999932,4.420662999999999,195,,False,0,False,0,1,{'chart': 1},,,,,,115
+5,3,0,0,0,0,0,0,0,v188_breadth,12,agenda,certified_exact,True,True,True,7 + 8*sqrt(943)/23,7 + 8*sqrt(943)/23,agenda,,4.432777880000003,4.428564,200,,False,0,False,0,1,{'chart': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,v188_breadth,13,baseline,certified_exact,True,True,True,-5*sqrt(94)/4,-5*sqrt(94)/4,composed,,2.397205662000033,2.384405,284,,False,0,False,0,1,{'chart': 1},,,,,,171
+5,3,0,0,0,0,0,0,0,v188_breadth,13,agenda,certified_exact,True,True,True,-5*sqrt(94)/4,-5*sqrt(94)/4,agenda,,3.103367327000001,3.068101,289,,False,0,False,0,1,{'chart': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,v188_breadth,14,baseline,certified_exact,True,True,True,1 + 2*sqrt(6),1 + 2*sqrt(6),composed,,2.2603928539999742,2.251218,259,,False,0,False,0,1,{'chart': 1},,,,,,197
+5,3,0,0,0,0,0,0,0,v188_breadth,14,agenda,certified_exact,True,True,True,1 + 2*sqrt(6),1 + 2*sqrt(6),agenda,,1.991781307999986,1.9824380000000001,264,,False,0,False,0,1,{'chart': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,v188_breadth,15,baseline,certified_exact,True,True,True,3,3,composed,,0.6386604140000145,0.624763,5477,,False,0,False,0,3,"{'aggregate': 1, 'lower': 3, 'statistic': 3}",12,,,,,3307
+82,27,1,7,6,6,0,0,6,v188_breadth,15,agenda,certified_exact,True,True,True,3,3,agenda,,1.20050896500004,1.1901039999999998,6062,,False,0,False,0,3,"{'aggregate': 1, 'lower': 3, 'network': 1, 'statistic': 2}",,,,,,0
+0,0,0,0,0,0,0,0,0,v188_breadth,16,baseline,certified_exact,True,True,True,3725,3725,composed,,0.9331180029998905,0.92558,205657,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,102861
+17,11,228,228,1,1,0,0,1,v188_breadth,16,agenda,certified_exact,True,True,True,3725,3725,agenda,,0.9478766309999855,0.947303,234786,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,v189_composition,01,baseline,certified_exact,True,True,True,350880269211,350880269211,composed,,1.2106592609999325,1.204221,71393,,False,0,False,0,4,"{'fibre': 1, 'lower': 1, 'network': 1, 'product': 1, 'project': 1}",,,,,,35748
+69,26,102,106,7,5,0,0,4,v189_composition,01,agenda,certified_exact,True,True,True,350880269211,350880269211,agenda,,2.486671951999938,2.4819,107370,,False,0,False,0,4,"{'fibre': 1, 'lower': 1, 'network': 1, 'product': 1, 'project': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,v189_composition,02,baseline,certified_exact,True,True,True,878787786515152613636361,878787786515152613636361,composed,,1.3642588879999948,1.3584340000000001,2258,,False,0,False,0,4,"{'fibre': 3, 'lower': 1, 'network': 1, 'product': 1, 'project': 1}",,,,,,1175
+44,19,0,5,5,5,0,0,5,v189_composition,02,agenda,certified_exact,True,True,True,878787786515152613636361,878787786515152613636361,agenda,,1.0374292230000037,1.033271,2205,,False,0,False,0,3,"{'fibre': 4, 'lower': 1, 'product': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,v189_composition,03,baseline,certified_exact,True,True,True,3,3,composed,,1.0841254590000062,1.0628600000000001,4652,,False,0,False,0,3,"{'aggregate': 1, 'lower': 3, 'statistic': 3}",9,,,,,2782
+70,27,0,6,6,6,0,0,6,v189_composition,03,agenda,certified_exact,True,True,True,3,3,agenda,,1.0086738570000762,0.989803,4944,,False,0,False,0,3,"{'aggregate': 1, 'lower': 3, 'network': 1, 'statistic': 2}",,,,,,0
+0,0,0,0,0,0,0,0,0,v189_composition,04,baseline,certified_exact,True,True,True,6,6,composed,,1.7069028890000482,1.701005,33070,,False,0,False,0,3,"{'aggregate': 1, 'lower': 8, 'statistic': 8}",66,,,,,23175
+238,68,20,35,16,16,0,0,16,v189_composition,04,agenda,certified_exact,True,True,True,6,6,agenda,,0.8268338450000101,0.8231489999999999,40472,,False,0,False,0,3,"{'aggregate': 1, 'lower': 8, 'network': 1, 'statistic': 7}",,,,,,0
+0,0,0,0,0,0,0,0,0,v189_composition,05,baseline,certified_exact,True,True,True,6,6,composed,,0.6170398560000194,0.611017,15054,,False,0,False,0,3,"{'aggregate': 1, 'fibre': 48, 'lower': 50, 'network': 2}",,,,,,7947
+602,303,0,100,100,100,0,0,100,v189_composition,05,agenda,certified_exact,True,True,True,6,6,agenda,,1.8534696089999443,1.83426,15784,,False,0,False,0,3,"{'aggregate': 1, 'fibre': 49, 'lower': 50, 'network': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,v189_composition,06,baseline,certified_exact,True,True,True,432400,432400,composed,,0.6262860880000289,0.623252,67340,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,33696
+16,8,64,65,1,1,0,0,1,v189_composition,06,agenda,certified_exact,True,True,True,432400,432400,agenda,,0.6240779470000462,0.61396,67385,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,v189_composition,07,baseline,certified_exact,True,True,True,0,0,composed,,1.3163391670000237,1.3136150000000002,2375,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,1205
+12,7,2,3,1,1,0,0,1,v189_composition,07,agenda,certified_exact,True,True,True,0,0,agenda,,0.5967750749999823,0.5916999999999999,2405,,False,0,False,0,2,"{'fibre': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,v189_composition,08,baseline,certified_exact,True,True,True,31914788748480,31914788748480,composed,,0.6815437409999276,0.6713979999999999,6497,,False,0,False,0,4,"{'lower': 1, 'network': 2, 'product': 1, 'project': 2}",,,,,,3323
+80,28,5,9,7,5,0,0,5,v189_composition,08,agenda,certified_exact,True,True,True,31914788748480,31914788748480,agenda,,0.6228495230000135,0.618139,8058,,False,0,False,0,4,"{'lower': 1, 'network': 2, 'product': 1, 'project': 2}",,,,,,0
+0,0,0,0,0,0,0,0,0,v189_breadth,09,baseline,certified_exact,True,True,True,8,8,composed,,1.4461132940000425,1.4365389999999998,11632,,False,0,False,0,1,{'hyper': 1},183,,,,,7291
+10,9,24,24,2,1,0,1,1,v189_breadth,09,agenda,certified_exact,True,True,True,8,8,agenda,,1.6525728740000432,1.649683,27010,,False,0,False,0,1,{'hyper': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,v189_breadth,10,baseline,certified_exact,True,True,True,280240907736,280240907736,composed,,0.8060098629999857,0.788144,60655,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",6117,11425,,,,31038
+67,8,57,58,1,1,0,0,1,v189_breadth,10,agenda,certified_exact,True,True,True,280240907736,280240907736,agenda,,0.836615459000086,0.8216209999999999,61214,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,v189_breadth,11,baseline,unresolved,False,False,False,,6564318,lazy,,2.5691397900000084,2.563805,249999,,False,0,False,0,0,{},,,continuation,paid cap,paid cap,150000
+36,9,222,222,1,1,0,0,1,v189_breadth,11,agenda,certified_exact,True,True,True,6564318,6564318,agenda,,1.156659995000041,1.147641,229183,,False,0,False,0,2,"{'injective': 1, 'lower': 1}",,,,,,0
+36,9,222,222,1,1,0,0,1,v189_breadth,11,no_reuse,certified_exact,True,True,True,6564318,6564318,agenda,,2.820929648999936,2.816121,229183,,False,0,False,0,2,"{'injective': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,v189_breadth,12,baseline,certified_exact,True,True,True,2 + sqrt(23),2 + sqrt(23),composed,,5.489689951999935,5.482372,2035,,False,0,False,0,1,{'chart': 1},,,,,,1919
+5,4,1,1,0,0,0,0,0,v189_breadth,12,agenda,certified_exact,True,True,True,2 + sqrt(23),2 + sqrt(23),agenda,,2.422814944000038,2.3836280000000003,2158,,False,0,False,0,1,{'chart': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,v189_breadth,13,baseline,certified_exact,True,True,True,3 + 3*sqrt(23),3 + 3*sqrt(23),composed,,2.529014427999982,2.520142,2047,,False,0,False,0,1,{'chart': 1},,,,,,1925
+5,4,1,1,0,0,0,0,0,v189_breadth,13,agenda,certified_exact,True,True,True,3 + 3*sqrt(23),3 + 3*sqrt(23),agenda,,5.144635343999994,5.133368,2173,,False,0,False,0,1,{'chart': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,v189_breadth,14,baseline,unresolved,False,False,False,,7,lazy,,3.7344183980000025,3.719009,420,,False,0,False,0,0,{},,,lower,nonfinite domain,no certified affine chart,279
+5,4,0,0,0,0,0,0,0,v189_breadth,14,agenda,certified_exact,True,True,True,7,7,agenda,,2.405886881000015,2.395394,584,,False,0,False,0,1,{'multi_chart': 1},,,,,,0
+5,4,0,0,0,0,0,0,0,v189_breadth,14,no_reuse,certified_exact,True,True,True,7,7,agenda,,3.4110696269999607,3.4040679999999996,584,,False,0,False,0,1,{'multi_chart': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,v189_breadth,15,baseline,certified_exact,True,True,True,4,4,composed,,0.9864794159999519,0.973557,5492,,False,0,False,0,5,"{'aggregate': 1, 'logic': 20, 'lower': 20, 'network': 20, 'project': 13, 'scalar': 20}",,,,,,2987
+325,217,0,80,88,61,19,0,80,v189_breadth,15,agenda,certified_exact,True,True,True,4,4,agenda,,1.1235491039999488,1.12319,4975,,False,0,False,0,4,"{'aggregate': 1, 'logic': 20, 'lower': 20, 'network': 20, 'scalar': 20}",,,,,,0
+0,0,0,0,0,0,0,0,0,v189_breadth,16,baseline,unresolved,False,False,False,,93,lazy,,6.803279396999983,6.7902689999999994,262499,,False,0,False,0,0,{},,,continuation,paid cap,paid cap,150000
+10,9,19,19,2,1,0,1,1,v189_breadth,16,agenda,certified_exact,True,True,True,93,93,agenda,,1.1411516519999623,1.1276059999999999,20992,,False,0,False,0,1,{'hyper_frontier': 1},,,,,,0
+13,12,22,22,2,2,0,0,2,v189_breadth,16,no_reuse,certified_exact,True,True,True,93,93,agenda,,0.8752422469999601,0.8495339999999999,24824,,False,0,False,0,1,{'hyper_frontier': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,v190_fresh,01,baseline,unresolved,False,False,False,,True,lazy,,1.6446196499999814,1.623681,150000,,False,0,False,0,0,{},,,lower,not a scalar binder,,0
+28,21,0,7,7,6,1,0,7,v190_fresh,01,agenda,certified_exact,True,True,True,True,True,agenda,,0.9433671030000141,0.929836,185,,False,0,False,0,4,"{'fibre': 2, 'logic': 3, 'lower': 2, 'scalar': 2}",,,,,,0
+40,27,0,8,8,8,0,0,9,v190_fresh,01,no_reuse,certified_exact,True,True,True,True,True,agenda,,1.3732760930000723,1.367579,261,,False,0,False,0,4,"{'fibre': 2, 'logic': 3, 'lower': 2, 'scalar': 2}",,,,,,0
+0,0,0,0,0,0,0,0,0,v190_fresh,02,baseline,certified_exact,True,True,True,38893001220,38893001220,composed,,0.7174529720000464,0.7009299999999999,10653,,False,0,False,0,4,"{'fibre': 1, 'lower': 1, 'network': 1, 'product': 1, 'project': 1}",,,,,,5378
+69,28,13,17,7,5,0,0,4,v190_fresh,02,agenda,certified_exact,True,True,True,38893001220,38893001220,agenda,,1.239392452000061,1.227402,17244,,False,0,False,0,4,"{'fibre': 1, 'lower': 1, 'network': 1, 'product': 1, 'project': 1}",,,,,,0
+69,28,13,17,7,5,0,0,4,v190_fresh,02,no_reuse,certified_exact,True,True,True,38893001220,38893001220,agenda,,1.0694197459999941,1.061672,17244,,False,0,False,0,4,"{'fibre': 1, 'lower': 1, 'network': 1, 'product': 1, 'project': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,v190_fresh,03,baseline,certified_exact,True,True,True,321835696462932988,321835696462932988,composed,,0.9129480649999095,0.898095,4284,,False,0,False,0,4,"{'fibre': 3, 'lower': 1, 'network': 1, 'product': 1, 'project': 1}",,,,,,2187
+44,19,0,5,5,5,0,0,5,v190_fresh,03,agenda,certified_exact,True,True,True,321835696462932988,321835696462932988,agenda,,1.4796952929999634,1.46333,4155,,False,0,False,0,3,"{'fibre': 4, 'lower': 1, 'product': 1}",,,,,,0
+44,19,0,5,5,5,0,0,5,v190_fresh,03,no_reuse,certified_exact,True,True,True,321835696462932988,321835696462932988,agenda,,1.0293955669999377,1.019546,4155,,False,0,False,0,3,"{'fibre': 4, 'lower': 1, 'product': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,v190_fresh,04,baseline,unresolved,False,False,False,,243,lazy,,5.581261267999935,5.556572999999999,250000,,False,0,False,0,0,{},,,lower,paid cap,paid cap,150000
+10,9,24,24,2,1,0,1,1,v190_fresh,04,agenda,certified_exact,True,True,True,243,243,agenda,,1.2486043100000188,1.232154,27164,,False,0,False,0,1,{'hyper_frontier': 1},,,,,,0
+12,11,30,29,2,1,0,0,1,v190_fresh,04,no_reuse,certified_exact,True,True,True,243,243,agenda,,1.6837776959999928,1.66295,33310,,False,0,False,0,1,{'hyper_frontier': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,v190_fresh,05,baseline,unresolved,False,False,False,,78,lazy,,6.668382749999978,6.655483,250000,,False,0,False,0,0,{},,,lower,paid cap,paid cap,150000
+9,8,292,292,2,1,0,1,0,v190_fresh,05,agenda,unresolved,False,False,False,,78,agenda,,4.374703866000004,4.350424,300000,,False,0,False,0,0,{},,,,paid cap,,0
+12,11,292,292,2,2,0,0,1,v190_fresh,05,no_reuse,unresolved,False,False,False,,78,agenda,,2.5630629559999534,2.554922,300000,,False,0,False,0,0,{},,,,paid cap,,0
+0,0,0,0,0,0,0,0,0,v190_fresh,06,baseline,unresolved,False,False,False,,1635312,lazy,,4.177978689000042,4.168378000000001,249999,,False,0,False,0,0,{},,,continuation,paid cap,paid cap,150000
+36,9,206,206,1,1,0,0,1,v190_fresh,06,agenda,certified_exact,True,True,True,1635312,1635312,agenda,,1.7340816710000126,1.722115,214052,,False,0,False,0,2,"{'injective': 1, 'lower': 1}",,,,,,0
+36,9,206,206,1,1,0,0,1,v190_fresh,06,no_reuse,certified_exact,True,True,True,1635312,1635312,agenda,,1.8237247730000945,1.810172,214052,,False,0,False,0,2,"{'injective': 1, 'lower': 1}",,,,,,0
+0,0,0,0,0,0,0,0,0,v190_fresh,07,baseline,unresolved,False,False,False,,8,lazy,,1.7175139189999982,1.7030689999999997,431,,False,0,False,0,0,{},,,lower,nonfinite domain,no certified affine chart,293
+5,4,0,0,0,0,0,0,0,v190_fresh,07,agenda,certified_exact,True,True,True,8,8,agenda,,2.6485530810000455,2.6436010000000003,592,,False,0,False,0,1,{'multi_chart': 1},,,,,,0
+5,4,0,0,0,0,0,0,0,v190_fresh,07,no_reuse,certified_exact,True,True,True,8,8,agenda,,2.3297256349999316,2.304596,592,,False,0,False,0,1,{'multi_chart': 1},,,,,,0
+0,0,0,0,0,0,0,0,0,v190_fresh,08,baseline,unresolved,False,False,False,,-4 + sqrt(-53 + 8*sqrt(62)) + sqrt(62),lazy,,1.8742184640000232,1.868329,424,,False,0,False,0,0,{},,,lower,nonfinite domain,no certified affine chart,281
+4,4,0,0,0,0,0,0,0,v190_fresh,08,agenda,unresolved,False,False,False,,-4 + sqrt(-53 + 8*sqrt(62)) + sqrt(62),agenda,,2.2775425229999655,2.2682919999999998,554,,False,0,False,0,0,{},,,,agenda exhausted,,0
+4,4,0,0,0,0,0,0,0,v190_fresh,08,no_reuse,unresolved,False,False,False,,-4 + sqrt(-53 + 8*sqrt(62)) + sqrt(62),agenda,,2.053070772999945,2.049146,554,,False,0,False,0,0,{},,,,agenda exhausted,,0
+0,0,0,0,0,0,0,0,0,v190_fresh,09,baseline,certified_exact,True,True,True,4,4,composed,,0.654591881999977,0.6531499999999999,10572,,False,0,False,0,3,"{'aggregate': 1, 'lower': 4, 'statistic': 4}",15,,,,,6373
+134,36,3,10,8,8,0,0,8,v190_fresh,09,agenda,certified_exact,True,True,True,4,4,agenda,,1.224114845000031,1.212669,12829,,False,0,False,0,3,"{'aggregate': 1, 'lower': 4, 'network': 1, 'statistic': 3}",,,,,,0
+134,36,3,10,8,8,0,0,8,v190_fresh,09,no_reuse,certified_exact,True,True,True,4,4,agenda,,1.0662923390000287,1.064238,12829,,False,0,False,0,3,"{'aggregate': 1, 'lower': 4, 'network': 1, 'statistic': 3}",,,,,,0
+0,0,0,0,0,0,0,0,0,v190_fresh,10,baseline,certified_exact,True,True,True,27020,27020,composed,,1.4962225450000233,1.493763,211586,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",8415,12700,,,,106081
+32,10,216,216,1,1,0,0,1,v190_fresh,10,agenda,certified_exact,True,True,True,27020,27020,agenda,,1.609632816000044,1.5975489999999999,224580,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",,,,,,0
+32,10,216,216,1,1,0,0,1,v190_fresh,10,no_reuse,certified_exact,True,True,True,27020,27020,agenda,,1.2117607310000267,1.189239,224580,,False,0,False,0,2,"{'lower': 1, 'statistic': 1}",,,,,,0
