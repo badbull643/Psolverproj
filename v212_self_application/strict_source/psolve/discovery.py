@@ -7,7 +7,7 @@ backpressure concern worklets, never a mathematical carrier or answer.
 """
 from . import base_objects as O,proof_rules as Q,syntax_growth as G,program_learning as L,programs as P,learned_dispatch as V,structural_tasks as T
 from .task_runtime import TaskRuntime
-from . import recursive_programs as R, information_tasks as I, representation_tasks as RP, service_learning as SL
+from . import recursive_programs as R, information_tasks as I, representation_tasks as RP, service_learning as SL, class_matching as CM
 from . import scoped_proof as C,context_space as CS,support_tasks as S,dependent_build as DB,typed_repair as TR
 from .worklets import Worklets
 from . import meta_policy as M,task_composition as F,meta_portfolio as MP
@@ -27,6 +27,7 @@ class Discovery:
         self.agenda=Worklets(a,m,config['frontier_states'],self.log)
         self.frontier=ProofFrontier(a,m,config['frontier_states'])
         self.equivalence=EqualityGraph(a,m,config['frontier_states'])
+        self.class_matches=CM.Book(a,m)
         self.aliases=AliasEvidence(a,m,config['frontier_states'])
         self.fragments=F.Book(a,m,config['frontier_states'])
         self.fail_scope={}
@@ -140,6 +141,12 @@ class Discovery:
         for key in tuple(g.jobs):
             j=self.agenda.jobs[key]
             self.fragments.discard(key)
+            if j is not winner and j.state.op=='worklet/context-class-match':
+                offer,=O.need(j.state,'worklet/context-class-match',1)
+                record=self.tasks.memo.get(t)
+                row=self.class_matches.retire(t,offer,record,self.tasks.memo)
+                self.log(dict(status='class_match_covered_by_other_route' if record is not None else 'class_match_cancelled_unmeasured',
+                              evidence=self.a.pack(row),paid=self.m.paid))
             child=self.agenda.remove(j,cancel=j is not winner,wake=False)
             if child is not None:
                 if self.tasks.detach(key) is not child:raise Invalid('cancelled dependency mismatch')
@@ -176,7 +183,9 @@ class Discovery:
         a=self.a;m=self.m;t=j.task;g=self.tasks.goal(t)
         original=C.claim_task(a,t);rule,payload,children=C.proof_parts(a,original,p)
         if p.op=='proof/step':self.equivalence.observe(p)
-        self.tasks.complete_proof(t,p)
+        record=self.tasks.complete_proof(t,p)
+        if p.op!='proof/step' and t.op=='task/prove' and g.op=='term/eq' and self.class_matches.observe(record,self.tasks.memo):
+            self.log(dict(status='scoped_equality_link_checked',result=a.pack(record),paid=m.paid))
         if learned:
             self.frontier.append(g,rule.atom,payload.args,tuple(O.need(x,'proof/step',4)[0] for x in children.args))
         elif t.op=='task/return':
@@ -244,6 +253,21 @@ class Discovery:
 
     def context_producer(self,j):
         a=self.a
+        if j.state.op=='worklet/context-class-match':
+            offer,=O.need(j.state,'worklet/context-class-match',1)
+            start=self.m.paid
+            p=self.class_matches.admitted(j.task,offer,self.tasks.memo)
+            # Each intermediate rewrite uses the existing checked transport
+            # rule, not a new trusted class-equality inference.
+            plan=offer.args[0]
+            for row in plan.args[2].args:
+                before,r,path,direction,after=row.args
+                self.frontier.append_scoped(before,C.TRANSPORT_RULE,(r.args[0].args[0],path,direction),(r.args[0],after))
+            self.settle(j,p)
+            result=self.tasks.memo[j.task]
+            self.class_matches.consume(j.task,offer,result,self.m.paid-start,self.tasks.memo,p)
+            self.log(dict(status='class_match_used',offer=a.pack(offer),result=a.pack(result),paid=self.m.paid))
+            return
         if self.agenda.backpressure(j):return
         space=self.contexts[self.tasks.context(j.task)];g=self.tasks.goal(j.task)
         i,=O.need(j.state,'worklet/context',1);edges=space.index.get(g,())
@@ -254,7 +278,14 @@ class Discovery:
             return
         if not space.advance():
             space.transport_to(g)
-            if i.atom>=len(space.index.get(g,())):self.finish_job(j)
+            if i.atom>=len(space.index.get(g,())):
+                # The existing direct context route gets its normal first
+                # opportunity; class matching only uses checked receipts.
+                offer=self.class_matches.offer(j.task,self.tasks.memo)
+                if offer is None:self.finish_job(j)
+                else:
+                    j.state=a.call('worklet/context-class-match',offer)
+                    self.log(dict(status='class_match_offered',offer=a.pack(offer),paid=self.m.paid))
 
     def library_producer(self,j):
         a=self.a;g=self.tasks.goal(j.task)
@@ -860,7 +891,7 @@ class Discovery:
                     self.meta_incumbent or none,self.meta_selection or none,a.atom(self.meta_used))
         return a.call('search/v212-fusion-snapshot',self.task,self.root,self.root_task,
             self.growth.snapshot(),a.call('library/program-bundle',self.learn.snapshot(),self.recursive.snapshot(),*((self.services.snapshot(),) if self.services.has_state() else ())),self.agenda.snapshot(),self.tasks.snapshot(),
-            self.frontier.snapshot(),self.equivalence.snapshot(),
+            self.frontier.snapshot(),(a.call('evidence/equality-runtime',self.equivalence.snapshot(),self.class_matches.snapshot()) if self.class_matches.has_state() else self.equivalence.snapshot()),
             a.seq(*(a.seq(t,a.datum(d)) for t,d in self.fail_scope.items())),
             a.datum(self.stats()),self.certificate if self.certificate is not None else a.atom(None),a.cache_state(),
             a.seq(*(space.snapshot() for space in self.contexts.values())),(a.call('information/runtime',a.atom(self.cut_attempted),self.information.snapshot()) if self.information.pending or self.information.attempted else a.atom(self.cut_attempted)),self.aliases.snapshot(),meta,self.fragments.snapshot())
@@ -926,7 +957,10 @@ class Discovery:
         for q in (*obj.tasks.active,*obj.tasks.memo,*obj.tasks.unresolved):
             if q.op=='task/information' and q not in obj.information.offers:raise Invalid('checkpoint unadmitted information request')
             if q.op=='task/representation' and not RP.admitted(a,q,obj.tasks.memo,obj.information.offers):raise Invalid('checkpoint unadmitted representation request')
+        class_wire=None
+        if equivalence.op=='evidence/equality-runtime':equivalence,class_wire=O.need(equivalence,'evidence/equality-runtime',2)
         obj.equivalence=EqualityGraph.restore(a,m,config['frontier_states'],equivalence)
+        obj.class_matches=CM.Book.restore(a,m,class_wire,obj.tasks.memo)
         obj.aliases=AliasEvidence.restore(a,m,config['frontier_states'],aliases)
         obj.fragments=F.Book.restore(a,m,config['frontier_states'],fragments,obj.tasks,obj.agenda)
         obj.fail_scope={r.args[0]:a.value(r.args[1]) for r in fail_scope.args}
@@ -1110,10 +1144,15 @@ class Discovery:
                     if rs.kind!='tuple' or type(cursor) is not int or not 0<=cursor<=len(rs.args) or type(wcursor) is not int or wcursor<0 or type(specific) is not bool or type(fallback) is not bool:
                         raise Invalid('checkpoint primitive producer')
                 elif j.lane=='context':
-                    i,=O.need(j.state,'worklet/context',1)
                     space=obj.contexts.get(obj.tasks.context(j.task))
-                    if space is None or type(i.atom) is not int or not 0<=i.atom<=len(space.index.get(goal,())):
-                        raise Invalid('context producer checkpoint')
+                    if space is None:raise Invalid('context producer checkpoint scope')
+                    if j.state.op=='worklet/context-class-match':
+                        offer,=O.need(j.state,'worklet/context-class-match',1)
+                        obj.class_matches.admitted(j.task,offer,obj.tasks.memo)
+                    else:
+                        i,=O.need(j.state,'worklet/context',1)
+                        if type(i.atom) is not int or not 0<=i.atom<=len(space.index.get(goal,())):
+                            raise Invalid('context producer checkpoint')
                 else:
                     plans,i=O.need(j.state,'worklet/library',2)
                     if type(i.atom) is not int or i.atom<0 or (plans is not a.atom(None) and (plans.kind!='tuple' or i.atom>len(plans.args) or any(r not in admitted for r in plans.args))):
@@ -1153,6 +1192,8 @@ class Discovery:
             repair_attempted=self.repair_attempted,meta_attempted=self.meta_attempted,meta_policy_active=bool(self.meta_lease),meta_lease_remaining=self.meta_lease,
             task_fragment_names=len(self.fragments.names),task_fragment_probes=sum(len(v) for v in self.fragments.probes.values()),
             task_fragment_closed=len(self.fragments.closed))
+        if self.class_matches.has_state():
+            out.update(scoped_equality_links=len(self.class_matches.sources),scoped_equality_scopes=len(self.class_matches.graphs),class_match_offers=len(self.class_matches.offers),class_match_uses=len(self.class_matches.uses),class_match_retired=len(self.class_matches.retired))
         if self.services.has_state():
             out.update(service_examples=len(self.services.examples),service_contracts=len(self.services.entries),service_offers=len(self.services.offers),service_uses=len(self.services.uses),service_refusals=len(self.services.refusals))
         if self.information.pending or self.information.attempted:
