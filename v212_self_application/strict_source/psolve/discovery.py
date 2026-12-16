@@ -7,7 +7,7 @@ backpressure concern worklets, never a mathematical carrier or answer.
 """
 from . import base_objects as O,proof_rules as Q,syntax_growth as G,program_learning as L,programs as P,learned_dispatch as V,structural_tasks as T
 from .task_runtime import TaskRuntime
-from . import scoped_proof as C,context_space as CS,support_tasks as S,dependent_build as DB
+from . import scoped_proof as C,context_space as CS,support_tasks as S,dependent_build as DB,typed_repair as TR
 from .worklets import Worklets
 from . import meta_policy as M,task_composition as F,meta_portfolio as MP
 from .proof_frontier import ProofFrontier
@@ -32,7 +32,7 @@ class Discovery:
         self.expansions=self.attempts=self.rejected=self.depth_limits=self.duplicates=0
         self.memo_hits=self.learned_hits=self.learned_rejected=self.solved=self.failed_count=self.pending_hits=0
         self.status='ready';self.certificate=None;self.active=None;self.acquisition=None
-        self.root_task=None
+        self.root_task=None;self.repair_attempted=False
         self.meta_attempted=False;self.meta_job=None;self.meta_lease=0
         self.meta_incumbent=None;self.meta_selection=None;self.meta_used=False
 
@@ -60,6 +60,9 @@ class Discovery:
             return
         if t.op=='task/support':
             self.agenda.spawn(t,'support','support',a.call('worklet/support'),priority)
+            return
+        if t.op=='task/repair':
+            self.agenda.spawn(t,'repair','repair-build',a.call('worklet/repair-build'),priority)
             return
         if t.op=='task/build':
             self.agenda.spawn(t,'return','build',a.call('worklet/build',a.seq()),priority)
@@ -319,7 +322,51 @@ class Discovery:
                 if definition is not None:self.log(dict(status='task_fragment_acquired',definition=a.pack(definition),paid=self.m.paid))
         elif kind not in ('open','pending'):
             self.propose_cut(j,needs.args,k,kind)
+            self.propose_repair(j,edge,k,kind)
             self.finish_job(j,'bounded dependency '+kind)
+
+    def propose_repair(self,j,edge,k,reason):
+        # One bounded alternative on a real root witness body obstruction,
+        # after its membership was checked. No failed child is disproved.
+        a=self.a;t=j.task;rule,_,needs=O.need(edge,'agenda/edge',3)
+        if self.repair_attempted or t is not self.root_task or j.lane!='primitive' or rule.atom!='exists-intro' or k!=1 or reason!='unresolved':return
+        if needs.args[0] not in self.tasks.memo or needs.args[1] not in self.tasks.unresolved:return
+        if self.tasks.context(t) is not C.empty(a):return
+        self.repair_attempted=True
+        try:
+            q=TR.request(a,self.m,t,edge,self.tasks.memo[needs.args[0]],self.tasks.unresolved[needs.args[1]],self.growth.pool)
+        except Invalid:q=None
+        if q is None:
+            self.log(dict(status='typed_repair_declined',reason='no bounded typed open syntax from blocked demand',task=a.pack(t),paid=self.m.paid));return
+        self.agenda.spawn(t,'repair','producer',a.call('worklet/repair',q,a.atom(None),a.atom(0)),j.priority)
+        self.log(dict(status='typed_repair_task_generated',task=a.pack(q),blocked=a.pack(needs.args[1]),paid=self.m.paid))
+
+    def repair_build_step(self,j):
+        a=self.a;r=self.tasks.complete_repair(j.task)
+        self.log(dict(status='typed_repair_candidates_checked',task=a.pack(j.task),result=a.pack(r),count=len(r.args[1].args[0].args),paid=self.m.paid))
+        self.close_group(j.task,j);self._wake_completed()
+
+    def repair_step(self,j):
+        a=self.a;q,r,i=O.need(j.state,'worklet/repair',3)
+        if r is a.atom(None):
+            TR.verify_pool(a,self.m,q,self.growth.pool)
+            kind,r=self.need_task(j,q,record=True)
+            if kind in ('open','pending'):return
+            if kind!='solved':self.finish_job(j,'bounded typed repair '+kind);return
+            j.state=a.call('worklet/repair',q,r,i);return
+        if self.tasks.memo.get(q) is not r:raise Invalid('foreign typed repair record')
+        rows,=O.need(r.args[1],'result/repair-candidates',1)
+        if i.atom>=len(rows.args):self.finish_job(j);return
+        if self.agenda.backpressure(j):return
+        candidate=rows.args[i.atom]
+        _,_,w=O.need(candidate,'repair/candidate',3)
+        j.state=a.call('worklet/repair',q,r,a.atom(i.atom+1))
+        # The original generator remains live; don't reoffer an exact term
+        # already admitted there. The repair worklet does not alter its pool.
+        if w in self.growth.seen:
+            self.log(dict(status='typed_repair_exact_repeat',candidate=a.pack(candidate),paid=self.m.paid));return
+        self.log(dict(status='typed_repair_candidate_proposed',candidate=a.pack(candidate),task=a.pack(j.task),paid=self.m.paid))
+        self.try_rule(j,'exists-intro',(w,))
 
     def propose_cut(self,j,needs,k,reason):
         """V17/V18 root-relative obstruction -> one bounded optional cut.
@@ -590,12 +637,14 @@ class Discovery:
             self.agenda.after_step(j,before);self.after_meta_lease(j);self.active=None;return
         if j.kind=='producer':
             if j.lane=='primitive':self.primitive(j)
+            elif j.lane=='repair':self.repair_step(j)
             elif j.lane=='context':self.context_producer(j)
             else:self.library_producer(j)
         elif j.kind=='edge':self.edge_step(j)
         elif j.kind=='program':self.program_step(j)
         elif j.kind=='return':self.return_step(j)
         elif j.kind=='build':self.build_step(j)
+        elif j.kind=='repair-build':self.repair_build_step(j)
         elif j.kind=='support':self.support_step(j)
         elif j.kind=='cut':self.cut_step(j)
         elif j.kind=='portfolio-request':self.portfolio_request_step(j)
@@ -685,16 +734,30 @@ class Discovery:
             raise Invalid('bounded outcome scope')
         if obj.tasks.completed:raise Invalid('checkpoint contains undelivered completions')
         if obj.tasks.goal(root_task) is not root:raise Invalid('root proof binding')
-        if set(obj.agenda.groups)!={t for t in obj.tasks.active if t.op in ('task/prove','task/return','task/support','task/policy','task/portfolio','task/build')}:
+        if set(obj.agenda.groups)!={t for t in obj.tasks.active if t.op in ('task/prove','task/return','task/support','task/policy','task/portfolio','task/build','task/repair')}:
             raise Invalid('checkpoint task/worklet groups mismatch')
+        stats=a.value(statistics);obj.repair_attempted=stats['repair_attempted']
+        if type(obj.repair_attempted) is not bool:raise Invalid('checkpoint repair flag')
+        repair_tasks=[q for q in (*obj.tasks.active,*obj.tasks.memo,*obj.tasks.unresolved) if q.op=='task/repair']
+        if len(repair_tasks)>1 or repair_tasks and not obj.repair_attempted:raise Invalid('checkpoint repair demand count')
+        for q in repair_tasks:
+            if TR.parts(a,None,q,obj.tasks.memo)[0] is not root_task:raise Invalid('checkpoint repair root')
+            TR.verify_pool(a,None,q,obj.growth.pool)
         admitted={entry.args[0] for entry in obj.learn.entries}
         for j in obj.agenda.jobs.values():
             link=obj.tasks.links.get(j.key);need=None;goal=obj.tasks.goal(j.task)
             if j.kind=='edge':
                 edge,k=O.need(j.state,'worklet/edge',2)
                 rule,payload,needs=O.need(edge,'agenda/edge',3)
-                if j.lane not in ('primitive','context') or rule.kind!='symbol' or rule.atom not in (*Q.HEADS,*C.CONTEXT_RULES,C.TRANSPORT_RULE) or payload.kind!='tuple' or needs.kind!='tuple' or type(k.atom) is not int or not 0<=k.atom<=len(needs.args):
+                if j.lane not in ('primitive','context','repair') or rule.kind!='symbol' or rule.atom not in (*Q.HEADS,*C.CONTEXT_RULES,C.TRANSPORT_RULE) or payload.kind!='tuple' or needs.kind!='tuple' or type(k.atom) is not int or not 0<=k.atom<=len(needs.args):
                     raise Invalid('checkpoint inference continuation')
+                if j.lane=='repair':
+                    if j.task is not root_task or rule.atom!='exists-intro' or not repair_tasks or repair_tasks[0] not in obj.tasks.memo:
+                        raise Invalid('checkpoint repair edge source')
+                    result=obj.tasks.memo[repair_tasks[0]]
+                    rows,=O.need(result.args[1],'result/repair-candidates',1)
+                    if len(payload.args)!=1 or not any(row.args[2] is payload.args[0] for row in rows.args):
+                        raise Invalid('checkpoint foreign repair candidate')
                 for sub in needs.args:
                     if sub.op!='task/prove' or obj.tasks.context(sub) is not obj.tasks.context(j.task):
                         raise Invalid('foreign inference scope')
@@ -743,6 +806,9 @@ class Discovery:
                     raise Invalid('foreign cut worklet')
                 if stage.atom and support not in obj.tasks.memo:raise Invalid('cut missing support result')
                 need=ret if stage.atom else support
+            elif j.kind=='repair-build':
+                if j.lane!='repair' or j.task.op!='task/repair' or j.state is not a.call('worklet/repair-build') or j.status=='waiting':raise Invalid('checkpoint repair construction')
+                TR.parts(a,None,j.task,obj.tasks.memo)
             elif j.kind=='build':
                 if j.lane!='return' or j.task.op!='task/build':raise Invalid('checkpoint construction worklet')
                 rows,=O.need(j.state,'worklet/build',1)
@@ -764,6 +830,18 @@ class Discovery:
                     if obj.tasks.memo.get(lift) is not first or C.return_request(a,j.task,first) is not second:
                         raise Invalid('checkpoint foreign return')
                     need=second
+            elif j.kind=='producer' and j.lane=='repair':
+                q,r,i=O.need(j.state,'worklet/repair',3)
+                if j.task is not root_task or not obj.repair_attempted or TR.parts(a,None,q,obj.tasks.memo)[0] is not j.task or type(i.atom) is not int or i.atom<0:
+                    raise Invalid('checkpoint typed repair producer')
+                TR.verify_pool(a,None,q,obj.growth.pool)
+                if r is none:
+                    if i.atom!=0:raise Invalid('checkpoint repair cursor without result')
+                    need=q
+                else:
+                    if obj.tasks.memo.get(q) is not r:raise Invalid('checkpoint repair result')
+                    rows,=O.need(r.args[1],'result/repair-candidates',1)
+                    if i.atom>len(rows.args):raise Invalid('checkpoint repair cursor')
             else:
                 if j.status=='waiting':raise Invalid('producer cannot await proof')
                 if j.lane=='primitive':
@@ -811,6 +889,6 @@ class Discovery:
             grammar_trial_records=len(self.growth.trials) if self.growth else 0,
             grammar_named_probe_records=len(self.growth.use_evidence) if self.growth else 0,
             alias_prefix_records=len(self.aliases.rows),alias_deferrals=len(self.aliases.deferred),
-            meta_attempted=self.meta_attempted,meta_policy_active=bool(self.meta_lease),meta_lease_remaining=self.meta_lease,
+            repair_attempted=self.repair_attempted,meta_attempted=self.meta_attempted,meta_policy_active=bool(self.meta_lease),meta_lease_remaining=self.meta_lease,
             task_fragment_names=len(self.fragments.names),task_fragment_probes=sum(len(v) for v in self.fragments.probes.values()),
             task_fragment_closed=len(self.fragments.closed))

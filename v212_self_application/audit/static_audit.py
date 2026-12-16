@@ -6,7 +6,7 @@ allowed={'__init__','base_engine','base_objects','compositional_objects','gramma
          'mission','program_kernel','reasoning','residual_unified','structural_identity','terms','patterns',
          'elementary','proof_rules','syntax_growth','discovery','worker','programs',
          'contextual','curriculum','definition_growth','finite_map','induce_core','learned_dispatch','portfolio','program_learning','structural_runtime','structural_tasks',
-         'task_runtime','proof_frontier','equivalence_graph','worklets','scoped_proof','context_space','support_tasks','alias_evidence','meta_policy','task_composition','curriculum_worker','acquisition_evidence','selective_activation','meta_portfolio','meta_economics','dependent_build'}
+         'task_runtime','proof_frontier','equivalence_graph','worklets','scoped_proof','context_space','support_tasks','alias_evidence','meta_policy','task_composition','curriculum_worker','acquisition_evidence','selective_activation','meta_portfolio','meta_economics','dependent_build','typed_repair'}
 std={'dataclasses','fractions','json','collections','time','ast','hashlib','operator','itertools',
      'argparse','os','resource','pathlib','heapq'}
 deny={'scalar','evaluate_term','semantic_prepare','semantic_complete','finite','iterate','compile_term',
@@ -48,11 +48,17 @@ assert set(heads)=={'truth','and-intro','or-left','or-right','exists-intro','int
 dispatch=(root/'learned_dispatch.py').read_text()
 assert 'proof-local-prepare' in dispatch and 'self.primitives' not in dispatch and 'compile_rules' not in dispatch
 assert not any((root/n).exists() for n in ('semantic.py','lean_engine.py','base_ring.py','compact.py','symbolic_fibre.py'))
+# CP14: the repair producer may inspect syntax and call existing structural
+# proof preparation, but may not even call the local elementary evaluator.
+repair=ast.parse((root/'typed_repair.py').read_bytes())
+repair_calls={n.func.attr for n in ast.walk(repair) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute)}
+assert not repair_calls.intersection({'step','fast','evaluate','scalar','vector','vector_eval','finite_bool','necessary_support','domain_values','solve','native','compile_term'}),repair_calls
+
 # Compare exact inherited files (including V210 B objects) against F3.
 old=root.parents[2]/'v211_full_structure'/'strict_source'/'psolve'
 unchanged=[];modified=[]
 for f in sorted(old.glob('*.py')):
     (unchanged if f.read_bytes()==(root/f.name).read_bytes() else modified).append(f.name)
 assert modified==['curriculum.py','discovery.py','learned_dispatch.py','structural_runtime.py','syntax_growth.py','worker.py'],modified
-print(json.dumps(dict(inherited_byte_identical=unchanged,inherited_modified=modified,files=rows,host_registry=['proof-local-prepare'],mathematical_step_signatures=signatures,logical_heads=heads,
+print(json.dumps(dict(inherited_byte_identical=unchanged,inherited_modified=modified,files=rows,host_registry=['proof-local-prepare'],mathematical_step_signatures=signatures,logical_heads=heads,typed_repair_denied_evaluator_calls_absent=True,
     limitations='Static inventory and denied-import/name checks only, not an independently proved semantic or OS isolation guarantee.'),indent=2))

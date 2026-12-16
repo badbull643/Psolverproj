@@ -7,7 +7,7 @@ No inherited mathematical adapter or evaluator is available.
 """
 from . import base_objects as O, base_engine as B, structural_tasks as T
 from . import proof_rules as Q, programs as P, scoped_proof as C, support_tasks as S
-from . import meta_policy as M, task_composition as F, meta_portfolio as MP, dependent_build as DB
+from . import meta_policy as M, task_composition as F, meta_portfolio as MP, dependent_build as DB, typed_repair as TR
 from .program_kernel import Invalid
 from .residual_unified import Stop
 
@@ -27,11 +27,11 @@ class TaskRuntime:
 
     def goal(self,t):
         if t.op in ('task/evaluate','task/reduce','task/subtask','task/name'):t=self.leaf(t)
-        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build') else t)[0]
+        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build','task/repair') else t)[0]
 
     def context(self,t):
         if t.op in ('task/evaluate','task/reduce','task/subtask','task/name'):t=self.leaf(t)
-        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build') else t)[1]
+        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build','task/repair') else t)[1]
 
     def leaf(self,t):
         # Structural wrapper traversal only; no solved dependency supplied.
@@ -52,7 +52,7 @@ class TaskRuntime:
 
     def is_active(self,t):return t in self._active
 
-    def child(self,t):
+    def child(self,t,verification=False):
         a=self.a
         if t.op=='task/evaluate':return T.frozen(a,t)
         if t.op=='task/reduce':
@@ -66,6 +66,7 @@ class TaskRuntime:
         if t.op=='task/portfolio':MP.parts(a,t);return None
         if t.op=='task/fuse':F.parts(a,t);return None
         if t.op=='task/build':DB.parts(a,t);return None
+        if t.op=='task/repair':TR.parts(a,None if verification else self.m,t,self.memo);return None
         if t.op in ('task/prove','task/return'):
             C.validate_task(a,t)
             if t.op=='task/return':
@@ -130,6 +131,9 @@ class TaskRuntime:
         if parent is None:
             if self._active:raise Invalid('root while tasks are active')
         elif parent not in self._active:raise Invalid('request parent not active')
+        if t.op=='task/repair':
+            if parent is None or parent is not t.args[0] or wrapper or owner is None:
+                raise Invalid('repair requires actual consuming proof worklet')
         if t.op=='task/fuse':
             consumer,job,*_=F.parts(self.a,t)
             if parent is None or parent is not consumer or wrapper or owner is not job:
@@ -278,6 +282,12 @@ class TaskRuntime:
         r=self._record(t,C.result_value(a,t),p);self._return_to_wrappers(t,r)
         return r
 
+    def complete_repair(self,t):
+        self._top(t);p=TR.compute(self.a,self.m,t,self.memo)
+        v=TR.binding(self.a,self.m,t,p,self.memo)
+        r=self._record(t,v,p);self._return_to_wrappers(t,r)
+        return r
+
     def complete_build(self,t,rows):
         self._top(t);p=DB.certificate(self.a,self.m,t,rows,self.memo)
         v=DB.binding(self.a,self.m,t,p,self.memo)
@@ -349,9 +359,11 @@ class TaskRuntime:
         for r in memo.args:
             t,v,p=O.need(r,'task/result',3)
             if t in o.memo:raise Invalid('duplicate task result')
-            c=o.child(t)
+            c=o.child(t,verification=True)
             if c is None and t.op=='task/support':
                 if v is not S.binding(a,t,p):raise Invalid('checkpoint support binding')
+            elif c is None and t.op=='task/repair':
+                if v is not TR.binding(a,None,t,p,o.memo):raise Invalid('checkpoint typed repair binding')
             elif c is None and t.op=='task/build':
                 if v is not DB.binding(a,None,t,p,o.memo):raise Invalid('checkpoint construction binding')
             elif c is None and t.op=='task/fuse':
