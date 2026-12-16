@@ -1,0 +1,133 @@
+{
+  "scope": "exposed engineering ablation; suppress only CP16 proposal, prior CP4 cuts unchanged",
+  "primary_discovery": false,
+  "rows": [
+    {
+      "fixture": "distinct-open-debts",
+      "information_active": false,
+      "status": "unresolved",
+      "paid": 5817,
+      "expansions": 56,
+      "information_attempts": 0,
+      "information_reports": 0,
+      "new_return_requests": 0,
+      "profile_labels": [],
+      "verified": false
+    },
+    {
+      "fixture": "distinct-open-debts",
+      "information_active": true,
+      "status": "unresolved",
+      "paid": 11798,
+      "expansions": 101,
+      "information_attempts": 1,
+      "information_reports": 1,
+      "new_return_requests": 2,
+      "profile_labels": [
+        "different-observed-debt"
+      ],
+      "verified": false
+    },
+    {
+      "fixture": "same-open-debt",
+      "information_active": false,
+      "status": "unresolved",
+      "paid": 5606,
+      "expansions": 53,
+      "information_attempts": 0,
+      "information_reports": 0,
+      "new_return_requests": 0,
+      "profile_labels": [],
+      "verified": false
+    },
+    {
+      "fixture": "same-open-debt",
+      "information_active": true,
+      "status": "unresolved",
+      "paid": 9377,
+      "expansions": 78,
+      "information_attempts": 1,
+      "information_reports": 1,
+      "new_return_requests": 1,
+      "profile_labels": [
+        "same-observed-debt"
+      ],
+      "verified": false
+    },
+    {
+      "fixture": "two-nested-profiles",
+      "information_active": false,
+      "status": "unresolved",
+      "paid": 3054,
+      "expansions": 36,
+      "information_attempts": 0,
+      "information_reports": 0,
+      "new_return_requests": 0,
+      "profile_labels": [],
+      "verified": false
+    },
+    {
+      "fixture": "two-nested-profiles",
+      "information_active": true,
+      "status": "unresolved",
+      "paid": 5138,
+      "expansions": 44,
+      "information_attempts": 2,
+      "information_reports": 2,
+      "new_return_requests": 0,
+      "profile_labels": [
+        "different-observed-debt",
+        "different-observed-debt"
+      ],
+      "verified": false
+    },
+    {
+      "fixture": "direct-positive",
+      "information_active": false,
+      "status": "certificate_candidate",
+      "paid": 5627,
+      "expansions": 48,
+      "information_attempts": 0,
+      "information_reports": 0,
+      "new_return_requests": 0,
+      "profile_labels": [],
+      "verified": true
+    },
+    {
+      "fixture": "direct-positive",
+      "information_active": true,
+      "status": "certificate_candidate",
+      "paid": 5646,
+      "expansions": 48,
+      "information_attempts": 0,
+      "information_reports": 0,
+      "new_return_requests": 0,
+      "profile_labels": [],
+      "verified": true
+    },
+    {
+      "fixture": "single-route",
+      "information_active": false,
+      "status": "unresolved",
+      "paid": 4810,
+      "expansions": 53,
+      "information_attempts": 0,
+      "information_reports": 0,
+      "new_return_requests": 0,
+      "profile_labels": [],
+      "verified": false
+    },
+    {
+      "fixture": "single-route",
+      "information_active": true,
+      "status": "unresolved",
+      "paid": 4810,
+      "expansions": 53,
+      "information_attempts": 0,
+      "information_reports": 0,
+      "new_return_requests": 0,
+      "profile_labels": [],
+      "verified": false
+    }
+  ]
+}
