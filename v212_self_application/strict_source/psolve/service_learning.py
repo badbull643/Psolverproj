@@ -16,11 +16,29 @@ MAX_TRACE_NODES=512
 ERRORS=(Invalid,I.CannotInduce)
 
 
+# CP24 permits zero/one-dependency traces for explicitly typed new
+# interfaces. Existing CP21 route/cost accounting is unchanged otherwise.
+def typed_interface(a,d):
+    pending=[d.args[0],d.args[3]];seen=set()
+    while pending:
+        a.pay('service_interface_visit');x=pending.pop()
+        if x in seen:continue
+        seen.add(x)
+        if x.op in ('type/type','type/callable','type/relation','type/service-request','type/service-result','type/result-of','type/variant'):
+            return True
+        if x.kind=='tuple' or x.op in ('type/tuple','type/tagged'):pending.extend(x.args)
+    return False
+
+
+def trace_length(a,d,n):
+    return 2<=n<=DB.MAX_STEPS or 0<=n<2 and typed_interface(a,d)
+
+
 def source(a,m,r,memo):
     t,v,p=DB.checked(r,memo)
     anchor,d,args=O.need(t,'task/service',3)
     _,rows,out=O.need(p,'evidence/checked-construction',3)
-    if rows.kind!='tuple' or not 2<=len(rows.args)<=DB.MAX_STEPS or len(args.args)>=DB.MAX_STEPS:
+    if rows.kind!='tuple' or not trace_length(a,d,len(rows.args)) or len(args.args)>=DB.MAX_STEPS:
         raise Invalid('service trace interface bound')
     # Avoid arbitrary-size inspection, even on existing checked objects.
     pending=[r];seen=set()
@@ -172,7 +190,7 @@ class Book:
         if not self.cap or len(self.entries)>=self.cap:return None
         # Only live checked multi-request service records enter this library.
         t=r.args[0]
-        if t.op!='task/service' or not 2<=len(r.args[2].args[1].args)<=DB.MAX_STEPS:return None
+        if t.op!='task/service' or not trace_length(a,t.args[1],len(r.args[2].args[1].args)):return None
         try:
             t,rows,out=source(a,m,r,memo);k=key(a,t,rows)
             if k in self.entries:return None
@@ -196,7 +214,11 @@ class Book:
                 # Cheap open applicability check: compare first actual
                 # request and guard; later steps are independently checked.
                 first=DB.next_request(a,m,t,(),memo)
-                if first is None or DB.next_request(a,m,q,(),memo) is not first:continue
+                if DB.next_request(a,m,q,(),memo) is not first:continue
+                if first is None:
+                    # Zero-step output is a named constructor, checked against
+                    # direct execution on this new demand before offering.
+                    verify_result(a,m,t,entry,(),memo)
             except ERRORS:continue
             o=a.seq(t,entry);self.offers.append(o);return o
         return None
@@ -258,7 +280,8 @@ class Book:
                 raise Invalid('service trace checkpoint offer')
             t,entry=o.args;q=invocation(a,t,entry)
             first=DB.next_request(a,m,t,(),memo)
-            if first is None or DB.next_request(a,m,q,(),memo) is not first:raise Invalid('service checkpoint offer applicability')
+            if DB.next_request(a,m,q,(),memo) is not first:raise Invalid('service checkpoint offer applicability')
+            if first is None:verify_result(a,m,t,entry,(),memo)
             b.offers.append(o)
         for row in uses.args:
             if row.kind!='tuple' or len(row.args)!=2:raise Invalid('service use checkpoint row')

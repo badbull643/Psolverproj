@@ -13,7 +13,8 @@ MAX_DEPTH=8
 # name is the canonical B object containing its entire body, not a host
 # method name, an oracle pointer, or evidence that any call will succeed.
 TYPES=('type/object','type/proof-request','type/receipt','type/name-receipt',
-       'type/atom','type/symbol','type/tuple','type/tagged','type/service')
+       'type/atom','type/symbol','type/tuple','type/tagged','type/service',
+       'type/type','type/callable','type/relation','type/service-request','type/service-result','type/result-of','type/variant')
 
 
 def type_shape(a,t,depth=0):
@@ -27,15 +28,74 @@ def type_shape(a,t,depth=0):
         tag,xs=O.need(t,t.op,2)
         if tag.kind!='symbol' or not tag.atom.startswith('object/') or xs.kind!='tuple' or len(xs.args)>MAX_STEPS:raise Invalid('structural object type')
         for x in xs.args:type_shape(a,x,depth+1)
+    elif t.op in ('type/callable','type/relation'):
+        xs,out=O.need(t,t.op,2)
+        if xs.kind!='tuple' or len(xs.args)>MAX_STEPS:raise Invalid('callable input vector')
+        for x in (*xs.args,out):type_shape(a,x,depth+1)
+        # Relation names construct scoped proof requests, never truth values.
+        if t.op=='type/relation' and out is not a.call('type/proof-request'):
+            raise Invalid('relation must return a proof request')
+    elif t.op in ('type/service-request','type/service-result'):
+        signature,=O.need(t,t.op,1)
+        if signature.op not in ('type/callable','type/relation'):raise Invalid('service signature type')
+        type_shape(a,signature,depth+1)
+    elif t.op=='type/result-of':
+        q,value=O.need(t,t.op,2)
+        # A dependent envelope identifies an existing runtime request.
+        # This descriptor alone never opens or certifies that request.
+        if q.op not in ('task/prove','task/return','task/subtask','task/name','task/build','task/service'):
+            raise Invalid('dependent result request kind')
+        type_shape(a,value,depth+1)
+    elif t.op=='type/variant':
+        xs,=O.need(t,t.op,1)
+        if xs.kind!='tuple' or not 2<=len(xs.args)<=MAX_STEPS or len(set(xs.args))!=len(xs.args):
+            raise Invalid('variant alternatives')
+        for x in xs.args:type_shape(a,x,depth+1)
     else:O.need(t,t.op,0)
 
 
-def typecheck(a,m,t,v,memo):
+def callable_check(a,t,d):
+    types,_,_,ot=template_shape(a,d)
+    if t.args!=(types,ot):raise Invalid('callable signature mismatch')
+
+
+def typecheck(a,m,t,v,memo,depth=0):
+    if depth>=MAX_DEPTH:raise Invalid('structural value type depth')
     if m is not None:m.pay('B_service_typecheck')
     if t.op=='type/object':return
     if t.op=='type/atom' and v.kind=='atom':return
     if t.op=='type/symbol' and v.kind=='symbol':return
     if t.op=='type/service':template_shape(a,v);return
+    if t.op=='type/type':type_shape(a,v,depth+1);return
+    if t.op in ('type/callable','type/relation'):
+        callable_check(a,t,v);return
+    if t.op in ('type/service-request','type/service-result'):
+        signature,=t.args
+        q=v
+        if t.op=='type/service-result':
+            q,data,_=O.need(v,'task/result',3)
+            if memo is not None:checked(v,memo)
+        anchor,d,args=O.need(q,'task/service',3)
+        O.need(anchor,'task/prove',2);C.validate_task(a,anchor)
+        callable_check(a,signature,d)
+        ts,ot=signature.args
+        if args.kind!='tuple' or len(args.args)!=len(ts.args):raise Invalid('typed request arguments')
+        for ty,x in zip(ts.args,args.args):typecheck(a,m,ty,x,memo,depth+1)
+        if t.op=='type/service-result':
+            raw,=O.need(data,'result/checked-service',1)
+            typecheck(a,m,ot,raw,memo,depth+1)
+        return
+    if t.op=='type/result-of':
+        q,value=O.need(t,t.op,2)
+        actual,raw,_=O.need(v,'task/result',3)
+        if actual is not q:raise Invalid('dependent result request mismatch')
+        if memo is not None:checked(v,memo)
+        typecheck(a,m,value,raw,memo,depth+1);return
+    if t.op=='type/variant':
+        for ty in t.args[0].args:
+            try:typecheck(a,m,ty,v,memo,depth+1);return
+            except Invalid:pass
+        raise Invalid('no structural variant matches')
     if t.op=='type/proof-request':
         O.need(v,'task/prove',2);C.validate_task(a,v);return
     if t.op in ('type/receipt','type/name-receipt'):
@@ -49,7 +109,7 @@ def typecheck(a,m,t,v,memo):
         xs=t.args[1].args
     else:raise Invalid('structural value type mismatch')
     if len(xs)!=len(v.args):raise Invalid('structural tuple/object arity')
-    for x,y in zip(xs,v.args):typecheck(a,m,x,y,memo)
+    for x,y in zip(xs,v.args):typecheck(a,m,x,y,memo,depth+1)
 
 
 def definition_parts(a,d):
@@ -102,13 +162,13 @@ def instantiate(a,e,args,n,depth=0):
     elif e.op=='build/choose-tag':
         x,tag,yes,no=O.need(e,e.op,4)
         r=a.call(e.op,instantiate(a,x,args,n,depth+1),tag,instantiate(a,yes,args,n,depth+1),instantiate(a,no,args,n,depth+1))
-    elif e.op in ('build/checked-return','build/invoke','build/proof-request','build/record','build/define-service'):
+    elif e.op in ('build/checked-return','build/invoke','build/proof-request','build/record','build/define-service','build/typed-invoke','build/typed-value','build/learn-service','build/record-from','build/type'):
         if e.op=='build/record':
             tag,xs=O.need(e,e.op,2)
             if xs.kind!='tuple' or len(xs.args)>MAX_STEPS:raise Invalid('service object bound')
             r=a.call(e.op,tag,a.seq(*(instantiate(a,x,args,n,depth+1) for x in xs.args)))
         else:
-            xs=O.need(e,e.op,2 if e.op=='build/proof-request' else 4 if e.op=='build/define-service' else 3)
+            xs=O.need(e,e.op,2 if e.op in ('build/proof-request','build/typed-value','build/learn-service','build/record-from','build/type') else 4 if e.op in ('build/define-service','build/typed-invoke') else 3)
             r=a.call(e.op,*(instantiate(a,x,args,n,depth+1) for x in xs))
     else:raise Invalid('unsupported service template expression')
     validate(r,n,depth);return r
@@ -177,8 +237,8 @@ def validate(e,n,depth=0):
         if tag.kind!='symbol' or not tag.atom.startswith('object/'):raise Invalid('structural choice tag')
         for y in (x,yes,no):validate(y,n,depth+1)
         return
-    if e.op in ('build/invoke','build/checked-return','build/proof-request','build/define-service'):
-        for x in O.need(e,e.op,2 if e.op=='build/proof-request' else 4 if e.op=='build/define-service' else 3):validate(x,n,depth+1)
+    if e.op in ('build/invoke','build/checked-return','build/proof-request','build/define-service','build/typed-invoke','build/typed-value','build/learn-service','build/record-from','build/type'):
+        for x in O.need(e,e.op,2 if e.op in ('build/proof-request','build/typed-value','build/learn-service','build/record-from','build/type') else 4 if e.op in ('build/define-service','build/typed-invoke') else 3):validate(x,n,depth+1)
         return
     if e.op=='build/record':
         tag,xs=O.need(e,e.op,2)
@@ -208,6 +268,39 @@ def resolve(a,m,e,rows,memo):
         return a.call('task/subtask',resolve(a,m,e.args[0],rows,memo))
     if e.op=='build/record':
         tag,xs=e.args;return a.call(tag.atom,*(resolve(a,m,x,rows,memo) for x in xs.args))
+    if e.op=='build/record-from':
+        tag,xs=(resolve(a,m,x,rows,memo) for x in e.args)
+        if tag.kind!='symbol' or not tag.atom.startswith('object/') or xs.kind!='tuple' or len(xs.args)>MAX_STEPS:
+            raise Invalid('dynamic record constructor')
+        return a.call(tag.atom,*xs.args)
+    if e.op=='build/type':
+        tag,xs=(resolve(a,m,x,rows,memo) for x in e.args)
+        if tag.kind!='symbol' or tag.atom not in TYPES or xs.kind!='tuple' or len(xs.args)>MAX_STEPS:
+            raise Invalid('dynamic type constructor')
+        ty=a.call(tag.atom,*xs.args);type_shape(a,ty);return ty
+    if e.op=='build/typed-value':
+        r,ty=(resolve(a,m,x,rows,memo) for x in e.args)
+        type_shape(a,ty)
+        if ty.op not in ('type/service-result','type/result-of'):
+            raise Invalid('typed value requires a result contract')
+        checked(r,memo);typecheck(a,m,ty,r,memo)
+        return O.need(r.args[1],'result/checked-service',1)[0] if ty.op=='type/service-result' else r.args[1]
+    if e.op=='build/learn-service':
+        # Existing CP21 joint trace induction, now reified as an executable
+        # name by the B engine itself. No copied constants or native hosts.
+        from . import service_learning as SL
+        r0,r1=(resolve(a,m,x,rows,memo) for x in e.args)
+        try:return SL.derive(a,m,r0,r1,memo)
+        except SL.ERRORS as exc:raise Invalid('structural grammar induction refused') from exc
+    if e.op=='build/typed-invoke':
+        anchor,d,args,signature=(resolve(a,m,x,rows,memo) for x in e.args)
+        type_shape(a,signature)
+        if signature.op not in ('type/callable','type/relation'):raise Invalid('typed invocation signature')
+        callable_check(a,signature,d)
+        if args.kind!='tuple':raise Invalid('typed invocation argument vector')
+        q=service_task(a,anchor,d,args.args)
+        typecheck(a,m,a.call('type/service-request',signature),q,memo)
+        return q
     if e.op=='build/choose-tag':
         x,tag,yes,no=e.args
         v=resolve(a,m,x,rows,memo)
@@ -357,7 +450,7 @@ def abstract_plan(a,t,outtype):
         if e.op=='build/return-request':return a.call('build/checked-return',operand(e.args[0]),go(e.args[1]),go(e.args[2]))
         if e.op=='build/record':return a.call(e.op,e.args[0],a.seq(*(go(x) for x in e.args[1].args)))
         if e.op=='build/choose-tag':return a.call(e.op,go(e.args[0]),e.args[1],go(e.args[2]),go(e.args[3]))
-        if e.op in ('build/invoke','build/checked-return','build/proof-request','build/define-service'):
+        if e.op in ('build/invoke','build/checked-return','build/proof-request','build/define-service','build/typed-invoke','build/typed-value','build/learn-service','build/record-from','build/type'):
             return a.call(e.op,*(go(x) for x in e.args))
         raise Invalid('unsupported structural abstraction')
     body=tuple(go(x) for x in steps);result=go(out)

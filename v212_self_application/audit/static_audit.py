@@ -67,9 +67,13 @@ assert not representation_calls.intersection({'step','fast','evaluate','scalar',
 # scoped proof-request/return constructors; no mathematical helper surface.
 service=ast.parse((root/'dependent_build.py').read_bytes())
 service_imports={x.name for n in ast.walk(service) if isinstance(n,ast.ImportFrom) and n.level and n.module is None for x in n.names}
-assert service_imports=={'base_objects','scoped_proof'},service_imports
+assert service_imports=={'base_objects','scoped_proof','service_learning'},service_imports
 service_scope_calls={n.func.attr for n in ast.walk(service) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and isinstance(n.func.value,ast.Name) and n.func.value.id=='C'}
 assert service_scope_calls=={'task','validate_task','claim_task','goal_context','return_request'},service_scope_calls
+service_calls={n.func.attr for n in ast.walk(service) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute)}
+assert not service_calls.intersection({'step','fast','evaluate','scalar','vector','vector_eval','finite_bool','necessary_support','domain_values','solve','native','compile_term'}),service_calls
+# CP24 structural naming may invoke only existing checked trace derivation.
+assert {n.func.attr for n in ast.walk(service) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and isinstance(n.func.value,ast.Name) and n.func.value.id=='SL'}=={'derive'}
 # CP21 acquired service traces may only use structural dataflow induction,
 # existing typed service contracts and the exact scoped return constructor.
 trace=ast.parse((root/'service_learning.py').read_bytes())
@@ -104,5 +108,5 @@ unchanged=[];modified=[]
 for f in sorted(old.glob('*.py')):
     (unchanged if f.read_bytes()==(root/f.name).read_bytes() else modified).append(f.name)
 assert modified==['curriculum.py','discovery.py','learned_dispatch.py','structural_runtime.py','syntax_growth.py','worker.py'],modified
-print(json.dumps(dict(inherited_byte_identical=unchanged,inherited_modified=modified,files=rows,host_registry=['proof-local-prepare'],mathematical_step_signatures=signatures,logical_heads=heads,typed_repair_denied_evaluator_calls_absent=True,recursive_programs_denied_evaluator_calls_absent=True,information_tasks_denied_evaluator_calls_absent=True,representation_tasks_denied_evaluator_calls_absent=True,service_learning_denied_evaluator_calls_absent=True,class_matching_denied_evaluator_calls_absent=True,interface_reuse_denied_evaluator_calls_absent=True,
+print(json.dumps(dict(inherited_byte_identical=unchanged,inherited_modified=modified,files=rows,host_registry=['proof-local-prepare'],mathematical_step_signatures=signatures,logical_heads=heads,typed_repair_denied_evaluator_calls_absent=True,recursive_programs_denied_evaluator_calls_absent=True,information_tasks_denied_evaluator_calls_absent=True,representation_tasks_denied_evaluator_calls_absent=True,service_learning_denied_evaluator_calls_absent=True,typed_service_denied_evaluator_calls_absent=True,class_matching_denied_evaluator_calls_absent=True,interface_reuse_denied_evaluator_calls_absent=True,
     limitations='Static inventory and denied-import/name checks only, not an independently proved semantic or OS isolation guarantee.'),indent=2))
