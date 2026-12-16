@@ -48,7 +48,7 @@ def type_shape(a,t,depth=0):
         q,value=O.need(t,t.op,2)
         # A dependent envelope identifies an existing runtime request.
         # This descriptor alone never opens or certifies that request.
-        if q.op not in ('task/prove','task/return','task/subtask','task/name','task/build','task/service','task/synthesize','task/recursive-call','task/support','task/information','task/representation','task/policy','task/portfolio'):
+        if q.op not in ('task/prove','task/return','task/subtask','task/name','task/build','task/service','task/synthesize','task/recursive-call','task/support','task/information','task/representation','task/policy','task/portfolio','task/construction-policy'):
             raise Invalid('dependent result request kind')
         type_shape(a,value,depth+1)
     elif t.op=='type/variant':
@@ -463,11 +463,18 @@ def certificate(a,m,t,rows,memo):
     if t.op=='task/service':typecheck(a,m,t.args[1].args[3],v,memo)
     return a.call('evidence/checked-construction',t,a.seq(*rows),v)
 
+def result(a,t,p):
+    # Project only the immediately computed checked certificate at atomic
+    # settlement. Restore and external consumers still call binding.
+    _,_,v=O.need(p,'evidence/checked-construction',3)
+    return a.call('result/checked-service' if t.op=='task/service' else 'result/checked-construction',v)
+
+
 def binding(a,m,t,p,memo):
     bound,rows,v=O.need(p,'evidence/checked-construction',3)
     if bound is not t or rows.kind!='tuple':raise Invalid('foreign construction evidence')
     if certificate(a,m,t,rows.args,memo) is not p:raise Invalid('construction result differs from execution')
-    return a.call('result/checked-service' if t.op=='task/service' else 'result/checked-construction',v)
+    return result(a,t,p)
 
 
 def abstract_plan(a,t,outtype):

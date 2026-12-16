@@ -10,7 +10,7 @@ from .task_runtime import TaskRuntime
 from . import recursive_programs as R, information_tasks as I, representation_tasks as RP, service_learning as SL, class_matching as CM, interface_reuse as IR
 from . import scoped_proof as C,context_space as CS,support_tasks as S,dependent_build as DB,typed_repair as TR
 from .worklets import Worklets
-from . import construction as GC, reasoning_bridge as RB
+from . import construction as GC, reasoning_bridge as RB, construction_policy as SP
 from . import meta_policy as M,task_composition as F,meta_portfolio as MP
 from .proof_frontier import ProofFrontier
 from .equivalence_graph import EqualityGraph
@@ -80,8 +80,19 @@ class Discovery:
         if t.op=='task/repair':
             self.agenda.spawn(t,'repair','repair-build',a.call('worklet/repair-build'),priority)
             return
+        if t.op=='task/construction-policy':
+            self.agenda.spawn(t,'return','construction-policy',a.call('worklet/construction-policy',a.seq()),priority)
+            return
         if t.op=='task/synthesize':
-            self.agenda.spawn(t,'return','synthesis',GC.state(a,t,self.tasks.memo),priority)
+            choice=SP.opportunity(a,self.m,t,self.tasks.memo,self.tasks.active,self.tasks.unresolved) if self.config.get('structural_self_optimization',True) else None
+            if choice is None:state=GC.state(a,t,self.tasks.memo)
+            elif choice.op=='task/result':
+                state=GC.frontier_state(a,t,self.tasks.memo,choice)
+                self.log(dict(status='construction_policy_reused',task=a.pack(t),policy=a.pack(choice),paid=self.m.paid))
+            else:
+                state=a.call('worklet/synthesis-policy',choice)
+                self.log(dict(status='construction_policy_demand',task=a.pack(t),request=a.pack(choice),paid=self.m.paid))
+            self.agenda.spawn(t,'return','synthesis',state,priority)
             return
         if t.op in ('task/build','task/service'):
             offer=self.services.offer(t,self.tasks.memo)
@@ -665,10 +676,41 @@ class Discovery:
                 j.state=a.call('worklet/build',rows)
             else:self.finish_job(j,'bounded construction dependency '+kind)
 
+    def construction_policy_step(self,j):
+        a=self.a;t=j.task;rows,=O.need(j.state,'worklet/construction-policy',1)
+        base,candidate=t.args[5:7]
+        if len(rows.args)<2:
+            arm=(base,candidate)[len(rows.args)]
+            row=self.tasks.construction_policy_arm(t,arm)
+            j.state=a.call('worklet/construction-policy',a.seq(*rows.args,row))
+            self.log(dict(status='construction_policy_trial',task=a.pack(t),report=a.pack(row),paid=self.m.paid))
+            return
+        r=self.tasks.complete_construction_policy(t,rows.args)
+        self.log(dict(status='construction_policy_checked',task=a.pack(t),result=a.pack(r),
+                      reason=r.args[2].args[3].atom,economics=a.pack(SP.economics(a,r.args[2])),paid=self.m.paid))
+        self.close_group(t,j);self._wake_completed()
+
     def synthesis_step(self,j):
         a=self.a;t=j.task
+        if j.state.op=='worklet/synthesis-policy':
+            policy,=O.need(j.state,j.state.op,1)
+            kind,r=self.need_task(j,policy,record=True)
+            if kind in ('open','pending'):return
+            if kind=='solved':
+                j.state=GC.frontier_state(a,t,self.tasks.memo,r)
+                self.log(dict(status='construction_policy_consumed',task=a.pack(t),policy=a.pack(r),
+                              selected=j.state.op=='worklet/synthesis-frontier',paid=self.m.paid))
+            else:j.state=GC.state(a,t,self.tasks.memo)
+            return
         cut,origins,defs,i,failures=GC.state_parts(a,t,j.state,self.tasks.memo)
         if i.atom==len(defs.args):
+            state=GC.expand_frontier(a,t,j.state,self.tasks.memo)
+            if state is not None:
+                j.state=state
+                self.log(dict(status='construction_policy_rollback',task=a.pack(t),policy=a.pack(state.args[5]),paid=self.m.paid))
+                return
+            excluded=GC.exclusion(a,t,j.state,self.tasks.memo)
+            if excluded is not None:self.log(dict(status='construction_frontier_excluded',task=a.pack(t),evidence=a.pack(excluded),paid=self.m.paid))
             self.finish_job(j,'bounded construction alternatives exhausted');return
         d=defs.args[i.atom];q=GC.invocation(a,t,d)
         kind,r=self.need_task(j,q,record=True)
@@ -689,7 +731,7 @@ class Discovery:
         row=a.call('synth/attempt',q,a.symbol(kind),r if kind=='guard' else a.atom(None))
         self.log(dict(status='synthesis_candidate_bounded',task=a.pack(t),candidate=i.atom,
                       evidence=a.pack(row),paid=self.m.paid))
-        j.state=a.call('worklet/synthesis',cut,origins,defs,a.atom(i.atom+1),a.seq(*failures.args,row))
+        j.state=GC.advance(a,t,j.state,row,self.tasks.memo)
 
     def return_step(self,j):
         a=self.a;none=a.atom(None);original,lift=O.need(j.task,'task/return',2)
@@ -963,6 +1005,7 @@ class Discovery:
         elif j.kind=='return':self.return_step(j)
         elif j.kind=='build':self.build_step(j)
         elif j.kind=='synthesis':self.synthesis_step(j)
+        elif j.kind=='construction-policy':self.construction_policy_step(j)
         elif j.kind=='repair-build':self.repair_build_step(j)
         elif j.kind=='support':self.support_step(j)
         elif j.kind=='representation-profile':self.representation_profile_step(j)
@@ -1065,6 +1108,13 @@ class Discovery:
         for q in (*obj.tasks.active,*obj.tasks.memo,*obj.tasks.unresolved):
             if q.op=='task/information' and q not in obj.information.offers:raise Invalid('checkpoint unadmitted information request')
             if q.op=='task/representation' and not RP.admitted(a,q,obj.tasks.memo,obj.information.offers):raise Invalid('checkpoint unadmitted representation request')
+        policies=[q for q in (*obj.tasks.active,*obj.tasks.memo,*obj.tasks.unresolved) if q.op=='task/construction-policy']
+        if (policies and not config.get('structural_self_optimization',True)) or len(policies)>SP.MAX_POLICIES:
+            raise Invalid('checkpoint construction policy population')
+        for q in policies:SP.parts(a,q,obj.tasks.memo)
+        if len(policies)==2 and policies[0].args[3] is policies[1].args[3]:
+            a0,a1=sorted(policies,key=lambda q:q.args[2].atom)
+            if a0 not in obj.tasks.memo or a1.args[-1] is not obj.tasks.memo[a0]:raise Invalid('checkpoint construction policy chain')
         class_wire=None
         if equivalence.op=='evidence/equality-runtime':equivalence,class_wire=O.need(equivalence,'evidence/equality-runtime',2)
         obj.equivalence=EqualityGraph.restore(a,m,config['frontier_states'],equivalence)
@@ -1076,7 +1126,7 @@ class Discovery:
             raise Invalid('bounded outcome scope')
         if obj.tasks.completed:raise Invalid('checkpoint contains undelivered completions')
         if obj.tasks.goal(root_task) is not root:raise Invalid('root proof binding')
-        if set(obj.agenda.groups)!={t for t in obj.tasks.active if t.op in ('task/prove','task/return','task/support','task/policy','task/portfolio','task/build','task/service','task/repair','task/recursive-call','task/information','task/representation','task/synthesize')}:
+        if set(obj.agenda.groups)!={t for t in obj.tasks.active if t.op in ('task/prove','task/return','task/support','task/policy','task/portfolio','task/build','task/service','task/repair','task/recursive-call','task/information','task/representation','task/synthesize','task/construction-policy')}:
             raise Invalid('checkpoint task/worklet groups mismatch')
         stats=a.value(statistics);obj.repair_attempted=stats['repair_attempted']
         if type(obj.repair_attempted) is not bool:raise Invalid('checkpoint repair flag')
@@ -1220,10 +1270,21 @@ class Discovery:
             elif j.kind=='repair-build':
                 if j.lane!='repair' or j.task.op!='task/repair' or j.state is not a.call('worklet/repair-build') or j.status=='waiting':raise Invalid('checkpoint repair construction')
                 TR.parts(a,None,j.task,obj.tasks.memo)
+            elif j.kind=='construction-policy':
+                if not config.get('structural_self_optimization',True) or j.lane!='return' or j.task.op!='task/construction-policy' or j.status=='waiting':raise Invalid('checkpoint construction policy worklet')
+                _,_,_,_,base,candidate,_=SP.parts(a,j.task,obj.tasks.memo)
+                rows,=O.need(j.state,'worklet/construction-policy',1)
+                if rows.kind!='tuple' or len(rows.args)>2:raise Invalid('checkpoint construction policy rows')
+                obj.tasks.restore_construction_policy_arms(j.task,rows.args)
             elif j.kind=='synthesis':
                 if j.lane!='return' or j.task.op!='task/synthesize':raise Invalid('checkpoint synthesis worklet')
-                d=GC.restore_state(a,j.task,j.state,obj.tasks.memo)
-                if d is not None:need=GC.invocation(a,j.task,d)
+                if j.state.op=='worklet/synthesis-policy':
+                    need,=O.need(j.state,j.state.op,1)
+                    if not config.get('structural_self_optimization',True) or not SP.allowed_parent(a,j.task,need,obj.tasks.memo):raise Invalid('checkpoint construction policy demand')
+                else:
+                    if j.state.op=='worklet/synthesis-frontier' and not config.get('structural_self_optimization',True):raise Invalid('checkpoint construction policy disabled')
+                    d=GC.restore_state(a,j.task,j.state,obj.tasks.memo)
+                    if d is not None:need=GC.invocation(a,j.task,d)
             elif j.kind=='build':
                 if j.lane!='return' or j.task.op not in ('task/build','task/service'):raise Invalid('checkpoint construction worklet')
                 if j.state.op=='worklet/service-contract':

@@ -9,7 +9,7 @@ from . import base_objects as O, base_engine as B, structural_tasks as T
 from . import proof_rules as Q, programs as P, scoped_proof as C, support_tasks as S
 from . import meta_policy as M, task_composition as F, meta_portfolio as MP, dependent_build as DB, typed_repair as TR
 from . import recursive_programs as R, information_tasks as I, representation_tasks as RP, interface_reuse as IR
-from . import construction as GC
+from . import construction as GC, construction_policy as SP
 from .program_kernel import Invalid
 from .residual_unified import Stop
 
@@ -19,7 +19,7 @@ class TaskRuntime:
         self.a,self.m,self.cap,self.emit=a,m,cap,emit
         self._active={};self.memo={};self.unresolved={};self.waiting={}
         self.links={};self.parents={};self.children={};self.wrappers={}
-        self.completed=[]
+        self.completed=[];self._construction_policy_arms={}
 
     @property
     def active(self):return list(self._active)
@@ -29,11 +29,11 @@ class TaskRuntime:
 
     def goal(self,t):
         if t.op in ('task/evaluate','task/reduce','task/subtask','task/name'):t=self.leaf(t)
-        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build','task/service','task/repair','task/recursive-call','task/information','task/representation','task/synthesize') else t)[0]
+        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build','task/service','task/repair','task/recursive-call','task/information','task/representation','task/synthesize','task/construction-policy') else t)[0]
 
     def context(self,t):
         if t.op in ('task/evaluate','task/reduce','task/subtask','task/name'):t=self.leaf(t)
-        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build','task/service','task/repair','task/recursive-call','task/information','task/representation','task/synthesize') else t)[1]
+        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build','task/service','task/repair','task/recursive-call','task/information','task/representation','task/synthesize','task/construction-policy') else t)[1]
 
     def leaf(self,t):
         # Structural wrapper traversal only; no solved dependency supplied.
@@ -72,6 +72,7 @@ class TaskRuntime:
         if t.op=='task/fuse':F.parts(a,t);return None
         if t.op in ('task/build','task/service'):DB.parts(a,t);return None
         if t.op=='task/synthesize':GC.parts(a,t,self.memo);return None
+        if t.op=='task/construction-policy':SP.parts(a,t,self.memo);return None
         if t.op=='task/repair':TR.parts(a,None if verification else self.m,t,self.memo);return None
         if t.op in ('task/prove','task/return'):
             C.validate_task(a,t)
@@ -144,6 +145,8 @@ class TaskRuntime:
         if t.op=='task/representation':
             _,record,q,_=RP.parts(self.a,t)
             if self.memo.get(q) is not record:raise Invalid('representation requires checked information dependency')
+        if t.op=='task/construction-policy' and (wrapper or owner is None or not SP.allowed_parent(self.a,parent,t,self.memo)):
+            raise Invalid('construction policy requires an actual synthesis consumer')
         if t.op=='task/repair':
             if parent is None or parent is not t.args[0] or wrapper or owner is None:
                 raise Invalid('repair requires actual consuming proof worklet')
@@ -209,6 +212,7 @@ class TaskRuntime:
 
     def _remove(self,t):
         del self._active[t]
+        self._construction_policy_arms.pop(t,None)
         c=self.waiting.pop(t,None)
         if c is not None:
             del self.wrappers[c][t]
@@ -310,13 +314,37 @@ class TaskRuntime:
 
     def complete_synthesis(self,t,state,record):
         self._top(t);p=GC.certificate(self.a,t,state,record,self.memo)
-        v=GC.binding(self.a,t,p,self.memo)
+        v=GC.result(self.a,p)
+        r=self._record(t,v,p);self._return_to_wrappers(t,r)
+        return r
+
+    def construction_policy_arm(self,t,arm):
+        self._top(t)
+        old=self._construction_policy_arms.get(t,())
+        if len(old)>=2 or arm is not t.args[5+len(old)]:raise Invalid('construction policy arm order')
+        row=SP.trial(self.a,self.m,t,arm,self.memo)
+        self._construction_policy_arms[t]=(*old,row)
+        return row
+
+    def restore_construction_policy_arms(self,t,rows):
+        self._top(t)
+        if t in self._construction_policy_arms or len(rows)>2:raise Invalid('duplicate construction policy arms')
+        for row,arm in zip(rows,t.args[5:7]):SP.replay_arm(self.a,t,row,arm,self.memo)
+        self._construction_policy_arms[t]=rows
+
+    def complete_construction_policy(self,t,rows):
+        self._top(t)
+        if self._construction_policy_arms.get(t,())!=rows:raise Invalid('construction policy arms not runtime-owned')
+        p=SP.report(self.a,t,rows,self.memo)
+        # Each arm was actually metered by this runtime (or independently
+        # replayed from a checkpoint); selection is rechecked at settlement.
+        v=SP.result(self.a,p)
         r=self._record(t,v,p);self._return_to_wrappers(t,r)
         return r
 
     def complete_build(self,t,rows):
         self._top(t);p=DB.certificate(self.a,self.m,t,rows,self.memo)
-        v=DB.binding(self.a,self.m,t,p,self.memo)
+        v=DB.result(self.a,t,p)
         r=self._record(t,v,p);self._return_to_wrappers(t,r)
         return r
 
@@ -419,6 +447,8 @@ class TaskRuntime:
                 if v is not R.binding(a,a,t,p,o.memo):raise Invalid('checkpoint recursive result binding')
             elif c is None and t.op=='task/repair':
                 if v is not TR.binding(a,None,t,p,o.memo):raise Invalid('checkpoint typed repair binding')
+            elif c is None and t.op=='task/construction-policy':
+                if v is not SP.binding(a,t,p,o.memo,verify=True):raise Invalid('checkpoint construction policy binding')
             elif c is None and t.op=='task/synthesize':
                 if v is not GC.binding(a,t,p,o.memo):raise Invalid('checkpoint synthesis binding')
             elif c is None and t.op in ('task/build','task/service'):

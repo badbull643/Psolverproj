@@ -1,0 +1,34 @@
+[
+  {
+    "target": "construction_policy.py; construction.py; task_runtime.py; dependent_build.py; discovery.py",
+    "source": "versions/V160/psolve/task_population.py",
+    "git_blob": "4b6d960ddd5f77ba75fcac94282d22dd0af36eb5",
+    "sha256": "bef0ba5cb20743c9a2ebbb628784d4658dfe414d0edb2ae5ceaacca1007154c1",
+    "section": "Portable descriptor and common population dispatch",
+    "scope": "B task identity, shared pending and task-owned results; no legacy native relational evaluation."
+  },
+  {
+    "target": "construction_policy.py; construction.py; task_runtime.py; dependent_build.py; discovery.py",
+    "source": "versions/V160/psolve/economic_task_fusion.py",
+    "git_blob": "0e271793203bf61eb561d7c66bffd6627bfe22a5",
+    "sha256": "2f432216c54984e5f4947e0bf35d1722fdbf460422806089fc6550ce8401df41",
+    "section": "EconomicLanePopulation.try_fuse",
+    "scope": "Measured guarded policy choice and conditional amortization; not old lane parameters or mathematical forecasts."
+  },
+  {
+    "target": "construction_policy.py; construction.py; task_runtime.py; dependent_build.py; discovery.py",
+    "source": "versions/V160/psolve/shared_task_evidence.py",
+    "git_blob": "37ead80b50b2b35199508a624f2f3f28364e1455",
+    "sha256": "dc22c1b70bbb89161a4e9dc3c9ef44224e53441ea7d689f0cbec81de4af6de6b",
+    "section": "EvidenceLane.prepared and consume",
+    "scope": "Exact provenance reuse inside atomic settlement, independent binding preserved; no mathematical cache."
+  },
+  {
+    "target": "construction_policy.py; construction.py",
+    "source": "versions/V130/psolve/agenda.py",
+    "git_blob": "e5582048fb1313306e4183403acdb8e04bc6cf8c",
+    "sha256": "22593a677ea4ae802301cb763c9fd6b6ea5f7c555669b5311ea9729eb4b8d152",
+    "section": "Bounded cost-ordered typed agenda",
+    "scope": "Exact ordered candidate prefix and fallback; no polynomial admissibility or domain solving."
+  }
+]

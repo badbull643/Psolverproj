@@ -394,9 +394,12 @@ class Planner:
         out=go(e);d=DB.service_definition(a,(typ(a,'proof-request'),*self.types),steps,out,self.out)
         DB.template_shape(a,d);return d
 
-    def plans(self):
+    def plans(self,limit=None):
         a=self.a;rows=[];seen=set()
         cap=MAX_DEBT_PLANS if self.pattern.op=='synth/return-for' else MAX_PLANS
+        if limit is not None:
+            if type(limit) is not int or not 1<=limit<=cap:raise Invalid('construction frontier limit')
+            cap=limit
         # Successively deepen the grammar. Keep actual distinct programs,
         # rather than deleting routes merely because their values might agree.
         try:
@@ -414,11 +417,11 @@ class Planner:
         return a.seq(*rows)
 
 
-def plan(a,t,memo,cut):
+def plan(a,t,memo,cut,limit=None):
     # Check ownership of explicit receipt inputs at real dispatch.
     parts(a,t,memo)
     origins=collect(a,memo,cut)
-    return origins,Planner(a,t,origins).plans()
+    return origins,Planner(a,t,origins).plans(limit)
 
 
 def invocation(a,t,d):
@@ -431,8 +434,26 @@ def state(a,t,memo):
     return a.call('worklet/synthesis',a.atom(cut),origins,defs,a.atom(0),a.seq())
 
 
+def cap(t):
+    return MAX_DEBT_PLANS if t.args[3].op=='synth/return-for' else MAX_PLANS
+
+
+def frontier_state(a,t,memo,policy):
+    from . import construction_policy as SP
+    limit=SP.selected(a,t,policy,memo)
+    if limit==cap(t):return state(a,t,memo)
+    trial=policy.args[0];cut=trial.args[2].atom if trial.args[1] is t else len(memo)
+    if trial.args[1] is t:
+        row=policy.args[2].args[1].args[1]
+        origins,defs=row.args[-1].args
+    else:origins,defs=plan(a,t,memo,cut,limit)
+    return a.call('worklet/synthesis-frontier',a.atom(cut),origins,defs,a.atom(0),a.seq(),policy,a.atom(limit))
+
+
 def state_parts(a,t,s,memo):
-    cutoff,origins,defs,i,failures=O.need(s,'worklet/synthesis',5)
+    if s.op=='worklet/synthesis-frontier':
+        cutoff,origins,defs,i,failures,_,_=O.need(s,s.op,7)
+    else:cutoff,origins,defs,i,failures=O.need(s,'worklet/synthesis',5)
     if type(cutoff.atom) is not int or defs.kind!='tuple' or origins.kind!='tuple' or failures.kind!='tuple' or type(i.atom) is not int or not 0<=i.atom<=len(defs.args) or len(failures.args)!=i.atom:
         raise Invalid('construction continuation shape')
     return cutoff,origins,defs,i,failures
@@ -452,12 +473,53 @@ def failures_check(a,t,defs,failures,memo):
         elif r is not a.atom(None):raise Invalid('bounded failure is not a receipt')
 
 
+def advance(a,t,s,row,memo):
+    cut,origins,defs,i,failures=state_parts(a,t,s,memo)
+    return a.call(s.op,cut,origins,defs,a.atom(i.atom+1),a.seq(*failures.args,row),*s.args[5:])
+
+
+def expand_frontier(a,t,s,memo):
+    cut,origins,defs,i,failures=state_parts(a,t,s,memo)
+    if s.op!='worklet/synthesis-frontier' or s.args[6].atom==cap(t) or i.atom!=len(defs.args):
+        return None
+    oo,dd=plan(a,t,memo,cut.atom)
+    if oo is not origins or dd.args[:len(defs.args)]!=defs.args:raise Invalid('construction frontier differs')
+    return a.call(s.op,cut,origins,dd,i,failures,s.args[5],a.atom(cap(t)))
+
+
 def restore_state(a,t,s,memo):
     cut,origins,defs,i,failures=state_parts(a,t,s,memo)
-    oo,dd=plan(a,t,memo,cut.atom)
+    limit=None
+    if s.op=='worklet/synthesis-frontier':
+        from . import construction_policy as SP
+        policy,bound=s.args[5:]
+        allowed=SP.selected(a,t,policy,memo)
+        if allowed==cap(t) or bound.atom not in (allowed,cap(t)):raise Invalid('construction frontier policy')
+        limit=bound.atom
+        if limit==cap(t) and i.atom<min(allowed,len(defs.args)):raise Invalid('premature construction rollback')
+        trial=policy.args[0]
+        if trial.args[1] is t:
+            if cut is not trial.args[2]:raise Invalid('construction trial prefix')
+        elif policy not in SP.prefix(a,memo,cut.atom):raise Invalid('construction policy not in fresh prefix')
+    oo,dd=plan(a,t,memo,cut.atom,limit)
     if oo is not origins or dd is not defs:raise Invalid('construction candidate provenance')
     failures_check(a,t,defs,failures,memo)
     return defs.args[i.atom] if i.atom<len(defs.args) else None
+
+
+def exclusion(a,t,s,memo):
+    """Certify rejection of the explicit bounded tested binding family only.
+
+    A missing candidate, cycle, cutoff or unresolved dependency is never
+    exclusion evidence. Each member must have an owned checked service
+    result that fails the exact goal guard, independently replayed here.
+    """
+    cut,origins,defs,i,failures=state_parts(a,t,s,memo)
+    if not defs.args or i.atom!=len(defs.args):return None
+    if s.op=='worklet/synthesis-frontier' and s.args[6].atom!=cap(t):return None
+    if any(row.args[1].atom!='guard' for row in failures.args):return None
+    if restore_state(a,t,s,memo) is not None:raise Invalid('construction exclusion open frontier')
+    return a.call('evidence/construction-frontier-excluded',t,s,a.seq(*(row.args[2] for row in failures.args)))
 
 
 def certificate(a,t,s,record,memo):
@@ -471,11 +533,17 @@ def certificate(a,t,s,record,memo):
     return a.call('evidence/synthesis',t,s,record)
 
 
+def result(a,p):
+    # Only a freshly computed certificate may use this projection during
+    # one atomic task-runtime settlement. External evidence uses binding.
+    _,_,record=O.need(p,'evidence/synthesis',3)
+    return a.call('result/synthesis',record.args[0].args[1],record)
+
+
 def binding(a,t,p,memo):
     q,s,record=O.need(p,'evidence/synthesis',3)
     if q is not t or certificate(a,t,s,record,memo) is not p:raise Invalid('construction result replay')
-    d=record.args[0].args[1]
-    return a.call('result/synthesis',d,record)
+    return result(a,p)
 
 
 def return_demand(a,t):
