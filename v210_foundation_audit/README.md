@@ -1,0 +1,2 @@
+# V210 foundation audit
+See [RESULTS.md](RESULTS.md), [FOUNDATION.md](FOUNDATION.md), [HARDCODED.md](HARDCODED.md), [PROTOCOL.md](PROTOCOL.md), [REPRODUCE.md](REPRODUCE.md), [HANDOVER.md](HANDOVER.md). This is a deliberately non-promoted G1 research ablation following Daniel's clarification: allow elementary foundations, prohibit specific supplied mathematical helper algorithms. 1,248 cold attempts; scalar 0/416, literal 53/416, exact V208 248/416, no wrong or integrity errors. Full raw evidence and source inventory are archived alongside. 
