@@ -42,3 +42,36 @@ Keep previous research branches and main untouched.
 
 Current commits exist locally. Remote publication has not been requested
 or performed.
+
+## Later checkpoint: V211-I2 isolation engineering (16 December 2026)
+
+The local isolation blocker was resolved for exposed development probes by
+moving them to a Docker container on a standard GitHub-hosted VM.
+
+- I1 remote freeze 86c0f586b403ff88e4b7c9bed301456d749a0f70 failed before
+  any container or worker ran: explicitly private mount propagation
+  was required. Its verified failure artifact is in isolation/evidence/.
+- I2 remote freeze 63fd2f85df192976bfdd3d1723ce51b267186c68 corrected only
+  the container launcher, pinned I1's image digest and preserved the failure.
+  The strict D1 source, mathematical boundary and exposed fixture are
+  unchanged.
+- Hosted engineering run 49723498729 succeeded: 15/15 isolation
+  probes, all four actual container admission checks, and 7/7 host-side
+  engineering equivalence checks passed. The single exposed claim used
+  123,523 paid work and 557 separate replay units; exact certificate,
+  paid counters and append-only event bytes matched after resume.
+- Downloaded artifact matched GitHub's SHA-256, all 33 internal manifest
+  entries verified (34 total files), mounted source/input/config hashes
+  matched the frozen files, and all three event chains (cold, paused,
+  resumed) matched their checkpoint positions. The raw artifact and
+  verification summary are retained under archive/I2-isolation-*.
+- This demonstrates the declared OS isolation envelope on an exposed
+  engineering fixture, not absolute absence of every possible side
+  channel, independent mathematical validation or primary discovery.
+  Runtime is pinned by image digest; the host VM remains a hosted
+  runner, not a formally verified execution environment.
+- No primary tasks selected or run. The external curator/scorer,
+  primary protocol and independently sealed checkpoint custody are
+  still required. Public GitHub execution must not receive private
+  inputs or any reference answers without explicit user agreement;
+  there is no primary runner or primary workflow yet.
