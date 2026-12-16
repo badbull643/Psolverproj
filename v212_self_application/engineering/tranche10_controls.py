@@ -5,7 +5,7 @@ from psolve import curriculum as CU,selective_activation as SA,learned_dispatch 
 from psolve.program_kernel import Invalid
 
 def new(data=DATA,cfg=CONFIG,selective=True):
-    a,m=arena();return CU.Curriculum(a,m,cfg,CU.plan(a,data),selective=selective)
+    a,m=arena();return CU.Curriculum(a,m,cfg,CU.plan(a,data),selective=selective,portfolio_experiments=False)
 
 def summaries(s):
     return [(r.args[0].args[0].atom,r.args[0].args[2].atom,r.args[1].atom) for r in s.history]
@@ -101,6 +101,6 @@ class SelectiveControls(unittest.TestCase):
         finally:a.m=old
         for w,mode in ((wire,True),(valid,False)):
             b,n=arena();b.m=None;p=CU.plan(b,DATA)
-            with self.assertRaises(Invalid):CU.Curriculum.restore(b,n,CONFIG,p,b.unpack(w),selective=mode)
+            with self.assertRaises(Invalid):CU.Curriculum.restore(b,n,CONFIG,p,b.unpack(w),selective=mode,portfolio_experiments=False)
 
 if __name__=='__main__':unittest.main()

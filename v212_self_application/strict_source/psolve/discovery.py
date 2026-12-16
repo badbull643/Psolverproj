@@ -9,7 +9,7 @@ from . import base_objects as O,proof_rules as Q,syntax_growth as G,program_lear
 from .task_runtime import TaskRuntime
 from . import scoped_proof as C,context_space as CS,support_tasks as S
 from .worklets import Worklets
-from . import meta_policy as M,task_composition as F
+from . import meta_policy as M,task_composition as F,meta_portfolio as MP
 from .proof_frontier import ProofFrontier
 from .equivalence_graph import EqualityGraph
 from .alias_evidence import AliasEvidence
@@ -52,6 +52,9 @@ class Discovery:
     def open_group(self,t,depth,priority):
         a=self.a;g=self.tasks.goal(t);self.m.pay('agenda_open')
         self.agenda.open_group(t,depth,self.revision())
+        if t.op=='task/portfolio':
+            self.agenda.spawn(t,'meta','portfolio-trial',a.call('worklet/portfolio-trial',a.seq()),priority)
+            return
         if t.op=='task/policy':
             self.agenda.spawn(t,'meta','policy-trial',a.call('worklet/policy-trial',a.atom(None),a.atom(None)),priority)
             return
@@ -226,6 +229,8 @@ class Discovery:
         if plans is a.atom(None):plans=a.seq(*self.learn.candidates(g))
         if i>=len(plans.args) and self.acquisition is not None:
             r=self.acquisition.program(j,plans.args)
+            if r is False:
+                j.state=a.call('worklet/library',plans,a.atom(i));return
             if r is not None:plans=a.seq(*plans.args,r)
         if i>=len(plans.args):self.finish_job(j);return
         r=plans.args[i]
@@ -248,7 +253,7 @@ class Discovery:
                 self.tasks.reopen(t);del self.fail_scope[t]
         kind,value=self.tasks.request(j.task,t,owner=j.key)
         if kind=='solved':
-            self.memo_hits+=1;return kind,(self.tasks.support_value(t) if t.op=='task/support' else self.tasks.policy_value(t) if t.op=='task/policy' else self.tasks.value_proof(t))
+            self.memo_hits+=1;return kind,(self.tasks.support_value(t) if t.op=='task/support' else self.tasks.policy_value(t) if t.op=='task/policy' else self.tasks.portfolio_value(t) if t.op=='task/portfolio' else self.tasks.value_proof(t))
         if kind in ('open','pending'):
             if kind=='open':self.open_group(value,depth,j.priority)
             else:
@@ -469,6 +474,40 @@ class Discovery:
                       shared_replay_hits=self.m.count['scoped_bundle_hit']-hits,paid=self.m.paid))
         self.close_group(t,j)
 
+    def begin_portfolio(self,key,entries,quota):
+        if self.active is not None or self.meta_attempted or self.meta_job is not None:raise Invalid('portfolio unsafe boundary')
+        a=self.a;self.meta_attempted=True
+        t=MP.request(a,self.root_task,self.snapshot_object(),key,entries,quota)
+        j=self.agenda.spawn(self.root_task,'meta','portfolio-request',a.call('worklet/portfolio-request',t),0)
+        self.meta_job=j.key
+        self.log(dict(status='portfolio_task_generated',task=a.pack(t),offers=[x.args[0].args[0].atom for x in entries],quota=quota,paid=self.m.paid))
+
+    def portfolio_request_step(self,j):
+        t,=O.need(j.state,'worklet/portfolio-request',1)
+        kind,p=self.need_task(j,t)
+        if kind in ('open','pending'):return
+        if kind=='solved':
+            if self.acquisition is None:raise Invalid('portfolio missing source custody')
+            self.acquisition.apply_experiment(p)
+        else:self.log(dict(status='portfolio_request_unresolved',outcome=kind,paid=self.m.paid))
+        self.meta_job=None;self.finish_job(j)
+
+    def portfolio_trial_step(self,j):
+        a=self.a;t=j.task;rows,=O.need(j.state,'worklet/portfolio-trial',1)
+        n=1<<len(MP.parts(a,t)[4])
+        if len(rows.args)<n:
+            r=MP.run_trial(self,t,len(rows.args))
+            j.state=a.call('worklet/portfolio-trial',a.seq(*rows.args,r))
+            self.log(dict(status='portfolio_trial_observed',report=a.pack(r),mask=r.args[1].atom,
+                          outcome=r.args[2].atom,steps=r.args[3].atom,clone_paid=r.args[4].atom,
+                          activation_paid=r.args[5].atom,search_paid=r.args[6].atom,
+                          trial_paid=r.args[7].atom,checked=len(r.args[8].args),paid=self.m.paid))
+            return
+        p=self.tasks.complete_portfolio(t,rows.args)
+        self.log(dict(status='portfolio_task_checked',selection=a.pack(p),mask=p.args[2].atom,
+                      reason=p.args[3].atom,trial_paid=sum(r.args[7].atom for r in rows.args),paid=self.m.paid))
+        self.close_group(t,j)
+
     def after_meta_lease(self,j):
         if j.lane=='meta' or not self.meta_lease:return
         self.meta_lease-=1
@@ -503,6 +542,8 @@ class Discovery:
         elif j.kind=='return':self.return_step(j)
         elif j.kind=='support':self.support_step(j)
         elif j.kind=='cut':self.cut_step(j)
+        elif j.kind=='portfolio-request':self.portfolio_request_step(j)
+        elif j.kind=='portfolio-trial':self.portfolio_trial_step(j)
         elif j.kind=='policy-request':self.policy_request_step(j)
         elif j.kind=='policy-trial':self.policy_trial_step(j)
         else:raise Invalid('unknown worklet kind')
@@ -577,7 +618,7 @@ class Discovery:
             raise Invalid('checkpoint policy rollback')
         if obj.meta_job is not None:
             coordinator=obj.agenda.jobs[obj.meta_job]
-            if coordinator.kind!='policy-request' or coordinator.lane!='meta' or coordinator.task is not root_task:
+            if coordinator.kind not in ('policy-request','portfolio-request') or coordinator.lane!='meta' or coordinator.task is not root_task:
                 raise Invalid('checkpoint foreign coordinator')
         obj.frontier=ProofFrontier.restore(a,m,config['frontier_states'],frontier)
         obj.equivalence=EqualityGraph.restore(a,m,config['frontier_states'],equivalence)
@@ -588,7 +629,7 @@ class Discovery:
             raise Invalid('bounded outcome scope')
         if obj.tasks.completed:raise Invalid('checkpoint contains undelivered completions')
         if obj.tasks.goal(root_task) is not root:raise Invalid('root proof binding')
-        if set(obj.agenda.groups)!={t for t in obj.tasks.active if t.op in ('task/prove','task/return','task/support','task/policy')}:
+        if set(obj.agenda.groups)!={t for t in obj.tasks.active if t.op in ('task/prove','task/return','task/support','task/policy','task/portfolio')}:
             raise Invalid('checkpoint task/worklet groups mismatch')
         admitted={entry.args[0] for entry in obj.learn.entries}
         for j in obj.agenda.jobs.values():
@@ -613,6 +654,15 @@ class Discovery:
                     g,r,_,_=O.need(nextstate,'search/continuation',4)
                     if g is not goal or r is not program:raise Invalid('checkpoint program request')
                     need=obj.tasks.proof_task(child)
+            elif j.kind=='portfolio-request':
+                need,=O.need(j.state,'worklet/portfolio-request',1)
+                if j.lane!='meta' or j.key is not obj.meta_job or j.task is not root_task or MP.parts(a,need)[0] is not root_task:
+                    raise Invalid('checkpoint portfolio request')
+            elif j.kind=='portfolio-trial':
+                rows,=O.need(j.state,'worklet/portfolio-trial',1)
+                if j.lane!='meta' or j.task.op!='task/portfolio' or obj.meta_job is None or j.status=='waiting' or rows.kind!='tuple' or len(rows.args)>1<<len(MP.parts(a,j.task)[4]):
+                    raise Invalid('checkpoint portfolio trial')
+                for i,r in enumerate(rows.args):MP.trial_parts(a,j.task,r,i)
             elif j.kind=='policy-request':
                 need,=O.need(j.state,'worklet/policy-request',1)
                 if j.lane!='meta' or j.key is not obj.meta_job or j.task is not root_task or M.parts(a,need)[0] is not root_task:

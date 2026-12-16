@@ -7,7 +7,7 @@ No inherited mathematical adapter or evaluator is available.
 """
 from . import base_objects as O, base_engine as B, structural_tasks as T
 from . import proof_rules as Q, programs as P, scoped_proof as C, support_tasks as S
-from . import meta_policy as M, task_composition as F
+from . import meta_policy as M, task_composition as F, meta_portfolio as MP
 from .program_kernel import Invalid
 from .residual_unified import Stop
 
@@ -25,9 +25,9 @@ class TaskRuntime:
     def proof_task(self,goal,context=None):
         return C.task(self.a,goal,context)
 
-    def goal(self,t):return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/fuse') else t)[0]
+    def goal(self,t):return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse') else t)[0]
 
-    def context(self,t):return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/fuse') else t)[1]
+    def context(self,t):return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse') else t)[1]
 
     def leaf(self,t):
         # Structural wrapper traversal only; no solved dependency supplied.
@@ -59,6 +59,7 @@ class TaskRuntime:
         if t.op=='task/name':return O.need(O.need(t,'task/name',1)[0],'claim',2)[0]
         if t.op=='task/support':S.parts(a,t);return None
         if t.op=='task/policy':M.parts(a,t);return None
+        if t.op=='task/portfolio':MP.parts(a,t);return None
         if t.op=='task/fuse':F.parts(a,t);return None
         if t.op in ('task/prove','task/return'):
             C.validate_task(a,t)
@@ -291,6 +292,19 @@ class TaskRuntime:
             raise Invalid('foreign policy result')
         return p
 
+    def complete_portfolio(self,t,rows):
+        self._top(t)
+        p=MP.report(self.a,self.m,t,rows)
+        r=self._record(t,MP.binding(self.a,t,p),p);self._return_to_wrappers(t,r)
+        return p
+
+    def portfolio_value(self,t):
+        r=self.result(t)
+        if r is None:return None
+        bound,v,p=O.need(r,'task/result',3)
+        if bound is not t or v is not MP.binding(self.a,t,p):raise Invalid('foreign portfolio result')
+        return p
+
     def abandon_proof(self,t,reason):
         self.goal(t);self._abandon(t,reason);self._return_to_wrappers(t,None)
 
@@ -317,6 +331,8 @@ class TaskRuntime:
                 if v is not S.binding(a,t,p):raise Invalid('checkpoint support binding')
             elif c is None and t.op=='task/fuse':
                 if v is not F.binding(a,t,p,o.memo):raise Invalid('checkpoint composition binding')
+            elif c is None and t.op=='task/portfolio':
+                if v is not MP.binding(a,t,p):raise Invalid('checkpoint portfolio binding')
             elif c is None and t.op=='task/policy':
                 if v is not M.binding(a,t,p):raise Invalid('checkpoint policy binding')
             elif c is None:

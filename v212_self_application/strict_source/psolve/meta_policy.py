@@ -46,7 +46,7 @@ def opportunity(e):
     for row in w.evidence:
         m.pay('meta_evidence_scan')
         pol,key,task,lane,kind,delta,spent,status=O.need(row,'evidence/worklet-slice',8)
-        if pol is not w.policy or kind.atom not in KINDS[:-2]:continue
+        if pol is not w.policy or kind.atom not in KINDS[:-4]:continue
         n,c=totals.get(kind.atom,(0,0));totals[kind.atom]=(n+1,c+delta.atom)
         rows.setdefault(kind.atom,[]).append(row)
     alternatives=[]

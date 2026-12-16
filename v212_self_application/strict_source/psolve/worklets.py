@@ -11,7 +11,7 @@ from . import base_objects as O
 from .program_kernel import Invalid
 from .residual_unified import Stop
 
-KINDS=('producer','edge','program','return','support','cut','policy-request','policy-trial')
+KINDS=('producer','edge','program','return','support','cut','policy-request','policy-trial','portfolio-request','portfolio-trial')
 LANES=('primitive','learned','context','return','support','cut','meta')
 
 def policy_parts(a,p):
@@ -19,7 +19,7 @@ def policy_parts(a,p):
     if width.atom!=4 or boundary.atom!='safe-transition':raise Invalid('policy contract')
     if rank.kind=='symbol' and rank.atom=='paid-priority':return None,0
     kind,credit=O.need(rank,'strategy/priority-credit',2)
-    if kind.atom not in KINDS[:-2] or type(credit.atom) is not int or not 1<=credit.atom<=512:raise Invalid('priority credit contract')
+    if kind.atom not in KINDS[:-4] or type(credit.atom) is not int or not 1<=credit.atom<=512:raise Invalid('priority credit contract')
     return kind.atom,credit.atom
 
 

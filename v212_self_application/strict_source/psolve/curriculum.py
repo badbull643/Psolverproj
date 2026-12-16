@@ -307,14 +307,14 @@ def select(a,reports):
 
 
 class Curriculum:
-    def __init__(self,a,m,config,p,reuse=True,selective=True):
+    def __init__(self,a,m,config,p,reuse=True,selective=True,portfolio_experiments=True):
         self.a,self.m,self.config=a,m,config;self.plan=p
         self.schedule=schedule(a,p);self.index=0;self.history=[];self.catalogue=empty_catalogue(a)
         self.selection=None;self.active=None;self.b=None;self.bm=None;self.branch_start=None
         self.active_prior=None;self.lease=0;self.base=None;self.setup_paid=0;self.ticks=0;self.events=[]
         if a.m is not None:self.attach_meter()
         self.regions=AE.Book(a,OuterArenaMeter(m),p,config,reuse)
-        self.selective=selective;self.selector=None
+        self.selective=selective;self.selector=None;self.portfolio_experiments=portfolio_experiments and selective
 
     def attach_meter(self):self.a.m=OuterArenaMeter(self.m)
 
@@ -386,6 +386,9 @@ class Curriculum:
 
     def finish(self,status,safe,reason=''):
         a=self.a;b=self.b;en=self.active;bm=self.bm;row=self.schedule[self.index];role,q,mode,_=row.args
+        if self.selector is not None:
+            self.selector.after_experiment(force=True)
+            self.flush_engine()
         before=self.active_prior;after=self.catalogue;cert=a.atom(None);origin=a.atom(None);proposals=a.seq();telemetry=a.datum({})
         search_paid=max(0,bm.paid-self.setup_paid)
         if safe:
@@ -445,9 +448,12 @@ class Curriculum:
         if en.expansions>=self.plan.args[2].atom:
             self.finish('bounded',safe=True,reason='branch transition cap');return
         try:
-            if self.selector is not None:self.selector.maybe_policy()
+            if self.selector is not None:
+                self.selector.maybe_experiment()
+                self.selector.maybe_policy()
             lease_before=self.lease
             en.expand()
+            if self.selector is not None:self.selector.after_experiment()
             if lease_before==MP.HORIZON:
                 work=next((e for e in en.events if e['status']=='worklet_slice'),None)
                 if work is not None:self.emit('curriculum_policy_used',policy=self.b.pack(en.agenda.policy),worklet=work)
@@ -473,16 +479,16 @@ class Curriculum:
             finally:b.m=old
         return a.call('session/state',self.plan,a.seq(*self.schedule),a.atom(self.index),a.seq(*self.history),self.catalogue,
                       self.selection or none,active,a.atom(self.ticks),
-                      a.call('session/selective-cache',a.cache_state(),self.regions.snapshot(),self.selector.snapshot() if self.selector is not None else none)
+                      a.call('session/portfolio-cache' if self.portfolio_experiments else 'session/selective-cache',a.cache_state(),self.regions.snapshot(),self.selector.snapshot() if self.selector is not None else none)
                       if self.selective else a.call('session/retained-cache',a.cache_state(),self.regions.snapshot()))
 
     @classmethod
-    def restore(cls,a,m,config,p,s,reuse=True,selective=True):
+    def restore(cls,a,m,config,p,s,reuse=True,selective=True,portfolio_experiments=True):
         plan0,rows,index,history,cat,selection,active,ticks,cache=O.need(s,'session/state',9)
         if plan0 is not p or rows.kind!='tuple' or history.kind!='tuple' or type(index.atom) is not int or index.atom!=len(history.args) or not 0<=index.atom<=len(rows.args) or type(ticks.atom) is not int or ticks.atom<0:
             raise Invalid('session checkpoint identity')
-        o=cls(a,m,config,p,reuse,selective);none=a.atom(None);expected=schedule(a,p);prior=empty_catalogue(a);practiced=False;publication=None
-        if selective:arena_cache,region_state,selector_state=O.need(cache,'session/selective-cache',3)
+        o=cls(a,m,config,p,reuse,selective,portfolio_experiments);none=a.atom(None);expected=schedule(a,p);prior=empty_catalogue(a);practiced=False;publication=None
+        if selective:arena_cache,region_state,selector_state=O.need(cache,'session/portfolio-cache' if o.portfolio_experiments else 'session/selective-cache',3)
         else:arena_cache,region_state=O.need(cache,'session/retained-cache',2);selector_state=none
         for i,r in enumerate(history.args):
             assignment,status,cert,bpaid,cost,steps,old,new,telemetry,origin,proposals,reason=O.need(r,'session/report',12)

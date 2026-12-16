@@ -5,7 +5,7 @@ activated. The original learned producer invokes this controller at its
 normal continuation boundary; no task result or mathematical prior.
 """
 from . import base_objects as O,learned_dispatch as V,definition_growth as G
-from . import scoped_proof as C
+from . import scoped_proof as C,meta_portfolio as MP
 from .program_kernel import Invalid
 
 PERIOD=8
@@ -14,7 +14,7 @@ class Selector:
     def __init__(self,s,record,restoring=False):
         self.s=s;self.a=s.a;self.b=s.b;self.en=s.active;self.m=s.bm
         self.record=record;self.ps,self.gs,self.policy=O.need(record.args[2],'session/activation',3)
-        self.byhead={};self.programs={};self.grammar_names={};self.observed=[];self.policy_done=False;self.transport={}
+        self.byhead={};self.programs={};self.grammar_names={};self.observed=[];self.policy_done=False;self.transport={};self.experiment_until=0
         role=s.schedule[s.index].args[0].atom
         self.scores={}
         if role=='transfer':
@@ -61,7 +61,9 @@ class Selector:
         existing={r.args[0].atom for r in plans}
         rows=self.byhead.get(goal.op,[])+self.byhead.get(None,[])
         if not rows:return None
+        restriction=self.restriction(j)
         for entry in rows:
+            if restriction is not None and entry.args[0].args[0].atom not in restriction:continue
             self.m.pay('portfolio_demand_probe')
             r=entry.args[0];name=r.args[0].atom
             if name in existing:continue
@@ -89,7 +91,62 @@ class Selector:
                     local=self.import_b(row);en.learn.examples.setdefault(*local.args);break
             self.observe('program',name,j.task,before)
             return rule
-        return None
+        # A bounded direct/subset lease does not permanently remove an offer.
+        return False if restriction is not None else None
+    def maybe_experiment(self):
+        en=self.en;b=self.b
+        if not self.s.portfolio_experiments or en.meta_attempted or en.agenda.bias_kind is not None or self.s.lease:return
+        # Only the next actually ready learned producer can request a test.
+        self.m.pay('portfolio_opportunity_scan',1+len(en.agenda.jobs))
+        ready=[j for j in en.agenda.jobs.values() if j.status=='ready']
+        if not ready:return
+        j=min(ready,key=lambda j:(en.agenda.rank(j),j.ticket))
+        if j.kind!='producer' or j.lane!='learned' or j.task.op!='task/prove' or en.tasks.context(j.task) is not C.empty(b):return
+        if en.agenda.groups[j.task].counts.get(j.lane,0)>=en.agenda.width:return
+        plans,i=O.need(j.state,'worklet/library',2);goal=en.tasks.goal(j.task)
+        if plans is b.atom(None):
+            if en.learn.candidates(goal):return
+        elif i.atom<len(plans.args):return
+        allowed=min(2,en.learn.cap-len(en.learn.entries));offers=[]
+        if allowed<=0:return
+        for entry in self.byhead.get(goal.op,[])+self.byhead.get(None,[]):
+            self.m.pay('portfolio_experiment_offer')
+            name=entry.args[0].args[0].atom
+            if b.symbol(name) in en.learn.dispatch.names:continue
+            if not V.compatible(b,self.import_b(entry.args[0]).args[1],goal):continue
+            offers.append(self.import_b(entry))
+            if len(offers)==allowed:break
+        if not offers:return
+        arms=1<<len(offers)
+        quota=min(MP.MAX_TRIAL,(self.m.cap-self.m.paid)//(3*arms))
+        if quota<MP.MIN_TRIAL:return
+        # Leave space for live work after the reserved experiment.
+        if en.expansions+arms+MP.LEASE+8>=self.s.plan.args[2].atom:return
+        en.begin_portfolio(j.key,offers,quota)
+    def experiment(self):
+        self.b.pay('portfolio_selection_lookup',1+len(self.en.tasks.memo))
+        rows=[r.args[2] for t,r in self.en.tasks.memo.items() if t.op=='task/portfolio']
+        if len(rows)>1:raise Invalid('duplicate portfolio experiment')
+        return rows[0] if rows else None
+    def apply_experiment(self,p):
+        if self.experiment() is not p:raise Invalid('unbound portfolio result')
+        self.experiment_until=self.en.expansions+MP.LEASE
+        self.en.log(dict(status='portfolio_lease_applied',mask=p.args[2].atom,until=self.experiment_until,
+                         demand=p.args[0].args[2].args[0].atom,paid=self.m.paid))
+    def restriction(self,j):
+        if not self.experiment_until or self.en.expansions>=self.experiment_until:return None
+        p=self.experiment()
+        if p is None:raise Invalid('portfolio lease without checked result')
+        t=p.args[0]
+        if t.args[2] is not j.key:return None
+        allowed={e.args[0].args[0].atom for i,e in enumerate(t.args[3].args) if p.args[2].atom&(1<<i)}
+        self.en.log(dict(status='portfolio_live_demand',mask=p.args[2].atom,worklet=j.key.args[0].atom,
+                         allowed=sorted(allowed),paid=self.m.paid))
+        return allowed
+    def after_experiment(self,force=False):
+        if self.experiment_until and (force or self.en.expansions>=self.experiment_until or self.en.status!='searching'):
+            self.en.log(dict(status='portfolio_lease_rollback',reason='bounded demand lease ended',paid=self.m.paid))
+            self.experiment_until=0
     def grammar(self,j,cursor):
         g=self.en.growth;b=self.b
         seed=len(g.layers[0])
@@ -132,8 +189,14 @@ class Selector:
             rows.append((k,n,hits,fail,cost.atom))
         return rows
     def snapshot(self):
-        return self.a.call('session/selective-activation',self.record,self.a.seq(*self.observed),self.a.atom(self.policy_done),self.a.seq(*self.transport))
+        state=self.a.call('session/selective-activation',self.record,self.a.seq(*self.observed),self.a.atom(self.policy_done),self.a.seq(*self.transport))
+        if self.s.portfolio_experiments:return self.a.call('session/experimental-selector',state,self.a.atom(self.experiment_until))
+        return state
     def restore_checked(self,state):
+        if self.s.portfolio_experiments:
+            state,until=O.need(state,'session/experimental-selector',2)
+            if type(until.atom) is not int or until.atom<0 or until.atom>self.en.expansions+MP.LEASE:raise Invalid('foreign experiment lease')
+            self.experiment_until=until.atom
         record,rows,done,transport=O.need(state,'session/selective-activation',4)
         if record is not self.record or rows.kind!='tuple' or type(done.atom) is not bool:raise Invalid('foreign selective record')
         # Only exact reachable projection nodes may be retained. Rebuild
@@ -164,3 +227,15 @@ class Selector:
         if done.atom!=(('policy','prior-policy') in seen) or self.s.lease and not done.atom:raise Invalid('foreign policy activation state')
         if tuple(self.transport)!=transport.args:raise Invalid('unretained activated transport')
         self.observed=list(rows.args);self.policy_done=done.atom
+        # Every tested origin must be exactly the checked session publication.
+        ts=[t for t in (*en.tasks.active,*en.tasks.memo) if t.op=='task/portfolio']
+        if en.meta_job is not None:
+            j=en.agenda.jobs[en.meta_job]
+            if j.kind=='portfolio-request' and j.state.args[0] not in ts:ts.append(j.state.args[0])
+        if ts and (not self.s.portfolio_experiments or len(ts)!=1):raise Invalid('foreign portfolio experiment')
+        for t in ts:
+            for e in MP.parts(b,t)[4]:
+                name=e.args[0].args[0].atom
+                if name not in self.programs or self.transport.get(self.programs[name]) is not e:raise Invalid('foreign experiment source')
+        if self.experiment_until and (self.experiment() is None or self.experiment_until<=en.expansions):
+            raise Invalid('foreign portfolio lease')
