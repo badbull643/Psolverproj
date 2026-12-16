@@ -6,7 +6,7 @@ procedure or a replacement for the checked construction/proof runtime.
 Only the ordered planner prefix is varied, not the admitted grammar.
 """
 from . import base_objects as O, construction as GC, dependent_build as DB
-from . import meta_policy as M
+from . import meta_policy as M, construction_economics as EC
 from .residual_unified import Stop
 from .program_kernel import Invalid
 
@@ -52,7 +52,10 @@ def policy(a,n):
 
 
 def parts(a,t,memo):
-    anchor,target,cut,k,samples,base,candidate,quota,previous=O.need(t,'task/construction-policy',9)
+    fields=O.need(t,'task/construction-policy')
+    if len(fields) not in (9,10):raise Invalid('construction policy arity')
+    anchor,target,cut,k,samples,base,candidate,quota=fields[:8]
+    previous=fields[-1]
     frozen_rows=prefix(a,memo,cut.atom)
     frozen={r.args[0]:r for r in frozen_rows}
     GC.parts(a,target,frozen)
@@ -75,6 +78,9 @@ def parts(a,t,memo):
         old=selected(a,target,previous,frozen)
         if not old<n<limit or not any(rolled(s.args[0],previous) for s in samples.args):
             raise Invalid('construction policy revision without checked rollback')
+    if len(fields)==10:
+        gate=EC.quote(a,target,frozen_rows,n,None if previous is a.atom(None) else previous)
+        if fields[8] is not gate or gate.args[-1].atom!='purchase':raise Invalid('unfunded construction policy')
     return target,cut.atom,k,samples,base,candidate,quota.atom
 
 
@@ -85,7 +91,7 @@ def allowed_parent(a,parent,t,memo):
 
 def selected(a,target,r,memo):
     t,v,p=DB.checked(r,memo)
-    _,source,_,k,_,base,candidate,_,_=O.need(t,'task/construction-policy',9)
+    _,source,_,k,_,base,candidate,_=O.need(t,'task/construction-policy')[:8]
     if key(a,target) is not k:raise Invalid('construction policy class')
     bound,rows,choice,why=O.need(p,'evidence/construction-policy',4)
     if bound is not t or v is not a.call('result/construction-policy',p) or choice not in (base,candidate):
@@ -101,10 +107,14 @@ def rolled(r,policy_receipt):
     return s.op=='worklet/synthesis-frontier' and s.args[5] is policy_receipt and s.args[6].atom==GC.cap(r.args[0])
 
 
-def opportunity(a,m,t,memo,active,unresolved):
+def opportunity(a,m,t,memo,active,unresolved,economic=False,observe=None,index=None):
     """Bounded revisions from actual live checked episodes and paid trials."""
     k=key(a,t);policies=0;prior=None;previous=a.atom(None);old=0
-    for q in (*memo,*active,*unresolved):
+    # The optional index is a runtime-owned ordered projection of the memo.
+    # Full frozen prefix and independent validation still occur on purchase.
+    checked_policies=memo if index is None else tuple(r.args[0] for r in index['task/construction-policy'])
+    checked_syntheses=None if index is None else index['task/synthesize']
+    for q in (*checked_policies,*active,*unresolved):
         m.pay('construction_policy_scan')
         if q.op=='task/construction-policy':
             policies+=1
@@ -116,7 +126,7 @@ def opportunity(a,m,t,memo,active,unresolved):
             # A checked rollback can ask a second evidence-driven policy
             # question: what prefix covers the actual later success?
             reverted=False
-            for q,receipt in memo.items():
+            for receipt in (memo.values() if checked_syntheses is None else checked_syntheses):
                 m.pay('construction_policy_rollback_scan')
                 if rolled(receipt,r):reverted=True;break
             if not reverted:return r
@@ -126,13 +136,19 @@ def opportunity(a,m,t,memo,active,unresolved):
     if policies>=MAX_POLICIES:return None
     quota=min(MAX_TRIAL,(m.cap-m.paid)//8)
     if quota<MIN_TRIAL:return None
-    cut=len(memo);samples=history(a,t,memo,cut)
+    cut=len(memo);samples=history(a,t,memo,cut,checked_syntheses)
     if len(samples.args)<MIN_SAMPLES:return None
     n=max(s.args[1].atom for s in samples.args)
     if n>=GC.cap(t) or n<=old or (previous is not a.atom(None) and not any(rolled(s.args[0],previous) for s in samples.args)):
         return None
+    gate=()
+    if economic:
+        q=EC.quote(a,t,prefix(a,memo,cut) if checked_syntheses is None else checked_syntheses,n,None if previous is a.atom(None) else previous)
+        if observe is not None:observe(q)
+        if q.args[-1].atom!='purchase':return None
+        gate=(q,)
     return a.call('task/construction-policy',t.args[0],t,a.atom(cut),k,samples,
-                  policy(a,GC.cap(t)),policy(a,n),a.atom(quota),previous)
+                  policy(a,GC.cap(t)),policy(a,n),a.atom(quota),*gate,previous)
 
 
 def trial(a,outer,t,arm,memo):

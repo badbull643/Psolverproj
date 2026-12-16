@@ -20,6 +20,7 @@ class TaskRuntime:
         self._active={};self.memo={};self.unresolved={};self.waiting={}
         self.links={};self.parents={};self.children={};self.wrappers={}
         self.completed=[];self._construction_policy_arms={}
+        self.construction_index={'task/synthesize':[],'task/construction-policy':[]}
 
     @property
     def active(self):return list(self._active)
@@ -218,10 +219,17 @@ class TaskRuntime:
             del self.wrappers[c][t]
             if not self.wrappers[c]:del self.wrappers[c]
 
+    def index_construction(self,r):
+        # Derived exact task-kind projection, not another result authority.
+        # Rebuild in the same memo order on restore; no untrusted index wire.
+        rows=self.construction_index.get(r.args[0].op)
+        if rows is not None:
+            self.a.pay('construction_index_record');rows.append(r)
+
     def _record(self,t,v,p):
         self._top(t);self.m.pay('B_task_settle')
         r=self.a.call('task/result',t,v,p)
-        self._remove(t);self.memo[t]=r;self.completed.append(t)
+        self._remove(t);self.memo[t]=r;self.index_construction(r);self.completed.append(t)
         self.event('task_checked_result',t,result=self.a.pack(r))
         return r
 
@@ -478,7 +486,7 @@ class TaskRuntime:
                     if cv is not expected or v is not a.call('definition/checked',claim):
                         raise Invalid('checkpoint name result binding')
                 elif cv is not v:raise Invalid('checkpoint wrapper result binding')
-            o.memo[t]=r
+            o.memo[t]=r;o.index_construction(r)
         for dest,rows in ((o.unresolved,unresolved),(o.waiting,waiting)):
             for row in rows.args:
                 if row.kind!='tuple' or len(row.args)!=2 or row.args[0] in dest:raise Invalid('task-state row')

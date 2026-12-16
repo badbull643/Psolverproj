@@ -10,7 +10,7 @@ from .task_runtime import TaskRuntime
 from . import recursive_programs as R, information_tasks as I, representation_tasks as RP, service_learning as SL, class_matching as CM, interface_reuse as IR
 from . import scoped_proof as C,context_space as CS,support_tasks as S,dependent_build as DB,typed_repair as TR
 from .worklets import Worklets
-from . import construction as GC, reasoning_bridge as RB, construction_policy as SP
+from . import construction as GC, reasoning_bridge as RB, construction_policy as SP, construction_economics as EC
 from . import meta_policy as M,task_composition as F,meta_portfolio as MP
 from .proof_frontier import ProofFrontier
 from .equivalence_graph import EqualityGraph
@@ -84,11 +84,20 @@ class Discovery:
             self.agenda.spawn(t,'return','construction-policy',a.call('worklet/construction-policy',a.seq()),priority)
             return
         if t.op=='task/synthesize':
-            choice=SP.opportunity(a,self.m,t,self.tasks.memo,self.tasks.active,self.tasks.unresolved) if self.config.get('structural_self_optimization',True) else None
-            if choice is None:state=GC.state(a,t,self.tasks.memo)
+            enabled=self.config.get('structural_self_optimization',True)
+            economic=enabled and self.config.get('construction_policy_economics',True)
+            before=self.m.paid;quotes=[]
+            choice=SP.opportunity(a,self.m,t,self.tasks.memo,self.tasks.active,self.tasks.unresolved,economic,quotes.append,self.tasks.construction_index if economic else None) if enabled else None
+            if economic:
+                self.log(dict(status='construction_purchase_decision',task=a.pack(t),
+                              decision=EC.summary(quotes[0]) if quotes else None,
+                              decision_paid=self.m.paid-before,paid=self.m.paid))
+            before=self.m.paid
+            if choice is None:state=GC.state(a,t,self.tasks.memo,priced=economic)
             elif choice.op=='task/result':
                 state=GC.frontier_state(a,t,self.tasks.memo,choice)
-                self.log(dict(status='construction_policy_reused',task=a.pack(t),policy=a.pack(choice),paid=self.m.paid))
+                self.log(dict(status='construction_policy_reused',task=a.pack(t),policy=a.pack(choice),paid=self.m.paid,
+                              activation_paid=self.m.paid-before))
             else:
                 state=a.call('worklet/synthesis-policy',choice)
                 self.log(dict(status='construction_policy_demand',task=a.pack(t),request=a.pack(choice),paid=self.m.paid))
@@ -677,21 +686,21 @@ class Discovery:
             else:self.finish_job(j,'bounded construction dependency '+kind)
 
     def construction_policy_step(self,j):
-        a=self.a;t=j.task;rows,=O.need(j.state,'worklet/construction-policy',1)
+        a=self.a;t=j.task;rows,=O.need(j.state,'worklet/construction-policy',1);before=self.m.paid
         base,candidate=t.args[5:7]
         if len(rows.args)<2:
             arm=(base,candidate)[len(rows.args)]
             row=self.tasks.construction_policy_arm(t,arm)
             j.state=a.call('worklet/construction-policy',a.seq(*rows.args,row))
-            self.log(dict(status='construction_policy_trial',task=a.pack(t),report=a.pack(row),paid=self.m.paid))
+            self.log(dict(status='construction_policy_trial',task=a.pack(t),report=a.pack(row),paid=self.m.paid,slice_paid=self.m.paid-before))
             return
         r=self.tasks.complete_construction_policy(t,rows.args)
         self.log(dict(status='construction_policy_checked',task=a.pack(t),result=a.pack(r),
-                      reason=r.args[2].args[3].atom,economics=a.pack(SP.economics(a,r.args[2])),paid=self.m.paid))
+                      reason=r.args[2].args[3].atom,economics=a.pack(SP.economics(a,r.args[2])),paid=self.m.paid,slice_paid=self.m.paid-before))
         self.close_group(t,j);self._wake_completed()
 
     def synthesis_step(self,j):
-        a=self.a;t=j.task
+        a=self.a;t=j.task;before=self.m.paid
         if j.state.op=='worklet/synthesis-policy':
             policy,=O.need(j.state,j.state.op,1)
             kind,r=self.need_task(j,policy,record=True)
@@ -699,15 +708,15 @@ class Discovery:
             if kind=='solved':
                 j.state=GC.frontier_state(a,t,self.tasks.memo,r)
                 self.log(dict(status='construction_policy_consumed',task=a.pack(t),policy=a.pack(r),
-                              selected=j.state.op=='worklet/synthesis-frontier',paid=self.m.paid))
-            else:j.state=GC.state(a,t,self.tasks.memo)
+                              selected=j.state.op=='worklet/synthesis-frontier',paid=self.m.paid,activation_paid=self.m.paid-before))
+            else:j.state=GC.state(a,t,self.tasks.memo,priced=self.config.get('construction_policy_economics',True))
             return
         cut,origins,defs,i,failures=GC.state_parts(a,t,j.state,self.tasks.memo)
         if i.atom==len(defs.args):
             state=GC.expand_frontier(a,t,j.state,self.tasks.memo)
             if state is not None:
                 j.state=state
-                self.log(dict(status='construction_policy_rollback',task=a.pack(t),policy=a.pack(state.args[5]),paid=self.m.paid))
+                self.log(dict(status='construction_policy_rollback',task=a.pack(t),policy=a.pack(state.args[5]),paid=self.m.paid,rollback_paid=self.m.paid-before))
                 return
             excluded=GC.exclusion(a,t,j.state,self.tasks.memo)
             if excluded is not None:self.log(dict(status='construction_frontier_excluded',task=a.pack(t),evidence=a.pack(excluded),paid=self.m.paid))
@@ -1111,7 +1120,9 @@ class Discovery:
         policies=[q for q in (*obj.tasks.active,*obj.tasks.memo,*obj.tasks.unresolved) if q.op=='task/construction-policy']
         if (policies and not config.get('structural_self_optimization',True)) or len(policies)>SP.MAX_POLICIES:
             raise Invalid('checkpoint construction policy population')
-        for q in policies:SP.parts(a,q,obj.tasks.memo)
+        for q in policies:
+            if (len(q.args)==10)!=config.get('construction_policy_economics',True):raise Invalid('checkpoint construction purchase mode')
+            SP.parts(a,q,obj.tasks.memo)
         if len(policies)==2 and policies[0].args[3] is policies[1].args[3]:
             a0,a1=sorted(policies,key=lambda q:q.args[2].atom)
             if a0 not in obj.tasks.memo or a1.args[-1] is not obj.tasks.memo[a0]:raise Invalid('checkpoint construction policy chain')

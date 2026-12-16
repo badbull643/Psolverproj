@@ -1,4 +1,4 @@
-"""Matched standalone structural self-application on actual nested proof debts."""
+"""CP28 eager structural self-application compatibility control on current source."""
 import json,os,pathlib,subprocess,sys,tempfile
 P=pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(P/'strict_source'))
@@ -12,20 +12,22 @@ with tempfile.TemporaryDirectory(prefix='v212-selfopt-') as td:
     root=pathlib.Path(td)
     (root/'input.json').write_text(json.dumps(dict(schema=mission.SCHEMA,kind='evaluate',parameters={},term=TRANSFER)))
     (root/'config.json').write_text(json.dumps(CONFIG))
-    (root/'direct.json').write_text(json.dumps(dict(CONFIG,structural_self_optimization=False)))
+    (root/'eager.json').write_text(json.dumps(dict(CONFIG,construction_policy_economics=False)))
+    (root/'direct.json').write_text(json.dumps(dict(CONFIG,construction_policy_economics=False,structural_self_optimization=False)))
     common=[sys.executable,'-B','-m','psolve.worker','--input',str(root/'input.json')]
-    def run(d,*extra,source=P/'strict_source',config='config.json'):
+    def run(d,*extra,source=P/'strict_source',config='eager.json'):
         env=dict(os.environ,PYTHONPATH=str(source),PYTHONDONTWRITEBYTECODE='1')
         subprocess.run(common+['--config',str(root/config),'--directory',str(root/d),*extra],env=env,check=True)
         return json.loads((root/d/'result.json').read_text())
     def events(d):return [json.loads(r)['event'] for r in (root/d/'events.jsonl').read_text().splitlines()]
     def checkpoint(d):return json.loads((root/d/'checkpoint.json').read_text())
-    base=run('baseline',source=pathlib.Path(sys.argv[1]).resolve())
+    base=run('baseline',source=pathlib.Path(sys.argv[1]).resolve(),config='config.json')
     full=run('full');direct=run('direct',config='direct.json');ev=events('full')
     a=O.Arena()
     for r in (base,full,direct):assert r['status']=='unresolved' and not r['verified'] and 'certificate' not in r
     assert base['identity']['source']!=full['identity']['source']
-    for k in ('input','config'):assert base['identity'][k]==full['identity'][k]
+    assert base['identity']['input']==full['identity']['input']
+    assert base['identity']['config']!=full['identity']['config'] # explicit CP29 eager ablation
     assert direct['identity']['source']==full['identity']['source'] and direct['identity']['input']==full['identity']['input']
     for d in ('baseline','direct'):assert not any(z['status']=='construction_policy_demand' for z in events(d))
     ds=[z for z in ev if z['status']=='construction_policy_demand']
@@ -63,7 +65,7 @@ with tempfile.TemporaryDirectory(prefix='v212-selfopt-') as td:
     def arm(r):return dict(identity=r['identity'],paid=r['paid'],expansions=r['search']['expansions'],status=r['status'])
     cost=a.unpack(checked[0]['economics'])
     print(json.dumps(dict(fixture='exposed literal nested proof debts; no mathematical discovery',
-        CP27=arm(base),CP28=arm(full),CP28_policy_disabled=arm(direct),initial_mathematical_libraries_empty=True,
+        CP27=arm(base),current_CP28_eager_compatibility=arm(full),current_policy_disabled=arm(direct),initial_mathematical_libraries_empty=True,
         actual_policy_tasks=len(checked),actual_policy_consumers=len(used),paid_delta=full['paid']-base['paid'],
         incumbent_planner_paid=old.args[4].atom,candidate_planner_paid=new.args[4].atom,
         trial_arm_total_paid=cost.args[1].atom,local_planner_saving=cost.args[2].atom,

@@ -1,0 +1,201 @@
+"""CP29 external custody-preparation CLI. Not imported by the strict engine.
+
+An independent custodian must choose unseen literal missions and commit the
+manifest *before* launch. No expected result is accepted by this interface.
+No unsandboxed launch fallback. This is a preparation harness, not a claim
+that the deployment host or the independent evaluation has been certified.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+ROOT=Path(__file__).resolve().parents[1]
+SOURCE=ROOT/'strict_source'
+SCHEMA='psolver-candidate-manifest-1'
+PYTHON='/usr/bin/python3'
+START="import sys,runpy;sys.path.insert(0,'/candidate');runpy.run_module('psolve.worker',run_name='__main__')"
+
+
+def canonical(x):return json.dumps(x,sort_keys=True,separators=(',',':')).encode()
+def sha(data):return hashlib.sha256(data).hexdigest()
+def read(path):return json.loads(path.read_bytes())
+def save(path,data):path.write_bytes(canonical(data)+b'\n')
+
+
+def source_inventory(source):
+    p=source/'psolve'
+    if source.is_symlink() or p.is_symlink() or not p.is_dir():raise ValueError('strict source root')
+    files={}
+    for f in sorted(p.glob('*.py')):
+        if f.is_symlink() or not f.is_file():raise ValueError('nonregular strict source')
+        files[f.name]=sha(f.read_bytes())
+    if not files or '__init__.py' not in files:raise ValueError('missing strict package')
+    return files
+
+
+def prepare(stage,input_path,config_path):
+    # Use the actual strict data parser and config validator, not a separate
+    # evaluator. Never accept a reference/solution file or arbitrary module.
+    sys.path.insert(0,str(SOURCE))
+    from psolve import mission,worker
+    raw=input_path.read_bytes();cfg=config_path.read_bytes()
+    mission_data=mission.normalize(json.loads(raw));c=worker.valid_config(json.loads(cfg))
+    if mission_data['kind']!='evaluate':raise ValueError('candidate root must be evaluate')
+    files=source_inventory(SOURCE)
+    stage.mkdir(parents=True,exist_ok=False)
+    dest=stage/'source'/'psolve';dest.mkdir(parents=True)
+    for name in files:shutil.copyfile(SOURCE/'psolve'/name,dest/name)
+    if source_inventory(stage/'source')!=files:raise ValueError('source changed during staging')
+    (stage/'input.json').write_bytes(raw);(stage/'config.json').write_bytes(cfg)
+    m=dict(schema=SCHEMA,source_files=files,identity=dict(source=sha(canonical(files)),
+           input=worker.digest(mission_data),config=worker.digest(c)),
+           input_sha256=sha(raw),config_sha256=sha(cfg),
+           limits={k:c[k] for k in ('paid_cap','wall_seconds','memory_bytes')},
+           condition='fresh-cold-math-library-empty',primary_discovery=False)
+    save(stage/'manifest.json',m)
+    return sha((stage/'manifest.json').read_bytes())
+
+
+def check(stage,expected):
+    raw=(stage/'manifest.json').read_bytes()
+    if sha(raw)!=expected:raise ValueError('uncommitted or altered manifest')
+    m=json.loads(raw)
+    if m['schema']!=SCHEMA:raise ValueError('manifest schema')
+    if source_inventory(stage/'source')!=m['source_files'] or sha(canonical(m['source_files']))!=m['identity']['source']:
+        raise ValueError('candidate source changed')
+    # Reject hidden extra files or directory trees in the staged package.
+    allowed={Path('psolve')/n for n in m['source_files']}
+    present={p.relative_to(stage/'source') for p in (stage/'source').rglob('*') if p.is_file() or p.is_symlink()}
+    if allowed!=present or {p.relative_to(stage/'source') for p in (stage/'source').rglob('*') if p.is_dir()}!={Path('psolve')}:raise ValueError('extra staged source')
+    for name in ('input','config'):
+        f=stage/(name+'.json')
+        if f.is_symlink() or sha(f.read_bytes())!=m[name+'_sha256']:raise ValueError('candidate '+name+' changed')
+    return m
+
+
+def sandbox(stage,out):
+    bwrap=shutil.which('bwrap')
+    if not bwrap or not Path(PYTHON).is_file():raise RuntimeError('required isolation executable unavailable')
+    cmd=[bwrap,'--unshare-all','--die-with-parent','--new-session','--cap-drop','ALL',
+         '--clearenv','--setenv','PATH','/usr/bin:/bin','--setenv','LC_ALL','C',
+         '--ro-bind','/usr','/usr','--ro-bind','/lib','/lib','--ro-bind','/lib64','/lib64',
+         '--proc','/proc','--dev','/dev','--tmpfs','/tmp','--dir','/mission',
+         '--ro-bind',str((stage/'source').resolve()),'/candidate',
+         '--ro-bind',str((stage/'input.json').resolve()),'/mission/input.json',
+         '--ro-bind',str((stage/'config.json').resolve()),'/mission/config.json',
+         '--bind',str(out.resolve()),'/out','--chdir','/out',PYTHON,'-I','-B','-S','-c']
+    return cmd
+
+
+# Same mounts/command isolation as launch; no secret or reference is mounted.
+PROBE=r"""
+import os, pathlib, socket
+from pathlib import Path
+for name in ('/candidate/psolve/worker.py','/mission/input.json','/mission/config.json'):
+    try:
+        with open(name,'ab'): pass
+    except OSError: pass
+    else: raise RuntimeError('read-only mount probe failed: '+name)
+for name in ('/home','/root','/workspace','/run/secrets','/reference','/answers'):
+    if Path(name).exists():raise RuntimeError('unexpected external mount: '+name)
+if set(n for _,n in socket.if_nameindex())-{'lo'}:raise RuntimeError('network interface exposed')
+if os.environ.get('PYTHONPATH') or os.environ.get('HOME'):raise RuntimeError('inherited environment')
+p=Path('/out/probe.txt');p.write_text('ok');p.unlink()
+print('candidate isolation smoke probes passed')
+"""
+
+
+def probe(stage,expected,out):
+    check(stage,expected)
+    out.mkdir(parents=True,exist_ok=False)
+    r=subprocess.run(sandbox(stage,out)+[PROBE],capture_output=True,text=True,timeout=20,
+                     stdin=subprocess.DEVNULL,env={'PATH':'/usr/bin:/bin'})
+    save(out/'probe.json',dict(status='passed' if r.returncode==0 else 'blocked',returncode=r.returncode,
+                               stdout=r.stdout,stderr=r.stderr,manifest_sha256=expected))
+    return r.returncode==0
+
+
+def launch(stage,expected,out,ack):
+    if not ack:raise ValueError('independent custodian acknowledgement required')
+    m=check(stage,expected)
+    if out.exists():raise ValueError('fresh output directory required')
+    # Probe for this exact staged candidate immediately before the run.
+    if not probe(stage,expected,out.with_name(out.name+'-probe')):
+        raise RuntimeError('isolation probe blocked; no mission executed')
+    m=check(stage,expected);out.mkdir(parents=True,exist_ok=False)
+    cmd=sandbox(stage,out)+[START,'--input','/mission/input.json','--config','/mission/config.json','--directory','/out']
+    try:
+        r=subprocess.run(cmd,stdin=subprocess.DEVNULL,capture_output=True,text=True,
+                         timeout=m['limits']['wall_seconds']+30,env={'PATH':'/usr/bin:/bin'})
+        save(out/'launcher.json',dict(returncode=r.returncode,stdout=r.stdout,stderr=r.stderr,manifest_sha256=expected))
+        if r.returncode!=0:raise RuntimeError('isolated worker failed; evidence retained')
+    except subprocess.TimeoutExpired:
+        save(out/'launcher.json',dict(status='watchdog-bound',manifest_sha256=expected))
+        raise RuntimeError('isolated watchdog exhausted; evidence retained')
+    check(stage,expected)
+
+
+# External process, original input, same frozen declared proof kernel,
+# separate meter and arena. No expected mathematical answers.
+REPLAY=r"""
+import sys,json,time,pathlib
+sys.path.insert(0,sys.argv[1])
+from psolve import worker,mission,base_engine,base_objects,residual_unified
+stage=pathlib.Path(sys.argv[2]);out=pathlib.Path(sys.argv[3])
+m=json.loads((stage/'manifest.json').read_bytes());r=json.loads((out/'result.json').read_bytes())
+d=mission.normalize(json.loads((stage/'input.json').read_bytes()));c=worker.valid_config(json.loads((stage/'config.json').read_bytes()))
+expected=dict(source=worker.source_hash(),input=worker.digest(d),config=worker.digest(c))
+if expected!=m['identity'] or r['identity']!=expected:raise ValueError('result identity')
+if 'paid' in r and (not 0<=r['paid']<=c['paid_cap'] or sum(r.get('counts',{}).values())!=r['paid']):raise ValueError('resource ledger')
+h,n=worker.log_scan(out/'events.jsonl')
+events=[json.loads(line)['event'] for line in (out/'events.jsonl').read_text().splitlines()] if (out/'events.jsonl').exists() else []
+starts=[z for z in events if z['status']=='startup']
+if starts:
+    if len(starts)!=1 or starts[0]['identity']!=expected:raise ValueError('startup identity')
+    for k in ('derived_library_size','initial_grammar_definitions','initial_recursive_programs','initial_task_fragments','initial_fragment_sources','initial_service_contracts'):
+        if starts[0][k]!=0:raise ValueError('nonempty initial library')
+    if starts[0]['initial_prior_knowledge'] or starts[0]['host_registry']!=['proof-local-prepare']:raise ValueError('startup boundary')
+if r['status']=='certified_claim':
+    if not starts or not r.get('verified') or not r.get('answer') is True:raise ValueError('claim result envelope')
+    cp=json.loads((out/'checkpoint.json').read_bytes())
+    if cp['identity']!=expected or not cp['terminal'] or (cp['log_hash'],cp['log_events'])!=(h,n) or cp['paid']!=r['paid'] or cp['counts']!=r['counts']:raise ValueError('terminal claim custody')
+    meter=residual_unified.Meter(c['paid_cap'],time.monotonic()+c['wall_seconds'])
+    a=base_objects.Arena(meter);t=base_engine.mission_task(a,d)
+    x,p=base_objects.need(t,'task/evaluate',2);goal=base_engine.freeze_params(a,x,a.value(p))
+    if not worker.replay_claim(a,meter,goal,a.unpack(r['certificate'])):raise ValueError('independent claim replay failed')
+    print(json.dumps(dict(status='replayed_claim',replay_paid=meter.paid,log_hash=h,log_events=n)))
+else:
+    if r.get('verified') or 'certificate' in r:raise ValueError('nonclaim carries certificate')
+    print(json.dumps(dict(status='no_certified_claim',worker_status=r['status'],log_hash=h,log_events=n)))
+"""
+
+
+def verify(stage,expected,out):
+    check(stage,expected)
+    # Not the worker process; the checker is the same source-bound kernel.
+    # No independent mathematical reference/score is claimed by this check.
+    r=subprocess.run([sys.executable,'-I','-B','-S','-c',REPLAY,str((stage/'source').resolve()),str(stage.resolve()),str(out.resolve())],
+                     check=True,capture_output=True,text=True,stdin=subprocess.DEVNULL,
+                     env={'PATH':'/usr/bin:/bin'},timeout=120)
+    return json.loads(r.stdout)
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    sub=p.add_subparsers(dest='action',required=True)
+    a=sub.add_parser('prepare');a.add_argument('stage',type=Path);a.add_argument('input',type=Path);a.add_argument('config',type=Path)
+    for action in ('probe','launch','verify'):
+        a=sub.add_parser(action);a.add_argument('stage',type=Path);a.add_argument('manifest_sha256');a.add_argument('out',type=Path)
+        if action=='launch':a.add_argument('--ack-independent-custody',action='store_true')
+    a=p.parse_args()
+    if a.action=='prepare':print(prepare(a.stage,a.input,a.config))
+    elif a.action=='probe':
+        if not probe(a.stage,a.manifest_sha256,a.out):raise SystemExit(2)
+    elif a.action=='launch':launch(a.stage,a.manifest_sha256,a.out,a.ack_independent_custody)
+    else:print(json.dumps(verify(a.stage,a.manifest_sha256,a.out),indent=2))
+if __name__=='__main__':main()

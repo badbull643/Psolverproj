@@ -394,7 +394,7 @@ class Planner:
         out=go(e);d=DB.service_definition(a,(typ(a,'proof-request'),*self.types),steps,out,self.out)
         DB.template_shape(a,d);return d
 
-    def plans(self,limit=None):
+    def plans(self,limit=None,observe=None):
         a=self.a;rows=[];seen=set()
         cap=MAX_DEBT_PLANS if self.pattern.op=='synth/return-for' else MAX_PLANS
         if limit is not None:
@@ -411,17 +411,18 @@ class Planner:
                         continue
                     if d in seen:continue
                     seen.add(d);rows.append(d)
+                    if observe is not None:observe(len(rows))
                     if len(rows)>=cap:return a.seq(*rows)
         except Invalid:
             if self.tickets<=MAX_TICKETS:raise
         return a.seq(*rows)
 
 
-def plan(a,t,memo,cut,limit=None):
+def plan(a,t,memo,cut,limit=None,observe=None):
     # Check ownership of explicit receipt inputs at real dispatch.
     parts(a,t,memo)
     origins=collect(a,memo,cut)
-    return origins,Planner(a,t,origins).plans(limit)
+    return origins,Planner(a,t,origins).plans(limit,observe)
 
 
 def invocation(a,t,d):
@@ -429,8 +430,13 @@ def invocation(a,t,d):
     return DB.service_task(a,anchor,d,(anchor,*values))
 
 
-def state(a,t,memo):
-    cut=len(memo);origins,defs=plan(a,t,memo,cut)
+def state(a,t,memo,priced=False):
+    cut=len(memo)
+    if priced:
+        from . import construction_economics as EC
+        origins,defs,price=EC.measure(a,t,memo,cut)
+        return a.call('worklet/synthesis-priced',a.atom(cut),origins,defs,a.atom(0),a.seq(),price)
+    origins,defs=plan(a,t,memo,cut)
     return a.call('worklet/synthesis',a.atom(cut),origins,defs,a.atom(0),a.seq())
 
 
@@ -453,6 +459,10 @@ def frontier_state(a,t,memo,policy):
 def state_parts(a,t,s,memo):
     if s.op=='worklet/synthesis-frontier':
         cutoff,origins,defs,i,failures,_,_=O.need(s,s.op,7)
+    elif s.op=='worklet/synthesis-priced':
+        cutoff,origins,defs,i,failures,price=O.need(s,s.op,6)
+        from . import construction_economics as EC
+        EC.price_parts(a,t,cutoff,origins,defs,price)
     else:cutoff,origins,defs,i,failures=O.need(s,'worklet/synthesis',5)
     if type(cutoff.atom) is not int or defs.kind!='tuple' or origins.kind!='tuple' or failures.kind!='tuple' or type(i.atom) is not int or not 0<=i.atom<=len(defs.args) or len(failures.args)!=i.atom:
         raise Invalid('construction continuation shape')
@@ -501,7 +511,11 @@ def restore_state(a,t,s,memo):
         if trial.args[1] is t:
             if cut is not trial.args[2]:raise Invalid('construction trial prefix')
         elif policy not in SP.prefix(a,memo,cut.atom):raise Invalid('construction policy not in fresh prefix')
-    oo,dd=plan(a,t,memo,cut.atom,limit)
+    if s.op=='worklet/synthesis-priced':
+        from . import construction_economics as EC
+        oo,dd,price=EC.measure(a,t,memo,cut.atom)
+        if s.args[5] is not price:raise Invalid('construction planning price replay')
+    else:oo,dd=plan(a,t,memo,cut.atom,limit)
     if oo is not origins or dd is not defs:raise Invalid('construction candidate provenance')
     failures_check(a,t,defs,failures,memo)
     return defs.args[i.atom] if i.atom<len(defs.args) else None

@@ -1,7 +1,8 @@
 """CP28 structural self-application, not primary mathematical discovery."""
 import unittest
-from tranche2_controls import engine,arena,CONFIG
-from tranche3_controls import start,finish as finish_structural
+from tranche2_controls import engine as base_engine,arena,CONFIG as BASE_CONFIG
+from tranche3_controls import finish as finish_structural
+from psolve.discovery import Discovery
 from tranche15_controls import finish,until
 from tranche6_controls import exact_resume
 from tranche20_controls import lit,ref,tup,typ
@@ -11,6 +12,13 @@ from psolve.task_runtime import TaskRuntime
 from psolve.program_kernel import Invalid
 from psolve.residual_unified import Stop
 from psolve.meta_policy import TrialOuterStop
+
+# Preserve CP28's exposed eager-trial controls as an explicit ablation.
+CONFIG=dict(BASE_CONFIG,construction_policy_economics=False)
+def engine(term):
+    e=base_engine(term);e.config=dict(e.config,construction_policy_economics=False);return e
+def start(a,m,t):
+    e=Discovery(a,m,t,CONFIG);e.initialize();return e
 
 def events(e,status):return [x for x in e.events if x['status']==status]
 def policies(e):return [r for q,r in e.tasks.memo.items() if q.op=='task/construction-policy']

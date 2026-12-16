@@ -1,0 +1,42 @@
+[
+  {
+    "target": "construction_economics.py; construction_policy.py; construction.py; task_runtime.py",
+    "source": "versions/V160/psolve/economic_task_fusion.py",
+    "git_blob": "0e271793203bf61eb561d7c66bffd6627bfe22a5",
+    "sha256": "2f432216c54984e5f4947e0bf35d1722fdbf460422806089fc6550ce8401df41",
+    "section": "EconomicLanePopulation.try_fuse",
+    "scope": "Actual structural price and guarded purchase; exact memo projection. No native mathematical query or policy imported."
+  },
+  {
+    "target": "construction_economics.py; construction_policy.py; construction.py; task_runtime.py",
+    "source": "versions/V160/psolve/shared_task_evidence.py",
+    "git_blob": "37ead80b50b2b35199508a624f2f3f28364e1455",
+    "sha256": "dc22c1b70bbb89161a4e9dc3c9ef44224e53441ea7d689f0cbec81de4af6de6b",
+    "section": "EvidenceLane.prepared and consume",
+    "scope": "Actual structural price and guarded purchase; exact memo projection. No native mathematical query or policy imported."
+  },
+  {
+    "target": "construction_economics.py; construction_policy.py",
+    "source": "versions/V169/psolve/decision_relevance.py",
+    "git_blob": "9bbaf9940bd1c89c1480f69e09fdb9b173678ee2",
+    "sha256": "81d5cf7487c2a354d5a18207ce7998bcfea27ed6754184aff47875182d631088",
+    "section": "inspect, request, actual decision relevance",
+    "scope": "Conditional purchase of actual planned action contrast; no legacy native query or supplied finite selector."
+  },
+  {
+    "target": "construction_economics.py; engineering/tranche29_controls.py",
+    "source": "versions/V022/historical/N182.md",
+    "git_blob": "660f024678fc13d1ffbd8d6ab45374487eda1135",
+    "sha256": "46141ae8d7cafda7987f661bad7056f816c818b28678ab9e9f1579bb340375da",
+    "section": "V3 interactions and V4 amortisation",
+    "scope": "Cost of actual acquisition and later work, positive and negative whole-run contrasts; no historical math examples or procedures."
+  },
+  {
+    "target": "engineering/candidate_readiness.py",
+    "source": "v210_foundation_audit/PROTOCOL.md",
+    "git_blob": "56f8b08710c5f33429a2d2055e9246399334af84",
+    "sha256": "895a522058236601206efb332c6df9272d25c211e765cb9a47e7709b0af044ce",
+    "section": "Frozen input/source/budget, isolation and independent replay",
+    "scope": "Custody preparation only. V210 literal finite-domain semantic foundation excluded under V212 boundary."
+  }
+]
