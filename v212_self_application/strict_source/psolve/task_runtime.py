@@ -28,11 +28,11 @@ class TaskRuntime:
 
     def goal(self,t):
         if t.op in ('task/evaluate','task/reduce','task/subtask','task/name'):t=self.leaf(t)
-        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build','task/repair','task/recursive-call','task/information','task/representation') else t)[0]
+        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build','task/service','task/repair','task/recursive-call','task/information','task/representation') else t)[0]
 
     def context(self,t):
         if t.op in ('task/evaluate','task/reduce','task/subtask','task/name'):t=self.leaf(t)
-        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build','task/repair','task/recursive-call','task/information','task/representation') else t)[1]
+        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build','task/service','task/repair','task/recursive-call','task/information','task/representation') else t)[1]
 
     def leaf(self,t):
         # Structural wrapper traversal only; no solved dependency supplied.
@@ -69,7 +69,7 @@ class TaskRuntime:
         if t.op=='task/policy':M.parts(a,t);return None
         if t.op=='task/portfolio':MP.parts(a,t);return None
         if t.op=='task/fuse':F.parts(a,t);return None
-        if t.op=='task/build':DB.parts(a,t);return None
+        if t.op in ('task/build','task/service'):DB.parts(a,t);return None
         if t.op=='task/repair':TR.parts(a,None if verification else self.m,t,self.memo);return None
         if t.op in ('task/prove','task/return'):
             C.validate_task(a,t)
@@ -398,7 +398,7 @@ class TaskRuntime:
                 if v is not R.binding(a,a,t,p,o.memo):raise Invalid('checkpoint recursive result binding')
             elif c is None and t.op=='task/repair':
                 if v is not TR.binding(a,None,t,p,o.memo):raise Invalid('checkpoint typed repair binding')
-            elif c is None and t.op=='task/build':
+            elif c is None and t.op in ('task/build','task/service'):
                 if v is not DB.binding(a,None,t,p,o.memo):raise Invalid('checkpoint construction binding')
             elif c is None and t.op=='task/fuse':
                 if v is not F.binding(a,t,p,o.memo):raise Invalid('checkpoint composition binding')

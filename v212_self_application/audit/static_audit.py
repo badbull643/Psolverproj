@@ -63,6 +63,13 @@ assert not information_calls.intersection({'step','fast','evaluate','scalar','ve
 rep=ast.parse((root/'representation_tasks.py').read_bytes())
 representation_calls={n.func.attr for n in ast.walk(rep) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute)}
 assert not representation_calls.intersection({'step','fast','evaluate','scalar','vector','vector_eval','finite_bool','necessary_support','domain_values','solve','native','compile_term'}),representation_calls
+# CP20 structural service execution uses only B data and the existing
+# scoped proof-request/return constructors; no mathematical helper surface.
+service=ast.parse((root/'dependent_build.py').read_bytes())
+service_imports={x.name for n in ast.walk(service) if isinstance(n,ast.ImportFrom) and n.level and n.module is None for x in n.names}
+assert service_imports=={'base_objects','scoped_proof'},service_imports
+service_scope_calls={n.func.attr for n in ast.walk(service) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and isinstance(n.func.value,ast.Name) and n.func.value.id=='C'}
+assert service_scope_calls=={'task','validate_task','claim_task','goal_context','return_request'},service_scope_calls
 # Compare exact inherited files (including V210 B objects) against F3.
 old=root.parents[2]/'v211_full_structure'/'strict_source'/'psolve'
 unchanged=[];modified=[]

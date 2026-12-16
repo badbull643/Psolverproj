@@ -78,7 +78,7 @@ class Discovery:
         if t.op=='task/repair':
             self.agenda.spawn(t,'repair','repair-build',a.call('worklet/repair-build'),priority)
             return
-        if t.op=='task/build':
+        if t.op in ('task/build','task/service'):
             self.agenda.spawn(t,'return','build',a.call('worklet/build',a.seq()),priority)
             return
         if t.op=='task/return':
@@ -523,15 +523,25 @@ class Discovery:
         except Invalid as exc:
             self.finish_job(j,'construction guard '+str(exc));return
         if q is None:
-            r=self.tasks.complete_build(t,rows.args)
-            self.log(dict(status='dependent_construction_checked',task=a.pack(t),result=a.pack(r),paid=self.m.paid))
-            self.close_group(t,j);self._wake_completed();return
+            try:r=self.tasks.complete_build(t,rows.args)
+            except Invalid as exc:
+                self.finish_job(j,'construction result guard '+str(exc));return
+            if t.op=='task/service':
+                self.log(dict(status='structural_service_checked',task=a.pack(t),definition=a.pack(t.args[1]),result=a.pack(r),paid=self.m.paid))
+            else:self.log(dict(status='dependent_construction_checked',task=a.pack(t),result=a.pack(r),paid=self.m.paid))
+            self.close_group(t,j);self._wake_completed()
+            if t is self.root_task:
+                bound=self.tasks.result(self.task)
+                if bound is None or self.tasks.active:raise Invalid('structural root not fully settled')
+                self.certificate=bound.args[2];self.status='evidence_candidate'
+            return
         # The archived dependent return scope constructor is invoked only
         # from already checked exact registers, before the child opens.
         expr=DB.parts(a,t)[1][len(rows.args)]
-        if expr.op=='build/return-request' and q not in self.tasks.memo and not self.tasks.is_active(q):
+        if expr.op in ('build/return-request','build/checked-return') and q not in self.tasks.memo and not self.tasks.is_active(q):
             first=DB.resolve(a,self.m,expr.args[1],rows.args,self.tasks.memo)
-            self.log(dict(status='dependent_return_generated',task=a.pack(expr.args[0]),lift_result=a.pack(first),
+            ret=expr.args[0] if expr.op=='build/return-request' else DB.resolve(a,self.m,expr.args[0],rows.args,self.tasks.memo)
+            self.log(dict(status='dependent_return_generated',task=a.pack(ret),lift_result=a.pack(first),
                           return_task=a.pack(q),paid=self.m.paid))
         kind,r=self.need_task(j,q,record=True)
         if kind=='solved':
@@ -892,7 +902,7 @@ class Discovery:
             raise Invalid('bounded outcome scope')
         if obj.tasks.completed:raise Invalid('checkpoint contains undelivered completions')
         if obj.tasks.goal(root_task) is not root:raise Invalid('root proof binding')
-        if set(obj.agenda.groups)!={t for t in obj.tasks.active if t.op in ('task/prove','task/return','task/support','task/policy','task/portfolio','task/build','task/repair','task/recursive-call','task/information','task/representation')}:
+        if set(obj.agenda.groups)!={t for t in obj.tasks.active if t.op in ('task/prove','task/return','task/support','task/policy','task/portfolio','task/build','task/service','task/repair','task/recursive-call','task/information','task/representation')}:
             raise Invalid('checkpoint task/worklet groups mismatch')
         stats=a.value(statistics);obj.repair_attempted=stats['repair_attempted']
         if type(obj.repair_attempted) is not bool:raise Invalid('checkpoint repair flag')
@@ -1020,7 +1030,7 @@ class Discovery:
                 if j.lane!='repair' or j.task.op!='task/repair' or j.state is not a.call('worklet/repair-build') or j.status=='waiting':raise Invalid('checkpoint repair construction')
                 TR.parts(a,None,j.task,obj.tasks.memo)
             elif j.kind=='build':
-                if j.lane!='return' or j.task.op!='task/build':raise Invalid('checkpoint construction worklet')
+                if j.lane!='return' or j.task.op not in ('task/build','task/service'):raise Invalid('checkpoint construction worklet')
                 rows,=O.need(j.state,'worklet/build',1)
                 if rows.kind!='tuple':raise Invalid('checkpoint construction registers')
                 need=DB.next_request(a,None,j.task,rows.args,obj.tasks.memo)

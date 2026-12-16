@@ -1,0 +1,82 @@
+[
+  {
+    "target": "dependent_build.py; discovery.py; task_runtime.py",
+    "source": "v192_development/psolve/base_engine.py",
+    "git_blob": "0957484d5ced4f09098aec200c877700958cc47d",
+    "sha256": "3a0d7e6c67f3e606ddf7d9dbf64a01679c01b30c37540de339f7964530cd9fcd",
+    "section": "Engine.solve, subtask, name; Checker.check",
+    "scope": "B operation records and exact child/result contract; do not import legacy, polynomial or potential evaluators."
+  },
+  {
+    "target": "dependent_build.py; discovery.py; task_runtime.py",
+    "source": "v204_development/psolve/b_dispatch.py",
+    "git_blob": "7b925b0dedc9b1c3912be85f2d6789e164a871b7",
+    "sha256": "f0ec0aebad16f651e7e570596fed2d9d80b6bec90706f07f5166d83784aaa295",
+    "section": "lookup, match, bound, evaluate, Dispatch.ready/advance",
+    "scope": "Recover positional binding and dependency-ready result continuation through the existing DB interpreter; no primitives registry or native math host."
+  },
+  {
+    "target": "dependent_build.py; discovery.py; task_runtime.py",
+    "source": "v210_foundation_audit/literal_source/psolve/learned_dispatch.py",
+    "git_blob": "b19bc9f70df0bce356b3a2437f86dbf6c6b12e06",
+    "sha256": "67ce899dfb916166f2ff8b4ea2cb4c882a11775424918171613ebc28b382459c",
+    "section": "Dispatch.advance; B request/result binding",
+    "scope": "Latest literal interpreter supplies generic structural precedent; strict learned_dispatch proof-only host unchanged."
+  },
+  {
+    "target": "dependent_build.py; discovery.py; task_runtime.py",
+    "source": "versions/V127/psolve/procedures.py",
+    "git_blob": "a5ab8fb43fc74495cf2ff0711a9ee96d42e9f3fc",
+    "sha256": "6b112a85b9210f55311d8ea78c3e1e3445927c813790fe39e7138de29cb30c5f",
+    "section": "Procedure.expand, core, name; ordered register results",
+    "scope": "Abstract typed structural plan literals as inputs, preserve register order and check actual execution; exclude algebra/equation payloads and procedure_legal finite choices."
+  },
+  {
+    "target": "dependent_build.py; discovery.py; task_runtime.py",
+    "source": "versions/V128/psolve/definitions.py",
+    "git_blob": "481a30cfe36d9b0e710cc30488e7a0c6a6e06fe1",
+    "sha256": "2d6bec558bd42230ba9ad665b4095787201838d433a11f0d59076eb62a9717a4",
+    "section": "Contract.__post_init__, Contract.bind, invoke",
+    "scope": "Explicit domain of input/output types, unbound-hole rejection, concrete bindings and checked return; do not restore exact ring or mathematical type inference."
+  },
+  {
+    "target": "dependent_build.py; discovery.py; task_runtime.py",
+    "source": "versions/V128/psolve/contracts.py",
+    "git_blob": "9ceb5c1104ff5cb89937e497a524250b11d74e20",
+    "sha256": "d5ad57c79d24cf846b47fceb5bb64fb665e026d8d7cb2f32cf7254b607e284d2",
+    "section": "Example, generalize, _example_invocation",
+    "scope": "Distinction between proposed open contract and actual checked source example; no polynomial guard synthesis or historical example content."
+  },
+  {
+    "target": "dependent_build.py; discovery.py; task_runtime.py",
+    "source": "versions/V130/psolve/planning.py",
+    "git_blob": "e2591f04beb1457694baa96e53ea10502726273c",
+    "sha256": "a6dac7460430170fcb833b322794ab903225664814efaef3959b14ff18bb728f",
+    "section": "Planner.solve, bindings, slots, import_steps",
+    "scope": "Re-use exact checked dependency receipts, no speculative subgoal assumed; do not import direct algebraic discovery, search on finite mathematical carriers or legacy procedures."
+  },
+  {
+    "target": "dependent_build.py; discovery.py; task_runtime.py",
+    "source": "v212_self_application/strict_source/psolve/dependent_build.py",
+    "git_blob": "dab43f5b6589e44756a941b31b143a5230fabe67",
+    "sha256": "209c1cbe2496a6ee6d467e7c48e9d9cda59afdf371208043a2aaae1e940be742",
+    "section": "CP19: parts, validate, resolve, prefix, return_plan",
+    "scope": "Extend existing checked B construction worklet with typed service definitions/templates; reuse actual checked CP13 lift/name plan."
+  },
+  {
+    "target": "dependent_build.py; discovery.py; task_runtime.py",
+    "source": "v212_self_application/strict_source/psolve/task_runtime.py",
+    "git_blob": "b8d84d94bb5914cbbec88dc4da7407aa3a864f72",
+    "sha256": "141339971ccc33531092ae11ae8fc3ad631f964ac8eeb7957904b1c5e569fd8d",
+    "section": "CP19: child, request, complete_build, restore",
+    "scope": "Same common task ledger, scheduler, checked memo and cycle guards; service result distinct from mathematical proof."
+  },
+  {
+    "target": "dependent_build.py; discovery.py; task_runtime.py",
+    "source": "v212_self_application/strict_source/psolve/scoped_proof.py",
+    "git_blob": "3278b252f71f2a06add2ec1f2b1eb468c99e0e5e",
+    "sha256": "b9468dc4d5ca9cef6de3843a273e168fb74e63ad658542b6c8fadf8120a166af",
+    "section": "CP19: return_request, validate_task, claim_task",
+    "scope": "Reuse only existing scope and checked-return constructor; no new logical rule or proof authority."
+  }
+]

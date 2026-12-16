@@ -1,7 +1,7 @@
 """V192 solve/subtask/name and V204 dependent dispatch, over strict B records.
 
-Only structural record projection, naming, tuple construction and the existing
-checked-return scope constructor are admitted. A construction result is never
+Structural record projection, naming, tuple construction, typed data-only
+services and the existing checked-return scope constructor are admitted. A construction result is never
 a mathematical proof. Every request is checked by the common TaskRuntime.
 """
 from . import base_objects as O, scoped_proof as C
@@ -9,8 +9,137 @@ from .program_kernel import Invalid
 
 MAX_STEPS=8
 MAX_DEPTH=8
+# V192 reified task names; V128 explicit input/output contract. A service
+# name is the canonical B object containing its entire body, not a host
+# method name, an oracle pointer, or evidence that any call will succeed.
+TYPES=('type/object','type/proof-request','type/receipt','type/name-receipt',
+       'type/atom','type/symbol','type/tuple','type/tagged','type/service')
+
+
+def type_shape(a,t,depth=0):
+    a.pay('B_service_type_shape')
+    if depth>=MAX_DEPTH or t.op not in TYPES:raise Invalid('structural type descriptor')
+    if t.op=='type/tuple':
+        xs,=O.need(t,t.op,1)
+        if xs.kind!='tuple' or len(xs.args)>MAX_STEPS:raise Invalid('structural tuple type')
+        for x in xs.args:type_shape(a,x,depth+1)
+    elif t.op=='type/tagged':
+        tag,xs=O.need(t,t.op,2)
+        if tag.kind!='symbol' or not tag.atom.startswith('object/') or xs.kind!='tuple' or len(xs.args)>MAX_STEPS:raise Invalid('structural object type')
+        for x in xs.args:type_shape(a,x,depth+1)
+    else:O.need(t,t.op,0)
+
+
+def typecheck(a,m,t,v,memo):
+    if m is not None:m.pay('B_service_typecheck')
+    if t.op=='type/object':return
+    if t.op=='type/atom' and v.kind=='atom':return
+    if t.op=='type/symbol' and v.kind=='symbol':return
+    if t.op=='type/service':template_shape(a,v);return
+    if t.op=='type/proof-request':
+        O.need(v,'task/prove',2);C.validate_task(a,v);return
+    if t.op in ('type/receipt','type/name-receipt'):
+        q,_,_=O.need(v,'task/result',3)
+        if t.op=='type/name-receipt':O.need(q,'task/name',1)
+        if memo is not None:checked(v,memo)
+        return
+    if t.op=='type/tuple' and v.kind=='tuple':
+        xs=t.args[0].args
+    elif t.op=='type/tagged' and v.op==t.args[0].atom:
+        xs=t.args[1].args
+    else:raise Invalid('structural value type mismatch')
+    if len(xs)!=len(v.args):raise Invalid('structural tuple/object arity')
+    for x,y in zip(xs,v.args):typecheck(a,m,x,y,memo)
+
+
+def definition_parts(a,d):
+    types,steps,out,ot=O.need(d,'definition/structural-service',4)
+    if types.kind!='tuple' or len(types.args)>MAX_STEPS or steps.kind!='tuple' or len(steps.args)>MAX_STEPS:
+        raise Invalid('service interface bound')
+    for ty in types.args:type_shape(a,ty)
+    type_shape(a,ot)
+    return types,steps,out,ot
+
+def template_shape(a,d):
+    types,steps,out,ot=definition_parts(a,d)
+    placeholders=(a.atom(None),)*len(types.args)
+    for i,step in enumerate(steps.args):instantiate(a,step,placeholders,i)
+    instantiate(a,out,placeholders,len(steps.args))
+    return types,steps,out,ot
+
+def service_definition(a,types,steps,out,outtype):
+    # No separately mutable procedure registry. Canonical identity binds
+    # the complete typed interface and every expression.
+    return a.call('definition/structural-service',a.seq(*types),a.seq(*steps),out,outtype)
+
+
+def service_task(a,anchor,definition,args):
+    return a.call('task/service',anchor,definition,a.seq(*args))
+
+
+def instantiate(a,e,args,n,depth=0):
+    # V204 binding/substitution, specialized to explicit positional B
+    # inputs and checked registers. Only the existing structural language
+    # may be instantiated; no dynamic native call or unbound argument.
+    a.pay('B_service_template')
+    if depth>=MAX_DEPTH:raise Invalid('service template depth')
+    if e.op=='build/input':
+        i,=O.need(e,e.op,1)
+        if type(i.atom) is not int or not 0<=i.atom<len(args):raise Invalid('unbound service input')
+        return a.call('build/literal',args[i.atom])
+    if e.op in ('build/literal','build/ref'):
+        validate(e,n,depth);return e
+    if e.op=='build/project':
+        x,i=O.need(e,e.op,2);r=a.call(e.op,instantiate(a,x,args,n,depth+1),i)
+    elif e.op in ('build/name','build/subtask'):
+        x,=O.need(e,e.op,1);r=a.call(e.op,instantiate(a,x,args,n,depth+1))
+    elif e.op=='build/tuple':
+        xs,=O.need(e,e.op,1)
+        if xs.kind!='tuple' or len(xs.args)>MAX_STEPS:raise Invalid('service tuple bound')
+        r=a.call(e.op,a.seq(*(instantiate(a,x,args,n,depth+1) for x in xs.args)))
+    elif e.op=='build/return-request':
+        t,x,v=O.need(e,e.op,3);r=a.call(e.op,t,instantiate(a,x,args,n,depth+1),instantiate(a,v,args,n,depth+1))
+    elif e.op in ('build/checked-return','build/invoke','build/proof-request','build/record','build/define-service'):
+        if e.op=='build/record':
+            tag,xs=O.need(e,e.op,2)
+            if xs.kind!='tuple' or len(xs.args)>MAX_STEPS:raise Invalid('service object bound')
+            r=a.call(e.op,tag,a.seq(*(instantiate(a,x,args,n,depth+1) for x in xs.args)))
+        else:
+            xs=O.need(e,e.op,2 if e.op=='build/proof-request' else 4 if e.op=='build/define-service' else 3)
+            r=a.call(e.op,*(instantiate(a,x,args,n,depth+1) for x in xs))
+    else:raise Invalid('unsupported service template expression')
+    validate(r,n,depth);return r
+
+
+def service_parts(a,t,m=None,memo=None):
+    anchor,d,args=O.need(t,'task/service',3)
+    O.need(anchor,'task/prove',2);C.validate_task(a,anchor)
+    types,steps,out,ot=definition_parts(a,d)
+    if args.kind!='tuple' or len(types.args)!=len(args.args):raise Invalid('service input arity')
+    for ty,v in zip(types.args,args.args):typecheck(a,m,ty,v,memo)
+    if m is not None:m.pay('B_service_bind',1+len(steps.args)+len(args.args))
+    return anchor,tuple(instantiate(a,e,args.args,i) for i,e in enumerate(steps.args)),instantiate(a,out,args.args,len(steps.args)),ot
+
+
+def scope_request(a,anchor,q):
+    # The service cannot manufacture trusted premise contexts or launch
+    # internal meta hosts. A dynamically named service may call another
+    # service. Every leaf is independently owned by the common runtime.
+    for _ in range(MAX_DEPTH):
+        a.pay('B_service_scope_visit')
+        if q.op=='task/subtask':q,=O.need(q,q.op,1)
+        elif q.op=='task/name':q,_=O.need(O.need(q,q.op,1)[0],'claim',2)
+        elif q.op in ('task/prove','task/return','task/service'):
+            local=O.need(q,'task/service',3)[0] if q.op=='task/service' else C.claim_task(a,q)
+            C.validate_task(a,local)
+            if C.goal_context(a,anchor)[1] is not C.goal_context(a,local)[1]:raise Invalid('service request foreign proof context')
+            return
+        else:raise Invalid('service request unadmitted kind')
+    raise Invalid('service wrapper depth')
 
 def parts(a,t):
+    if t.op=='task/service':
+        anchor,steps,out,_=service_parts(a,t);return anchor,steps,out
     anchor,steps,out=O.need(t,'task/build',3)
     O.need(anchor,'task/prove',2);C.validate_task(a,anchor)
     if steps.kind!='tuple' or not 1<=len(steps.args)<=MAX_STEPS:
@@ -40,6 +169,14 @@ def validate(e,n,depth=0):
     if e.op=='build/return-request':
         t,x,named=O.need(e,e.op,3);O.need(t,'task/return',2)
         validate(x,n,depth+1);validate(named,n,depth+1);return
+    if e.op in ('build/invoke','build/checked-return','build/proof-request','build/define-service'):
+        for x in O.need(e,e.op,2 if e.op=='build/proof-request' else 4 if e.op=='build/define-service' else 3):validate(x,n,depth+1)
+        return
+    if e.op=='build/record':
+        tag,xs=O.need(e,e.op,2)
+        if tag.kind!='symbol' or not tag.atom.startswith('object/') or xs.kind!='tuple' or len(xs.args)>MAX_STEPS:raise Invalid('structural record constructor')
+        for x in xs.args:validate(x,n,depth+1)
+        return
     raise Invalid('unsupported structural construction expression')
 
 def checked(r,memo):
@@ -61,8 +198,23 @@ def resolve(a,m,e,rows,memo):
         return a.call('task/name',a.call('claim',t,v))
     if e.op=='build/subtask':
         return a.call('task/subtask',resolve(a,m,e.args[0],rows,memo))
-    if e.op=='build/return-request':
+    if e.op=='build/record':
+        tag,xs=e.args;return a.call(tag.atom,*(resolve(a,m,x,rows,memo) for x in xs.args))
+    if e.op=='build/define-service':
+        types,steps,out,ot=(resolve(a,m,x,rows,memo) for x in e.args)
+        if types.kind!='tuple' or steps.kind!='tuple':raise Invalid('service definition vectors')
+        d=service_definition(a,types.args,steps.args,out,ot)
+        template_shape(a,d);return d
+    if e.op=='build/invoke':
+        anchor,d,args=(resolve(a,m,x,rows,memo) for x in e.args)
+        if args.kind!='tuple':raise Invalid('service invocation argument vector')
+        return service_task(a,anchor,d,args.args)
+    if e.op=='build/proof-request':
+        g,anchor=(resolve(a,m,x,rows,memo) for x in e.args)
+        O.need(anchor,'task/prove',2);q=C.task(a,g,C.goal_context(a,anchor)[1]);C.validate_task(a,q);return q
+    if e.op in ('build/return-request','build/checked-return'):
         t,x,named=e.args
+        if e.op=='build/checked-return':t=resolve(a,m,t,rows,memo)
         # Both the exact checked lift and its checked name must exist.
         first=resolve(a,m,x,rows,memo);lift,v,_=checked(first,memo)
         nt,nv,np=checked(resolve(a,m,named,rows,memo),memo)
@@ -79,35 +231,102 @@ def request_expr(a,m,e,rows,memo):
         if leaf.op=='task/subtask':leaf,=O.need(leaf,'task/subtask',1)
         elif leaf.op=='task/name':
             claim,=O.need(leaf,'task/name',1);leaf,_=O.need(claim,'claim',2)
+        elif leaf.op=='task/service':service_parts(a,leaf,m,memo);return q
         elif leaf.op in ('task/prove','task/return','task/build'):return q
         else:raise Invalid('unsupported construction request type')
     raise Invalid('construction wrapper depth')
 
+def contract_request(a,m,t,e,rows,memo):
+    q=request_expr(a,m,e,rows,memo)
+    if t.op=='task/service':
+        anchor=t.args[0]
+        if e.op in ('build/return-request','build/checked-return'):
+            ret=e.args[0] if e.op=='build/return-request' else resolve(a,m,e.args[0],rows,memo)
+            scope_request(a,anchor,ret)
+            # resolve already verified the exact checked lift/name and
+            # constructed the sole authorized extended premise context.
+        else:scope_request(a,anchor,q)
+    return q
+
 def prefix(a,m,t,rows,memo):
-    _,steps,out=parts(a,t)
+    if t.op=='task/service':_,steps,out,_=service_parts(a,t,m,memo)
+    else:_,steps,out=parts(a,t)
     if not isinstance(rows,tuple) or len(rows)>len(steps):raise Invalid('construction register count')
     for i,r in enumerate(rows):
         if m is not None:m.pay('B_construct_register')
-        q=request_expr(a,m,steps[i],rows[:i],memo);bound,_,_=O.need(r,'task/result',3)
+        q=contract_request(a,m,t,steps[i],rows[:i],memo);bound,_,_=O.need(r,'task/result',3)
         if bound is not q or memo.get(q) is not r:raise Invalid('construction register is not exact checked dependency')
     return steps,out
 
 def next_request(a,m,t,rows,memo):
     steps,_=prefix(a,m,t,rows,memo)
     if len(rows)==len(steps):return None
-    return request_expr(a,m,steps[len(rows)],rows,memo)
+    return contract_request(a,m,t,steps[len(rows)],rows,memo)
 
 def certificate(a,m,t,rows,memo):
     steps,out=prefix(a,m,t,rows,memo)
     if len(rows)!=len(steps):raise Invalid('unfinished structural construction')
     v=resolve(a,m,out,rows,memo)
+    if t.op=='task/service':typecheck(a,m,t.args[1].args[3],v,memo)
     return a.call('evidence/checked-construction',t,a.seq(*rows),v)
 
 def binding(a,m,t,p,memo):
     bound,rows,v=O.need(p,'evidence/checked-construction',3)
     if bound is not t or rows.kind!='tuple':raise Invalid('foreign construction evidence')
     if certificate(a,m,t,rows.args,memo) is not p:raise Invalid('construction result differs from execution')
-    return a.call('result/checked-construction',v)
+    return a.call('result/checked-service' if t.op=='task/service' else 'result/checked-construction',v)
+
+
+def abstract_plan(a,t,outtype):
+    """V127 register procedure abstraction + V128 explicit interface.
+
+    Reify an existing structural plan, not a mathematical solution. Every
+    concrete literal operand (including a return descriptor) becomes an
+    exact B input; only syntax constructors and register indices survive
+    in the name. A new invocation is still an open task requiring all
+    fresh checked dependencies. This is syntactic abstraction, not a
+    general proof of the procedure's applicability.
+    """
+    anchor,steps,out=parts(a,t)
+    if t.op!='task/build':raise Invalid('abstraction requires concrete build')
+    args=[];indexes={};types=[]
+    def operand(v):
+        a.pay('B_service_abstract_operand')
+        if v not in indexes:
+            if len(args)>=MAX_STEPS:raise Invalid('service abstraction input bound')
+            indexes[v]=len(args);args.append(v)
+            if v.op=='task/result':
+                task,_,_=O.need(v,'task/result',3)
+                ty='name-receipt' if task.op=='task/name' else 'receipt'
+            else:
+                ty='proof-request' if v.op=='task/prove' else 'service' if v.op=='definition/structural-service' else 'atom' if v.kind=='atom' else 'symbol' if v.kind=='symbol' else 'object'
+            types.append(a.call('type/'+ty))
+        return a.call('build/input',a.atom(indexes[v]))
+    def go(e):
+        a.pay('B_service_abstract_expression')
+        if e.op=='build/literal':return operand(e.args[0])
+        if e.op=='build/ref':return e
+        if e.op=='build/project':return a.call(e.op,go(e.args[0]),e.args[1])
+        if e.op=='build/tuple':return a.call(e.op,a.seq(*(go(x) for x in e.args[0].args)))
+        if e.op in ('build/name','build/subtask'):return a.call(e.op,go(e.args[0]))
+        if e.op=='build/return-request':return a.call('build/checked-return',operand(e.args[0]),go(e.args[1]),go(e.args[2]))
+        if e.op=='build/record':return a.call(e.op,e.args[0],a.seq(*(go(x) for x in e.args[1].args)))
+        if e.op in ('build/invoke','build/checked-return','build/proof-request','build/define-service'):
+            return a.call(e.op,*(go(x) for x in e.args))
+        raise Invalid('unsupported structural abstraction')
+    body=tuple(go(x) for x in steps);result=go(out)
+    d=service_definition(a,types,body,result,outtype)
+    return service_task(a,anchor,d,args)
+
+def abstract_checked_plan(a,m,t,record,memo,outtype):
+    # Bind to a real checked source and rehearse the abstracted service
+    # on the exact actual dependency receipts before offering it elsewhere.
+    bound,v,p=checked(record,memo)
+    if bound is not t or v is not binding(a,m,t,p,memo):raise Invalid('foreign structural source')
+    q=abstract_plan(a,t,outtype)
+    candidate=certificate(a,m,q,p.args[1].args,memo)
+    if candidate.args[2] is not p.args[2]:raise Invalid('abstracted service differs from source')
+    return q
 
 def return_plan(a,t):
     """Recover a real dependent recursive request from a blocked return task.
@@ -122,7 +341,12 @@ def return_plan(a,t):
     def pr(x,i):return a.call('build/project',x,a.atom(i))
     def tup(*xs):return a.call('build/tuple',a.seq(*xs))
     def name(x):return a.call('build/name',x)
-    inner=a.call('task/build',original,a.seq(lit(lift),name(ref(0))),tup(ref(0),ref(1)))
+    # Keep the original build/result envelope for its consuming plans.
+    # Adapt the typed service output without treating it as a proof.
+    legacy=a.call('task/build',original,a.seq(lit(lift),name(ref(0))),tup(ref(0),ref(1)))
+    output_type=a.call('type/tuple',a.seq(a.call('type/receipt'),a.call('type/name-receipt')))
+    service=abstract_plan(a,legacy,output_type)
+    inner=a.call('task/build',original,a.seq(lit(service)),pr(pr(ref(0),1),0))
     # task/result[1] -> result/checked-construction[0] -> tuple[0].
     lift_record=pr(pr(pr(ref(0),1),0),0)
     lift_name=pr(pr(pr(ref(0),1),0),1)
