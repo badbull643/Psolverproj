@@ -6,7 +6,7 @@ allowed={'__init__','base_engine','base_objects','compositional_objects','gramma
          'mission','program_kernel','reasoning','residual_unified','structural_identity','terms','patterns',
          'elementary','proof_rules','syntax_growth','discovery','worker','programs',
          'contextual','curriculum','definition_growth','finite_map','induce_core','learned_dispatch','portfolio','program_learning','structural_runtime','structural_tasks',
-         'task_runtime','proof_frontier','equivalence_graph','worklets','scoped_proof','context_space','support_tasks','alias_evidence','meta_policy','task_composition','curriculum_worker','acquisition_evidence','selective_activation','meta_portfolio','meta_economics','dependent_build','typed_repair','recursive_programs','information_tasks','representation_tasks','service_learning','class_matching','interface_reuse','construction','operation_algebra','reasoning_bridge','construction_policy','construction_economics','strategy_composition'}
+         'task_runtime','proof_frontier','equivalence_graph','worklets','scoped_proof','context_space','support_tasks','alias_evidence','meta_policy','task_composition','curriculum_worker','acquisition_evidence','selective_activation','meta_portfolio','meta_economics','dependent_build','typed_repair','recursive_programs','information_tasks','representation_tasks','service_learning','class_matching','interface_reuse','construction','operation_algebra','reasoning_bridge','construction_policy','construction_economics','strategy_composition','strategy_episode'}
 std={'dataclasses','fractions','json','collections','time','ast','hashlib','operator','itertools',
      'argparse','os','resource','pathlib','heapq'}
 deny={'scalar','evaluate_term','semantic_prepare','semantic_complete','finite','iterate','compile_term',
@@ -143,16 +143,21 @@ econ_imports={x.name for n in ast.walk(econ) if isinstance(n,ast.ImportFrom) and
 assert econ_imports=={'base_objects','construction'},econ_imports
 econ_calls={n.func.attr for n in ast.walk(econ) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute)}
 assert not econ_calls.intersection({'fast','evaluate','scalar','vector','vector_eval','finite_bool','necessary_support','domain_values','solve','native','compile_term'}),econ_calls
-# CP31 strategy composition and factored checked sources only.
-prior=json.loads((root.parents[1]/'audit'/'STATIC_SOURCE_REVIEW_TRANCHE30.json').read_text())
+# CP32 full-continuation structural strategy trial coordinator only.
+prior=json.loads((root.parents[1]/'audit'/'STATIC_SOURCE_REVIEW_TRANCHE31.json').read_text())
 old={r['file']:r['sha256'] for r in prior['files']}
 delta={r['file'] for r in rows if old.get(r['file'])!=r['sha256']}
-assert delta=={'strategy_composition.py','construction.py','construction_policy.py','operation_algebra.py','discovery.py','task_runtime.py','worker.py'},delta
+assert delta=={'strategy_episode.py','discovery.py','worker.py'},delta
 strategy=ast.parse((root/'strategy_composition.py').read_bytes())
 strategy_imports={n.module for n in ast.walk(strategy) if isinstance(n,ast.ImportFrom) and n.level}
 assert strategy_imports=={'program_kernel',None},strategy_imports
 strategy_calls={n.func.attr for n in ast.walk(strategy) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute)}
 assert not strategy_calls.intersection({'step','fast','evaluate','scalar','vector','vector_eval','finite_bool','necessary_support','domain_values','solve','native','compile_term','to_term','replay'}),strategy_calls
+episode=ast.parse((root/'strategy_episode.py').read_bytes())
+episode_imports={n.module for n in ast.walk(episode) if isinstance(n,ast.ImportFrom) and n.level}
+assert episode_imports=={'structural_runtime','program_kernel','residual_unified','discovery',None},episode_imports
+episode_calls={n.func.attr for n in ast.walk(episode) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute)}
+assert not episode_calls.intersection({'fast','evaluate','scalar','vector','vector_eval','finite_bool','necessary_support','domain_values','solve','native','compile_term','to_term','replay'}),episode_calls
 transport=ast.parse((root/'structural_runtime.py').read_bytes())
 transport_imports={n.module for n in ast.walk(transport) if isinstance(n,ast.ImportFrom) and n.level}
 assert transport_imports=={'base_objects','program_kernel'},transport_imports
@@ -160,5 +165,5 @@ transport_calls={n.func.attr for n in ast.walk(transport) if isinstance(n,ast.Ca
 assert not transport_calls.intersection({'step','fast','evaluate','scalar','vector','vector_eval','finite_bool','necessary_support','domain_values','solve','native','compile_term','to_term','replay'}),transport_calls
 consumers={p.stem for p in root.glob('*.py') if p.stem!='structural_runtime' and '.pack_evidence(' in p.read_text()}
 assert consumers=={'discovery','task_runtime','worklets'},consumers
-print(json.dumps(dict(cp30_transport_denied_evaluator_calls_absent=True,cp31_exact_changed_modules=sorted(delta),cp31_strategy_denied_evaluator_calls_absent=True,cp30_transport_consumers=sorted(consumers),construction_economics_denied_evaluator_calls_absent=True,inherited_byte_identical=unchanged,inherited_modified=modified,files=rows,host_registry=['proof-local-prepare'],mathematical_step_signatures=signatures,logical_heads=heads,typed_repair_denied_evaluator_calls_absent=True,recursive_programs_denied_evaluator_calls_absent=True,information_tasks_denied_evaluator_calls_absent=True,representation_tasks_denied_evaluator_calls_absent=True,service_learning_denied_evaluator_calls_absent=True,typed_service_denied_evaluator_calls_absent=True,class_matching_denied_evaluator_calls_absent=True,interface_reuse_denied_evaluator_calls_absent=True,construction_denied_evaluator_calls_absent=True,operation_algebra_denied_evaluator_calls_absent=True,reasoning_bridge_denied_evaluator_calls_absent=True,construction_policy_denied_evaluator_calls_absent=True,core_structural_operation_specs=operation_specs,
+print(json.dumps(dict(cp30_transport_denied_evaluator_calls_absent=True,cp32_exact_changed_modules=sorted(delta),cp32_strategy_episode_denied_evaluator_calls_absent=True,cp31_strategy_denied_evaluator_calls_absent=True,cp30_transport_consumers=sorted(consumers),construction_economics_denied_evaluator_calls_absent=True,inherited_byte_identical=unchanged,inherited_modified=modified,files=rows,host_registry=['proof-local-prepare'],mathematical_step_signatures=signatures,logical_heads=heads,typed_repair_denied_evaluator_calls_absent=True,recursive_programs_denied_evaluator_calls_absent=True,information_tasks_denied_evaluator_calls_absent=True,representation_tasks_denied_evaluator_calls_absent=True,service_learning_denied_evaluator_calls_absent=True,typed_service_denied_evaluator_calls_absent=True,class_matching_denied_evaluator_calls_absent=True,interface_reuse_denied_evaluator_calls_absent=True,construction_denied_evaluator_calls_absent=True,operation_algebra_denied_evaluator_calls_absent=True,reasoning_bridge_denied_evaluator_calls_absent=True,construction_policy_denied_evaluator_calls_absent=True,core_structural_operation_specs=operation_specs,
     limitations='Static inventory and denied-import/name checks only, not an independently proved semantic or OS isolation guarantee.'),indent=2))

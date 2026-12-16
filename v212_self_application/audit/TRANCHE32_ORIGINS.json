@@ -1,0 +1,34 @@
+[
+  {
+    "source": "versions/V160/psolve/economic_task_fusion.py",
+    "git_blob": "0e271793203bf61eb561d7c66bffd6627bfe22a5",
+    "sha256": "2f432216c54984e5f4947e0bf35d1722fdbf460422806089fc6550ce8401df41",
+    "section": "EconomicLanePopulation.try_fuse",
+    "target": "strategy_episode.py; discovery.py",
+    "scope": "Guarded structural admission, accounting and direct fallback; legacy negative-query and symbolic score excluded."
+  },
+  {
+    "source": "versions/V169/psolve/decision_relevance.py",
+    "git_blob": "9bbaf9940bd1c89c1480f69e09fdb9b173678ee2",
+    "sha256": "81d5cf7487c2a354d5a18207ce7998bcfea27ed6754184aff47875182d631088",
+    "section": "inspect/request",
+    "target": "strategy_episode.py; discovery.py",
+    "scope": "Matched actual decision contrast, no finite term minimum or legacy evaluator."
+  },
+  {
+    "source": "versions/V160/psolve/task_population.py",
+    "git_blob": "4b6d960ddd5f77ba75fcac94282d22dd0af36eb5",
+    "sha256": "bef0ba5cb20743c9a2ebbb628784d4658dfe414d0edb2ae5ceaacca1007154c1",
+    "section": "Population.snapshot/advance",
+    "target": "strategy_episode.py; discovery.py",
+    "scope": "Frozen portable task population; no relational ready selector or native evaluator."
+  },
+  {
+    "source": "versions/V022/historical/N182.md",
+    "git_blob": "660f024678fc13d1ffbd8d6ab45374487eda1135",
+    "sha256": "46141ae8d7cafda7987f661bad7056f816c818b28678ab9e9f1579bb340375da",
+    "section": "V3 interactions/V4 amortisation",
+    "target": "strategy_episode.py; discovery.py",
+    "scope": "Actual whole work and acquisition economics; no mathematical examples or procedures."
+  }
+]

@@ -11,7 +11,7 @@ from . import recursive_programs as R, information_tasks as I, representation_ta
 from . import scoped_proof as C,context_space as CS,support_tasks as S,dependent_build as DB,typed_repair as TR
 from .worklets import Worklets
 from . import construction as GC, reasoning_bridge as RB, construction_policy as SP, construction_economics as EC
-from . import meta_policy as M,task_composition as F,meta_portfolio as MP
+from . import meta_policy as M,task_composition as F,meta_portfolio as MP, strategy_episode as SE
 from .proof_frontier import ProofFrontier
 from .equivalence_graph import EqualityGraph
 from .alias_evidence import AliasEvidence
@@ -39,6 +39,7 @@ class Discovery:
         self.root_task=None;self.repair_attempted=False
         self.meta_attempted=False;self.meta_job=None;self.meta_lease=0
         self.meta_incumbent=None;self.meta_selection=None;self.meta_used=False
+        self.strategy_episode=SE.Book(a,config.get("strategy_episode_width",0))
 
     @property
     def library(self):return self.a.seq(*self.learn.entries)
@@ -85,7 +86,7 @@ class Discovery:
             self.agenda.spawn(t,'return','construction-policy',a.call('worklet/construction-policy',a.seq()),priority)
             return
         if t.op=='task/synthesize':
-            enabled=self.config.get('structural_self_optimization',True)
+            enabled=self.config.get('structural_self_optimization',True) and not self.strategy_episode.bypass(t)
             economic=enabled and self.config.get('construction_policy_economics',True)
             before=self.m.paid;quotes=[]
             choice=SP.opportunity(a,self.m,t,self.tasks.memo,self.tasks.active,self.tasks.unresolved,economic,quotes.append,self.tasks.construction_index if economic else None) if enabled else None
@@ -101,6 +102,7 @@ class Discovery:
                               activation_paid=self.m.paid-before))
             else:
                 state=a.call('worklet/synthesis-policy',choice)
+                self.strategy_episode.arm()
                 self.log(dict(status='construction_policy_demand',task=a.pack_evidence(t),request=a.pack_evidence(choice),paid=self.m.paid))
             self.agenda.spawn(t,'return','synthesis',state,priority)
             return
@@ -706,6 +708,9 @@ class Discovery:
         a=self.a;t=j.task;before=self.m.paid
         if j.state.op=='worklet/synthesis-policy':
             policy,=O.need(j.state,j.state.op,1)
+            if self.strategy_episode.bypass(t):
+                j.state=GC.state(a,t,self.tasks.memo)
+                return
             kind,r=self.need_task(j,policy,record=True)
             if kind in ('open','pending'):return
             if kind=='solved':
@@ -991,6 +996,7 @@ class Discovery:
     def expand(self):
         if self.status!='searching':return
         # One bounded safe continuation boundary, not an unmetered thread.
+        self.strategy_episode.maybe(self)
         self.maybe_meta()
         self.m.pay('agenda_step');self.expansions+=1
         j=self.agenda.take(meta=self.meta_job is not None)
@@ -1034,6 +1040,9 @@ class Discovery:
         used=self.growth.record_use(j,self.tasks,self.agenda.policy,self.revision())
         if used is not None:self.log(dict(status='grammar_named_witness_observed',evidence=self.a.pack_evidence(used),paid=self.m.paid))
         self.after_meta_lease(j);self.active=None
+        if self.status!='searching' and self.strategy_episode.live is not None:
+            self.m.pay('strategy_episode_terminal')
+            self.log(dict(status='strategy_episode_terminal',outcome=self.status,live_paid=self.m.paid-self.strategy_episode.live,episode_paid=self.m.paid-self.strategy_episode.begin,paid=self.m.paid))
 
     def snapshot_object(self):
         # Snapshot serialization must not perturb the live LRU, particularly
@@ -1053,7 +1062,11 @@ class Discovery:
             self.frontier.snapshot(),(a.call('evidence/equality-runtime',self.equivalence.snapshot(),self.class_matches.snapshot()) if self.class_matches.has_state() else self.equivalence.snapshot()),
             a.seq(*(a.seq(t,a.datum(d)) for t,d in self.fail_scope.items())),
             a.datum(self.stats()),self.certificate if self.certificate is not None else a.atom(None),a.cache_state(),
-            a.seq(*(space.snapshot() for space in self.contexts.values())),(a.call('information/runtime',a.atom(self.cut_attempted),self.information.snapshot(),*((self.interfaces.snapshot(),) if self.interfaces.sources else ())) if self.information.pending or self.information.attempted else a.atom(self.cut_attempted)),self.aliases.snapshot(),meta,self.fragments.snapshot())
+            a.seq(*(space.snapshot() for space in self.contexts.values())),(a.call('information/runtime',a.atom(self.cut_attempted),self.information.snapshot(),*((self.interfaces.snapshot(),) if self.interfaces.sources else ())) if self.information.pending or self.information.attempted else a.atom(self.cut_attempted)),self.aliases.snapshot(),meta,self._fragment_snapshot())
+
+    def _fragment_snapshot(self):
+        fragments=self.fragments.snapshot();episode=self.strategy_episode.snapshot()
+        return fragments if episode is None else self.a.call('strategy/episode-bundle',fragments,episode)
 
     def snapshot(self):return self.a.pack(self.snapshot_object())
 
@@ -1134,7 +1147,14 @@ class Discovery:
         obj.equivalence=EqualityGraph.restore(a,m,config['frontier_states'],equivalence)
         obj.class_matches=CM.Book.restore(a,m,class_wire,obj.tasks.memo)
         obj.aliases=AliasEvidence.restore(a,m,config['frontier_states'],aliases)
+        episode=None
+        if fragments.op=='strategy/episode-bundle':fragments,episode=O.need(fragments,'strategy/episode-bundle',2)
         obj.fragments=F.Book.restore(a,m,config['frontier_states'],fragments,obj.tasks,obj.agenda)
+        obj.strategy_episode=SE.Book.restore(a,config.get('strategy_episode_width',0),episode,config)
+        if obj.strategy_episode.report is not None:
+            prefix=obj.strategy_episode.report.args[0].args[1]
+            if prefix.args[0] is not task or any(obj.tasks.memo.get(r.args[0]) is not r for r in prefix.args[6].args[1].args):
+                raise Invalid('foreign episode prefix')
         obj.fail_scope={r.args[0]:a.value(r.args[1]) for r in fail_scope.args}
         if len(obj.fail_scope)!=len(fail_scope.args) or any(t not in obj.tasks.unresolved or type(row) is not tuple or len(row)!=2 or any(type(x) is not int or x<0 for x in row) for t,row in obj.fail_scope.items()):
             raise Invalid('bounded outcome scope')
