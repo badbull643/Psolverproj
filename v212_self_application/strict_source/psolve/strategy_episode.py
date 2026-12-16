@@ -163,9 +163,10 @@ class Book:
     def __init__(self,a,width):
         self.a=a;self.width=width;self.armed=False;self.forked=False
         self.report=None;self.direct=set();self.begin=None;self.live=None
+        self.coordinator=None;self.request=None
 
     def arm(self):
-        if self.width and not self.forked and self.report is None:self.armed=True
+        if self.width and not self.forked and self.report is None and self.request is None:self.armed=True
 
     def install(self,route):
         a=self.a
@@ -183,7 +184,7 @@ class Book:
         return SP.key(self.a,t) in self.direct
 
     def maybe(self,e):
-        if not self.armed or self.forked or self.report is not None:return
+        if not self.armed or self.forked or self.report is not None or self.request is not None:return
         self.armed=False;a=self.a;m=e.m;begin=m.paid
         if e.root_task.op not in ('task/build','task/service','task/synthesize'):return
         # Small charged preflight: avoid serializing every unmet width.
@@ -198,9 +199,21 @@ class Book:
         if e.recursive.inherited or e.acquisition is not None:return
         snap=e.snapshot_object();t=request(a,snap,self.width,quota)
         if t is None:return
+        if e.config.get('strategy_recursive_tasks',True):
+            from . import strategy_tasks as ST
+            self.request=ST.search(a,t);self.begin=begin
+            j=e.agenda.spawn(e.root_task,'meta','strategy-request',a.call('worklet/strategy-request',self.request),0)
+            self.coordinator=j.key
+            e.log(dict(status='strategy_recursive_requested',classes=len(keys),task=a.pack_evidence(self.request),paid=m.paid))
+            return
         rows=tuple(execute(a,m,t,i,e.config) for i in range(1<<len(keys)))
         self.report=selection(a,t,rows);self.install(self.report.args[3])
         self.begin=begin
+        self.record_selection(e)
+
+    def record_selection(self,e):
+        a=self.a;m=e.m;rows=self.report.args[1].args;begin=self.begin
+        keys=self.report.args[0].args[2].args
         # Compact log preserves the full charge and exact selection; the
         # report (including snapshot and complete witnesses) is checkpointed.
         e.log(dict(status='strategy_episode_selected',classes=len(keys),selected=self.report.args[2].atom,
@@ -209,15 +222,49 @@ class Book:
                    experiment_paid=m.paid-begin,paid=m.paid))
         self.live=m.paid
 
+    def region(self,e):
+        # Follow only this coordinator's live dependency links. Ordinary
+        # root siblings stay ready but cannot advance during the comparison.
+        if self.coordinator is None:return None
+        m=e.m;root=e.root_task;out=[root];seen={root}
+        pending=[e.tasks.links[self.coordinator][1]] if self.coordinator in e.tasks.links else []
+        while pending:
+            t=pending.pop();m.pay('strategy_region_visit')
+            if t in seen:continue
+            seen.add(t);out.append(t)
+            for key in e.tasks.children.get(t,()):
+                m.pay('strategy_region_link');pending.append(e.tasks.links[key][1])
+            if t in e.tasks.waiting:pending.append(e.tasks.waiting[t])
+        return out
+
     def snapshot(self):
         a=self.a
+        if self.request is not None:
+            return a.call('strategy/recursive-episode-state',self.request,self.coordinator or a.atom(None),
+                          self.report or a.atom(None),a.atom(self.begin),a.atom(self.live))
         if not self.armed and self.report is None:return None
         return a.call('strategy/episode-state',a.atom(self.armed),self.report or a.atom(None),a.atom(self.begin),a.atom(self.live))
 
     @classmethod
-    def restore(cls,a,width,wire,config):
+    def restore(cls,a,width,wire,config,memo=None):
         b=cls(a,width)
         if wire is None:return b
+        if wire.op=='strategy/recursive-episode-state':
+            from . import strategy_tasks as ST
+            req,job,report,begin,live=O.need(wire,wire.op,5)
+            if not width or not config.get('strategy_recursive_tasks',True) or memo is None or req.op!=ST.KINDS[0]:raise Invalid('recursive episode checkpoint mode')
+            ep,_,_=ST.parts(a,req)
+            if ep.args[1].args[17].op=='strategy/episode-bundle' or len(ep.args[2].args)<width or type(begin.atom) is not int or begin.atom<0:raise Invalid('recursive episode prefix')
+            b.request=req;b.begin=begin.atom
+            b.coordinator=None if job is a.atom(None) else job
+            if report is not a.atom(None):
+                if b.coordinator is not None or type(live.atom) is not int or live.atom<begin.atom or memo.get(req) is None or memo[req].args[2].args[4] is not report:
+                    raise Invalid('recursive episode result ownership')
+                b.report=report;b.live=live.atom
+                if b.live-b.begin<sum(r.args[6].atom for r in report.args[1].args):raise Invalid('recursive episode undercount')
+                b.install(report.args[3])
+            elif live.atom is not None or req in memo and b.coordinator is None:raise Invalid('unfinished recursive strategy episode')
+            return b
         armed,report,begin,live=O.need(wire,'strategy/episode-state',4)
         if not width or type(armed.atom) is not bool:raise Invalid('episode checkpoint mode')
         b.armed=armed.atom

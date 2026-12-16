@@ -10,13 +10,15 @@ from . import proof_rules as Q, programs as P, scoped_proof as C, support_tasks 
 from . import meta_policy as M, task_composition as F, meta_portfolio as MP, dependent_build as DB, typed_repair as TR
 from . import recursive_programs as R, information_tasks as I, representation_tasks as RP, interface_reuse as IR
 from . import construction as GC, construction_policy as SP, strategy_composition as SC
+from . import strategy_tasks as ST
 from .program_kernel import Invalid
 from .residual_unified import Stop
 
 
 class TaskRuntime:
-    def __init__(self,a,m,cap,emit,strategy_composition=False):
+    def __init__(self,a,m,cap,emit,strategy_composition=False,strategy_config=None):
         self.a,self.m,self.cap,self.emit=a,m,cap,emit
+        self.strategy_config=strategy_config
         self._active={};self.memo=SC.Memo(strategy_composition);self.unresolved={};self.waiting={}
         self.links={};self.parents={};self.children={};self.wrappers={}
         self.completed=[];self._construction_policy_arms={}
@@ -30,11 +32,11 @@ class TaskRuntime:
 
     def goal(self,t):
         if t.op in ('task/evaluate','task/reduce','task/subtask','task/name'):t=self.leaf(t)
-        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build','task/service','task/repair','task/recursive-call','task/information','task/representation','task/synthesize','task/construction-policy') else t)[0]
+        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build','task/service','task/repair','task/recursive-call','task/information','task/representation','task/synthesize','task/construction-policy',*ST.KINDS) else t)[0]
 
     def context(self,t):
         if t.op in ('task/evaluate','task/reduce','task/subtask','task/name'):t=self.leaf(t)
-        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build','task/service','task/repair','task/recursive-call','task/information','task/representation','task/synthesize','task/construction-policy') else t)[1]
+        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build','task/service','task/repair','task/recursive-call','task/information','task/representation','task/synthesize','task/construction-policy',*ST.KINDS) else t)[1]
 
     def leaf(self,t):
         # Structural wrapper traversal only; no solved dependency supplied.
@@ -74,6 +76,9 @@ class TaskRuntime:
         if t.op in ('task/build','task/service'):DB.parts(a,t);return None
         if t.op=='task/synthesize':GC.parts(a,t,self.memo);return None
         if t.op=='task/construction-policy':SP.parts(a,t,self.memo);return None
+        if t.op in ST.KINDS:
+            if not self.strategy_config or not self.strategy_config.get('strategy_episode_width',0) or not self.strategy_config.get('strategy_recursive_tasks',True):raise Invalid('strategy tasks disabled')
+            ST.parts(a,t);return None
         if t.op=='task/repair':TR.parts(a,None if verification else self.m,t,self.memo);return None
         if t.op in ('task/prove','task/return'):
             C.validate_task(a,t)
@@ -148,6 +153,11 @@ class TaskRuntime:
             if self.memo.get(q) is not record:raise Invalid('representation requires checked information dependency')
         if t.op=='task/construction-policy' and (wrapper or owner is None or not SP.allowed_parent(self.a,parent,t,self.memo)):
             raise Invalid('construction policy requires an actual synthesis consumer')
+        if t.op in ST.KINDS:
+            if wrapper or owner is None or not ST.allowed_parent(self.a,parent,t):raise Invalid('foreign strategy consumer')
+            if t.op==ST.KINDS[0]:
+                prefix=t.args[1].args[1]
+                if any(self.memo.get(r.args[0]) is not r for r in prefix.args[6].args[1].args):raise Invalid('foreign strategy prefix')
         if t.op=='task/repair':
             if parent is None or parent is not t.args[0] or wrapper or owner is None:
                 raise Invalid('repair requires actual consuming proof worklet')
@@ -351,6 +361,15 @@ class TaskRuntime:
         r=self._record(t,v,p);self._return_to_wrappers(t,r)
         return r
 
+    def complete_strategy(self,t):
+        self._top(t);a=self.a
+        if t.op==ST.KINDS[2]:
+            p=ST.arm_run(a,self.m,t,self.strategy_config);v=ST.arm_value(a,t,p)
+        elif t.op==ST.KINDS[1]:v,p=ST.region_result(a,t,self.memo)
+        elif t.op==ST.KINDS[0]:v,p=ST.search_result(a,t,self.memo)
+        else:raise Invalid('not strategy task')
+        r=self._record(t,v,p);self._return_to_wrappers(t,r);return r
+
     def complete_build(self,t,rows):
         self._top(t);p=DB.certificate(self.a,self.m,t,rows,self.memo)
         v=DB.result(self.a,t,p)
@@ -435,11 +454,11 @@ class TaskRuntime:
             a.seq(*(a.seq(k,p,t) for k,(p,t) in self.links.items())),a.seq(*self.completed))
 
     @classmethod
-    def restore(cls,a,m,cap,emit,s,strategy_composition=False):
+    def restore(cls,a,m,cap,emit,s,strategy_composition=False,strategy_config=None):
         active,memo,unresolved,waiting,links,completed=O.need(s,'runtime/task-graph',6)
         if any(x.kind!='tuple' for x in (active,memo,unresolved,waiting,links,completed)):
             raise Invalid('task-state container')
-        o=cls(a,m,cap,emit,strategy_composition);o._active=dict.fromkeys(active.args)
+        o=cls(a,m,cap,emit,strategy_composition,strategy_config);o._active=dict.fromkeys(active.args)
         if len(o._active)!=len(active.args):raise Invalid('duplicate active task')
         if any(t.op=='task/fuse' for t in active.args):raise Invalid('inline composition cannot be suspended')
         for r in memo.args:
@@ -458,6 +477,8 @@ class TaskRuntime:
                 if v is not TR.binding(a,None,t,p,o.memo):raise Invalid('checkpoint typed repair binding')
             elif c is None and t.op=='task/construction-policy':
                 if v is not SP.binding(a,t,p,o.memo,verify=True):raise Invalid('checkpoint construction policy binding')
+            elif c is None and t.op in ST.KINDS:
+                if v is not ST.binding(a,t,p,o.memo,strategy_config,verify=True):raise Invalid('checkpoint strategy result binding')
             elif c is None and t.op=='task/synthesize':
                 if v is not GC.binding(a,t,p,o.memo):raise Invalid('checkpoint synthesis binding')
             elif c is None and t.op in ('task/build','task/service'):

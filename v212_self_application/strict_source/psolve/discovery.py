@@ -11,7 +11,7 @@ from . import recursive_programs as R, information_tasks as I, representation_ta
 from . import scoped_proof as C,context_space as CS,support_tasks as S,dependent_build as DB,typed_repair as TR
 from .worklets import Worklets
 from . import construction as GC, reasoning_bridge as RB, construction_policy as SP, construction_economics as EC
-from . import meta_policy as M,task_composition as F,meta_portfolio as MP, strategy_episode as SE
+from . import meta_policy as M,task_composition as F,meta_portfolio as MP, strategy_episode as SE, strategy_tasks as ST
 from .proof_frontier import ProofFrontier
 from .equivalence_graph import EqualityGraph
 from .alias_evidence import AliasEvidence
@@ -24,7 +24,7 @@ class Discovery:
         self.a,self.m,self.task,self.config=a,m,task,config
         a.evidence_enabled=config.get('structural_representation_optimization',True)
         self.growth=None;self.learn=L.Programs(a,m,config['library_cap']);self.recursive=R.Book(a,m);self.information=I.Book(a,m);self.services=SL.Book(a,m,config['library_cap'])
-        self.events=[];self.tasks=TaskRuntime(a,m,config['frontier_states'],self.log,config.get('structural_strategy_composition',True))
+        self.events=[];self.tasks=TaskRuntime(a,m,config['frontier_states'],self.log,config.get('structural_strategy_composition',True),config)
         self.root=self.tasks.goal(self.tasks.leaf(task));self.contexts={};self.cut_attempted=False
         self.agenda=Worklets(a,m,config['frontier_states'],self.log)
         self.frontier=ProofFrontier(a,m,config['frontier_states'])
@@ -82,11 +82,14 @@ class Discovery:
         if t.op=='task/repair':
             self.agenda.spawn(t,'repair','repair-build',a.call('worklet/repair-build'),priority)
             return
+        if t.op in ST.KINDS:
+            self.agenda.spawn(t,'meta','strategy-node',a.call('worklet/strategy-node',a.seq()),priority)
+            return
         if t.op=='task/construction-policy':
             self.agenda.spawn(t,'return','construction-policy',a.call('worklet/construction-policy',a.seq()),priority)
             return
         if t.op=='task/synthesize':
-            enabled=self.config.get('structural_self_optimization',True) and not self.strategy_episode.bypass(t)
+            enabled=self.config.get('structural_self_optimization',True) and self.strategy_episode.coordinator is None and not self.strategy_episode.bypass(t)
             economic=enabled and self.config.get('construction_policy_economics',True)
             before=self.m.paid;quotes=[]
             choice=SP.opportunity(a,self.m,t,self.tasks.memo,self.tasks.active,self.tasks.unresolved,economic,quotes.append,self.tasks.construction_index if economic else None) if enabled else None
@@ -688,6 +691,35 @@ class Discovery:
                 j.state=a.call('worklet/build',rows)
             else:self.finish_job(j,'bounded construction dependency '+kind)
 
+    def strategy_request_step(self,j):
+        a=self.a;b=self.strategy_episode
+        t,=O.need(j.state,'worklet/strategy-request',1)
+        if j.key is not b.coordinator or t is not b.request:raise Invalid('foreign strategy coordinator')
+        kind,r=self.need_task(j,t,record=True)
+        if kind in ('open','pending'):return
+        if kind=='solved':
+            _,_,_,_,report,definition,transfer,compose,inv=O.need(r.args[2],'evidence/strategy-search',9)
+            b.report=report;b.install(r.args[1].args[0])
+            self.log(dict(status='recursive_strategy_definition_used',definition=a.pack_evidence(definition),task=a.pack_evidence(t),transfer=a.pack_evidence(transfer),composition=a.pack_evidence(compose),invocation=a.pack_evidence(inv),paid=self.m.paid))
+            b.record_selection(self)
+        else:self.log(dict(status='strategy_recursive_bounded',reason=kind,paid=self.m.paid))
+        b.coordinator=None;self.finish_job(j)
+
+    def strategy_node_step(self,j):
+        a=self.a;t=j.task;rows,=O.need(j.state,'worklet/strategy-node',1)
+        if t.op==ST.KINDS[2]:
+            if rows.args:raise Invalid('strategy arm cursor')
+            q=None
+        else:q=ST.next_request(a,t,rows.args,self.tasks.memo)
+        if q is not None:
+            kind,r=self.need_task(j,q,record=True)
+            if kind=='solved':j.state=a.call('worklet/strategy-node',a.seq(*rows.args,r))
+            elif kind not in ('open','pending'):self.finish_job(j,'bounded strategy dependency '+kind)
+            return
+        r=self.tasks.complete_strategy(t)
+        self.log(dict(status='strategy_task_checked',task_kind=t.op,task=a.pack_evidence(t),result=a.pack_evidence(r),paid=self.m.paid))
+        self.close_group(t,j);self._wake_completed()
+
     def construction_policy_step(self,j):
         a=self.a;t=j.task;rows,=O.need(j.state,'worklet/construction-policy',1);before=self.m.paid
         base,candidate=t.args[5:7]
@@ -999,7 +1031,7 @@ class Discovery:
         self.strategy_episode.maybe(self)
         self.maybe_meta()
         self.m.pay('agenda_step');self.expansions+=1
-        j=self.agenda.take(meta=self.meta_job is not None)
+        j=self.agenda.take(meta=self.meta_job is not None,region=self.strategy_episode.region(self))
         if j is None:raise Invalid('open agenda has no ready worklet')
         before=self.m.paid;self.active=j.key
         if j.lane!='meta' and self.meta_lease and not self.meta_used:
@@ -1024,6 +1056,8 @@ class Discovery:
         elif j.kind=='build':self.build_step(j)
         elif j.kind=='synthesis':self.synthesis_step(j)
         elif j.kind=='construction-policy':self.construction_policy_step(j)
+        elif j.kind=='strategy-request':self.strategy_request_step(j)
+        elif j.kind=='strategy-node':self.strategy_node_step(j)
         elif j.kind=='repair-build':self.repair_build_step(j)
         elif j.kind=='support':self.support_step(j)
         elif j.kind=='representation-profile':self.representation_profile_step(j)
@@ -1085,7 +1119,7 @@ class Discovery:
         if len(bundle) not in (2,3):raise Invalid('checkpoint program bundle arity')
         library,recursive=bundle[:2];service_wire=bundle[2] if len(bundle)==3 else None
         obj.learn=L.Programs.restore(a,m,config['library_cap'],library);obj.events=[];obj.acquisition=None
-        obj.tasks=TaskRuntime.restore(a,m,config['frontier_states'],obj.log,tasks,config.get('structural_strategy_composition',True))
+        obj.tasks=TaskRuntime.restore(a,m,config['frontier_states'],obj.log,tasks,config.get('structural_strategy_composition',True),config)
         obj.recursive=R.Book.restore(a,m,recursive,obj.tasks.memo,trusted_recursive)
         obj.services=SL.Book.restore(a,m,config['library_cap'],service_wire,obj.tasks.memo)
         for q in (*obj.tasks.active,*obj.tasks.memo,*obj.tasks.unresolved):
@@ -1150,17 +1184,25 @@ class Discovery:
         episode=None
         if fragments.op=='strategy/episode-bundle':fragments,episode=O.need(fragments,'strategy/episode-bundle',2)
         obj.fragments=F.Book.restore(a,m,config['frontier_states'],fragments,obj.tasks,obj.agenda)
-        obj.strategy_episode=SE.Book.restore(a,config.get('strategy_episode_width',0),episode,config)
-        if obj.strategy_episode.report is not None:
-            prefix=obj.strategy_episode.report.args[0].args[1]
+        obj.strategy_episode=SE.Book.restore(a,config.get('strategy_episode_width',0),episode,config,obj.tasks.memo)
+        if obj.strategy_episode.report is not None or obj.strategy_episode.request is not None:
+            prefix=obj.strategy_episode.report.args[0].args[1] if obj.strategy_episode.report is not None else obj.strategy_episode.request.args[1].args[1]
             if prefix.args[0] is not task or any(obj.tasks.memo.get(r.args[0]) is not r for r in prefix.args[6].args[1].args):
                 raise Invalid('foreign episode prefix')
+        if obj.strategy_episode.coordinator is not None:
+            cj=obj.agenda.jobs.get(obj.strategy_episode.coordinator)
+            if cj is None or cj.kind!='strategy-request' or cj.task is not root_task or cj.lane!='meta' or obj.meta_job is not None:
+                raise Invalid('checkpoint strategy coordinator')
+        all_strategy=[q for q in (*obj.tasks.active,*obj.tasks.memo,*obj.tasks.unresolved) if q.op in ST.KINDS]
+        if all_strategy and (obj.strategy_episode.request is None or any(q.args[1] is not obj.strategy_episode.request.args[1] for q in all_strategy)):
+            raise Invalid('foreign recursive strategy task')
+        if any(q.op in ST.KINDS for q in obj.tasks.active) and obj.strategy_episode.coordinator is None:raise Invalid('unowned active strategy')
         obj.fail_scope={r.args[0]:a.value(r.args[1]) for r in fail_scope.args}
         if len(obj.fail_scope)!=len(fail_scope.args) or any(t not in obj.tasks.unresolved or type(row) is not tuple or len(row)!=2 or any(type(x) is not int or x<0 for x in row) for t,row in obj.fail_scope.items()):
             raise Invalid('bounded outcome scope')
         if obj.tasks.completed:raise Invalid('checkpoint contains undelivered completions')
         if obj.tasks.goal(root_task) is not root:raise Invalid('root proof binding')
-        if set(obj.agenda.groups)!={t for t in obj.tasks.active if t.op in ('task/prove','task/return','task/support','task/policy','task/portfolio','task/build','task/service','task/repair','task/recursive-call','task/information','task/representation','task/synthesize','task/construction-policy')}:
+        if set(obj.agenda.groups)!={t for t in obj.tasks.active if t.op in ('task/prove','task/return','task/support','task/policy','task/portfolio','task/build','task/service','task/repair','task/recursive-call','task/information','task/representation','task/synthesize','task/construction-policy',*ST.KINDS)}:
             raise Invalid('checkpoint task/worklet groups mismatch')
         stats=a.value(statistics);obj.repair_attempted=stats['repair_attempted']
         if type(obj.repair_attempted) is not bool:raise Invalid('checkpoint repair flag')
@@ -1304,6 +1346,16 @@ class Discovery:
             elif j.kind=='repair-build':
                 if j.lane!='repair' or j.task.op!='task/repair' or j.state is not a.call('worklet/repair-build') or j.status=='waiting':raise Invalid('checkpoint repair construction')
                 TR.parts(a,None,j.task,obj.tasks.memo)
+            elif j.kind=='strategy-request':
+                need,=O.need(j.state,'worklet/strategy-request',1)
+                if j.lane!='meta' or j.key is not obj.strategy_episode.coordinator or j.task is not root_task or need is not obj.strategy_episode.request:
+                    raise Invalid('checkpoint strategy request')
+            elif j.kind=='strategy-node':
+                rows,=O.need(j.state,'worklet/strategy-node',1)
+                if j.lane!='meta' or j.task.op not in ST.KINDS or obj.strategy_episode.coordinator is None or rows.kind!='tuple':raise Invalid('checkpoint strategy node')
+                if j.task.op==ST.KINDS[2]:
+                    if rows.args or j.status=='waiting':raise Invalid('checkpoint strategy arm state')
+                else:need=ST.next_request(a,j.task,rows.args,obj.tasks.memo)
             elif j.kind=='construction-policy':
                 if not config.get('structural_self_optimization',True) or j.lane!='return' or j.task.op!='task/construction-policy' or j.status=='waiting':raise Invalid('checkpoint construction policy worklet')
                 _,_,_,_,base,candidate,_=SP.parts(a,j.task,obj.tasks.memo)

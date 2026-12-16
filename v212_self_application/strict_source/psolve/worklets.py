@@ -11,7 +11,7 @@ from . import base_objects as O
 from .program_kernel import Invalid
 from .residual_unified import Stop
 
-KINDS=('producer','edge','program','return','support','cut','build','repair-build','recursive-demand','recursive-call','information-demand','information-profile','representation-profile','synthesis','construction-policy','policy-request','policy-trial','portfolio-request','portfolio-trial')
+KINDS=('producer','edge','program','return','support','cut','build','repair-build','recursive-demand','recursive-call','information-demand','information-profile','representation-profile','synthesis','construction-policy','strategy-request','strategy-node','policy-request','policy-trial','portfolio-request','portfolio-trial')
 LANES=('primitive','learned','context','return','support','cut','repair','recursive','information','meta')
 
 def policy_parts(a,p):
@@ -19,7 +19,7 @@ def policy_parts(a,p):
     if width.atom!=4 or boundary.atom!='safe-transition':raise Invalid('policy contract')
     if rank.kind=='symbol' and rank.atom=='paid-priority':return None,0
     kind,credit=O.need(rank,'strategy/priority-credit',2)
-    if kind.atom not in KINDS[:-4] or type(credit.atom) is not int or not 1<=credit.atom<=512:raise Invalid('priority credit contract')
+    if kind.atom not in KINDS[:-6] or type(credit.atom) is not int or not 1<=credit.atom<=512:raise Invalid('priority credit contract')
     return kind.atom,credit.atom
 
 
@@ -94,11 +94,11 @@ class Worklets:
         j.status='ready';j.ticket=self.sequence;self.sequence+=1
         heappush(self.queue,(self.rank(j),j.ticket,j.key))
 
-    def take(self,meta=False):
-        if meta:
+    def take(self,meta=False,region=None):
+        if meta or region is not None:
             # Bounded reserved experiment, all ordinary ready work retained.
             self.m.pay('meta_ready_scan',1+len(self.queue))
-            ready=[(p,n,k,i) for i,(p,n,k) in enumerate(self.queue) if k in self.jobs and self.jobs[k].ticket==n and self.jobs[k].status=='ready' and self.jobs[k].lane=='meta']
+            ready=[(p,n,k,i) for i,(p,n,k) in enumerate(self.queue) if k in self.jobs and self.jobs[k].ticket==n and self.jobs[k].status=='ready' and (self.jobs[k].lane=='meta' if region is None else self.jobs[k].task in region and (self.jobs[k].task is not region[0] or self.jobs[k].kind=='strategy-request'))]
             if not ready:return None
             p,n,k,i=min(ready);self.m.pay('meta_ready_reheap',len(self.queue));self.queue.pop(i);heapify(self.queue)
             j=self.jobs[k];j.status='running';return j

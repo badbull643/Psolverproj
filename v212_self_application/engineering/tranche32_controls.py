@@ -12,7 +12,7 @@ from psolve.discovery import Discovery
 from psolve.program_kernel import Invalid
 
 def with_episode(e,width=1):
-    e.config=dict(e.config,strategy_episode_width=width)
+    e.config=dict(e.config,strategy_episode_width=width,strategy_recursive_tasks=False)
     e.strategy_episode=SE.Book(e.a,width)
     return e
 
@@ -28,7 +28,7 @@ def mixed(width=2,n=15):
     obs=[GC.request(a,anchor,(typ(a,'object'),),(a.call('object/payload',a.atom(str(i)),a.seq(a.atom(i))),),p) for i in range(n)]
     level=tags[:8]+obs[:8]+tags[8:]+obs[8:]
     while len(level)>1:level=[root(a,anchor,level[i:i+8]) for i in range(0,len(level),8)]
-    c=dict(CONFIG,frontier_states=2000,paid_cap=20_000_000,wall_seconds=120,strategy_episode_width=width)
+    c=dict(CONFIG,frontier_states=2000,paid_cap=20_000_000,wall_seconds=120,strategy_episode_width=width,strategy_recursive_tasks=False)
     e=Discovery(a,m,level[0],c);e.initialize();return e
 
 class StrategyEpisodeControls(unittest.TestCase):
