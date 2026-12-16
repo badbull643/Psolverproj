@@ -143,5 +143,18 @@ econ_imports={x.name for n in ast.walk(econ) if isinstance(n,ast.ImportFrom) and
 assert econ_imports=={'base_objects','construction'},econ_imports
 econ_calls={n.func.attr for n in ast.walk(econ) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute)}
 assert not econ_calls.intersection({'fast','evaluate','scalar','vector','vector_eval','finite_bool','necessary_support','domain_values','solve','native','compile_term'}),econ_calls
-print(json.dumps(dict(construction_economics_denied_evaluator_calls_absent=True,inherited_byte_identical=unchanged,inherited_modified=modified,files=rows,host_registry=['proof-local-prepare'],mathematical_step_signatures=signatures,logical_heads=heads,typed_repair_denied_evaluator_calls_absent=True,recursive_programs_denied_evaluator_calls_absent=True,information_tasks_denied_evaluator_calls_absent=True,representation_tasks_denied_evaluator_calls_absent=True,service_learning_denied_evaluator_calls_absent=True,typed_service_denied_evaluator_calls_absent=True,class_matching_denied_evaluator_calls_absent=True,interface_reuse_denied_evaluator_calls_absent=True,construction_denied_evaluator_calls_absent=True,operation_algebra_denied_evaluator_calls_absent=True,reasoning_bridge_denied_evaluator_calls_absent=True,construction_policy_denied_evaluator_calls_absent=True,core_structural_operation_specs=operation_specs,
+# CP30 exact evidence transport: only runtime wrapper, event producers
+# and worker validation changed from previous strict source.
+prior=json.loads((root.parents[1]/'audit'/'STATIC_SOURCE_REVIEW_TRANCHE29.json').read_text())
+old={r['file']:r['sha256'] for r in prior['files']}
+delta={r['file'] for r in rows if old[r['file']]!=r['sha256']}
+assert delta=={'structural_runtime.py','discovery.py','task_runtime.py','worklets.py','worker.py'},delta
+transport=ast.parse((root/'structural_runtime.py').read_bytes())
+transport_imports={n.module for n in ast.walk(transport) if isinstance(n,ast.ImportFrom) and n.level}
+assert transport_imports=={'base_objects','program_kernel'},transport_imports
+transport_calls={n.func.attr for n in ast.walk(transport) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute)}
+assert not transport_calls.intersection({'step','fast','evaluate','scalar','vector','vector_eval','finite_bool','necessary_support','domain_values','solve','native','compile_term','to_term','replay'}),transport_calls
+consumers={p.stem for p in root.glob('*.py') if p.stem!='structural_runtime' and '.pack_evidence(' in p.read_text()}
+assert consumers=={'discovery','task_runtime','worklets'},consumers
+print(json.dumps(dict(cp30_transport_denied_evaluator_calls_absent=True,cp30_exact_changed_modules=sorted(delta),cp30_transport_consumers=sorted(consumers),construction_economics_denied_evaluator_calls_absent=True,inherited_byte_identical=unchanged,inherited_modified=modified,files=rows,host_registry=['proof-local-prepare'],mathematical_step_signatures=signatures,logical_heads=heads,typed_repair_denied_evaluator_calls_absent=True,recursive_programs_denied_evaluator_calls_absent=True,information_tasks_denied_evaluator_calls_absent=True,representation_tasks_denied_evaluator_calls_absent=True,service_learning_denied_evaluator_calls_absent=True,typed_service_denied_evaluator_calls_absent=True,class_matching_denied_evaluator_calls_absent=True,interface_reuse_denied_evaluator_calls_absent=True,construction_denied_evaluator_calls_absent=True,operation_algebra_denied_evaluator_calls_absent=True,reasoning_bridge_denied_evaluator_calls_absent=True,construction_policy_denied_evaluator_calls_absent=True,core_structural_operation_specs=operation_specs,
     limitations='Static inventory and denied-import/name checks only, not an independently proved semantic or OS isolation guarantee.'),indent=2))

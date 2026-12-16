@@ -22,6 +22,7 @@ from .residual_unified import Stop
 class Discovery:
     def __init__(self,a,m,task,config):
         self.a,self.m,self.task,self.config=a,m,task,config
+        a.evidence_enabled=config.get('structural_representation_optimization',True)
         self.growth=None;self.learn=L.Programs(a,m,config['library_cap']);self.recursive=R.Book(a,m);self.information=I.Book(a,m);self.services=SL.Book(a,m,config['library_cap'])
         self.events=[];self.tasks=TaskRuntime(a,m,config['frontier_states'],self.log)
         self.root=self.tasks.goal(self.tasks.leaf(task));self.contexts={};self.cut_attempted=False
@@ -89,31 +90,31 @@ class Discovery:
             before=self.m.paid;quotes=[]
             choice=SP.opportunity(a,self.m,t,self.tasks.memo,self.tasks.active,self.tasks.unresolved,economic,quotes.append,self.tasks.construction_index if economic else None) if enabled else None
             if economic:
-                self.log(dict(status='construction_purchase_decision',task=a.pack(t),
+                self.log(dict(status='construction_purchase_decision',task=a.pack_evidence(t),
                               decision=EC.summary(quotes[0]) if quotes else None,
                               decision_paid=self.m.paid-before,paid=self.m.paid))
             before=self.m.paid
             if choice is None:state=GC.state(a,t,self.tasks.memo,priced=economic)
             elif choice.op=='task/result':
                 state=GC.frontier_state(a,t,self.tasks.memo,choice)
-                self.log(dict(status='construction_policy_reused',task=a.pack(t),policy=a.pack(choice),paid=self.m.paid,
+                self.log(dict(status='construction_policy_reused',task=a.pack_evidence(t),policy=a.pack_evidence(choice),paid=self.m.paid,
                               activation_paid=self.m.paid-before))
             else:
                 state=a.call('worklet/synthesis-policy',choice)
-                self.log(dict(status='construction_policy_demand',task=a.pack(t),request=a.pack(choice),paid=self.m.paid))
+                self.log(dict(status='construction_policy_demand',task=a.pack_evidence(t),request=a.pack_evidence(choice),paid=self.m.paid))
             self.agenda.spawn(t,'return','synthesis',state,priority)
             return
         if t.op in ('task/build','task/service'):
             offer=self.services.offer(t,self.tasks.memo)
             state=a.call('worklet/build',a.seq()) if offer is None else a.call('worklet/service-contract',offer,a.seq())
             self.agenda.spawn(t,'return','build',state,priority)
-            if offer is not None:self.log(dict(status='service_contract_offered',offer=a.pack(offer),paid=self.m.paid))
+            if offer is not None:self.log(dict(status='service_contract_offered',offer=a.pack_evidence(offer),paid=self.m.paid))
             return
         if t.op=='task/return':
             if self.config.get('construction_search',False):
                 demand=GC.return_demand(a,t)
                 state=a.call('worklet/return-synthesis',demand)
-                self.log(dict(status='return_synthesis_demand',task=a.pack(t),request=a.pack(demand),paid=self.m.paid))
+                self.log(dict(status='return_synthesis_demand',task=a.pack_evidence(t),request=a.pack_evidence(demand),paid=self.m.paid))
             else:
                 plan=DB.return_plan(a,t);state=a.call('worklet/return-build',plan)
             self.agenda.spawn(t,'return','return',state,priority)
@@ -121,7 +122,7 @@ class Discovery:
         q=self.recursive.offer(t)
         if q is not None:
             self.agenda.spawn(t,'recursive','recursive-demand',a.call('worklet/recursive-demand',q),priority)
-            self.log(dict(status='acquired_recursive_offered',task=a.pack(q),paid=self.m.paid))
+            self.log(dict(status='acquired_recursive_offered',task=a.pack_evidence(q),paid=self.m.paid))
             # A bounded first opportunity, not pruning: ordinary producers
             # remain ready and compete after the structural priority credit.
             priority+=R.PROBE_CREDIT
@@ -175,7 +176,7 @@ class Discovery:
                 record=self.tasks.memo.get(t)
                 row=self.class_matches.retire(t,offer,record,self.tasks.memo)
                 self.log(dict(status='class_match_covered_by_other_route' if record is not None else 'class_match_cancelled_unmeasured',
-                              evidence=self.a.pack(row),paid=self.m.paid))
+                              evidence=self.a.pack_evidence(row),paid=self.m.paid))
             child=self.agenda.remove(j,cancel=j is not winner,wake=False)
             if child is not None:
                 if self.tasks.detach(key) is not child:raise Invalid('cancelled dependency mismatch')
@@ -192,7 +193,7 @@ class Discovery:
     def finish_job(self,j,reason=None):
         if reason is not None:
             self.log(dict(status='worklet_bounded_failure',worklet=j.key.args[0].atom,
-                          reason=reason,goal=self.a.pack(self.tasks.goal(j.task)),paid=self.m.paid))
+                          reason=reason,goal=self.a.pack_evidence(self.tasks.goal(j.task)),paid=self.m.paid))
         t=j.task
         self.fragments.discard(j.key)
         if self.agenda.remove(j) is not None:raise Invalid('finishing suspended worklet')
@@ -201,7 +202,7 @@ class Discovery:
         self.fail_scope[t]=(group.depth,group.revision)
         self.agenda.drop_group(t);self.tasks.abandon_proof(t,'all available bounded alternatives exhausted')
         self.failed_count+=1
-        self.log(dict(status='obligation_unresolved',goal=self.a.pack(self.tasks.goal(t)),
+        self.log(dict(status='obligation_unresolved',goal=self.a.pack_evidence(self.tasks.goal(t)),
                       reason='all worklets exhausted',paid=self.m.paid))
         self._wake_completed()
         if t is self.root_task:
@@ -214,14 +215,14 @@ class Discovery:
         if p.op=='proof/step':self.equivalence.observe(p)
         record=self.tasks.complete_proof(t,p)
         if p.op!='proof/step' and t.op=='task/prove' and g.op=='term/eq' and self.class_matches.observe(record,self.tasks.memo):
-            self.log(dict(status='scoped_equality_link_checked',result=a.pack(record),paid=m.paid))
+            self.log(dict(status='scoped_equality_link_checked',result=a.pack_evidence(record),paid=m.paid))
         if learned:
             self.frontier.append(g,rule.atom,payload.args,tuple(O.need(x,'proof/step',4)[0] for x in children.args))
         elif t.op=='task/return':
             needs=C.checked_premises(a,m,original,rule.atom,payload.args)
             self.frontier.append_scoped(original,rule.atom,payload.args,needs)
         self.close_group(t,j);self.solved+=1;m.pay('agenda_settle')
-        self.log(dict(status='obligation_solved',goal=a.pack(g),paid=m.paid))
+        self.log(dict(status='obligation_solved',goal=a.pack_evidence(g),paid=m.paid))
         self._wake_completed()
         if t is self.root_task:
             bound=self.tasks.result(self.task)
@@ -232,17 +233,17 @@ class Discovery:
         # or grammar/equality acquisition. Scope-aware acquisition is pending.
         if p.op!='proof/step':return
         for entry in self.learn.observe(p):
-            self.log(dict(status='acquired_capability',entry=a.pack(entry),paid=m.paid))
+            self.log(dict(status='acquired_capability',entry=a.pack_evidence(entry),paid=m.paid))
         entry=self.growth.observe(p)
-        if entry is not None:self.log(dict(status='acquired_grammar_definition',entry=a.pack(entry),paid=m.paid))
+        if entry is not None:self.log(dict(status='acquired_grammar_definition',entry=a.pack_evidence(entry),paid=m.paid))
         entry=self.recursive.observe(self.tasks.memo[t],self.tasks.memo,self.learn) if self.learn.cap else None
-        if entry is not None:self.log(dict(status='acquired_recursive_definition',entry=a.pack(entry),paid=m.paid))
+        if entry is not None:self.log(dict(status='acquired_recursive_definition',entry=a.pack_evidence(entry),paid=m.paid))
 
     def try_rule(self,j,rule,payload):
         a=self.a;m=self.m;g=self.tasks.goal(j.task)
         m.pay('proof_candidate');self.attempts+=1
-        event=dict(attempt=self.attempts,expansion=self.expansions,goal=a.pack(g),rule=rule,payload=a.pack(a.seq(*payload)))
-        if self.tasks.context(j.task) is not C.empty(a):event['task']=a.pack(j.task)
+        event=dict(attempt=self.attempts,expansion=self.expansions,goal=a.pack_evidence(g),rule=rule,payload=a.pack_evidence(a.seq(*payload)))
+        if self.tasks.context(j.task) is not C.empty(a):event['task']=a.pack_evidence(j.task)
         try:needs=C.checked_premises(a,m,j.task,rule,payload)
         except Invalid as e:
             self.rejected+=1;event.update(status='rejected',reason=str(e),paid=m.paid);self.log(event);return False
@@ -295,7 +296,7 @@ class Discovery:
             self.settle(j,p)
             result=self.tasks.memo[j.task]
             self.class_matches.consume(j.task,offer,result,self.m.paid-start,self.tasks.memo,p)
-            self.log(dict(status='class_match_used',offer=a.pack(offer),result=a.pack(result),paid=self.m.paid))
+            self.log(dict(status='class_match_used',offer=a.pack_evidence(offer),result=a.pack_evidence(result),paid=self.m.paid))
             return
         if self.agenda.backpressure(j):return
         space=self.contexts[self.tasks.context(j.task)];g=self.tasks.goal(j.task)
@@ -314,7 +315,7 @@ class Discovery:
                 if offer is None:self.finish_job(j)
                 else:
                     j.state=a.call('worklet/context-class-match',offer)
-                    self.log(dict(status='class_match_offered',offer=a.pack(offer),paid=self.m.paid))
+                    self.log(dict(status='class_match_offered',offer=a.pack_evidence(offer),paid=self.m.paid))
 
     def library_producer(self,j):
         a=self.a;g=self.tasks.goal(j.task)
@@ -339,7 +340,7 @@ class Discovery:
         a=self.a;m=self.m;goal=self.tasks.goal(t)
         depth=self.agenda.groups[j.task].depth+1
         if depth>self.config['proof_steps'] and t not in self.tasks.memo:
-            self.depth_limits+=1;self.log(dict(status='dependency_cutoff',goal=a.pack(goal),paid=m.paid))
+            self.depth_limits+=1;self.log(dict(status='dependency_cutoff',goal=a.pack_evidence(goal),paid=m.paid))
             return 'cutoff',None
         if t in self.tasks.unresolved and t in self.fail_scope:
             previous,revision=self.fail_scope[t]
@@ -393,7 +394,7 @@ class Discovery:
                     j.state=a.call('worklet/edge',edge,a.atom(end))
                     self.memo_hits+=end-k
                     observation=self.fragments.record(t,p,self.m.paid-before)
-                    self.log(dict(status='task_fragment_applied',task=a.pack(t),evidence=a.pack(observation),
+                    self.log(dict(status='task_fragment_applied',task=a.pack_evidence(t),evidence=a.pack_evidence(observation),
                                   positions=end-k,unique=len(t.args[5].args),paid=self.m.paid,
                                   direct_observed=observation.args[3].atom,grant_paid=observation.args[2].atom))
                     return
@@ -405,7 +406,7 @@ class Discovery:
                 actual=self.tasks.memo[needs.args[k]]
                 if actual.args[2] is not value:raise Invalid('source dependency read mismatch')
                 definition=self.fragments.observe(j,edge,k,actual,self.m.paid-before)
-                if definition is not None:self.log(dict(status='task_fragment_acquired',definition=a.pack(definition),paid=self.m.paid))
+                if definition is not None:self.log(dict(status='task_fragment_acquired',definition=a.pack_evidence(definition),paid=self.m.paid))
         elif kind not in ('open','pending'):
             self.propose_cut(j,needs.args,k,kind)
             self.propose_repair(j,edge,k,kind)
@@ -424,13 +425,13 @@ class Discovery:
             q=TR.request(a,self.m,t,edge,self.tasks.memo[needs.args[0]],self.tasks.unresolved[needs.args[1]],self.growth.pool)
         except Invalid:q=None
         if q is None:
-            self.log(dict(status='typed_repair_declined',reason='no bounded typed open syntax from blocked demand',task=a.pack(t),paid=self.m.paid));return
+            self.log(dict(status='typed_repair_declined',reason='no bounded typed open syntax from blocked demand',task=a.pack_evidence(t),paid=self.m.paid));return
         self.agenda.spawn(t,'repair','producer',a.call('worklet/repair',q,a.atom(None),a.atom(0)),j.priority)
-        self.log(dict(status='typed_repair_task_generated',task=a.pack(q),blocked=a.pack(needs.args[1]),paid=self.m.paid))
+        self.log(dict(status='typed_repair_task_generated',task=a.pack_evidence(q),blocked=a.pack_evidence(needs.args[1]),paid=self.m.paid))
 
     def repair_build_step(self,j):
         a=self.a;r=self.tasks.complete_repair(j.task)
-        self.log(dict(status='typed_repair_candidates_checked',task=a.pack(j.task),result=a.pack(r),count=len(r.args[1].args[0].args),paid=self.m.paid))
+        self.log(dict(status='typed_repair_candidates_checked',task=a.pack_evidence(j.task),result=a.pack_evidence(r),count=len(r.args[1].args[0].args),paid=self.m.paid))
         self.close_group(j.task,j);self._wake_completed()
 
     def repair_step(self,j):
@@ -451,8 +452,8 @@ class Discovery:
         # The original generator remains live; don't reoffer an exact term
         # already admitted there. The repair worklet does not alter its pool.
         if w in self.growth.seen:
-            self.log(dict(status='typed_repair_exact_repeat',candidate=a.pack(candidate),paid=self.m.paid));return
-        self.log(dict(status='typed_repair_candidate_proposed',candidate=a.pack(candidate),task=a.pack(j.task),paid=self.m.paid))
+            self.log(dict(status='typed_repair_exact_repeat',candidate=a.pack_evidence(candidate),paid=self.m.paid));return
+        self.log(dict(status='typed_repair_candidate_proposed',candidate=a.pack_evidence(candidate),task=a.pack_evidence(j.task),paid=self.m.paid))
         self.try_rule(j,'exists-intro',(w,))
 
     def propose_information(self,j,edge,k,reason):
@@ -461,7 +462,7 @@ class Discovery:
         if q is None:return
         self.agenda.spawn(j.task,'information','information-demand',
                           a.call('worklet/information-demand',q,a.atom(None),a.atom(None),a.atom(0),a.seq(),a.atom(None),a.atom(None)),j.priority)
-        self.log(dict(status='information_task_generated',task=a.pack(q),paid=self.m.paid))
+        self.log(dict(status='information_task_generated',task=a.pack_evidence(q),paid=self.m.paid))
 
     def complete_profile(self,t):
         a=self.a;m=self.m;result=None
@@ -469,11 +470,11 @@ class Discovery:
             start=m.paid
             try:result,contract=self.tasks.complete_interface(t,source)
             except IR.Different as exc:
-                self.log(dict(status='information_interface_declined',task=a.pack(t),source=a.pack(source.args[0]),reason=str(exc),work=m.paid-start,paid=m.paid))
+                self.log(dict(status='information_interface_declined',task=a.pack_evidence(t),source=a.pack_evidence(source.args[0]),reason=str(exc),work=m.paid-start,paid=m.paid))
                 continue
             row=self.interfaces.consume(contract,source,result,m.paid-start,self.tasks.memo)
             self.log(dict(status='information_interface_used' if t.op=='task/information' else 'representation_interface_used',
-                          evidence=a.pack(row),paid=m.paid))
+                          evidence=a.pack_evidence(row),paid=m.paid))
             break
         if result is None:
             result=self.tasks.complete_information(t) if t.op=='task/information' else self.tasks.complete_representation(t)
@@ -483,14 +484,14 @@ class Discovery:
     def information_profile_step(self,j):
         a=self.a;r=self.complete_profile(j.task);p=r.args[2]
         root=p.args[2].args[0];cuts=root.args[3].args
-        self.log(dict(status='information_profile_checked',task=a.pack(j.task),profile=a.pack(p),
+        self.log(dict(status='information_profile_checked',task=a.pack_evidence(j.task),profile=a.pack_evidence(p),
                       minimal_supports=len(root.args[2].args),collective_frontiers=sum(len(x.args)>1 for x in cuts),
                       paid=self.m.paid))
         self.close_group(j.task,j);self._wake_completed()
 
     def representation_profile_step(self,j):
         a=self.a;r=self.complete_profile(j.task);p=r.args[2]
-        self.log(dict(status='representation_profile_checked',task=a.pack(j.task),profile=a.pack(p),
+        self.log(dict(status='representation_profile_checked',task=a.pack_evidence(j.task),profile=a.pack_evidence(p),
                       retained=len(p.args[1].args[0].args),forgotten=len(p.args[1].args[1].args),
                       classes=len(p.args[2].args),questions=len(p.args[4].args),paid=self.m.paid))
         self.close_group(j.task,j);self._wake_completed()
@@ -511,7 +512,7 @@ class Discovery:
             if r.args[2].args[1].args:
                 t=RP.task(a,r)
                 if t not in self.tasks.memo and t not in self.tasks.unresolved and not self.tasks.is_active(t):
-                    self.log(dict(status='representation_task_generated',task=a.pack(t),paid=self.m.paid))
+                    self.log(dict(status='representation_task_generated',task=a.pack_evidence(t),paid=self.m.paid))
                 kind,rep=self.need_task(j,t,record=True)
                 if kind in ('open','pending'):return
                 if kind!='solved':rep=none
@@ -520,7 +521,7 @@ class Discovery:
                 if self.tasks.memo.get(RP.task(a,r)) is not rep:raise Invalid('foreign representation result')
                 plans=RP.order_plans(a,self.m,rep,plans)
             j.state=a.call('worklet/information-demand',q,r,plans,i,rows,rep,none)
-            self.log(dict(status='information_plans_generated',task=a.pack(q),plans=a.pack(plans),paid=self.m.paid))
+            self.log(dict(status='information_plans_generated',task=a.pack_evidence(q),plans=a.pack_evidence(plans),paid=self.m.paid))
             return
         if i.atom>=len(plans.args):self.finish_job(j,'bounded information plans exhausted');return
         plan=plans.args[i.atom];support,reqs=plan.args;k=len(rows.args)
@@ -529,7 +530,7 @@ class Discovery:
             # incumbent plan, but the same whole collective support must close.
             actual=RB.requests(a,self.m,r,rep,plan,rows.args,self.tasks.memo,self.config.get('structural_reasoning',True))
             proof=I.close_plan(a,self.m,q,actual,rows.args,self.tasks.memo)
-            self.log(dict(status='information_route_checked',task=a.pack(q),plan=a.pack(plan),paid=self.m.paid))
+            self.log(dict(status='information_route_checked',task=a.pack_evidence(q),plan=a.pack_evidence(plan),paid=self.m.paid))
             self.settle(j,proof);return
         req=reqs.args[k]
         def save(value):
@@ -538,8 +539,8 @@ class Discovery:
             d=RB.demand(a,self.m,r,rep,plan,k,self.tasks.memo)
             if d is not None:
                 stage=a.call('reasoning/construct',d);save(stage)
-                self.log(dict(status='structural_reasoning_demand',task=a.pack(q),plan=a.pack(plan),
-                              request=a.pack(d),assessments=a.pack(RB.assessments(a,self.m,r,support.args[k],self.tasks.memo)),paid=self.m.paid))
+                self.log(dict(status='structural_reasoning_demand',task=a.pack_evidence(q),plan=a.pack_evidence(plan),
+                              request=a.pack_evidence(d),assessments=a.pack_evidence(RB.assessments(a,self.m,r,support.args[k],self.tasks.memo)),paid=self.m.paid))
         if stage.op=='reasoning/construct':
             d,=stage.args
             kind,record=self.need_task(j,d,record=True)
@@ -547,28 +548,28 @@ class Discovery:
             if kind=='solved':
                 proposed=RB.chosen(a,d,record,self.tasks.memo)
                 save(a.call('reasoning/selected',d,record,proposed))
-                self.log(dict(status='structural_reasoning_selected',task=a.pack(q),
-                              synthesis=a.pack(record),request=a.pack(proposed),paid=self.m.paid))
+                self.log(dict(status='structural_reasoning_selected',task=a.pack_evidence(q),
+                              synthesis=a.pack_evidence(record),request=a.pack_evidence(proposed),paid=self.m.paid))
             else:
                 save(a.call('reasoning/fallback',d,a.symbol(kind)))
-                self.log(dict(status='structural_reasoning_fallback',task=a.pack(q),reason=kind,paid=self.m.paid))
+                self.log(dict(status='structural_reasoning_fallback',task=a.pack_evidence(q),reason=kind,paid=self.m.paid))
             return
         if stage.op=='reasoning/selected':
             _,_,req=stage.args
         kind,result=self.need_task(j,req,record=True)
-        self.log(dict(status='information_debt_request',task=a.pack(q),request=a.pack(req),dependency_status=kind,paid=self.m.paid))
+        self.log(dict(status='information_debt_request',task=a.pack_evidence(q),request=a.pack_evidence(req),dependency_status=kind,paid=self.m.paid))
         if rep is not none and (question:=RP.question_for(self.m,rep,support.args[k])) is not None:
-            self.log(dict(status='representation_question_consumed',task=a.pack(rep.args[0]),question=a.pack(question),
-                          request=a.pack(req),dependency_status=kind,paid=self.m.paid))
+            self.log(dict(status='representation_question_consumed',task=a.pack_evidence(rep.args[0]),question=a.pack_evidence(question),
+                          request=a.pack_evidence(req),dependency_status=kind,paid=self.m.paid))
         if kind in ('open','pending'):return
         if kind=='solved':
             I.record_proof(a,self.m,support.args[k],req,result,self.tasks.memo)
             j.state=a.call('worklet/information-demand',q,r,plans,i,a.seq(*rows.args,result),rep,none);return
         if stage.op=='reasoning/selected' and req is not reqs.args[k]:
             save(a.call('reasoning/fallback',stage.args[0],a.symbol(kind)))
-            self.log(dict(status='structural_reasoning_fallback',task=a.pack(q),reason=kind,paid=self.m.paid))
+            self.log(dict(status='structural_reasoning_fallback',task=a.pack_evidence(q),reason=kind,paid=self.m.paid))
             return
-        self.log(dict(status='information_plan_bounded_failure',task=a.pack(q),plan=a.pack(plan),reason=kind,paid=self.m.paid))
+        self.log(dict(status='information_plan_bounded_failure',task=a.pack_evidence(q),plan=a.pack_evidence(plan),reason=kind,paid=self.m.paid))
         j.state=a.call('worklet/information-demand',q,r,plans,a.atom(i.atom+1),a.seq(),rep,none)
 
     def propose_cut(self,j,needs,k,reason):
@@ -593,12 +594,12 @@ class Discovery:
         support=S.request(a,t,self.frontier.snapshot(),family)
         ret=C.return_task(a,t,lift)
         self.agenda.spawn(t,'cut','cut',a.call('worklet/cut',support,ret,a.atom(False)),j.priority)
-        self.log(dict(status='cut_proposed_from_blocked_edge',task=a.pack(t),blocked=a.pack(needs[k]),
-                      reason=reason,lift=a.pack(lift),support=a.pack(support),return_task=a.pack(ret),paid=self.m.paid))
+        self.log(dict(status='cut_proposed_from_blocked_edge',task=a.pack_evidence(t),blocked=a.pack_evidence(needs[k]),
+                      reason=reason,lift=a.pack_evidence(lift),support=a.pack_evidence(support),return_task=a.pack_evidence(ret),paid=self.m.paid))
 
     def support_step(self,j):
         p=self.tasks.complete_support(j.task)
-        self.log(dict(status='support_profile_checked',task=self.a.pack(j.task),profile=self.a.pack(p),paid=self.m.paid))
+        self.log(dict(status='support_profile_checked',task=self.a.pack_evidence(j.task),profile=self.a.pack_evidence(p),paid=self.m.paid))
         self.close_group(j.task,j);self._wake_completed()
         if j.task is self.root_task:
             if self.tasks.result(self.task) is None or self.tasks.active:raise Invalid('support root not bound')
@@ -614,10 +615,10 @@ class Discovery:
             # graph route merely motivates a trial, never proves necessity.
             baseline=p.args[1]
             if baseline.args[3].atom=='observed-witness':
-                self.log(dict(status='observed_route_reused',task=a.pack(j.task),paid=self.m.paid))
+                self.log(dict(status='observed_route_reused',task=a.pack_evidence(j.task),paid=self.m.paid))
                 self.settle(j,baseline.args[4]);return
             j.state=a.call('worklet/cut',support,ret,a.atom(True))
-            self.log(dict(status='cut_trial_after_observed_gap',task=a.pack(j.task),return_task=a.pack(ret),paid=self.m.paid))
+            self.log(dict(status='cut_trial_after_observed_gap',task=a.pack_evidence(j.task),return_task=a.pack_evidence(ret),paid=self.m.paid))
             return
         if stage is not a.atom(True):raise Invalid('cut continuation stage')
         kind,p=self.need_task(j,ret)
@@ -638,7 +639,7 @@ class Discovery:
                 if q is None:SL.verify_result(a,self.m,t,offer.args[1],rows.args,self.tasks.memo)
             except Invalid as exc:
                 self.services.refuse(offer)
-                self.log(dict(status='service_contract_refused',offer=a.pack(offer),reason=str(exc),paid=self.m.paid))
+                self.log(dict(status='service_contract_refused',offer=a.pack_evidence(offer),reason=str(exc),paid=self.m.paid))
                 j.state=a.call('worklet/build',rows)
                 return
         try:
@@ -650,14 +651,14 @@ class Discovery:
             except Invalid as exc:
                 self.finish_job(j,'construction result guard '+str(exc));return
             if t.op=='task/service':
-                self.log(dict(status='structural_service_checked',task=a.pack(t),definition=a.pack(t.args[1]),result=a.pack(r),paid=self.m.paid))
+                self.log(dict(status='structural_service_checked',task=a.pack_evidence(t),definition=a.pack_evidence(t.args[1]),result=a.pack_evidence(r),paid=self.m.paid))
                 if offer is not None:
                     self.services.consume(offer,r,self.tasks.memo)
-                    self.log(dict(status='service_contract_used',offer=a.pack(offer),result=a.pack(r),paid=self.m.paid))
+                    self.log(dict(status='service_contract_used',offer=a.pack_evidence(offer),result=a.pack_evidence(r),paid=self.m.paid))
                 else:
                     entry=self.services.observe(r,self.tasks.memo)
-                    if entry is not None:self.log(dict(status='service_contract_acquired',entry=a.pack(entry),paid=self.m.paid))
-            else:self.log(dict(status='dependent_construction_checked',task=a.pack(t),result=a.pack(r),paid=self.m.paid))
+                    if entry is not None:self.log(dict(status='service_contract_acquired',entry=a.pack_evidence(entry),paid=self.m.paid))
+            else:self.log(dict(status='dependent_construction_checked',task=a.pack_evidence(t),result=a.pack_evidence(r),paid=self.m.paid))
             self.close_group(t,j);self._wake_completed()
             if t is self.root_task:
                 bound=self.tasks.result(self.task)
@@ -670,18 +671,18 @@ class Discovery:
         if expr.op in ('build/return-request','build/checked-return') and q not in self.tasks.memo and not self.tasks.is_active(q):
             first=DB.resolve(a,self.m,expr.args[1],rows.args,self.tasks.memo)
             ret=expr.args[0] if expr.op=='build/return-request' else DB.resolve(a,self.m,expr.args[0],rows.args,self.tasks.memo)
-            self.log(dict(status='dependent_return_generated',task=a.pack(ret),lift_result=a.pack(first),
-                          return_task=a.pack(q),paid=self.m.paid))
+            self.log(dict(status='dependent_return_generated',task=a.pack_evidence(ret),lift_result=a.pack_evidence(first),
+                          return_task=a.pack_evidence(q),paid=self.m.paid))
         kind,r=self.need_task(j,q,record=True)
         if kind=='solved':
             prefix=a.seq(*rows.args,r)
             j.state=a.call('worklet/build',prefix) if offer is None else a.call('worklet/service-contract',offer,prefix)
-            self.log(dict(status='construction_register_checked',task=a.pack(t),register=len(rows.args),result=a.pack(r),paid=self.m.paid))
-            if offer is not None:self.log(dict(status='service_contract_dependency_checked',offer=a.pack(offer),request=a.pack(q),register=len(rows.args),paid=self.m.paid))
+            self.log(dict(status='construction_register_checked',task=a.pack_evidence(t),register=len(rows.args),result=a.pack_evidence(r),paid=self.m.paid))
+            if offer is not None:self.log(dict(status='service_contract_dependency_checked',offer=a.pack_evidence(offer),request=a.pack_evidence(q),register=len(rows.args),paid=self.m.paid))
         elif kind not in ('open','pending'):
             if offer is not None:
                 self.services.refuse(offer)
-                self.log(dict(status='service_contract_refused',offer=a.pack(offer),reason='bounded dependency '+kind,paid=self.m.paid))
+                self.log(dict(status='service_contract_refused',offer=a.pack_evidence(offer),reason='bounded dependency '+kind,paid=self.m.paid))
                 j.state=a.call('worklet/build',rows)
             else:self.finish_job(j,'bounded construction dependency '+kind)
 
@@ -692,11 +693,11 @@ class Discovery:
             arm=(base,candidate)[len(rows.args)]
             row=self.tasks.construction_policy_arm(t,arm)
             j.state=a.call('worklet/construction-policy',a.seq(*rows.args,row))
-            self.log(dict(status='construction_policy_trial',task=a.pack(t),report=a.pack(row),paid=self.m.paid,slice_paid=self.m.paid-before))
+            self.log(dict(status='construction_policy_trial',task=a.pack_evidence(t),report=a.pack_evidence(row),paid=self.m.paid,slice_paid=self.m.paid-before))
             return
         r=self.tasks.complete_construction_policy(t,rows.args)
-        self.log(dict(status='construction_policy_checked',task=a.pack(t),result=a.pack(r),
-                      reason=r.args[2].args[3].atom,economics=a.pack(SP.economics(a,r.args[2])),paid=self.m.paid,slice_paid=self.m.paid-before))
+        self.log(dict(status='construction_policy_checked',task=a.pack_evidence(t),result=a.pack_evidence(r),
+                      reason=r.args[2].args[3].atom,economics=a.pack_evidence(SP.economics(a,r.args[2])),paid=self.m.paid,slice_paid=self.m.paid-before))
         self.close_group(t,j);self._wake_completed()
 
     def synthesis_step(self,j):
@@ -707,7 +708,7 @@ class Discovery:
             if kind in ('open','pending'):return
             if kind=='solved':
                 j.state=GC.frontier_state(a,t,self.tasks.memo,r)
-                self.log(dict(status='construction_policy_consumed',task=a.pack(t),policy=a.pack(r),
+                self.log(dict(status='construction_policy_consumed',task=a.pack_evidence(t),policy=a.pack_evidence(r),
                               selected=j.state.op=='worklet/synthesis-frontier',paid=self.m.paid,activation_paid=self.m.paid-before))
             else:j.state=GC.state(a,t,self.tasks.memo,priced=self.config.get('construction_policy_economics',True))
             return
@@ -716,10 +717,10 @@ class Discovery:
             state=GC.expand_frontier(a,t,j.state,self.tasks.memo)
             if state is not None:
                 j.state=state
-                self.log(dict(status='construction_policy_rollback',task=a.pack(t),policy=a.pack(state.args[5]),paid=self.m.paid,rollback_paid=self.m.paid-before))
+                self.log(dict(status='construction_policy_rollback',task=a.pack_evidence(t),policy=a.pack_evidence(state.args[5]),paid=self.m.paid,rollback_paid=self.m.paid-before))
                 return
             excluded=GC.exclusion(a,t,j.state,self.tasks.memo)
-            if excluded is not None:self.log(dict(status='construction_frontier_excluded',task=a.pack(t),evidence=a.pack(excluded),paid=self.m.paid))
+            if excluded is not None:self.log(dict(status='construction_frontier_excluded',task=a.pack_evidence(t),evidence=a.pack_evidence(excluded),paid=self.m.paid))
             self.finish_job(j,'bounded construction alternatives exhausted');return
         d=defs.args[i.atom];q=GC.invocation(a,t,d)
         kind,r=self.need_task(j,q,record=True)
@@ -729,8 +730,8 @@ class Discovery:
             except Invalid:kind='guard'
             else:
                 record=self.tasks.complete_synthesis(t,j.state,r)
-                self.log(dict(status='synthesis_definition_checked',task=a.pack(t),result=a.pack(record),
-                              definition=a.pack(d),candidate=i.atom,alternatives=len(defs.args),paid=self.m.paid))
+                self.log(dict(status='synthesis_definition_checked',task=a.pack_evidence(t),result=a.pack_evidence(record),
+                              definition=a.pack_evidence(d),candidate=i.atom,alternatives=len(defs.args),paid=self.m.paid))
                 self.close_group(t,j);self._wake_completed()
                 if t is self.root_task:
                     bound=self.tasks.result(self.task)
@@ -738,8 +739,8 @@ class Discovery:
                     self.certificate=bound.args[2];self.status='evidence_candidate'
                 return
         row=a.call('synth/attempt',q,a.symbol(kind),r if kind=='guard' else a.atom(None))
-        self.log(dict(status='synthesis_candidate_bounded',task=a.pack(t),candidate=i.atom,
-                      evidence=a.pack(row),paid=self.m.paid))
+        self.log(dict(status='synthesis_candidate_bounded',task=a.pack_evidence(t),candidate=i.atom,
+                      evidence=a.pack_evidence(row),paid=self.m.paid))
         j.state=GC.advance(a,t,j.state,row,self.tasks.memo)
 
     def return_step(self,j):
@@ -759,11 +760,11 @@ class Discovery:
                 # use the existing checked extended-context constructor only.
                 second=C.return_request(a,j.task,first)
                 j.state=a.call('worklet/return',first,second)
-                self.log(dict(status='synthesized_return_generated',task=a.pack(j.task),source=a.pack(r),
-                              return_task=a.pack(second),paid=self.m.paid))
+                self.log(dict(status='synthesized_return_generated',task=a.pack_evidence(j.task),source=a.pack_evidence(r),
+                              return_task=a.pack_evidence(second),paid=self.m.paid))
             else:
                 j.state=a.call('worklet/return-build',DB.return_plan(a,j.task))
-                self.log(dict(status='return_synthesis_fallback',task=a.pack(j.task),outcome=kind,paid=self.m.paid))
+                self.log(dict(status='return_synthesis_fallback',task=a.pack_evidence(j.task),outcome=kind,paid=self.m.paid))
             return
         if j.state.op=='worklet/return-build':
             plan,=O.need(j.state,'worklet/return-build',1)
@@ -782,7 +783,7 @@ class Discovery:
             # Construction overhead or bounded refusal is not evidence of
             # mathematical impossibility. Try the original checked route.
             j.state=a.call('worklet/return',none,none)
-            self.log(dict(status='dependent_construction_fallback',task=a.pack(j.task),outcome=kind,paid=self.m.paid))
+            self.log(dict(status='dependent_construction_fallback',task=a.pack_evidence(j.task),outcome=kind,paid=self.m.paid))
             return
         first,second=O.need(j.state,'worklet/return',2)
         if first is none:
@@ -791,8 +792,8 @@ class Discovery:
             if kind!='solved':self.finish_job(j,'lift dependency '+kind);return
             first=self.tasks.result(lift);second=C.return_request(a,j.task,first)
             j.state=a.call('worklet/return',first,second)
-            self.log(dict(status='dependent_return_generated',task=a.pack(j.task),lift_result=a.pack(first),
-                          return_task=a.pack(second),paid=self.m.paid))
+            self.log(dict(status='dependent_return_generated',task=a.pack_evidence(j.task),lift_result=a.pack_evidence(first),
+                          return_task=a.pack_evidence(second),paid=self.m.paid))
             return
         if self.tasks.result(lift) is not first or C.return_request(a,j.task,first) is not second:
             raise Invalid('foreign dependent return continuation')
@@ -814,7 +815,7 @@ class Discovery:
             if dep is not none:
                 child=O.need(dep,'search/dependency',6)[2]
                 kind,proof=self.need(j,child)
-                self.log(dict(status='acquired_program_request',name=program.args[0].atom,goal=a.pack(child),
+                self.log(dict(status='acquired_program_request',name=program.args[0].atom,goal=a.pack_evidence(child),
                               dependency_status=kind,paid=m.paid))
                 if kind in ('open','pending'):return
                 if kind!='solved':raise Invalid('bounded dependency '+kind)
@@ -830,7 +831,7 @@ class Discovery:
             self.finish_job(j,'acquired program rejected');return
         portfolio=self.learn.record(program,True);self.learned_hits+=1
         self.log(dict(status='portfolio_validation',report=portfolio,paid=m.paid))
-        self.log(dict(status='acquired_program_replayed',name=program.args[0].atom,proof=a.pack(value),program_steps=n,paid=m.paid))
+        self.log(dict(status='acquired_program_replayed',name=program.args[0].atom,proof=a.pack_evidence(value),program_steps=n,paid=m.paid))
         self.settle(j,value,learned=True)
 
     def recursive_demand_step(self,j):
@@ -843,7 +844,7 @@ class Discovery:
         if not any(row.args[0].op=='task/recursive-call' for row in r.args[2].args[1].args):
             self.recursive.failures.append(q);self.finish_job(j,'recursive probe reached base only');return
         self.recursive.successes.append(q)
-        self.log(dict(status='acquired_recursive_reused',task=a.pack(q),result=a.pack(r),paid=self.m.paid))
+        self.log(dict(status='acquired_recursive_reused',task=a.pack_evidence(q),result=a.pack_evidence(r),paid=self.m.paid))
         self.settle(j,p,learned=True)
 
     def recursive_call_step(self,j):
@@ -862,7 +863,7 @@ class Discovery:
                 q=R.contract_route(a,t,contract,dep,rows.args) if inherited else R.route(a,t,dep)
                 kind,r=self.need_task(j,q,record=True)
                 self.log(dict(status='recursive_self_request' if q.op=='task/recursive-call' else 'recursive_base_request',
-                              name=e.args[0].atom,task=a.pack(t),dependency=a.pack(q),dependency_status=kind,paid=self.m.paid))
+                              name=e.args[0].atom,task=a.pack_evidence(t),dependency=a.pack_evidence(q),dependency_status=kind,paid=self.m.paid))
                 if kind in ('open','pending'):return
                 if kind!='solved':raise Invalid('bounded recursive dependency '+kind)
                 p=R.proof_from(a,q,r,self.tasks.memo);rows=a.seq(*rows.args,r)
@@ -871,7 +872,7 @@ class Discovery:
             if action=='request':
                 if inherited and contract is none:
                     contract=R.open_contract(a,t,value)
-                    self.log(dict(status='recursive_open_contract_checked',task=a.pack(t),contract=a.pack(contract),
+                    self.log(dict(status='recursive_open_contract_checked',task=a.pack_evidence(t),contract=a.pack_evidence(contract),
                                   obligations=len(contract.args[2].args),paid=self.m.paid))
                 j.state=continuation(state,value,rows);return
             if action=='continue':j.state=continuation(value,none,rows);return
@@ -879,7 +880,7 @@ class Discovery:
             result=self.tasks.complete_recursive(t,rows,value)
         except R.ERRORS as ex:
             self.finish_job(j,'recursive invocation rejected: '+str(ex));return
-        self.log(dict(status='recursive_invocation_checked',task=a.pack(t),result=a.pack(result),
+        self.log(dict(status='recursive_invocation_checked',task=a.pack_evidence(t),result=a.pack_evidence(result),
                       self_dependencies=sum(r.args[0].op=='task/recursive-call' for r in rows.args),paid=self.m.paid))
         self.close_group(t,j);self._wake_completed()
 
@@ -899,8 +900,8 @@ class Discovery:
         t=M.request(self.a,self.root_task,snap,self.agenda.policy,candidate,origin,quota)
         j=self.agenda.spawn(self.root_task,'meta','policy-request',self.a.call('worklet/policy-request',t),0)
         self.meta_job=j.key
-        self.log(dict(status='meta_task_generated',task=self.a.pack(t),candidate=self.a.pack(candidate),
-                      origin=self.a.pack(origin),paid=self.m.paid))
+        self.log(dict(status='meta_task_generated',task=self.a.pack_evidence(t),candidate=self.a.pack_evidence(candidate),
+                      origin=self.a.pack_evidence(origin),paid=self.m.paid))
 
     def policy_request_step(self,j):
         t,=O.need(j.state,'worklet/policy-request',1)
@@ -911,8 +912,8 @@ class Discovery:
             if chosen is not self.agenda.policy:
                 self.meta_incumbent=self.agenda.policy
                 self.agenda.install(chosen);self.meta_lease=M.HORIZON;self.meta_used=False
-                self.log(dict(status='policy_activated',selection=self.a.pack(p),lease=self.meta_lease,paid=self.m.paid))
-            else:self.log(dict(status='policy_retained',selection=self.a.pack(p),paid=self.m.paid))
+                self.log(dict(status='policy_activated',selection=self.a.pack_evidence(p),lease=self.meta_lease,paid=self.m.paid))
+            else:self.log(dict(status='policy_retained',selection=self.a.pack_evidence(p),paid=self.m.paid))
         else:self.log(dict(status='policy_request_unresolved',outcome=kind,paid=self.m.paid))
         self.meta_job=None;self.finish_job(j)
 
@@ -924,14 +925,14 @@ class Discovery:
             policy=base if r0 is none else candidate
             r=M.run_trial(self,t,policy)
             j.state=a.call('worklet/policy-trial',r if r0 is none else r0,none if r0 is none else r)
-            self.log(dict(status='policy_trial_observed',report=a.pack(r),branch='incumbent' if policy is base else 'candidate',
+            self.log(dict(status='policy_trial_observed',report=a.pack_evidence(r),branch='incumbent' if policy is base else 'candidate',
                           outcome=r.args[2].atom,steps=r.args[3].atom,clone_paid=r.args[4].atom,
                           search_paid=r.args[5].atom,trial_paid=r.args[6].atom,
                           checked=len(r.args[7].args),worklets=[v.atom for v in r.args[9].args],paid=self.m.paid))
             return
         nodes=self.m.count['scoped_bundle_node'];hits=self.m.count['scoped_bundle_hit']
         p=self.tasks.complete_policy(t,r0,r1)
-        self.log(dict(status='policy_task_checked',selection=a.pack(p),reason=p.args[4].atom,
+        self.log(dict(status='policy_task_checked',selection=a.pack_evidence(p),reason=p.args[4].atom,
                       shared_replay_nodes=self.m.count['scoped_bundle_node']-nodes,
                       shared_replay_hits=self.m.count['scoped_bundle_hit']-hits,paid=self.m.paid))
         self.close_group(t,j)
@@ -944,7 +945,7 @@ class Discovery:
         if gate is not None and (gate.duplicate(t) or not gate.authorize(t)):return
         j=self.agenda.spawn(self.root_task,'meta','portfolio-request',a.call('worklet/portfolio-request',t),0)
         self.meta_job=j.key
-        self.log(dict(status='portfolio_task_generated',task=a.pack(t),offers=[x.args[0].args[0].atom for x in entries],quota=quota,paid=self.m.paid))
+        self.log(dict(status='portfolio_task_generated',task=a.pack_evidence(t),offers=[x.args[0].args[0].atom for x in entries],quota=quota,paid=self.m.paid))
 
     def portfolio_request_step(self,j):
         t,=O.need(j.state,'worklet/portfolio-request',1)
@@ -967,13 +968,13 @@ class Discovery:
         if len(rows.args)<n:
             r=MP.run_trial(self,t,len(rows.args),full_wire=gate is not None)
             j.state=a.call('worklet/portfolio-trial',a.seq(*rows.args,r))
-            self.log(dict(status='portfolio_trial_observed',report=a.pack(r),mask=r.args[1].atom,
+            self.log(dict(status='portfolio_trial_observed',report=a.pack_evidence(r),mask=r.args[1].atom,
                           outcome=r.args[2].atom,steps=r.args[3].atom,clone_paid=r.args[4].atom,
                           activation_paid=r.args[5].atom,search_paid=r.args[6].atom,
                           trial_paid=r.args[7].atom,checked=len(r.args[8].args),paid=self.m.paid))
             return
         p=self.tasks.complete_portfolio(t,rows.args)
-        self.log(dict(status='portfolio_task_checked',selection=a.pack(p),mask=p.args[2].atom,
+        self.log(dict(status='portfolio_task_checked',selection=a.pack_evidence(p),mask=p.args[2].atom,
                       reason=p.args[3].atom,trial_paid=sum(r.args[7].atom for r in rows.args),paid=self.m.paid))
         self.close_group(t,j)
 
@@ -982,7 +983,7 @@ class Discovery:
         self.meta_lease-=1
         if not self.meta_lease or self.status!='searching':
             self.agenda.install(self.meta_incumbent);self.meta_lease=0
-            self.log(dict(status='policy_rollback',policy=self.a.pack(self.meta_incumbent),
+            self.log(dict(status='policy_rollback',policy=self.a.pack_evidence(self.meta_incumbent),
                           reason='bounded lease completed or root terminated',paid=self.m.paid))
 
     def expand(self):
@@ -995,12 +996,12 @@ class Discovery:
         before=self.m.paid;self.active=j.key
         if j.lane!='meta' and self.meta_lease and not self.meta_used:
             self.meta_used=True
-            self.log(dict(status='policy_applied_to_live_work',policy=self.a.pack(self.agenda.policy),
+            self.log(dict(status='policy_applied_to_live_work',policy=self.a.pack_evidence(self.agenda.policy),
                           worklet=j.key.args[0].atom,kind=j.kind,paid=self.m.paid))
         proposal=self.aliases.consider(self,j)
         if proposal is not None:
-            self.log(dict(status='equivalent_witness_deferred',task=self.a.pack(j.task),worklet=j.key.args[0].atom,
-                          evidence=self.a.pack(proposal),paid=self.m.paid))
+            self.log(dict(status='equivalent_witness_deferred',task=self.a.pack_evidence(j.task),worklet=j.key.args[0].atom,
+                          evidence=self.a.pack_evidence(proposal),paid=self.m.paid))
             self.agenda.after_step(j,before);self.after_meta_lease(j);self.active=None;return
         if j.kind=='producer':
             if j.lane=='primitive':self.primitive(j)
@@ -1029,7 +1030,7 @@ class Discovery:
         self._wake_completed();self.agenda.after_step(j,before)
         self.aliases.observe(self,j)
         used=self.growth.record_use(j,self.tasks,self.agenda.policy,self.revision())
-        if used is not None:self.log(dict(status='grammar_named_witness_observed',evidence=self.a.pack(used),paid=self.m.paid))
+        if used is not None:self.log(dict(status='grammar_named_witness_observed',evidence=self.a.pack_evidence(used),paid=self.m.paid))
         self.after_meta_lease(j);self.active=None
 
     def snapshot_object(self):
@@ -1376,7 +1377,7 @@ class Discovery:
         obj.failed_count=d['failed_count'];obj.pending_hits=d['shared_pending_hits']
         obj.status=d['status'];obj.certificate=None if cert is a.atom(None) else cert;obj.active=None
         if obj.status not in ('searching','certificate_candidate','evidence_candidate','unresolved'):raise Invalid('unresumable status')
-        a.restore_cache(cache);return obj
+        a.restore_cache(cache,config.get('structural_representation_optimization',True));return obj
 
     def stats(self):
         out=dict(expansions=self.expansions,attempts=self.attempts,rejected=self.rejected,depth_limits=self.depth_limits,

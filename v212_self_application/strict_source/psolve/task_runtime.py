@@ -46,7 +46,7 @@ class TaskRuntime:
         raise Invalid('cyclic task wrapper')
 
     def event(self,status,t,**kw):
-        self.emit(dict(status=status,task=self.a.pack(t),paid=self.m.paid,**kw))
+        self.emit(dict(status=status,task=self.a.pack_evidence(t),paid=self.m.paid,**kw))
 
     def count(self):return len(self._active)+len(self.memo)+len(self.unresolved)
 
@@ -157,7 +157,7 @@ class TaskRuntime:
                 raise Invalid('composition requires its actual consuming worklet')
         self.m.pay('B_subtask')
         if parent is not None:
-            self.event('task_dependency',t,parent=self.a.pack(parent))
+            self.event('task_dependency',t,parent=self.a.pack_evidence(parent))
             if self.cyclic(parent,t):
                 self.event('cyclic_task_rejected',t);return 'cycle',None
             # A not-yet-open structural wrapper has no waiting edge in
@@ -230,7 +230,7 @@ class TaskRuntime:
         self._top(t);self.m.pay('B_task_settle')
         r=self.a.call('task/result',t,v,p)
         self._remove(t);self.memo[t]=r;self.index_construction(r);self.completed.append(t)
-        self.event('task_checked_result',t,result=self.a.pack(r))
+        self.event('task_checked_result',t,result=self.a.pack_evidence(r))
         return r
 
     def _abandon(self,t,reason):

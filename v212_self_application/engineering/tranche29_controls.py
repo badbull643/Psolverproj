@@ -14,7 +14,7 @@ def events(e,status):return [x for x in e.events if x['status']==status]
 def policies(e):return [r for q,r in e.tasks.memo.items() if q.op=='task/construction-policy']
 def syntheses(e):return [r for q,r in e.tasks.memo.items() if q.op=='task/synthesize']
 
-def population(n=36,mode='economic',family='tagged'):
+def population(n=36,mode='economic',family='tagged',representation=True):
     a,m=arena();m.cap=20_000_000
     import time
     m.deadline=time.monotonic()+90
@@ -34,6 +34,7 @@ def population(n=36,mode='economic',family='tagged'):
     while len(level)>1:
         level=[root(a,anchor,level[i:i+8]) for i in range(0,len(level),8)]
     c=dict(CONFIG,frontier_states=2000,paid_cap=20_000_000,wall_seconds=90)
+    c['structural_representation_optimization']=representation
     if mode=='eager':c['construction_policy_economics']=False
     if mode=='disabled':c['structural_self_optimization']=False
     e=Discovery(a,m,level[0],c);e.initialize();return e
@@ -58,7 +59,7 @@ def report(e):
                 activation_paid=sum(z['activation_paid'] for z in events(e,'construction_policy_reused')+events(e,'construction_policy_consumed')),
                 rollback_paid=sum(z['rollback_paid'] for z in events(e,'construction_policy_rollback')))
 
-def return_population(n=36,rollback_at=24,mode='economic'):
+def return_population(n=36,rollback_at=24,mode='economic',representation=True):
     a,m=arena();m.cap=20_000_000
     import time
     m.deadline=time.monotonic()+90
@@ -71,6 +72,7 @@ def return_population(n=36,rollback_at=24,mode='economic'):
         steps=(lit(a,p0),lit(a,p1))+tuple(a.call('build/synthesize',lit(a,q),lit(a,types),tup(a,ref(a,0),ref(a,1)),lit(a,pattern)) for q in anchors[k:k+6])
         groups.append(a.call('task/build',anchor,a.seq(*steps),tup(a,*(ref(a,j) for j in range(2,len(steps))))))
     c=dict(CONFIG,frontier_states=2000,paid_cap=20_000_000,wall_seconds=90)
+    c['structural_representation_optimization']=representation
     if mode=='eager':c['construction_policy_economics']=False
     if mode=='disabled':c['structural_self_optimization']=False
     e=Discovery(a,m,root(a,anchor,groups),c);e.initialize();return e

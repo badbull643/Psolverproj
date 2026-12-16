@@ -13,6 +13,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import stat
 
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/'strict_source'
@@ -78,12 +79,48 @@ def check(stage,expected):
     return m
 
 
-def sandbox(stage,out):
+# The independent custodian supplies a minimal, inspected runtime root (not
+# a host filesystem or archive). Its digest is committed with the candidate,
+# before the probe. Mountpoints must be prepared inside the read-only image.
+MOUNT_DIRS=('candidate','mission','out','proc','dev','tmp')
+RUNTIME_TOP={'usr','lib','lib64','bin',*MOUNT_DIRS}
+
+def runtime_identity(root):
+    if root.is_symlink() or not root.is_dir():raise ValueError('runtime root')
+    if {p.name for p in root.iterdir()}-RUNTIME_TOP:raise ValueError('unexpected runtime top-level entry')
+    for name in MOUNT_DIRS:
+        p=root/name
+        if p.is_symlink() or not p.is_dir():raise ValueError('runtime mountpoint '+name)
+        if name=='mission':
+            if {x.name for x in p.iterdir()}!={'input.json','config.json'} or any(x.is_symlink() or not x.is_file() or x.stat().st_size for x in p.iterdir()):
+                raise ValueError('runtime mission placeholders')
+        elif any(p.iterdir()):raise ValueError('runtime mountpoint not empty')
+    rows={}
+    for p in sorted(root.rglob('*')):
+        rel=p.relative_to(root).as_posix();mode=p.lstat().st_mode
+        if mode&(stat.S_ISUID|stat.S_ISGID):raise ValueError('privileged runtime entry')
+        if stat.S_ISLNK(mode):row=['link',os.readlink(p)]
+        elif stat.S_ISREG(mode):row=['file',stat.S_IMODE(mode),sha(p.read_bytes())]
+        elif stat.S_ISDIR(mode):row=['dir',stat.S_IMODE(mode)]
+        else:raise ValueError('nonregular runtime entry')
+        rows[rel]=row
+    if 'usr/bin/python3' not in rows:raise ValueError('runtime Python absent')
+    return dict(schema='psolver-runtime-image-1',sha256=sha(canonical(rows)),entries=rows)
+
+def check_runtime(root,expected):
+    if root is None or expected is None:raise RuntimeError('committed minimal runtime image required')
+    info=runtime_identity(root)
+    if info['sha256']!=expected:raise ValueError('runtime image changed or not committed')
+    return info
+
+
+def sandbox(stage,out,runtime=None):
     bwrap=shutil.which('bwrap')
-    if not bwrap or not Path(PYTHON).is_file():raise RuntimeError('required isolation executable unavailable')
+    if not bwrap or (runtime is None and not Path(PYTHON).is_file()):raise RuntimeError('required isolation executable unavailable')
+    mounts=['--ro-bind',str(runtime.resolve()),'/'] if runtime is not None else ['--ro-bind','/usr','/usr','--ro-bind','/lib','/lib','--ro-bind','/lib64','/lib64']
     cmd=[bwrap,'--unshare-all','--die-with-parent','--new-session','--cap-drop','ALL',
          '--clearenv','--setenv','PATH','/usr/bin:/bin','--setenv','LC_ALL','C',
-         '--ro-bind','/usr','/usr','--ro-bind','/lib','/lib','--ro-bind','/lib64','/lib64',
+         *mounts,
          '--proc','/proc','--dev','/dev','--tmpfs','/tmp','--dir','/mission',
          '--ro-bind',str((stage/'source').resolve()),'/candidate',
          '--ro-bind',str((stage/'input.json').resolve()),'/mission/input.json',
@@ -110,34 +147,39 @@ print('candidate isolation smoke probes passed')
 """
 
 
-def probe(stage,expected,out):
+def probe(stage,expected,out,runtime=None,runtime_sha=None):
     check(stage,expected)
+    if runtime is not None or runtime_sha is not None:check_runtime(runtime,runtime_sha)
     out.mkdir(parents=True,exist_ok=False)
-    r=subprocess.run(sandbox(stage,out)+[PROBE],capture_output=True,text=True,timeout=20,
+    r=subprocess.run(sandbox(stage,out,runtime)+[PROBE],capture_output=True,text=True,timeout=20,
                      stdin=subprocess.DEVNULL,env={'PATH':'/usr/bin:/bin'})
     save(out/'probe.json',dict(status='passed' if r.returncode==0 else 'blocked',returncode=r.returncode,
-                               stdout=r.stdout,stderr=r.stderr,manifest_sha256=expected))
+                               stdout=r.stdout,stderr=r.stderr,manifest_sha256=expected,runtime_sha256=runtime_sha))
+    if runtime is not None:check_runtime(runtime,runtime_sha)
     return r.returncode==0
 
 
-def launch(stage,expected,out,ack):
+def launch(stage,expected,out,ack,runtime=None,runtime_sha=None):
     if not ack:raise ValueError('independent custodian acknowledgement required')
     m=check(stage,expected)
     if out.exists():raise ValueError('fresh output directory required')
+    # CP30 requires a precommitted image for any primary launch. A host
+    # mount probe is still available for disclosed diagnostics only.
+    check_runtime(runtime,runtime_sha)
     # Probe for this exact staged candidate immediately before the run.
-    if not probe(stage,expected,out.with_name(out.name+'-probe')):
+    if not probe(stage,expected,out.with_name(out.name+'-probe'),runtime,runtime_sha):
         raise RuntimeError('isolation probe blocked; no mission executed')
-    m=check(stage,expected);out.mkdir(parents=True,exist_ok=False)
-    cmd=sandbox(stage,out)+[START,'--input','/mission/input.json','--config','/mission/config.json','--directory','/out']
+    m=check(stage,expected);check_runtime(runtime,runtime_sha);out.mkdir(parents=True,exist_ok=False)
+    cmd=sandbox(stage,out,runtime)+[START,'--input','/mission/input.json','--config','/mission/config.json','--directory','/out']
     try:
         r=subprocess.run(cmd,stdin=subprocess.DEVNULL,capture_output=True,text=True,
                          timeout=m['limits']['wall_seconds']+30,env={'PATH':'/usr/bin:/bin'})
-        save(out/'launcher.json',dict(returncode=r.returncode,stdout=r.stdout,stderr=r.stderr,manifest_sha256=expected))
+        save(out/'launcher.json',dict(returncode=r.returncode,stdout=r.stdout,stderr=r.stderr,manifest_sha256=expected,runtime_sha256=runtime_sha))
         if r.returncode!=0:raise RuntimeError('isolated worker failed; evidence retained')
     except subprocess.TimeoutExpired:
-        save(out/'launcher.json',dict(status='watchdog-bound',manifest_sha256=expected))
+        save(out/'launcher.json',dict(status='watchdog-bound',manifest_sha256=expected,runtime_sha256=runtime_sha))
         raise RuntimeError('isolated watchdog exhausted; evidence retained')
-    check(stage,expected)
+    check(stage,expected);check_runtime(runtime,runtime_sha)
 
 
 # External process, original input, same frozen declared proof kernel,
@@ -188,14 +230,20 @@ def verify(stage,expected,out):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     sub=p.add_subparsers(dest='action',required=True)
+    a=sub.add_parser('runtime-inventory');a.add_argument('root',type=Path);a.add_argument('inventory',type=Path)
     a=sub.add_parser('prepare');a.add_argument('stage',type=Path);a.add_argument('input',type=Path);a.add_argument('config',type=Path)
     for action in ('probe','launch','verify'):
         a=sub.add_parser(action);a.add_argument('stage',type=Path);a.add_argument('manifest_sha256');a.add_argument('out',type=Path)
+        if action in ('probe','launch'):
+            a.add_argument('--runtime-root',type=Path);a.add_argument('--runtime-sha256')
         if action=='launch':a.add_argument('--ack-independent-custody',action='store_true')
     a=p.parse_args()
-    if a.action=='prepare':print(prepare(a.stage,a.input,a.config))
+    if a.action=='runtime-inventory':
+        if a.inventory.exists():raise ValueError('runtime inventory already exists')
+        info=runtime_identity(a.root);save(a.inventory,info);print(info['sha256'])
+    elif a.action=='prepare':print(prepare(a.stage,a.input,a.config))
     elif a.action=='probe':
-        if not probe(a.stage,a.manifest_sha256,a.out):raise SystemExit(2)
-    elif a.action=='launch':launch(a.stage,a.manifest_sha256,a.out,a.ack_independent_custody)
+        if not probe(a.stage,a.manifest_sha256,a.out,a.runtime_root,a.runtime_sha256):raise SystemExit(2)
+    elif a.action=='launch':launch(a.stage,a.manifest_sha256,a.out,a.ack_independent_custody,a.runtime_root,a.runtime_sha256)
     else:print(json.dumps(verify(a.stage,a.manifest_sha256,a.out),indent=2))
 if __name__=='__main__':main()

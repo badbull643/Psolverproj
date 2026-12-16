@@ -58,7 +58,7 @@ class Worklets:
         self.created=self.resumed=self.cancelled=self.suspended=self.throttled=self.peak=0
 
     def event(self,k,j,**extra):
-        self.emit(dict(status=k,worklet=j.key.args[0].atom,task=self.a.pack(j.task),
+        self.emit(dict(status=k,worklet=j.key.args[0].atom,task=self.a.pack_evidence(j.task),
                        lane=j.lane,kind=j.kind,worklet_paid=j.spent,paid=self.m.paid,**extra))
 
     def open_group(self,t,depth,revision):
@@ -139,13 +139,13 @@ class Worklets:
     def suspend(self,j,t):
         if j.status!='running' or j.waiting is not None:raise Invalid('invalid worklet suspension')
         self.m.pay('worklet_suspend');j.status='waiting';j.waiting=t;self.suspended+=1
-        self.event('worklet_suspended',j,dependency=self.a.pack(t))
+        self.event('worklet_suspended',j,dependency=self.a.pack_evidence(t))
 
     def wake(self,key,t):
         j=self.jobs.get(key)
         if j is None or j.status!='waiting' or j.waiting is not t:raise Invalid('foreign worklet wakeup')
         self.m.pay('worklet_wake');j.waiting=None;self.resumed+=1
-        self.push(j);self.event('worklet_resumed',j,dependency=self.a.pack(t))
+        self.push(j);self.event('worklet_resumed',j,dependency=self.a.pack_evidence(t))
 
     def backpressure(self,j):
         g=self.groups[j.task]
