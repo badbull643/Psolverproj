@@ -1,0 +1,50 @@
+name: V211-P1 frozen Level 1 existence trial
+on:
+  push:
+    branches: [psolver-v211-strict-discovery]
+    paths: ['v211_discovery/primary/cohort/**']
+permissions:
+  contents: read
+jobs:
+  single-case:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        case_id: [P01, P02, P03, P04, P05]
+    steps:
+      - name: Fetch exact cohort and protocol freeze
+        run: |
+          git init source-repo
+          cd source-repo
+          git fetch --depth 1 https://github.com/badbull643/Psolverproj.git "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          freeze="$(python3 -c 'import json;print(json.load(open("v211_discovery/primary/cohort/manifest.json"))["protocol_freeze"])')"
+          [[ "$freeze" =~ ^[0-9a-f]{40}$ ]]
+          git fetch --depth 1 https://github.com/badbull643/Psolverproj.git "$freeze"
+          python3 v211_discovery/primary/runner/check_cohort.py "$PWD" "${{ matrix.case_id }}"
+      - name: Isolated first slice or terminal outcome
+        run: |
+          cd source-repo
+          bash v211_discovery/primary/runner/run-case.sh start primary "${{ matrix.case_id }}" "$RUNNER_TEMP/p1-evidence"
+      - name: Persist sealed first checkpoint before any resume
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: p1-${{ matrix.case_id }}-first-seal
+          path: ${{ runner.temp }}/p1-evidence
+          if-no-files-found: error
+          retention-days: 14
+      - name: Deterministic continuation if paused
+        run: |
+          cd source-repo
+          bash v211_discovery/primary/runner/run-case.sh finish primary "${{ matrix.case_id }}" "$RUNNER_TEMP/p1-evidence"
+      - name: Preserve all final evidence and interruptions
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: p1-${{ matrix.case_id }}-final
+          path: ${{ runner.temp }}/p1-evidence
+          retention-days: 14
+          if-no-files-found: warn
