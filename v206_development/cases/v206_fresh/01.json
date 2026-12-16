@@ -1,0 +1,12 @@
+{
+ "schema": "psolver-v185",
+ "kind": "evaluate",
+ "parameters": {
+  "lo": -3000,
+  "hi": 7000,
+  "p": 4,
+  "q": 2,
+  "c": 3
+ },
+ "term": "total(n,integers(lo,hi),n**p+c*n**q)"
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "psolver-v185",
+ "kind": "evaluate",
+ "parameters": {
+  "lo": -8,
+  "hi": 8,
+  "I": 0,
+  "J": 1,
+  "a": 23,
+  "b": 2,
+  "c": 3,
+  "d": 6,
+  "p": 4,
+  "q": 2
+ },
+ "term": "maximum(z,tuples(reals(lo,hi),reals(lo,hi)),a-(b*z[I]-z[J]-c)**p-(z[I]+z[J]-d)**q)"
+}

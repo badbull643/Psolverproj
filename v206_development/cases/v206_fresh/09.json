@@ -1,0 +1,13 @@
+{
+ "schema": "psolver-v185",
+ "kind": "evaluate",
+ "parameters": {
+  "lo": 1,
+  "hi": 22,
+  "m": 5,
+  "zero": 0,
+  "two": 2,
+  "one": 1
+ },
+ "term": "total(x,integers(lo,hi),count(y,integers(lo,x),(x-y)%m==zero and (x+y)%two==one))"
+}

@@ -1,0 +1,14 @@
+{
+ "schema": "psolver-v185",
+ "kind": "evaluate",
+ "parameters": {
+  "lo": 0,
+  "hi": 1,
+  "n": 19,
+  "first": 0,
+  "last": 17,
+  "one": 1,
+  "two": 2
+ },
+ "term": "count(q,sequences(integers(lo,hi),n),forall(i,integers(first,last),q[i]+q[i+one]!=two))"
+}

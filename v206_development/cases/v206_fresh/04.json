@@ -1,0 +1,18 @@
+{
+ "schema": "psolver-v185",
+ "kind": "evaluate",
+ "parameters": {
+  "lx": -5,
+  "hx": 9,
+  "ly": -3,
+  "hy": 13,
+  "I": 0,
+  "J": 1,
+  "c": 3,
+  "p": 2,
+  "u": 7,
+  "b": 2,
+  "r": 9
+ },
+ "term": "minimum(q,tuples(integers(lx,hx),integers(ly,hy)),c*q[I]**p+(q[J]-u)**p,q[I]+b*q[J]>=r)"
+}

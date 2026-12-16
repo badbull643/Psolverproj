@@ -1,0 +1,22 @@
+v192_fresh/01 True 14 None 7038
+v192_fresh/02 True 11 None 4856
+v192_fresh/05 True 21 None 15458
+v192_fresh/06 True 23 None 12627
+v192_fresh/07 True 16 None 6146
+regression_exposed/A1 True 104 None 16082
+regression_exposed/A2 True 84 None 14673
+regression_exposed/N1 True 183 None 24501
+regression_exposed/L2 True 131 None 37265
+new_evaluate/04 True 164 None 18510
+new_evaluate/13 True 11 None 1236
+new_evaluate/14 True 22 None 3373
+v189_breadth/15 True 293 None 26651
+('task/equal', 3, 'proof/equal-ring', ()) True 
+('task/evaluate', 2, 'proof/evaluate', (('trace/host', 'freeze-obligation', 1), ('trace/request', 'task/reduce', 2))) True 
+('task/evaluate', 2, 'proof/semantic-root', (('trace/host', 'semantic-root', 1), ('trace/request', 'task/semantic', 2))) True 
+('task/name', 1, 'proof/name', (('trace/host', 'claim-obligation', 1), ('trace/request', 'task/equal', 3))) True 
+('task/potential', 3, 'proof/potential', (('trace/host', 'potential-candidate', 1), ('trace/host', 'name-obligation', 2), ('trace/request', 'task/name', 1))) True 
+('task/reduce', 2, 'proof/ring-normal', (('trace/host', 'ring-normal', 1),)) True 
+('task/reduce', 2, 'proof/telescope', (('trace/host', 'sum-body', 1), ('trace/request', 'task/reduce', 2), ('trace/host', 'sum-family', 2), ('trace/request', 'task/potential', 3), ('trace/host', 'sum-bound', 3))) True 
+('task/semantic', 2, 'proof/semantic-leaf', ()) True 
+('task/semantic', 2, 'proof/semantic-step', (('trace/host', 'semantic-prepare', 1), ('trace/request-all',), ('trace/host', 'semantic-complete', 2), ('trace/request-all',))) True 

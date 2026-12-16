@@ -1,0 +1,12 @@
+{
+ "schema": "psolver-v185",
+ "kind": "evaluate",
+ "parameters": {
+  "lo": -160,
+  "hi": 235,
+  "p": 2,
+  "modulus": 17,
+  "r": 8
+ },
+ "term": "count(n,integers(lo,hi),n**p%modulus==r)"
+}

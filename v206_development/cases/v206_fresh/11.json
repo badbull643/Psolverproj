@@ -1,0 +1,13 @@
+{
+ "schema": "psolver-v185",
+ "kind": "evaluate",
+ "parameters": {
+  "lo": -5,
+  "hi": 5,
+  "I": 0,
+  "J": 1,
+  "p": 2,
+  "r": 11
+ },
+ "term": "maximum(z,tuples(reals(lo,hi),reals(lo,hi)),z[I]+z[J],z[I]**p+z[J]**p<=r)"
+}

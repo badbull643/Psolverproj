@@ -1,0 +1,142 @@
+{
+ "groups": [
+  {
+   "accepted": true,
+   "episodes": 24,
+   "name": "acquired-5bd676842d0128daa208",
+   "origins": [
+    "v192_fresh/01",
+    "v192_fresh/02",
+    "v192_fresh/05",
+    "v192_fresh/06",
+    "v192_fresh/07"
+   ],
+   "shape": "('task/equal', 3, 'proof/equal-ring', ())"
+  },
+  {
+   "accepted": true,
+   "episodes": 5,
+   "name": "acquired-950435f1a60aad71b45c",
+   "origins": [
+    "v192_fresh/01",
+    "v192_fresh/02",
+    "v192_fresh/05",
+    "v192_fresh/06",
+    "v192_fresh/07"
+   ],
+   "shape": "('task/evaluate', 2, 'proof/evaluate', (('trace/host', 'freeze-obligation', 1), ('trace/request', 'task/reduce', 2)))"
+  },
+  {
+   "accepted": true,
+   "episodes": 8,
+   "name": "acquired-85b5243de7fe16ac680c",
+   "origins": [
+    "new_evaluate/04",
+    "new_evaluate/13",
+    "new_evaluate/14",
+    "regression_exposed/A1",
+    "regression_exposed/A2",
+    "regression_exposed/L2",
+    "regression_exposed/N1",
+    "v189_breadth/15"
+   ],
+   "shape": "('task/evaluate', 2, 'proof/semantic-root', (('trace/host', 'semantic-root', 1), ('trace/request', 'task/semantic', 2)))"
+  },
+  {
+   "accepted": true,
+   "episodes": 24,
+   "name": "acquired-f92ae973638d32a63d0e",
+   "origins": [
+    "v192_fresh/01",
+    "v192_fresh/02",
+    "v192_fresh/05",
+    "v192_fresh/06",
+    "v192_fresh/07"
+   ],
+   "shape": "('task/name', 1, 'proof/name', (('trace/host', 'claim-obligation', 1), ('trace/request', 'task/equal', 3)))"
+  },
+  {
+   "accepted": true,
+   "episodes": 17,
+   "name": "acquired-6009f14caba3c0e896dd",
+   "origins": [
+    "v192_fresh/01",
+    "v192_fresh/02",
+    "v192_fresh/05",
+    "v192_fresh/06",
+    "v192_fresh/07"
+   ],
+   "shape": "('task/potential', 3, 'proof/potential', (('trace/host', 'potential-candidate', 1), ('trace/host', 'name-obligation', 2), ('trace/request', 'task/name', 1)))"
+  },
+  {
+   "accepted": true,
+   "episodes": 7,
+   "name": "acquired-64a7fe0b0bc25497a81f",
+   "origins": [
+    "v192_fresh/01",
+    "v192_fresh/02",
+    "v192_fresh/05",
+    "v192_fresh/06",
+    "v192_fresh/07"
+   ],
+   "shape": "('task/reduce', 2, 'proof/ring-normal', (('trace/host', 'ring-normal', 1),))"
+  },
+  {
+   "accepted": true,
+   "episodes": 8,
+   "name": "acquired-13940d3e9a87971a04fc",
+   "origins": [
+    "v192_fresh/01",
+    "v192_fresh/02",
+    "v192_fresh/05",
+    "v192_fresh/06",
+    "v192_fresh/07"
+   ],
+   "shape": "('task/reduce', 2, 'proof/telescope', (('trace/host', 'sum-body', 1), ('trace/request', 'task/reduce', 2), ('trace/host', 'sum-family', 2), ('trace/request', 'task/potential', 3), ('trace/host', 'sum-bound', 3)))"
+  },
+  {
+   "accepted": true,
+   "episodes": 908,
+   "name": "acquired-ab718208c26b86ef7eb9",
+   "origins": [
+    "new_evaluate/04",
+    "new_evaluate/13",
+    "new_evaluate/14",
+    "regression_exposed/A1",
+    "regression_exposed/A2",
+    "regression_exposed/L2",
+    "regression_exposed/N1",
+    "v189_breadth/15"
+   ],
+   "shape": "('task/semantic', 2, 'proof/semantic-leaf', ())"
+  },
+  {
+   "accepted": true,
+   "episodes": 76,
+   "name": "acquired-03e697c9f9f448e7d1ee",
+   "origins": [
+    "new_evaluate/04",
+    "new_evaluate/13",
+    "new_evaluate/14",
+    "regression_exposed/A1",
+    "regression_exposed/A2",
+    "regression_exposed/L2",
+    "regression_exposed/N1",
+    "v189_breadth/15"
+   ],
+   "shape": "('task/semantic', 2, 'proof/semantic-step', (('trace/host', 'semantic-prepare', 1), ('trace/request-all',), ('trace/host', 'semantic-complete', 2), ('trace/request-all',)))"
+  }
+ ],
+ "new": 8,
+ "paid": 107797,
+ "source_paid": 222053,
+ "sources": 13,
+ "work": {
+  "B_export": 9147,
+  "B_node": 78464,
+  "dispatch_expression": 4095,
+  "dispatch_unify": 5023,
+  "induce_projection_visit": 6973,
+  "induce_resolve": 4095
+ }
+}

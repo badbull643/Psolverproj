@@ -1,0 +1,14 @@
+{
+ "schema": "psolver-v185",
+ "kind": "evaluate",
+ "parameters": {
+  "lo": -50,
+  "hi": 3400,
+  "jl": 1,
+  "jh": 650,
+  "c": 2,
+  "p": 3,
+  "q": 4
+ },
+ "term": "total(i,integers(lo,hi),total(j,integers(jl,jh),c*i**p+j**q))"
+}
