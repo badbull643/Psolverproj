@@ -1,0 +1,182 @@
+[
+ {
+  "cap": 300000,
+  "cohort": "v201_fresh",
+  "expected": null,
+  "id": "01",
+  "input": "cases/v201_fresh/01.json",
+  "statement": "Count permutations of 0 through 10 with successive entries including closing pair differing by at least 3, first entry at most 5 and last entry odd.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v201_fresh",
+  "expected": null,
+  "id": "02",
+  "input": "cases/v201_fresh/02.json",
+  "statement": "Over permutations of 0 through 8 whose entries two positions apart never sum to 7, sum the score twice the first minus three times the fifth plus the last.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v201_fresh",
+  "expected": null,
+  "id": "03",
+  "input": "cases/v201_fresh/03.json",
+  "statement": "Maximize the sum of 1 plus residue modulo 4 over subsets of 0 through 37 having no distinct pair differing by 4, 7 or 11.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v201_fresh",
+  "expected": null,
+  "id": "04",
+  "input": "cases/v201_fresh/04.json",
+  "statement": "Minimize the sum of (position modulo 3 minus 1) times entry over length-14 sequences of 0 through 3 whose adjacent entries are different and entries three apart sum to at least 2.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v201_fresh",
+  "expected": null,
+  "id": "05",
+  "input": "cases/v201_fresh/05.json",
+  "statement": "Count permutations of 0 through 10 with each entry at indices 0 through 5 less than the entry five positions later, and first entry odd.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v201_fresh",
+  "expected": null,
+  "id": "06",
+  "input": "cases/v201_fresh/06.json",
+  "statement": "Does a length-17 sequence of 0 or 1 exist with successive entries unequal including the last and first?",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v201_fresh",
+  "expected": null,
+  "id": "07",
+  "input": "cases/v201_fresh/07.json",
+  "statement": "Sum the sums of entries over length-13 sequences of -2 through 1 with entries four positions apart unequal and first plus last at most -1.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v201_fresh",
+  "expected": null,
+  "id": "08",
+  "input": "cases/v201_fresh/08.json",
+  "statement": "Maximize the sum of 2 plus residue modulo 5 over subsets of 0 through 39 such that no distinct pair differs by 6 or sums to 23 or 41.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v201_fresh",
+  "expected": null,
+  "id": "09",
+  "input": "cases/v201_fresh/09.json",
+  "statement": "Maximize 12x+10y+28z for x,y,z in [-7,7], x\u00b2+y\u00b2+z\u00b2\u22649 and 2(x-1)\u00b2+(y+1)\u00b2+3z\u00b2\u226418.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v201_fresh",
+  "expected": null,
+  "id": "10",
+  "input": "cases/v201_fresh/10.json",
+  "statement": "Minimize -10x+2y-12z-12u over [-6,6]^4, x\u00b2+y\u00b2+z\u00b2+u\u00b2\u22647 and 3x\u00b2+(y+2)\u00b2+2(z-1)\u00b2+4u\u00b2\u226410.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v201_fresh",
+  "expected": null,
+  "id": "11",
+  "input": "cases/v201_fresh/11.json",
+  "statement": "Maximize 8x-8y on [-5,5]^2, x\u00b2+y\u00b2\u22645 and 2(x-1)\u00b2+3y\u00b2\u22645.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v201_fresh",
+  "expected": null,
+  "id": "12",
+  "input": "cases/v201_fresh/12.json",
+  "statement": "Maximize 12x+16y-12z on [-6,6]^3, x\u00b2+y\u00b2+z\u00b2\u22646, 2x\u00b2+(y-1)\u00b2+3z\u00b2\u22646, and (x+y)\u00b2+(z-1)\u00b2+y\u00b2\u226417.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v201_fresh",
+  "expected": null,
+  "id": "13",
+  "input": "cases/v201_fresh/13.json",
+  "statement": "Maximize 10x+12y+5z-5u over [-6,6]^4, x\u00b2+y\u00b2+z\u00b2+u\u00b2\u22647, 2x\u00b2+y\u00b2+3(z-1)\u00b2+2(u+1)\u00b2\u22646, and z-u\u22642.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v201_fresh",
+  "expected": null,
+  "id": "14",
+  "input": "cases/v201_fresh/14.json",
+  "statement": "Maximize 4x+48y on [-4,4]^2, 4x\u00b2+4y\u00b2\u226410 and 4(x-1)\u00b2+8y\u00b2\u226419.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v201_fresh",
+  "expected": null,
+  "id": "15",
+  "input": "cases/v201_fresh/15.json",
+  "statement": "Maximize x+y+z on [-5,5]^3, x\u00b2+y\u00b2+z\u00b2\u22642 and x\u00b2+2y\u00b2+3z\u00b2\u2264100.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v201_fresh",
+  "expected": null,
+  "id": "16",
+  "input": "cases/v201_fresh/16.json",
+  "statement": "Maximize 5x+7y+4z on [-5,5]^3, x\u00b2+y\u00b2+z\u00b2\u22646, 2x\u00b2+y\u00b2+z\u00b2\u226450, x\u22641 and y\u22641.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v201_fresh",
+  "expected": null,
+  "id": "17",
+  "input": "cases/v201_fresh/17.json",
+  "statement": "Count integer triples from -20 through 20 with x+y=7 or x\u00b2+z\u00b2\u226425.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v201_fresh",
+  "expected": null,
+  "id": "18",
+  "input": "cases/v201_fresh/18.json",
+  "statement": "Sum i\u00b2+j\u00b3 over i from 1 through 120 and j from -9 through 27.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v201_fresh",
+  "expected": null,
+  "id": "19",
+  "input": "cases/v201_fresh/19.json",
+  "statement": "Maximize 31-3(x-2)\u00b2 over real x from -8 through 9.",
+  "training_overlap": false
+ },
+ {
+  "cap": 300000,
+  "cohort": "v201_fresh",
+  "expected": null,
+  "id": "20",
+  "input": "cases/v201_fresh/20.json",
+  "statement": "Count length-9 sequences from 0 through 3 with entry sum 14 and first entry unequal to last.",
+  "training_overlap": false
+ }
+]
