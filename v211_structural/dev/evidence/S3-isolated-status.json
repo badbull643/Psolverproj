@@ -1,0 +1,47 @@
+{
+  "development_only": true,
+  "primary_trials": 0,
+  "workflow_commit": "4e3c5d96e76d68efafefb063773bd7c08fecc9fd",
+  "run_id": 49727519450,
+  "artifact_sha256": {
+    "s3-exposed-first-seal.zip": "4b0130bdd8e6eb9e6b66d976dad64365ef6c9e4a1e40ad78449cdf9072d4d381",
+    "s3-exposed-final.zip": "9ee00a45880c4df8c6c0daabed70cc6f78a3a88657dd27716a5af5eb3e93e007"
+  },
+  "first_seal_verified": true,
+  "trace_prefix_verified": true,
+  "isolated_probe_count": 15,
+  "exposed_result": {
+    "identity": {
+      "config": "a8365601a980d941b24b1e787f1ceff3659e9a40be3d251518986122fedfede2",
+      "input": "af8a3a35e29d114c70ddd84feaeb41a5e3d65c07aaeb280a238ed08ae3c026d9",
+      "source": "1745f4eeee7dd2425fc07c52c65a8388fbdb3c8c78e795f6b5a1d077b2049ba9"
+    },
+    "status": "certified_claim",
+    "verified": true,
+    "paid": 138150,
+    "replay_paid": 973,
+    "search": {
+      "attempts": 330,
+      "depth_limits": 0,
+      "derived_library_size": 14,
+      "duplicates": 185,
+      "expansions": 1011,
+      "failed_count": 114,
+      "frontier": 0,
+      "grammar_layers": [
+        3,
+        36,
+        41,
+        0,
+        0
+      ],
+      "learned_hits": 17,
+      "learned_rejected": 27,
+      "memo_hits": 121,
+      "rejected": 85,
+      "retained_obligation_states": 191,
+      "solved": 77,
+      "status": "certificate_candidate"
+    }
+  }
+}
