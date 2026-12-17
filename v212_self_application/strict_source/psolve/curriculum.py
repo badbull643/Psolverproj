@@ -461,13 +461,21 @@ class Curriculum:
             self.flush_engine()
         before=self.active_prior;after=self.catalogue;cert=a.atom(None);origin=a.atom(None);proposals=a.seq();telemetry=a.datum({})
         search_paid=max(0,bm.paid-self.setup_paid)
+        separate=self.config.get('proof_transfer',False)
+        verified=False;replay_paid=0;acquisition_paid=0;acquisition_start=None
         if safe:
             try:
                 self.release()
                 telemetry=self.telemetry(en,before,search_paid)
                 if status=='certified':
+                    before_replay=bm.paid
                     C.replay(b,bm,en.root_task,en.certificate)
                     cert=a.unpack(b.pack(en.certificate))
+                    replay_paid=bm.paid-before_replay;verified=True
+                    if separate:
+                        acquisition_start=bm.paid
+                        en.acquire_root_choices()
+                        telemetry=self.telemetry(en,before,search_paid)
                 if self.selector is not None and self.selector.economics is not None:
                     proposals=self.selector.economics.records()
                 if role.atom in ('train','practice'):
@@ -487,7 +495,14 @@ class Curriculum:
                 if global_stop(exc):raise
                 # A local publication or replay cutoff does not authorize
                 # a new catalogue or an unverified claim.
-                status='bounded';reason=str(exc);cert=a.atom(None);after=self.catalogue;origin=a.atom(None);proposals=a.seq()
+                if separate and verified:
+                    reason='post-certificate acquisition bounded: '+str(exc)
+                    after=self.catalogue;origin=a.atom(None);proposals=a.seq()
+                else:
+                    status='bounded';reason=str(exc);cert=a.atom(None);after=self.catalogue;origin=a.atom(None);proposals=a.seq()
+        if separate and safe:
+            if acquisition_start is not None:acquisition_paid=bm.paid-acquisition_start
+            telemetry=a.datum(dict(a.value(telemetry),certificate_replay_paid=replay_paid,post_certificate_paid=acquisition_paid))
         if en is not None:self.flush_engine()
         if role.atom in ('train','practice'):
             if after is not self.catalogue:

@@ -19,6 +19,7 @@ from .alias_evidence import AliasEvidence
 from .program_kernel import Invalid
 from .residual_unified import Stop
 from . import completion_tasks as CT, completion_feedback as CF, completion_population as PF
+from . import proof_transfer as PT
 
 
 class Discovery:
@@ -146,6 +147,12 @@ class Discovery:
             # A bounded first opportunity, not pruning: ordinary producers
             # remain ready and compete after the structural priority credit.
             priority+=R.PROBE_CREDIT
+        if self.config.get('proof_transfer',False) and t is self.root_task and self.choices.inherited is not CL.empty(a):
+            try:plans=PT.plans(a,self.m,t,self.choices.inherited)
+            except Invalid:plans=a.seq()
+            if plans.args:
+                self.agenda.spawn(t,'proof-transfer','producer',a.call('worklet/proof-transfer',plans,a.atom(0)),priority)
+                self.log(dict(status='proof_transfer_offered',task=a.pack_evidence(t),plans=a.pack_evidence(plans),paid=self.m.paid))
         rules=[]
         for rule in Q.HEADS:
             self.m.pay('agenda_rule_head')
@@ -266,8 +273,7 @@ class Discovery:
             if bound is None or O.need(bound,'task/result',3)[0] is not self.task or self.tasks.active:
                 raise Invalid('root not fully settled')
             self.certificate=p;self.status='certificate_candidate'
-            for entry in self.choices.observe_tree(p,self.tasks.memo,self.goal_choices.used.values(),self.composed_choices.used.values()):
-                self.log(dict(status='construction_choice_acquired',entry=a.pack_evidence(entry),paid=m.paid))
+            if not self.config.get('proof_transfer',False):self.acquire_root_choices()
             return
         # Never admit a conditional derivation into F3's unscoped library
         # or grammar/equality acquisition. Scope-aware acquisition is pending.
@@ -278,6 +284,12 @@ class Discovery:
         if entry is not None:self.log(dict(status='acquired_grammar_definition',entry=a.pack_evidence(entry),paid=m.paid))
         entry=self.recursive.observe(self.tasks.memo[t],self.tasks.memo,self.learn) if self.learn.cap else None
         if entry is not None:self.log(dict(status='acquired_recursive_definition',entry=a.pack_evidence(entry),paid=m.paid))
+
+    def acquire_root_choices(self):
+        a,m=self.a,self.m
+        if self.status!='certificate_candidate' or self.certificate is None:raise Invalid('acquisition without root certificate')
+        for entry in self.choices.observe_tree(self.certificate,self.tasks.memo,self.goal_choices.used.values(),self.composed_choices.used.values()):
+            self.log(dict(status='construction_choice_acquired',entry=a.pack_evidence(entry),paid=m.paid))
 
     def try_rule(self,j,rule,payload,choice=None,goal=None,composition=None):
         a=self.a;m=self.m;g=self.tasks.goal(j.task)
@@ -334,6 +346,21 @@ class Discovery:
         recipe=rows[index.atom];value=recipe.args[1]
         j.state=a.call('worklet/goal-choice',space,a.atom(index.atom+1))
         self.try_rule(j,'exists-intro',(value,),goal=(space,recipe))
+
+    def proof_transfer_producer(self,j):
+        a,m=self.a,self.m
+        plans,i=O.need(j.state,'worklet/proof-transfer',2)
+        if i.atom>=len(plans.args):self.finish_job(j);return
+        plan=plans.args[i.atom];before=m.paid
+        try:receipt=PT.execute(a,m,j.task,self.choices.inherited,plan)
+        except Invalid as exc:
+            j.state=a.call('worklet/proof-transfer',plans,a.atom(i.atom+1))
+            self.log(dict(status='proof_transfer_refused',plan=a.pack_evidence(plan),reason=str(exc),execution_paid=m.paid-before,paid=m.paid));return
+        self.log(dict(status='proof_transfer_replayed',receipt=a.pack_evidence(receipt),execution_paid=m.paid-before,paid=m.paid))
+        self.settle(j,receipt.args[2],learned=True)
+        record=self.tasks.memo[j.task]
+        if record.args[2] is not receipt.args[2]:raise Invalid('transfer result binding')
+        self.log(dict(status='proof_transfer_used',receipt=a.pack_evidence(receipt),result=a.pack_evidence(record),paid=m.paid))
 
     def primitive(self,j):
         a=self.a;m=self.m;g=self.tasks.goal(j.task)
@@ -1449,6 +1476,7 @@ class Discovery:
         if j.kind=='producer':
             if j.lane=='primitive':self.primitive(j)
             elif j.lane=='repair':self.repair_step(j)
+            elif j.lane=='proof-transfer':self.proof_transfer_producer(j)
             elif j.lane in ('goal','goal-revision'):self.goal_producer(j)
             elif j.lane in ('compose','compose-revision'):self.composition_producer(j)
             elif j.lane=='context':self.context_producer(j)
@@ -1928,6 +1956,9 @@ class Discovery:
                     cursor,wcursor,specific,fallback=a.value(st)
                     if rs.kind!='tuple' or type(cursor) is not int or not 0<=cursor<=len(rs.args) or type(wcursor) is not int or wcursor<0 or type(specific) is not bool or type(fallback) is not bool:
                         raise Invalid('checkpoint primitive producer')
+                elif j.lane=='proof-transfer':
+                    ps,i=O.need(j.state,'worklet/proof-transfer',2)
+                    if not config.get('proof_transfer',False) or j.task is not root_task or ps is not PT.plans(a,m,j.task,obj.choices.inherited) or not ps.args or type(i.atom) is not int or not 0<=i.atom<=len(ps.args):raise Invalid('checkpoint proof transfer producer')
                 elif j.lane in ('goal','goal-revision'):
                     space,i=O.need(j.state,'worklet/goal-choice',2)
                     if not obj.goal_choices.valid_space(j.task,space) or j.lane!=('goal-revision' if GD.is_revision(space.args[1]) else 'goal') or type(i.atom) is not int or not 0<=i.atom<=len(space.args[2].args):raise Invalid('checkpoint goal producer')

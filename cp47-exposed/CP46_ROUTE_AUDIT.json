@@ -1,0 +1,378 @@
+{
+  "8": {
+    "counts": {
+      "worklet_slice": 1876,
+      "task_checked_result": 389,
+      "task_reopened": 18,
+      "acquired_program_rejected": 30,
+      "goal_revision_proposed": 1,
+      "goal_revision_used": 1,
+      "construction_choice_proposed": 0,
+      "construction_choice_used": 0
+    },
+    "target": "term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9))",
+    "lifecycle": [
+      {
+        "index": 67029,
+        "status": "worklet_suspended",
+        "detail": {
+          "paid": 295723,
+          "kind": "edge",
+          "lane": "goal-revision"
+        },
+        "dependency": "task/service(task/prove(term/exists(term/var(x), term/dom_integers(term/const(None), term/const(None)), term/eq(term/mul(term/const(31), term/mul(term/add(term/var(x), term/const(9)), term/const(13))), term/const(25792))), logic/empty()), definition/structural-service(tuple(type/proof-request(), type/object(), type/b-index()), tuple(build/operation-call(build/input(0), build/literal(object/operation(separate, separate, type/callable(tuple(type/object(), type/b-index()), type/observation(separate)), definition/structural-service(tuple(type/object(), type/b-index()), tuple(), build/b-observe(separate, tuple(build/input(0), build/input(1))), type/observation(separate)), operation/core(separate), existing child position, exact child reference)), build/tuple(tuple(build/input(1), build/input(2))))), build/typed-value(build/ref(0), build/literal(type/service-result(type/callable(tuple(type/object(), type/b-index()), type/observation(separate))))), type/observation(separate)), tuple(task/prove(term/exists(term/var(x), term/dom_integers(term/const(None), term/const(None)), term/eq(term/mul(term/const(31), term/mul(term/add(term/var(x), term/const(9)), term/const(13))), term/const(25792))), logic/empty()), tuple(task/prove(term/member(term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9)), term/dom_integers(term/const(None), term/const(None))), logic/empty()), task/prove(term/eq(term/mul(term/const(31), term/mul(term/add(term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9)), term/const(9)), term/const(13))), term/const(25792)), logic/empty())), 0))"
+      },
+      {
+        "index": 67030,
+        "status": "worklet_slice",
+        "detail": {
+          "paid": 295740,
+          "kind": "edge",
+          "lane": "goal-revision",
+          "outcome": "waiting"
+        },
+        "dependency": null
+      },
+      {
+        "index": 67787,
+        "status": "worklet_resumed",
+        "detail": {
+          "paid": 340974,
+          "kind": "edge",
+          "lane": "goal-revision"
+        },
+        "dependency": "task/service(task/prove(term/exists(term/var(x), term/dom_integers(term/const(None), term/const(None)), term/eq(term/mul(term/const(31), term/mul(term/add(term/var(x), term/const(9)), term/const(13))), term/const(25792))), logic/empty()), definition/structural-service(tuple(type/proof-request(), type/object(), type/b-index()), tuple(build/operation-call(build/input(0), build/literal(object/operation(separate, separate, type/callable(tuple(type/object(), type/b-index()), type/observation(separate)), definition/structural-service(tuple(type/object(), type/b-index()), tuple(), build/b-observe(separate, tuple(build/input(0), build/input(1))), type/observation(separate)), operation/core(separate), existing child position, exact child reference)), build/tuple(tuple(build/input(1), build/input(2))))), build/typed-value(build/ref(0), build/literal(type/service-result(type/callable(tuple(type/object(), type/b-index()), type/observation(separate))))), type/observation(separate)), tuple(task/prove(term/exists(term/var(x), term/dom_integers(term/const(None), term/const(None)), term/eq(term/mul(term/const(31), term/mul(term/add(term/var(x), term/const(9)), term/const(13))), term/const(25792))), logic/empty()), tuple(task/prove(term/member(term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9)), term/dom_integers(term/const(None), term/const(None))), logic/empty()), task/prove(term/eq(term/mul(term/const(31), term/mul(term/add(term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9)), term/const(9)), term/const(13))), term/const(25792)), logic/empty())), 0))"
+      },
+      {
+        "index": 67797,
+        "status": "worklet_suspended",
+        "detail": {
+          "paid": 341516,
+          "kind": "edge",
+          "lane": "goal-revision"
+        },
+        "dependency": "task/prove(term/member(term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9)), term/dom_integers(term/const(None), term/const(None))), logic/empty())"
+      },
+      {
+        "index": 67798,
+        "status": "worklet_slice",
+        "detail": {
+          "paid": 341533,
+          "kind": "edge",
+          "lane": "goal-revision",
+          "outcome": "waiting"
+        },
+        "dependency": null
+      },
+      {
+        "index": 70923,
+        "status": "task_checked_result",
+        "task": "task/prove(term/member(term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9)), term/dom_integers(term/const(None), term/const(None))), logic/empty())",
+        "reason": null
+      },
+      {
+        "index": 70926,
+        "status": "worklet_resumed",
+        "detail": {
+          "paid": 582176,
+          "kind": "edge",
+          "lane": "goal-revision"
+        },
+        "dependency": "task/prove(term/member(term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9)), term/dom_integers(term/const(None), term/const(None))), logic/empty())"
+      },
+      {
+        "index": 70928,
+        "status": "worklet_checked_return_dispatched",
+        "detail": {
+          "paid": 582353,
+          "kind": "edge",
+          "lane": "goal-revision"
+        },
+        "dependency": "task/prove(term/member(term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9)), term/dom_integers(term/const(None), term/const(None))), logic/empty())"
+      },
+      {
+        "index": 70931,
+        "status": "worklet_slice",
+        "detail": {
+          "paid": 582413,
+          "kind": "edge",
+          "lane": "goal-revision",
+          "outcome": "ready"
+        },
+        "dependency": null
+      },
+      {
+        "index": 70935,
+        "status": "worklet_suspended",
+        "detail": {
+          "paid": 582747,
+          "kind": "edge",
+          "lane": "goal-revision"
+        },
+        "dependency": "task/service(task/prove(term/exists(term/var(x), term/dom_integers(term/const(None), term/const(None)), term/eq(term/mul(term/const(31), term/mul(term/add(term/var(x), term/const(9)), term/const(13))), term/const(25792))), logic/empty()), definition/structural-service(tuple(type/proof-request(), type/object(), type/b-index()), tuple(build/operation-call(build/input(0), build/literal(object/operation(separate, separate, type/callable(tuple(type/object(), type/b-index()), type/observation(separate)), definition/structural-service(tuple(type/object(), type/b-index()), tuple(), build/b-observe(separate, tuple(build/input(0), build/input(1))), type/observation(separate)), operation/core(separate), existing child position, exact child reference)), build/tuple(tuple(build/input(1), build/input(2))))), build/typed-value(build/ref(0), build/literal(type/service-result(type/callable(tuple(type/object(), type/b-index()), type/observation(separate))))), type/observation(separate)), tuple(task/prove(term/exists(term/var(x), term/dom_integers(term/const(None), term/const(None)), term/eq(term/mul(term/const(31), term/mul(term/add(term/var(x), term/const(9)), term/const(13))), term/const(25792))), logic/empty()), tuple(task/prove(term/member(term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9)), term/dom_integers(term/const(None), term/const(None))), logic/empty()), task/prove(term/eq(term/mul(term/const(31), term/mul(term/add(term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9)), term/const(9)), term/const(13))), term/const(25792)), logic/empty())), 1))"
+      },
+      {
+        "index": 70936,
+        "status": "worklet_slice",
+        "detail": {
+          "paid": 582764,
+          "kind": "edge",
+          "lane": "goal-revision",
+          "outcome": "waiting"
+        },
+        "dependency": null
+      },
+      {
+        "index": 70956,
+        "status": "worklet_resumed",
+        "detail": {
+          "paid": 584342,
+          "kind": "edge",
+          "lane": "goal-revision"
+        },
+        "dependency": "task/service(task/prove(term/exists(term/var(x), term/dom_integers(term/const(None), term/const(None)), term/eq(term/mul(term/const(31), term/mul(term/add(term/var(x), term/const(9)), term/const(13))), term/const(25792))), logic/empty()), definition/structural-service(tuple(type/proof-request(), type/object(), type/b-index()), tuple(build/operation-call(build/input(0), build/literal(object/operation(separate, separate, type/callable(tuple(type/object(), type/b-index()), type/observation(separate)), definition/structural-service(tuple(type/object(), type/b-index()), tuple(), build/b-observe(separate, tuple(build/input(0), build/input(1))), type/observation(separate)), operation/core(separate), existing child position, exact child reference)), build/tuple(tuple(build/input(1), build/input(2))))), build/typed-value(build/ref(0), build/literal(type/service-result(type/callable(tuple(type/object(), type/b-index()), type/observation(separate))))), type/observation(separate)), tuple(task/prove(term/exists(term/var(x), term/dom_integers(term/const(None), term/const(None)), term/eq(term/mul(term/const(31), term/mul(term/add(term/var(x), term/const(9)), term/const(13))), term/const(25792))), logic/empty()), tuple(task/prove(term/member(term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9)), term/dom_integers(term/const(None), term/const(None))), logic/empty()), task/prove(term/eq(term/mul(term/const(31), term/mul(term/add(term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9)), term/const(9)), term/const(13))), term/const(25792)), logic/empty())), 1))"
+      },
+      {
+        "index": 70966,
+        "status": "worklet_suspended",
+        "detail": {
+          "paid": 584857,
+          "kind": "edge",
+          "lane": "goal-revision"
+        },
+        "dependency": "task/prove(term/eq(term/mul(term/const(31), term/mul(term/add(term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9)), term/const(9)), term/const(13))), term/const(25792)), logic/empty())"
+      },
+      {
+        "index": 70967,
+        "status": "worklet_slice",
+        "detail": {
+          "paid": 584874,
+          "kind": "edge",
+          "lane": "goal-revision",
+          "outcome": "waiting"
+        },
+        "dependency": null
+      },
+      {
+        "index": 73524,
+        "status": "task_checked_result",
+        "task": "task/prove(term/eq(term/mul(term/const(31), term/mul(term/add(term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9)), term/const(9)), term/const(13))), term/const(25792)), logic/empty())",
+        "reason": null
+      },
+      {
+        "index": 73527,
+        "status": "worklet_resumed",
+        "detail": {
+          "paid": 973595,
+          "kind": "edge",
+          "lane": "goal-revision"
+        },
+        "dependency": "task/prove(term/eq(term/mul(term/const(31), term/mul(term/add(term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9)), term/const(9)), term/const(13))), term/const(25792)), logic/empty())"
+      },
+      {
+        "index": 73531,
+        "status": "worklet_slice",
+        "detail": {
+          "paid": 974133,
+          "kind": "edge",
+          "lane": "goal-revision",
+          "outcome": "ready"
+        },
+        "dependency": null
+      },
+      {
+        "index": 73534,
+        "status": "goal_revision_used"
+      },
+      {
+        "index": 73546,
+        "status": "worklet_finished",
+        "detail": {
+          "paid": 981696,
+          "kind": "edge",
+          "lane": "goal-revision"
+        },
+        "dependency": null
+      },
+      {
+        "index": 73646,
+        "status": "worklet_slice",
+        "detail": {
+          "paid": 990892,
+          "kind": "edge",
+          "lane": "goal-revision",
+          "outcome": "finished"
+        },
+        "dependency": null
+      }
+    ],
+    "premises": [
+      {
+        "task": "task/prove(term/member(term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9)), term/dom_integers(term/const(None), term/const(None))), logic/empty())",
+        "prior_status": null
+      },
+      {
+        "task": "task/prove(term/eq(term/mul(term/const(31), term/mul(term/add(term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9)), term/const(9)), term/const(13))), term/const(25792)), logic/empty())",
+        "prior_status": null
+      }
+    ],
+    "offer_index": 67013
+  },
+  "9": {
+    "counts": {
+      "worklet_slice": 6000,
+      "task_checked_result": 532,
+      "task_reopened": 91,
+      "acquired_program_rejected": 893,
+      "goal_revision_proposed": 1,
+      "goal_revision_used": 0,
+      "construction_choice_proposed": 0,
+      "construction_choice_used": 0
+    },
+    "target": "term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9))",
+    "lifecycle": [
+      {
+        "index": 80079,
+        "status": "worklet_suspended",
+        "detail": {
+          "paid": 470240,
+          "kind": "edge",
+          "lane": "goal-revision"
+        },
+        "dependency": "task/service(task/prove(term/exists(term/var(x), term/dom_integers(term/const(None), term/const(None)), term/eq(term/mul(term/const(31), term/mul(term/add(term/var(x), term/const(9)), term/const(13))), term/const(25792))), logic/empty()), definition/structural-service(tuple(type/proof-request(), type/object(), type/b-index()), tuple(build/operation-call(build/input(0), build/literal(object/operation(separate, separate, type/callable(tuple(type/object(), type/b-index()), type/observation(separate)), definition/structural-service(tuple(type/object(), type/b-index()), tuple(), build/b-observe(separate, tuple(build/input(0), build/input(1))), type/observation(separate)), operation/core(separate), existing child position, exact child reference)), build/tuple(tuple(build/input(1), build/input(2))))), build/typed-value(build/ref(0), build/literal(type/service-result(type/callable(tuple(type/object(), type/b-index()), type/observation(separate))))), type/observation(separate)), tuple(task/prove(term/exists(term/var(x), term/dom_integers(term/const(None), term/const(None)), term/eq(term/mul(term/const(31), term/mul(term/add(term/var(x), term/const(9)), term/const(13))), term/const(25792))), logic/empty()), tuple(task/prove(term/member(term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9)), term/dom_integers(term/const(None), term/const(None))), logic/empty()), task/prove(term/eq(term/mul(term/const(31), term/mul(term/add(term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9)), term/const(9)), term/const(13))), term/const(25792)), logic/empty())), 0))"
+      },
+      {
+        "index": 80080,
+        "status": "worklet_slice",
+        "detail": {
+          "paid": 470257,
+          "kind": "edge",
+          "lane": "goal-revision",
+          "outcome": "waiting"
+        },
+        "dependency": null
+      },
+      {
+        "index": 83251,
+        "status": "worklet_resumed",
+        "detail": {
+          "paid": 621744,
+          "kind": "edge",
+          "lane": "goal-revision"
+        },
+        "dependency": "task/service(task/prove(term/exists(term/var(x), term/dom_integers(term/const(None), term/const(None)), term/eq(term/mul(term/const(31), term/mul(term/add(term/var(x), term/const(9)), term/const(13))), term/const(25792))), logic/empty()), definition/structural-service(tuple(type/proof-request(), type/object(), type/b-index()), tuple(build/operation-call(build/input(0), build/literal(object/operation(separate, separate, type/callable(tuple(type/object(), type/b-index()), type/observation(separate)), definition/structural-service(tuple(type/object(), type/b-index()), tuple(), build/b-observe(separate, tuple(build/input(0), build/input(1))), type/observation(separate)), operation/core(separate), existing child position, exact child reference)), build/tuple(tuple(build/input(1), build/input(2))))), build/typed-value(build/ref(0), build/literal(type/service-result(type/callable(tuple(type/object(), type/b-index()), type/observation(separate))))), type/observation(separate)), tuple(task/prove(term/exists(term/var(x), term/dom_integers(term/const(None), term/const(None)), term/eq(term/mul(term/const(31), term/mul(term/add(term/var(x), term/const(9)), term/const(13))), term/const(25792))), logic/empty()), tuple(task/prove(term/member(term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9)), term/dom_integers(term/const(None), term/const(None))), logic/empty()), task/prove(term/eq(term/mul(term/const(31), term/mul(term/add(term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9)), term/const(9)), term/const(13))), term/const(25792)), logic/empty())), 0))"
+      },
+      {
+        "index": 83261,
+        "status": "worklet_suspended",
+        "detail": {
+          "paid": 622275,
+          "kind": "edge",
+          "lane": "goal-revision"
+        },
+        "dependency": "task/prove(term/member(term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9)), term/dom_integers(term/const(None), term/const(None))), logic/empty())"
+      },
+      {
+        "index": 83262,
+        "status": "worklet_slice",
+        "detail": {
+          "paid": 622276,
+          "kind": "edge",
+          "lane": "goal-revision",
+          "outcome": "waiting"
+        },
+        "dependency": null
+      },
+      {
+        "index": 88120,
+        "status": "task_checked_result",
+        "task": "task/prove(term/member(term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9)), term/dom_integers(term/const(None), term/const(None))), logic/empty())",
+        "reason": null
+      },
+      {
+        "index": 88123,
+        "status": "worklet_resumed",
+        "detail": {
+          "paid": 2554808,
+          "kind": "edge",
+          "lane": "goal-revision"
+        },
+        "dependency": "task/prove(term/member(term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9)), term/dom_integers(term/const(None), term/const(None))), logic/empty())"
+      },
+      {
+        "index": 88127,
+        "status": "worklet_slice",
+        "detail": {
+          "paid": 2555012,
+          "kind": "edge",
+          "lane": "goal-revision",
+          "outcome": "ready"
+        },
+        "dependency": null
+      },
+      {
+        "index": 88131,
+        "status": "worklet_suspended",
+        "detail": {
+          "paid": 2555345,
+          "kind": "edge",
+          "lane": "goal-revision"
+        },
+        "dependency": "task/service(task/prove(term/exists(term/var(x), term/dom_integers(term/const(None), term/const(None)), term/eq(term/mul(term/const(31), term/mul(term/add(term/var(x), term/const(9)), term/const(13))), term/const(25792))), logic/empty()), definition/structural-service(tuple(type/proof-request(), type/object(), type/b-index()), tuple(build/operation-call(build/input(0), build/literal(object/operation(separate, separate, type/callable(tuple(type/object(), type/b-index()), type/observation(separate)), definition/structural-service(tuple(type/object(), type/b-index()), tuple(), build/b-observe(separate, tuple(build/input(0), build/input(1))), type/observation(separate)), operation/core(separate), existing child position, exact child reference)), build/tuple(tuple(build/input(1), build/input(2))))), build/typed-value(build/ref(0), build/literal(type/service-result(type/callable(tuple(type/object(), type/b-index()), type/observation(separate))))), type/observation(separate)), tuple(task/prove(term/exists(term/var(x), term/dom_integers(term/const(None), term/const(None)), term/eq(term/mul(term/const(31), term/mul(term/add(term/var(x), term/const(9)), term/const(13))), term/const(25792))), logic/empty()), tuple(task/prove(term/member(term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9)), term/dom_integers(term/const(None), term/const(None))), logic/empty()), task/prove(term/eq(term/mul(term/const(31), term/mul(term/add(term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9)), term/const(9)), term/const(13))), term/const(25792)), logic/empty())), 1))"
+      },
+      {
+        "index": 88132,
+        "status": "worklet_slice",
+        "detail": {
+          "paid": 2555346,
+          "kind": "edge",
+          "lane": "goal-revision",
+          "outcome": "waiting"
+        },
+        "dependency": null
+      },
+      {
+        "index": 88152,
+        "status": "worklet_resumed",
+        "detail": {
+          "paid": 2556876,
+          "kind": "edge",
+          "lane": "goal-revision"
+        },
+        "dependency": "task/service(task/prove(term/exists(term/var(x), term/dom_integers(term/const(None), term/const(None)), term/eq(term/mul(term/const(31), term/mul(term/add(term/var(x), term/const(9)), term/const(13))), term/const(25792))), logic/empty()), definition/structural-service(tuple(type/proof-request(), type/object(), type/b-index()), tuple(build/operation-call(build/input(0), build/literal(object/operation(separate, separate, type/callable(tuple(type/object(), type/b-index()), type/observation(separate)), definition/structural-service(tuple(type/object(), type/b-index()), tuple(), build/b-observe(separate, tuple(build/input(0), build/input(1))), type/observation(separate)), operation/core(separate), existing child position, exact child reference)), build/tuple(tuple(build/input(1), build/input(2))))), build/typed-value(build/ref(0), build/literal(type/service-result(type/callable(tuple(type/object(), type/b-index()), type/observation(separate))))), type/observation(separate)), tuple(task/prove(term/exists(term/var(x), term/dom_integers(term/const(None), term/const(None)), term/eq(term/mul(term/const(31), term/mul(term/add(term/var(x), term/const(9)), term/const(13))), term/const(25792))), logic/empty()), tuple(task/prove(term/member(term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9)), term/dom_integers(term/const(None), term/const(None))), logic/empty()), task/prove(term/eq(term/mul(term/const(31), term/mul(term/add(term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9)), term/const(9)), term/const(13))), term/const(25792)), logic/empty())), 1))"
+      },
+      {
+        "index": 88162,
+        "status": "worklet_suspended",
+        "detail": {
+          "paid": 2557378,
+          "kind": "edge",
+          "lane": "goal-revision"
+        },
+        "dependency": "task/prove(term/eq(term/mul(term/const(31), term/mul(term/add(term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9)), term/const(9)), term/const(13))), term/const(25792)), logic/empty())"
+      },
+      {
+        "index": 88163,
+        "status": "worklet_slice",
+        "detail": {
+          "paid": 2557379,
+          "kind": "edge",
+          "lane": "goal-revision",
+          "outcome": "waiting"
+        },
+        "dependency": null
+      }
+    ],
+    "premises": [
+      {
+        "task": "task/prove(term/member(term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9)), term/dom_integers(term/const(None), term/const(None))), logic/empty())",
+        "prior_status": null
+      },
+      {
+        "task": "task/prove(term/eq(term/mul(term/const(31), term/mul(term/add(term/sub(term/div(term/div(term/const(25792), term/const(31)), term/const(13)), term/const(9)), term/const(9)), term/const(13))), term/const(25792)), logic/empty())",
+        "prior_status": null
+      }
+    ],
+    "offer_index": 80052
+  }
+}
