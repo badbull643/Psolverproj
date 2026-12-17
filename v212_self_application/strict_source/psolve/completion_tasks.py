@@ -91,10 +91,14 @@ def proof_interface(a,m,t,edge,k,memo):
     rule,payload,needs=O.need(edge,'agenda/edge',3)
     if not 1<=k<len(needs.args)<=DB.MAX_STEPS or C.checked_premises(a,m,t,rule.atom,payload.args)!=needs.args:raise Invalid('completion proof interface edge')
     if any(q not in memo for q in needs.args[:k]):raise Invalid('completion proof interface unchecked prefix')
+    return vector_interface(a,m,t,needs.args,tuple(memo[r] for r in needs.args[:k]),memo)
+
+def vector_interface(a,m,anchor,requests,prefix,memo):
+    """Ordinary executable request vector, with an exact checked prefix."""
+    if not 1<=len(requests)<=DB.MAX_STEPS:raise Invalid('completion vector size')
     ty=a.call('type/task-request');receipt=a.call('type/receipt')
-    body=tuple(a.call('build/input',a.atom(i)) for i in range(len(needs.args)))
-    out=a.call('build/tuple',a.seq(*(a.call('build/ref',a.atom(i)) for i in range(len(needs.args)))))
+    body=tuple(a.call('build/input',a.atom(i)) for i in range(len(requests)))
+    out=a.call('build/tuple',a.seq(*(a.call('build/ref',a.atom(i)) for i in range(len(requests)))))
     definition=DB.service_definition(a,(ty,)*len(body),body,out,a.call('type/tuple',a.seq(*(receipt for _ in body))))
-    plan=DB.service_task(a,t,definition,needs.args)
-    q=request(a,plan,tuple(memo[r] for r in needs.args[:k]))
-    parts(a,m,q,memo);return q
+    plan=DB.service_task(a,anchor,definition,requests)
+    q=request(a,plan,prefix);parts(a,m,q,memo);return q

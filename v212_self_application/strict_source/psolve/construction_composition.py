@@ -273,8 +273,10 @@ class Book:
         row=space.args[3].args[i]
         return row.args[1] if space.op=='compose/revision-space' else row
     def revise(self,j,k,memo,failures):
-        if not self.revision or j.key not in self.offers or j.key in self.revisions:return None
-        a,m=self.a,self.m;o=self.offers[j.key]
+        return self.revise_key(j.key,k,memo,failures)
+    def revise_key(self,key,k,memo,failures):
+        if not self.revision or key not in self.offers or key in self.revisions:return None
+        a,m=self.a,self.m;o=self.offers[key]
         t,d,origins,plan,index,service,key,edge=o.args
         if index.kind!='atom' or sum(s.args[0] is t for s in self.revisions.values())>=RV.MAX_ROUNDS:return None
         needs=edge.args[2].args;reason=failures.get(needs[k])

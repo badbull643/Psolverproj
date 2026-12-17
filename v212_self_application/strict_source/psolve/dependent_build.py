@@ -48,7 +48,7 @@ def type_shape(a,t,depth=0):
         q,value=O.need(t,t.op,2)
         # A dependent envelope identifies an existing runtime request.
         # This descriptor alone never opens or certifies that request.
-        if q.op not in ('task/prove','task/return','task/subtask','task/name','task/build','task/service','task/synthesize','task/recursive-call','task/support','task/information','task/representation','task/policy','task/portfolio','task/construction-policy','task/complete'):
+        if q.op not in ('task/prove','task/return','task/subtask','task/name','task/build','task/service','task/synthesize','task/recursive-call','task/support','task/information','task/representation','task/policy','task/portfolio','task/construction-policy','task/complete','task/completion-information','task/completion-representation'):
             raise Invalid('dependent result request kind')
         type_shape(a,value,depth+1)
     elif t.op=='type/variant':
@@ -63,8 +63,8 @@ def public_request_shape(q):
     for _ in range(MAX_DEPTH):
         if q.op=='task/subtask':q,=O.need(q,q.op,1)
         elif q.op=='task/name':q,_=O.need(O.need(q,q.op,1)[0],'claim',2)
-        elif q.op in ('task/prove','task/return','task/service','task/build','task/synthesize','task/support','task/complete'):
-            O.need(q,q.op,2 if q.op in ('task/prove','task/return') else 4 if q.op=='task/synthesize' else 3)
+        elif q.op in ('task/prove','task/return','task/service','task/build','task/synthesize','task/support','task/complete','task/completion-information','task/completion-representation'):
+            O.need(q,q.op,2 if q.op in ('task/prove','task/return','task/completion-information','task/completion-representation') else 4 if q.op=='task/synthesize' else 3)
             return q
         else:raise Invalid('unadmitted public task request type')
     raise Invalid('public task wrapper depth')
@@ -182,7 +182,7 @@ def instantiate(a,e,args,n,depth=0):
         validate(e,n,depth);return e
     if e.op=='build/project':
         x,i=O.need(e,e.op,2);r=a.call(e.op,instantiate(a,x,args,n,depth+1),i)
-    elif e.op in ('build/name','build/subtask','build/observed-value','build/operation-of','build/resume-completion'):
+    elif e.op in ('build/name','build/subtask','build/observed-value','build/operation-of','build/resume-completion','build/completion-information','build/completion-representation'):
         x,=O.need(e,e.op,1);r=a.call(e.op,instantiate(a,x,args,n,depth+1))
     elif e.op=='build/operation-catalogue':
         O.need(e,e.op,0);r=e
@@ -240,6 +240,10 @@ def scope_request(a,anchor,q):
             C.validate_task(a,local)
             if C.goal_context(a,anchor)[1] is not C.goal_context(a,local)[1]:raise Invalid('service request foreign proof context')
             return
+        elif q.op in ('task/completion-information','task/completion-representation'):
+            local,_=O.need(q,q.op,2);C.validate_task(a,local)
+            if C.goal_context(a,anchor)[1] is not C.goal_context(a,local)[1]:raise Invalid('service feedback foreign scope')
+            return
         else:raise Invalid('service request unadmitted kind')
     raise Invalid('service wrapper depth')
 
@@ -283,7 +287,7 @@ def validate(e,n,depth=0):
         if k.kind!='symbol' or k.atom not in A.SPECS or k.atom in A.DIRECT or xs.kind!='tuple' or len(xs.args)!=len(A.SPECS[k.atom][1]):raise Invalid('B observation syntax')
         for x in xs.args:validate(x,n,depth+1)
         return
-    if e.op in ('build/name','build/subtask','build/observed-value','build/operation-of','build/resume-completion'):
+    if e.op in ('build/name','build/subtask','build/observed-value','build/operation-of','build/resume-completion','build/completion-information','build/completion-representation'):
         x,=O.need(e,e.op,1);validate(x,n,depth+1);return
     if e.op=='build/return-request':
         t,x,named=O.need(e,e.op,3);O.need(t,'task/return',2)
@@ -322,6 +326,10 @@ def resolve(a,m,e,rows,memo):
         if e.op=='build/operation-of':return A.from_receipt(a,resolve(a,m,e.args[0],rows,memo),memo)
         anchor,op,args=(resolve(a,m,x,rows,memo) for x in e.args)
         return A.operation_request(a,anchor,op,args,memo)
+    if e.op in ('build/completion-information','build/completion-representation'):
+        from . import completion_feedback as CF
+        r=resolve(a,m,e.args[0],rows,memo);checked(r,memo)
+        return CF.info_task(a,r) if e.op=='build/completion-information' else CF.rep_task(a,r)
     if e.op in ('build/complete','build/resume-completion'):
         from . import completion_tasks as CT
         if e.op=='build/resume-completion':return CT.resume(a,m,resolve(a,m,e.args[0],rows,memo),memo)
@@ -430,6 +438,9 @@ def request_expr(a,m,e,rows,memo):
             from . import completion_tasks as CT
             CT.parts(a,m,leaf,memo);return q
         elif leaf.op in ('task/prove','task/return','task/build','task/support'):return q
+        elif leaf.op in ('task/completion-information','task/completion-representation'):
+            from . import completion_feedback as CF
+            CF.parts(a,a,leaf,memo);return q
         else:raise Invalid('unsupported construction request type')
     raise Invalid('construction wrapper depth')
 
@@ -545,7 +556,7 @@ def abstract_plan(a,t,outtype):
         if e.op=='build/ref':return e
         if e.op=='build/project':return a.call(e.op,go(e.args[0]),e.args[1])
         if e.op=='build/tuple':return a.call(e.op,a.seq(*(go(x) for x in e.args[0].args)))
-        if e.op in ('build/name','build/subtask','build/resume-completion'):return a.call(e.op,go(e.args[0]))
+        if e.op in ('build/name','build/subtask','build/resume-completion','build/completion-information','build/completion-representation'):return a.call(e.op,go(e.args[0]))
         if e.op=='build/return-request':return a.call('build/checked-return',operand(e.args[0]),go(e.args[1]),go(e.args[2]))
         if e.op in ('build/record','build/b-observe','build/B-make'):return a.call(e.op,e.args[0],a.seq(*(go(x) for x in e.args[1].args)))
         if e.op=='build/operation-catalogue':return e
