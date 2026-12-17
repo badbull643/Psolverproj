@@ -1,0 +1,260 @@
+{
+  "fixture": "Exposed CP37 nested equation construction control; no blind claim",
+  "enabled": {
+    "branches": [
+      {
+        "branch": 0,
+        "role": "train",
+        "arm": "train",
+        "status": "certified",
+        "paid": 278061,
+        "construction_definitions": 1,
+        "construction_inherited_uses": 0,
+        "construction_offers": 0,
+        "construction_uses": 0,
+        "goal_construction_blocked": 15,
+        "goal_construction_demands": 1,
+        "goal_construction_offers": 16,
+        "goal_construction_uses": 1
+      },
+      {
+        "branch": 1,
+        "role": "practice",
+        "arm": "train",
+        "status": "bounded",
+        "paid": 23224,
+        "construction_definitions": 1,
+        "construction_inherited_uses": 0,
+        "construction_offers": 0,
+        "construction_uses": 0,
+        "goal_construction_blocked": 0,
+        "goal_construction_demands": 0,
+        "goal_construction_offers": 0,
+        "goal_construction_uses": 0
+      },
+      {
+        "branch": 2,
+        "role": "validate",
+        "arm": "cold",
+        "status": "certified",
+        "paid": 237962,
+        "construction_definitions": 1,
+        "construction_inherited_uses": 0,
+        "construction_offers": 0,
+        "construction_uses": 0,
+        "goal_construction_blocked": 15,
+        "goal_construction_demands": 1,
+        "goal_construction_offers": 16,
+        "goal_construction_uses": 1
+      },
+      {
+        "branch": 3,
+        "role": "validate",
+        "arm": "candidate",
+        "status": "certified",
+        "paid": 38757,
+        "construction_definitions": 1,
+        "construction_inherited_uses": 1,
+        "construction_offers": 1,
+        "construction_uses": 1,
+        "goal_construction_blocked": 0,
+        "goal_construction_demands": 1,
+        "goal_construction_offers": 1,
+        "goal_construction_uses": 0
+      },
+      {
+        "branch": 4,
+        "role": "transfer",
+        "arm": "cold",
+        "status": "certified",
+        "paid": 237965,
+        "construction_definitions": 1,
+        "construction_inherited_uses": 0,
+        "construction_offers": 0,
+        "construction_uses": 0,
+        "goal_construction_blocked": 15,
+        "goal_construction_demands": 1,
+        "goal_construction_offers": 16,
+        "goal_construction_uses": 1
+      },
+      {
+        "branch": 5,
+        "role": "transfer",
+        "arm": "candidate",
+        "status": "certified",
+        "paid": 38510,
+        "construction_definitions": 1,
+        "construction_inherited_uses": 1,
+        "construction_offers": 1,
+        "construction_uses": 1,
+        "goal_construction_blocked": 0,
+        "goal_construction_demands": 1,
+        "goal_construction_offers": 1,
+        "goal_construction_uses": 0
+      },
+      {
+        "branch": 6,
+        "role": "transfer",
+        "arm": "cold",
+        "status": "bounded",
+        "paid": 868863,
+        "construction_definitions": 0,
+        "construction_inherited_uses": 0,
+        "construction_offers": 0,
+        "construction_uses": 0,
+        "goal_construction_blocked": 60,
+        "goal_construction_demands": 1,
+        "goal_construction_offers": 61,
+        "goal_construction_uses": 0
+      },
+      {
+        "branch": 7,
+        "role": "transfer",
+        "arm": "candidate",
+        "status": "bounded",
+        "paid": 866388,
+        "construction_definitions": 1,
+        "construction_inherited_uses": 0,
+        "construction_offers": 1,
+        "construction_uses": 0,
+        "goal_construction_blocked": 61,
+        "goal_construction_demands": 1,
+        "goal_construction_offers": 62,
+        "goal_construction_uses": 0
+      }
+    ],
+    "paid": 2599144,
+    "ticks": 26736
+  },
+  "goal_disabled": {
+    "branches": [
+      {
+        "branch": 0,
+        "role": "train",
+        "arm": "train",
+        "status": "bounded",
+        "paid": 1021472,
+        "construction_definitions": 0,
+        "construction_inherited_uses": 0,
+        "construction_offers": 0,
+        "construction_uses": 0
+      },
+      {
+        "branch": 1,
+        "role": "practice",
+        "arm": "train",
+        "status": "bounded",
+        "paid": 7022,
+        "construction_definitions": 0,
+        "construction_inherited_uses": 0,
+        "construction_offers": 0,
+        "construction_uses": 0
+      },
+      {
+        "branch": 2,
+        "role": "validate",
+        "arm": "cold",
+        "status": "bounded",
+        "paid": 903589,
+        "construction_definitions": 0,
+        "construction_inherited_uses": 0,
+        "construction_offers": 0,
+        "construction_uses": 0
+      },
+      {
+        "branch": 3,
+        "role": "validate",
+        "arm": "candidate",
+        "status": "bounded",
+        "paid": 903907,
+        "construction_definitions": 0,
+        "construction_inherited_uses": 0,
+        "construction_offers": 0,
+        "construction_uses": 0
+      },
+      {
+        "branch": 4,
+        "role": "transfer",
+        "arm": "cold",
+        "status": "bounded",
+        "paid": 902458,
+        "construction_definitions": 0,
+        "construction_inherited_uses": 0,
+        "construction_offers": 0,
+        "construction_uses": 0
+      },
+      {
+        "branch": 5,
+        "role": "transfer",
+        "arm": "candidate",
+        "status": "bounded",
+        "paid": 903781,
+        "construction_definitions": 0,
+        "construction_inherited_uses": 0,
+        "construction_offers": 0,
+        "construction_uses": 0
+      },
+      {
+        "branch": 6,
+        "role": "transfer",
+        "arm": "cold",
+        "status": "bounded",
+        "paid": 902184,
+        "construction_definitions": 0,
+        "construction_inherited_uses": 0,
+        "construction_offers": 0,
+        "construction_uses": 0
+      },
+      {
+        "branch": 7,
+        "role": "transfer",
+        "arm": "candidate",
+        "status": "bounded",
+        "paid": 903780,
+        "construction_definitions": 0,
+        "construction_inherited_uses": 0,
+        "construction_offers": 0,
+        "construction_uses": 0
+      }
+    ],
+    "paid": 6453412,
+    "ticks": 70034
+  },
+  "worker": {
+    "status": "completed",
+    "source": "e1ef5db8c49760b2dd4dbf72ccdf7785c3cd3aad57eae33888cf2cbe492b0c32",
+    "paid": 861686,
+    "ticks": 6732,
+    "completed": 6,
+    "comparison": [
+      1,
+      1,
+      237962,
+      38757,
+      true
+    ],
+    "choice_use_branches": [
+      3,
+      5
+    ],
+    "empty_initial_catalogue": true,
+    "resumed_completed_at_pause": 0,
+    "exact_resume": true,
+    "fixture": "exposed engineering control",
+    "primary_discovery": false
+  },
+  "full_structural_control": {
+    "status": "certificate_candidate",
+    "paid": 548509,
+    "expansions": 1586,
+    "goal_construction_uses": 1,
+    "independent_proof_replay": true
+  },
+  "controls": {
+    "inherited_passed": 271,
+    "cp37_passed": 3,
+    "standalone_worker_exact_resume": true,
+    "active_goal_choice_exact_resume": true,
+    "static_audit": true
+  }
+}

@@ -8,6 +8,7 @@ the ordinary proof checker remains responsible for every premise.
 from collections import deque
 from . import base_objects as O, proof_rules as Q, scoped_proof as C
 from .program_kernel import Invalid
+from . import goal_construction as GD
 
 MAX_NODES=192
 MAX_DEPTH=16
@@ -124,6 +125,16 @@ def origin(a,m,p,q):
     return a.call('definition/choice-origin',r,derive(a,m,x,y,u,v),p,q)
 
 
+def single_origin(a,m,p,use):
+    """A winning demand-local executable is a one-episode hypothesis."""
+    g,r,payload=source(a,m,p)
+    t,code,proof=GD.use_parts(a,m,use)
+    if proof is not p or t is not C.task(a,g):raise Invalid('foreign single construction source')
+    program=a.call('definition/B-construction',shape(a,m,g),GD.wrap(a,code),shape(a,m,payload))
+    if execute(a,m,program,g) is not payload:raise Invalid('single construction rehearsal')
+    return a.call('definition/choice-origin-single',r,program,p,use)
+
+
 def catalogue_parts(c):
     examples,entries=O.need(c,'session/choices',2)
     if examples.kind!='tuple' or entries.kind!='tuple' or len(examples.args)>MAX_EXAMPLES or len(entries.args)>MAX_NAMES:
@@ -141,9 +152,12 @@ def verify_catalogue(a,m,c,cap):
     if len({p.args[0] for p in examples})!=len(examples):raise Invalid('duplicate construction source goals')
     names=set()
     for e in entries:
-        rule,program,p,q=O.need(e,'definition/choice-origin',4)
-        if (rule,program) in names or p not in examples or q not in examples or examples.index(p)>=examples.index(q) or origin(a,m,p,q) is not e:
-            raise Invalid('unrehearsed construction origin')
+        if e.op not in ('definition/choice-origin','definition/choice-origin-single'):raise Invalid('foreign choice origin')
+        rule,program,p,q=O.need(e,e.op,4)
+        if (rule,program) in names or p not in examples:raise Invalid('unrehearsed construction origin')
+        if e.op=='definition/choice-origin':
+            if q not in examples or examples.index(p)>=examples.index(q) or origin(a,m,p,q) is not e:raise Invalid('unrehearsed construction origin')
+        elif single_origin(a,m,p,q) is not e:raise Invalid('unrehearsed single construction origin')
         names.add((rule,program))
     return examples,entries
 
@@ -162,7 +176,7 @@ class Book:
         # independently rehearse its exact origins before each activation.
         ex,es=verify_catalogue(self.a,self.m,c,self.cap)
         self.inherited=c;self.examples=list(ex);self.entries=list(es)
-    def observe_tree(self,p,memo):
+    def observe_tree(self,p,memo,goal_uses=()):
         if not self.enabled or not self.cap:return ()
         a,m=self.a,self.m;new=[];todo=[p];seen=set()
         while todo and len(seen)<MAX_NODES and len(self.examples)<MAX_EXAMPLES:
@@ -175,6 +189,11 @@ class Book:
             if any(z.args[0] is g for z in self.examples):continue
             if key_record(memo,C.task(a,g),q) is None:continue
             source(a,m,q)
+            for use in goal_uses:
+                if len(self.entries)>=self.cap:break
+                if use.args[1].args[2] is not q:continue
+                e=single_origin(a,m,q,use)
+                if not any(z.args[:2]==e.args[:2] for z in self.entries):self.entries.append(e);new.append(e)
             for old in self.examples:
                 if len(self.entries)>=self.cap:break
                 try:e=origin(a,m,old,q)
@@ -191,7 +210,7 @@ class Book:
         for e in self.entries:
             if len(out)>=min(4,MAX_OFFERS-len(self.offers)):break
             r,program,p,q=e.args
-            if g in (p.args[0],q.args[0]):continue
+            if g is p.args[0] or e.op=='definition/choice-origin' and g is q.args[0]:continue
             if any(o.args[:2]==(t,e) for o in self.offers.values()):continue
             try:payload=execute(a,m,program,g)
             except Invalid:continue
