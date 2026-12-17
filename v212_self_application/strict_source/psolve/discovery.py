@@ -19,14 +19,14 @@ from .alias_evidence import AliasEvidence
 from .program_kernel import Invalid
 from .residual_unified import Stop
 from . import completion_tasks as CT, completion_feedback as CF, completion_population as PF
-from . import proof_transfer as PT
+from . import proof_transfer as PT, durable_fragments as DF
 
 
 class Discovery:
     def __init__(self,a,m,task,config):
         self.a,self.m,self.task,self.config=a,m,task,config
         a.evidence_enabled=config.get('structural_representation_optimization',True)
-        self.choices=CL.Book(a,m,config['library_cap'],config.get('construction_learning',False))
+        self.choices=CL.Book(a,m,config['library_cap'],config.get('construction_learning',False),config.get('durable_fragments',False))
         self.goal_choices=GD.Book(a,m,config.get('goal_construction',False))
         self.composed_choices=CO.Book(a,m,config.get('construction_composition',False),config.get('construction_revision',False))
         self.growth=None;self.learn=L.Programs(a,m,config['library_cap']);self.recursive=R.Book(a,m);self.information=I.Book(a,m);self.services=SL.Book(a,m,config['library_cap'])
@@ -148,7 +148,7 @@ class Discovery:
             # remain ready and compete after the structural priority credit.
             priority+=R.PROBE_CREDIT
         if self.config.get('proof_transfer',False) and t is self.root_task and self.choices.inherited is not CL.empty(a):
-            try:plans=PT.plans(a,self.m,t,self.choices.inherited)
+            try:plans=(DF if self.config.get('durable_fragments',False) else PT).plans(a,self.m,t,self.choices.inherited)
             except Invalid:plans=a.seq()
             if plans.args:
                 self.agenda.spawn(t,'proof-transfer','producer',a.call('worklet/proof-transfer',plans,a.atom(0)),priority)
@@ -288,8 +288,12 @@ class Discovery:
     def acquire_root_choices(self):
         a,m=self.a,self.m
         if self.status!='certificate_candidate' or self.certificate is None:raise Invalid('acquisition without root certificate')
+        start=m.paid
         for entry in self.choices.observe_tree(self.certificate,self.tasks.memo,self.goal_choices.used.values(),self.composed_choices.used.values()):
             self.log(dict(status='construction_choice_acquired',entry=a.pack_evidence(entry),paid=m.paid))
+        for entry,bundle,reason,cost in self.choices.bundle_attempts:
+            if bundle is None:self.log(dict(status='proof_fragment_refused',entry=a.pack_evidence(entry),reason=reason,compilation_paid=cost,paid=m.paid))
+            else:self.log(dict(status='proof_fragment_acquired',bundle=a.pack_evidence(bundle),compilation_paid=cost,acquisition_paid=m.paid-start,paid=m.paid))
 
     def try_rule(self,j,rule,payload,choice=None,goal=None,composition=None):
         a=self.a;m=self.m;g=self.tasks.goal(j.task)
@@ -352,7 +356,7 @@ class Discovery:
         plans,i=O.need(j.state,'worklet/proof-transfer',2)
         if i.atom>=len(plans.args):self.finish_job(j);return
         plan=plans.args[i.atom];before=m.paid
-        try:receipt=PT.execute(a,m,j.task,self.choices.inherited,plan)
+        try:receipt=(DF if self.config.get('durable_fragments',False) else PT).execute(a,m,j.task,self.choices.inherited,plan)
         except Invalid as exc:
             j.state=a.call('worklet/proof-transfer',plans,a.atom(i.atom+1))
             self.log(dict(status='proof_transfer_refused',plan=a.pack_evidence(plan),reason=str(exc),execution_paid=m.paid-before,paid=m.paid));return
@@ -1576,7 +1580,7 @@ class Discovery:
             obj.contexts[space.c]=space
         obj.agenda=Worklets.restore(a,m,config['frontier_states'],obj.log,agenda,checked_continuations=config.get('checked_continuations',False),memo=obj.tasks.memo)
         obj.goal_choices=GD.Book.restore(a,m,config.get('goal_construction',False),goal_wire,obj.tasks.memo,obj.agenda,config.get('goal_revision',False),config.get('body_feedback',False))
-        obj.choices=CL.Book.restore(a,m,config['library_cap'],config.get('construction_learning',False),choice_wire,obj.tasks.memo,obj.agenda,trusted_choices,cert)
+        obj.choices=CL.Book.restore(a,m,config['library_cap'],config.get('construction_learning',False),choice_wire,obj.tasks.memo,obj.agenda,trusted_choices,cert,config.get('durable_fragments',False))
         obj.composed_choices=CO.Book.restore(a,m,config.get('construction_composition',False),composed_wire,obj.tasks.memo,obj.agenda,obj.choices.entries,config.get('construction_revision',False))
         inherited_entries=CL.catalogue_parts(obj.choices.inherited)[1]
         for entry in obj.choices.entries:
@@ -1958,7 +1962,7 @@ class Discovery:
                         raise Invalid('checkpoint primitive producer')
                 elif j.lane=='proof-transfer':
                     ps,i=O.need(j.state,'worklet/proof-transfer',2)
-                    if not config.get('proof_transfer',False) or j.task is not root_task or ps is not PT.plans(a,m,j.task,obj.choices.inherited) or not ps.args or type(i.atom) is not int or not 0<=i.atom<=len(ps.args):raise Invalid('checkpoint proof transfer producer')
+                    if not config.get('proof_transfer',False) or j.task is not root_task or ps is not (DF if config.get('durable_fragments',False) else PT).plans(a,m,j.task,obj.choices.inherited) or not ps.args or type(i.atom) is not int or not 0<=i.atom<=len(ps.args):raise Invalid('checkpoint proof transfer producer')
                 elif j.lane in ('goal','goal-revision'):
                     space,i=O.need(j.state,'worklet/goal-choice',2)
                     if not obj.goal_choices.valid_space(j.task,space) or j.lane!=('goal-revision' if GD.is_revision(space.args[1]) else 'goal') or type(i.atom) is not int or not 0<=i.atom<=len(space.args[2].args):raise Invalid('checkpoint goal producer')
