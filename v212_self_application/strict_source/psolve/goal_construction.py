@@ -178,7 +178,12 @@ def verify_code(a,m,d,code,revision=False):
 def verify_proof_demand(a,m,t,d):
     if proof_demand(a,m,t) is not d:raise Invalid('foreign goal construction demand')
 
+def is_revision(d):return d.op in ('goal/revision-demand','goal/body-demand')
+
 def space_rows(a,m,t,d,limit=None):
+    if d.op=='goal/body-demand':
+        from . import body_feedback as BF
+        return BF.candidates(a,m,t,d,BF.MAX_RECIPES if limit is None else limit)
     if d.op=='goal/revision-demand':
         from . import goal_revision as GR
         return GR.candidates(a,m,t,d,GR.MAX_RECIPES if limit is None else limit)
@@ -186,6 +191,10 @@ def space_rows(a,m,t,d,limit=None):
     return plans(a,m,d,MAX_RECIPES if limit is None else limit)
 
 def recipe_value(a,m,t,d,code):
+    if d.op=='goal/body-demand':
+        from . import body_feedback as BF
+        base,_,_=BF.parts(a,m,t,d)
+        return verify_code(a,m,base,code,revision=True)
     if d.op=='goal/revision-demand':
         from . import goal_revision as GR
         base,_,_=GR.parts(a,m,t,d)
@@ -225,24 +234,31 @@ class Book:
         if not rows.args:return None
         request=a.call('goal/space',t,d,rows);self.demands[t]=request
         return request
-    def revise(self,t,batch,record,memo):
+    def revise(self,t,batch,record,memo,frontier=None):
         from . import goal_revision as GR
         if not self.enabled or t in self.revisions or len(self.revisions)>=MAX_DEMANDS:return None
         a,m=self.a,self.m
         d=GR.request(a,m,t,batch,record,memo)
         if d is None:return None
-        rows=space_rows(a,m,t,d)
+        rows=None
+        if frontier is not None:
+            from . import body_feedback as BF
+            bd=BF.request(a,m,t,d,frontier)
+            if bd is not None:
+                br=space_rows(a,m,t,bd)
+                if br.args:d,rows=bd,br
+        if rows is None:rows=space_rows(a,m,t,d)
         if not rows.args:return None
         space=a.call('goal/space',t,d,rows);self.revisions[t]=space
         return space
     def valid_space(self,t,space):
-        return (self.revisions if space.args[1].op=='goal/revision-demand' else self.demands).get(t) is space
+        return (self.revisions if is_revision(space.args[1]) else self.demands).get(t) is space
     def offer(self,j,space,recipe):
         a,m=self.a,self.m
         t,d,rows=O.need(space,'goal/space',3)
         edge,k=O.need(j.state,'worklet/edge',2)
         r,p,ns=O.need(edge,'agenda/edge',3);code,value=O.need(recipe,'goal/recipe',2)
-        if not self.valid_space(t,space) or recipe not in rows.args or j.lane!=('goal-revision' if d.op=='goal/revision-demand' else 'goal') or j.task is not t or k.atom!=0 or r is not a.symbol('exists-intro') or p is not a.seq(value) or j.key in self.offers or len(self.offers)>=MAX_OFFERS or recipe_value(a,m,t,d,code) is not value or ns.args!=C.checked_premises(a,m,t,r.atom,p.args):
+        if not self.valid_space(t,space) or recipe not in rows.args or j.lane!=('goal-revision' if is_revision(d) else 'goal') or j.task is not t or k.atom!=0 or r is not a.symbol('exists-intro') or p is not a.seq(value) or j.key in self.offers or len(self.offers)>=MAX_OFFERS or recipe_value(a,m,t,d,code) is not value or ns.args!=C.checked_premises(a,m,t,r.atom,p.args):
             raise Invalid('unbound goal construction offer')
         i=rows.args.index(recipe);m.pay('goal_recipe_origin_search',i+1)
         row=a.call('goal/offer',t,d,recipe,j.key,edge,a.atom(i));self.offers[j.key]=row;return row
@@ -251,7 +267,7 @@ class Book:
         a,m=self.a,self.m
         row=a.call('goal/use',self.offers[j.key],record)
         t,_,p=use_parts(a,m,row)
-        if j.lane!=('goal-revision' if row.args[0].args[1].op=='goal/revision-demand' else 'goal') or memo.get(t) is not record or j.state.args!=(row.args[0].args[4],a.atom(len(row.args[0].args[4].args[2].args))):
+        if j.lane!=('goal-revision' if is_revision(row.args[0].args[1]) else 'goal') or memo.get(t) is not record or j.state.args!=(row.args[0].args[4],a.atom(len(row.args[0].args[4].args[2].args))):
             raise Invalid('goal construction was not consuming route')
         self.used[j.key]=row;return row
     def fail(self,j,k,failures):
@@ -266,7 +282,7 @@ class Book:
         a=self.a
         return a.call('library/goal-choice-state',a.seq(*self.demands.values()),a.seq(*self.offers.values()),a.seq(*self.used.values()),a.seq(*self.retired.values()),a.seq(*self.blocked.values()),*((a.seq(*self.revisions.values()),) if self.revisions else ()))
     @classmethod
-    def restore(cls,a,m,enabled,s,memo,agenda,revision=False):
+    def restore(cls,a,m,enabled,s,memo,agenda,revision=False,body=False):
         b=cls(a,m,enabled)
         if s is None:return b
         if not enabled:raise Invalid('disabled goal construction checkpoint')
@@ -279,7 +295,11 @@ class Book:
             if rev.kind!='tuple' or len(rev.args)>MAX_DEMANDS:raise Invalid('revision checkpoint cap')
             for space in rev.args:
                 t,d,rows=O.need(space,'goal/space',3)
-                GR.live(a,m,t,d,memo)
+                if d.op=='goal/body-demand':
+                    if not body:raise Invalid('disabled body feedback checkpoint')
+                    from . import body_feedback as BF
+                    BF.live(a,m,t,d,memo)
+                else:GR.live(a,m,t,d,memo)
                 if t in b.revisions or space_rows(a,m,t,d) is not rows:raise Invalid('foreign goal revision space')
                 b.revisions[t]=space
         if any(x.kind!='tuple' for x in (demands,offers,uses,retired,blocked)) or len(demands.args)>MAX_DEMANDS or len(offers.args)>MAX_OFFERS:raise Invalid('goal checkpoint cap')
@@ -291,7 +311,7 @@ class Book:
         for o in offers.args:
             t,d,recipe,key,edge,i=O.need(o,'goal/offer',6)
             n,=O.need(key,'worklet/id',1);r,p,ns=O.need(edge,'agenda/edge',3);code,value=O.need(recipe,'goal/recipe',2)
-            space=(b.revisions if d.op=='goal/revision-demand' else b.demands).get(t)
+            space=(b.revisions if is_revision(d) else b.demands).get(t)
             if space is None or space.args[1] is not d or type(i.atom) is not int or not 0<=i.atom<len(space.args[2].args) or space.args[2].args[i.atom] is not recipe or key in b.offers or type(n.atom) is not int or not 0<=n.atom<agenda.next_id or r is not a.symbol('exists-intro') or p is not a.seq(value) or recipe_value(a,m,t,d,code) is not value or ns.args!=C.checked_premises(a,m,t,r.atom,p.args):
                 raise Invalid('foreign goal offer')
             b.offers[key]=o
@@ -312,5 +332,5 @@ class Book:
             j=agenda.jobs.get(key)
             if j is None:
                 if key not in b.used and key not in b.retired:raise Invalid('missing goal offer outcome')
-            elif key in b.used or key in b.retired or j.task is not o.args[0] or j.kind!='edge' or j.lane!=('goal-revision' if o.args[1].op=='goal/revision-demand' else 'goal') or j.state.args[0] is not o.args[4]:raise Invalid('foreign goal worklet')
+            elif key in b.used or key in b.retired or j.task is not o.args[0] or j.kind!='edge' or j.lane!=('goal-revision' if is_revision(o.args[1]) else 'goal') or j.state.args[0] is not o.args[4]:raise Invalid('foreign goal worklet')
         return b
