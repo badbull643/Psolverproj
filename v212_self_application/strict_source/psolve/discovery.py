@@ -18,7 +18,7 @@ from .equivalence_graph import EqualityGraph
 from .alias_evidence import AliasEvidence
 from .program_kernel import Invalid
 from .residual_unified import Stop
-from . import completion_tasks as CT, completion_feedback as CF
+from . import completion_tasks as CT, completion_feedback as CF, completion_population as PF
 
 
 class Discovery:
@@ -29,7 +29,7 @@ class Discovery:
         self.goal_choices=GD.Book(a,m,config.get('goal_construction',False))
         self.composed_choices=CO.Book(a,m,config.get('construction_composition',False),config.get('construction_revision',False))
         self.growth=None;self.learn=L.Programs(a,m,config['library_cap']);self.recursive=R.Book(a,m);self.information=I.Book(a,m);self.services=SL.Book(a,m,config['library_cap'])
-        self.feedback_origins=[];self.events=[];self.tasks=TaskRuntime(a,m,config['frontier_states'],self.log,config.get('structural_strategy_composition',True),config)
+        self.feedback_origins=[];self.population_launches=[];self.events=[];self.tasks=TaskRuntime(a,m,config['frontier_states'],self.log,config.get('structural_strategy_composition',True),config)
         self.root=self.tasks.goal(self.tasks.leaf(task));self.contexts={};self.cut_attempted=False
         self.agenda=Worklets(a,m,config['frontier_states'],self.log,checked_continuations=config.get('checked_continuations',False))
         self.frontier=ProofFrontier(a,m,config['frontier_states'])
@@ -72,6 +72,9 @@ class Discovery:
             return
         if t.op=='task/policy':
             self.agenda.spawn(t,'meta','policy-trial',a.call('worklet/policy-trial',a.atom(None),a.atom(None)),priority)
+            return
+        if t.op==PF.KIND:
+            self.agenda.spawn(t,'information','information-profile',a.call('worklet/population-profile'),priority)
             return
         if t.op in CF.KINDS:
             self.agenda.spawn(t,'information','information-profile',a.call('worklet/completion-profile'),priority)
@@ -420,7 +423,7 @@ class Discovery:
     def explicit_request(self,t):
         # The B request already contains an executable service/build definition.
         # Dispatch through the same TaskRuntime validation and checked return.
-        return t is not None and ((self.config.get('direct_typed_requests',False) and t.op in ('task/service','task/build')) or (self.config.get('unified_completion',False) and t.op==CT.KIND) or (self.config.get('completion_feedback',False) and t.op in CF.KINDS))
+        return t is not None and ((self.config.get('direct_typed_requests',False) and t.op in ('task/service','task/build')) or (self.config.get('unified_completion',False) and t.op==CT.KIND) or (self.config.get('completion_feedback',False) and t.op in CF.KINDS) or (self.config.get('population_feedback',False) and t.op==PF.KIND))
 
     def handoff_demand(self,j,t):
         if not self.config.get('structural_handoffs',False) or t is None or self.explicit_request(t):return None
@@ -602,16 +605,97 @@ class Discovery:
         # event. No broad adapter on every partially checked edge.
         a=self.a;t=j.task
         if not self.config.get('completion_feedback',False) or reason!='unresolved' or t.op!='task/prove' or not 1<=k<len(edge.args[2].args)<=DB.MAX_STEPS:return
-        if len(self.feedback_origins)>=CF.MAX_ORIGINS or any(o.args[0] is t for o in self.feedback_origins):return
+        population=self.config.get('population_feedback',False)
+        prior=[o for o in self.feedback_origins if o.args[0] is t]
+        if population:
+            if len(self.feedback_origins)>=PF.MAX_ORIGINS or len(prior)>=PF.MAX_ANCHOR or any(o.args[1] is edge and o.args[2].atom==k for o in prior):return
+            # Reserve opportunities for genuinely acquired constructors.
+            # Class is actual offer ownership, not a formula/operation tag.
+            offers=tuple(self.composed_choices.offers.values())+tuple(self.goal_choices.offers.values())+tuple(self.choices.offers.values())
+            acquired=j.key in self.composed_choices.offers or j.key in self.goal_choices.offers or j.key in self.choices.offers
+            if not acquired and sum(not any(x.args[0] is t and (x.args[4] if x.op=='goal/offer' else x.args[-1]) is o.args[1] for x in offers) for o in prior)>=2:return
+        elif len(self.feedback_origins)>=CF.MAX_ORIGINS or prior:return
         needs=edge.args[2].args
         if self.tasks.unresolved.get(needs[k]) is not a.atom('all available bounded alternatives exhausted') or any(x not in self.tasks.memo for x in needs[:k]):return
         if CF.observed(a,t,edge) not in self.frontier.edges:return
-        if not CF.lifts(a,self.m,t,needs[k],tuple(self.tasks.memo[x] for x in needs[:k])):return
+        if not population and not CF.lifts(a,self.m,t,needs[k],tuple(self.tasks.memo[x] for x in needs[:k])):return
         o=CF.origin(a,self.m,t,edge,k,self.tasks.memo);self.feedback_origins.append(o)
+        if population:
+            self.log(dict(status='population_origin_observed',origin=a.pack_evidence(o),prior=len(prior),paid=self.m.paid))
+            if not prior:return  # no premature commitment; ordinary producers remain
+            batch=a.seq(*(*prior,o)[-PF.MAX_BATCH:])
+            self.agenda.spawn(t,'information','information-demand',a.call('worklet/population-collect',batch,a.seq()),j.priority)
+            return True
         none=a.atom(None)
         self.agenda.spawn(t,'information','information-demand',a.call('worklet/completion-feedback',o,none,none,none,a.atom(0)),j.priority)
         self.log(dict(status='completion_feedback_generated',origin=a.pack_evidence(o),paid=self.m.paid))
         return True
+
+    def population_collect(self,j):
+        a=self.a;m=self.m;batch,rows=O.need(j.state,'worklet/population-collect',2)
+        if len(rows.args)<len(batch.args):
+            o=batch.args[len(rows.args)];q=o.args[3]
+            kind,r=self._need_task(j,q,record=True)
+            if kind in ('pending','open'):return
+            if kind!='solved':self.finish_job(j,'population source '+kind);return
+            p=CT.checked(a,m,q,r,self.tasks.memo)
+            if p.args[2] is a.symbol('complete'):
+                self.log(dict(status='population_original_checked',origin=a.pack_evidence(o),receipt=a.pack_evidence(r),paid=m.paid))
+                self.settle(j,CF.close(a,m,o,r,self.tasks.memo));return
+            j.state=a.call('worklet/population-collect',batch,a.seq(*rows.args,r));return
+        q=PF.request(a,j.task,rows.args)
+        kind,r=self._need_task(j,q,record=True)
+        if kind in ('pending','open'):return
+        if kind!='solved':self.finish_job(j,'population profile '+kind);return
+        self.log(dict(status='population_comparison_used',batch=a.pack_evidence(batch),result=a.pack_evidence(r),paid=m.paid))
+        count=0
+        for proposal in r.args[2].args[7].args:
+            o=next((x for x in batch.args if x.args[3] is proposal.args[0].args[0]),None)
+            if o is None:raise Invalid('population proposal lacks origin')
+            try:fresh=PF.revised(a,m,o,r,proposal,self.tasks.memo)
+            except Invalid:continue
+            if any(x.args[0] is o and x.args[3] is fresh for x in self.population_launches):continue
+            row=a.call('population/launch',o,r,proposal,fresh);self.population_launches.append(row);count+=1
+            self.agenda.spawn(j.task,'information','information-demand',a.call('worklet/population-attempt',row,a.atom(None)),j.priority)
+            self.log(dict(status='population_revision_launched',launch=a.pack_evidence(row),paid=m.paid))
+        # Source/call-tree revision is a competing opportunity now that
+        # actual distinct partial interfaces were compared, not a reward
+        # for exhausting an irrelevant proof of one early construction.
+        if 'compose-revision' not in self.agenda.groups[j.task].producers:
+            for o in reversed(batch.args):
+                for key,offer in self.composed_choices.retired.items():
+                    if offer.args[0] is not j.task or offer.args[7] is not o.args[1]:continue
+                    rev=self.composed_choices.revise_key(key,o.args[2].atom,self.tasks.memo,self.tasks.unresolved)
+                    if rev is not None:
+                        self.agenda.spawn(j.task,'compose-revision','producer',a.call('worklet/composed-choice',rev,a.atom(0)),j.priority)
+                        self.log(dict(status='population_constructor_revision',batch=a.pack_evidence(batch),result=a.pack_evidence(r),observation=a.pack_evidence(rev.args[4]),paid=m.paid))
+                        self.log(dict(status='construction_revision_generated',evidence=a.pack_evidence(rev.args[4]),plans=len(rev.args[3].args),paid=m.paid))
+                        break
+                if 'compose-revision' in self.agenda.groups[j.task].producers:break
+        self.finish_job(j,None if count else 'population no fresh interface')
+
+    def population_attempt(self,j):
+        a=self.a;m=self.m;launch,receipt=O.need(j.state,'worklet/population-attempt',2)
+        o,profile,proposal,q=O.need(launch,'population/launch',4)
+        if receipt is a.atom(None):
+            kind,r=self._need_task(j,q,record=True)
+            if kind in ('open','pending'):return
+            if kind!='solved' or CT.checked(a,m,q,r,self.tasks.memo).args[2] is not a.symbol('complete'):
+                self.log(dict(status='population_revision_bounded',launch=a.pack_evidence(launch),reason=kind,paid=m.paid))
+                self.finish_job(j,'population revised task bounded');return
+            proof=CF.close(a,m,o,r,self.tasks.memo)
+            self.log(dict(status='population_revision_checked',launch=a.pack_evidence(launch),receipt=a.pack_evidence(r),proof=a.pack_evidence(proof),paid=m.paid))
+            j.state=a.call('worklet/population-attempt',launch,r);return
+        # Learn from an actual completed interface, instead of requiring
+        # a synthesized executor before the revised construction runs.
+        d=CF.demand(a,j.task,q);kind,r=self._need_task(j,d,record=True)
+        if kind in ('open','pending'):return
+        if kind=='solved':
+            name,checked=CF.acquired(a,d,r,self.tasks.memo)
+            if checked is not receipt:raise Invalid('population learned foreign return')
+            self.log(dict(status='population_executor_acquired',launch=a.pack_evidence(launch),receipt=a.pack_evidence(receipt),definition=a.pack_evidence(name),synthesis=a.pack_evidence(r),paid=m.paid))
+        else:self.log(dict(status='population_executor_bounded',launch=a.pack_evidence(launch),reason=kind,paid=m.paid))
+        self.settle(j,CF.close(a,m,o,receipt,self.tasks.memo))
 
     def feedback_step(self,j):
         a=self.a;m=self.m;none=a.atom(None)
@@ -738,6 +822,10 @@ class Discovery:
         return result
 
     def information_profile_step(self,j):
+        if j.task.op==PF.KIND:
+            r=self.tasks.complete_population(j.task)
+            self.log(dict(status='population_profile_checked',task=self.a.pack_evidence(j.task),result=self.a.pack_evidence(r),paid=self.m.paid))
+            self.close_group(j.task,j);self._wake_completed();return
         if j.task.op in CF.KINDS:
             r=self.tasks.complete_feedback(j.task)
             self.log(dict(status='completion_feedback_profile_checked',task=self.a.pack_evidence(j.task),result=self.a.pack_evidence(r),paid=self.m.paid))
@@ -757,6 +845,8 @@ class Discovery:
         self.close_group(j.task,j);self._wake_completed()
 
     def information_demand_step(self,j):
+        if j.state.op=='worklet/population-collect':self.population_collect(j);return
+        if j.state.op=='worklet/population-attempt':self.population_attempt(j);return
         if j.state.op=='worklet/completion-feedback':self.feedback_step(j);return
         a=self.a;q,r,plans,i,rows,rep,stage=O.need(j.state,'worklet/information-demand',7);none=a.atom(None)
         if r is none:
@@ -903,7 +993,9 @@ class Discovery:
         except Invalid as exc:self.finish_job(j,'completion guard '+str(exc));return
         # Explicit checked task-interface requests do not need another
         # synthesized projection of the exact request descriptor.
-        kind,r=self._need_task(j,q,record=True)
+        if self.config.get('population_feedback',False) and any(o.args[3] is t for o in self.feedback_origins) and q in self.tasks.unresolved:
+            kind,r='unresolved',None
+        else:kind,r=self._need_task(j,q,record=True)
         if kind in ('open','pending'):return
         if kind=='solved' and q is not t.args[1]:
             j.state=a.call('worklet/completion',a.seq(*rows.args,r))
@@ -1398,7 +1490,7 @@ class Discovery:
         meta=a.call('meta/state',a.atom(self.meta_attempted),self.meta_job or none,a.atom(self.meta_lease),
                     self.meta_incumbent or none,self.meta_selection or none,a.atom(self.meta_used))
         return a.call('search/v212-fusion-snapshot',self.task,self.root,self.root_task,
-            self.growth.snapshot(),a.call('library/program-bundle',self.learn.snapshot(),self.recursive.snapshot(),*((self.services.snapshot(),) if self.services.has_state() else ()),*((self.choices.snapshot(),) if self.choices.has_state() else ()),*((self.goal_choices.snapshot(),) if self.goal_choices.has_state() else ()),*((self.composed_choices.snapshot(),) if self.composed_choices.has_state() else ()),*((a.call('library/feedback-state',a.seq(*self.feedback_origins)),) if self.feedback_origins else ())),self.agenda.snapshot(),self.tasks.snapshot(),
+            self.growth.snapshot(),a.call('library/program-bundle',self.learn.snapshot(),self.recursive.snapshot(),*((self.services.snapshot(),) if self.services.has_state() else ()),*((self.choices.snapshot(),) if self.choices.has_state() else ()),*((self.goal_choices.snapshot(),) if self.goal_choices.has_state() else ()),*((self.composed_choices.snapshot(),) if self.composed_choices.has_state() else ()),*((a.call('library/feedback-state',a.seq(*self.feedback_origins),*((a.seq(*self.population_launches),) if self.config.get('population_feedback',False) else ())),) if self.feedback_origins else ())),self.agenda.snapshot(),self.tasks.snapshot(),
             self.frontier.snapshot(),(a.call('evidence/equality-runtime',self.equivalence.snapshot(),self.class_matches.snapshot()) if self.class_matches.has_state() else self.equivalence.snapshot()),
             a.seq(*(a.seq(t,a.datum(d)) for t,d in self.fail_scope.items())),
             a.datum(self.stats()),self.certificate if self.certificate is not None else a.atom(None),a.cache_state(),
@@ -1477,14 +1569,22 @@ class Discovery:
             if coordinator.kind not in ('policy-request','portfolio-request') or coordinator.lane!='meta' or coordinator.task is not root_task:
                 raise Invalid('checkpoint foreign coordinator')
         obj.frontier=ProofFrontier.restore(a,m,config['frontier_states'],frontier)
-        obj.feedback_origins=[]
+        obj.feedback_origins=[];obj.population_launches=[]
         if (wire:=extras.get('library/feedback-state')) is not None:
-            origins,=O.need(wire,'library/feedback-state',1)
-            if not config.get('completion_feedback',False) or origins.kind!='tuple' or not 1<=len(origins.args)<=CF.MAX_ORIGINS:raise Invalid('feedback origin cap')
+            population=config.get('population_feedback',False)
+            fields=O.need(wire,'library/feedback-state',2 if population else 1);origins=fields[0]
+            if not config.get('completion_feedback',False) or origins.kind!='tuple' or not 1<=len(origins.args)<=(PF.MAX_ORIGINS if population else CF.MAX_ORIGINS):raise Invalid('feedback origin cap')
             for o in origins.args:
                 t0,*_=CF.origin_parts(a,a,o,obj.tasks.memo,obj.frontier)
-                if any(x.args[0] is t0 for x in obj.feedback_origins):raise Invalid('duplicate feedback anchor')
+                if o in obj.feedback_origins or sum(x.args[0] is t0 for x in obj.feedback_origins)>=(PF.MAX_ANCHOR if population else 1):raise Invalid('duplicate or excessive feedback anchor')
                 obj.feedback_origins.append(o)
+            if population:
+                launched=fields[1]
+                if launched.kind!='tuple' or len(launched.args)>PF.MAX_ORIGINS*PF.MAX_PROPOSALS:raise Invalid('population launch cap')
+                for row in launched.args:
+                    o,r,proposal,q=O.need(row,'population/launch',4)
+                    if o not in obj.feedback_origins or any(x.args[0] is o and x.args[3] is q for x in obj.population_launches) or PF.revised(a,a,o,r,proposal,obj.tasks.memo) is not q:raise Invalid('foreign population launch')
+                    obj.population_launches.append(row)
         obj.information=I.Book.restore(a,m,information,obj.frontier,obj.tasks.memo) if information is not None else I.Book(a,m)
         obj.interfaces=IR.Book.restore(a,m,interface_wire,obj.tasks.memo)
         for q in (*obj.tasks.active,*obj.tasks.memo,*obj.tasks.unresolved):
@@ -1525,7 +1625,7 @@ class Discovery:
             raise Invalid('bounded outcome scope')
         if obj.tasks.completed:raise Invalid('checkpoint contains undelivered completions')
         if obj.tasks.goal(root_task) is not root:raise Invalid('root proof binding')
-        if set(obj.agenda.groups)!={t for t in obj.tasks.active if t.op in ('task/prove','task/return','task/support','task/policy','task/portfolio','task/build','task/service','task/repair','task/recursive-call','task/information','task/representation','task/synthesize','task/construction-policy',CT.KIND,*CF.KINDS,*ST.KINDS)}:
+        if set(obj.agenda.groups)!={t for t in obj.tasks.active if t.op in ('task/prove','task/return','task/support','task/policy','task/portfolio','task/build','task/service','task/repair','task/recursive-call','task/information','task/representation','task/synthesize','task/construction-policy',CT.KIND,*CF.KINDS,PF.KIND,*ST.KINDS)}:
             raise Invalid('checkpoint task/worklet groups mismatch')
         stats=a.value(statistics);obj.repair_attempted=stats['repair_attempted']
         if type(obj.repair_attempted) is not bool:raise Invalid('checkpoint repair flag')
@@ -1616,6 +1716,9 @@ class Discovery:
                 if r1 is not none:
                     if r0 is none:raise Invalid('checkpoint trial order')
                     M.trial_parts(a,j.task,r1,candidate)
+            elif j.kind=='information-profile' and j.task.op==PF.KIND:
+                if j.lane!='information' or j.state is not a.call('worklet/population-profile') or j.status=='waiting':raise Invalid('checkpoint population profile worklet')
+                PF.parts(a,a,j.task,obj.tasks.memo)
             elif j.kind=='information-profile' and j.task.op in CF.KINDS:
                 if j.lane!='information' or j.state is not a.call('worklet/completion-profile') or j.status=='waiting':raise Invalid('checkpoint feedback profile worklet')
                 CF.parts(a,a,j.task,obj.tasks.memo)
@@ -1625,6 +1728,21 @@ class Discovery:
             elif j.kind=='representation-profile':
                 if j.lane!='information' or not RP.admitted(a,j.task,obj.tasks.memo,obj.information.offers) or j.state is not a.call('worklet/representation-profile') or j.status=='waiting':
                     raise Invalid('checkpoint representation profile')
+            elif j.kind=='information-demand' and j.state.op=='worklet/population-collect':
+                batch,rows=O.need(j.state,'worklet/population-collect',2)
+                prior=tuple(o for o in obj.feedback_origins if o.args[0] is j.task)
+                if j.lane!='information' or not config.get('population_feedback',False) or batch.kind!='tuple' or rows.kind!='tuple' or not 2<=len(batch.args)<=PF.MAX_BATCH or len(rows.args)>len(batch.args) or not any(prior[i:i+len(batch.args)]==batch.args for i in range(len(prior))):raise Invalid('checkpoint population batch')
+                for o,r in zip(batch.args,rows.args):
+                    if CT.checked(a,a,o.args[3],r,obj.tasks.memo).args[2] is not a.symbol('bounded'):raise Invalid('checkpoint population bounded source')
+                need=batch.args[len(rows.args)].args[3] if len(rows.args)<len(batch.args) else PF.request(a,j.task,rows.args)
+            elif j.kind=='information-demand' and j.state.op=='worklet/population-attempt':
+                row,receipt=O.need(j.state,'worklet/population-attempt',2)
+                if j.lane!='information' or row not in obj.population_launches or row.args[0].args[0] is not j.task:raise Invalid('checkpoint population attempt')
+                q=row.args[3]
+                if receipt is none:need=q
+                else:
+                    if CT.checked(a,a,q,receipt,obj.tasks.memo).args[2] is not a.symbol('complete'):raise Invalid('checkpoint population complete receipt')
+                    need=CF.demand(a,j.task,q)
             elif j.kind=='information-demand' and j.state.op=='worklet/completion-feedback':
                 o,source,info,rep,i=O.need(j.state,'worklet/completion-feedback',5)
                 if j.lane!='information' or o not in obj.feedback_origins or o.args[0] is not j.task or type(i.atom) is not int or i.atom<0:raise Invalid('checkpoint feedback consumer')
@@ -1853,6 +1971,8 @@ class Discovery:
             task_fragment_closed=len(self.fragments.closed))
         if self.composed_choices.enabled:
             out.update(composition_demands=len(self.composed_choices.demands),composition_offers=len(self.composed_choices.offers),composition_uses=len(self.composed_choices.used))
+        if self.config.get('population_feedback',False):
+            out.update(population_profiles=sum(q.op==PF.KIND for q in self.tasks.memo),population_launches=len(self.population_launches))
         if self.config.get('completion_feedback',False):
             out.update(completion_feedback_origins=len(self.feedback_origins),completion_feedback_information=sum(q.op==CF.INFO for q in self.tasks.memo),completion_feedback_representation=sum(q.op==CF.REP for q in self.tasks.memo))
         if self.composed_choices.revision:
