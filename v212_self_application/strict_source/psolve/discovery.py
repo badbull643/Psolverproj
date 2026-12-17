@@ -19,14 +19,14 @@ from .alias_evidence import AliasEvidence
 from .program_kernel import Invalid
 from .residual_unified import Stop
 from . import completion_tasks as CT, completion_feedback as CF, completion_population as PF
-from . import proof_transfer as PT, durable_fragments as DF
+from . import proof_transfer as PT, durable_fragments as DF, induced_interfaces as IF
 
 
 class Discovery:
     def __init__(self,a,m,task,config):
         self.a,self.m,self.task,self.config=a,m,task,config
         a.evidence_enabled=config.get('structural_representation_optimization',True)
-        self.choices=CL.Book(a,m,config['library_cap'],config.get('construction_learning',False),config.get('durable_fragments',False))
+        self.choices=CL.Book(a,m,config['library_cap'],config.get('construction_learning',False),config.get('durable_fragments',False),config.get('induced_interfaces',False))
         self.goal_choices=GD.Book(a,m,config.get('goal_construction',False))
         self.composed_choices=CO.Book(a,m,config.get('construction_composition',False),config.get('construction_revision',False))
         self.growth=None;self.learn=L.Programs(a,m,config['library_cap']);self.recursive=R.Book(a,m);self.information=I.Book(a,m);self.services=SL.Book(a,m,config['library_cap'])
@@ -59,6 +59,11 @@ class Discovery:
     def log(self,event):self.events.append(event)
 
     def revision(self):return len(self.learn.entries)+len(self.growth.defs)+len(self.recursive.entries)
+
+    def proof_plans(self,t):
+        a,m,cat=self.a,self.m,self.choices.inherited
+        if self.config.get('induced_interfaces',False):return IF.plans(a,m,t,cat,self.config.get('induced_hypotheses',True))
+        return (DF if self.config.get('durable_fragments',False) else PT).plans(a,m,t,cat)
 
     def open_group(self,t,depth,priority):
         a=self.a;g=self.tasks.goal(t);self.m.pay('agenda_open')
@@ -148,11 +153,15 @@ class Discovery:
             # remain ready and compete after the structural priority credit.
             priority+=R.PROBE_CREDIT
         if self.config.get('proof_transfer',False) and t is self.root_task and self.choices.inherited is not CL.empty(a):
-            try:plans=(DF if self.config.get('durable_fragments',False) else PT).plans(a,self.m,t,self.choices.inherited)
+            try:plans=self.proof_plans(t)
             except Invalid:plans=a.seq()
             if plans.args:
                 self.agenda.spawn(t,'proof-transfer','producer',a.call('worklet/proof-transfer',plans,a.atom(0)),priority)
                 self.log(dict(status='proof_transfer_offered',task=a.pack_evidence(t),plans=a.pack_evidence(plans),paid=self.m.paid))
+                if self.config.get('induced_interfaces',False) and any(not row.args[5].atom for plan in plans.args for row in plan.args[5].args):
+                    # A bounded paid-priority opportunity for actual incomplete interfaces.
+                    # Other worklets remain runnable; no route is pruned.
+                    priority+=IF.PROBE_CREDIT
         rules=[]
         for rule in Q.HEADS:
             self.m.pay('agenda_rule_head')
@@ -356,7 +365,7 @@ class Discovery:
         plans,i=O.need(j.state,'worklet/proof-transfer',2)
         if i.atom>=len(plans.args):self.finish_job(j);return
         plan=plans.args[i.atom];before=m.paid
-        try:receipt=(DF if self.config.get('durable_fragments',False) else PT).execute(a,m,j.task,self.choices.inherited,plan)
+        try:receipt=(IF if self.config.get('induced_interfaces',False) else DF if self.config.get('durable_fragments',False) else PT).execute(a,m,j.task,self.choices.inherited,plan)
         except Invalid as exc:
             j.state=a.call('worklet/proof-transfer',plans,a.atom(i.atom+1))
             self.log(dict(status='proof_transfer_refused',plan=a.pack_evidence(plan),reason=str(exc),execution_paid=m.paid-before,paid=m.paid));return
@@ -364,6 +373,8 @@ class Discovery:
         self.settle(j,receipt.args[2],learned=True)
         record=self.tasks.memo[j.task]
         if record.args[2] is not receipt.args[2]:raise Invalid('transfer result binding')
+        if self.config.get('induced_interfaces',False):
+            self.choices.induced_use=a.call('induction/use',self.choices.inherited,receipt)
         self.log(dict(status='proof_transfer_used',receipt=a.pack_evidence(receipt),result=a.pack_evidence(record),paid=m.paid))
 
     def primitive(self,j):
@@ -1580,11 +1591,12 @@ class Discovery:
             obj.contexts[space.c]=space
         obj.agenda=Worklets.restore(a,m,config['frontier_states'],obj.log,agenda,checked_continuations=config.get('checked_continuations',False),memo=obj.tasks.memo)
         obj.goal_choices=GD.Book.restore(a,m,config.get('goal_construction',False),goal_wire,obj.tasks.memo,obj.agenda,config.get('goal_revision',False),config.get('body_feedback',False))
-        obj.choices=CL.Book.restore(a,m,config['library_cap'],config.get('construction_learning',False),choice_wire,obj.tasks.memo,obj.agenda,trusted_choices,cert,config.get('durable_fragments',False))
+        obj.choices=CL.Book.restore(a,m,config['library_cap'],config.get('construction_learning',False),choice_wire,obj.tasks.memo,obj.agenda,trusted_choices,cert,config.get('durable_fragments',False),config.get('induced_interfaces',False))
         obj.composed_choices=CO.Book.restore(a,m,config.get('construction_composition',False),composed_wire,obj.tasks.memo,obj.agenda,obj.choices.entries,config.get('construction_revision',False))
         inherited_entries=CL.catalogue_parts(obj.choices.inherited)[1]
         for entry in obj.choices.entries:
             if entry.op=='definition/choice-origin-single' and entry not in inherited_entries and entry.args[3] not in obj.goal_choices.used.values():raise Invalid('unobserved goal construction origin')
+            if entry.op=='definition/choice-origin-induced' and entry not in inherited_entries and entry.args[3] is not obj.choices.induced_use:raise Invalid('unobserved induced construction origin')
             if entry.op=='definition/choice-origin-composed' and entry not in inherited_entries and entry.args[3] not in obj.composed_choices.used.values():raise Invalid('unobserved composed construction origin')
         attempted,job,lease,inc,selection,used=O.need(meta,'meta/state',6);none=a.atom(None)
         if type(attempted.atom) is not bool or type(used.atom) is not bool or type(lease.atom) is not int or not 0<=lease.atom<=M.HORIZON:
@@ -1962,7 +1974,7 @@ class Discovery:
                         raise Invalid('checkpoint primitive producer')
                 elif j.lane=='proof-transfer':
                     ps,i=O.need(j.state,'worklet/proof-transfer',2)
-                    if not config.get('proof_transfer',False) or j.task is not root_task or ps is not (DF if config.get('durable_fragments',False) else PT).plans(a,m,j.task,obj.choices.inherited) or not ps.args or type(i.atom) is not int or not 0<=i.atom<=len(ps.args):raise Invalid('checkpoint proof transfer producer')
+                    if not config.get('proof_transfer',False) or j.task is not root_task or ps is not obj.proof_plans(j.task) or not ps.args or type(i.atom) is not int or not 0<=i.atom<=len(ps.args):raise Invalid('checkpoint proof transfer producer')
                 elif j.lane in ('goal','goal-revision'):
                     space,i=O.need(j.state,'worklet/goal-choice',2)
                     if not obj.goal_choices.valid_space(j.task,space) or j.lane!=('goal-revision' if GD.is_revision(space.args[1]) else 'goal') or type(i.atom) is not int or not 0<=i.atom<=len(space.args[2].args):raise Invalid('checkpoint goal producer')

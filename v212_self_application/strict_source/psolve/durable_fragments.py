@@ -100,8 +100,12 @@ def verify_bundles(a,m,entries,bundles):
     if len(bundles)>MAX_BUNDLES:raise Invalid('fragment bundle cap')
     seen=set();last=-1
     for bundle in bundles:
-        e,contract,fs=O.need(bundle,'definition/fragment-bundle',3)
-        if e not in entries or e in seen or entries.index(e)<=last or compile_origin(a,m,e) is not bundle:
+        if bundle.op=='definition/induced-bundle':
+            from . import induced_interfaces as IF
+            compiler=IF.compile_origin
+        else:compiler=compile_origin
+        e,contract,fs=O.need(bundle,bundle.op,3)
+        if e not in entries or e in seen or entries.index(e)<=last or compiler(a,m,e) is not bundle:
             raise Invalid('unverified fragment origin')
         seen.add(e);last=entries.index(e)
     return bundles

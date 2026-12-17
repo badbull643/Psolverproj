@@ -597,6 +597,7 @@ class Curriculum:
                 if receipt not in old_receipts and (role.atom not in ('train','practice') or owner is not q or ordinal.atom!=i):raise Invalid('foreign curriculum receipt')
             oldx,olde=CL.catalogue_parts(choice_catalogue(a,prior));newx,newe=CL.catalogue_parts(choice_catalogue(a,new))
             oldb=DF.catalogue_bundles(choice_catalogue(a,prior));newb=DF.catalogue_bundles(choice_catalogue(a,new))
+            if any((b.op=='definition/induced-bundle')!=config.get('induced_interfaces',False) for b in newb):raise Invalid('foreign curriculum interface mode')
             if newb[:len(oldb)]!=oldb or (newb and not config.get('durable_fragments',False)) or any(b.args[0] not in newe[len(olde):] for b in newb[len(oldb):]):raise Invalid('fragment history lineage')
             if newx[:len(oldx)]!=oldx or newe[:len(olde)]!=olde:raise Invalid('changed construction catalogue lineage')
             if newx[len(oldx):]:
