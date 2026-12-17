@@ -248,6 +248,7 @@ class Discovery:
         if consumed is not None:self.log(dict(status='construction_choice_used',evidence=a.pack_evidence(consumed),paid=m.paid))
         used=self.goal_choices.consume(j,record,self.tasks.memo)
         if used is not None:self.log(dict(status='goal_construction_used',evidence=a.pack_evidence(used),paid=m.paid))
+        if used is not None and j.lane=='goal-revision':self.log(dict(status='goal_revision_used',evidence=a.pack_evidence(used),paid=m.paid))
         composed=self.composed_choices.consume(j,record,self.tasks.memo)
         if composed is not None:self.log(dict(status='construction_composition_used',evidence=a.pack_evidence(composed),paid=m.paid))
         if p.op!='proof/step' and t.op=='task/prove' and g.op=='term/eq' and self.class_matches.observe(record,self.tasks.memo):
@@ -297,6 +298,7 @@ class Discovery:
         if goal is not None:
             o=self.goal_choices.offer(child,*goal)
             self.log(dict(status='goal_construction_proposed',offer=a.pack_evidence(o),paid=m.paid))
+            if child.lane=='goal-revision':self.log(dict(status='goal_revision_proposed',offer=a.pack_evidence(o),paid=m.paid))
         if composition is not None:
             o=self.composed_choices.offer(child,*composition,self.tasks.memo)
             self.log(dict(status='construction_composition_proposed',offer=a.pack_evidence(o),paid=m.paid))
@@ -649,6 +651,11 @@ class Discovery:
         if kind!='solved':self.finish_job(j,'population profile '+kind);return
         self.log(dict(status='population_comparison_used',batch=a.pack_evidence(batch),result=a.pack_evidence(r),paid=m.paid))
         count=0
+        if self.config.get('goal_revision',False):
+            space=self.goal_choices.revise(j.task,batch,r,self.tasks.memo)
+            if space is not None:
+                self.agenda.spawn(j.task,'goal-revision','producer',a.call('worklet/goal-choice',space,a.atom(0)),j.priority)
+                self.log(dict(status='goal_revision_generated',space=a.pack_evidence(space),population=a.pack_evidence(r),paid=m.paid))
         for proposal in r.args[2].args[7].args:
             o=next((x for x in batch.args if x.args[3] is proposal.args[0].args[0]),None)
             if o is None:raise Invalid('population proposal lacks origin')
@@ -1442,7 +1449,7 @@ class Discovery:
         if j.kind=='producer':
             if j.lane=='primitive':self.primitive(j)
             elif j.lane=='repair':self.repair_step(j)
-            elif j.lane=='goal':self.goal_producer(j)
+            elif j.lane in ('goal','goal-revision'):self.goal_producer(j)
             elif j.lane in ('compose','compose-revision'):self.composition_producer(j)
             elif j.lane=='context':self.context_producer(j)
             else:self.library_producer(j)
@@ -1540,7 +1547,7 @@ class Discovery:
             if space.c in obj.contexts or space.c is C.empty(a):raise Invalid('foreign context space')
             obj.contexts[space.c]=space
         obj.agenda=Worklets.restore(a,m,config['frontier_states'],obj.log,agenda,checked_continuations=config.get('checked_continuations',False),memo=obj.tasks.memo)
-        obj.goal_choices=GD.Book.restore(a,m,config.get('goal_construction',False),goal_wire,obj.tasks.memo,obj.agenda)
+        obj.goal_choices=GD.Book.restore(a,m,config.get('goal_construction',False),goal_wire,obj.tasks.memo,obj.agenda,config.get('goal_revision',False))
         obj.choices=CL.Book.restore(a,m,config['library_cap'],config.get('construction_learning',False),choice_wire,obj.tasks.memo,obj.agenda,trusted_choices,cert)
         obj.composed_choices=CO.Book.restore(a,m,config.get('construction_composition',False),composed_wire,obj.tasks.memo,obj.agenda,obj.choices.entries,config.get('construction_revision',False))
         inherited_entries=CL.catalogue_parts(obj.choices.inherited)[1]
@@ -1640,10 +1647,10 @@ class Discovery:
             if j.kind=='edge':
                 edge,k=O.need(j.state,'worklet/edge',2)
                 rule,payload,needs=O.need(edge,'agenda/edge',3)
-                if j.lane not in ('primitive','context','repair','choice','goal','compose','compose-revision') or rule.kind!='symbol' or rule.atom not in (*Q.HEADS,*C.CONTEXT_RULES,C.TRANSPORT_RULE) or payload.kind!='tuple' or needs.kind!='tuple' or type(k.atom) is not int or not 0<=k.atom<=len(needs.args):
+                if j.lane not in ('primitive','context','repair','choice','goal','compose','compose-revision','goal-revision') or rule.kind!='symbol' or rule.atom not in (*Q.HEADS,*C.CONTEXT_RULES,C.TRANSPORT_RULE) or payload.kind!='tuple' or needs.kind!='tuple' or type(k.atom) is not int or not 0<=k.atom<=len(needs.args):
                     raise Invalid('checkpoint inference continuation')
                 if j.lane=='choice' and j.key not in obj.choices.offers:raise Invalid('unadmitted choice edge')
-                if j.lane=='goal' and j.key not in obj.goal_choices.offers:raise Invalid('unadmitted goal edge')
+                if j.lane in ('goal','goal-revision') and j.key not in obj.goal_choices.offers:raise Invalid('unadmitted goal edge')
                 if j.lane in ('compose','compose-revision') and j.key not in obj.composed_choices.offers:raise Invalid('unadmitted composed edge')
                 if j.lane=='repair':
                     if j.task is not root_task or rule.atom!='exists-intro' or not repair_tasks or repair_tasks[0] not in obj.tasks.memo:
@@ -1917,9 +1924,9 @@ class Discovery:
                     cursor,wcursor,specific,fallback=a.value(st)
                     if rs.kind!='tuple' or type(cursor) is not int or not 0<=cursor<=len(rs.args) or type(wcursor) is not int or wcursor<0 or type(specific) is not bool or type(fallback) is not bool:
                         raise Invalid('checkpoint primitive producer')
-                elif j.lane=='goal':
+                elif j.lane in ('goal','goal-revision'):
                     space,i=O.need(j.state,'worklet/goal-choice',2)
-                    if obj.goal_choices.demands.get(j.task) is not space or type(i.atom) is not int or not 0<=i.atom<=len(space.args[2].args):raise Invalid('checkpoint goal producer')
+                    if not obj.goal_choices.valid_space(j.task,space) or j.lane!=('goal-revision' if space.args[1].op=='goal/revision-demand' else 'goal') or type(i.atom) is not int or not 0<=i.atom<=len(space.args[2].args):raise Invalid('checkpoint goal producer')
                 elif j.lane=='context':
                     space=obj.contexts.get(obj.tasks.context(j.task))
                     if space is None:raise Invalid('context producer checkpoint scope')
