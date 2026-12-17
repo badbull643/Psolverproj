@@ -19,7 +19,7 @@ from .alias_evidence import AliasEvidence
 from .program_kernel import Invalid
 from .residual_unified import Stop
 from . import completion_tasks as CT, completion_feedback as CF, completion_population as PF
-from . import proof_transfer as PT, durable_fragments as DF, induced_interfaces as IF
+from . import proof_transfer as PT, durable_fragments as DF, induced_interfaces as IF, hypothesis_runtime as HR
 
 
 class Discovery:
@@ -156,12 +156,18 @@ class Discovery:
             try:plans=self.proof_plans(t)
             except Invalid:plans=a.seq()
             if plans.args:
-                self.agenda.spawn(t,'proof-transfer','producer',a.call('worklet/proof-transfer',plans,a.atom(0)),priority)
+                if self.config.get('hypothesis_program',False):
+                    state=HR.initial(a,self.m,t,self.choices.inherited,plans,self.config.get('hypothesis_policy',False))
+                    self.agenda.spawn(t,'proof-transfer','producer',state,priority)
+                    self.log(dict(status='hypothesis_policy_selected',task=a.pack_evidence(t),policy=a.pack_evidence(state.args[1]),paid=self.m.paid))
+                    priority+=state.args[1].args[3].atom
+                else:
+                    self.agenda.spawn(t,'proof-transfer','producer',a.call('worklet/proof-transfer',plans,a.atom(0)),priority)
+                    if self.config.get('induced_interfaces',False) and any(not row.args[5].atom for plan in plans.args for row in plan.args[5].args):
+                        # A bounded paid-priority opportunity for actual incomplete interfaces.
+                        # Other worklets remain runnable; no route is pruned.
+                        priority+=IF.PROBE_CREDIT
                 self.log(dict(status='proof_transfer_offered',task=a.pack_evidence(t),plans=a.pack_evidence(plans),paid=self.m.paid))
-                if self.config.get('induced_interfaces',False) and any(not row.args[5].atom for plan in plans.args for row in plan.args[5].args):
-                    # A bounded paid-priority opportunity for actual incomplete interfaces.
-                    # Other worklets remain runnable; no route is pruned.
-                    priority+=IF.PROBE_CREDIT
         rules=[]
         for rule in Q.HEADS:
             self.m.pay('agenda_rule_head')
@@ -362,6 +368,8 @@ class Discovery:
 
     def proof_transfer_producer(self,j):
         a,m=self.a,self.m
+        if self.config.get('hypothesis_program',False):
+            self.hypothesis_program_step(j);return
         plans,i=O.need(j.state,'worklet/proof-transfer',2)
         if i.atom>=len(plans.args):self.finish_job(j);return
         plan=plans.args[i.atom];before=m.paid
@@ -369,7 +377,34 @@ class Discovery:
         except Invalid as exc:
             j.state=a.call('worklet/proof-transfer',plans,a.atom(i.atom+1))
             self.log(dict(status='proof_transfer_refused',plan=a.pack_evidence(plan),reason=str(exc),execution_paid=m.paid-before,paid=m.paid));return
-        self.log(dict(status='proof_transfer_replayed',receipt=a.pack_evidence(receipt),execution_paid=m.paid-before,paid=m.paid))
+        self.consume_transfer(j,receipt,m.paid-before)
+
+    def hypothesis_program_step(self,j):
+        a,m=self.a,self.m
+        plans,policy,failed,active,spent=O.need(j.state,'worklet/hypothesis-program',5)
+        if active is a.atom(None):
+            plan=HR.pick(a,m,plans,policy,failed)
+            if plan is None:self.finish_job(j);return
+            (status,out,observation),cost=HR.measured(a,m,HR.begin,j.task,self.choices.inherited,plan)
+            self.log(dict(status='hypothesis_candidate_started',plan=a.pack_evidence(plan),observation=a.pack_evidence(observation),step_paid=cost,paid=m.paid))
+        else:
+            plan=active.args[0]
+            (status,out,observation),cost=HR.measured(a,m,HR.advance,active)
+            self.log(dict(status='hypothesis_program_step',observation=a.pack_evidence(observation),step=active.args[7].atom+1,step_paid=cost,paid=m.paid))
+        total=spent.atom+cost
+        if status=='active':
+            j.state=HR.state(a,plans,policy,failed,out,total);return
+        if status=='refused':
+            bad=a.call('hypothesis/refusal-record',out,a.atom(total))
+            j.state=HR.state(a,plans,policy,a.seq(*failed.args,bad),None,0)
+            self.log(dict(status='hypothesis_checked_refusal',refusal=a.pack_evidence(bad),paid=m.paid))
+            self.log(dict(status='proof_transfer_refused',plan=a.pack_evidence(plan),reason=out.args[3].atom,execution_paid=total,paid=m.paid));return
+        if status!='checked':raise Invalid('foreign hypothesis program outcome')
+        self.consume_transfer(j,out,total)
+
+    def consume_transfer(self,j,receipt,execution_paid):
+        a,m=self.a,self.m
+        self.log(dict(status='proof_transfer_replayed',receipt=a.pack_evidence(receipt),execution_paid=execution_paid,paid=m.paid))
         self.settle(j,receipt.args[2],learned=True)
         record=self.tasks.memo[j.task]
         if record.args[2] is not receipt.args[2]:raise Invalid('transfer result binding')
@@ -1973,8 +2008,12 @@ class Discovery:
                     if rs.kind!='tuple' or type(cursor) is not int or not 0<=cursor<=len(rs.args) or type(wcursor) is not int or wcursor<0 or type(specific) is not bool or type(fallback) is not bool:
                         raise Invalid('checkpoint primitive producer')
                 elif j.lane=='proof-transfer':
-                    ps,i=O.need(j.state,'worklet/proof-transfer',2)
-                    if not config.get('proof_transfer',False) or j.task is not root_task or ps is not obj.proof_plans(j.task) or not ps.args or type(i.atom) is not int or not 0<=i.atom<=len(ps.args):raise Invalid('checkpoint proof transfer producer')
+                    if not config.get('proof_transfer',False) or j.task is not root_task:raise Invalid('checkpoint proof transfer task')
+                    if config.get('hypothesis_program',False):
+                        HR.validate(a,m,j.task,obj.choices.inherited,obj.proof_plans(j.task),j.state,config.get('hypothesis_policy',False))
+                    else:
+                        ps,i=O.need(j.state,'worklet/proof-transfer',2)
+                        if ps is not obj.proof_plans(j.task) or not ps.args or type(i.atom) is not int or not 0<=i.atom<=len(ps.args):raise Invalid('checkpoint proof transfer producer')
                 elif j.lane in ('goal','goal-revision'):
                     space,i=O.need(j.state,'worklet/goal-choice',2)
                     if not obj.goal_choices.valid_space(j.task,space) or j.lane!=('goal-revision' if GD.is_revision(space.args[1]) else 'goal') or type(i.atom) is not int or not 0<=i.atom<=len(space.args[2].args):raise Invalid('checkpoint goal producer')
