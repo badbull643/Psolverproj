@@ -1,0 +1,153 @@
+{
+  "branches": [
+    {
+      "branch": 0,
+      "claim_ordinal": 0,
+      "mode": "train",
+      "outcome": "certified",
+      "revision_events": {
+        "fragments_acquired": 1,
+        "population_comparison_used": 5,
+        "proof_fragment_acquired": 1
+      },
+      "total_branch_paid": 1099658
+    },
+    {
+      "branch": 1,
+      "claim_ordinal": null,
+      "mode": "train",
+      "outcome": "bounded",
+      "revision_events": {},
+      "total_branch_paid": 34754
+    },
+    {
+      "branch": 2,
+      "claim_ordinal": 1,
+      "mode": "train",
+      "outcome": "certified",
+      "revision_events": {
+        "fragments_acquired": 1,
+        "population_comparison_used": 3,
+        "proof_fragment_acquired": 1
+      },
+      "total_branch_paid": 316118
+    },
+    {
+      "branch": 3,
+      "claim_ordinal": 2,
+      "mode": "train",
+      "outcome": "bounded",
+      "revision_events": {
+        "population_comparison_used": 5
+      },
+      "total_branch_paid": 2785183
+    },
+    {
+      "branch": 4,
+      "claim_ordinal": 3,
+      "mode": "cold",
+      "outcome": "certified",
+      "revision_events": {
+        "fragments_acquired": 2,
+        "population_comparison_used": 5,
+        "proof_fragment_acquired": 1
+      },
+      "total_branch_paid": 1081522
+    },
+    {
+      "branch": 5,
+      "claim_ordinal": 3,
+      "mode": "candidate",
+      "outcome": "certified",
+      "revision_events": {
+        "population_comparison_used": 5
+      },
+      "total_branch_paid": 2417068
+    },
+    {
+      "branch": 6,
+      "claim_ordinal": 4,
+      "mode": "cold",
+      "outcome": "bounded",
+      "revision_events": {
+        "population_comparison_used": 5
+      },
+      "total_branch_paid": 1919939
+    },
+    {
+      "branch": 7,
+      "claim_ordinal": 4,
+      "mode": "candidate",
+      "outcome": "certified",
+      "revision_events": {
+        "proof_transfer_offered": 1,
+        "proof_transfer_replayed": 1,
+        "proof_transfer_used": 1,
+        "transfer_cross_shape_used": 1,
+        "transfer_plans": 1
+      },
+      "total_branch_paid": 49702
+    },
+    {
+      "branch": 8,
+      "claim_ordinal": 5,
+      "mode": "cold",
+      "outcome": "bounded",
+      "revision_events": {
+        "population_comparison_used": 5
+      },
+      "total_branch_paid": 2009680
+    },
+    {
+      "branch": 9,
+      "claim_ordinal": 5,
+      "mode": "candidate",
+      "outcome": "bounded",
+      "revision_events": {
+        "population_comparison_used": 5
+      },
+      "total_branch_paid": 3210842
+    },
+    {
+      "branch": 10,
+      "claim_ordinal": 6,
+      "mode": "cold",
+      "outcome": "bounded",
+      "revision_events": {
+        "population_comparison_used": 5
+      },
+      "total_branch_paid": 1942906
+    },
+    {
+      "branch": 11,
+      "claim_ordinal": 6,
+      "mode": "candidate",
+      "outcome": "bounded",
+      "revision_events": {
+        "population_comparison_used": 5
+      },
+      "total_branch_paid": 2652210
+    }
+  ],
+  "empty_startup_verified": true,
+  "event_counts": {
+    "fragments_acquired": 4,
+    "population_comparison_used": 48,
+    "proof_fragment_acquired": 3,
+    "proof_transfer_offered": 1,
+    "proof_transfer_replayed": 1,
+    "proof_transfer_used": 1,
+    "transfer_cross_shape_used": 1,
+    "transfer_plans": 1
+  },
+  "paid": 19541525,
+  "primary_discovery": false,
+  "proofs_replayed": 5,
+  "replay_status": "replayed_curriculum",
+  "schema": "cp48-exposed-summary-1",
+  "source_sha256": "0c18668a6e2b1a291cd9b316b8ed3de7649d8f660acc93a26abb349823b7461a",
+  "status": "completed",
+  "training_bundles": 2,
+  "training_fragments": 2,
+  "training_recipes": 2
+}

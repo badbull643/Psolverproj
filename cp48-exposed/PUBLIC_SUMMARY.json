@@ -1,0 +1,232 @@
+{
+  "branches": [
+    {
+      "branch": 0,
+      "claim_ordinal": 0,
+      "mode": "train",
+      "outcome": "certified",
+      "revision_events": {
+        "body_proposed": 1,
+        "body_recipes_generated": 1,
+        "body_spaces": 1,
+        "body_used": 1,
+        "fragments_acquired": 1,
+        "goal_revision_generated": 1,
+        "goal_revision_proposed": 1,
+        "goal_revision_used": 1,
+        "population_comparison_used": 3,
+        "proof_fragment_acquired": 1,
+        "recipes_generated": 1
+      },
+      "total_branch_paid": 544474
+    },
+    {
+      "branch": 1,
+      "claim_ordinal": null,
+      "mode": "train",
+      "outcome": "bounded",
+      "revision_events": {},
+      "total_branch_paid": 46301
+    },
+    {
+      "branch": 2,
+      "claim_ordinal": 1,
+      "mode": "train",
+      "outcome": "certified",
+      "revision_events": {
+        "body_recipes_generated": 1,
+        "body_spaces": 1,
+        "fragments_acquired": 1,
+        "goal_revision_generated": 1,
+        "population_comparison_used": 3,
+        "proof_fragment_acquired": 1,
+        "recipes_generated": 1
+      },
+      "total_branch_paid": 328914
+    },
+    {
+      "branch": 3,
+      "claim_ordinal": 2,
+      "mode": "train",
+      "outcome": "certified",
+      "revision_events": {
+        "body_proposed": 1,
+        "body_recipes_generated": 1,
+        "body_spaces": 1,
+        "body_used": 1,
+        "fragments_acquired": 2,
+        "goal_revision_generated": 1,
+        "goal_revision_proposed": 1,
+        "goal_revision_used": 1,
+        "population_comparison_used": 5,
+        "proof_fragment_acquired": 1,
+        "recipes_generated": 1
+      },
+      "total_branch_paid": 2619902
+    },
+    {
+      "branch": 4,
+      "claim_ordinal": 3,
+      "mode": "cold",
+      "outcome": "certified",
+      "revision_events": {
+        "body_proposed": 1,
+        "body_recipes_generated": 1,
+        "body_spaces": 1,
+        "fragments_acquired": 2,
+        "goal_revision_generated": 1,
+        "goal_revision_proposed": 1,
+        "population_comparison_used": 5,
+        "proof_fragment_acquired": 1,
+        "recipes_generated": 1
+      },
+      "total_branch_paid": 877301
+    },
+    {
+      "branch": 5,
+      "claim_ordinal": 3,
+      "mode": "candidate",
+      "outcome": "certified",
+      "revision_events": {
+        "proof_fragment_refused": 1
+      },
+      "total_branch_paid": 244529
+    },
+    {
+      "branch": 6,
+      "claim_ordinal": 4,
+      "mode": "cold",
+      "outcome": "certified",
+      "revision_events": {
+        "body_proposed": 1,
+        "body_recipes_generated": 1,
+        "body_spaces": 1,
+        "body_used": 1,
+        "fragments_acquired": 2,
+        "goal_revision_generated": 1,
+        "goal_revision_proposed": 1,
+        "goal_revision_used": 1,
+        "population_comparison_used": 5,
+        "proof_fragment_acquired": 1,
+        "recipes_generated": 1
+      },
+      "total_branch_paid": 866689
+    },
+    {
+      "branch": 7,
+      "claim_ordinal": 4,
+      "mode": "candidate",
+      "outcome": "certified",
+      "revision_events": {
+        "proof_transfer_offered": 1,
+        "proof_transfer_replayed": 1,
+        "proof_transfer_used": 1,
+        "transfer_cross_shape_used": 1,
+        "transfer_plans": 1
+      },
+      "total_branch_paid": 65208
+    },
+    {
+      "branch": 8,
+      "claim_ordinal": 5,
+      "mode": "cold",
+      "outcome": "certified",
+      "revision_events": {
+        "body_proposed": 1,
+        "body_recipes_generated": 1,
+        "body_spaces": 1,
+        "body_used": 1,
+        "fragments_acquired": 3,
+        "goal_revision_generated": 1,
+        "goal_revision_proposed": 1,
+        "goal_revision_used": 1,
+        "population_comparison_used": 5,
+        "proof_fragment_acquired": 1,
+        "recipes_generated": 1
+      },
+      "total_branch_paid": 995503
+    },
+    {
+      "branch": 9,
+      "claim_ordinal": 5,
+      "mode": "candidate",
+      "outcome": "certified",
+      "revision_events": {
+        "proof_transfer_offered": 1,
+        "proof_transfer_replayed": 1,
+        "proof_transfer_used": 1,
+        "transfer_cross_shape_used": 1,
+        "transfer_plans": 1
+      },
+      "total_branch_paid": 89675
+    },
+    {
+      "branch": 10,
+      "claim_ordinal": 6,
+      "mode": "cold",
+      "outcome": "bounded",
+      "revision_events": {
+        "body_blocked_premise_0": 2,
+        "body_proposed": 2,
+        "body_recipes_generated": 2,
+        "body_spaces": 1,
+        "goal_revision_generated": 1,
+        "goal_revision_proposed": 2,
+        "population_comparison_used": 5,
+        "recipes_generated": 2,
+        "revision_blocked_premise_0": 2
+      },
+      "total_branch_paid": 1937829
+    },
+    {
+      "branch": 11,
+      "claim_ordinal": 6,
+      "mode": "candidate",
+      "outcome": "bounded",
+      "revision_events": {
+        "body_blocked_premise_0": 1,
+        "body_proposed": 2,
+        "body_recipes_generated": 2,
+        "body_spaces": 1,
+        "goal_revision_generated": 1,
+        "goal_revision_proposed": 2,
+        "population_comparison_used": 5,
+        "recipes_generated": 2,
+        "revision_blocked_premise_0": 1
+      },
+      "total_branch_paid": 2935344
+    }
+  ],
+  "empty_startup_verified": true,
+  "event_counts": {
+    "body_blocked_premise_0": 3,
+    "body_proposed": 9,
+    "body_recipes_generated": 10,
+    "body_spaces": 8,
+    "body_used": 4,
+    "fragments_acquired": 11,
+    "goal_revision_generated": 8,
+    "goal_revision_proposed": 9,
+    "goal_revision_used": 4,
+    "population_comparison_used": 36,
+    "proof_fragment_acquired": 6,
+    "proof_fragment_refused": 1,
+    "proof_transfer_offered": 2,
+    "proof_transfer_replayed": 2,
+    "proof_transfer_used": 2,
+    "recipes_generated": 10,
+    "revision_blocked_premise_0": 3,
+    "transfer_cross_shape_used": 2,
+    "transfer_plans": 2
+  },
+  "paid": 11576872,
+  "primary_discovery": false,
+  "proofs_replayed": 9,
+  "replay_status": "replayed_curriculum",
+  "schema": "cp48-exposed-summary-1",
+  "source_sha256": "0c18668a6e2b1a291cd9b316b8ed3de7649d8f660acc93a26abb349823b7461a",
+  "status": "completed",
+  "training_bundles": 3,
+  "training_fragments": 4,
+  "training_recipes": 3
+}
