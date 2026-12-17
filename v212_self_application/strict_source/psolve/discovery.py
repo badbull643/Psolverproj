@@ -18,6 +18,7 @@ from .equivalence_graph import EqualityGraph
 from .alias_evidence import AliasEvidence
 from .program_kernel import Invalid
 from .residual_unified import Stop
+from . import completion_tasks as CT
 
 
 class Discovery:
@@ -112,6 +113,10 @@ class Discovery:
                 self.strategy_episode.arm()
                 self.log(dict(status='construction_policy_demand',task=a.pack_evidence(t),request=a.pack_evidence(choice),paid=self.m.paid))
             self.agenda.spawn(t,'return','synthesis',state,priority)
+            return
+        if t.op==CT.KIND:
+            _,_,prefix=CT.parts(a,self.m,t,self.tasks.memo)
+            self.agenda.spawn(t,'return','build',a.call('worklet/completion',prefix),priority)
             return
         if t.op in ('task/build','task/service'):
             offer=self.services.offer(t,self.tasks.memo)
@@ -412,7 +417,7 @@ class Discovery:
     def explicit_request(self,t):
         # The B request already contains an executable service/build definition.
         # Dispatch through the same TaskRuntime validation and checked return.
-        return self.config.get('direct_typed_requests',False) and t is not None and t.op in ('task/service','task/build')
+        return t is not None and ((self.config.get('direct_typed_requests',False) and t.op in ('task/service','task/build')) or (self.config.get('unified_completion',False) and t.op==CT.KIND))
 
     def handoff_demand(self,j,t):
         if not self.config.get('structural_handoffs',False) or t is None or self.explicit_request(t):return None
@@ -503,6 +508,11 @@ class Discovery:
         else:self.duplicates+=1
         return kind,None
 
+    def completion_for_edge(self,j,edge,k,meter):
+        needs=edge.args[2].args
+        if not self.config.get('completion_proof_routes',False) or j.task.op!='task/prove' or not 1<=k<len(needs)<=DB.MAX_STEPS:return None
+        return CT.proof_interface(self.a,meter,j.task,edge,k,self.tasks.memo)
+
     def edge_step(self,j):
         a=self.a;edge,k=O.need(j.state,'worklet/edge',2);k=k.atom
         rule,payload,needs=O.need(edge,'agenda/edge',3)
@@ -518,6 +528,24 @@ class Discovery:
             if any(p is None for p in children):raise Invalid('unbound proof dependency')
             p=C.proof(a,j.task,rule.atom,payload.args,children)
             self.settle(j,p);return
+        # The same typed service interface can own the outstanding proof
+        # obligations of any partially checked inference. No new proof rule:
+        # adoption only advances over exact independently checked receipts.
+        q=self.completion_for_edge(j,edge,k,self.m)
+        if q is not None and q not in self.tasks.unresolved:
+            kind,r=self.need_task(j,q,record=True)
+            if kind in ('open','pending'):return
+            if kind=='solved':
+                progress=CT.checked(a,self.m,q,r,self.tasks.memo)
+                if progress.args[2] is a.symbol('complete'):
+                    rows=progress.args[1].args
+                    if tuple(x.args[0] for x in rows)!=needs.args or any(self.tasks.memo.get(n) is not rr for n,rr in zip(needs.args,rows)):raise Invalid('completion proof continuation differs')
+                    self.fragments.discard(j.key);j.state=a.call('worklet/edge',edge,a.atom(len(needs.args)))
+                    self.log(dict(status='completion_proof_route_used',task=a.pack_evidence(j.task),progress=a.pack_evidence(r),paid=self.m.paid))
+                    return
+                # Historical bounded observation is not a negative result.
+                # Resume the old consumer normally; a reopened dependency
+                # can still settle and be reused by other worklets.
         # A named structural composition is a bounded optional dispatch,
         # not a new proof rule or a way to skip unresolved dependencies.
         if len(needs.args)-k>=2:
@@ -787,7 +815,32 @@ class Discovery:
         C.replay(a,self.m,ret,p)
         self.settle(j,p)
 
+    def completion_step(self,j):
+        a=self.a;t=j.task;rows,=O.need(j.state,'worklet/completion',1)
+        if rows.kind!='tuple':raise Invalid('completion continuation registers')
+        try:q=CT.next_request(a,self.m,t,rows.args,self.tasks.memo)
+        except Invalid as exc:self.finish_job(j,'completion guard '+str(exc));return
+        # Explicit checked task-interface requests do not need another
+        # synthesized projection of the exact request descriptor.
+        kind,r=self._need_task(j,q,record=True)
+        if kind in ('open','pending'):return
+        if kind=='solved' and q is not t.args[1]:
+            j.state=a.call('worklet/completion',a.seq(*rows.args,r))
+            self.log(dict(status='completion_register_checked',task=a.pack_evidence(t),register=len(rows.args),result=a.pack_evidence(r),paid=self.m.paid))
+            return
+        if kind=='solved':record=self.tasks.complete_progress(t,rows.args,record=r)
+        elif kind=='unresolved' and q in self.tasks.unresolved:
+            record=self.tasks.complete_progress(t,rows.args,debt=q,reason=self.tasks.unresolved[q])
+        else:self.finish_job(j,'completion bounded dependency '+kind);return
+        self.log(dict(status='task_completion_checked',task=a.pack_evidence(t),result=a.pack_evidence(record),outcome=record.args[2].args[2].atom,checked_prefix=len(rows.args),paid=self.m.paid))
+        self.close_group(t,j);self._wake_completed()
+        if t is self.root_task:
+            bound=self.tasks.result(self.task)
+            if bound is None or self.tasks.active:raise Invalid('completion root not fully settled')
+            self.certificate=bound.args[2];self.status='evidence_candidate'
+
     def build_step(self,j):
+        if j.task.op==CT.KIND:self.completion_step(j);return
         a=self.a;t=j.task;offer=None
         if j.state.op=='worklet/service-contract':
             offer,rows=O.need(j.state,'worklet/service-contract',2)
@@ -1383,7 +1436,7 @@ class Discovery:
             raise Invalid('bounded outcome scope')
         if obj.tasks.completed:raise Invalid('checkpoint contains undelivered completions')
         if obj.tasks.goal(root_task) is not root:raise Invalid('root proof binding')
-        if set(obj.agenda.groups)!={t for t in obj.tasks.active if t.op in ('task/prove','task/return','task/support','task/policy','task/portfolio','task/build','task/service','task/repair','task/recursive-call','task/information','task/representation','task/synthesize','task/construction-policy',*ST.KINDS)}:
+        if set(obj.agenda.groups)!={t for t in obj.tasks.active if t.op in ('task/prove','task/return','task/support','task/policy','task/portfolio','task/build','task/service','task/repair','task/recursive-call','task/information','task/representation','task/synthesize','task/construction-policy',CT.KIND,*ST.KINDS)}:
             raise Invalid('checkpoint task/worklet groups mismatch')
         stats=a.value(statistics);obj.repair_attempted=stats['repair_attempted']
         if type(obj.repair_attempted) is not bool:raise Invalid('checkpoint repair flag')
@@ -1413,7 +1466,10 @@ class Discovery:
                 for sub in needs.args:
                     if sub.op!='task/prove' or obj.tasks.context(sub) is not obj.tasks.context(j.task):
                         raise Invalid('foreign inference scope')
-                if k.atom<len(needs.args):need=needs.args[k.atom]
+                if k.atom<len(needs.args):
+                    need=needs.args[k.atom]
+                    progress=obj.completion_for_edge(j,edge,k.atom,a)
+                    if progress is not None:extra_needs.append(progress)
                 if k.atom==0 and rule.atom=='exists-intro' and payload.args[0] in obj.growth.origins:extra_needs.append(obj.read_demand(j,obj.growth.origins[payload.args[0]],3))
             elif j.kind=='program':
                 program,state,dep=O.need(j.state,'worklet/program',3)
@@ -1563,6 +1619,11 @@ class Discovery:
                     if j.state.op=='worklet/synthesis-frontier' and not config.get('structural_self_optimization',True):raise Invalid('checkpoint construction policy disabled')
                     d=GC.restore_state(a,j.task,j.state,obj.tasks.memo)
                     if d is not None:need=GC.invocation(a,j.task,d)
+            elif j.kind=='build' and j.task.op==CT.KIND:
+                if j.lane!='return' or not config.get('unified_completion',False):raise Invalid('checkpoint completion worklet')
+                rows,=O.need(j.state,'worklet/completion',1)
+                if rows.kind!='tuple':raise Invalid('checkpoint completion registers')
+                need=CT.next_request(a,None,j.task,rows.args,obj.tasks.memo)
             elif j.kind=='build':
                 if j.lane!='return' or j.task.op not in ('task/build','task/service'):raise Invalid('checkpoint construction worklet')
                 if j.state.op=='worklet/service-contract':

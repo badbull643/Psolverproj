@@ -182,6 +182,7 @@ def compatible(a,actual,wanted):
     a.pay('construction_type_link')
     if actual is wanted or wanted.op=='type/object':return True
     if wanted.op=='type/operation' and actual.op=='type/operation-of':return True
+    if wanted.op=='type/task-request' and actual.op in ('type/proof-request','type/return-request','type/service-request'):return True
     if wanted.op=='type/b-vector' and actual.op=='type/tuple':return True
     if wanted.op=='type/atom' and actual.op=='type/b-index':return True
     if wanted.op=='type/variant':return any(compatible(a,actual,x) for x in wanted.args[0].args)
@@ -296,7 +297,7 @@ class Planner:
                 # Exact dependent type's task identity is never introduced as
                 # a terminal. Only actual input/derived request expressions.
                 for e,ty in self.leaves:
-                    if ty.op in ('type/proof-request','type/service-request'):add(a.call('syn/request',e))
+                    if ty.op in ('type/proof-request','type/service-request','type/task-request'):add(a.call('syn/request',e))
                 for e in self.options(typ(a,'proof-request'),depth-1):add(a.call('syn/request',e))
             # Service signatures expose generated grammar, not host names.
             # For every compatible result, recursively fill its entire input

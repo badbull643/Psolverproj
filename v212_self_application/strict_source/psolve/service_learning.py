@@ -101,6 +101,8 @@ class Template(I.Infer):
                 return a.call('build/subtask',self.translate(xs.args[0]))
             if tag.atom=='task/service' and len(xs.args)==3:
                 return a.call('build/invoke',*(self.translate(x) for x in xs.args))
+            if tag.atom=='task/complete' and len(xs.args)==3:
+                return a.call('build/complete',self.translate(xs.args[1]),self.translate(xs.args[2]))
             if tag.atom=='task/synthesize' and len(xs.args)==4:
                 return a.call('build/synthesize',*(self.translate(x) for x in xs.args))
         raise Invalid('unadmitted trace constructor or copied literal')

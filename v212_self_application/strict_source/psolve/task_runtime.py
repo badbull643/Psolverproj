@@ -10,7 +10,7 @@ from . import proof_rules as Q, programs as P, scoped_proof as C, support_tasks 
 from . import meta_policy as M, task_composition as F, meta_portfolio as MP, dependent_build as DB, typed_repair as TR
 from . import recursive_programs as R, information_tasks as I, representation_tasks as RP, interface_reuse as IR
 from . import construction as GC, construction_policy as SP, strategy_composition as SC
-from . import strategy_tasks as ST
+from . import strategy_tasks as ST, completion_tasks as CT
 from .program_kernel import Invalid
 from .residual_unified import Stop
 
@@ -32,11 +32,11 @@ class TaskRuntime:
 
     def goal(self,t):
         if t.op in ('task/evaluate','task/reduce','task/subtask','task/name'):t=self.leaf(t)
-        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build','task/service','task/repair','task/recursive-call','task/information','task/representation','task/synthesize','task/construction-policy',*ST.KINDS) else t)[0]
+        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build','task/service','task/repair','task/recursive-call','task/information','task/representation','task/synthesize','task/construction-policy',CT.KIND,*ST.KINDS) else t)[0]
 
     def context(self,t):
         if t.op in ('task/evaluate','task/reduce','task/subtask','task/name'):t=self.leaf(t)
-        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build','task/service','task/repair','task/recursive-call','task/information','task/representation','task/synthesize','task/construction-policy',*ST.KINDS) else t)[1]
+        return C.goal_context(self.a,t.args[0] if t.op in ('task/support','task/policy','task/portfolio','task/fuse','task/build','task/service','task/repair','task/recursive-call','task/information','task/representation','task/synthesize','task/construction-policy',CT.KIND,*ST.KINDS) else t)[1]
 
     def leaf(self,t):
         # Structural wrapper traversal only; no solved dependency supplied.
@@ -66,6 +66,9 @@ class TaskRuntime:
             return self.proof_task(g)
         if t.op=='task/subtask':return O.need(t,'task/subtask',1)[0]
         if t.op=='task/name':return O.need(O.need(t,'task/name',1)[0],'claim',2)[0]
+        if t.op==CT.KIND:
+            if not self.strategy_config or not self.strategy_config.get('unified_completion',False):raise Invalid('completion disabled')
+            CT.parts(a,None,t,self.memo);return None
         if t.op=='task/recursive-call':R.parts(a,t);return None
         if t.op=='task/support':S.parts(a,t);return None
         if t.op=='task/information':I.parts(a,t);return None
@@ -144,6 +147,10 @@ class TaskRuntime:
         if parent is None:
             if self._active:raise Invalid('root while tasks are active')
         elif parent not in self._active:raise Invalid('request parent not active')
+        if t.op==CT.KIND:
+            anchor,_,_=CT.parts(self.a,None,t,self.memo)
+            if not self.strategy_config or not self.strategy_config.get('unified_completion',False):raise Invalid('completion disabled')
+            if parent is not None and self.context(parent) is not C.goal_context(self.a,anchor)[1]:raise Invalid('completion foreign consumer scope')
         if t.op=='task/recursive-call' and (wrapper or owner is None or not R.allowed_parent(self.a,parent,t)):
             raise Invalid('recursive call requires exact consumer or descending same-name call')
         if t.op in ('task/information','task/representation') and (parent is not t.args[0] or wrapper or owner is None):
@@ -376,6 +383,10 @@ class TaskRuntime:
         r=self._record(t,v,p);self._return_to_wrappers(t,r)
         return r
 
+    def complete_progress(self,t,rows,record=None,debt=None,reason=None):
+        self._top(t);p=CT.certificate(self.a,self.m,t,rows,self.memo,record,debt,reason,self.unresolved)
+        r=self._record(t,CT.result(self.a,t,p),p);self._return_to_wrappers(t,r);return r
+
     def complete_representation(self,t):
         self._top(t);p=RP.compute(self.a,self.m,t,self.memo)
         r=self._record(t,RP.binding(self.a,t,p),p);self._return_to_wrappers(t,r)
@@ -465,7 +476,9 @@ class TaskRuntime:
             t,v,p=O.need(r,'task/result',3)
             if t in o.memo:raise Invalid('duplicate task result')
             c=o.child(t,verification=True)
-            if c is None and t.op=='task/support':
+            if c is None and t.op==CT.KIND:
+                if v is not CT.binding(a,None,t,p,o.memo):raise Invalid('checkpoint completion binding')
+            elif c is None and t.op=='task/support':
                 if v is not S.binding(a,t,p):raise Invalid('checkpoint support binding')
             elif c is None and t.op=='task/representation':
                 if v is not RP.binding(a,t,p) or RP.compute(a,a,t,o.memo) is not p:raise Invalid('checkpoint representation result binding')
