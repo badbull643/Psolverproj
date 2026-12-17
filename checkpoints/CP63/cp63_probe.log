@@ -1,0 +1,28 @@
+sp? True
+rows [('pc:36f56c69bfca6bebd9863f13562401cb9b4e048407def26642db95104fb0a754', 2, 0), ('pc:32f546c74f015db602b7e6d36dcf879447b5a2ee721bd182a9a46163e1c1a7b3', 3, 0)] calls 8
+choice/pcall ('term/div', ('term/sub', ('term/const', 4), ('term/const', 219)), ('term/const', 5))
+choice/pcall ('term/div', ('term/sub', ('term/const', 4), ('term/const', 219)), ('term/const', -5))
+choice/pcall ('term/div', ('term/sub', ('term/const', 219), ('term/const', 4)), ('term/const', 5))
+choice/pcall ('term/div', ('term/sub', ('term/const', 219), ('term/const', 4)), ('term/const', -5))
+choice/pcall ('term/div', ('term/const', 4), ('term/const', 5))
+choice/pcall ('term/div', ('term/const', 4), ('term/const', -5))
+choice/pcall ('term/div', ('term/const', 219), ('term/const', 5))
+choice/pcall ('term/div', ('term/const', 219), ('term/const', -5))
+status certificate_candidate search paid 165475
+stage 1 code choice/pcall witness ('term/div', ('term/sub', ('term/const', 4), ('term/const', 219)), ('term/const', -5))
+name pc:32f546c74f015db602b7e6d36dcf879447b5a2ee721bd182a9a46163e1c1a7b3 bindings [('choice/project', ('tuple', 3, 1, 2)), ('choice/project', ('tuple', 3, 2)), ('choice/hyper-program', ('tuple', ('gp/incident', 'identity', ('tuple', 1)), ('gp/reach', ('tuple', 3, 1, 1, 2))))]
+replay True OI exact True
+sp? True
+rows [('pc:32f546c74f015db602b7e6d36dcf879447b5a2ee721bd182a9a46163e1c1a7b3', 3, 1), ('pc:36f56c69bfca6bebd9863f13562401cb9b4e048407def26642db95104fb0a754', 2, 0)] calls 8
+choice/pcall ('term/div', ('term/sub', ('term/const', 7), ('term/const', 179)), ('term/const', 4))
+choice/pcall ('term/div', ('term/sub', ('term/const', 7), ('term/const', 179)), ('term/const', -4))
+choice/pcall ('term/div', ('term/sub', ('term/const', 179), ('term/const', 7)), ('term/const', 4))
+choice/pcall ('term/div', ('term/sub', ('term/const', 179), ('term/const', 7)), ('term/const', -4))
+choice/pcall ('term/div', ('term/const', 7), ('term/const', 4))
+choice/pcall ('term/div', ('term/const', 7), ('term/const', -4))
+choice/pcall ('term/div', ('term/const', 179), ('term/const', 4))
+choice/pcall ('term/div', ('term/const', 179), ('term/const', -4))
+status certificate_candidate search paid 158870
+stage 1 code choice/pcall witness ('term/div', ('term/sub', ('term/const', 7), ('term/const', 179)), ('term/const', -4))
+name pc:32f546c74f015db602b7e6d36dcf879447b5a2ee721bd182a9a46163e1c1a7b3 bindings [('choice/project', ('tuple', 3, 1, 1)), ('choice/project', ('tuple', 3, 2)), ('choice/hyper-program', ('tuple', ('gp/incident', 'identity', ('tuple', 1)), ('gp/reach', ('tuple', 3, 1, 2, 2))))]
+replay True OI exact True

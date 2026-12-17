@@ -1,5 +1,7 @@
 # The Shape of a Problem
 
+> **Latest checkpoint: CP70.** Moving into a new chat? Start with [START_HERE_CP70.md](START_HERE_CP70.md) and the self-contained [full engine](full_engine/README.md). The historical record below is preserved.
+
 A research programme on **the shape of a problem**: how a task's structure, interactions, representation, available information and cost model govern the work needed to solve it. The current thesis (V63–V76) is that when a solver's operations provably cannot settle a problem, the certified reason for the failure says what to build next, cheaply enough to be worth it.
 
 This repository holds the whole record, from the N-series interface work (10 December 2026) to V103 and the BMO1 2026/27 olympiad test (13 December 2026). It used to be a chain of zip files, each containing the previous one. Here **each save point is one commit**, tagged and dated with its own file times.

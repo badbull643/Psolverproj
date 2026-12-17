@@ -1,0 +1,23 @@
+0 certificate_candidate 124807 440
+program ['choice/hyper-program', ['gp/scalar', 'term/sub', ['gp/fold', 'term/add', ['gp/set', 'intersection', ['gp/incident', 'identity', (1,)], ['gp/reach', (3, 1)]]], ['gp/fold', 'term/add', ['gp/set', 'difference', ['gp/incident', 'identity', (1,)], ['gp/reach', (3, 1)]]]]] lineage 0 witness (123 / 3)
+trace [('set_trials', 24), ('scalar_trials', 61), ('failed_trials', 0), ('evaluation_paid', 9917), ('duplicate_results', 19), ('pair_trials', 325), ('owned_bindings', 0)]
+Traceback (most recent call last):
+  File "/workspace/scratch/8334137aafc3/cp58_probe.py", line 15, in <module>
+    if i<2:cat=train(z);resume(z)
+               ^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/v212_self_application/engineering/tranche49_controls.py", line 23, in train
+    z.acquire_root_choices();return z.choices.catalogue()
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/v212_self_application/strict_source/psolve/discovery.py", line 338, in acquire_root_choices
+    for entry in self.choices.observe_tree(self.certificate,self.tasks.memo,self.goal_choices.used.values(),self.composed_choices.used.values()):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/v212_self_application/strict_source/psolve/construction_learning.py", line 333, in observe_tree
+    e=occurrence_origin(a,m,q,self.occurrence_use,self.examples,self.entries,self.bundles)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/v212_self_application/strict_source/psolve/construction_learning.py", line 214, in occurrence_origin
+    if t is not C.task(a,g) or proof is not p or OI.execute(a,m,inherited,receipt) is not p:
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/v212_self_application/strict_source/psolve/occurrence_interfaces.py", line 323, in execute
+    if sp is None or f is not sp.args[1] or recipe not in sp.args[2].args:raise Invalid('unoffered occurrence recipe')
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psolve.program_kernel.Invalid: unoffered occurrence recipe

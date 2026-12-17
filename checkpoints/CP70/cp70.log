@@ -1,0 +1,98 @@
+train train-00 certified 9179 2 0
+train train-01 certified 12809 0 0
+train train-02 certified 16495 0 0
+train train-03 certified 240202 3 1
+train train-04 certified 46407 0 0
+train train-05 certified 303959 2 1
+train train-06 certified 88298 0 0
+train train-07 certified 67620 0 0
+train train-08 certified 47482 1 0
+train train-09 certified 23080 1 0
+seed_only test-00 120000 certified 9265 2 0 0 0
+experienced test-00 120000 certified 8821 0 0 2 0
+seed_only test-01 120000 certified 18269 2 0 0 0
+experienced test-01 120000 certified 14261 0 0 2 0
+seed_only test-02 120000 certified 18087 2 0 0 0
+experienced test-02 120000 certified 23790 0 0 2 0
+seed_only test-03 120000 certified 15788 2 0 0 0
+experienced test-03 120000 certified 15331 0 0 3 0
+seed_only test-04 120000 certified 17160 2 0 0 0
+experienced test-04 120000 certified 16698 0 0 3 0
+seed_only test-05 120000 bounded 120000 3 0 None None
+experienced test-05 120000 certified 48220 0 0 3 1
+seed_only test-06 120000 certified 26760 2 0 0 0
+experienced test-06 120000 certified 23496 0 0 4 0
+seed_only test-07 120000 certified 24537 2 0 0 0
+experienced test-07 120000 certified 23548 0 0 4 0
+seed_only test-08 120000 bounded 120000 3 0 None None
+experienced test-08 120000 bounded 120000 2 0 None None
+seed_only test-09 120000 bounded 120000 3 0 None None
+experienced test-09 120000 certified 29101 0 0 2 1
+cross_removed test-09 120000 bounded 120000 0 0 None None
+cross_disabled test-09 120000 bounded 120000 0 0 None None
+seed_only test-10 120000 bounded 120000 2 0 None None
+experienced test-10 120000 certified 29104 0 0 2 1
+cross_removed test-10 120000 bounded 120000 0 0 None None
+cross_disabled test-10 120000 bounded 120000 0 0 None None
+seed_only test-11 120000 bounded 120000 1 0 None None
+experienced test-11 120000 certified 38948 0 0 2 1
+cross_removed test-11 120000 bounded 120000 0 0 None None
+cross_disabled test-11 120000 bounded 120000 0 0 None None
+seed_only test-12 120000 certified 45247 2 0 0 0
+experienced test-12 120000 certified 47671 0 0 2 0
+seed_only test-13 120000 certified 19581 2 0 0 0
+experienced test-13 120000 certified 10677 0 0 2 0
+seed_only test-14 120000 bounded 120000 2 0 None None
+experienced test-14 120000 bounded 120000 0 0 None None
+seed_only test-15 120000 certified 5397 1 0 0 0
+experienced test-15 120000 certified 5333 0 0 2 0
+seed_only test-16 120000 bounded 120000 30 0 None None
+experienced test-16 120000 bounded 120000 24 0 None None
+seed_only test-17 120000 bounded 120000 2 0 None None
+experienced test-17 120000 bounded 120000 8 0 None None
+cross_removed test-17 120000 bounded 120000 0 0 None None
+cross_disabled test-17 120000 bounded 120000 0 0 None None
+seed_only test-00 2000000 certified 9265 2 0 0 0
+experienced test-00 2000000 certified 8821 0 0 2 0
+seed_only test-01 2000000 certified 18269 2 0 0 0
+experienced test-01 2000000 certified 14261 0 0 2 0
+seed_only test-02 2000000 certified 18087 2 0 0 0
+experienced test-02 2000000 certified 23790 0 0 2 0
+seed_only test-03 2000000 certified 15788 2 0 0 0
+experienced test-03 2000000 certified 15331 0 0 3 0
+seed_only test-04 2000000 certified 17160 2 0 0 0
+experienced test-04 2000000 certified 16698 0 0 3 0
+seed_only test-05 2000000 certified 197558 6 1 0 0
+experienced test-05 2000000 certified 48220 0 0 3 1
+seed_only test-06 2000000 certified 26760 2 0 0 0
+experienced test-06 2000000 certified 23496 0 0 4 0
+seed_only test-07 2000000 certified 24537 2 0 0 0
+experienced test-07 2000000 certified 23548 0 0 4 0
+seed_only test-08 2000000 bounded 2000000 14 2 None None
+experienced test-08 2000000 bounded 2000000 9 2 None None
+seed_only test-09 2000000 certified 206795 4 1 0 0
+experienced test-09 2000000 certified 29101 0 0 2 1
+cross_removed test-09 2000000 certified 210989 0 1 2 0
+cross_disabled test-09 2000000 bounded 2000000 16 0 None None
+seed_only test-10 2000000 certified 234041 4 1 0 0
+experienced test-10 2000000 certified 29104 0 0 2 1
+cross_removed test-10 2000000 certified 240761 0 1 2 0
+cross_disabled test-10 2000000 bounded 2000000 16 0 None None
+seed_only test-11 2000000 certified 181502 3 1 0 0
+experienced test-11 2000000 certified 38948 0 0 2 1
+cross_removed test-11 2000000 certified 185734 0 1 2 0
+cross_disabled test-11 2000000 bounded 2000000 10 0 None None
+seed_only test-12 2000000 certified 45247 2 0 0 0
+experienced test-12 2000000 certified 47671 0 0 2 0
+seed_only test-13 2000000 certified 19581 2 0 0 0
+experienced test-13 2000000 certified 10677 0 0 2 0
+seed_only test-14 2000000 bounded 2000000 15 0 None None
+experienced test-14 2000000 bounded 2000000 11 0 None None
+seed_only test-15 2000000 certified 5397 1 0 0 0
+experienced test-15 2000000 certified 5333 0 0 2 0
+seed_only test-16 2000000 bounded 2000000 177 2 None None
+experienced test-16 2000000 bounded 2000000 163 0 None None
+seed_only test-17 2000000 bounded 2000000 50 2 None None
+experienced test-17 2000000 bounded 2000000 48 1 None None
+cross_removed test-17 2000000 bounded 2000000 43 2 None None
+cross_disabled test-17 2000000 bounded 2000000 16 0 None None

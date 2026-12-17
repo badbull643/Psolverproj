@@ -1,0 +1,1408 @@
+{
+  "counts": {
+    "graph_observations": 692,
+    "inherited_method_bindings": 35,
+    "inherited_relational_winners": 23,
+    "legacy_definitions": 77,
+    "legacy_local_proofs": 218,
+    "legacy_winners": 26,
+    "method_bindings": 82,
+    "method_definitions": 19,
+    "method_observation_checks": 528,
+    "projection_definitions": 62,
+    "projection_observation_checks": 4612,
+    "relational_winners": 31,
+    "root_proofs": 57
+  },
+  "false_positive": 0,
+  "reproduced": {
+    "66": "2a923eeb6f038c67f169b7075b6c8af55d94daf2e77f74c1c857c66eafdfcdbe",
+    "67": "4bdfb31740c6d55a485dd2ec91bbf8938a8b4f2967606514d0ad1038735ac1a9"
+  },
+  "rows": [
+    {
+      "cap": 30000,
+      "family": "nested",
+      "id": "test-00",
+      "inherited": null,
+      "lane": "structure",
+      "mode": "CP66",
+      "paid": 6722,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "nested",
+      "id": "test-01",
+      "inherited": null,
+      "lane": "structure",
+      "mode": "CP66",
+      "paid": 3563,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "branch",
+      "id": "test-02",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP66",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "branch",
+      "id": "test-03",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP66",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "branch",
+      "id": "test-04",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP66",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "branch",
+      "id": "test-05",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP66",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "both",
+      "id": "test-06",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP66",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "both",
+      "id": "test-07",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP66",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "both",
+      "id": "test-08",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP66",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "both",
+      "id": "test-09",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP66",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "rational",
+      "id": "test-10",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP66",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "rational",
+      "id": "test-11",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP66",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "nonlinear",
+      "id": "test-12",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP66",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "nonlinear",
+      "id": "test-13",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP66",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "branch",
+      "id": "test-14",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP66",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "cap": 30000,
+      "family": "both",
+      "id": "test-15",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP66",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "cap": 400000,
+      "family": "nested",
+      "id": "test-00",
+      "inherited": null,
+      "lane": "structure",
+      "mode": "CP66",
+      "paid": 6722,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "nested",
+      "id": "test-01",
+      "inherited": null,
+      "lane": "structure",
+      "mode": "CP66",
+      "paid": 3563,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "branch",
+      "id": "test-02",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP66",
+      "paid": 400000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "branch",
+      "id": "test-03",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP66",
+      "paid": 400000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "branch",
+      "id": "test-04",
+      "inherited": null,
+      "lane": "residual",
+      "mode": "CP66",
+      "paid": 84488,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "branch",
+      "id": "test-05",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP66",
+      "paid": 400000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "both",
+      "id": "test-06",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP66",
+      "paid": 400000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "both",
+      "id": "test-07",
+      "inherited": null,
+      "lane": "forward",
+      "mode": "CP66",
+      "paid": 280969,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "both",
+      "id": "test-08",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP66",
+      "paid": 400000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "both",
+      "id": "test-09",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP66",
+      "paid": 400000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "rational",
+      "id": "test-10",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP66",
+      "paid": 400000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "rational",
+      "id": "test-11",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP66",
+      "paid": 400000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "nonlinear",
+      "id": "test-12",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP66",
+      "paid": 400000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "nonlinear",
+      "id": "test-13",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP66",
+      "paid": 400000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "branch",
+      "id": "test-14",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP66",
+      "paid": 400000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "cap": 400000,
+      "family": "both",
+      "id": "test-15",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP66",
+      "paid": 400000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "cap": 30000,
+      "family": "nested",
+      "id": "test-00",
+      "inherited": null,
+      "lane": "structure",
+      "mode": "cold",
+      "paid": 8260,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "nested",
+      "id": "test-00",
+      "inherited": null,
+      "lane": "structure",
+      "mode": "experienced",
+      "paid": 7480,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "nested",
+      "id": "test-00",
+      "inherited": null,
+      "lane": "structure",
+      "mode": "methods_removed",
+      "paid": 7479,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "nested",
+      "id": "test-01",
+      "inherited": null,
+      "lane": "structure",
+      "mode": "cold",
+      "paid": 4332,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "nested",
+      "id": "test-01",
+      "inherited": null,
+      "lane": "structure",
+      "mode": "experienced",
+      "paid": 4072,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "nested",
+      "id": "test-01",
+      "inherited": null,
+      "lane": "structure",
+      "mode": "methods_removed",
+      "paid": 4071,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "branch",
+      "id": "test-02",
+      "inherited": null,
+      "lane": null,
+      "mode": "cold",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "branch",
+      "id": "test-02",
+      "inherited": true,
+      "lane": "relational",
+      "mode": "experienced",
+      "paid": 8467,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "branch",
+      "id": "test-02",
+      "inherited": null,
+      "lane": null,
+      "mode": "methods_removed",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "branch",
+      "id": "test-03",
+      "inherited": null,
+      "lane": null,
+      "mode": "cold",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "branch",
+      "id": "test-03",
+      "inherited": true,
+      "lane": "relational",
+      "mode": "experienced",
+      "paid": 9707,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "branch",
+      "id": "test-03",
+      "inherited": null,
+      "lane": null,
+      "mode": "methods_removed",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "branch",
+      "id": "test-04",
+      "inherited": null,
+      "lane": null,
+      "mode": "cold",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "branch",
+      "id": "test-04",
+      "inherited": true,
+      "lane": "relational",
+      "mode": "experienced",
+      "paid": 7328,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "branch",
+      "id": "test-04",
+      "inherited": null,
+      "lane": null,
+      "mode": "methods_removed",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "branch",
+      "id": "test-05",
+      "inherited": null,
+      "lane": null,
+      "mode": "cold",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "branch",
+      "id": "test-05",
+      "inherited": true,
+      "lane": "relational",
+      "mode": "experienced",
+      "paid": 8751,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "branch",
+      "id": "test-05",
+      "inherited": null,
+      "lane": null,
+      "mode": "methods_removed",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "both",
+      "id": "test-06",
+      "inherited": null,
+      "lane": null,
+      "mode": "cold",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "both",
+      "id": "test-06",
+      "inherited": true,
+      "lane": "relational",
+      "mode": "experienced",
+      "paid": 8349,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "both",
+      "id": "test-06",
+      "inherited": null,
+      "lane": null,
+      "mode": "methods_removed",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "both",
+      "id": "test-07",
+      "inherited": null,
+      "lane": null,
+      "mode": "cold",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "both",
+      "id": "test-07",
+      "inherited": true,
+      "lane": "relational",
+      "mode": "experienced",
+      "paid": 8730,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "both",
+      "id": "test-07",
+      "inherited": null,
+      "lane": null,
+      "mode": "methods_removed",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "both",
+      "id": "test-08",
+      "inherited": null,
+      "lane": null,
+      "mode": "cold",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "both",
+      "id": "test-08",
+      "inherited": true,
+      "lane": "relational",
+      "mode": "experienced",
+      "paid": 7783,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "both",
+      "id": "test-08",
+      "inherited": null,
+      "lane": null,
+      "mode": "methods_removed",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "both",
+      "id": "test-09",
+      "inherited": null,
+      "lane": null,
+      "mode": "cold",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "both",
+      "id": "test-09",
+      "inherited": true,
+      "lane": "relational",
+      "mode": "experienced",
+      "paid": 8328,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "both",
+      "id": "test-09",
+      "inherited": null,
+      "lane": null,
+      "mode": "methods_removed",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "rational",
+      "id": "test-10",
+      "inherited": null,
+      "lane": null,
+      "mode": "cold",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "rational",
+      "id": "test-10",
+      "inherited": null,
+      "lane": null,
+      "mode": "experienced",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "rational",
+      "id": "test-10",
+      "inherited": null,
+      "lane": null,
+      "mode": "methods_removed",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "rational",
+      "id": "test-11",
+      "inherited": null,
+      "lane": null,
+      "mode": "cold",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "rational",
+      "id": "test-11",
+      "inherited": null,
+      "lane": null,
+      "mode": "experienced",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "rational",
+      "id": "test-11",
+      "inherited": null,
+      "lane": null,
+      "mode": "methods_removed",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "nonlinear",
+      "id": "test-12",
+      "inherited": null,
+      "lane": null,
+      "mode": "cold",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "nonlinear",
+      "id": "test-12",
+      "inherited": null,
+      "lane": null,
+      "mode": "experienced",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "nonlinear",
+      "id": "test-12",
+      "inherited": null,
+      "lane": null,
+      "mode": "methods_removed",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "nonlinear",
+      "id": "test-13",
+      "inherited": null,
+      "lane": null,
+      "mode": "cold",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "nonlinear",
+      "id": "test-13",
+      "inherited": null,
+      "lane": null,
+      "mode": "experienced",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "nonlinear",
+      "id": "test-13",
+      "inherited": null,
+      "lane": null,
+      "mode": "methods_removed",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 30000,
+      "family": "branch",
+      "id": "test-14",
+      "inherited": null,
+      "lane": null,
+      "mode": "cold",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "cap": 30000,
+      "family": "branch",
+      "id": "test-14",
+      "inherited": null,
+      "lane": null,
+      "mode": "experienced",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "cap": 30000,
+      "family": "branch",
+      "id": "test-14",
+      "inherited": null,
+      "lane": null,
+      "mode": "methods_removed",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "cap": 30000,
+      "family": "both",
+      "id": "test-15",
+      "inherited": null,
+      "lane": null,
+      "mode": "cold",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "cap": 30000,
+      "family": "both",
+      "id": "test-15",
+      "inherited": null,
+      "lane": null,
+      "mode": "experienced",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "cap": 30000,
+      "family": "both",
+      "id": "test-15",
+      "inherited": null,
+      "lane": null,
+      "mode": "methods_removed",
+      "paid": 30000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "cap": 400000,
+      "family": "nested",
+      "id": "test-00",
+      "inherited": null,
+      "lane": "structure",
+      "mode": "cold",
+      "paid": 8260,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "nested",
+      "id": "test-00",
+      "inherited": null,
+      "lane": "structure",
+      "mode": "experienced",
+      "paid": 7480,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "nested",
+      "id": "test-01",
+      "inherited": null,
+      "lane": "structure",
+      "mode": "cold",
+      "paid": 4332,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "nested",
+      "id": "test-01",
+      "inherited": null,
+      "lane": "structure",
+      "mode": "experienced",
+      "paid": 4072,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "branch",
+      "id": "test-02",
+      "inherited": false,
+      "lane": "relational",
+      "mode": "cold",
+      "paid": 171304,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "branch",
+      "id": "test-02",
+      "inherited": true,
+      "lane": "relational",
+      "mode": "experienced",
+      "paid": 8467,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "branch",
+      "id": "test-03",
+      "inherited": false,
+      "lane": "relational",
+      "mode": "cold",
+      "paid": 175058,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "branch",
+      "id": "test-03",
+      "inherited": true,
+      "lane": "relational",
+      "mode": "experienced",
+      "paid": 9707,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "branch",
+      "id": "test-04",
+      "inherited": null,
+      "lane": "residual",
+      "mode": "cold",
+      "paid": 119971,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "branch",
+      "id": "test-04",
+      "inherited": true,
+      "lane": "relational",
+      "mode": "experienced",
+      "paid": 7328,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "branch",
+      "id": "test-05",
+      "inherited": false,
+      "lane": "relational",
+      "mode": "cold",
+      "paid": 129453,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "branch",
+      "id": "test-05",
+      "inherited": true,
+      "lane": "relational",
+      "mode": "experienced",
+      "paid": 8751,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "both",
+      "id": "test-06",
+      "inherited": false,
+      "lane": "relational",
+      "mode": "cold",
+      "paid": 116422,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "both",
+      "id": "test-06",
+      "inherited": true,
+      "lane": "relational",
+      "mode": "experienced",
+      "paid": 8349,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "both",
+      "id": "test-07",
+      "inherited": false,
+      "lane": "relational",
+      "mode": "cold",
+      "paid": 120046,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "both",
+      "id": "test-07",
+      "inherited": true,
+      "lane": "relational",
+      "mode": "experienced",
+      "paid": 8730,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "both",
+      "id": "test-08",
+      "inherited": false,
+      "lane": "relational",
+      "mode": "cold",
+      "paid": 115244,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "both",
+      "id": "test-08",
+      "inherited": true,
+      "lane": "relational",
+      "mode": "experienced",
+      "paid": 7783,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "both",
+      "id": "test-09",
+      "inherited": false,
+      "lane": "relational",
+      "mode": "cold",
+      "paid": 116584,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "both",
+      "id": "test-09",
+      "inherited": true,
+      "lane": "relational",
+      "mode": "experienced",
+      "paid": 8328,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "rational",
+      "id": "test-10",
+      "inherited": null,
+      "lane": null,
+      "mode": "cold",
+      "paid": 400000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "rational",
+      "id": "test-10",
+      "inherited": null,
+      "lane": null,
+      "mode": "experienced",
+      "paid": 400000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "rational",
+      "id": "test-11",
+      "inherited": null,
+      "lane": null,
+      "mode": "cold",
+      "paid": 400000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "rational",
+      "id": "test-11",
+      "inherited": null,
+      "lane": null,
+      "mode": "experienced",
+      "paid": 400000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "nonlinear",
+      "id": "test-12",
+      "inherited": null,
+      "lane": null,
+      "mode": "cold",
+      "paid": 400000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "nonlinear",
+      "id": "test-12",
+      "inherited": null,
+      "lane": null,
+      "mode": "experienced",
+      "paid": 400000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "nonlinear",
+      "id": "test-13",
+      "inherited": null,
+      "lane": null,
+      "mode": "cold",
+      "paid": 400000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "nonlinear",
+      "id": "test-13",
+      "inherited": null,
+      "lane": null,
+      "mode": "experienced",
+      "paid": 400000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 400000,
+      "family": "branch",
+      "id": "test-14",
+      "inherited": null,
+      "lane": null,
+      "mode": "cold",
+      "paid": 400000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "cap": 400000,
+      "family": "branch",
+      "id": "test-14",
+      "inherited": null,
+      "lane": null,
+      "mode": "experienced",
+      "paid": 400000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "cap": 400000,
+      "family": "both",
+      "id": "test-15",
+      "inherited": null,
+      "lane": null,
+      "mode": "cold",
+      "paid": 400000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "cap": 400000,
+      "family": "both",
+      "id": "test-15",
+      "inherited": null,
+      "lane": null,
+      "mode": "experienced",
+      "paid": 400000,
+      "status": "bounded",
+      "truth": false
+    }
+  ],
+  "test": {
+    "30000": {
+      "CP66": {
+        "paid": 430285,
+        "proofs": 2,
+        "solved": [
+          "test-00",
+          "test-01"
+        ],
+        "solved_paid": 10285
+      },
+      "cold": {
+        "paid": 432592,
+        "proofs": 2,
+        "solved": [
+          "test-00",
+          "test-01"
+        ],
+        "solved_paid": 12592
+      },
+      "experienced": {
+        "paid": 258995,
+        "proofs": 10,
+        "solved": [
+          "test-00",
+          "test-01",
+          "test-02",
+          "test-03",
+          "test-04",
+          "test-05",
+          "test-06",
+          "test-07",
+          "test-08",
+          "test-09"
+        ],
+        "solved_paid": 78995
+      },
+      "experienced_not_cp66": [
+        "test-02",
+        "test-03",
+        "test-04",
+        "test-05",
+        "test-06",
+        "test-07",
+        "test-08",
+        "test-09"
+      ],
+      "learned_not_ablated": [
+        "test-02",
+        "test-03",
+        "test-04",
+        "test-05",
+        "test-06",
+        "test-07",
+        "test-08",
+        "test-09"
+      ],
+      "learned_not_cold": [
+        "test-02",
+        "test-03",
+        "test-04",
+        "test-05",
+        "test-06",
+        "test-07",
+        "test-08",
+        "test-09"
+      ],
+      "methods_removed": {
+        "paid": 431550,
+        "proofs": 2,
+        "solved": [
+          "test-00",
+          "test-01"
+        ],
+        "solved_paid": 11550
+      }
+    },
+    "400000": {
+      "CP66": {
+        "paid": 5175742,
+        "proofs": 4,
+        "solved": [
+          "test-00",
+          "test-01",
+          "test-04",
+          "test-07"
+        ],
+        "solved_paid": 375742
+      },
+      "cold": {
+        "paid": 3476674,
+        "proofs": 10,
+        "solved": [
+          "test-00",
+          "test-01",
+          "test-02",
+          "test-03",
+          "test-04",
+          "test-05",
+          "test-06",
+          "test-07",
+          "test-08",
+          "test-09"
+        ],
+        "solved_paid": 1076674
+      },
+      "experienced": {
+        "paid": 2478995,
+        "proofs": 10,
+        "solved": [
+          "test-00",
+          "test-01",
+          "test-02",
+          "test-03",
+          "test-04",
+          "test-05",
+          "test-06",
+          "test-07",
+          "test-08",
+          "test-09"
+        ],
+        "solved_paid": 78995
+      },
+      "experienced_not_cp66": [
+        "test-02",
+        "test-03",
+        "test-05",
+        "test-06",
+        "test-08",
+        "test-09"
+      ],
+      "learned_not_cold": []
+    }
+  },
+  "training": {
+    "CP66": {
+      "paid": 2782108,
+      "proofs": 6
+    },
+    "CP67": {
+      "paid": 810516,
+      "proofs": 11
+    }
+  },
+  "training_method_names": [
+    "2fe01eb2b37899412b3b9aa0c62aa7cc2cfc71202f5d8f88301318219b25563b"
+  ],
+  "training_projection_names": [
+    "8b1ed8daf1fa7333267d6cb8fcee63b5a7c8d84dffe876b30c17405cdf07fb59",
+    "27cf5a9479826acbc1bd913de03f770c40d763bb457da17a412af79d5c9b252c",
+    "27b9f0a7e345512eb1865cdf993051127305cf8f9f6d39cbdaf2825352ba3787"
+  ]
+}

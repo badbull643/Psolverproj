@@ -63,6 +63,22 @@ def execute(a,m,program,source):
                 if type(i) is not int or not 0<=i<len(u.children):raise Invalid('construction path')
                 u=u.children[i]
             return u
+        if e.op=='choice/occurrence-count':
+            from . import occurrence_interfaces as OI
+            rep,=O.need(e,e.op,1)
+            return OI.resolve_count(a,m,source,rep)
+        if e.op=='choice/hyper-fold':
+            from . import hypergraph_interfaces as HI
+            return HI.resolve(a,m,source,e)
+        if e.op=='choice/pcall':
+            from . import proof_composition as PC
+            return go(PC.check_target(a,m,source,e),depth+1)
+        if e.op=='choice/view':
+            from . import structural_views as SV
+            return SV.resolve(a,m,source,e)
+        if e.op=='choice/hyper-program':
+            from . import hypergraph_programs as GP
+            return GP.resolve(a,m,source,e)
         if e.op=='choice/make':
             k,children=O.need(e,e.op,2)
             if k.kind!='symbol' or k.atom not in KINDS[2:] or children.kind!='tuple':raise Invalid('construction operator')
@@ -193,6 +209,29 @@ def cut_origin(a,m,p,use,examples,prior,bundles):
     if execute(a,m,program,g) is not payload:raise Invalid('cut construction rehearsal')
     return a.call('definition/choice-origin-cut',r,program,p,use)
 
+def occurrence_origin(a,m,p,use,examples,prior,bundles):
+    from . import occurrence_interfaces as OI,durable_fragments as DF
+    inherited,receipt=O.need(use,'occurrence/use',2)
+    ix,ie=catalogue_parts(inherited);ib=DF.catalogue_bundles(inherited)
+    if tuple(examples[:len(ix)])!=ix or tuple(prior[:len(ie)])!=ie or tuple(bundles[:len(ib)])!=ib:
+        raise Invalid('occurrence foreign prior catalogue')
+    g,r,payload=source(a,m,p)
+    t,f,proof,recipe=O.need(receipt,'occurrence/execution',4)
+    if t is not C.task(a,g) or proof is not p or OI.execute(a,m,inherited,receipt) is not p:
+        raise Invalid('occurrence unconsumed proof receipt')
+    program=a.call('definition/B-construction',shape(a,m,g),GD.wrap(a,recipe.args[0]),shape(a,m,payload))
+    if execute(a,m,program,g) is not payload:raise Invalid('occurrence construction rehearsal')
+    return a.call('definition/choice-origin-occurrence',r,program,p,use)
+
+def check_occurrence_mode(entries,enabled,counts,hyper=False,batch=False,programs=False,reuse=False,composition=False,learning=False,economics=False,feedback=False,capabilities=False,capability_composition=False,parameterized=False,proof_composition=False,views=False,view_learning=False):
+    from . import occurrence_interfaces as OI
+    for e in entries:
+        if e.op=='definition/choice-origin-occurrence':
+            f=e.args[3].args[1].args[1]
+            if OI.is_view(f) and (not views or OI.view_learning(f)!=view_learning):raise Invalid('foreign structural view origin mode')
+        if e.op=='definition/choice-origin-occurrence' and (not enabled or OI.mode(e.args[3].args[1].args[1])!=(counts,hyper,batch) or OI.program_mode(e.args[3].args[1].args[1])!= (programs,reuse) or OI.composition_mode(e.args[3].args[1].args[1])!=composition or OI.subprogram_mode(e.args[3].args[1].args[1])!=learning or OI.economic_mode(e.args[3].args[1].args[1])!=(economics,feedback) or OI.capability_mode(e.args[3].args[1].args[1])!=capabilities or OI.capability_composition_mode(e.args[3].args[1].args[1])!=capability_composition or OI.parameterized_mode(e.args[3].args[1].args[1])!=parameterized or OI.proof_composition_mode(e.args[3].args[1].args[1])!=proof_composition):
+            raise Invalid('foreign occurrence origin mode')
+
 def check_cut_mode(entries,cut,wide):
     for e in entries:
         if e.op=='definition/choice-origin-cut' and (not cut or (e.args[3].args[1].args[0].args[7].atom and not wide)):
@@ -222,7 +261,7 @@ def verify_catalogue(a,m,c,cap):
     from . import durable_fragments as DF
     bundles=DF.catalogue_bundles(c)
     for e in entries:
-        if e.op not in ('definition/choice-origin','definition/choice-origin-single','definition/choice-origin-composed','definition/choice-origin-induced','definition/choice-origin-graph','definition/choice-origin-cut'):raise Invalid('foreign choice origin')
+        if e.op not in ('definition/choice-origin','definition/choice-origin-single','definition/choice-origin-composed','definition/choice-origin-induced','definition/choice-origin-graph','definition/choice-origin-cut','definition/choice-origin-occurrence'):raise Invalid('foreign choice origin')
         rule,program,p,q=O.need(e,e.op,4)
         if (rule,program) in names or p not in examples:raise Invalid('unrehearsed construction origin')
         if e.op=='definition/choice-origin':
@@ -235,6 +274,8 @@ def verify_catalogue(a,m,c,cap):
             if graph_origin(a,m,p,q,examples[:examples.index(p)],prior,bundles) is not e:raise Invalid('unrehearsed graph construction origin')
         elif e.op=='definition/choice-origin-cut':
             if cut_origin(a,m,p,q,examples[:examples.index(p)],prior,bundles) is not e:raise Invalid('unrehearsed cut construction origin')
+        elif e.op=='definition/choice-origin-occurrence':
+            if occurrence_origin(a,m,p,q,examples[:examples.index(p)],prior,bundles) is not e:raise Invalid('unrehearsed occurrence origin')
         elif composed_origin(a,m,p,q,prior) is not e:raise Invalid('unrehearsed composed construction origin')
         names.add((rule,program));prior.append(e)
     if len(c.args)==3:
@@ -244,10 +285,10 @@ def verify_catalogue(a,m,c,cap):
 
 
 class Book:
-    def __init__(self,a,m,cap,enabled=False,durable=False,induced=False,graph=False,cut=False,cut_wide=False):
+    def __init__(self,a,m,cap,enabled=False,durable=False,induced=False,graph=False,cut=False,cut_wide=False,occurrence=False,occurrence_counts=False,hyper=False,batch=False,programs=False,reuse=False,composition=False,learning=False,economics=False,feedback=False,capabilities=False,capability_composition=False,parameterized=False,proof_composition=False,views=False,view_learning=False):
         self.a,self.m,self.cap,self.enabled=a,m,min(cap,MAX_NAMES),enabled
         self.inherited=empty(a);self.examples=[];self.entries=[];self.durable=durable;self.bundles=[];self.bundle_attempts=[]
-        self.offers={};self.used={};self.retired={};self.induced=induced;self.induced_use=None;self.graph_use=None;self.graph=graph;self.cut_use=None;self.cut=cut;self.cut_wide=cut_wide
+        self.offers={};self.used={};self.retired={};self.induced=induced;self.induced_use=None;self.graph_use=None;self.graph=graph;self.cut_use=None;self.cut=cut;self.cut_wide=cut_wide;self.occurrence=occurrence;self.occurrence_counts=occurrence_counts;self.occurrence_use=None;self.hyper=hyper;self.batch=batch;self.programs=programs;self.reuse=reuse;self.composition=composition;self.subprogram_learning=learning;self.economics=economics;self.economic_feedback=feedback;self.capabilities=capabilities;self.capability_composition=capability_composition;self.parameterized=parameterized;self.proof_composition=proof_composition;self.views=views;self.view_learning=view_learning
     def catalogue(self):
         return self.a.call('session/choices',self.a.seq(*self.examples),self.a.seq(*self.entries),*((self.a.seq(*self.bundles),) if self.bundles else ()))
     def has_state(self):return bool(self.examples or self.entries or self.offers or self.bundles)
@@ -257,6 +298,7 @@ class Book:
         # independently rehearse its exact origins before each activation.
         ex,es=verify_catalogue(self.a,self.m,c,self.cap)
         check_cut_mode(es,self.cut,self.cut_wide)
+        check_occurrence_mode(es,self.occurrence,self.occurrence_counts,self.hyper,self.batch,self.programs,self.reuse,self.composition,self.subprogram_learning,self.economics,self.economic_feedback,self.capabilities,self.capability_composition,self.parameterized,self.proof_composition,self.views,self.view_learning)
         if not self.graph and any(e.op=='definition/choice-origin-graph' for e in es):raise Invalid('foreign graph origin mode')
         from . import durable_fragments as DF
         bundles=DF.catalogue_bundles(c)
@@ -296,6 +338,9 @@ class Book:
             if self.cut_use is not None and self.cut_use.args[1].args[2] is q and len(self.entries)<self.cap:
                 e=cut_origin(a,m,q,self.cut_use,self.examples,self.entries,self.bundles)
                 if not any(z.args[:2]==e.args[:2] for z in self.entries):self.entries.append(e);new.append(e)
+            if self.occurrence_use is not None and self.occurrence_use.args[1].args[2] is q and len(self.entries)<self.cap:
+                e=occurrence_origin(a,m,q,self.occurrence_use,self.examples,self.entries,self.bundles)
+                if not any(z.args[:2]==e.args[:2] for z in self.entries):self.entries.append(e);new.append(e)
             for old in self.examples:
                 if len(self.entries)>=self.cap:break
                 try:e=origin(a,m,old,q)
@@ -322,6 +367,9 @@ class Book:
         for e in self.entries:
             if len(out)>=min(4,MAX_OFFERS-len(self.offers)):break
             r,program,p,q=e.args
+            if e.op=='definition/choice-origin-occurrence':
+                from . import occurrence_interfaces as OI
+                if OI.is_view(q.args[1].args[1]):continue # view learning only competes through exact view stage
             if g is p.args[0] or e.op=='definition/choice-origin' and g is q.args[0]:continue
             if any(o.args[:2]==(t,e) for o in self.offers.values()):continue
             try:payload=execute(a,m,program,g)
@@ -347,20 +395,21 @@ class Book:
             self.retired[j.key]=self.offers[j.key]
     def snapshot(self):
         a=self.a
-        return a.call('library/choice-state',self.inherited,self.catalogue(),a.seq(*self.offers.values()),a.seq(*self.used.values()),a.seq(*self.retired.values()),*((self.induced_use or self.graph_use or self.cut_use,) if self.induced_use is not None or self.graph_use is not None or self.cut_use is not None else ()))
+        return a.call('library/choice-state',self.inherited,self.catalogue(),a.seq(*self.offers.values()),a.seq(*self.used.values()),a.seq(*self.retired.values()),*((self.induced_use or self.graph_use or self.cut_use or self.occurrence_use,) if self.induced_use is not None or self.graph_use is not None or self.cut_use is not None or self.occurrence_use is not None else ()))
     @classmethod
-    def restore(cls,a,m,cap,enabled,wire,memo,agenda,trusted=None,cert=None,durable=False,induced=False,graph=False,cut=False,cut_wide=False):
-        b=cls(a,m,cap,enabled,durable,induced,graph,cut,cut_wide)
+    def restore(cls,a,m,cap,enabled,wire,memo,agenda,trusted=None,cert=None,durable=False,induced=False,graph=False,cut=False,cut_wide=False,occurrence=False,occurrence_counts=False,hyper=False,batch=False,programs=False,reuse=False,composition=False,learning=False,economics=False,feedback=False,capabilities=False,capability_composition=False,parameterized=False,proof_composition=False,views=False,view_learning=False):
+        b=cls(a,m,cap,enabled,durable,induced,graph,cut,cut_wide,occurrence,occurrence_counts,hyper,batch,programs,reuse,composition,learning,economics,feedback,capabilities,capability_composition,parameterized,proof_composition,views,view_learning)
         if wire is None:
             if trusted is not None and trusted is not empty(a):raise Invalid('missing construction inheritance')
             return b
         if not enabled:raise Invalid('construction checkpoint disabled')
         fields=O.need(wire,'library/choice-state')
-        if len(fields) not in ((5,6) if induced else (5,)):raise Invalid('construction checkpoint arity')
+        if len(fields) not in ((5,6) if induced or occurrence else (5,)):raise Invalid('construction checkpoint arity')
         inherited,cat,offers,uses,retired=fields[:5]
         if inherited is not (trusted if trusted is not None else empty(a)):raise Invalid('unearned inherited construction')
         ix,ie=verify_catalogue(a,m,inherited,cap);ex,es=verify_catalogue(a,m,cat,cap)
         check_cut_mode(es,cut,cut_wide)
+        check_occurrence_mode(es,occurrence,occurrence_counts,hyper,batch,programs,reuse,composition,learning,economics,feedback,capabilities,capability_composition,parameterized,proof_composition,views,view_learning)
         if not graph and any(e.op=='definition/choice-origin-graph' for e in es):raise Invalid('checkpoint graph origin disabled')
         if ex[:len(ix)]!=ix or es[:len(ie)]!=ie:raise Invalid('changed construction inheritance')
         recent=ex[len(ix):]
@@ -381,10 +430,16 @@ class Book:
             use=fields[5]
             if use.op=='graph/use' and not graph:raise Invalid('checkpoint graph disabled')
             if use.op=='cut/use' and not cut:raise Invalid('checkpoint cut disabled')
-            ic,receipt=O.need(use,use.op if use.op in ('graph/use','cut/use') else 'induction/use',2)
+            if use.op=='occurrence/use' and not occurrence:raise Invalid('checkpoint occurrence disabled')
+            ic,receipt=O.need(use,use.op if use.op in ('graph/use','cut/use','occurrence/use') else 'induction/use',2)
             if ic is not inherited or cert is None or receipt.args[2] is not cert or key_record(memo,C.task(a,cert.args[0]),cert) is None:
                 raise Invalid('checkpoint induced consuming proof')
-            if use.op=='cut/use':
+            if use.op=='occurrence/use':
+                from . import occurrence_interfaces as OI
+                if OI.is_view(receipt.args[1]) and (not views or OI.view_learning(receipt.args[1])!=view_learning):raise Invalid('checkpoint structural view mode')
+                if OI.mode(receipt.args[1])!=(occurrence_counts,hyper,batch) or OI.program_mode(receipt.args[1])!=(programs,reuse) or OI.composition_mode(receipt.args[1])!=composition or OI.subprogram_mode(receipt.args[1])!=learning or OI.economic_mode(receipt.args[1])!=(economics,feedback) or OI.capability_mode(receipt.args[1])!=capabilities or OI.capability_composition_mode(receipt.args[1])!=capability_composition or OI.parameterized_mode(receipt.args[1])!=parameterized or OI.proof_composition_mode(receipt.args[1])!=proof_composition:raise Invalid('checkpoint occurrence mode')
+                occurrence_origin(a,m,cert,use,ix,ie,ib);b.occurrence_use=use
+            elif use.op=='cut/use':
                 if receipt.args[0].args[7].atom and not cut_wide:raise Invalid('checkpoint wider cut disabled')
                 cut_origin(a,m,cert,use,ix,ie,ib);b.cut_use=use
             elif use.op=='graph/use':

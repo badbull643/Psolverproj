@@ -1,0 +1,848 @@
+{
+  "counts": {
+    "composed_definitions": 262,
+    "definitions": 350,
+    "inherited_macro_segments": 15,
+    "inherited_segments": 154,
+    "inherited_segments_in_certified_runs": 104,
+    "local_proofs": 1804,
+    "nested_macro_definitions": 44,
+    "partial_definitions_on_unsolved_roots": 125,
+    "root_proofs": 50,
+    "winner_programs_reproduced": 42
+  },
+  "exact_candidate_replay_sha256": "4a30a5b88d2c74b0b2947cf4fe5f4c6dfa7c95869d67234db3c32831ee1ae232",
+  "negative_false_positives": 0,
+  "rows": [
+    {
+      "branch": false,
+      "cap": 12000,
+      "depth": 3,
+      "id": "test-00",
+      "mode": "cold",
+      "paid": 4310,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 12000,
+      "depth": 3,
+      "id": "test-00",
+      "mode": "experienced",
+      "paid": 4113,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 12000,
+      "depth": 4,
+      "id": "test-01",
+      "mode": "cold",
+      "paid": 5735,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 12000,
+      "depth": 4,
+      "id": "test-01",
+      "mode": "experienced",
+      "paid": 5323,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 12000,
+      "depth": 5,
+      "id": "test-02",
+      "mode": "cold",
+      "paid": 6579,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 12000,
+      "depth": 5,
+      "id": "test-02",
+      "mode": "experienced",
+      "paid": 6097,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 12000,
+      "depth": 6,
+      "id": "test-03",
+      "mode": "cold",
+      "paid": 8281,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 12000,
+      "depth": 6,
+      "id": "test-03",
+      "mode": "experienced",
+      "paid": 7255,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 12000,
+      "depth": 8,
+      "id": "test-04",
+      "mode": "cold",
+      "paid": 10813,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 12000,
+      "depth": 8,
+      "id": "test-04",
+      "mode": "experienced",
+      "paid": 9515,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 12000,
+      "depth": 10,
+      "id": "test-05",
+      "mode": "cold",
+      "paid": 12000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 12000,
+      "depth": 10,
+      "id": "test-05",
+      "mode": "experienced",
+      "paid": 12000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 12000,
+      "depth": 12,
+      "id": "test-06",
+      "mode": "cold",
+      "paid": 12000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 12000,
+      "depth": 12,
+      "id": "test-06",
+      "mode": "experienced",
+      "paid": 12000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 12000,
+      "depth": 16,
+      "id": "test-07",
+      "mode": "cold",
+      "paid": 12000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 12000,
+      "depth": 16,
+      "id": "test-07",
+      "mode": "experienced",
+      "paid": 12000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": true,
+      "cap": 12000,
+      "depth": 2,
+      "id": "test-08",
+      "mode": "cold",
+      "paid": 12000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": true,
+      "cap": 12000,
+      "depth": 2,
+      "id": "test-08",
+      "mode": "experienced",
+      "paid": 12000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": true,
+      "cap": 12000,
+      "depth": 3,
+      "id": "test-09",
+      "mode": "cold",
+      "paid": 12000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": true,
+      "cap": 12000,
+      "depth": 3,
+      "id": "test-09",
+      "mode": "experienced",
+      "paid": 12000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 12000,
+      "depth": 4,
+      "id": "test-10",
+      "mode": "cold",
+      "paid": 12000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "branch": false,
+      "cap": 12000,
+      "depth": 4,
+      "id": "test-10",
+      "mode": "experienced",
+      "paid": 12000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "branch": false,
+      "cap": 12000,
+      "depth": 6,
+      "id": "test-11",
+      "mode": "cold",
+      "paid": 12000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "branch": false,
+      "cap": 12000,
+      "depth": 6,
+      "id": "test-11",
+      "mode": "experienced",
+      "paid": 12000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "branch": false,
+      "cap": 120000,
+      "depth": 3,
+      "id": "test-00",
+      "mode": "cold",
+      "paid": 4310,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 120000,
+      "depth": 3,
+      "id": "test-00",
+      "mode": "experienced",
+      "paid": 4113,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 120000,
+      "depth": 4,
+      "id": "test-01",
+      "mode": "cold",
+      "paid": 5735,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 120000,
+      "depth": 4,
+      "id": "test-01",
+      "mode": "experienced",
+      "paid": 5323,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 120000,
+      "depth": 5,
+      "id": "test-02",
+      "mode": "cold",
+      "paid": 6579,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 120000,
+      "depth": 5,
+      "id": "test-02",
+      "mode": "experienced",
+      "paid": 6097,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 120000,
+      "depth": 6,
+      "id": "test-03",
+      "mode": "cold",
+      "paid": 8281,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 120000,
+      "depth": 6,
+      "id": "test-03",
+      "mode": "experienced",
+      "paid": 7255,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 120000,
+      "depth": 8,
+      "id": "test-04",
+      "mode": "cold",
+      "paid": 10813,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 120000,
+      "depth": 8,
+      "id": "test-04",
+      "mode": "experienced",
+      "paid": 9515,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 120000,
+      "depth": 10,
+      "id": "test-05",
+      "mode": "cold",
+      "paid": 12909,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 120000,
+      "depth": 10,
+      "id": "test-05",
+      "mode": "experienced",
+      "paid": 12888,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 120000,
+      "depth": 12,
+      "id": "test-06",
+      "mode": "cold",
+      "paid": 16225,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 120000,
+      "depth": 12,
+      "id": "test-06",
+      "mode": "experienced",
+      "paid": 16314,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 120000,
+      "depth": 16,
+      "id": "test-07",
+      "mode": "cold",
+      "paid": 22523,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 120000,
+      "depth": 16,
+      "id": "test-07",
+      "mode": "experienced",
+      "paid": 21898,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "branch": true,
+      "cap": 120000,
+      "depth": 2,
+      "id": "test-08",
+      "mode": "cold",
+      "paid": 120000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": true,
+      "cap": 120000,
+      "depth": 2,
+      "id": "test-08",
+      "mode": "experienced",
+      "paid": 120000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": true,
+      "cap": 120000,
+      "depth": 3,
+      "id": "test-09",
+      "mode": "cold",
+      "paid": 120000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": true,
+      "cap": 120000,
+      "depth": 3,
+      "id": "test-09",
+      "mode": "experienced",
+      "paid": 120000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 120000,
+      "depth": 4,
+      "id": "test-10",
+      "mode": "cold",
+      "paid": 120000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "branch": false,
+      "cap": 120000,
+      "depth": 4,
+      "id": "test-10",
+      "mode": "experienced",
+      "paid": 120000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "branch": false,
+      "cap": 120000,
+      "depth": 6,
+      "id": "test-11",
+      "mode": "cold",
+      "paid": 120000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "branch": false,
+      "cap": 120000,
+      "depth": 6,
+      "id": "test-11",
+      "mode": "experienced",
+      "paid": 120000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "branch": false,
+      "cap": 12000,
+      "depth": 3,
+      "id": "test-00",
+      "mode": "CP65",
+      "paid": 11997,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 12000,
+      "depth": 4,
+      "id": "test-01",
+      "mode": "CP65",
+      "paid": 11999,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 12000,
+      "depth": 5,
+      "id": "test-02",
+      "mode": "CP65",
+      "paid": 11999,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 12000,
+      "depth": 6,
+      "id": "test-03",
+      "mode": "CP65",
+      "paid": 12000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 12000,
+      "depth": 8,
+      "id": "test-04",
+      "mode": "CP65",
+      "paid": 11995,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 12000,
+      "depth": 10,
+      "id": "test-05",
+      "mode": "CP65",
+      "paid": 11992,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 12000,
+      "depth": 12,
+      "id": "test-06",
+      "mode": "CP65",
+      "paid": 12000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 12000,
+      "depth": 16,
+      "id": "test-07",
+      "mode": "CP65",
+      "paid": 12000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": true,
+      "cap": 12000,
+      "depth": 2,
+      "id": "test-08",
+      "mode": "CP65",
+      "paid": 11998,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": true,
+      "cap": 12000,
+      "depth": 3,
+      "id": "test-09",
+      "mode": "CP65",
+      "paid": 12000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 12000,
+      "depth": 4,
+      "id": "test-10",
+      "mode": "CP65",
+      "paid": 11999,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "branch": false,
+      "cap": 12000,
+      "depth": 6,
+      "id": "test-11",
+      "mode": "CP65",
+      "paid": 12000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "branch": false,
+      "cap": 120000,
+      "depth": 3,
+      "id": "test-00",
+      "mode": "CP65",
+      "paid": 120000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 120000,
+      "depth": 4,
+      "id": "test-01",
+      "mode": "CP65",
+      "paid": 119998,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 120000,
+      "depth": 5,
+      "id": "test-02",
+      "mode": "CP65",
+      "paid": 119999,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 120000,
+      "depth": 6,
+      "id": "test-03",
+      "mode": "CP65",
+      "paid": 119995,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 120000,
+      "depth": 8,
+      "id": "test-04",
+      "mode": "CP65",
+      "paid": 119997,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 120000,
+      "depth": 10,
+      "id": "test-05",
+      "mode": "CP65",
+      "paid": 119997,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 120000,
+      "depth": 12,
+      "id": "test-06",
+      "mode": "CP65",
+      "paid": 120000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 120000,
+      "depth": 16,
+      "id": "test-07",
+      "mode": "CP65",
+      "paid": 72327,
+      "status": "failed",
+      "truth": true
+    },
+    {
+      "branch": true,
+      "cap": 120000,
+      "depth": 2,
+      "id": "test-08",
+      "mode": "CP65",
+      "paid": 119997,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": true,
+      "cap": 120000,
+      "depth": 3,
+      "id": "test-09",
+      "mode": "CP65",
+      "paid": 120000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "branch": false,
+      "cap": 120000,
+      "depth": 4,
+      "id": "test-10",
+      "mode": "CP65",
+      "paid": 120000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "branch": false,
+      "cap": 120000,
+      "depth": 6,
+      "id": "test-11",
+      "mode": "CP65",
+      "paid": 120000,
+      "status": "bounded",
+      "truth": false
+    }
+  ],
+  "test": {
+    "12000": {
+      "CP65": {
+        "outcomes": {
+          "bounded": 12
+        },
+        "paid": 143979,
+        "solved": [],
+        "solved_paid": 0,
+        "unique_positive": []
+      },
+      "cold": {
+        "outcomes": {
+          "bounded": 7,
+          "certified": 5
+        },
+        "paid": 119718,
+        "solved": [
+          "test-00",
+          "test-01",
+          "test-02",
+          "test-03",
+          "test-04"
+        ],
+        "solved_paid": 35718,
+        "unique_positive": []
+      },
+      "experienced": {
+        "outcomes": {
+          "bounded": 7,
+          "certified": 5
+        },
+        "paid": 116303,
+        "solved": [
+          "test-00",
+          "test-01",
+          "test-02",
+          "test-03",
+          "test-04"
+        ],
+        "solved_paid": 32303,
+        "unique_positive": []
+      }
+    },
+    "120000": {
+      "CP65": {
+        "outcomes": {
+          "bounded": 11,
+          "failed": 1
+        },
+        "paid": 1392310,
+        "solved": [],
+        "solved_paid": 0,
+        "unique_positive": []
+      },
+      "cold": {
+        "outcomes": {
+          "bounded": 4,
+          "certified": 8
+        },
+        "paid": 567375,
+        "solved": [
+          "test-00",
+          "test-01",
+          "test-02",
+          "test-03",
+          "test-04",
+          "test-05",
+          "test-06",
+          "test-07"
+        ],
+        "solved_paid": 87375,
+        "unique_positive": []
+      },
+      "experienced": {
+        "outcomes": {
+          "bounded": 4,
+          "certified": 8
+        },
+        "paid": 563403,
+        "solved": [
+          "test-00",
+          "test-01",
+          "test-02",
+          "test-03",
+          "test-04",
+          "test-05",
+          "test-06",
+          "test-07"
+        ],
+        "solved_paid": 83403,
+        "unique_positive": []
+      }
+    }
+  },
+  "training": {
+    "CP65": {
+      "certified": 8,
+      "paid": 1541880,
+      "total": 16
+    },
+    "new": {
+      "certified": 16,
+      "paid": 57481,
+      "total": 16
+    }
+  },
+  "training_composed_definitions": 17,
+  "training_definitions": 25,
+  "training_nested_macro_definitions": 5
+}

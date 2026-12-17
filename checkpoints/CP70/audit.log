@@ -1,0 +1,265 @@
+audited train train-00
+audited train train-01
+audited train train-02
+audited train train-03
+audited train train-04
+audited train train-05
+audited train train-06
+audited train train-07
+audited train train-08
+audited train train-09
+audited seed_only test-00 120000
+audited experienced test-00 120000
+audited seed_only test-01 120000
+audited experienced test-01 120000
+audited seed_only test-02 120000
+audited experienced test-02 120000
+audited seed_only test-03 120000
+audited experienced test-03 120000
+audited seed_only test-04 120000
+audited experienced test-04 120000
+audited seed_only test-05 120000
+audited experienced test-05 120000
+audited seed_only test-06 120000
+audited experienced test-06 120000
+audited seed_only test-07 120000
+audited experienced test-07 120000
+audited seed_only test-08 120000
+audited experienced test-08 120000
+audited seed_only test-09 120000
+audited experienced test-09 120000
+audited cross_removed test-09 120000
+audited cross_disabled test-09 120000
+audited seed_only test-10 120000
+audited experienced test-10 120000
+audited cross_removed test-10 120000
+audited cross_disabled test-10 120000
+audited seed_only test-11 120000
+audited experienced test-11 120000
+audited cross_removed test-11 120000
+audited cross_disabled test-11 120000
+audited seed_only test-12 120000
+audited experienced test-12 120000
+audited seed_only test-13 120000
+audited experienced test-13 120000
+audited seed_only test-14 120000
+audited experienced test-14 120000
+audited seed_only test-15 120000
+audited experienced test-15 120000
+audited seed_only test-16 120000
+audited experienced test-16 120000
+audited seed_only test-17 120000
+audited experienced test-17 120000
+audited cross_removed test-17 120000
+audited cross_disabled test-17 120000
+audited seed_only test-00 2000000
+audited experienced test-00 2000000
+audited seed_only test-01 2000000
+audited experienced test-01 2000000
+audited seed_only test-02 2000000
+audited experienced test-02 2000000
+audited seed_only test-03 2000000
+audited experienced test-03 2000000
+audited seed_only test-04 2000000
+audited experienced test-04 2000000
+audited seed_only test-05 2000000
+audited experienced test-05 2000000
+audited seed_only test-06 2000000
+audited experienced test-06 2000000
+audited seed_only test-07 2000000
+audited experienced test-07 2000000
+audited seed_only test-08 2000000
+audited experienced test-08 2000000
+audited seed_only test-09 2000000
+audited experienced test-09 2000000
+audited cross_removed test-09 2000000
+audited cross_disabled test-09 2000000
+audited seed_only test-10 2000000
+audited experienced test-10 2000000
+audited cross_removed test-10 2000000
+audited cross_disabled test-10 2000000
+audited seed_only test-11 2000000
+audited experienced test-11 2000000
+audited cross_removed test-11 2000000
+audited cross_disabled test-11 2000000
+audited seed_only test-12 2000000
+audited experienced test-12 2000000
+audited seed_only test-13 2000000
+audited experienced test-13 2000000
+audited seed_only test-14 2000000
+audited experienced test-14 2000000
+audited seed_only test-15 2000000
+audited experienced test-15 2000000
+audited seed_only test-16 2000000
+audited experienced test-16 2000000
+audited seed_only test-17 2000000
+audited experienced test-17 2000000
+audited cross_removed test-17 2000000
+audited cross_disabled test-17 2000000
+{
+  "counts": {
+    "root_proofs": 65,
+    "source_port_observations": 180425,
+    "counterfactual_checks": 147469,
+    "method_checks": 34092,
+    "section_context_checks": 6664,
+    "section_defined": 732,
+    "section_binding": 3182,
+    "reduced": 508,
+    "root_section_steps": 161,
+    "joint_context_checks": 215,
+    "cross_defined": 20,
+    "cross_binding": 47,
+    "cross_reduced": 47,
+    "joint_root_winners": 19,
+    "inherited_joint_root_winners": 10,
+    "root_rejections": 8
+  },
+  "false_positive": 0,
+  "reproduced": "7c7b92200a95e358ee5496a1515ec4308ac375f1f92845965d8b0a365693980a",
+  "training": {
+    "proofs": 10,
+    "paid": 855531,
+    "sections": 9,
+    "crosses": 2
+  },
+  "test": {
+    "120000": {
+      "cross_disabled": {
+        "proofs": 0,
+        "total": 4,
+        "paid": 480000,
+        "solved": [],
+        "joint_winners": 0,
+        "inherited_joint_winners": 0
+      },
+      "cross_removed": {
+        "proofs": 0,
+        "total": 4,
+        "paid": 480000,
+        "solved": [],
+        "joint_winners": 0,
+        "inherited_joint_winners": 0
+      },
+      "experienced": {
+        "proofs": 14,
+        "total": 18,
+        "paid": 814999,
+        "solved": [
+          "test-00",
+          "test-01",
+          "test-02",
+          "test-03",
+          "test-04",
+          "test-05",
+          "test-06",
+          "test-07",
+          "test-09",
+          "test-10",
+          "test-11",
+          "test-12",
+          "test-13",
+          "test-15"
+        ],
+        "joint_winners": 4,
+        "inherited_joint_winners": 4
+      },
+      "seed_only": {
+        "proofs": 10,
+        "total": 18,
+        "paid": 1160091,
+        "solved": [
+          "test-00",
+          "test-01",
+          "test-02",
+          "test-03",
+          "test-04",
+          "test-06",
+          "test-07",
+          "test-12",
+          "test-13",
+          "test-15"
+        ],
+        "joint_winners": 0,
+        "inherited_joint_winners": 0
+      },
+      "experienced_only": [
+        "test-05",
+        "test-09",
+        "test-10",
+        "test-11"
+      ],
+      "seed_only_only": []
+    },
+    "2000000": {
+      "cross_disabled": {
+        "proofs": 0,
+        "total": 4,
+        "paid": 8000000,
+        "solved": [],
+        "joint_winners": 0,
+        "inherited_joint_winners": 0
+      },
+      "cross_removed": {
+        "proofs": 3,
+        "total": 4,
+        "paid": 2637484,
+        "solved": [
+          "test-09",
+          "test-10",
+          "test-11"
+        ],
+        "joint_winners": 3,
+        "inherited_joint_winners": 0
+      },
+      "experienced": {
+        "proofs": 14,
+        "total": 18,
+        "paid": 8334999,
+        "solved": [
+          "test-00",
+          "test-01",
+          "test-02",
+          "test-03",
+          "test-04",
+          "test-05",
+          "test-06",
+          "test-07",
+          "test-09",
+          "test-10",
+          "test-11",
+          "test-12",
+          "test-13",
+          "test-15"
+        ],
+        "joint_winners": 4,
+        "inherited_joint_winners": 4
+      },
+      "seed_only": {
+        "proofs": 14,
+        "total": 18,
+        "paid": 9019987,
+        "solved": [
+          "test-00",
+          "test-01",
+          "test-02",
+          "test-03",
+          "test-04",
+          "test-05",
+          "test-06",
+          "test-07",
+          "test-09",
+          "test-10",
+          "test-11",
+          "test-12",
+          "test-13",
+          "test-15"
+        ],
+        "joint_winners": 4,
+        "inherited_joint_winners": 0
+      },
+      "experienced_only": [],
+      "seed_only_only": []
+    }
+  }
+}

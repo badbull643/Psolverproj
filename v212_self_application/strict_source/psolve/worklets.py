@@ -10,13 +10,16 @@ from heapq import heappush, heappop, heapify
 from . import base_objects as O
 from .program_kernel import Invalid
 from .residual_unified import Stop
+from . import global_purchases as P
 
 KINDS=('producer','edge','program','return','support','cut','build','repair-build','recursive-demand','recursive-call','information-demand','information-profile','representation-profile','synthesis','construction-policy','strategy-request','strategy-node','policy-request','policy-trial','portfolio-request','portfolio-trial')
 RETURN_INTERVAL=4
-LANES=('primitive','learned','context','return','support','cut','repair','recursive','information','meta','choice','goal','compose','compose-revision','goal-revision','proof-transfer','cold-search','cold-return','graph-transfer','cut-transfer')
+LANES=('primitive','learned','context','return','support','cut','repair','recursive','information','meta','choice','goal','compose','compose-revision','goal-revision','proof-transfer','cold-search','cold-return','graph-transfer','cut-transfer','occurrence-search')
 
 def agenda_parts(s):
     parts=O.need(s,'worklet/agenda')
+    if parts and parts[-1].op in ('worklet/purchase-state','worklet/progress-purchase-state'):
+        O.need(parts[-1],parts[-1].op,1);parts=parts[:-1]
     if len(parts) not in (7,8):raise Invalid('worklet agenda arity')
     if len(parts)==8:O.need(parts[7],'worklet/checked-returns',2)
     return parts[:7]
@@ -24,7 +27,7 @@ def agenda_parts(s):
 def reserved_return(s):
     # Inspect the same frozen return opportunity used by ordinary take().
     agenda_parts(s)
-    if len(s.args)==7:return None
+    if len(s.args)==7 or s.args[7].op!='worklet/checked-returns':return None
     credit,rows=O.need(s.args[7],'worklet/checked-returns',2)
     if type(credit.atom) is not int or not 0<=credit.atom<RETURN_INTERVAL or rows.kind!='tuple':raise Invalid('checked return queue shape')
     return rows.args[0].args[0] if credit.atom==RETURN_INTERVAL-1 and rows.args else None
@@ -59,7 +62,7 @@ class Group:
 
 
 class Worklets:
-    def __init__(self,a,m,cap,emit,width=4,checked_continuations=False):
+    def __init__(self,a,m,cap,emit,width=4,checked_continuations=False,global_purchases=False,progress_purchases=False):
         self.a,self.m,self.cap,self.emit=a,m,cap,emit
         # A structural backpressure policy; it is not learned yet.
         self.width=width;self.job_cap=4*cap
@@ -74,6 +77,7 @@ class Worklets:
         # The original paid heap still controls all other dispatches.
         self.checked_continuations=checked_continuations
         self.return_ready={};self.return_credit=0
+        self.purchases=P.ProgressObservations() if progress_purchases else P.Observations() if global_purchases else None
         self.created=self.resumed=self.cancelled=self.suspended=self.throttled=self.peak=0
 
     def event(self,k,j,**extra):
@@ -147,9 +151,23 @@ class Worklets:
             return j
         return None
 
-    def after_step(self,j,before):
+    def after_step(self,j,before,family=None,payoff=0,progress=None):
         # V190 accumulated paid scheduling without its native math cost prior.
-        delta=self.m.paid-before;j.spent+=delta;j.priority+=max(1,delta)
+        delta=self.m.paid-before;j.spent+=delta;extra={}
+        if self.purchases is not None:
+            if family is None:raise Invalid('missing purchase family')
+            self.m.pay('global_purchase_quote',1+len(self.purchases.rows))
+            inc=self.purchases.quote(family,delta);self.purchases.add(family,delta,payoff)
+            old=j.priority;j.priority+=inc;floor=0
+            if type(self.purchases) is P.Observations and family.startswith('structure-') and j.status=='running' and P.family(j)!=family:
+                self.m.pay('global_purchase_requote',1+len(self.jobs))
+                floor=min((x.priority for x in self.jobs.values() if x.status=='ready'),default=0)
+                j.priority=max(j.priority,floor)
+            extra=dict(purchase_family=family,purchase_payoff=payoff,purchase_increment=inc,purchase_before=old,purchase_floor=floor,purchase_after=j.priority)
+            if isinstance(self.purchases,P.ProgressObservations):
+                if progress is None or sum(progress)!=payoff:raise Invalid('missing root purchase evidence')
+                extra['purchase_root_progress']=list(progress)
+        else:j.priority+=max(1,delta)
         if j.key in self.jobs and j.status=='running':self.push(j)
         # Measurement overhead itself stays on the original ledger. Scope
         # is the actual job/task/policy and one observed transition, not a
@@ -163,7 +181,7 @@ class Worklets:
         else:self.evidence_dropped+=1
         self.emit(dict(status='worklet_slice',worklet=j.key.args[0].atom,lane=j.lane,
                        kind=j.kind,delta=delta,worklet_paid=j.spent,outcome=j.status,
-                       evidence_retained=retained,paid=self.m.paid))
+                       evidence_retained=retained,paid=self.m.paid,**extra))
         self.compact()
 
     def compact(self):
@@ -223,16 +241,18 @@ class Worklets:
         parts=(groups,jobs,queue,stats,self.policy,a.seq(*self.evidence),a.atom(self.evidence_dropped))
         if self.checked_continuations:
             parts+= (a.call('worklet/checked-returns',a.atom(self.return_credit),a.seq(*(a.seq(k,a.atom(ticket),dep) for k,(ticket,dep) in self.return_ready.items()))),)
+        if self.purchases is not None:parts+=(self.purchases.wire(a),)
         return a.call('worklet/agenda',*parts)
 
     @classmethod
-    def restore(cls,a,m,cap,emit,s,checked_continuations=False,memo=None):
-        parts=O.need(s,'worklet/agenda',8 if checked_continuations else 7)
+    def restore(cls,a,m,cap,emit,s,checked_continuations=False,memo=None,global_purchases=False,progress_purchases=False):
+        parts=O.need(s,'worklet/agenda',7+int(checked_continuations)+int(global_purchases or progress_purchases))
         groups,jobs,queue,stats,policy,evidence,dropped=parts[:7]
         nxt,seq,created,resumed,cancelled,suspended,throttled,peak,width=a.value(stats)
         if any(type(n) is not int or n<0 for n in (nxt,seq,created,resumed,cancelled,suspended,throttled,peak)) or width!=4:
             raise Invalid('worklet statistics')
-        o=cls(a,m,cap,emit,width,checked_continuations)
+        o=cls(a,m,cap,emit,width,checked_continuations,global_purchases,progress_purchases)
+        if global_purchases or progress_purchases:o.purchases=type(o.purchases).restore(a,parts[-1])
         o.bias_kind,o.bias_credit=policy_parts(a,policy);o.policy=policy
         if evidence.kind!='tuple' or len(evidence.args)>cap or type(dropped.atom) is not int or dropped.atom<0:
             raise Invalid('worklet evidence scope or cap')

@@ -19,20 +19,20 @@ from .alias_evidence import AliasEvidence
 from .program_kernel import Invalid
 from .residual_unified import Stop
 from . import completion_tasks as CT, completion_feedback as CF, completion_population as PF
-from . import proof_transfer as PT, durable_fragments as DF, induced_interfaces as IF, hypothesis_runtime as HR, cold_runtime as CR, cold_composition as CC, graph_interfaces as GI, cut_interfaces as CI
+from . import proof_transfer as PT, durable_fragments as DF, induced_interfaces as IF, hypothesis_runtime as HR, cold_runtime as CR, cold_composition as CC, graph_interfaces as GI, cut_interfaces as CI, occurrence_interfaces as OI
 
 
 class Discovery:
     def __init__(self,a,m,task,config):
         self.a,self.m,self.task,self.config=a,m,task,config
         a.evidence_enabled=config.get('structural_representation_optimization',True)
-        self.choices=CL.Book(a,m,config['library_cap'],config.get('construction_learning',False),config.get('durable_fragments',False),config.get('induced_interfaces',False),config.get('graph_interfaces',False),config.get('cut_interfaces',False),config.get('cut_wide',False))
+        self.choices=CL.Book(a,m,config['library_cap'],config.get('construction_learning',False),config.get('durable_fragments',False),config.get('induced_interfaces',False),config.get('graph_interfaces',False),config.get('cut_interfaces',False),config.get('cut_wide',False),config.get('occurrence_interfaces',False),config.get('occurrence_counts',False),config.get('hypergraph_interfaces',False),config.get('hypergraph_batch',False),config.get('hypergraph_programs',False),config.get('hypergraph_proof_reuse',False),config.get('hypergraph_composition',False),config.get('hypergraph_subprogram_reuse',False),config.get('hypergraph_economics',False),config.get('hypergraph_economic_feedback',False),config.get('hypergraph_capabilities',False),config.get('capability_composition',False),config.get('parameterized_interfaces',False),config.get('parameterized_proof_composition',False),config.get('structural_views',False),config.get('learned_views',False))
         self.goal_choices=GD.Book(a,m,config.get('goal_construction',False))
         self.composed_choices=CO.Book(a,m,config.get('construction_composition',False),config.get('construction_revision',False))
         self.growth=None;self.learn=L.Programs(a,m,config['library_cap']);self.recursive=R.Book(a,m);self.information=I.Book(a,m);self.services=SL.Book(a,m,config['library_cap'])
         self.feedback_origins=[];self.population_launches=[];self.events=[];self.tasks=TaskRuntime(a,m,config['frontier_states'],self.log,config.get('structural_strategy_composition',True),config)
         self.root=self.tasks.goal(self.tasks.leaf(task));self.contexts={};self.cut_attempted=False
-        self.agenda=Worklets(a,m,config['frontier_states'],self.log,checked_continuations=config.get('checked_continuations',False))
+        self.agenda=Worklets(a,m,config['frontier_states'],self.log,checked_continuations=config.get('checked_continuations',False),global_purchases=config.get('global_purchases',False),progress_purchases=config.get('proof_progress_purchases',False))
         self.frontier=ProofFrontier(a,m,config['frontier_states'])
         self.equivalence=EqualityGraph(a,m,config['frontier_states'])
         self.class_matches=CM.Book(a,m);self.interfaces=IR.Book(a,m)
@@ -152,6 +152,12 @@ class Discovery:
             # A bounded first opportunity, not pruning: ordinary producers
             # remain ready and compete after the structural priority credit.
             priority+=R.PROBE_CREDIT
+        if self.config.get('occurrence_interfaces',False) and t is self.root_task and t.op=='task/prove':
+            os=OI.space(a,self.m,t,self.choices.inherited,self.config.get('occurrence_counts',False),self.config.get('hypergraph_interfaces',False),self.config.get('hypergraph_batch',False),self.config.get('hypergraph_programs',False),self.config.get('hypergraph_proof_reuse',False),self.config.get('hypergraph_composition',False),self.config.get('hypergraph_subprogram_reuse',False),self.config.get('hypergraph_economics',False),self.config.get('hypergraph_economic_feedback',False),self.config.get('hypergraph_capabilities',False),self.config.get('capability_composition',False),self.config.get('parameterized_interfaces',False),self.config.get('parameterized_proof_composition',False),self.config.get('structural_views',False),self.config.get('learned_views',False))
+            if os is not None:
+                self.agenda.spawn(t,'occurrence-search','producer',OI.initial(a,os),priority)
+                priority+=OI.credit(os)
+                self.log(dict(status='occurrence_offered',task=a.pack_evidence(t),space=a.pack_evidence(os),credit=OI.credit(os),paid=self.m.paid))
         if self.config.get('cut_interfaces',False) and t is self.root_task and self.choices.inherited is not CL.empty(a):
             cps=CI.plans(a,self.m,t,self.choices.inherited,self.config.get('cut_wide',False))
             if cps.args:
@@ -479,6 +485,21 @@ class Discovery:
         proof=proofs.args[k.atom]
         C.replay(a,m,j.task,proof)
         self.settle(j,proof)
+
+    def occurrence_step(self,j):
+        a,m=self.a,self.m
+        (status,out,obs),cost=HR.measured(a,m,OI.advance,j.state)
+        self.log(dict(status='occurrence_step',outcome=status,observation=a.pack_evidence(obs),step_paid=cost,paid=m.paid))
+        if self.config.get('proof_progress_purchases',False) and j.task is self.root_task and obs.op=='hyper/premise-return':
+            self.purchase_local=1
+        if status in ('active','refused'):j.state=out;return
+        if status=='exhausted':self.finish_job(j);return
+        if status!='checked':raise Invalid('foreign occurrence outcome')
+        self.settle(j,out.args[2],learned=True)
+        result=self.tasks.memo[j.task]
+        if result.args[2] is not out.args[2]:raise Invalid('occurrence consumer binding')
+        self.choices.occurrence_use=a.call('occurrence/use',self.choices.inherited,out)
+        self.log(dict(status='occurrence_used',receipt=a.pack_evidence(out),result=a.pack_evidence(result),paid=m.paid))
 
     def cut_transfer_step(self,j):
         a,m=self.a,self.m
@@ -1654,6 +1675,19 @@ class Discovery:
         j=self.agenda.take(meta=self.meta_job is not None,region=region,coordinator=coordinator if self.config.get('structural_handoffs',False) else None)
         if j is None:raise Invalid('open agenda has no ready worklet')
         before=self.m.paid;self.active=j.key
+        from . import global_purchases as PP
+        purchase_family=PP.family(j) if self.agenda.purchases is not None else None
+        checked_before=len(self.tasks.memo)
+        progress_mode=self.config.get('proof_progress_purchases',False)
+        root_dependencies=PP.root_dependencies(self) if progress_mode else ();self.purchase_local=0
+        def purchase_step():
+            if progress_mode:
+                self.m.pay('root_purchase_progress_scan',1+len(root_dependencies))
+                checked=int(any(q in self.tasks.memo for q in root_dependencies))
+                root=int(self.root_task in self.tasks.memo)
+                progress=(checked,root,self.purchase_local)
+                self.agenda.after_step(j,before,purchase_family,sum(progress),progress)
+            else:self.agenda.after_step(j,before,purchase_family,len(self.tasks.memo)-checked_before)
         if j.lane!='meta' and self.meta_lease and not self.meta_used:
             self.meta_used=True
             self.log(dict(status='policy_applied_to_live_work',policy=self.a.pack_evidence(self.agenda.policy),
@@ -1662,12 +1696,13 @@ class Discovery:
         if proposal is not None:
             self.log(dict(status='equivalent_witness_deferred',task=self.a.pack_evidence(j.task),worklet=j.key.args[0].atom,
                           evidence=self.a.pack_evidence(proposal),paid=self.m.paid))
-            self.agenda.after_step(j,before);self.after_meta_lease(j);self.active=None;return
+            purchase_step();self.after_meta_lease(j);self.active=None;return
         if j.kind=='producer':
             if j.lane=='primitive':self.primitive(j)
             elif j.lane=='repair':self.repair_step(j)
             elif j.lane=='proof-transfer':self.proof_transfer_producer(j)
             elif j.lane=='graph-transfer':self.graph_transfer_step(j)
+            elif j.lane=='occurrence-search':self.occurrence_step(j)
             elif j.lane=='cut-transfer':self.cut_transfer_step(j)
             elif j.lane=='cold-search':self.cold_search_step(j)
             elif j.lane=='cold-return':self.cold_return_step(j)
@@ -1696,7 +1731,7 @@ class Discovery:
         elif j.kind=='policy-request':self.policy_request_step(j)
         elif j.kind=='policy-trial':self.policy_trial_step(j)
         else:raise Invalid('unknown worklet kind')
-        self._wake_completed();self.agenda.after_step(j,before)
+        self._wake_completed();purchase_step()
         self.aliases.observe(self,j)
         used=self.growth.record_use(j,self.tasks,self.agenda.policy,self.revision())
         if used is not None:self.log(dict(status='grammar_named_witness_observed',evidence=self.a.pack_evidence(used),paid=self.m.paid))
@@ -1768,9 +1803,9 @@ class Discovery:
             space=CS.Space.restore(a,m,config['frontier_states'],row)
             if space.c in obj.contexts or space.c is C.empty(a):raise Invalid('foreign context space')
             obj.contexts[space.c]=space
-        obj.agenda=Worklets.restore(a,m,config['frontier_states'],obj.log,agenda,checked_continuations=config.get('checked_continuations',False),memo=obj.tasks.memo)
+        obj.agenda=Worklets.restore(a,m,config['frontier_states'],obj.log,agenda,checked_continuations=config.get('checked_continuations',False),memo=obj.tasks.memo,global_purchases=config.get('global_purchases',False),progress_purchases=config.get('proof_progress_purchases',False))
         obj.goal_choices=GD.Book.restore(a,m,config.get('goal_construction',False),goal_wire,obj.tasks.memo,obj.agenda,config.get('goal_revision',False),config.get('body_feedback',False),config.get('cold_composition',False))
-        obj.choices=CL.Book.restore(a,m,config['library_cap'],config.get('construction_learning',False),choice_wire,obj.tasks.memo,obj.agenda,trusted_choices,cert,config.get('durable_fragments',False),config.get('induced_interfaces',False),config.get('graph_interfaces',False),config.get('cut_interfaces',False),config.get('cut_wide',False))
+        obj.choices=CL.Book.restore(a,m,config['library_cap'],config.get('construction_learning',False),choice_wire,obj.tasks.memo,obj.agenda,trusted_choices,cert,config.get('durable_fragments',False),config.get('induced_interfaces',False),config.get('graph_interfaces',False),config.get('cut_interfaces',False),config.get('cut_wide',False),config.get('occurrence_interfaces',False),config.get('occurrence_counts',False),config.get('hypergraph_interfaces',False),config.get('hypergraph_batch',False),config.get('hypergraph_programs',False),config.get('hypergraph_proof_reuse',False),config.get('hypergraph_composition',False),config.get('hypergraph_subprogram_reuse',False),config.get('hypergraph_economics',False),config.get('hypergraph_economic_feedback',False),config.get('hypergraph_capabilities',False),config.get('capability_composition',False),config.get('parameterized_interfaces',False),config.get('parameterized_proof_composition',False),config.get('structural_views',False),config.get('learned_views',False))
         obj.composed_choices=CO.Book.restore(a,m,config.get('construction_composition',False),composed_wire,obj.tasks.memo,obj.agenda,obj.choices.entries,config.get('construction_revision',False))
         inherited_entries=CL.catalogue_parts(obj.choices.inherited)[1]
         for entry in obj.choices.entries:
@@ -2188,6 +2223,9 @@ class Discovery:
                     if type(k.atom) is not int or not 0<=k.atom<len(needs.args) or needs.args[k.atom] is not j.task:
                         raise Invalid('checkpoint cold return binding')
                     C.replay(a,m,j.task,proofs.args[k.atom])
+                elif j.lane=='occurrence-search':
+                    if not config.get('occurrence_interfaces',False) or j.task is not root_task:raise Invalid('checkpoint occurrence task')
+                    OI.validate(a,m,j.task,obj.choices.inherited,j.state,config.get('occurrence_counts',False),config.get('hypergraph_interfaces',False),config.get('hypergraph_batch',False),config.get('hypergraph_programs',False),config.get('hypergraph_proof_reuse',False),config.get('hypergraph_composition',False),config.get('hypergraph_subprogram_reuse',False),config.get('hypergraph_economics',False),config.get('hypergraph_economic_feedback',False),config.get('hypergraph_capabilities',False),config.get('capability_composition',False),config.get('parameterized_interfaces',False),config.get('parameterized_proof_composition',False),config.get('structural_views',False),config.get('learned_views',False))
                 elif j.lane=='cut-transfer':
                     if not config.get('cut_interfaces',False) or j.task is not root_task:raise Invalid('checkpoint cut transfer task')
                     CI.validate(a,m,j.task,obj.choices.inherited,j.state,config.get('cut_wide',False))

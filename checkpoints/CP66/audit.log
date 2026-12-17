@@ -1,0 +1,126 @@
+{
+  "counts": {
+    "root_proofs": 50,
+    "local_proofs": 1804,
+    "definitions": 350,
+    "winner_programs_reproduced": 42,
+    "inherited_segments": 154,
+    "inherited_segments_in_certified_runs": 104,
+    "composed_definitions": 262,
+    "inherited_macro_segments": 15,
+    "nested_macro_definitions": 44,
+    "partial_definitions_on_unsolved_roots": 125
+  },
+  "exact_candidate_replay_sha256": "4a30a5b88d2c74b0b2947cf4fe5f4c6dfa7c95869d67234db3c32831ee1ae232",
+  "training": {
+    "new": {
+      "certified": 16,
+      "paid": 57481,
+      "total": 16
+    },
+    "CP65": {
+      "certified": 8,
+      "paid": 1541880,
+      "total": 16
+    }
+  },
+  "test": {
+    "12000": {
+      "CP65": {
+        "outcomes": {
+          "bounded": 12
+        },
+        "paid": 143979,
+        "solved_paid": 0,
+        "solved": [],
+        "unique_positive": []
+      },
+      "cold": {
+        "outcomes": {
+          "certified": 5,
+          "bounded": 7
+        },
+        "paid": 119718,
+        "solved_paid": 35718,
+        "solved": [
+          "test-00",
+          "test-01",
+          "test-02",
+          "test-03",
+          "test-04"
+        ],
+        "unique_positive": []
+      },
+      "experienced": {
+        "outcomes": {
+          "certified": 5,
+          "bounded": 7
+        },
+        "paid": 116303,
+        "solved_paid": 32303,
+        "solved": [
+          "test-00",
+          "test-01",
+          "test-02",
+          "test-03",
+          "test-04"
+        ],
+        "unique_positive": []
+      }
+    },
+    "120000": {
+      "CP65": {
+        "outcomes": {
+          "bounded": 11,
+          "failed": 1
+        },
+        "paid": 1392310,
+        "solved_paid": 0,
+        "solved": [],
+        "unique_positive": []
+      },
+      "cold": {
+        "outcomes": {
+          "certified": 8,
+          "bounded": 4
+        },
+        "paid": 567375,
+        "solved_paid": 87375,
+        "solved": [
+          "test-00",
+          "test-01",
+          "test-02",
+          "test-03",
+          "test-04",
+          "test-05",
+          "test-06",
+          "test-07"
+        ],
+        "unique_positive": []
+      },
+      "experienced": {
+        "outcomes": {
+          "certified": 8,
+          "bounded": 4
+        },
+        "paid": 563403,
+        "solved_paid": 83403,
+        "solved": [
+          "test-00",
+          "test-01",
+          "test-02",
+          "test-03",
+          "test-04",
+          "test-05",
+          "test-06",
+          "test-07"
+        ],
+        "unique_positive": []
+      }
+    }
+  },
+  "negative_false_positives": 0,
+  "training_definitions": 25,
+  "training_composed_definitions": 17,
+  "training_nested_macro_definitions": 5
+}

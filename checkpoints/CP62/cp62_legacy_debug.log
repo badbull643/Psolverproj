@@ -1,0 +1,30 @@
+test_independent_program_lineage_and_checked_proof_interface (tranche57_controls.HypergraphProgramControls.test_independent_program_lineage_and_checked_proof_interface) ... ERROR
+
+======================================================================
+ERROR: test_independent_program_lineage_and_checked_proof_interface (tranche57_controls.HypergraphProgramControls.test_independent_program_lineage_and_checked_proof_interface)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8334137aafc3/v212_self_application/engineering/tranche57_controls.py", line 45, in test_independent_program_lineage_and_checked_proof_interface
+    a,m=arena();z=bounded(a,m,CL.empty(a),0,100,first,INTERFACE);cat=train(z)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/v212_self_application/engineering/tranche53_controls.py", line 20, in bounded
+    z.initialize();return z
+    ^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/v212_self_application/strict_source/psolve/discovery.py", line 239, in initialize
+    self.open_group(leaf,1,0);self.status='searching'
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/v212_self_application/strict_source/psolve/discovery.py", line 156, in open_group
+    os=OI.space(a,self.m,t,self.choices.inherited,self.config.get('occurrence_counts',False),self.config.get('hypergraph_interfaces',False),self.config.get('hypergraph_batch',False),self.config.get('hypergraph_programs',False),self.config.get('hypergraph_proof_reuse',False),self.config.get('hypergraph_composition',False),self.config.get('hypergraph_subprogram_reuse',False),self.config.get('hypergraph_economics',False),self.config.get('hypergraph_economic_feedback',False),self.config.get('hypergraph_capabilities',False),self.config.get('capability_composition',False),self.config.get('parameterized_interfaces',False))
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/v212_self_application/strict_source/psolve/occurrence_interfaces.py", line 301, in space
+    try:f=GP.frontier(a,m,t,batch,cat,reuse,composition,learning) if programs else HI.frontier(a,m,t,batch) if hyper else frontier(a,m,t,counts)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/v212_self_application/strict_source/psolve/hypergraph_programs.py", line 304, in frontier
+    return a.call('occurrence/frontier',t,a.seq(*groups),a.seq(*ports),a.atom(False),hg,a.atom(batch),a.seq(*receipts),a.atom(reuse),interfaces(a,m,cat) if reuse else a.seq())
+                                                                                                                                     ^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'interfaces' where it is not associated with a value
+
+----------------------------------------------------------------------
+Ran 1 test in 0.016s
+
+FAILED (errors=1)

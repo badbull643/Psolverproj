@@ -1,0 +1,174 @@
+{
+  "counts": {
+    "root_proofs": 57,
+    "legacy_winners": 26,
+    "legacy_local_proofs": 218,
+    "legacy_definitions": 77,
+    "graph_observations": 692,
+    "projection_observation_checks": 4612,
+    "projection_definitions": 62,
+    "method_observation_checks": 528,
+    "method_definitions": 19,
+    "method_bindings": 82,
+    "relational_winners": 31,
+    "inherited_method_bindings": 35,
+    "inherited_relational_winners": 23
+  },
+  "training": {
+    "CP66": {
+      "proofs": 6,
+      "paid": 2782108
+    },
+    "CP67": {
+      "proofs": 11,
+      "paid": 810516
+    }
+  },
+  "test": {
+    "30000": {
+      "CP66": {
+        "proofs": 2,
+        "paid": 430285,
+        "solved_paid": 10285,
+        "solved": [
+          "test-00",
+          "test-01"
+        ]
+      },
+      "cold": {
+        "proofs": 2,
+        "paid": 432592,
+        "solved_paid": 12592,
+        "solved": [
+          "test-00",
+          "test-01"
+        ]
+      },
+      "experienced": {
+        "proofs": 10,
+        "paid": 258995,
+        "solved_paid": 78995,
+        "solved": [
+          "test-00",
+          "test-01",
+          "test-02",
+          "test-03",
+          "test-04",
+          "test-05",
+          "test-06",
+          "test-07",
+          "test-08",
+          "test-09"
+        ]
+      },
+      "methods_removed": {
+        "proofs": 2,
+        "paid": 431550,
+        "solved_paid": 11550,
+        "solved": [
+          "test-00",
+          "test-01"
+        ]
+      },
+      "learned_not_cold": [
+        "test-02",
+        "test-03",
+        "test-04",
+        "test-05",
+        "test-06",
+        "test-07",
+        "test-08",
+        "test-09"
+      ],
+      "experienced_not_cp66": [
+        "test-02",
+        "test-03",
+        "test-04",
+        "test-05",
+        "test-06",
+        "test-07",
+        "test-08",
+        "test-09"
+      ],
+      "learned_not_ablated": [
+        "test-02",
+        "test-03",
+        "test-04",
+        "test-05",
+        "test-06",
+        "test-07",
+        "test-08",
+        "test-09"
+      ]
+    },
+    "400000": {
+      "CP66": {
+        "proofs": 4,
+        "paid": 5175742,
+        "solved_paid": 375742,
+        "solved": [
+          "test-00",
+          "test-01",
+          "test-04",
+          "test-07"
+        ]
+      },
+      "cold": {
+        "proofs": 10,
+        "paid": 3476674,
+        "solved_paid": 1076674,
+        "solved": [
+          "test-00",
+          "test-01",
+          "test-02",
+          "test-03",
+          "test-04",
+          "test-05",
+          "test-06",
+          "test-07",
+          "test-08",
+          "test-09"
+        ]
+      },
+      "experienced": {
+        "proofs": 10,
+        "paid": 2478995,
+        "solved_paid": 78995,
+        "solved": [
+          "test-00",
+          "test-01",
+          "test-02",
+          "test-03",
+          "test-04",
+          "test-05",
+          "test-06",
+          "test-07",
+          "test-08",
+          "test-09"
+        ]
+      },
+      "learned_not_cold": [],
+      "experienced_not_cp66": [
+        "test-02",
+        "test-03",
+        "test-05",
+        "test-06",
+        "test-08",
+        "test-09"
+      ]
+    }
+  },
+  "training_method_names": [
+    "2fe01eb2b37899412b3b9aa0c62aa7cc2cfc71202f5d8f88301318219b25563b"
+  ],
+  "training_projection_names": [
+    "8b1ed8daf1fa7333267d6cb8fcee63b5a7c8d84dffe876b30c17405cdf07fb59",
+    "27cf5a9479826acbc1bd913de03f770c40d763bb457da17a412af79d5c9b252c",
+    "27b9f0a7e345512eb1865cdf993051127305cf8f9f6d39cbdaf2825352ba3787"
+  ],
+  "false_positive": 0,
+  "reproduced": {
+    "66": "2a923eeb6f038c67f169b7075b6c8af55d94daf2e77f74c1c857c66eafdfcdbe",
+    "67": "4bdfb31740c6d55a485dd2ec91bbf8938a8b4f2967606514d0ad1038735ac1a9"
+  }
+}

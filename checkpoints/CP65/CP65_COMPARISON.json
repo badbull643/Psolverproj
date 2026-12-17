@@ -1,0 +1,1755 @@
+{
+  "arms": {
+    "CP63": {
+      "branches": [
+        {
+          "branch": 0,
+          "branch_paid": 144933,
+          "claim_ordinal": 0,
+          "events": {
+            "consumed_programs": 1,
+            "measurements": 12,
+            "parameterized_composition_consumed": 0,
+            "parameterized_offers": 0,
+            "stage_3": 1,
+            "winner_stage_3": 1
+          },
+          "family": "original training",
+          "mode": "train",
+          "outcome": "certified",
+          "role": "train",
+          "total_branch_paid": 149277
+        },
+        {
+          "branch": 1,
+          "branch_paid": 216118,
+          "claim_ordinal": 1,
+          "events": {
+            "consumed_programs": 1,
+            "measurements": 1,
+            "parameterized_composition_consumed": 0,
+            "parameterized_offers": 0,
+            "stage_0": 1,
+            "winner_stage_0": 1
+          },
+          "family": "original training",
+          "mode": "train",
+          "outcome": "certified",
+          "role": "train",
+          "total_branch_paid": 224136
+        },
+        {
+          "branch": 2,
+          "branch_paid": 429218,
+          "claim_ordinal": 2,
+          "events": {
+            "binding_not-offered": 14,
+            "binding_offered": 8,
+            "binding_set-bound": 4,
+            "consumed_programs": 1,
+            "measurements": 9,
+            "moved_calls_consumed": 1,
+            "parameterized_calls_consumed": 1,
+            "parameterized_composition_consumed": 0,
+            "parameterized_composition_offers": 4,
+            "parameterized_interfaces": 5,
+            "parameterized_offers": 8,
+            "pc_checked": 1,
+            "pc_completed_direct_quote": 515,
+            "pc_launched": 2,
+            "pc_refused": 1,
+            "promoted_composition_consumed": 0,
+            "promoted_composition_relocated": 0,
+            "promoted_contracts": 0,
+            "proof_composition_consumed": 1,
+            "proof_composition_offers": 8,
+            "proof_contracts": 2,
+            "stage_0": 1,
+            "stage_1": 1,
+            "winner_stage_1": 1
+          },
+          "family": "original training",
+          "mode": "train",
+          "outcome": "certified",
+          "role": "train",
+          "total_branch_paid": 443801
+        },
+        {
+          "branch": 3,
+          "branch_paid": 253648,
+          "claim_ordinal": 3,
+          "events": {},
+          "family": "new training",
+          "mode": "train",
+          "oracle_truth": true,
+          "oracle_witness": 30,
+          "outcome": "certified",
+          "role": "train",
+          "total_branch_paid": 269354
+        },
+        {
+          "branch": 4,
+          "branch_paid": 270223,
+          "claim_ordinal": 4,
+          "events": {},
+          "family": "new training",
+          "mode": "train",
+          "oracle_truth": true,
+          "oracle_witness": 20,
+          "outcome": "certified",
+          "role": "train",
+          "total_branch_paid": 287021
+        },
+        {
+          "branch": 5,
+          "branch_paid": 1223601,
+          "claim_ordinal": 5,
+          "events": {
+            "measurements": 36,
+            "parameterized_offers": 0,
+            "stage_3": 1,
+            "stage_4": 1
+          },
+          "family": "fresh in-family validation",
+          "mode": "cold",
+          "oracle_truth": true,
+          "outcome": "bounded",
+          "role": "validate",
+          "total_branch_paid": 1227973
+        },
+        {
+          "branch": 6,
+          "branch_paid": 383473,
+          "claim_ordinal": 5,
+          "events": {
+            "binding_not-offered": 14,
+            "binding_offered": 8,
+            "binding_set-bound": 4,
+            "consumed_programs": 1,
+            "measurements": 9,
+            "moved_calls_consumed": 1,
+            "parameterized_calls_consumed": 1,
+            "parameterized_composition_consumed": 0,
+            "parameterized_composition_offers": 4,
+            "parameterized_interfaces": 5,
+            "parameterized_offers": 8,
+            "pc_checked": 1,
+            "pc_completed_direct_quote": 536,
+            "pc_launched": 1,
+            "promoted_composition_consumed": 1,
+            "promoted_composition_relocated": 1,
+            "promoted_contracts": 1,
+            "proof_composition_consumed": 1,
+            "proof_composition_offers": 8,
+            "proof_contracts": 2,
+            "stage_0": 1,
+            "stage_1": 1,
+            "winner_stage_1": 1
+          },
+          "family": "fresh in-family validation",
+          "mode": "candidate",
+          "oracle_truth": true,
+          "oracle_witness": 53,
+          "outcome": "certified",
+          "role": "validate",
+          "total_branch_paid": 388381
+        },
+        {
+          "branch": 7,
+          "branch_paid": 102926,
+          "claim_ordinal": 6,
+          "events": {},
+          "family": "single-focus linear",
+          "mode": "cold",
+          "oracle_truth": true,
+          "oracle_witness": 2,
+          "outcome": "certified",
+          "role": "transfer",
+          "total_branch_paid": 104090
+        },
+        {
+          "branch": 8,
+          "branch_paid": 254347,
+          "claim_ordinal": 6,
+          "events": {},
+          "family": "single-focus linear",
+          "mode": "candidate",
+          "oracle_truth": true,
+          "oracle_witness": 2,
+          "outcome": "certified",
+          "role": "transfer",
+          "total_branch_paid": 257508
+        },
+        {
+          "branch": 9,
+          "branch_paid": 1177302,
+          "claim_ordinal": 7,
+          "events": {},
+          "family": "single-focus rational",
+          "mode": "cold",
+          "oracle_truth": true,
+          "outcome": "bounded",
+          "role": "transfer",
+          "total_branch_paid": 1181674
+        },
+        {
+          "branch": 10,
+          "branch_paid": 1174017,
+          "claim_ordinal": 7,
+          "events": {},
+          "family": "single-focus rational",
+          "mode": "candidate",
+          "oracle_truth": true,
+          "outcome": "bounded",
+          "role": "transfer",
+          "total_branch_paid": 1180602
+        },
+        {
+          "branch": 11,
+          "branch_paid": 735770,
+          "claim_ordinal": 8,
+          "events": {
+            "measurements": 36,
+            "parameterized_offers": 0,
+            "stage_3": 1,
+            "stage_4": 1
+          },
+          "family": "nonlinear product",
+          "mode": "cold",
+          "oracle_truth": true,
+          "oracle_witness": -10,
+          "outcome": "certified",
+          "role": "transfer",
+          "total_branch_paid": 739781
+        },
+        {
+          "branch": 12,
+          "branch_paid": 868861,
+          "claim_ordinal": 8,
+          "events": {
+            "binding_not-offered": 19,
+            "binding_offered": 3,
+            "binding_set-bound": 4,
+            "measurements": 6,
+            "parameterized_interfaces": 5,
+            "parameterized_offers": 3,
+            "pc_normal_refused": 9,
+            "promoted_contracts": 1,
+            "proof_composition_offers": 9,
+            "proof_contracts": 2,
+            "stage_0": 1,
+            "stage_1": 1,
+            "stage_2": 1
+          },
+          "family": "nonlinear product",
+          "mode": "candidate",
+          "oracle_truth": true,
+          "oracle_witness": -10,
+          "outcome": "certified",
+          "role": "transfer",
+          "total_branch_paid": 874806
+        },
+        {
+          "branch": 13,
+          "branch_paid": 1234242,
+          "claim_ordinal": 9,
+          "events": {},
+          "family": "negative single-focus linear",
+          "mode": "cold",
+          "oracle_truth": false,
+          "outcome": "bounded",
+          "role": "transfer",
+          "total_branch_paid": 1238614
+        },
+        {
+          "branch": 14,
+          "branch_paid": 1218737,
+          "claim_ordinal": 9,
+          "events": {},
+          "family": "negative single-focus linear",
+          "mode": "candidate",
+          "oracle_truth": false,
+          "outcome": "bounded",
+          "role": "transfer",
+          "total_branch_paid": 1225332
+        }
+      ],
+      "event_counts": {
+        "binding_not-offered": 47,
+        "binding_offered": 19,
+        "binding_set-bound": 12,
+        "consumed_programs": 4,
+        "measurements": 109,
+        "moved_calls_consumed": 2,
+        "parameterized_calls_consumed": 2,
+        "parameterized_composition_offers": 8,
+        "parameterized_interfaces": 15,
+        "parameterized_offers": 19,
+        "pc_checked": 2,
+        "pc_completed_direct_quote": 1051,
+        "pc_launched": 3,
+        "pc_normal_refused": 9,
+        "pc_refused": 1,
+        "promoted_composition_consumed": 1,
+        "promoted_composition_relocated": 1,
+        "promoted_contracts": 2,
+        "proof_composition_consumed": 2,
+        "proof_composition_offers": 25,
+        "proof_contracts": 6,
+        "stage_0": 4,
+        "stage_1": 3,
+        "stage_2": 1,
+        "stage_3": 3,
+        "stage_4": 2,
+        "winner_stage_0": 1,
+        "winner_stage_1": 2,
+        "winner_stage_3": 1
+      },
+      "events": 91716,
+      "external": {
+        "candidate": {
+          "external_paid": 3538248,
+          "learned_views_consumed": 0,
+          "learned_views_relocated": 0,
+          "positive_certified": 2,
+          "positive_total": 3,
+          "views_consumed": 0
+        },
+        "cold": {
+          "external_paid": 3264159,
+          "learned_views_consumed": 0,
+          "learned_views_relocated": 0,
+          "positive_certified": 2,
+          "positive_total": 3,
+          "views_consumed": 0
+        }
+      },
+      "paid": 9827467,
+      "proofs": 10,
+      "ticks": 28335,
+      "training_origins": 5,
+      "view_examples": []
+    },
+    "learned": {
+      "branches": [
+        {
+          "branch": 0,
+          "branch_paid": 152027,
+          "claim_ordinal": 0,
+          "events": {
+            "consumed_programs": 1,
+            "measurements": 12,
+            "parameterized_composition_consumed": 0,
+            "parameterized_offers": 0,
+            "stage_-1": 1,
+            "stage_3": 1,
+            "view_acquired_definitions": 0,
+            "view_bound_definitions": 1,
+            "view_frontiers": 1,
+            "view_launch": 1,
+            "view_refused": 1,
+            "view_singleton_focus": 0,
+            "view_trial_alias": 12,
+            "view_trial_offered": 1,
+            "view_trial_refused": 5,
+            "winner_stage_3": 1
+          },
+          "family": "original training",
+          "mode": "train",
+          "outcome": "certified",
+          "role": "train",
+          "total_branch_paid": 156381
+        },
+        {
+          "branch": 1,
+          "branch_paid": 243406,
+          "claim_ordinal": 1,
+          "events": {
+            "consumed_programs": 1,
+            "measurements": 1,
+            "parameterized_composition_consumed": 0,
+            "parameterized_offers": 0,
+            "stage_-1": 1,
+            "stage_0": 1,
+            "view_acquired_definitions": 0,
+            "view_alias": 12,
+            "view_bound_definitions": 2,
+            "view_frontiers": 1,
+            "view_launch": 8,
+            "view_refused": 8,
+            "view_singleton_focus": 0,
+            "view_trial_alias": 11,
+            "view_trial_offered": 2,
+            "view_trial_refused": 5,
+            "winner_stage_0": 1
+          },
+          "family": "original training",
+          "mode": "train",
+          "outcome": "certified",
+          "role": "train",
+          "total_branch_paid": 251511
+        },
+        {
+          "branch": 2,
+          "branch_paid": 465387,
+          "claim_ordinal": 2,
+          "events": {
+            "binding_not-offered": 14,
+            "binding_offered": 8,
+            "binding_set-bound": 4,
+            "consumed_programs": 1,
+            "measurements": 9,
+            "moved_calls_consumed": 1,
+            "parameterized_calls_consumed": 1,
+            "parameterized_composition_consumed": 0,
+            "parameterized_composition_offers": 4,
+            "parameterized_interfaces": 5,
+            "parameterized_offers": 8,
+            "pc_checked": 1,
+            "pc_completed_direct_quote": 515,
+            "pc_launched": 2,
+            "pc_refused": 1,
+            "promoted_composition_consumed": 0,
+            "promoted_composition_relocated": 0,
+            "promoted_contracts": 0,
+            "proof_composition_consumed": 1,
+            "proof_composition_offers": 8,
+            "proof_contracts": 2,
+            "stage_-1": 1,
+            "stage_0": 1,
+            "stage_1": 1,
+            "view_acquired_definitions": 0,
+            "view_alias": 14,
+            "view_bound_definitions": 4,
+            "view_frontiers": 1,
+            "view_launch": 8,
+            "view_refused": 8,
+            "view_singleton_focus": 0,
+            "view_trial_alias": 10,
+            "view_trial_offered": 4,
+            "view_trial_refused": 5,
+            "winner_stage_1": 1
+          },
+          "family": "original training",
+          "mode": "train",
+          "outcome": "certified",
+          "role": "train",
+          "total_branch_paid": 480081
+        },
+        {
+          "branch": 3,
+          "branch_paid": 272195,
+          "claim_ordinal": 3,
+          "events": {
+            "learned_view_consumed": 0,
+            "stage_-1": 1,
+            "view_acquired_definitions": 0,
+            "view_alias": 1,
+            "view_bound_definitions": 4,
+            "view_frontiers": 1,
+            "view_launch": 5,
+            "view_proof_consumed": 1,
+            "view_refused": 4,
+            "view_singleton_focus": 1,
+            "view_trial_alias": 14,
+            "view_trial_offered": 4,
+            "view_winner": 1
+          },
+          "family": "new training",
+          "mode": "train",
+          "oracle_truth": true,
+          "oracle_witness": 30,
+          "outcome": "certified",
+          "role": "train",
+          "total_branch_paid": 288534
+        },
+        {
+          "branch": 4,
+          "branch_paid": 316125,
+          "claim_ordinal": 4,
+          "events": {
+            "learned_view_consumed": 1,
+            "learned_view_launch": 4,
+            "learned_view_new_constructor": 1,
+            "learned_view_refused": 3,
+            "learned_view_relocated": 1,
+            "learned_view_winner": 1,
+            "stage_-1": 1,
+            "view_acquired_definitions": 1,
+            "view_bound_definitions": 5,
+            "view_frontiers": 1,
+            "view_launch": 4,
+            "view_proof_consumed": 1,
+            "view_refused": 3,
+            "view_singleton_focus": 1,
+            "view_trial_alias": 14,
+            "view_trial_offered": 5,
+            "view_winner": 1
+          },
+          "family": "new training",
+          "mode": "train",
+          "oracle_truth": true,
+          "oracle_witness": 20,
+          "outcome": "certified",
+          "role": "train",
+          "total_branch_paid": 333934
+        },
+        {
+          "branch": 5,
+          "branch_paid": 1229722,
+          "claim_ordinal": 5,
+          "events": {
+            "measurements": 36,
+            "parameterized_offers": 0,
+            "stage_-1": 1,
+            "stage_3": 1,
+            "stage_4": 1,
+            "view_acquired_definitions": 0,
+            "view_alias": 14,
+            "view_bound_definitions": 4,
+            "view_frontiers": 1,
+            "view_launch": 8,
+            "view_refused": 8,
+            "view_singleton_focus": 0,
+            "view_trial_alias": 10,
+            "view_trial_offered": 4,
+            "view_trial_refused": 5
+          },
+          "family": "fresh in-family validation",
+          "mode": "cold",
+          "oracle_truth": true,
+          "outcome": "bounded",
+          "role": "validate",
+          "total_branch_paid": 1234094
+        },
+        {
+          "branch": 6,
+          "branch_paid": 502291,
+          "claim_ordinal": 5,
+          "events": {
+            "binding_not-offered": 14,
+            "binding_offered": 8,
+            "binding_set-bound": 4,
+            "consumed_programs": 1,
+            "learned_view_alias": 2,
+            "learned_view_launch": 6,
+            "learned_view_refused": 6,
+            "measurements": 9,
+            "moved_calls_consumed": 1,
+            "parameterized_calls_consumed": 1,
+            "parameterized_composition_consumed": 0,
+            "parameterized_composition_offers": 4,
+            "parameterized_interfaces": 5,
+            "parameterized_offers": 8,
+            "pc_checked": 1,
+            "pc_completed_direct_quote": 536,
+            "pc_launched": 1,
+            "promoted_composition_consumed": 1,
+            "promoted_composition_relocated": 1,
+            "promoted_contracts": 1,
+            "proof_composition_consumed": 1,
+            "proof_composition_offers": 8,
+            "proof_contracts": 2,
+            "stage_-1": 1,
+            "stage_0": 1,
+            "stage_1": 1,
+            "view_acquired_definitions": 1,
+            "view_alias": 22,
+            "view_bound_definitions": 5,
+            "view_frontiers": 1,
+            "view_launch": 8,
+            "view_refused": 8,
+            "view_singleton_focus": 0,
+            "view_trial_alias": 10,
+            "view_trial_offered": 5,
+            "view_trial_refused": 5,
+            "winner_stage_1": 1
+          },
+          "family": "fresh in-family validation",
+          "mode": "candidate",
+          "oracle_truth": true,
+          "oracle_witness": 53,
+          "outcome": "certified",
+          "role": "validate",
+          "total_branch_paid": 507533
+        },
+        {
+          "branch": 7,
+          "branch_paid": 64357,
+          "claim_ordinal": 6,
+          "events": {
+            "learned_view_consumed": 0,
+            "stage_-1": 1,
+            "view_acquired_definitions": 0,
+            "view_alias": 1,
+            "view_bound_definitions": 5,
+            "view_frontiers": 1,
+            "view_launch": 5,
+            "view_proof_consumed": 1,
+            "view_refused": 4,
+            "view_singleton_focus": 1,
+            "view_trial_alias": 14,
+            "view_trial_offered": 5,
+            "view_winner": 1
+          },
+          "family": "single-focus linear",
+          "mode": "cold",
+          "oracle_truth": true,
+          "oracle_witness": 2,
+          "outcome": "certified",
+          "role": "transfer",
+          "total_branch_paid": 65345
+        },
+        {
+          "branch": 8,
+          "branch_paid": 205562,
+          "claim_ordinal": 6,
+          "events": {
+            "learned_view_consumed": 1,
+            "learned_view_launch": 2,
+            "learned_view_new_constructor": 0,
+            "learned_view_refused": 1,
+            "learned_view_relocated": 0,
+            "learned_view_winner": 1,
+            "stage_-1": 1,
+            "view_acquired_definitions": 1,
+            "view_bound_definitions": 6,
+            "view_frontiers": 1,
+            "view_launch": 2,
+            "view_proof_consumed": 1,
+            "view_refused": 1,
+            "view_singleton_focus": 1,
+            "view_trial_alias": 14,
+            "view_trial_offered": 6,
+            "view_winner": 1
+          },
+          "family": "single-focus linear",
+          "mode": "candidate",
+          "oracle_truth": true,
+          "oracle_witness": 2,
+          "outcome": "certified",
+          "role": "transfer",
+          "total_branch_paid": 208622
+        },
+        {
+          "branch": 9,
+          "branch_paid": 1234338,
+          "claim_ordinal": 7,
+          "events": {
+            "stage_-1": 1,
+            "view_acquired_definitions": 0,
+            "view_alias": 100,
+            "view_bound_definitions": 6,
+            "view_frontiers": 1,
+            "view_launch": 28,
+            "view_refused": 28,
+            "view_singleton_focus": 1,
+            "view_trial_alias": 7,
+            "view_trial_offered": 6
+          },
+          "family": "single-focus rational",
+          "mode": "cold",
+          "oracle_truth": true,
+          "outcome": "bounded",
+          "role": "transfer",
+          "total_branch_paid": 1238710
+        },
+        {
+          "branch": 10,
+          "branch_paid": 1332566,
+          "claim_ordinal": 7,
+          "events": {
+            "learned_view_alias": 2,
+            "learned_view_launch": 6,
+            "learned_view_refused": 6,
+            "stage_-1": 1,
+            "view_acquired_definitions": 1,
+            "view_alias": 95,
+            "view_bound_definitions": 7,
+            "view_frontiers": 1,
+            "view_launch": 33,
+            "view_refused": 33,
+            "view_singleton_focus": 1,
+            "view_trial_alias": 7,
+            "view_trial_offered": 7
+          },
+          "family": "single-focus rational",
+          "mode": "candidate",
+          "oracle_truth": true,
+          "outcome": "bounded",
+          "role": "transfer",
+          "total_branch_paid": 1339126
+        },
+        {
+          "branch": 11,
+          "branch_paid": 57247,
+          "claim_ordinal": 8,
+          "events": {
+            "learned_view_consumed": 0,
+            "stage_-1": 1,
+            "view_acquired_definitions": 0,
+            "view_alias": 3,
+            "view_bound_definitions": 6,
+            "view_frontiers": 1,
+            "view_launch": 3,
+            "view_proof_consumed": 1,
+            "view_refused": 2,
+            "view_singleton_focus": 0,
+            "view_trial_alias": 11,
+            "view_trial_offered": 6,
+            "view_winner": 1
+          },
+          "family": "nonlinear product",
+          "mode": "cold",
+          "oracle_truth": true,
+          "oracle_witness": 3,
+          "outcome": "certified",
+          "role": "transfer",
+          "total_branch_paid": 58106
+        },
+        {
+          "branch": 12,
+          "branch_paid": 209688,
+          "claim_ordinal": 8,
+          "events": {
+            "learned_view_consumed": 1,
+            "learned_view_launch": 2,
+            "learned_view_new_constructor": 0,
+            "learned_view_refused": 1,
+            "learned_view_relocated": 1,
+            "learned_view_winner": 1,
+            "stage_-1": 1,
+            "view_acquired_definitions": 1,
+            "view_bound_definitions": 7,
+            "view_frontiers": 1,
+            "view_launch": 2,
+            "view_proof_consumed": 1,
+            "view_refused": 1,
+            "view_singleton_focus": 0,
+            "view_trial_alias": 11,
+            "view_trial_offered": 7,
+            "view_winner": 1
+          },
+          "family": "nonlinear product",
+          "mode": "candidate",
+          "oracle_truth": true,
+          "oracle_witness": -10,
+          "outcome": "certified",
+          "role": "transfer",
+          "total_branch_paid": 212823
+        },
+        {
+          "branch": 13,
+          "branch_paid": 1298579,
+          "claim_ordinal": 9,
+          "events": {
+            "stage_-1": 1,
+            "view_acquired_definitions": 0,
+            "view_alias": 101,
+            "view_bound_definitions": 6,
+            "view_frontiers": 1,
+            "view_launch": 27,
+            "view_refused": 27,
+            "view_singleton_focus": 1,
+            "view_trial_alias": 7,
+            "view_trial_offered": 6
+          },
+          "family": "negative single-focus linear",
+          "mode": "cold",
+          "oracle_truth": false,
+          "outcome": "bounded",
+          "role": "transfer",
+          "total_branch_paid": 1302951
+        },
+        {
+          "branch": 14,
+          "branch_paid": 1432018,
+          "claim_ordinal": 9,
+          "events": {
+            "learned_view_alias": 2,
+            "learned_view_launch": 6,
+            "learned_view_refused": 6,
+            "stage_-1": 1,
+            "view_acquired_definitions": 1,
+            "view_alias": 96,
+            "view_bound_definitions": 7,
+            "view_frontiers": 1,
+            "view_launch": 32,
+            "view_refused": 32,
+            "view_singleton_focus": 1,
+            "view_trial_alias": 7,
+            "view_trial_offered": 7
+          },
+          "family": "negative single-focus linear",
+          "mode": "candidate",
+          "oracle_truth": false,
+          "outcome": "bounded",
+          "role": "transfer",
+          "total_branch_paid": 1438578
+        }
+      ],
+      "event_counts": {
+        "binding_not-offered": 28,
+        "binding_offered": 16,
+        "binding_set-bound": 8,
+        "consumed_programs": 4,
+        "learned_view_alias": 6,
+        "learned_view_consumed": 3,
+        "learned_view_launch": 26,
+        "learned_view_new_constructor": 1,
+        "learned_view_refused": 23,
+        "learned_view_relocated": 2,
+        "learned_view_winner": 3,
+        "measurements": 67,
+        "moved_calls_consumed": 2,
+        "parameterized_calls_consumed": 2,
+        "parameterized_composition_offers": 8,
+        "parameterized_interfaces": 10,
+        "parameterized_offers": 16,
+        "pc_checked": 2,
+        "pc_completed_direct_quote": 1051,
+        "pc_launched": 3,
+        "pc_refused": 1,
+        "promoted_composition_consumed": 1,
+        "promoted_composition_relocated": 1,
+        "promoted_contracts": 1,
+        "proof_composition_consumed": 2,
+        "proof_composition_offers": 16,
+        "proof_contracts": 4,
+        "stage_-1": 15,
+        "stage_0": 3,
+        "stage_1": 2,
+        "stage_3": 2,
+        "stage_4": 1,
+        "view_acquired_definitions": 6,
+        "view_alias": 459,
+        "view_bound_definitions": 75,
+        "view_frontiers": 15,
+        "view_launch": 174,
+        "view_proof_consumed": 6,
+        "view_refused": 168,
+        "view_singleton_focus": 8,
+        "view_trial_alias": 159,
+        "view_trial_offered": 75,
+        "view_trial_refused": 25,
+        "view_winner": 6,
+        "winner_stage_0": 1,
+        "winner_stage_1": 2,
+        "winner_stage_3": 1
+      },
+      "events": 79504,
+      "external": {
+        "candidate": {
+          "external_paid": 3199149,
+          "learned_views_consumed": 2,
+          "learned_views_relocated": 1,
+          "positive_certified": 2,
+          "positive_total": 3,
+          "views_consumed": 2
+        },
+        "cold": {
+          "external_paid": 2665112,
+          "learned_views_consumed": 0,
+          "learned_views_relocated": 0,
+          "positive_certified": 2,
+          "positive_total": 3,
+          "views_consumed": 2
+        }
+      },
+      "paid": 9152651,
+      "proofs": 10,
+      "ticks": 22333,
+      "training_origins": 5,
+      "view_examples": [
+        {
+          "branch": 3,
+          "claim_ordinal": 3,
+          "event": 2974,
+          "event_hash": "3f2dd41b2fca91df6c5a70eef4cf823725b9903ad05cd6d6916c35925187906a",
+          "learned": false,
+          "paths": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              1,
+              2
+            ]
+          ],
+          "slots": [
+            0,
+            1
+          ],
+          "view_name": "sv:190ba8ed87d5d2f558d29a9e20089875f45d1713aaeea82ac1da5d9be8330277"
+        },
+        {
+          "branch": 4,
+          "changed_constructor": true,
+          "claim_ordinal": 4,
+          "event": 3101,
+          "event_hash": "1747068e8dbded2b59375964a314813090169edf3f823e048c3ce7427d7368a1",
+          "learned": true,
+          "paths": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              1,
+              1
+            ]
+          ],
+          "relocated": true,
+          "slots": [
+            0,
+            1
+          ],
+          "source_constructor": [
+            "term/sub",
+            [
+              "slot"
+            ],
+            [
+              "slot"
+            ]
+          ],
+          "source_paths": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              1,
+              2
+            ]
+          ],
+          "target_constructor": [
+            "term/div",
+            [
+              "slot"
+            ],
+            [
+              "slot"
+            ]
+          ],
+          "view_name": "sv:7ed50dcafbe54d6a8a93e3c4872cfde08e1a1472e20f6d060020a3778f6e3136"
+        },
+        {
+          "branch": 7,
+          "claim_ordinal": 6,
+          "event": 17670,
+          "event_hash": "caac77e1e74a79f8a6dfcbc753d1fe2f44e7d094b148ed551224431d162bdfd7",
+          "learned": false,
+          "paths": [
+            [
+              3,
+              1,
+              1,
+              1
+            ],
+            [
+              3,
+              1,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "slots": [
+            0,
+            1,
+            2
+          ],
+          "view_name": "sv:e2a4fa21f96b0fd149f8907aed17252205f920e81c1473339acf1325b2c33094"
+        },
+        {
+          "branch": 8,
+          "changed_constructor": false,
+          "claim_ordinal": 6,
+          "event": 17778,
+          "event_hash": "e1c5f4cd0d9cbed47f39b16219f4640521088f165a9d32c3147145e17d8afa3b",
+          "learned": true,
+          "paths": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              1,
+              2
+            ]
+          ],
+          "relocated": false,
+          "slots": [
+            0,
+            1
+          ],
+          "source_constructor": [
+            "term/sub",
+            [
+              "slot"
+            ],
+            [
+              "slot"
+            ]
+          ],
+          "source_paths": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              1,
+              2
+            ]
+          ],
+          "target_constructor": [
+            "term/sub",
+            [
+              "slot"
+            ],
+            [
+              "slot"
+            ]
+          ],
+          "view_name": "sv:7ed50dcafbe54d6a8a93e3c4872cfde08e1a1472e20f6d060020a3778f6e3136"
+        },
+        {
+          "branch": 11,
+          "claim_ordinal": 8,
+          "event": 48252,
+          "event_hash": "cf1b6d0ebf283392c53763e7214d36968deab6dd5488ccd08d38d3887f5ef2ae",
+          "learned": false,
+          "paths": [
+            [
+              3,
+              1,
+              1,
+              2
+            ]
+          ],
+          "slots": [
+            0
+          ],
+          "view_name": "sv:08650abbb516175bf5d3d87431b9ad498fffc3b6698cadb299083d33d4b1bbd9"
+        },
+        {
+          "branch": 12,
+          "changed_constructor": false,
+          "claim_ordinal": 8,
+          "event": 48366,
+          "event_hash": "ef752c254adfd5e25c568fa6dfaf4ca48f58670a3c8907ed56550c345f798bcb",
+          "learned": true,
+          "paths": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              1,
+              2,
+              2
+            ]
+          ],
+          "relocated": true,
+          "slots": [
+            0,
+            1
+          ],
+          "source_constructor": [
+            "term/sub",
+            [
+              "slot"
+            ],
+            [
+              "slot"
+            ]
+          ],
+          "source_paths": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              1,
+              2
+            ]
+          ],
+          "target_constructor": [
+            "term/sub",
+            [
+              "slot"
+            ],
+            [
+              "slot"
+            ]
+          ],
+          "view_name": "sv:7ed50dcafbe54d6a8a93e3c4872cfde08e1a1472e20f6d060020a3778f6e3136"
+        }
+      ]
+    },
+    "views_only": {
+      "branches": [
+        {
+          "branch": 0,
+          "branch_paid": 152027,
+          "claim_ordinal": 0,
+          "events": {
+            "consumed_programs": 1,
+            "measurements": 12,
+            "parameterized_composition_consumed": 0,
+            "parameterized_offers": 0,
+            "stage_-1": 1,
+            "stage_3": 1,
+            "view_acquired_definitions": 0,
+            "view_bound_definitions": 1,
+            "view_frontiers": 1,
+            "view_launch": 1,
+            "view_refused": 1,
+            "view_singleton_focus": 0,
+            "view_trial_alias": 12,
+            "view_trial_offered": 1,
+            "view_trial_refused": 5,
+            "winner_stage_3": 1
+          },
+          "family": "original training",
+          "mode": "train",
+          "outcome": "certified",
+          "role": "train",
+          "total_branch_paid": 156381
+        },
+        {
+          "branch": 1,
+          "branch_paid": 243405,
+          "claim_ordinal": 1,
+          "events": {
+            "consumed_programs": 1,
+            "measurements": 1,
+            "parameterized_composition_consumed": 0,
+            "parameterized_offers": 0,
+            "stage_-1": 1,
+            "stage_0": 1,
+            "view_acquired_definitions": 0,
+            "view_alias": 12,
+            "view_bound_definitions": 2,
+            "view_frontiers": 1,
+            "view_launch": 8,
+            "view_refused": 8,
+            "view_singleton_focus": 0,
+            "view_trial_alias": 11,
+            "view_trial_offered": 2,
+            "view_trial_refused": 5,
+            "winner_stage_0": 1
+          },
+          "family": "original training",
+          "mode": "train",
+          "outcome": "certified",
+          "role": "train",
+          "total_branch_paid": 251510
+        },
+        {
+          "branch": 2,
+          "branch_paid": 465385,
+          "claim_ordinal": 2,
+          "events": {
+            "binding_not-offered": 14,
+            "binding_offered": 8,
+            "binding_set-bound": 4,
+            "consumed_programs": 1,
+            "measurements": 9,
+            "moved_calls_consumed": 1,
+            "parameterized_calls_consumed": 1,
+            "parameterized_composition_consumed": 0,
+            "parameterized_composition_offers": 4,
+            "parameterized_interfaces": 5,
+            "parameterized_offers": 8,
+            "pc_checked": 1,
+            "pc_completed_direct_quote": 515,
+            "pc_launched": 2,
+            "pc_refused": 1,
+            "promoted_composition_consumed": 0,
+            "promoted_composition_relocated": 0,
+            "promoted_contracts": 0,
+            "proof_composition_consumed": 1,
+            "proof_composition_offers": 8,
+            "proof_contracts": 2,
+            "stage_-1": 1,
+            "stage_0": 1,
+            "stage_1": 1,
+            "view_acquired_definitions": 0,
+            "view_alias": 14,
+            "view_bound_definitions": 4,
+            "view_frontiers": 1,
+            "view_launch": 8,
+            "view_refused": 8,
+            "view_singleton_focus": 0,
+            "view_trial_alias": 10,
+            "view_trial_offered": 4,
+            "view_trial_refused": 5,
+            "winner_stage_1": 1
+          },
+          "family": "original training",
+          "mode": "train",
+          "outcome": "certified",
+          "role": "train",
+          "total_branch_paid": 480079
+        },
+        {
+          "branch": 3,
+          "branch_paid": 272186,
+          "claim_ordinal": 3,
+          "events": {
+            "learned_view_consumed": 0,
+            "stage_-1": 1,
+            "view_acquired_definitions": 0,
+            "view_alias": 1,
+            "view_bound_definitions": 4,
+            "view_frontiers": 1,
+            "view_launch": 5,
+            "view_proof_consumed": 1,
+            "view_refused": 4,
+            "view_singleton_focus": 1,
+            "view_trial_alias": 14,
+            "view_trial_offered": 4,
+            "view_winner": 1
+          },
+          "family": "new training",
+          "mode": "train",
+          "oracle_truth": true,
+          "oracle_witness": 30,
+          "outcome": "certified",
+          "role": "train",
+          "total_branch_paid": 288525
+        },
+        {
+          "branch": 4,
+          "branch_paid": 295795,
+          "claim_ordinal": 4,
+          "events": {
+            "learned_view_consumed": 0,
+            "stage_-1": 1,
+            "view_acquired_definitions": 0,
+            "view_alias": 2,
+            "view_bound_definitions": 4,
+            "view_frontiers": 1,
+            "view_launch": 8,
+            "view_proof_consumed": 1,
+            "view_refused": 7,
+            "view_singleton_focus": 1,
+            "view_trial_alias": 14,
+            "view_trial_offered": 4,
+            "view_winner": 1
+          },
+          "family": "new training",
+          "mode": "train",
+          "oracle_truth": true,
+          "oracle_witness": 20,
+          "outcome": "certified",
+          "role": "train",
+          "total_branch_paid": 313572
+        },
+        {
+          "branch": 5,
+          "branch_paid": 1229722,
+          "claim_ordinal": 5,
+          "events": {
+            "measurements": 36,
+            "parameterized_offers": 0,
+            "stage_-1": 1,
+            "stage_3": 1,
+            "stage_4": 1,
+            "view_acquired_definitions": 0,
+            "view_alias": 14,
+            "view_bound_definitions": 4,
+            "view_frontiers": 1,
+            "view_launch": 8,
+            "view_refused": 8,
+            "view_singleton_focus": 0,
+            "view_trial_alias": 10,
+            "view_trial_offered": 4,
+            "view_trial_refused": 5
+          },
+          "family": "fresh in-family validation",
+          "mode": "cold",
+          "oracle_truth": true,
+          "outcome": "bounded",
+          "role": "validate",
+          "total_branch_paid": 1234094
+        },
+        {
+          "branch": 6,
+          "branch_paid": 428464,
+          "claim_ordinal": 5,
+          "events": {
+            "binding_not-offered": 14,
+            "binding_offered": 8,
+            "binding_set-bound": 4,
+            "consumed_programs": 1,
+            "measurements": 9,
+            "moved_calls_consumed": 1,
+            "parameterized_calls_consumed": 1,
+            "parameterized_composition_consumed": 0,
+            "parameterized_composition_offers": 4,
+            "parameterized_interfaces": 5,
+            "parameterized_offers": 8,
+            "pc_checked": 1,
+            "pc_completed_direct_quote": 536,
+            "pc_launched": 1,
+            "promoted_composition_consumed": 1,
+            "promoted_composition_relocated": 1,
+            "promoted_contracts": 1,
+            "proof_composition_consumed": 1,
+            "proof_composition_offers": 8,
+            "proof_contracts": 2,
+            "stage_-1": 1,
+            "stage_0": 1,
+            "stage_1": 1,
+            "view_acquired_definitions": 0,
+            "view_alias": 14,
+            "view_bound_definitions": 4,
+            "view_frontiers": 1,
+            "view_launch": 8,
+            "view_refused": 8,
+            "view_singleton_focus": 0,
+            "view_trial_alias": 10,
+            "view_trial_offered": 4,
+            "view_trial_refused": 5,
+            "winner_stage_1": 1
+          },
+          "family": "fresh in-family validation",
+          "mode": "candidate",
+          "oracle_truth": true,
+          "oracle_witness": 53,
+          "outcome": "certified",
+          "role": "validate",
+          "total_branch_paid": 433684
+        },
+        {
+          "branch": 7,
+          "branch_paid": 64357,
+          "claim_ordinal": 6,
+          "events": {
+            "learned_view_consumed": 0,
+            "stage_-1": 1,
+            "view_acquired_definitions": 0,
+            "view_alias": 1,
+            "view_bound_definitions": 5,
+            "view_frontiers": 1,
+            "view_launch": 5,
+            "view_proof_consumed": 1,
+            "view_refused": 4,
+            "view_singleton_focus": 1,
+            "view_trial_alias": 14,
+            "view_trial_offered": 5,
+            "view_winner": 1
+          },
+          "family": "single-focus linear",
+          "mode": "cold",
+          "oracle_truth": true,
+          "oracle_witness": 2,
+          "outcome": "certified",
+          "role": "transfer",
+          "total_branch_paid": 65345
+        },
+        {
+          "branch": 8,
+          "branch_paid": 204212,
+          "claim_ordinal": 6,
+          "events": {
+            "learned_view_consumed": 0,
+            "stage_-1": 1,
+            "view_acquired_definitions": 0,
+            "view_alias": 1,
+            "view_bound_definitions": 5,
+            "view_frontiers": 1,
+            "view_launch": 5,
+            "view_proof_consumed": 1,
+            "view_refused": 4,
+            "view_singleton_focus": 1,
+            "view_trial_alias": 14,
+            "view_trial_offered": 5,
+            "view_winner": 1
+          },
+          "family": "single-focus linear",
+          "mode": "candidate",
+          "oracle_truth": true,
+          "oracle_witness": 2,
+          "outcome": "certified",
+          "role": "transfer",
+          "total_branch_paid": 207291
+        },
+        {
+          "branch": 9,
+          "branch_paid": 1234338,
+          "claim_ordinal": 7,
+          "events": {
+            "stage_-1": 1,
+            "view_acquired_definitions": 0,
+            "view_alias": 100,
+            "view_bound_definitions": 6,
+            "view_frontiers": 1,
+            "view_launch": 28,
+            "view_refused": 28,
+            "view_singleton_focus": 1,
+            "view_trial_alias": 7,
+            "view_trial_offered": 6
+          },
+          "family": "single-focus rational",
+          "mode": "cold",
+          "oracle_truth": true,
+          "outcome": "bounded",
+          "role": "transfer",
+          "total_branch_paid": 1238710
+        },
+        {
+          "branch": 10,
+          "branch_paid": 1296307,
+          "claim_ordinal": 7,
+          "events": {
+            "stage_-1": 1,
+            "view_acquired_definitions": 0,
+            "view_alias": 100,
+            "view_bound_definitions": 6,
+            "view_frontiers": 1,
+            "view_launch": 28,
+            "view_refused": 28,
+            "view_singleton_focus": 1,
+            "view_trial_alias": 7,
+            "view_trial_offered": 6
+          },
+          "family": "single-focus rational",
+          "mode": "candidate",
+          "oracle_truth": true,
+          "outcome": "bounded",
+          "role": "transfer",
+          "total_branch_paid": 1302853
+        },
+        {
+          "branch": 11,
+          "branch_paid": 57247,
+          "claim_ordinal": 8,
+          "events": {
+            "learned_view_consumed": 0,
+            "stage_-1": 1,
+            "view_acquired_definitions": 0,
+            "view_alias": 3,
+            "view_bound_definitions": 6,
+            "view_frontiers": 1,
+            "view_launch": 3,
+            "view_proof_consumed": 1,
+            "view_refused": 2,
+            "view_singleton_focus": 0,
+            "view_trial_alias": 11,
+            "view_trial_offered": 6,
+            "view_winner": 1
+          },
+          "family": "nonlinear product",
+          "mode": "cold",
+          "oracle_truth": true,
+          "oracle_witness": 3,
+          "outcome": "certified",
+          "role": "transfer",
+          "total_branch_paid": 58106
+        },
+        {
+          "branch": 12,
+          "branch_paid": 196701,
+          "claim_ordinal": 8,
+          "events": {
+            "learned_view_consumed": 0,
+            "stage_-1": 1,
+            "view_acquired_definitions": 0,
+            "view_alias": 3,
+            "view_bound_definitions": 6,
+            "view_frontiers": 1,
+            "view_launch": 3,
+            "view_proof_consumed": 1,
+            "view_refused": 2,
+            "view_singleton_focus": 0,
+            "view_trial_alias": 11,
+            "view_trial_offered": 6,
+            "view_winner": 1
+          },
+          "family": "nonlinear product",
+          "mode": "candidate",
+          "oracle_truth": true,
+          "oracle_witness": 3,
+          "outcome": "certified",
+          "role": "transfer",
+          "total_branch_paid": 199673
+        },
+        {
+          "branch": 13,
+          "branch_paid": 1298579,
+          "claim_ordinal": 9,
+          "events": {
+            "stage_-1": 1,
+            "view_acquired_definitions": 0,
+            "view_alias": 101,
+            "view_bound_definitions": 6,
+            "view_frontiers": 1,
+            "view_launch": 27,
+            "view_refused": 27,
+            "view_singleton_focus": 1,
+            "view_trial_alias": 7,
+            "view_trial_offered": 6
+          },
+          "family": "negative single-focus linear",
+          "mode": "cold",
+          "oracle_truth": false,
+          "outcome": "bounded",
+          "role": "transfer",
+          "total_branch_paid": 1302951
+        },
+        {
+          "branch": 14,
+          "branch_paid": 1430743,
+          "claim_ordinal": 9,
+          "events": {
+            "stage_-1": 1,
+            "view_acquired_definitions": 0,
+            "view_alias": 101,
+            "view_bound_definitions": 6,
+            "view_frontiers": 1,
+            "view_launch": 27,
+            "view_refused": 27,
+            "view_singleton_focus": 1,
+            "view_trial_alias": 7,
+            "view_trial_offered": 6
+          },
+          "family": "negative single-focus linear",
+          "mode": "candidate",
+          "oracle_truth": false,
+          "outcome": "bounded",
+          "role": "transfer",
+          "total_branch_paid": 1437289
+        }
+      ],
+      "event_counts": {
+        "binding_not-offered": 28,
+        "binding_offered": 16,
+        "binding_set-bound": 8,
+        "consumed_programs": 4,
+        "measurements": 67,
+        "moved_calls_consumed": 2,
+        "parameterized_calls_consumed": 2,
+        "parameterized_composition_offers": 8,
+        "parameterized_interfaces": 10,
+        "parameterized_offers": 16,
+        "pc_checked": 2,
+        "pc_completed_direct_quote": 1051,
+        "pc_launched": 3,
+        "pc_refused": 1,
+        "promoted_composition_consumed": 1,
+        "promoted_composition_relocated": 1,
+        "promoted_contracts": 1,
+        "proof_composition_consumed": 2,
+        "proof_composition_offers": 16,
+        "proof_contracts": 4,
+        "stage_-1": 15,
+        "stage_0": 3,
+        "stage_1": 2,
+        "stage_3": 2,
+        "stage_4": 1,
+        "view_alias": 467,
+        "view_bound_definitions": 69,
+        "view_frontiers": 15,
+        "view_launch": 172,
+        "view_proof_consumed": 6,
+        "view_refused": 166,
+        "view_singleton_focus": 8,
+        "view_trial_alias": 159,
+        "view_trial_offered": 69,
+        "view_trial_refused": 25,
+        "view_winner": 6,
+        "winner_stage_0": 1,
+        "winner_stage_1": 2,
+        "winner_stage_3": 1
+      },
+      "events": 80043,
+      "external": {
+        "candidate": {
+          "external_paid": 3147106,
+          "learned_views_consumed": 0,
+          "learned_views_relocated": 0,
+          "positive_certified": 2,
+          "positive_total": 3,
+          "views_consumed": 2
+        },
+        "cold": {
+          "external_paid": 2665112,
+          "learned_views_consumed": 0,
+          "learned_views_relocated": 0,
+          "positive_certified": 2,
+          "positive_total": 3,
+          "views_consumed": 2
+        }
+      },
+      "paid": 9006209,
+      "proofs": 10,
+      "ticks": 22439,
+      "training_origins": 5,
+      "view_examples": [
+        {
+          "branch": 3,
+          "claim_ordinal": 3,
+          "event": 2974,
+          "event_hash": "e3b96153de1b708fccab6a7bd52f847e592204b771f91e509c29ba2dfd324191",
+          "learned": false,
+          "paths": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              1,
+              2
+            ]
+          ],
+          "slots": [
+            0,
+            1
+          ],
+          "view_name": "sv:190ba8ed87d5d2f558d29a9e20089875f45d1713aaeea82ac1da5d9be8330277"
+        },
+        {
+          "branch": 4,
+          "claim_ordinal": 4,
+          "event": 3173,
+          "event_hash": "7e9961b3b660c444658a3510b978b292fddf9fb5460bae18631d7787eb2b8599",
+          "learned": false,
+          "paths": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              1,
+              1
+            ]
+          ],
+          "slots": [
+            0,
+            1
+          ],
+          "view_name": "sv:190ba8ed87d5d2f558d29a9e20089875f45d1713aaeea82ac1da5d9be8330277"
+        },
+        {
+          "branch": 7,
+          "claim_ordinal": 6,
+          "event": 17726,
+          "event_hash": "18cbba790366ad58556905cd7864701eab7184d81ac258d3442cadcc4889fb1e",
+          "learned": false,
+          "paths": [
+            [
+              3,
+              1,
+              1,
+              1
+            ],
+            [
+              3,
+              1,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "slots": [
+            0,
+            1,
+            2
+          ],
+          "view_name": "sv:e2a4fa21f96b0fd149f8907aed17252205f920e81c1473339acf1325b2c33094"
+        },
+        {
+          "branch": 8,
+          "claim_ordinal": 6,
+          "event": 17946,
+          "event_hash": "54a7b1e514f4d6c8b3b89cf97e9b1c1748211e76b3f183eff2e4aa3ae5008d44",
+          "learned": false,
+          "paths": [
+            [
+              3,
+              1,
+              1,
+              1
+            ],
+            [
+              3,
+              1,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "slots": [
+            0,
+            1,
+            2
+          ],
+          "view_name": "sv:e2a4fa21f96b0fd149f8907aed17252205f920e81c1473339acf1325b2c33094"
+        },
+        {
+          "branch": 11,
+          "claim_ordinal": 8,
+          "event": 48572,
+          "event_hash": "63932d98df612ca6dfd48b744c619a26786c7c9de9adb015b895a12b2286a100",
+          "learned": false,
+          "paths": [
+            [
+              3,
+              1,
+              1,
+              2
+            ]
+          ],
+          "slots": [
+            0
+          ],
+          "view_name": "sv:08650abbb516175bf5d3d87431b9ad498fffc3b6698cadb299083d33d4b1bbd9"
+        },
+        {
+          "branch": 12,
+          "claim_ordinal": 8,
+          "event": 48730,
+          "event_hash": "892df4cfd2ed3482f5f75372d66f416e375f8b6ced8ede39c2cd4e267af59b70",
+          "learned": false,
+          "paths": [
+            [
+              3,
+              1,
+              1,
+              2
+            ]
+          ],
+          "slots": [
+            0
+          ],
+          "view_name": "sv:08650abbb516175bf5d3d87431b9ad498fffc3b6698cadb299083d33d4b1bbd9"
+        }
+      ]
+    }
+  },
+  "independent_custody": false,
+  "learned_reduction": 0.06866632062972078,
+  "learning_overhead": 0.016260115660207353,
+  "negative_false_certificates": 0,
+  "views_only_reduction": 0.08356761716930716
+}

@@ -1,0 +1,357 @@
+{
+  "counts": {
+    "root_proofs": 141,
+    "graph_observations": 1288,
+    "projection_observation_checks": 9363,
+    "collection_source_observations": 13257,
+    "collection_counterfactual_checks": 1491,
+    "collection_method_checks": 359,
+    "collection_bindings": 59,
+    "collection_winners": 29,
+    "inherited_collection_winners": 29,
+    "legacy_local_proofs": 36,
+    "legacy_definitions": 7,
+    "legacy_winners": 33,
+    "collection_composed_definitions": 10,
+    "collection_definitions": 10,
+    "adaptive_source_observations": 14961,
+    "adaptive_counterfactual_checks": 3639,
+    "adaptive_method_checks": 987,
+    "adaptive_bindings": 123,
+    "adaptive_collection_winners": 79,
+    "adaptive_inherited_transformer_winners": 57,
+    "adaptive_composed_definitions": 14,
+    "adaptive_transformer_definitions": 35,
+    "adaptive_failed_root_credits": 10,
+    "adaptive_method_definitions": 13,
+    "adaptive_acquired_method_winners": 28,
+    "adaptive_inherited_acquired_method_winners": 15
+  },
+  "false_positive": 0,
+  "main": {
+    "CP68": {
+      "45000": {
+        "experienced": {
+          "total": 20,
+          "proofs": 7,
+          "paid": 685265,
+          "solved": [
+            "test-03",
+            "test-04",
+            "test-05",
+            "test-09",
+            "test-10",
+            "test-16",
+            "test-17"
+          ],
+          "inherited_transformers": 4,
+          "inherited_collection_methods": 0
+        },
+        "seed_only": {
+          "total": 20,
+          "proofs": 7,
+          "paid": 685036,
+          "solved": [
+            "test-03",
+            "test-04",
+            "test-05",
+            "test-09",
+            "test-10",
+            "test-16",
+            "test-17"
+          ],
+          "inherited_transformers": 4,
+          "inherited_collection_methods": 0
+        }
+      },
+      "500000": {
+        "experienced": {
+          "total": 20,
+          "proofs": 12,
+          "paid": 4802090,
+          "solved": [
+            "test-00",
+            "test-01",
+            "test-02",
+            "test-03",
+            "test-04",
+            "test-05",
+            "test-09",
+            "test-10",
+            "test-11",
+            "test-15",
+            "test-16",
+            "test-17"
+          ],
+          "inherited_transformers": 7,
+          "inherited_collection_methods": 0
+        },
+        "seed_only": {
+          "total": 20,
+          "proofs": 12,
+          "paid": 4809286,
+          "solved": [
+            "test-00",
+            "test-01",
+            "test-02",
+            "test-03",
+            "test-04",
+            "test-05",
+            "test-09",
+            "test-10",
+            "test-11",
+            "test-15",
+            "test-16",
+            "test-17"
+          ],
+          "inherited_transformers": 7,
+          "inherited_collection_methods": 0
+        }
+      }
+    },
+    "CP69": {
+      "45000": {
+        "experienced": {
+          "total": 20,
+          "proofs": 15,
+          "paid": 507457,
+          "solved": [
+            "test-00",
+            "test-01",
+            "test-02",
+            "test-03",
+            "test-04",
+            "test-05",
+            "test-06",
+            "test-07",
+            "test-08",
+            "test-09",
+            "test-10",
+            "test-14",
+            "test-15",
+            "test-16",
+            "test-17"
+          ],
+          "inherited_transformers": 12,
+          "inherited_collection_methods": 0
+        },
+        "seed_only": {
+          "total": 20,
+          "proofs": 10,
+          "paid": 642037,
+          "solved": [
+            "test-00",
+            "test-01",
+            "test-02",
+            "test-03",
+            "test-04",
+            "test-05",
+            "test-09",
+            "test-10",
+            "test-16",
+            "test-17"
+          ],
+          "inherited_transformers": 7,
+          "inherited_collection_methods": 0
+        },
+        "experienced_only_vs_cp68": [
+          "test-00",
+          "test-01",
+          "test-02",
+          "test-06",
+          "test-07",
+          "test-08",
+          "test-14",
+          "test-15"
+        ],
+        "lost_vs_cp68": []
+      },
+      "500000": {
+        "experienced": {
+          "total": 20,
+          "proofs": 16,
+          "paid": 2482804,
+          "solved": [
+            "test-00",
+            "test-01",
+            "test-02",
+            "test-03",
+            "test-04",
+            "test-05",
+            "test-06",
+            "test-07",
+            "test-08",
+            "test-09",
+            "test-10",
+            "test-11",
+            "test-14",
+            "test-15",
+            "test-16",
+            "test-17"
+          ],
+          "inherited_transformers": 12,
+          "inherited_collection_methods": 0
+        },
+        "seed_only": {
+          "total": 20,
+          "proofs": 15,
+          "paid": 4274307,
+          "solved": [
+            "test-00",
+            "test-01",
+            "test-02",
+            "test-03",
+            "test-04",
+            "test-05",
+            "test-06",
+            "test-07",
+            "test-08",
+            "test-09",
+            "test-10",
+            "test-11",
+            "test-15",
+            "test-16",
+            "test-17"
+          ],
+          "inherited_transformers": 7,
+          "inherited_collection_methods": 0
+        },
+        "experienced_only_vs_cp68": [
+          "test-06",
+          "test-07",
+          "test-08",
+          "test-14"
+        ],
+        "lost_vs_cp68": []
+      }
+    }
+  },
+  "method_isolation": {
+    "12000": {
+      "method_experienced": {
+        "total": 7,
+        "proofs": 6,
+        "paid": 33605,
+        "solved": [
+          "method_test-00",
+          "method_test-01",
+          "method_test-02",
+          "method_test-03",
+          "method_test-04",
+          "method_test-05"
+        ],
+        "inherited_transformers": 2,
+        "inherited_collection_methods": 6
+      },
+      "method_seed_only": {
+        "total": 7,
+        "proofs": 3,
+        "paid": 62976,
+        "solved": [
+          "method_test-00",
+          "method_test-01",
+          "method_test-04"
+        ],
+        "inherited_transformers": 0,
+        "inherited_collection_methods": 0
+      },
+      "methods_removed": {
+        "total": 7,
+        "proofs": 3,
+        "paid": 62895,
+        "solved": [
+          "method_test-00",
+          "method_test-01",
+          "method_test-04"
+        ],
+        "inherited_transformers": 3,
+        "inherited_collection_methods": 0
+      },
+      "learned_only": [
+        "method_test-02",
+        "method_test-03",
+        "method_test-05"
+      ]
+    },
+    "100000": {
+      "method_experienced": {
+        "total": 7,
+        "proofs": 6,
+        "paid": 121605,
+        "solved": [
+          "method_test-00",
+          "method_test-01",
+          "method_test-02",
+          "method_test-03",
+          "method_test-04",
+          "method_test-05"
+        ],
+        "inherited_transformers": 2,
+        "inherited_collection_methods": 6
+      },
+      "method_seed_only": {
+        "total": 7,
+        "proofs": 3,
+        "paid": 414976,
+        "solved": [
+          "method_test-00",
+          "method_test-01",
+          "method_test-04"
+        ],
+        "inherited_transformers": 0,
+        "inherited_collection_methods": 0
+      },
+      "methods_removed": {
+        "total": 7,
+        "proofs": 3,
+        "paid": 414895,
+        "solved": [
+          "method_test-00",
+          "method_test-01",
+          "method_test-04"
+        ],
+        "inherited_transformers": 3,
+        "inherited_collection_methods": 0
+      },
+      "learned_only": [
+        "method_test-02",
+        "method_test-03",
+        "method_test-05"
+      ]
+    }
+  },
+  "training": {
+    "CP68": {
+      "proofs": 8,
+      "paid": 2336789,
+      "new_methods": 0
+    },
+    "CP69": {
+      "proofs": 11,
+      "paid": 782765,
+      "new_methods": 0
+    },
+    "method_isolation": {
+      "proofs": 4,
+      "paid": 11987,
+      "new_methods": 1
+    }
+  },
+  "acquired_methods": {
+    "bd828cc87c057c6ff46fe57a7143ab50de5eb996b0fabf9389425664bf377a7a": [
+      "invoke",
+      [
+        "arg",
+        0
+      ],
+      [
+        "arg",
+        1
+      ]
+    ]
+  },
+  "reproduced": {
+    "68": "ea6989d5dd81f801e96561e7c4bdd10ae27683336462bf1970163b171e7c6cef",
+    "69": "5a8e9d3e9e3ebed6b188aaced2fb676e439dbc29531cfdbc49a1e60a639b7a8b"
+  }
+}

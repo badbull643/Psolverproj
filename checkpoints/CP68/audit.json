@@ -1,0 +1,1403 @@
+{
+  "counts": {
+    "collection_bindings": 45,
+    "collection_composed_definitions": 1,
+    "collection_counterfactual_checks": 1362,
+    "collection_definitions": 19,
+    "collection_method_checks": 326,
+    "collection_source_observations": 14116,
+    "collection_winners": 29,
+    "graph_observations": 952,
+    "inherited_collection_winners": 15,
+    "inherited_method_bindings": 4,
+    "inherited_relational_winners": 4,
+    "legacy_definitions": 4,
+    "legacy_local_proofs": 13,
+    "legacy_winners": 7,
+    "method_bindings": 4,
+    "method_observation_checks": 20,
+    "projection_observation_checks": 7225,
+    "relational_winners": 4,
+    "root_proofs": 40
+  },
+  "false_positive": 0,
+  "reproduced": {
+    "67": "7888e7d229b1dd4a5ad3e8755c965347357cc21641c6577c22f672764f86f5bf",
+    "68": "5c5e9e3aa1c48def00403fc364bb7944d52359e1399945d5d5a0250255597fbf"
+  },
+  "rows": [
+    {
+      "cap": 45000,
+      "family": "same-den",
+      "id": "test-00",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP67",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "same-den",
+      "id": "test-01",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP67",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "same-den",
+      "id": "test-02",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP67",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "factor",
+      "id": "test-03",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP67",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "factor",
+      "id": "test-04",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP67",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "factor",
+      "id": "test-05",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP67",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "two-den",
+      "id": "test-06",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP67",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "two-den",
+      "id": "test-07",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP67",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "zero-product",
+      "id": "test-08",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP67",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "zero-product",
+      "id": "test-09",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP67",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "nested-ratio",
+      "id": "test-10",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP67",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "nonlinear",
+      "id": "test-11",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP67",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "hard-rational",
+      "id": "test-12",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP67",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "hard-rational",
+      "id": "test-13",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP67",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "same-den",
+      "id": "test-14",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP67",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "cap": 45000,
+      "family": "factor",
+      "id": "test-15",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP67",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "cap": 500000,
+      "family": "same-den",
+      "id": "test-00",
+      "inherited": null,
+      "lane": "forward",
+      "mode": "CP67",
+      "paid": 333635,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "same-den",
+      "id": "test-01",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP67",
+      "paid": 500000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "same-den",
+      "id": "test-02",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP67",
+      "paid": 500000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "factor",
+      "id": "test-03",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP67",
+      "paid": 500000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "factor",
+      "id": "test-04",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP67",
+      "paid": 500000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "factor",
+      "id": "test-05",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP67",
+      "paid": 500000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "two-den",
+      "id": "test-06",
+      "inherited": null,
+      "lane": "forward",
+      "mode": "CP67",
+      "paid": 431104,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "two-den",
+      "id": "test-07",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP67",
+      "paid": 500000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "zero-product",
+      "id": "test-08",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP67",
+      "paid": 500000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "zero-product",
+      "id": "test-09",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP67",
+      "paid": 500000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "nested-ratio",
+      "id": "test-10",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP67",
+      "paid": 500000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "nonlinear",
+      "id": "test-11",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP67",
+      "paid": 500000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "hard-rational",
+      "id": "test-12",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP67",
+      "paid": 500000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "hard-rational",
+      "id": "test-13",
+      "inherited": null,
+      "lane": "residual",
+      "mode": "CP67",
+      "paid": 249097,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "same-den",
+      "id": "test-14",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP67",
+      "paid": 500000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "cap": 500000,
+      "family": "factor",
+      "id": "test-15",
+      "inherited": null,
+      "lane": null,
+      "mode": "CP67",
+      "paid": 500000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "cap": 45000,
+      "family": "same-den",
+      "id": "test-00",
+      "inherited": null,
+      "lane": null,
+      "mode": "seed_only",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "same-den",
+      "id": "test-00",
+      "inherited": null,
+      "lane": null,
+      "mode": "experienced",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "same-den",
+      "id": "test-00",
+      "inherited": null,
+      "lane": null,
+      "mode": "transformers_removed",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "same-den",
+      "id": "test-01",
+      "inherited": null,
+      "lane": null,
+      "mode": "seed_only",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "same-den",
+      "id": "test-01",
+      "inherited": null,
+      "lane": null,
+      "mode": "experienced",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "same-den",
+      "id": "test-01",
+      "inherited": null,
+      "lane": null,
+      "mode": "transformers_removed",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "same-den",
+      "id": "test-02",
+      "inherited": null,
+      "lane": null,
+      "mode": "seed_only",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "same-den",
+      "id": "test-02",
+      "inherited": null,
+      "lane": null,
+      "mode": "experienced",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "same-den",
+      "id": "test-02",
+      "inherited": null,
+      "lane": null,
+      "mode": "transformers_removed",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "factor",
+      "id": "test-03",
+      "inherited": null,
+      "lane": null,
+      "mode": "seed_only",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "factor",
+      "id": "test-03",
+      "inherited": true,
+      "lane": "collection",
+      "mode": "experienced",
+      "paid": 19588,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "factor",
+      "id": "test-03",
+      "inherited": null,
+      "lane": null,
+      "mode": "transformers_removed",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "factor",
+      "id": "test-04",
+      "inherited": null,
+      "lane": null,
+      "mode": "seed_only",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "factor",
+      "id": "test-04",
+      "inherited": true,
+      "lane": "collection",
+      "mode": "experienced",
+      "paid": 42030,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "factor",
+      "id": "test-04",
+      "inherited": null,
+      "lane": null,
+      "mode": "transformers_removed",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "factor",
+      "id": "test-05",
+      "inherited": null,
+      "lane": null,
+      "mode": "seed_only",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "factor",
+      "id": "test-05",
+      "inherited": true,
+      "lane": "collection",
+      "mode": "experienced",
+      "paid": 34046,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "factor",
+      "id": "test-05",
+      "inherited": null,
+      "lane": null,
+      "mode": "transformers_removed",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "two-den",
+      "id": "test-06",
+      "inherited": null,
+      "lane": null,
+      "mode": "seed_only",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "two-den",
+      "id": "test-06",
+      "inherited": null,
+      "lane": null,
+      "mode": "experienced",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "two-den",
+      "id": "test-06",
+      "inherited": null,
+      "lane": null,
+      "mode": "transformers_removed",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "two-den",
+      "id": "test-07",
+      "inherited": null,
+      "lane": null,
+      "mode": "seed_only",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "two-den",
+      "id": "test-07",
+      "inherited": null,
+      "lane": null,
+      "mode": "experienced",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "two-den",
+      "id": "test-07",
+      "inherited": null,
+      "lane": null,
+      "mode": "transformers_removed",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "zero-product",
+      "id": "test-08",
+      "inherited": null,
+      "lane": null,
+      "mode": "seed_only",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "zero-product",
+      "id": "test-08",
+      "inherited": null,
+      "lane": null,
+      "mode": "experienced",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "zero-product",
+      "id": "test-08",
+      "inherited": null,
+      "lane": null,
+      "mode": "transformers_removed",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "zero-product",
+      "id": "test-09",
+      "inherited": false,
+      "lane": "collection",
+      "mode": "seed_only",
+      "paid": 43899,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "zero-product",
+      "id": "test-09",
+      "inherited": true,
+      "lane": "collection",
+      "mode": "experienced",
+      "paid": 10327,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "zero-product",
+      "id": "test-09",
+      "inherited": false,
+      "lane": "collection",
+      "mode": "transformers_removed",
+      "paid": 43848,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "nested-ratio",
+      "id": "test-10",
+      "inherited": null,
+      "lane": null,
+      "mode": "seed_only",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "nested-ratio",
+      "id": "test-10",
+      "inherited": null,
+      "lane": null,
+      "mode": "experienced",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "nested-ratio",
+      "id": "test-10",
+      "inherited": null,
+      "lane": null,
+      "mode": "transformers_removed",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "nonlinear",
+      "id": "test-11",
+      "inherited": null,
+      "lane": null,
+      "mode": "seed_only",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "nonlinear",
+      "id": "test-11",
+      "inherited": null,
+      "lane": null,
+      "mode": "experienced",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "nonlinear",
+      "id": "test-11",
+      "inherited": null,
+      "lane": null,
+      "mode": "transformers_removed",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "hard-rational",
+      "id": "test-12",
+      "inherited": null,
+      "lane": null,
+      "mode": "seed_only",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "hard-rational",
+      "id": "test-12",
+      "inherited": null,
+      "lane": null,
+      "mode": "experienced",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "hard-rational",
+      "id": "test-12",
+      "inherited": null,
+      "lane": null,
+      "mode": "transformers_removed",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "hard-rational",
+      "id": "test-13",
+      "inherited": null,
+      "lane": null,
+      "mode": "seed_only",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "hard-rational",
+      "id": "test-13",
+      "inherited": null,
+      "lane": null,
+      "mode": "experienced",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "hard-rational",
+      "id": "test-13",
+      "inherited": null,
+      "lane": null,
+      "mode": "transformers_removed",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 45000,
+      "family": "same-den",
+      "id": "test-14",
+      "inherited": null,
+      "lane": null,
+      "mode": "seed_only",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "cap": 45000,
+      "family": "same-den",
+      "id": "test-14",
+      "inherited": null,
+      "lane": null,
+      "mode": "experienced",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "cap": 45000,
+      "family": "same-den",
+      "id": "test-14",
+      "inherited": null,
+      "lane": null,
+      "mode": "transformers_removed",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "cap": 45000,
+      "family": "factor",
+      "id": "test-15",
+      "inherited": null,
+      "lane": null,
+      "mode": "seed_only",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "cap": 45000,
+      "family": "factor",
+      "id": "test-15",
+      "inherited": null,
+      "lane": null,
+      "mode": "experienced",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "cap": 45000,
+      "family": "factor",
+      "id": "test-15",
+      "inherited": null,
+      "lane": null,
+      "mode": "transformers_removed",
+      "paid": 45000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "cap": 500000,
+      "family": "same-den",
+      "id": "test-00",
+      "inherited": false,
+      "lane": "collection",
+      "mode": "seed_only",
+      "paid": 75097,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "same-den",
+      "id": "test-00",
+      "inherited": true,
+      "lane": "collection",
+      "mode": "experienced",
+      "paid": 63455,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "same-den",
+      "id": "test-01",
+      "inherited": false,
+      "lane": "collection",
+      "mode": "seed_only",
+      "paid": 107166,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "same-den",
+      "id": "test-01",
+      "inherited": true,
+      "lane": "collection",
+      "mode": "experienced",
+      "paid": 87179,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "same-den",
+      "id": "test-02",
+      "inherited": false,
+      "lane": "collection",
+      "mode": "seed_only",
+      "paid": 82948,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "same-den",
+      "id": "test-02",
+      "inherited": true,
+      "lane": "collection",
+      "mode": "experienced",
+      "paid": 55086,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "factor",
+      "id": "test-03",
+      "inherited": false,
+      "lane": "collection",
+      "mode": "seed_only",
+      "paid": 52568,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "factor",
+      "id": "test-03",
+      "inherited": true,
+      "lane": "collection",
+      "mode": "experienced",
+      "paid": 19588,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "factor",
+      "id": "test-04",
+      "inherited": false,
+      "lane": "collection",
+      "mode": "seed_only",
+      "paid": 119844,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "factor",
+      "id": "test-04",
+      "inherited": true,
+      "lane": "collection",
+      "mode": "experienced",
+      "paid": 42030,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "factor",
+      "id": "test-05",
+      "inherited": false,
+      "lane": "collection",
+      "mode": "seed_only",
+      "paid": 104490,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "factor",
+      "id": "test-05",
+      "inherited": true,
+      "lane": "collection",
+      "mode": "experienced",
+      "paid": 34046,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "two-den",
+      "id": "test-06",
+      "inherited": false,
+      "lane": "collection",
+      "mode": "seed_only",
+      "paid": 482445,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "two-den",
+      "id": "test-06",
+      "inherited": null,
+      "lane": null,
+      "mode": "experienced",
+      "paid": 500000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "two-den",
+      "id": "test-07",
+      "inherited": false,
+      "lane": "collection",
+      "mode": "seed_only",
+      "paid": 481825,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "two-den",
+      "id": "test-07",
+      "inherited": null,
+      "lane": null,
+      "mode": "experienced",
+      "paid": 500000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "zero-product",
+      "id": "test-08",
+      "inherited": null,
+      "lane": null,
+      "mode": "seed_only",
+      "paid": 500000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "zero-product",
+      "id": "test-08",
+      "inherited": null,
+      "lane": null,
+      "mode": "experienced",
+      "paid": 500000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "zero-product",
+      "id": "test-09",
+      "inherited": false,
+      "lane": "collection",
+      "mode": "seed_only",
+      "paid": 43899,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "zero-product",
+      "id": "test-09",
+      "inherited": true,
+      "lane": "collection",
+      "mode": "experienced",
+      "paid": 10327,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "nested-ratio",
+      "id": "test-10",
+      "inherited": false,
+      "lane": "collection",
+      "mode": "seed_only",
+      "paid": 169889,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "nested-ratio",
+      "id": "test-10",
+      "inherited": true,
+      "lane": "collection",
+      "mode": "experienced",
+      "paid": 112425,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "nonlinear",
+      "id": "test-11",
+      "inherited": null,
+      "lane": null,
+      "mode": "seed_only",
+      "paid": 500000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "nonlinear",
+      "id": "test-11",
+      "inherited": null,
+      "lane": null,
+      "mode": "experienced",
+      "paid": 500000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "hard-rational",
+      "id": "test-12",
+      "inherited": null,
+      "lane": null,
+      "mode": "seed_only",
+      "paid": 500000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "hard-rational",
+      "id": "test-12",
+      "inherited": null,
+      "lane": null,
+      "mode": "experienced",
+      "paid": 500000,
+      "status": "bounded",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "hard-rational",
+      "id": "test-13",
+      "inherited": null,
+      "lane": "residual",
+      "mode": "seed_only",
+      "paid": 330610,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "hard-rational",
+      "id": "test-13",
+      "inherited": null,
+      "lane": "residual",
+      "mode": "experienced",
+      "paid": 333339,
+      "status": "certified",
+      "truth": true
+    },
+    {
+      "cap": 500000,
+      "family": "same-den",
+      "id": "test-14",
+      "inherited": null,
+      "lane": null,
+      "mode": "seed_only",
+      "paid": 500000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "cap": 500000,
+      "family": "same-den",
+      "id": "test-14",
+      "inherited": null,
+      "lane": null,
+      "mode": "experienced",
+      "paid": 500000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "cap": 500000,
+      "family": "factor",
+      "id": "test-15",
+      "inherited": null,
+      "lane": null,
+      "mode": "seed_only",
+      "paid": 500000,
+      "status": "bounded",
+      "truth": false
+    },
+    {
+      "cap": 500000,
+      "family": "factor",
+      "id": "test-15",
+      "inherited": null,
+      "lane": null,
+      "mode": "experienced",
+      "paid": 500000,
+      "status": "bounded",
+      "truth": false
+    }
+  ],
+  "test": {
+    "45000": {
+      "CP67": {
+        "inherited_collection": 0,
+        "paid": 720000,
+        "proofs": 0,
+        "solved": []
+      },
+      "experienced": {
+        "inherited_collection": 4,
+        "paid": 645991,
+        "proofs": 4,
+        "solved": [
+          "test-03",
+          "test-04",
+          "test-05",
+          "test-09"
+        ]
+      },
+      "experienced_not_ablated": [
+        "test-03",
+        "test-04",
+        "test-05"
+      ],
+      "experienced_not_cp67": [
+        "test-03",
+        "test-04",
+        "test-05",
+        "test-09"
+      ],
+      "experienced_not_seed": [
+        "test-03",
+        "test-04",
+        "test-05"
+      ],
+      "seed_not_cp67": [
+        "test-09"
+      ],
+      "seed_not_experienced": [],
+      "seed_only": {
+        "inherited_collection": 0,
+        "paid": 718899,
+        "proofs": 1,
+        "solved": [
+          "test-09"
+        ]
+      },
+      "transformers_removed": {
+        "inherited_collection": 0,
+        "paid": 718848,
+        "proofs": 1,
+        "solved": [
+          "test-09"
+        ]
+      }
+    },
+    "500000": {
+      "CP67": {
+        "inherited_collection": 0,
+        "paid": 7513836,
+        "proofs": 3,
+        "solved": [
+          "test-00",
+          "test-06",
+          "test-13"
+        ]
+      },
+      "experienced": {
+        "inherited_collection": 8,
+        "paid": 4257475,
+        "proofs": 9,
+        "solved": [
+          "test-00",
+          "test-01",
+          "test-02",
+          "test-03",
+          "test-04",
+          "test-05",
+          "test-09",
+          "test-10",
+          "test-13"
+        ]
+      },
+      "experienced_not_cp67": [
+        "test-01",
+        "test-02",
+        "test-03",
+        "test-04",
+        "test-05",
+        "test-09",
+        "test-10"
+      ],
+      "experienced_not_seed": [],
+      "seed_not_cp67": [
+        "test-01",
+        "test-02",
+        "test-03",
+        "test-04",
+        "test-05",
+        "test-07",
+        "test-09",
+        "test-10"
+      ],
+      "seed_not_experienced": [
+        "test-06",
+        "test-07"
+      ],
+      "seed_only": {
+        "inherited_collection": 0,
+        "paid": 4550781,
+        "proofs": 11,
+        "solved": [
+          "test-00",
+          "test-01",
+          "test-02",
+          "test-03",
+          "test-04",
+          "test-05",
+          "test-06",
+          "test-07",
+          "test-09",
+          "test-10",
+          "test-13"
+        ]
+      }
+    }
+  },
+  "training": {
+    "CP67": {
+      "paid": 4536910,
+      "proofs": 3
+    },
+    "CP68": {
+      "paid": 2630513,
+      "proofs": 8
+    }
+  },
+  "transformer_names": [
+    "f8155520ceb5f17768b385f86ec91967cede9bebc74d1094507600bc85be0329",
+    "254d96fc977c9e8a50b6948fc67dc6b4467a13b4ee88f0f91b9ecad1ed616ed6"
+  ]
+}

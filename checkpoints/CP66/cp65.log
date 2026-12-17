@@ -1,0 +1,162 @@
+cp65 train train-00 certified 31857
+cp65 train train-01 certified 38764
+cp65 train train-02 certified 60817
+cp65 train train-03 certified 59578
+cp65 train train-04 certified 87431
+cp65 train train-05 certified 96243
+cp65 train train-06 certified 104141
+cp65 train train-07 certified 103055
+cp65 train train-08 bounded 120000
+cp65 train train-09 bounded 119997
+cp65 train train-10 bounded 120000
+cp65 train train-11 bounded 120000
+cp65 train train-12 bounded 119998
+cp65 train train-13 bounded 119999
+cp65 train train-14 bounded 120000
+cp65 train train-15 bounded 120000
+cp65 12000 test-00 bounded 11997
+cp65 12000 test-01 bounded 11999
+cp65 12000 test-02 bounded 11999
+cp65 12000 test-03 bounded 12000
+cp65 12000 test-04 bounded 11995
+cp65 12000 test-05 bounded 11992
+cp65 12000 test-06 bounded 12000
+cp65 12000 test-07 bounded 12000
+cp65 12000 test-08 bounded 11998
+cp65 12000 test-09 bounded 12000
+cp65 12000 test-10 bounded 11999
+cp65 12000 test-11 bounded 12000
+cp65 120000 test-00 bounded 120000
+cp65 120000 test-01 bounded 119998
+cp65 120000 test-02 bounded 119999
+cp65 120000 test-03 bounded 119995
+cp65 120000 test-04 bounded 119997
+cp65 120000 test-05 bounded 119997
+cp65 120000 test-06 bounded 120000
+Traceback (most recent call last):
+  File "/workspace/scratch/8334137aafc3/cp66_experiment/engineering/cp66_baseline.py", line 45, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp66_experiment/engineering/cp66_baseline.py", line 42, in main
+    r,_=run_one(q,cat,cfg,cap);r.update(cap=cap,mode='CP65');res.append(r)
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp66_experiment/engineering/cp66_baseline.py", line 19, in run_one
+    z.initialize()
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/discovery.py", line 239, in initialize
+    self.open_group(leaf,1,0);self.status='searching'
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/discovery.py", line 162, in open_group
+    cps=CI.plans(a,self.m,t,self.choices.inherited,self.config.get('cut_wide',False))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/cut_interfaces.py", line 176, in plans
+    d=demand(a,m,t,wide)
+      ^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/cut_interfaces.py", line 22, in demand
+    return GD.proof_demand(a,m,t,WIDE if wide else GD.MAX_SEEDS,wide)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 74, in proof_demand
+    sources=boundary(a,m,g,(3,),focus,accept,source_cap,occurrences)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 61, in boundary
+    if not contains(root,len(base)):return ()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in contains
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in <genexpr>
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                             ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in contains
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in <genexpr>
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                             ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in contains
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in <genexpr>
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                             ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in contains
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in <genexpr>
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                             ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in contains
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in <genexpr>
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                             ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in contains
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in <genexpr>
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                             ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in contains
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in <genexpr>
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                             ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in contains
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in <genexpr>
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                             ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in contains
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in <genexpr>
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                             ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in contains
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in <genexpr>
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                             ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in contains
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in <genexpr>
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                             ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in contains
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in <genexpr>
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                             ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in contains
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in <genexpr>
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                             ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in contains
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in <genexpr>
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                             ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in contains
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in <genexpr>
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                             ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in contains
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 39, in <genexpr>
+    result=x is focus or any(contains(y,d+1) for y in x.children)
+                             ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/cp65-learned/stage/source/psolve/goal_construction.py", line 38, in contains
+    if count>MAX_VISITS or d>MAX_DEPTH:raise Invalid('goal boundary cap')
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psolve.program_kernel.Invalid: goal boundary cap

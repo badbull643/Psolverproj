@@ -1,0 +1,169 @@
+{
+  "counts": {
+    "graph_observations": 952,
+    "projection_observation_checks": 7225,
+    "legacy_local_proofs": 13,
+    "legacy_definitions": 4,
+    "root_proofs": 40,
+    "legacy_winners": 7,
+    "method_observation_checks": 20,
+    "method_bindings": 4,
+    "inherited_method_bindings": 4,
+    "relational_winners": 4,
+    "inherited_relational_winners": 4,
+    "collection_source_observations": 14116,
+    "collection_counterfactual_checks": 1362,
+    "collection_method_checks": 326,
+    "collection_definitions": 19,
+    "collection_bindings": 45,
+    "collection_winners": 29,
+    "inherited_collection_winners": 15,
+    "collection_composed_definitions": 1
+  },
+  "training": {
+    "CP67": {
+      "proofs": 3,
+      "paid": 4536910
+    },
+    "CP68": {
+      "proofs": 8,
+      "paid": 2630513
+    }
+  },
+  "test": {
+    "45000": {
+      "CP67": {
+        "proofs": 0,
+        "paid": 720000,
+        "solved": [],
+        "inherited_collection": 0
+      },
+      "experienced": {
+        "proofs": 4,
+        "paid": 645991,
+        "solved": [
+          "test-03",
+          "test-04",
+          "test-05",
+          "test-09"
+        ],
+        "inherited_collection": 4
+      },
+      "seed_only": {
+        "proofs": 1,
+        "paid": 718899,
+        "solved": [
+          "test-09"
+        ],
+        "inherited_collection": 0
+      },
+      "transformers_removed": {
+        "proofs": 1,
+        "paid": 718848,
+        "solved": [
+          "test-09"
+        ],
+        "inherited_collection": 0
+      },
+      "experienced_not_seed": [
+        "test-03",
+        "test-04",
+        "test-05"
+      ],
+      "seed_not_experienced": [],
+      "experienced_not_cp67": [
+        "test-03",
+        "test-04",
+        "test-05",
+        "test-09"
+      ],
+      "seed_not_cp67": [
+        "test-09"
+      ],
+      "experienced_not_ablated": [
+        "test-03",
+        "test-04",
+        "test-05"
+      ]
+    },
+    "500000": {
+      "CP67": {
+        "proofs": 3,
+        "paid": 7513836,
+        "solved": [
+          "test-00",
+          "test-06",
+          "test-13"
+        ],
+        "inherited_collection": 0
+      },
+      "experienced": {
+        "proofs": 9,
+        "paid": 4257475,
+        "solved": [
+          "test-00",
+          "test-01",
+          "test-02",
+          "test-03",
+          "test-04",
+          "test-05",
+          "test-09",
+          "test-10",
+          "test-13"
+        ],
+        "inherited_collection": 8
+      },
+      "seed_only": {
+        "proofs": 11,
+        "paid": 4550781,
+        "solved": [
+          "test-00",
+          "test-01",
+          "test-02",
+          "test-03",
+          "test-04",
+          "test-05",
+          "test-06",
+          "test-07",
+          "test-09",
+          "test-10",
+          "test-13"
+        ],
+        "inherited_collection": 0
+      },
+      "experienced_not_seed": [],
+      "seed_not_experienced": [
+        "test-06",
+        "test-07"
+      ],
+      "experienced_not_cp67": [
+        "test-01",
+        "test-02",
+        "test-03",
+        "test-04",
+        "test-05",
+        "test-09",
+        "test-10"
+      ],
+      "seed_not_cp67": [
+        "test-01",
+        "test-02",
+        "test-03",
+        "test-04",
+        "test-05",
+        "test-07",
+        "test-09",
+        "test-10"
+      ]
+    }
+  },
+  "transformer_names": [
+    "f8155520ceb5f17768b385f86ec91967cede9bebc74d1094507600bc85be0329",
+    "254d96fc977c9e8a50b6948fc67dc6b4467a13b4ee88f0f91b9ecad1ed616ed6"
+  ],
+  "false_positive": 0,
+  "reproduced": {
+    "67": "7888e7d229b1dd4a5ad3e8755c965347357cc21641c6577c22f672764f86f5bf",
+    "68": "5c5e9e3aa1c48def00403fc364bb7944d52359e1399945d5d5a0250255597fbf"
+  }
+}

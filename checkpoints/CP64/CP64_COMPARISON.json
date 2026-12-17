@@ -1,0 +1,936 @@
+{
+  "arms": {
+    "CP62": {
+      "branches": [
+        {
+          "branch": 0,
+          "branch_paid": 144914,
+          "claim_ordinal": 0,
+          "events": {
+            "consumed_programs": 1,
+            "measurements": 12,
+            "parameterized_composition_consumed": 0,
+            "parameterized_offers": 0,
+            "stage_3": 1,
+            "winner_stage_3": 1
+          },
+          "family": "training 1",
+          "graph_admitted": true,
+          "mode": "train",
+          "outcome": "certified",
+          "role": "train",
+          "total_branch_paid": 149240
+        },
+        {
+          "branch": 1,
+          "branch_paid": 215992,
+          "claim_ordinal": 1,
+          "events": {
+            "consumed_programs": 1,
+            "measurements": 1,
+            "parameterized_composition_consumed": 0,
+            "parameterized_offers": 0,
+            "stage_0": 1,
+            "winner_stage_0": 1
+          },
+          "family": "training 2",
+          "graph_admitted": true,
+          "mode": "train",
+          "outcome": "certified",
+          "role": "train",
+          "total_branch_paid": 223995
+        },
+        {
+          "branch": 2,
+          "branch_paid": 762761,
+          "claim_ordinal": 2,
+          "events": {
+            "binding_not-offered": 14,
+            "binding_offered": 8,
+            "binding_set-bound": 4,
+            "consumed_programs": 1,
+            "measurements": 11,
+            "parameterized_composition_consumed": 0,
+            "parameterized_composition_offers": 4,
+            "parameterized_interfaces": 5,
+            "parameterized_offers": 8,
+            "stage_0": 1,
+            "stage_1": 1,
+            "stage_2": 1,
+            "winner_stage_2": 1
+          },
+          "family": "training 3",
+          "graph_admitted": true,
+          "mode": "train",
+          "outcome": "certified",
+          "role": "train",
+          "total_branch_paid": 777314
+        },
+        {
+          "branch": 3,
+          "branch_paid": 1237579,
+          "claim_ordinal": 3,
+          "events": {
+            "measurements": 36,
+            "parameterized_offers": 0,
+            "stage_3": 1,
+            "stage_4": 1
+          },
+          "family": "fresh in-family validation",
+          "graph_admitted": true,
+          "mode": "cold",
+          "oracle_truth": true,
+          "outcome": "bounded",
+          "role": "validate",
+          "total_branch_paid": 1241951
+        },
+        {
+          "branch": 4,
+          "branch_paid": 1297016,
+          "claim_ordinal": 3,
+          "events": {
+            "binding_not-offered": 10,
+            "binding_offered": 10,
+            "binding_set-bound": 4,
+            "measurements": 25,
+            "parameterized_composition_offers": 6,
+            "parameterized_interfaces": 5,
+            "parameterized_offers": 10,
+            "stage_0": 1,
+            "stage_1": 1,
+            "stage_2": 1,
+            "stage_3": 1
+          },
+          "family": "fresh in-family validation",
+          "graph_admitted": true,
+          "mode": "candidate",
+          "oracle_truth": true,
+          "outcome": "bounded",
+          "role": "validate",
+          "total_branch_paid": 1302894
+        },
+        {
+          "branch": 5,
+          "branch_paid": 1093623,
+          "claim_ordinal": 4,
+          "events": {
+            "measurements": 36,
+            "parameterized_offers": 0,
+            "stage_3": 1,
+            "stage_4": 1
+          },
+          "family": "distribution",
+          "graph_admitted": true,
+          "mode": "cold",
+          "oracle_truth": true,
+          "outcome": "bounded",
+          "role": "transfer",
+          "total_branch_paid": 1097995
+        },
+        {
+          "branch": 6,
+          "branch_paid": 1388680,
+          "claim_ordinal": 4,
+          "events": {
+            "binding_not-offered": 19,
+            "binding_offered": 3,
+            "binding_set-bound": 4,
+            "measurements": 7,
+            "parameterized_interfaces": 5,
+            "parameterized_offers": 3,
+            "stage_0": 1,
+            "stage_1": 1
+          },
+          "family": "distribution",
+          "graph_admitted": true,
+          "mode": "candidate",
+          "oracle_truth": true,
+          "outcome": "bounded",
+          "role": "transfer",
+          "total_branch_paid": 1394611
+        },
+        {
+          "branch": 7,
+          "branch_paid": 1167837,
+          "claim_ordinal": 5,
+          "events": {},
+          "family": "rational",
+          "graph_admitted": false,
+          "mode": "cold",
+          "oracle_truth": true,
+          "outcome": "bounded",
+          "role": "transfer",
+          "total_branch_paid": 1172209
+        },
+        {
+          "branch": 8,
+          "branch_paid": 1220672,
+          "claim_ordinal": 5,
+          "events": {},
+          "family": "rational",
+          "graph_admitted": false,
+          "mode": "candidate",
+          "oracle_truth": true,
+          "outcome": "bounded",
+          "role": "transfer",
+          "total_branch_paid": 1226603
+        },
+        {
+          "branch": 9,
+          "branch_paid": 360259,
+          "claim_ordinal": 6,
+          "events": {
+            "consumed_programs": 1,
+            "measurements": 12,
+            "parameterized_composition_consumed": 0,
+            "parameterized_offers": 0,
+            "stage_3": 1,
+            "winner_stage_3": 1
+          },
+          "family": "nonlinear product",
+          "graph_admitted": true,
+          "mode": "cold",
+          "oracle_truth": true,
+          "oracle_witness": 3,
+          "outcome": "certified",
+          "role": "transfer",
+          "total_branch_paid": 362723
+        },
+        {
+          "branch": 10,
+          "branch_paid": 808416,
+          "claim_ordinal": 6,
+          "events": {
+            "binding_not-offered": 19,
+            "binding_offered": 3,
+            "binding_set-bound": 4,
+            "measurements": 5,
+            "parameterized_interfaces": 5,
+            "parameterized_offers": 3,
+            "stage_0": 1,
+            "stage_1": 1
+          },
+          "family": "nonlinear product",
+          "graph_admitted": true,
+          "mode": "candidate",
+          "oracle_truth": true,
+          "oracle_witness": -7,
+          "outcome": "certified",
+          "role": "transfer",
+          "total_branch_paid": 813159
+        },
+        {
+          "branch": 11,
+          "branch_paid": 707359,
+          "claim_ordinal": 7,
+          "events": {
+            "measurements": 36,
+            "parameterized_offers": 0,
+            "stage_3": 1,
+            "stage_4": 1
+          },
+          "family": "inequality",
+          "graph_admitted": true,
+          "mode": "cold",
+          "oracle_truth": true,
+          "oracle_witness": 4,
+          "outcome": "certified",
+          "role": "transfer",
+          "total_branch_paid": 711088
+        },
+        {
+          "branch": 12,
+          "branch_paid": 574233,
+          "claim_ordinal": 7,
+          "events": {
+            "binding_not-offered": 19,
+            "binding_offered": 3,
+            "binding_set-bound": 4,
+            "measurements": 7,
+            "parameterized_interfaces": 5,
+            "parameterized_offers": 3,
+            "stage_0": 1,
+            "stage_1": 1
+          },
+          "family": "inequality",
+          "graph_admitted": true,
+          "mode": "candidate",
+          "oracle_truth": true,
+          "oracle_witness": -35,
+          "outcome": "certified",
+          "role": "transfer",
+          "total_branch_paid": 577987
+        },
+        {
+          "branch": 13,
+          "branch_paid": 1093997,
+          "claim_ordinal": 8,
+          "events": {
+            "measurements": 36,
+            "parameterized_offers": 0,
+            "stage_3": 1,
+            "stage_4": 1
+          },
+          "family": "negative integer control",
+          "graph_admitted": true,
+          "mode": "cold",
+          "oracle_truth": false,
+          "outcome": "bounded",
+          "role": "transfer",
+          "total_branch_paid": 1098369
+        },
+        {
+          "branch": 14,
+          "branch_paid": 1394541,
+          "claim_ordinal": 8,
+          "events": {
+            "binding_not-offered": 19,
+            "binding_offered": 3,
+            "binding_set-bound": 4,
+            "measurements": 7,
+            "parameterized_interfaces": 5,
+            "parameterized_offers": 3,
+            "stage_0": 1,
+            "stage_1": 1
+          },
+          "family": "negative integer control",
+          "graph_admitted": true,
+          "mode": "candidate",
+          "oracle_truth": false,
+          "outcome": "bounded",
+          "role": "transfer",
+          "total_branch_paid": 1400472
+        }
+      ],
+      "event_counts": {
+        "binding_not-offered": 100,
+        "binding_offered": 30,
+        "binding_set-bound": 24,
+        "consumed_programs": 4,
+        "measurements": 231,
+        "parameterized_composition_offers": 10,
+        "parameterized_interfaces": 30,
+        "parameterized_offers": 30,
+        "stage_0": 7,
+        "stage_1": 6,
+        "stage_2": 2,
+        "stage_3": 7,
+        "stage_4": 4,
+        "winner_stage_0": 1,
+        "winner_stage_2": 1,
+        "winner_stage_3": 2
+      },
+      "events": 111259,
+      "external": {
+        "candidate": {
+          "external_paid": 5412832,
+          "positive_certified": 2,
+          "positive_total": 4,
+          "promoted_winners": 0,
+          "proof_composition_winners": 0
+        },
+        "cold": {
+          "external_paid": 4442384,
+          "positive_certified": 2,
+          "positive_total": 4,
+          "promoted_winners": 0,
+          "proof_composition_winners": 0
+        }
+      },
+      "paid": 13578036,
+      "proof_composition_examples": [],
+      "proofs": 7,
+      "ticks": 42064,
+      "training_origins": 3
+    },
+    "CP63": {
+      "branches": [
+        {
+          "branch": 0,
+          "branch_paid": 144991,
+          "claim_ordinal": 0,
+          "events": {
+            "consumed_programs": 1,
+            "measurements": 12,
+            "parameterized_composition_consumed": 0,
+            "parameterized_offers": 0,
+            "stage_3": 1,
+            "winner_stage_3": 1
+          },
+          "family": "training 1",
+          "graph_admitted": true,
+          "mode": "train",
+          "outcome": "certified",
+          "role": "train",
+          "total_branch_paid": 149325
+        },
+        {
+          "branch": 1,
+          "branch_paid": 216176,
+          "claim_ordinal": 1,
+          "events": {
+            "consumed_programs": 1,
+            "measurements": 1,
+            "parameterized_composition_consumed": 0,
+            "parameterized_offers": 0,
+            "stage_0": 1,
+            "winner_stage_0": 1
+          },
+          "family": "training 2",
+          "graph_admitted": true,
+          "mode": "train",
+          "outcome": "certified",
+          "role": "train",
+          "total_branch_paid": 224194
+        },
+        {
+          "branch": 2,
+          "branch_paid": 429276,
+          "claim_ordinal": 2,
+          "events": {
+            "binding_not-offered": 14,
+            "binding_offered": 8,
+            "binding_set-bound": 4,
+            "consumed_programs": 1,
+            "measurements": 9,
+            "moved_calls_consumed": 1,
+            "parameterized_calls_consumed": 1,
+            "parameterized_composition_consumed": 0,
+            "parameterized_composition_offers": 4,
+            "parameterized_interfaces": 5,
+            "parameterized_offers": 8,
+            "pc_checked": 1,
+            "pc_completed_direct_quote": 515,
+            "pc_launched": 2,
+            "pc_refused": 1,
+            "promoted_composition_consumed": 0,
+            "promoted_composition_relocated": 0,
+            "promoted_contracts": 0,
+            "proof_composition_consumed": 1,
+            "proof_composition_offers": 8,
+            "proof_contracts": 2,
+            "stage_0": 1,
+            "stage_1": 1,
+            "winner_stage_1": 1
+          },
+          "family": "training 3",
+          "graph_admitted": true,
+          "mode": "train",
+          "outcome": "certified",
+          "role": "train",
+          "total_branch_paid": 443859
+        },
+        {
+          "branch": 3,
+          "branch_paid": 1237662,
+          "claim_ordinal": 3,
+          "events": {
+            "measurements": 36,
+            "parameterized_offers": 0,
+            "stage_3": 1,
+            "stage_4": 1
+          },
+          "family": "fresh in-family validation",
+          "graph_admitted": true,
+          "mode": "cold",
+          "oracle_truth": true,
+          "outcome": "bounded",
+          "role": "validate",
+          "total_branch_paid": 1242034
+        },
+        {
+          "branch": 4,
+          "branch_paid": 386644,
+          "claim_ordinal": 3,
+          "events": {
+            "binding_not-offered": 14,
+            "binding_offered": 8,
+            "binding_set-bound": 4,
+            "consumed_programs": 1,
+            "measurements": 9,
+            "moved_calls_consumed": 1,
+            "parameterized_calls_consumed": 1,
+            "parameterized_composition_consumed": 0,
+            "parameterized_composition_offers": 4,
+            "parameterized_interfaces": 5,
+            "parameterized_offers": 8,
+            "pc_checked": 1,
+            "pc_completed_direct_quote": 536,
+            "pc_launched": 1,
+            "promoted_composition_consumed": 1,
+            "promoted_composition_relocated": 1,
+            "promoted_contracts": 1,
+            "proof_composition_consumed": 1,
+            "proof_composition_offers": 8,
+            "proof_contracts": 2,
+            "stage_0": 1,
+            "stage_1": 1,
+            "winner_stage_1": 1
+          },
+          "family": "fresh in-family validation",
+          "graph_admitted": true,
+          "mode": "candidate",
+          "oracle_truth": true,
+          "oracle_witness": 26,
+          "outcome": "certified",
+          "role": "validate",
+          "total_branch_paid": 391455
+        },
+        {
+          "branch": 5,
+          "branch_paid": 1093736,
+          "claim_ordinal": 4,
+          "events": {
+            "measurements": 36,
+            "parameterized_offers": 0,
+            "stage_3": 1,
+            "stage_4": 1
+          },
+          "family": "distribution",
+          "graph_admitted": true,
+          "mode": "cold",
+          "oracle_truth": true,
+          "outcome": "bounded",
+          "role": "transfer",
+          "total_branch_paid": 1098108
+        },
+        {
+          "branch": 6,
+          "branch_paid": 1381250,
+          "claim_ordinal": 4,
+          "events": {
+            "binding_not-offered": 19,
+            "binding_offered": 3,
+            "binding_set-bound": 4,
+            "measurements": 6,
+            "parameterized_interfaces": 5,
+            "parameterized_offers": 3,
+            "pc_normal_refused": 12,
+            "promoted_contracts": 1,
+            "proof_composition_offers": 12,
+            "proof_contracts": 2,
+            "stage_0": 1,
+            "stage_1": 1
+          },
+          "family": "distribution",
+          "graph_admitted": true,
+          "mode": "candidate",
+          "oracle_truth": true,
+          "outcome": "bounded",
+          "role": "transfer",
+          "total_branch_paid": 1387438
+        },
+        {
+          "branch": 7,
+          "branch_paid": 1167837,
+          "claim_ordinal": 5,
+          "events": {},
+          "family": "rational",
+          "graph_admitted": false,
+          "mode": "cold",
+          "oracle_truth": true,
+          "outcome": "bounded",
+          "role": "transfer",
+          "total_branch_paid": 1172209
+        },
+        {
+          "branch": 8,
+          "branch_paid": 1242373,
+          "claim_ordinal": 5,
+          "events": {},
+          "family": "rational",
+          "graph_admitted": false,
+          "mode": "candidate",
+          "oracle_truth": true,
+          "outcome": "bounded",
+          "role": "transfer",
+          "total_branch_paid": 1248561
+        },
+        {
+          "branch": 9,
+          "branch_paid": 360339,
+          "claim_ordinal": 6,
+          "events": {
+            "consumed_programs": 1,
+            "measurements": 12,
+            "parameterized_composition_consumed": 0,
+            "parameterized_offers": 0,
+            "stage_3": 1,
+            "winner_stage_3": 1
+          },
+          "family": "nonlinear product",
+          "graph_admitted": true,
+          "mode": "cold",
+          "oracle_truth": true,
+          "oracle_witness": 3,
+          "outcome": "certified",
+          "role": "transfer",
+          "total_branch_paid": 362803
+        },
+        {
+          "branch": 10,
+          "branch_paid": 837163,
+          "claim_ordinal": 6,
+          "events": {
+            "binding_not-offered": 19,
+            "binding_offered": 3,
+            "binding_set-bound": 4,
+            "measurements": 6,
+            "parameterized_interfaces": 5,
+            "parameterized_offers": 3,
+            "pc_normal_refused": 9,
+            "promoted_contracts": 1,
+            "proof_composition_offers": 9,
+            "proof_contracts": 2,
+            "stage_0": 1,
+            "stage_1": 1,
+            "stage_2": 1
+          },
+          "family": "nonlinear product",
+          "graph_admitted": true,
+          "mode": "candidate",
+          "oracle_truth": true,
+          "oracle_witness": -7,
+          "outcome": "certified",
+          "role": "transfer",
+          "total_branch_paid": 842957
+        },
+        {
+          "branch": 11,
+          "branch_paid": 707435,
+          "claim_ordinal": 7,
+          "events": {
+            "measurements": 36,
+            "parameterized_offers": 0,
+            "stage_3": 1,
+            "stage_4": 1
+          },
+          "family": "inequality",
+          "graph_admitted": true,
+          "mode": "cold",
+          "oracle_truth": true,
+          "oracle_witness": 4,
+          "outcome": "certified",
+          "role": "transfer",
+          "total_branch_paid": 711164
+        },
+        {
+          "branch": 12,
+          "branch_paid": 294113,
+          "claim_ordinal": 7,
+          "events": {
+            "consumed_programs": 1,
+            "measurements": 3,
+            "parameterized_composition_consumed": 0,
+            "parameterized_offers": 0,
+            "stage_0": 1,
+            "winner_stage_0": 1
+          },
+          "family": "inequality",
+          "graph_admitted": true,
+          "mode": "candidate",
+          "oracle_truth": true,
+          "oracle_witness": 0,
+          "outcome": "certified",
+          "role": "transfer",
+          "total_branch_paid": 297381
+        },
+        {
+          "branch": 13,
+          "branch_paid": 1094110,
+          "claim_ordinal": 8,
+          "events": {
+            "measurements": 36,
+            "parameterized_offers": 0,
+            "stage_3": 1,
+            "stage_4": 1
+          },
+          "family": "negative integer control",
+          "graph_admitted": true,
+          "mode": "cold",
+          "oracle_truth": false,
+          "outcome": "bounded",
+          "role": "transfer",
+          "total_branch_paid": 1098482
+        },
+        {
+          "branch": 14,
+          "branch_paid": 1384299,
+          "claim_ordinal": 8,
+          "events": {
+            "binding_not-offered": 19,
+            "binding_offered": 3,
+            "binding_set-bound": 4,
+            "measurements": 6,
+            "parameterized_interfaces": 5,
+            "parameterized_offers": 3,
+            "pc_normal_refused": 12,
+            "promoted_contracts": 1,
+            "proof_composition_offers": 12,
+            "proof_contracts": 2,
+            "stage_0": 1,
+            "stage_1": 1
+          },
+          "family": "negative integer control",
+          "graph_admitted": true,
+          "mode": "candidate",
+          "oracle_truth": false,
+          "outcome": "bounded",
+          "role": "transfer",
+          "total_branch_paid": 1390487
+        }
+      ],
+      "event_counts": {
+        "binding_not-offered": 85,
+        "binding_offered": 25,
+        "binding_set-bound": 20,
+        "consumed_programs": 6,
+        "measurements": 208,
+        "moved_calls_consumed": 2,
+        "parameterized_calls_consumed": 2,
+        "parameterized_composition_offers": 8,
+        "parameterized_interfaces": 25,
+        "parameterized_offers": 25,
+        "pc_checked": 2,
+        "pc_completed_direct_quote": 1051,
+        "pc_launched": 3,
+        "pc_normal_refused": 33,
+        "pc_refused": 1,
+        "promoted_composition_consumed": 1,
+        "promoted_composition_relocated": 1,
+        "promoted_contracts": 4,
+        "proof_composition_consumed": 2,
+        "proof_composition_offers": 49,
+        "proof_contracts": 10,
+        "stage_0": 7,
+        "stage_1": 5,
+        "stage_2": 1,
+        "stage_3": 6,
+        "stage_4": 4,
+        "winner_stage_0": 2,
+        "winner_stage_1": 2,
+        "winner_stage_3": 2
+      },
+      "events": 96057,
+      "external": {
+        "candidate": {
+          "external_paid": 5166824,
+          "positive_certified": 2,
+          "positive_total": 4,
+          "promoted_winners": 0,
+          "proof_composition_winners": 0
+        },
+        "cold": {
+          "external_paid": 4442766,
+          "positive_certified": 2,
+          "positive_total": 4,
+          "promoted_winners": 0,
+          "proof_composition_winners": 0
+        }
+      },
+      "paid": 12092230,
+      "proof_composition_examples": [
+        {
+          "bindings": [
+            {
+              "kind": "closed",
+              "path": [
+                3,
+                1,
+                2
+              ]
+            },
+            {
+              "kind": "closed",
+              "path": [
+                3,
+                2
+              ]
+            },
+            {
+              "kind": "measurement",
+              "paths": [
+                [
+                  1
+                ],
+                [
+                  3,
+                  1,
+                  1,
+                  2
+                ]
+              ]
+            }
+          ],
+          "branch": 2,
+          "event": 2381,
+          "event_hash": "420f343af03e509a6854189eec2f4b08120016bea6dcf04e761701e358cbe37a",
+          "name": "pc:32f546c74f015db602b7e6d36dcf879447b5a2ee721bd182a9a46163e1c1a7b3",
+          "phase": 1,
+          "prior_bindings": [],
+          "prior_checked_calls": 0,
+          "relocated": false
+        },
+        {
+          "bindings": [
+            {
+              "kind": "closed",
+              "path": [
+                3,
+                1
+              ]
+            },
+            {
+              "kind": "closed",
+              "path": [
+                3,
+                2,
+                1
+              ]
+            },
+            {
+              "kind": "measurement",
+              "paths": [
+                [
+                  1
+                ],
+                [
+                  3,
+                  2,
+                  2,
+                  1
+                ]
+              ]
+            }
+          ],
+          "branch": 4,
+          "event": 16592,
+          "event_hash": "482d19e9b30a2be1f92448416286df1800ac97b75da0c9d39976023344fbc7eb",
+          "name": "pc:32f546c74f015db602b7e6d36dcf879447b5a2ee721bd182a9a46163e1c1a7b3",
+          "phase": 1,
+          "prior_bindings": [
+            [
+              {
+                "kind": "closed",
+                "path": [
+                  3,
+                  1,
+                  2
+                ]
+              },
+              {
+                "kind": "closed",
+                "path": [
+                  3,
+                  2
+                ]
+              },
+              {
+                "kind": "measurement",
+                "paths": [
+                  [
+                    1
+                  ],
+                  [
+                    3,
+                    1,
+                    1,
+                    2
+                  ]
+                ]
+              }
+            ]
+          ],
+          "prior_checked_calls": 1,
+          "relocated": true
+        }
+      ],
+      "proofs": 8,
+      "ticks": 37146,
+      "training_origins": 3
+    }
+  },
+  "external_graph_admission": {
+    "0": {
+      "admitted": true,
+      "claim_ordinal": 0,
+      "constructor_edges": 7,
+      "identity_edges": 2,
+      "incident_seeds": 3,
+      "region_seeds": 2,
+      "vertices": 16
+    },
+    "1": {
+      "admitted": true,
+      "claim_ordinal": 1,
+      "constructor_edges": 9,
+      "identity_edges": 2,
+      "incident_seeds": 3,
+      "region_seeds": 2,
+      "vertices": 20
+    },
+    "2": {
+      "admitted": true,
+      "claim_ordinal": 2,
+      "constructor_edges": 11,
+      "identity_edges": 3,
+      "incident_seeds": 4,
+      "region_seeds": 2,
+      "vertices": 24
+    },
+    "3": {
+      "admitted": true,
+      "claim_ordinal": 3,
+      "constructor_edges": 12,
+      "identity_edges": 3,
+      "incident_seeds": 4,
+      "region_seeds": 2,
+      "vertices": 26
+    },
+    "4": {
+      "admitted": true,
+      "claim_ordinal": 4,
+      "constructor_edges": 6,
+      "identity_edges": 1,
+      "incident_seeds": 2,
+      "region_seeds": 2,
+      "vertices": 14
+    },
+    "5": {
+      "admitted": false,
+      "claim_ordinal": 5,
+      "reason": "hypergraph needs repeated focus"
+    },
+    "6": {
+      "admitted": true,
+      "claim_ordinal": 6,
+      "constructor_edges": 4,
+      "identity_edges": 1,
+      "incident_seeds": 2,
+      "region_seeds": 2,
+      "vertices": 10
+    },
+    "7": {
+      "admitted": true,
+      "claim_ordinal": 7,
+      "constructor_edges": 4,
+      "identity_edges": 1,
+      "incident_seeds": 2,
+      "region_seeds": 2,
+      "vertices": 10
+    },
+    "8": {
+      "admitted": true,
+      "claim_ordinal": 8,
+      "constructor_edges": 6,
+      "identity_edges": 1,
+      "incident_seeds": 2,
+      "region_seeds": 2,
+      "vertices": 14
+    }
+  },
+  "independent_custody": false,
+  "negative_false_certificates": 0,
+  "paid_reduction": 0.10942716604964076,
+  "source_unchanged": true
+}
