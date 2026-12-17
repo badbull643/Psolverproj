@@ -95,6 +95,9 @@ class Selector:
         # A bounded direct/subset lease does not permanently remove an offer.
         return False if restriction is not None else None
     def maybe_experiment(self):
+        # A checked continuation's bounded opportunity precedes a new
+        # optional portfolio trial; the ordinary paid policy is unchanged.
+        if self.en.agenda.return_due():return
         if self.economics is not None:return self.economics.consider()
         en=self.en;b=self.b
         if not self.s.portfolio_experiments or en.meta_attempted or en.agenda.bias_kind is not None or self.s.lease:return

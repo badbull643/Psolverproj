@@ -26,7 +26,7 @@ def parts(a,t):
         raise Invalid('portfolio prefix or bounds')
     attempted,job,*_=O.need(fields[16],'meta/state',6)
     if attempted.atom is not True or job is not a.atom(None):raise Invalid('recursive portfolio prefix')
-    _,jobs,_,_,policy,_,_=O.need(fields[5],'worklet/agenda',7)
+    _,jobs,_,_,policy,_,_=M.agenda_parts(fields[5])
     a.pay('portfolio_binding_scan',1+len(jobs.args))
     rows=[r for r in jobs.args if r.args[0] is key]
     if len(rows)!=1:raise Invalid('foreign portfolio demand')
@@ -36,7 +36,7 @@ def parts(a,t):
         k,_,lane,kind,_,telemetry,_=O.need(row,'worklet/state',7)
         priority,_,ticket,status=a.value(telemetry)
         if status=='ready' and lane.atom!='meta':ready.append((max(0,priority-credit) if kind.atom==kind_bias else priority,ticket,k))
-    if not ready or min(ready,key=lambda r:r[:2])[2] is not key:raise Invalid('foreign portfolio ready order')
+    if not ready or (M.reserved_return(fields[5]) or min(ready,key=lambda r:r[:2])[2]) is not key:raise Invalid('foreign portfolio ready order')
     _,demand,lane,kind,state,telemetry,_=O.need(rows[0],'worklet/state',7)
     goal,context=O.need(demand,'task/prove',2)
     if lane.atom!='learned' or kind.atom!='producer' or a.value(telemetry)[3]!='ready' or context is not C.empty(a):

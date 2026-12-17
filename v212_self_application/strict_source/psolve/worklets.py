@@ -12,7 +12,22 @@ from .program_kernel import Invalid
 from .residual_unified import Stop
 
 KINDS=('producer','edge','program','return','support','cut','build','repair-build','recursive-demand','recursive-call','information-demand','information-profile','representation-profile','synthesis','construction-policy','strategy-request','strategy-node','policy-request','policy-trial','portfolio-request','portfolio-trial')
+RETURN_INTERVAL=4
 LANES=('primitive','learned','context','return','support','cut','repair','recursive','information','meta','choice','goal','compose')
+
+def agenda_parts(s):
+    parts=O.need(s,'worklet/agenda')
+    if len(parts) not in (7,8):raise Invalid('worklet agenda arity')
+    if len(parts)==8:O.need(parts[7],'worklet/checked-returns',2)
+    return parts[:7]
+
+def reserved_return(s):
+    # Inspect the same frozen return opportunity used by ordinary take().
+    agenda_parts(s)
+    if len(s.args)==7:return None
+    credit,rows=O.need(s.args[7],'worklet/checked-returns',2)
+    if type(credit.atom) is not int or not 0<=credit.atom<RETURN_INTERVAL or rows.kind!='tuple':raise Invalid('checked return queue shape')
+    return rows.args[0].args[0] if credit.atom==RETURN_INTERVAL-1 and rows.args else None
 
 def policy_parts(a,p):
     rank,width,boundary=O.need(p,'strategy/worklet-policy',3)
@@ -44,7 +59,7 @@ class Group:
 
 
 class Worklets:
-    def __init__(self,a,m,cap,emit,width=4):
+    def __init__(self,a,m,cap,emit,width=4,checked_continuations=False):
         self.a,self.m,self.cap,self.emit=a,m,cap,emit
         # A structural backpressure policy; it is not learned yet.
         self.width=width;self.job_cap=4*cap
@@ -55,6 +70,10 @@ class Worklets:
         # of arbitrary mathematical expressions or opaque operation registry.
         self.evidence=[];self.evidence_dropped=0
         self.groups={};self.jobs={};self.queue=[];self.next_id=0;self.sequence=0
+        # Optional bounded FIFO opportunity for actual checked returns.
+        # The original paid heap still controls all other dispatches.
+        self.checked_continuations=checked_continuations
+        self.return_ready={};self.return_credit=0
         self.created=self.resumed=self.cancelled=self.suspended=self.throttled=self.peak=0
 
     def event(self,k,j,**extra):
@@ -94,6 +113,13 @@ class Worklets:
         j.status='ready';j.ticket=self.sequence;self.sequence+=1
         heappush(self.queue,(self.rank(j),j.ticket,j.key))
 
+    def return_due(self):
+        return self.checked_continuations and self.return_credit>=RETURN_INTERVAL-1 and bool(self.return_ready)
+
+    def _consume_return(self,j):
+        if j.key in self.return_ready:
+            self.m.pay('worklet_return_consume');del self.return_ready[j.key]
+
     def take(self,meta=False,region=None,coordinator=None):
         if meta or region is not None:
             # Bounded reserved experiment, all ordinary ready work retained.
@@ -101,12 +127,23 @@ class Worklets:
             ready=[(p,n,k,i) for i,(p,n,k) in enumerate(self.queue) if k in self.jobs and self.jobs[k].ticket==n and self.jobs[k].status=='ready' and (self.jobs[k].lane=='meta' if region is None else self.jobs[k].task in region and (self.jobs[k].task is not region[0] or (k is coordinator if coordinator is not None else self.jobs[k].kind=='strategy-request')))]
             if not ready:return None
             p,n,k,i=min(ready);self.m.pay('meta_ready_reheap',len(self.queue));self.queue.pop(i);heapify(self.queue)
-            j=self.jobs[k];j.status='running';return j
+            j=self.jobs[k];j.status='running';self._consume_return(j);return j
+        if self.checked_continuations:
+            self.m.pay('worklet_return_scan')
+            if self.return_due():
+                key=next(iter(self.return_ready));ticket,dependency=self.return_ready[key];j=self.jobs[key]
+                if j.status!='ready' or j.ticket!=ticket:raise Invalid('stale checked continuation')
+                self.return_credit=0;self._consume_return(j);j.status='running'
+                # The old heap ticket becomes stale, as in ordinary removal.
+                self.event('worklet_checked_return_dispatched',j,dependency=self.a.pack_evidence(dependency))
+                return j
         while self.queue:
             self.m.pay('worklet_dequeue')
             _,ticket,key=heappop(self.queue);j=self.jobs.get(key)
             if j is None or j.status!='ready' or j.ticket!=ticket:continue
             j.status='running'
+            if self.checked_continuations:
+                self.return_credit=min(RETURN_INTERVAL-1,self.return_credit+1);self._consume_return(j)
             return j
         return None
 
@@ -141,11 +178,13 @@ class Worklets:
         self.m.pay('worklet_suspend');j.status='waiting';j.waiting=t;self.suspended+=1
         self.event('worklet_suspended',j,dependency=self.a.pack_evidence(t))
 
-    def wake(self,key,t):
+    def wake(self,key,t,checked=False):
         j=self.jobs.get(key)
         if j is None or j.status!='waiting' or j.waiting is not t:raise Invalid('foreign worklet wakeup')
         self.m.pay('worklet_wake');j.waiting=None;self.resumed+=1
         self.push(j);self.event('worklet_resumed',j,dependency=self.a.pack_evidence(t))
+        if self.checked_continuations and checked:
+            self.m.pay('worklet_return_admit');self.return_ready[key]=(j.ticket,t)
 
     def backpressure(self,j):
         g=self.groups[j.task]
@@ -155,7 +194,7 @@ class Worklets:
 
     def remove(self,j,cancel=False,wake=True):
         if j.key not in self.jobs:raise Invalid('foreign worklet removal')
-        self.m.pay('worklet_remove')
+        self.m.pay('worklet_remove');self._consume_return(j)
         g=self.groups[j.task];del self.jobs[j.key];del g.jobs[j.key]
         self.event('worklet_cancelled' if cancel else 'worklet_finished',j)
         j.status='cancelled' if cancel else 'finished'
@@ -181,15 +220,19 @@ class Worklets:
         queue=a.seq(*(a.seq(a.atom(p),a.atom(n),k) for p,n,k in self.queue))
         stats=a.datum((self.next_id,self.sequence,self.created,self.resumed,self.cancelled,self.suspended,
                        self.throttled,self.peak,self.width))
-        return a.call('worklet/agenda',groups,jobs,queue,stats,self.policy,a.seq(*self.evidence),a.atom(self.evidence_dropped))
+        parts=(groups,jobs,queue,stats,self.policy,a.seq(*self.evidence),a.atom(self.evidence_dropped))
+        if self.checked_continuations:
+            parts+= (a.call('worklet/checked-returns',a.atom(self.return_credit),a.seq(*(a.seq(k,a.atom(ticket),dep) for k,(ticket,dep) in self.return_ready.items()))),)
+        return a.call('worklet/agenda',*parts)
 
     @classmethod
-    def restore(cls,a,m,cap,emit,s):
-        groups,jobs,queue,stats,policy,evidence,dropped=O.need(s,'worklet/agenda',7)
+    def restore(cls,a,m,cap,emit,s,checked_continuations=False,memo=None):
+        parts=O.need(s,'worklet/agenda',8 if checked_continuations else 7)
+        groups,jobs,queue,stats,policy,evidence,dropped=parts[:7]
         nxt,seq,created,resumed,cancelled,suspended,throttled,peak,width=a.value(stats)
         if any(type(n) is not int or n<0 for n in (nxt,seq,created,resumed,cancelled,suspended,throttled,peak)) or width!=4:
             raise Invalid('worklet statistics')
-        o=cls(a,m,cap,emit,width)
+        o=cls(a,m,cap,emit,width,checked_continuations)
         o.bias_kind,o.bias_credit=policy_parts(a,policy);o.policy=policy
         if evidence.kind!='tuple' or len(evidence.args)>cap or type(dropped.atom) is not int or dropped.atom<0:
             raise Invalid('worklet evidence scope or cap')
@@ -230,4 +273,13 @@ class Worklets:
             raise Invalid('worklet queue order')
         for j in o.jobs.values():
             if j.status=='ready' and live.get(j.ticket)!=(o.rank(j),j.key):raise Invalid('missing ready worklet')
+        if checked_continuations:
+            credit,rows=O.need(parts[7],'worklet/checked-returns',2)
+            if type(credit.atom) is not int or not 0<=credit.atom<RETURN_INTERVAL or rows.kind!='tuple' or len(rows.args)>len(o.jobs):raise Invalid('checked return queue shape')
+            o.return_credit=credit.atom;previous=-1
+            for row in rows.args:
+                if row.kind!='tuple' or len(row.args)!=3:raise Invalid('checked return row')
+                k,ticket,dep=row.args;j=o.jobs.get(k)
+                if j is None or j.status!='ready' or type(ticket.atom) is not int or ticket.atom!=j.ticket or ticket.atom<=previous or k in o.return_ready or memo is None or dep not in memo or memo[dep].args[0] is not dep:raise Invalid('foreign checked return')
+                o.return_ready[k]=(ticket.atom,dep);previous=ticket.atom
         return o

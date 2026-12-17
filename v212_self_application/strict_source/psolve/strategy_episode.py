@@ -18,7 +18,7 @@ MIN_QUOTA=60000
 def sources(a,s):
     """Ordered exact class/source pairs: checked policy and pending demands."""
     _,rows,_,_,_,_=O.need(s.args[6],'runtime/task-graph',6)
-    _,jobs,*_=O.need(s.args[5],'worklet/agenda',7)
+    _,jobs,*_=M.agenda_parts(s.args[5])
     found={}
     for r in rows.args:
         q=r.args[0];a.pay('strategy_episode_source')

@@ -30,7 +30,7 @@ class Discovery:
         self.growth=None;self.learn=L.Programs(a,m,config['library_cap']);self.recursive=R.Book(a,m);self.information=I.Book(a,m);self.services=SL.Book(a,m,config['library_cap'])
         self.events=[];self.tasks=TaskRuntime(a,m,config['frontier_states'],self.log,config.get('structural_strategy_composition',True),config)
         self.root=self.tasks.goal(self.tasks.leaf(task));self.contexts={};self.cut_attempted=False
-        self.agenda=Worklets(a,m,config['frontier_states'],self.log)
+        self.agenda=Worklets(a,m,config['frontier_states'],self.log,checked_continuations=config.get('checked_continuations',False))
         self.frontier=ProofFrontier(a,m,config['frontier_states'])
         self.equivalence=EqualityGraph(a,m,config['frontier_states'])
         self.class_matches=CM.Book(a,m);self.interfaces=IR.Book(a,m)
@@ -206,7 +206,7 @@ class Discovery:
         for t in self.tasks.drain_completed():
             for key in self.tasks.dependents(t):
                 if self.tasks.detach(key) is not t:raise Invalid('settled dependency mismatch')
-                self.agenda.wake(key,t)
+                self.agenda.wake(key,t,checked=t in self.tasks.memo)
 
     def finish_job(self,j,reason=None):
         if reason is not None:
@@ -406,8 +406,13 @@ class Discovery:
     def need(self,j,goal):
         return self.need_task(j,self.tasks.proof_task(goal,self.tasks.context(j.task)))
 
+    def explicit_request(self,t):
+        # The B request already contains an executable service/build definition.
+        # Dispatch through the same TaskRuntime validation and checked return.
+        return self.config.get('direct_typed_requests',False) and t is not None and t.op in ('task/service','task/build')
+
     def handoff_demand(self,j,t):
-        if not self.config.get('structural_handoffs',False) or t is None:return None
+        if not self.config.get('structural_handoffs',False) or t is None or self.explicit_request(t):return None
         # A proof anchor is a scope carrier, not an additional proof demand.
         anchor=self.tasks.proof_task(self.tasks.goal(j.task),self.tasks.context(j.task))
         return SH.demand(self.a,j,t,anchor)
@@ -448,6 +453,11 @@ class Discovery:
 
     def need_task(self,j,t,record=False):
         if self.config.get('structural_handoffs',False) and t not in self.tasks.memo:
+            if self.explicit_request(t):
+                self.m.pay('direct_typed_dispatch')
+                if not self.tasks.is_active(t) and t not in self.tasks.unresolved:
+                    self.log(dict(status='direct_typed_request_dispatched',consumer=j.kind,task=self.a.pack_evidence(t),paid=self.m.paid))
+                return self._need_task(j,t,record)
             q=self.handoff_demand(j,t)
             if q is not None and q is not t:
                 kind,value,d=self.projection_step(j,q,t)
@@ -1296,7 +1306,7 @@ class Discovery:
             space=CS.Space.restore(a,m,config['frontier_states'],row)
             if space.c in obj.contexts or space.c is C.empty(a):raise Invalid('foreign context space')
             obj.contexts[space.c]=space
-        obj.agenda=Worklets.restore(a,m,config['frontier_states'],obj.log,agenda)
+        obj.agenda=Worklets.restore(a,m,config['frontier_states'],obj.log,agenda,checked_continuations=config.get('checked_continuations',False),memo=obj.tasks.memo)
         obj.goal_choices=GD.Book.restore(a,m,config.get('goal_construction',False),goal_wire,obj.tasks.memo,obj.agenda)
         obj.choices=CL.Book.restore(a,m,config['library_cap'],config.get('construction_learning',False),choice_wire,obj.tasks.memo,obj.agenda,trusted_choices,cert)
         obj.composed_choices=CO.Book.restore(a,m,config.get('construction_composition',False),composed_wire,obj.tasks.memo,obj.agenda,obj.choices.entries)

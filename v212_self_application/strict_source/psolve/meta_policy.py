@@ -9,7 +9,7 @@ small; it is not a general optimiser or proof of speed improvement.
 """
 from collections import Counter
 from . import base_objects as O,base_engine as B,scoped_proof as C
-from .worklets import policy_parts,KINDS
+from .worklets import policy_parts,KINDS,agenda_parts,reserved_return
 from .program_kernel import Invalid
 from .residual_unified import Stop
 from .structural_runtime import RuntimeArena
@@ -81,7 +81,7 @@ def parts(a,t):
         raise Invalid('policy opportunity binding')
     if horizon.atom!=HORIZON or type(quota.atom) is not int or not MIN_TRIAL<=quota.atom<=MAX_TRIAL:
         raise Invalid('policy trial quota')
-    groups,jobs,queue,stats,pol,evidence,dropped=O.need(fields[5],'worklet/agenda',7)
+    groups,jobs,queue,stats,pol,evidence,dropped=agenda_parts(fields[5])
     if pol is not base:raise Invalid('policy prefix mismatch')
     # Scope the opportunity to actual frozen worklet population and slices.
     bk,bc=policy_parts(a,base);ck,cc=policy_parts(a,candidate)
@@ -172,7 +172,8 @@ def trial_parts(a,t,row,expected):
         kind,credit=policy_parts(a,policy)
         pop=origin.args[2]
         first=min(pop.args,key=lambda r:(max(0,r.args[3].atom-credit) if r.args[2].atom==kind else r.args[3].atom,r.args[4].atom))
-        if trace.args[0].atom!=first.args[0].args[0].atom:raise Invalid('foreign first trial worklet')
+        key=reserved_return(snap.args[5]) or first.args[0]
+        if trace.args[0].atom!=key.args[0].atom:raise Invalid('foreign first trial worklet')
         if any(type(v.atom) is not int or v.atom<0 for v in trace.args):raise Invalid('policy trace id')
     elif results.args or trace.args:raise Invalid('incomplete trial evidence')
     keys=set()
