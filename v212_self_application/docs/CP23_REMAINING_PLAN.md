@@ -1,0 +1,16 @@
+# Remaining generality after CP23
+
+Historical reconciliation CP19 identifies 43 capability groups: B01 established within the V210 immutable typed B foundation; 38 partial (including extensive live machinery); R04 pending independent verification; X01–X03 excluded by the agreed discovery boundary/scope. CP20–23 improve evidence on individual partial rows but do not establish their full generality. Counting rows or CP numbers is not a valid completion percentage.
+
+Planning estimate: 5–8 substantial implementation/audit milestones before a candidate broadly general structural freeze *within agreed scope*. Six work packages below may need splitting, combining, repetition or additional research. This is not a claim of arbitrary task coverage or mathematical universality, or a fixed deadline. Primary discovery/reuse comes after the structural and isolation gates.
+
+| Work package | Historical capability groups | Concrete acceptance gate |
+|---|---|---|
+| 1. Typed service, grammar and naming | B02–B07, B09–B10, G01–G02, G09 | Recover legal parameterized operation/type/function/relation construction and reusable verb naming/dispatch with checked heterogeneous request/result envelopes and dependent returns. No predetermined mathematical methods, extensional evaluators, or unapproved logical primitives. |
+| 2. General program construction | B08, G03–G07 | Actual endogenous alternative rooted proof/program synthesis, joint holes/guards, multi-step rooted graph and recursively acquired dispatch; shared proof DAG/CSE and measured distillation. Validate new variants without a supplied program. |
+| 3. Task-relative information | I01–I09 | Widen structural profiles, cut/return and representation transport to heterogeneous typed task graphs; distinguish actual bounded exclusion from unobserved search; do not suppress equivalent objects merely because they are equal. Remain tied to evidence and exact scope. |
+| 4. Recursive engine-on-engine optimization | S01–S07 | Engine itself requests and checks evidence about reusable structural strategies, recursively constructs and validates policy/cost model variants, independently compares broader task populations and supports rollback. No mathematical information injected. |
+| 5. Economics and continuation | G08, R01–R02 | Selective reversible reuse, amortization and metered scheduling based on observed costs; exact resume including evolving state; resource-accounting and overhead improvements across work families. CP23 currently increases total paid work, not a confirmed economic improvement. |
+| 6. Candidate freeze and independent verification | R03–R05 | Full latest-source audit and reconciled ledger; confirm original isolation probe set, custody, empty libraries, input/config/source/output bindings, resource accounting, fresh replay and independent evidence. No primary run before these gates pass. |
+
+After the freeze: separate blinded problem selection and mathematical assessment, no reference answers in worker, standalone primary discovery then unaided transfer/reuse. Report failures with their actual boundaries. This is a research experiment, not a guarantee of success. Additional mathematical knowledge may only be restored under a separate decision after bona fide autonomous discovery.

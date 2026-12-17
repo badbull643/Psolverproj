@@ -46,7 +46,7 @@ def opportunity(e):
     for row in w.evidence:
         m.pay('meta_evidence_scan')
         pol,key,task,lane,kind,delta,spent,status=O.need(row,'evidence/worklet-slice',8)
-        if pol is not w.policy or kind.atom not in KINDS[:-4]:continue
+        if pol is not w.policy or kind.atom not in KINDS[:-6]:continue
         n,c=totals.get(kind.atom,(0,0));totals[kind.atom]=(n+1,c+delta.atom)
         rows.setdefault(kind.atom,[]).append(row)
     alternatives=[]
@@ -120,7 +120,8 @@ def run_trial(e,t,policy):
     try:
         s=b.unpack(wire);task=s.args[0]
         trusted=b.unpack(e.a.pack(e.recursive.inherited_rows())) if e.recursive.inherited else None
-        fork=Discovery.restore_object(b,tm,task,e.config,s,trusted)
+        choice_trusted=b.unpack(e.a.pack(e.choices.inherited)) if e.choices.enabled else None
+        fork=Discovery.restore_object(b,tm,task,e.config,s,trusted,choice_trusted)
         if not fork.meta_attempted or fork.meta_job is not None:raise Invalid('recursive policy fork')
         start_checked=set(fork.tasks.memo)
         clone_paid=tm.paid;cloned=True

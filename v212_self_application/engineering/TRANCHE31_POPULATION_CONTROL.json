@@ -1,0 +1,499 @@
+{
+  "tagged": {
+    "CP31": {
+      "paid": 104715,
+      "expansions": 201,
+      "status": "evidence_candidate",
+      "syntheses": 36,
+      "policies": 1,
+      "first_quote": {
+        "prefix": 1,
+        "observed": 2,
+        "saving_floor": 1476,
+        "price_estimate": 3130,
+        "conditional_uses": 3,
+        "decision": "defer"
+      },
+      "last_quote": {
+        "prefix": 1,
+        "observed": 3,
+        "saving_floor": 1476,
+        "price_estimate": 3180,
+        "conditional_uses": 3,
+        "decision": "purchase"
+      },
+      "purchases": [
+        {
+          "prefix": 1,
+          "observed": 3,
+          "saving_floor": 1476,
+          "price_estimate": 3180,
+          "conditional_uses": 3,
+          "decision": "purchase"
+        }
+      ],
+      "uses": 33,
+      "rollback": 0,
+      "gate_paid": 1533,
+      "trial_slice_paid": 3599,
+      "trial_worklet_paid": 3609,
+      "activation_paid": 19075,
+      "rollback_paid": 0,
+      "composition": [
+        {
+          "inline": 118,
+          "composed": 14,
+          "preparation_paid": 271,
+          "observed": 3,
+          "admitted": true,
+          "planner_arms_paid": 2302,
+          "measured_combined_acquisition": 2573
+        }
+      ],
+      "paid_components": {
+        "B_export": 12137,
+        "B_representation_lookup": 44,
+        "B_representation_observation": 12,
+        "B_representation_admit": 6,
+        "B_representation_hit": 32,
+        "strategy_reference_commitment": 118,
+        "strategy_reference_lookup": 33
+      },
+      "raw_output_sha256": "a92420621a4d96392f1746ba1fc79a4c9f572eeeccab2c9a2bb0aa98656b35b6"
+    },
+    "CP30_ablation": {
+      "paid": 112375,
+      "expansions": 201,
+      "status": "evidence_candidate",
+      "syntheses": 36,
+      "policies": 1,
+      "first_quote": {
+        "prefix": 1,
+        "observed": 2,
+        "saving_floor": 1476,
+        "price_estimate": 3130,
+        "conditional_uses": 3,
+        "decision": "defer"
+      },
+      "last_quote": {
+        "prefix": 1,
+        "observed": 3,
+        "saving_floor": 1476,
+        "price_estimate": 3180,
+        "conditional_uses": 3,
+        "decision": "purchase"
+      },
+      "purchases": [
+        {
+          "prefix": 1,
+          "observed": 3,
+          "saving_floor": 1476,
+          "price_estimate": 3180,
+          "conditional_uses": 3,
+          "decision": "purchase"
+        }
+      ],
+      "uses": 33,
+      "rollback": 0,
+      "gate_paid": 1533,
+      "trial_slice_paid": 3537,
+      "trial_worklet_paid": 3547,
+      "activation_paid": 19062,
+      "rollback_paid": 0,
+      "composition": [],
+      "paid_components": {
+        "B_export": 18637,
+        "B_representation_lookup": 47,
+        "B_representation_observation": 14,
+        "B_representation_admit": 7,
+        "B_representation_hit": 33
+      },
+      "raw_output_sha256": "a92420621a4d96392f1746ba1fc79a4c9f572eeeccab2c9a2bb0aa98656b35b6"
+    },
+    "CP31_construction_disabled": {
+      "paid": 197412,
+      "expansions": 196,
+      "status": "evidence_candidate",
+      "syntheses": 36,
+      "policies": 0,
+      "first_quote": null,
+      "last_quote": null,
+      "purchases": [],
+      "uses": 0,
+      "rollback": 0,
+      "gate_paid": 0,
+      "trial_slice_paid": 0,
+      "trial_worklet_paid": 0,
+      "activation_paid": 0,
+      "rollback_paid": 0,
+      "composition": [],
+      "paid_components": {
+        "B_export": 11146,
+        "B_representation_lookup": 41,
+        "B_representation_observation": 10,
+        "B_representation_admit": 5,
+        "B_representation_hit": 31
+      },
+      "raw_output_sha256": "a92420621a4d96392f1746ba1fc79a4c9f572eeeccab2c9a2bb0aa98656b35b6"
+    },
+    "CP30_construction_disabled": {
+      "paid": 199627,
+      "expansions": 196,
+      "status": "evidence_candidate",
+      "syntheses": 36,
+      "policies": 0,
+      "first_quote": null,
+      "last_quote": null,
+      "purchases": [],
+      "uses": 0,
+      "rollback": 0,
+      "gate_paid": 0,
+      "trial_slice_paid": 0,
+      "trial_worklet_paid": 0,
+      "activation_paid": 0,
+      "rollback_paid": 0,
+      "composition": [],
+      "paid_components": {
+        "B_export": 13356,
+        "B_representation_lookup": 44,
+        "B_representation_observation": 12,
+        "B_representation_admit": 6,
+        "B_representation_hit": 32
+      },
+      "raw_output_sha256": "a92420621a4d96392f1746ba1fc79a4c9f572eeeccab2c9a2bb0aa98656b35b6"
+    }
+  },
+  "observe": {
+    "CP31": {
+      "paid": 168016,
+      "expansions": 309,
+      "status": "evidence_candidate",
+      "syntheses": 36,
+      "policies": 1,
+      "first_quote": {
+        "prefix": 1,
+        "observed": 2,
+        "saving_floor": 1691,
+        "price_estimate": 6360,
+        "conditional_uses": 4,
+        "decision": "defer"
+      },
+      "last_quote": {
+        "prefix": 1,
+        "observed": 4,
+        "saving_floor": 1691,
+        "price_estimate": 6450,
+        "conditional_uses": 4,
+        "decision": "purchase"
+      },
+      "purchases": [
+        {
+          "prefix": 1,
+          "observed": 4,
+          "saving_floor": 1691,
+          "price_estimate": 6450,
+          "conditional_uses": 4,
+          "decision": "purchase"
+        }
+      ],
+      "uses": 32,
+      "rollback": 0,
+      "gate_paid": 1774,
+      "trial_slice_paid": 6564,
+      "trial_worklet_paid": 6574,
+      "activation_paid": 19582,
+      "rollback_paid": 0,
+      "composition": [
+        {
+          "inline": 203,
+          "composed": 14,
+          "preparation_paid": 441,
+          "observed": 4,
+          "admitted": true,
+          "planner_arms_paid": 4525,
+          "measured_combined_acquisition": 4966
+        }
+      ],
+      "paid_components": {
+        "B_export": 19734,
+        "B_representation_lookup": 44,
+        "B_representation_observation": 12,
+        "B_representation_admit": 6,
+        "B_representation_hit": 32,
+        "strategy_reference_commitment": 203,
+        "strategy_reference_lookup": 32
+      },
+      "raw_output_sha256": "75e3d574b2822df63026f67d396f28a365b6f5d6bd63d1b8516b6118ba9eb61d"
+    },
+    "CP30_ablation": {
+      "paid": 196267,
+      "expansions": 309,
+      "status": "evidence_candidate",
+      "syntheses": 36,
+      "policies": 1,
+      "first_quote": {
+        "prefix": 1,
+        "observed": 2,
+        "saving_floor": 1691,
+        "price_estimate": 6360,
+        "conditional_uses": 4,
+        "decision": "defer"
+      },
+      "last_quote": {
+        "prefix": 1,
+        "observed": 4,
+        "saving_floor": 1691,
+        "price_estimate": 6450,
+        "conditional_uses": 4,
+        "decision": "purchase"
+      },
+      "purchases": [
+        {
+          "prefix": 1,
+          "observed": 4,
+          "saving_floor": 1691,
+          "price_estimate": 6450,
+          "conditional_uses": 4,
+          "decision": "purchase"
+        }
+      ],
+      "uses": 32,
+      "rollback": 0,
+      "gate_paid": 1774,
+      "trial_slice_paid": 7003,
+      "trial_worklet_paid": 7015,
+      "activation_paid": 19603,
+      "rollback_paid": 0,
+      "composition": [],
+      "paid_components": {
+        "B_export": 46081,
+        "B_representation_lookup": 193,
+        "B_representation_observation": 85,
+        "B_representation_admit": 41,
+        "B_representation_hit": 108
+      },
+      "raw_output_sha256": "75e3d574b2822df63026f67d396f28a365b6f5d6bd63d1b8516b6118ba9eb61d"
+    },
+    "CP31_construction_disabled": {
+      "paid": 389754,
+      "expansions": 304,
+      "status": "evidence_candidate",
+      "syntheses": 36,
+      "policies": 0,
+      "first_quote": null,
+      "last_quote": null,
+      "purchases": [],
+      "uses": 0,
+      "rollback": 0,
+      "gate_paid": 0,
+      "trial_slice_paid": 0,
+      "trial_worklet_paid": 0,
+      "activation_paid": 0,
+      "rollback_paid": 0,
+      "composition": [],
+      "paid_components": {
+        "B_export": 25736,
+        "B_representation_lookup": 47,
+        "B_representation_observation": 14,
+        "B_representation_admit": 7,
+        "B_representation_hit": 33
+      },
+      "raw_output_sha256": "75e3d574b2822df63026f67d396f28a365b6f5d6bd63d1b8516b6118ba9eb61d"
+    },
+    "CP30_construction_disabled": {
+      "paid": 407593,
+      "expansions": 304,
+      "status": "evidence_candidate",
+      "syntheses": 36,
+      "policies": 0,
+      "first_quote": null,
+      "last_quote": null,
+      "purchases": [],
+      "uses": 0,
+      "rollback": 0,
+      "gate_paid": 0,
+      "trial_slice_paid": 0,
+      "trial_worklet_paid": 0,
+      "activation_paid": 0,
+      "rollback_paid": 0,
+      "composition": [],
+      "paid_components": {
+        "B_export": 43480,
+        "B_representation_lookup": 104,
+        "B_representation_observation": 52,
+        "B_representation_admit": 26,
+        "B_representation_hit": 52
+      },
+      "raw_output_sha256": "75e3d574b2822df63026f67d396f28a365b6f5d6bd63d1b8516b6118ba9eb61d"
+    }
+  },
+  "return": {
+    "CP31": {
+      "paid": 616050,
+      "expansions": 836,
+      "status": "evidence_candidate",
+      "syntheses": 36,
+      "policies": 1,
+      "first_quote": {
+        "prefix": 1,
+        "observed": 2,
+        "saving_floor": 366,
+        "price_estimate": 3280,
+        "conditional_uses": 9,
+        "decision": "defer"
+      },
+      "last_quote": {
+        "prefix": 2,
+        "observed": 16,
+        "saving_floor": 244,
+        "price_estimate": 5151,
+        "conditional_uses": 22,
+        "decision": "defer"
+      },
+      "purchases": [
+        {
+          "prefix": 1,
+          "observed": 14,
+          "saving_floor": 366,
+          "price_estimate": 5027,
+          "conditional_uses": 14,
+          "decision": "purchase"
+        }
+      ],
+      "uses": 11,
+      "rollback": 1,
+      "gate_paid": 9374,
+      "trial_slice_paid": 7776,
+      "trial_worklet_paid": 7786,
+      "activation_paid": 18899,
+      "rollback_paid": 1814,
+      "composition": [
+        {
+          "inline": 272,
+          "composed": 14,
+          "preparation_paid": 579,
+          "observed": 14,
+          "admitted": true,
+          "planner_arms_paid": 4072,
+          "measured_combined_acquisition": 4651
+        }
+      ],
+      "paid_components": {
+        "B_export": 103493,
+        "B_representation_lookup": 136,
+        "B_representation_observation": 74,
+        "B_representation_admit": 36,
+        "B_representation_hit": 62,
+        "strategy_source_lookup": 697,
+        "strategy_reference_commitment": 272,
+        "strategy_reference_lookup": 27,
+        "strategy_prefix_extension": 1
+      },
+      "raw_output_sha256": "255c499f0172f04b02e5f171f9fa06eb66511f8061759aba3115fbcdd62f9962"
+    },
+    "CP30_ablation": {
+      "paid": 1128933,
+      "expansions": 836,
+      "status": "evidence_candidate",
+      "syntheses": 36,
+      "policies": 1,
+      "first_quote": {
+        "prefix": 1,
+        "observed": 2,
+        "saving_floor": 366,
+        "price_estimate": 3280,
+        "conditional_uses": 9,
+        "decision": "defer"
+      },
+      "last_quote": {
+        "prefix": 2,
+        "observed": 16,
+        "saving_floor": 244,
+        "price_estimate": 5151,
+        "conditional_uses": 22,
+        "decision": "defer"
+      },
+      "purchases": [
+        {
+          "prefix": 1,
+          "observed": 14,
+          "saving_floor": 366,
+          "price_estimate": 5027,
+          "conditional_uses": 14,
+          "decision": "purchase"
+        }
+      ],
+      "uses": 11,
+      "rollback": 1,
+      "gate_paid": 9349,
+      "trial_slice_paid": 9755,
+      "trial_worklet_paid": 9767,
+      "activation_paid": 18899,
+      "rollback_paid": 2057,
+      "composition": [],
+      "paid_components": {
+        "B_export": 613102,
+        "B_representation_lookup": 2090,
+        "B_representation_observation": 614,
+        "B_representation_admit": 300,
+        "B_representation_hit": 1476,
+        "B_representation_evict": 276
+      },
+      "raw_output_sha256": "255c499f0172f04b02e5f171f9fa06eb66511f8061759aba3115fbcdd62f9962"
+    },
+    "CP31_construction_disabled": {
+      "paid": 602436,
+      "expansions": 830,
+      "status": "evidence_candidate",
+      "syntheses": 36,
+      "policies": 0,
+      "first_quote": null,
+      "last_quote": null,
+      "purchases": [],
+      "uses": 0,
+      "rollback": 0,
+      "gate_paid": 0,
+      "trial_slice_paid": 0,
+      "trial_worklet_paid": 0,
+      "activation_paid": 0,
+      "rollback_paid": 0,
+      "composition": [],
+      "paid_components": {
+        "B_export": 101228,
+        "B_representation_lookup": 132,
+        "B_representation_observation": 70,
+        "B_representation_admit": 35,
+        "B_representation_hit": 62,
+        "strategy_source_lookup": 687
+      },
+      "raw_output_sha256": "255c499f0172f04b02e5f171f9fa06eb66511f8061759aba3115fbcdd62f9962"
+    },
+    "CP30_construction_disabled": {
+      "paid": 1063858,
+      "expansions": 830,
+      "status": "evidence_candidate",
+      "syntheses": 36,
+      "policies": 0,
+      "first_quote": null,
+      "last_quote": null,
+      "purchases": [],
+      "uses": 0,
+      "rollback": 0,
+      "gate_paid": 0,
+      "trial_slice_paid": 0,
+      "trial_worklet_paid": 0,
+      "activation_paid": 0,
+      "rollback_paid": 0,
+      "composition": [],
+      "paid_components": {
+        "B_export": 560889,
+        "B_representation_lookup": 1887,
+        "B_representation_observation": 550,
+        "B_representation_admit": 270,
+        "B_representation_hit": 1337,
+        "B_representation_evict": 245
+      },
+      "raw_output_sha256": "255c499f0172f04b02e5f171f9fa06eb66511f8061759aba3115fbcdd62f9962"
+    }
+  }
+}

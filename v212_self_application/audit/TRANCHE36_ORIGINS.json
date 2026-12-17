@@ -1,0 +1,26 @@
+[
+  {
+    "source": "v208_development/audit/induce_core.py",
+    "git_blob": "713ec2f743cdc5e5cc17214fd5187693660149c2",
+    "sha256": "98f0d4b87654fe308464bc6aa164b54d0e44abbf83448d702090d42ca469521a",
+    "section": "Joint input/output vector projection and structural induction",
+    "target": "construction_learning.py",
+    "scope": "Adapted to aligned B-child references; no mathematical helper imported."
+  },
+  {
+    "source": "CP35/strict_source/psolve/base_objects.py",
+    "git_blob": "135f365c100431dafccea792a3fb11d0aa773fab",
+    "sha256": "9a177bd23e76865674491c405e73690d4a28a81c3a74d4f9630c94f6b33d246d",
+    "section": "Immutable B constructors and reference identity",
+    "target": "construction_learning.py",
+    "scope": "Inherited constructor interface unchanged."
+  },
+  {
+    "source": "CP35/strict_source/psolve/program_learning.py",
+    "git_blob": "521b8815c6d44498c715e827abcb5404609a2fd5",
+    "sha256": "ca96057a12e1a1f8735ada60c29a1ae8cc7ff8864729a4ada925dbeeff3cd55f",
+    "section": "Proof-only control and existential-choice exclusion",
+    "target": "construction_learning.py",
+    "scope": "Separate structural construction interpreter rather than weakening old proof-only interpreter."
+  }
+]

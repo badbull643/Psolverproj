@@ -1,0 +1,19 @@
+operation	family	input_types	output_type	applicability	return_obligation
+inspect	separate	object	observation:inspect (payload object)	owned B node	exact node representation
+combine	combine	object,object	observation:combine (payload object)	owned B operands	exact ordered pair
+collect	collect	b-vector,object	observation:collect (payload b-vector)	explicit B tuple	append one object
+compare	compare	object,object	observation:compare (payload atom)	owned B operands	canonical B identity only
+separate	separate	object,b-index	observation:separate (payload object)	existing child position	exact child reference
+restrict	restrict	object,b-vector	observation:restrict (payload b-vector)	explicit distinct child positions	retain source and selected positions
+transform	transform	object,b-index,object	observation:transform (payload object)	legal one-child replacement	retain source, site and target
+reverse	reverse	observation:transform|restrict|separate	observation:reverse (payload object)	replayed structural edit or restriction	recover exact retained source, not an inverse theorem
+abstract	abstract	receipt,type	observation:abstract (payload service)	checked concrete build and output type	rehearse actual register vector
+group	group	object,object,object,object	observation:group (payload object)	same explicit B key	pair of items with exact key
+cancel	cancel	object,object	observation:cancel (payload object)	exact member of B pair	retain pair and removed operand
+count	count	object	observation:count (payload b-index)	owned B node	immediate storage arity only
+reify	reify	object	observation:reify (payload object)	owned B node	retain exact object as data
+name	name	object	observation:name (payload object)	owned B node	canonical structural handle, no checked claim
+compose	compose	service,service	observation:compose (payload service)	second service unary and contract compatible	two ordinary checked calls
+repeat	repeat	service	observation:repeat (payload service)	unary exact endomorphic contract	two ordinary checked calls, not a fold
+checked-name	name	receipt	name-receipt	exact owned checked receipt	existing checked name request
+request	compose	proof-request	receipt	legal proof request, same scope	ordinary proof dependency

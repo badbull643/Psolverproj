@@ -1,0 +1,532 @@
+{
+  "tagged": {
+    "CP30": {
+      "paid": 112375,
+      "expansions": 201,
+      "status": "evidence_candidate",
+      "syntheses": 36,
+      "policies": 1,
+      "first_quote": {
+        "prefix": 1,
+        "observed": 2,
+        "saving_floor": 1476,
+        "price_estimate": 3130,
+        "conditional_uses": 3,
+        "decision": "defer"
+      },
+      "last_quote": {
+        "prefix": 1,
+        "observed": 3,
+        "saving_floor": 1476,
+        "price_estimate": 3180,
+        "conditional_uses": 3,
+        "decision": "purchase"
+      },
+      "purchases": [
+        {
+          "prefix": 1,
+          "observed": 3,
+          "saving_floor": 1476,
+          "price_estimate": 3180,
+          "conditional_uses": 3,
+          "decision": "purchase"
+        }
+      ],
+      "uses": 33,
+      "rollback": 0,
+      "gate_paid": 1533,
+      "trial_slice_paid": 3537,
+      "trial_worklet_paid": 3547,
+      "activation_paid": 19062,
+      "rollback_paid": 0,
+      "representation": {
+        "hits": 33,
+        "avoided_export_visits": 10880,
+        "admissions": 7,
+        "evictions": 0,
+        "observations": 0,
+        "resident": 7,
+        "resident_nodes": 3330
+      },
+      "policy_cost": {
+        "B_export": 18637,
+        "B_representation_lookup": 47,
+        "B_representation_observation": 14,
+        "B_representation_admit": 7,
+        "B_representation_hit": 33
+      },
+      "result_sha256": "1f3a2b4e4616a856621dcb2d47f96eb874e218e41fbc8b526a7e0bb2fa1f2d54"
+    },
+    "representation_disabled": {
+      "paid": 123154,
+      "expansions": 201,
+      "status": "evidence_candidate",
+      "syntheses": 36,
+      "policies": 1,
+      "first_quote": {
+        "prefix": 1,
+        "observed": 2,
+        "saving_floor": 1476,
+        "price_estimate": 3130,
+        "conditional_uses": 3,
+        "decision": "defer"
+      },
+      "last_quote": {
+        "prefix": 1,
+        "observed": 3,
+        "saving_floor": 1476,
+        "price_estimate": 3180,
+        "conditional_uses": 3,
+        "decision": "purchase"
+      },
+      "purchases": [
+        {
+          "prefix": 1,
+          "observed": 3,
+          "saving_floor": 1476,
+          "price_estimate": 3180,
+          "conditional_uses": 3,
+          "decision": "purchase"
+        }
+      ],
+      "uses": 33,
+      "rollback": 0,
+      "gate_paid": 1533,
+      "trial_slice_paid": 3537,
+      "trial_worklet_paid": 3547,
+      "activation_paid": 19062,
+      "rollback_paid": 0,
+      "representation": {
+        "hits": 0,
+        "avoided_export_visits": 0,
+        "admissions": 0,
+        "evictions": 0,
+        "observations": 0,
+        "resident": 0,
+        "resident_nodes": 0
+      },
+      "policy_cost": {
+        "B_export": 29517
+      },
+      "result_sha256": "1f3a2b4e4616a856621dcb2d47f96eb874e218e41fbc8b526a7e0bb2fa1f2d54"
+    },
+    "both_disabled": {
+      "paid": 209802,
+      "expansions": 196,
+      "status": "evidence_candidate",
+      "syntheses": 36,
+      "policies": 0,
+      "first_quote": null,
+      "last_quote": null,
+      "purchases": [],
+      "uses": 0,
+      "rollback": 0,
+      "gate_paid": 0,
+      "trial_slice_paid": 0,
+      "trial_worklet_paid": 0,
+      "activation_paid": 0,
+      "rollback_paid": 0,
+      "representation": {
+        "hits": 0,
+        "avoided_export_visits": 0,
+        "admissions": 0,
+        "evictions": 0,
+        "observations": 0,
+        "resident": 0,
+        "resident_nodes": 0
+      },
+      "policy_cost": {
+        "B_export": 23625
+      },
+      "result_sha256": "1f3a2b4e4616a856621dcb2d47f96eb874e218e41fbc8b526a7e0bb2fa1f2d54"
+    },
+    "construction_disabled": {
+      "paid": 199627,
+      "expansions": 196,
+      "status": "evidence_candidate",
+      "syntheses": 36,
+      "policies": 0,
+      "first_quote": null,
+      "last_quote": null,
+      "purchases": [],
+      "uses": 0,
+      "rollback": 0,
+      "gate_paid": 0,
+      "trial_slice_paid": 0,
+      "trial_worklet_paid": 0,
+      "activation_paid": 0,
+      "rollback_paid": 0,
+      "representation": {
+        "hits": 32,
+        "avoided_export_visits": 10269,
+        "admissions": 6,
+        "evictions": 0,
+        "observations": 0,
+        "resident": 6,
+        "resident_nodes": 2657
+      },
+      "policy_cost": {
+        "B_export": 13356,
+        "B_representation_lookup": 44,
+        "B_representation_observation": 12,
+        "B_representation_admit": 6,
+        "B_representation_hit": 32
+      },
+      "result_sha256": "1f3a2b4e4616a856621dcb2d47f96eb874e218e41fbc8b526a7e0bb2fa1f2d54"
+    }
+  },
+  "observe": {
+    "CP30": {
+      "paid": 196267,
+      "expansions": 309,
+      "status": "evidence_candidate",
+      "syntheses": 36,
+      "policies": 1,
+      "first_quote": {
+        "prefix": 1,
+        "observed": 2,
+        "saving_floor": 1691,
+        "price_estimate": 6360,
+        "conditional_uses": 4,
+        "decision": "defer"
+      },
+      "last_quote": {
+        "prefix": 1,
+        "observed": 4,
+        "saving_floor": 1691,
+        "price_estimate": 6450,
+        "conditional_uses": 4,
+        "decision": "purchase"
+      },
+      "purchases": [
+        {
+          "prefix": 1,
+          "observed": 4,
+          "saving_floor": 1691,
+          "price_estimate": 6450,
+          "conditional_uses": 4,
+          "decision": "purchase"
+        }
+      ],
+      "uses": 32,
+      "rollback": 0,
+      "gate_paid": 1774,
+      "trial_slice_paid": 7003,
+      "trial_worklet_paid": 7015,
+      "activation_paid": 19603,
+      "rollback_paid": 0,
+      "representation": {
+        "hits": 108,
+        "avoided_export_visits": 38292,
+        "admissions": 41,
+        "evictions": 0,
+        "observations": 3,
+        "resident": 41,
+        "resident_nodes": 17886
+      },
+      "policy_cost": {
+        "B_export": 46081,
+        "B_representation_lookup": 193,
+        "B_representation_observation": 85,
+        "B_representation_admit": 41,
+        "B_representation_hit": 108
+      },
+      "result_sha256": "d9464ab1c895235b2fd6271242948c3c97167245b7cc0dd7b520413540b575c8"
+    },
+    "representation_disabled": {
+      "paid": 234132,
+      "expansions": 309,
+      "status": "evidence_candidate",
+      "syntheses": 36,
+      "policies": 1,
+      "first_quote": {
+        "prefix": 1,
+        "observed": 2,
+        "saving_floor": 1691,
+        "price_estimate": 6360,
+        "conditional_uses": 4,
+        "decision": "defer"
+      },
+      "last_quote": {
+        "prefix": 1,
+        "observed": 4,
+        "saving_floor": 1691,
+        "price_estimate": 6450,
+        "conditional_uses": 4,
+        "decision": "purchase"
+      },
+      "purchases": [
+        {
+          "prefix": 1,
+          "observed": 4,
+          "saving_floor": 1691,
+          "price_estimate": 6450,
+          "conditional_uses": 4,
+          "decision": "purchase"
+        }
+      ],
+      "uses": 32,
+      "rollback": 0,
+      "gate_paid": 1774,
+      "trial_slice_paid": 8224,
+      "trial_worklet_paid": 8852,
+      "activation_paid": 30683,
+      "rollback_paid": 0,
+      "representation": {
+        "hits": 0,
+        "avoided_export_visits": 0,
+        "admissions": 0,
+        "evictions": 0,
+        "observations": 0,
+        "resident": 0,
+        "resident_nodes": 0
+      },
+      "policy_cost": {
+        "B_export": 84373
+      },
+      "result_sha256": "d9464ab1c895235b2fd6271242948c3c97167245b7cc0dd7b520413540b575c8"
+    },
+    "both_disabled": {
+      "paid": 428912,
+      "expansions": 304,
+      "status": "evidence_candidate",
+      "syntheses": 36,
+      "policies": 0,
+      "first_quote": null,
+      "last_quote": null,
+      "purchases": [],
+      "uses": 0,
+      "rollback": 0,
+      "gate_paid": 0,
+      "trial_slice_paid": 0,
+      "trial_worklet_paid": 0,
+      "activation_paid": 0,
+      "rollback_paid": 0,
+      "representation": {
+        "hits": 0,
+        "avoided_export_visits": 0,
+        "admissions": 0,
+        "evictions": 0,
+        "observations": 0,
+        "resident": 0,
+        "resident_nodes": 0
+      },
+      "policy_cost": {
+        "B_export": 65033
+      },
+      "result_sha256": "d9464ab1c895235b2fd6271242948c3c97167245b7cc0dd7b520413540b575c8"
+    },
+    "construction_disabled": {
+      "paid": 407593,
+      "expansions": 304,
+      "status": "evidence_candidate",
+      "syntheses": 36,
+      "policies": 0,
+      "first_quote": null,
+      "last_quote": null,
+      "purchases": [],
+      "uses": 0,
+      "rollback": 0,
+      "gate_paid": 0,
+      "trial_slice_paid": 0,
+      "trial_worklet_paid": 0,
+      "activation_paid": 0,
+      "rollback_paid": 0,
+      "representation": {
+        "hits": 52,
+        "avoided_export_visits": 21553,
+        "admissions": 26,
+        "evictions": 0,
+        "observations": 0,
+        "resident": 26,
+        "resident_nodes": 15642
+      },
+      "policy_cost": {
+        "B_export": 43480,
+        "B_representation_lookup": 104,
+        "B_representation_observation": 52,
+        "B_representation_admit": 26,
+        "B_representation_hit": 52
+      },
+      "result_sha256": "d9464ab1c895235b2fd6271242948c3c97167245b7cc0dd7b520413540b575c8"
+    }
+  },
+  "return": {
+    "CP30": {
+      "paid": 1128933,
+      "expansions": 836,
+      "status": "evidence_candidate",
+      "syntheses": 36,
+      "policies": 1,
+      "first_quote": {
+        "prefix": 1,
+        "observed": 2,
+        "saving_floor": 366,
+        "price_estimate": 3280,
+        "conditional_uses": 9,
+        "decision": "defer"
+      },
+      "last_quote": {
+        "prefix": 2,
+        "observed": 16,
+        "saving_floor": 244,
+        "price_estimate": 5151,
+        "conditional_uses": 22,
+        "decision": "defer"
+      },
+      "purchases": [
+        {
+          "prefix": 1,
+          "observed": 14,
+          "saving_floor": 366,
+          "price_estimate": 5027,
+          "conditional_uses": 14,
+          "decision": "purchase"
+        }
+      ],
+      "uses": 11,
+      "rollback": 1,
+      "gate_paid": 9349,
+      "trial_slice_paid": 9755,
+      "trial_worklet_paid": 9767,
+      "activation_paid": 18899,
+      "rollback_paid": 2057,
+      "representation": {
+        "hits": 1476,
+        "avoided_export_visits": 1328536,
+        "admissions": 300,
+        "evictions": 276,
+        "observations": 14,
+        "resident": 24,
+        "resident_nodes": 32134
+      },
+      "policy_cost": {
+        "B_export": 613102,
+        "B_representation_lookup": 2090,
+        "B_representation_observation": 614,
+        "B_representation_admit": 300,
+        "B_representation_hit": 1476,
+        "B_representation_evict": 276
+      },
+      "result_sha256": "5c404fa71b946ae639a6eb3f956612e0b6b2bfb98d92fe024c0b88949989c62b"
+    },
+    "representation_disabled": {
+      "paid": 2452713,
+      "expansions": 836,
+      "status": "evidence_candidate",
+      "syntheses": 36,
+      "policies": 1,
+      "first_quote": {
+        "prefix": 1,
+        "observed": 2,
+        "saving_floor": 366,
+        "price_estimate": 3280,
+        "conditional_uses": 9,
+        "decision": "defer"
+      },
+      "last_quote": {
+        "prefix": 2,
+        "observed": 16,
+        "saving_floor": 244,
+        "price_estimate": 5151,
+        "conditional_uses": 22,
+        "decision": "defer"
+      },
+      "purchases": [
+        {
+          "prefix": 1,
+          "observed": 14,
+          "saving_floor": 366,
+          "price_estimate": 5027,
+          "conditional_uses": 14,
+          "decision": "purchase"
+        }
+      ],
+      "uses": 11,
+      "rollback": 1,
+      "gate_paid": 9349,
+      "trial_slice_paid": 12748,
+      "trial_worklet_paid": 14262,
+      "activation_paid": 29058,
+      "rollback_paid": 2844,
+      "representation": {
+        "hits": 0,
+        "avoided_export_visits": 0,
+        "admissions": 0,
+        "evictions": 0,
+        "observations": 0,
+        "resident": 0,
+        "resident_nodes": 0
+      },
+      "policy_cost": {
+        "B_export": 1941638
+      },
+      "result_sha256": "5c404fa71b946ae639a6eb3f956612e0b6b2bfb98d92fe024c0b88949989c62b"
+    },
+    "both_disabled": {
+      "paid": 2253988,
+      "expansions": 830,
+      "status": "evidence_candidate",
+      "syntheses": 36,
+      "policies": 0,
+      "first_quote": null,
+      "last_quote": null,
+      "purchases": [],
+      "uses": 0,
+      "rollback": 0,
+      "gate_paid": 0,
+      "trial_slice_paid": 0,
+      "trial_worklet_paid": 0,
+      "activation_paid": 0,
+      "rollback_paid": 0,
+      "representation": {
+        "hits": 0,
+        "avoided_export_visits": 0,
+        "admissions": 0,
+        "evictions": 0,
+        "observations": 0,
+        "resident": 0,
+        "resident_nodes": 0
+      },
+      "policy_cost": {
+        "B_export": 1755308
+      },
+      "result_sha256": "63768665ea68d533b132b8ecdac945502125c4d3e0a80421b499461e3c2c6527"
+    },
+    "construction_disabled": {
+      "paid": 1063858,
+      "expansions": 830,
+      "status": "evidence_candidate",
+      "syntheses": 36,
+      "policies": 0,
+      "first_quote": null,
+      "last_quote": null,
+      "purchases": [],
+      "uses": 0,
+      "rollback": 0,
+      "gate_paid": 0,
+      "trial_slice_paid": 0,
+      "trial_worklet_paid": 0,
+      "activation_paid": 0,
+      "rollback_paid": 0,
+      "representation": {
+        "hits": 1337,
+        "avoided_export_visits": 1194419,
+        "admissions": 270,
+        "evictions": 245,
+        "observations": 10,
+        "resident": 25,
+        "resident_nodes": 31257
+      },
+      "policy_cost": {
+        "B_export": 560889,
+        "B_representation_lookup": 1887,
+        "B_representation_observation": 550,
+        "B_representation_admit": 270,
+        "B_representation_hit": 1337,
+        "B_representation_evict": 245
+      },
+      "result_sha256": "63768665ea68d533b132b8ecdac945502125c4d3e0a80421b499461e3c2c6527"
+    }
+  }
+}

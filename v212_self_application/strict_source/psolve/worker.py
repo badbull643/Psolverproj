@@ -3,7 +3,7 @@ checkpoint and append-only log. No old library or reference access."""
 import argparse,collections,hashlib,json,os,resource,time
 from pathlib import Path
 from . import base_objects as O,base_engine as B,mission as M,proof_rules as Q,scoped_proof as C
-from . import discovery as D,residual_unified as U
+from . import discovery as D,residual_unified as U,operation_algebra as A
 from .program_kernel import Invalid
 from .structural_runtime import RuntimeArena
 
@@ -43,8 +43,9 @@ def append(path,events,h,n):
 
 def valid_config(c):
     keys=('paid_cap','wall_seconds','syntax_cost','syntax_terms','proof_steps','frontier_states','checkpoint_every','memory_bytes','library_cap')
-    if set(c)!=set(keys) or any(type(c[k]) is not int or c[k]<1 for k in keys if k!='syntax_cost') or type(c['syntax_cost']) is not int or c['syntax_cost']<0:
+    if not set(keys)<=set(c)<=set(keys)|{'construction_search','structural_reasoning','structural_self_optimization','construction_policy_economics','structural_representation_optimization','structural_strategy_composition','strategy_episode_width','strategy_recursive_tasks','structural_handoffs','construction_learning','goal_construction','construction_composition'} or any(type(c[k]) is not bool for k in ('construction_search','structural_reasoning','structural_self_optimization','construction_policy_economics','structural_representation_optimization','structural_strategy_composition','strategy_recursive_tasks','structural_handoffs','construction_learning','goal_construction','construction_composition') if k in c) or any(type(c[k]) is not int or c[k]<1 for k in keys if k!='syntax_cost') or type(c['syntax_cost']) is not int or c['syntax_cost']<0:
         raise Invalid('configuration')
+    if 'strategy_episode_width' in c and (type(c['strategy_episode_width']) is not int or c['strategy_episode_width'] not in (0,1,2)):raise Invalid('strategy episode width')
     return c
 def claimable(t):
     return t.op in ('term/eq','term/ne','term/lt','term/le','term/and','term/or','term/not','term/member','term/exists','term/forall') or t.op=='term/const' and t.args[0].kind=='atom' and type(t.args[0].atom)is bool
@@ -122,7 +123,7 @@ def main():
     try:
         if en.status=='ready':
             en.initialize()
-            en.log(dict(status='startup',derived_library_size=len(en.library.args),initial_grammar_definitions=len(en.growth.defs),initial_task_fragments=len(en.fragments.names),initial_fragment_sources=len(en.fragments.sources),initial_recursive_programs=len(en.recursive.entries),initial_service_contracts=len(en.services.entries),initial_prior_knowledge=False,host_registry=['proof-local-prepare'],grammar_layers=en.grammar_layers,
+            en.log(dict(status='startup',derived_library_size=len(en.library.args),initial_grammar_definitions=len(en.growth.defs),initial_task_fragments=len(en.fragments.names),initial_fragment_sources=len(en.fragments.sources),initial_recursive_programs=len(en.recursive.entries),initial_service_contracts=len(en.services.entries),**(dict(initial_construction_definitions=len(en.choices.entries),initial_construction_examples=len(en.choices.examples)) if en.choices.enabled else {}),**(dict(initial_goal_constructions=0) if en.goal_choices.enabled else {}),initial_prior_knowledge=False,core_structural_operations=list(A.SPECS),host_registry=['proof-local-prepare'],grammar_layers=en.grammar_layers,
                         syntax_programs=len(en.pool.args),paid=m.paid,identity=ids))
             snapshot()
         while en.status=='searching':

@@ -63,7 +63,10 @@ def parts(a,t):
     if blocked.kind!='tuple' or len(blocked.args)!=2:
         raise Invalid('information requires distinct observed routes')
     ends=tuple(row_parts(a,r,anchor,edges.args) for r in blocked.args)
-    if blocked.args[0].args[0].args[1] is blocked.args[1].args[0].args[1] or ends[0] is ends[1]:raise Invalid('information identical blocked control or task')
+    left,right=(row.args[0] for row in blocked.args)
+    same=left.args[1] is right.args[1]
+    distinct_choices=same and left.args[1].atom=='exists-intro' and left.args[2] is not right.args[2]
+    if (same and not distinct_choices) or ends[0] is ends[1]:raise Invalid('information identical blocked control or task')
     if sources.kind!='tuple' or len(sources.args)>MAX_SOURCES or failed.kind!='tuple' or len(failed.args)>MAX_BOUNDARY or len(set(failed.args))!=len(failed.args):
         raise Invalid('information source cap')
     for r in sources.args:
@@ -231,12 +234,13 @@ class Book:
         self.a,self.m=a,m;self.pending={};self.offers=[];self.attempted=[]
     def observe(self,e,j,edge,k,reason):
         a=self.a;m=self.m;t=j.task
-        if len(self.attempted)>=MAX_OFFERS or t in self.attempted or t.op!='task/prove' or j.lane not in ('primitive','context') or reason!='unresolved' or any(q.args[0] is t for q in self.offers):return None
+        if len(self.attempted)>=MAX_OFFERS or t in self.attempted or t.op!='task/prove' or j.lane not in ('primitive','context','compose') or reason!='unresolved' or any(q.args[0] is t for q in self.offers):return None
         r,p,needs=O.need(edge,'agenda/edge',3)
         # Compare distinct inference controls, not successive witness
         # instances or orders of a single local replacement. Those have
         # their own grammar, repair and equivalence economics. This cheap
         # applicability test uses the actually declared head table.
+        if j.lane=='compose' and r.atom!='exists-intro':return None
         if j.lane=='primitive':
             head=Q.HEADS.get(r.atom)
             if not isinstance(head,list) or sum(isinstance(h,list) and h[0]==head[0] for h in Q.HEADS.values())<2:return None
@@ -249,7 +253,8 @@ class Book:
             if not any(w.kind=='edge' and w is not j and w.lane==j.lane and w.state.args[0].args[0] is not r
                        and w.state.args[0].args[0].atom!='elementary-replace' for w in (e.agenda.jobs[x] for x in jobs)):
                 return None
-        elif old is not None and old.args[0].args[1] is r:return None
+        elif old is not None and old.args[0].args[1] is r:
+            if j.lane!='compose' or r.atom!='exists-intro' or old.args[0].args[2] is p:return None
         end=needs.args[k];failure=e.tasks.unresolved.get(end)
         if failure is None:return None
         # Check membership in the actual observed frontier, not just the

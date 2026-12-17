@@ -1,0 +1,70 @@
+{
+  "fixture": "exposed literal nested proof debts; no mathematical discovery",
+  "CP28": {
+    "identity": {
+      "config": "baff25cea32963f378817b8666df59a85bcf6cecaec37d854db5a41a1cb68f45",
+      "input": "d128268320fc0b236f7663707a7801b54c10cbc88c3d5470bde1a8aece80dabf",
+      "source": "346982a8ce310efd81856fb1f4ebfd079633a9d630d47445a335ae0804621a11"
+    },
+    "paid": 71020,
+    "expansions": 262,
+    "status": "unresolved"
+  },
+  "CP29": {
+    "identity": {
+      "config": "baff25cea32963f378817b8666df59a85bcf6cecaec37d854db5a41a1cb68f45",
+      "input": "d128268320fc0b236f7663707a7801b54c10cbc88c3d5470bde1a8aece80dabf",
+      "source": "aafdabf64bbc1b992c89467ab6116e450fb3fc3f047eefd9f376c74239a9f157"
+    },
+    "paid": 66700,
+    "expansions": 255,
+    "status": "unresolved"
+  },
+  "CP29_eager": {
+    "identity": {
+      "config": "f698ce1239a90558138d9a019121d441bea9603ed25dc5e451bb9d0533e95b3f",
+      "input": "d128268320fc0b236f7663707a7801b54c10cbc88c3d5470bde1a8aece80dabf",
+      "source": "aafdabf64bbc1b992c89467ab6116e450fb3fc3f047eefd9f376c74239a9f157"
+    },
+    "paid": 71025,
+    "expansions": 262,
+    "status": "unresolved"
+  },
+  "CP29_disabled": {
+    "identity": {
+      "config": "1adebc045fbe96f3a8de7635c9d445be43573ef8572eeb1f7bda9d4215f13fa2",
+      "input": "d128268320fc0b236f7663707a7801b54c10cbc88c3d5470bde1a8aece80dabf",
+      "source": "aafdabf64bbc1b992c89467ab6116e450fb3fc3f047eefd9f376c74239a9f157"
+    },
+    "paid": 65105,
+    "expansions": 255,
+    "status": "unresolved"
+  },
+  "gate_quotes": [
+    {
+      "conditional_uses": 3,
+      "decision": "defer",
+      "observed": 2,
+      "prefix": 1,
+      "price_estimate": 2998,
+      "saving_floor": 1047
+    },
+    {
+      "conditional_uses": 3,
+      "decision": "defer",
+      "observed": 2,
+      "prefix": 1,
+      "price_estimate": 2998,
+      "saving_floor": 1047
+    }
+  ],
+  "gate_paid": 247,
+  "initial_libraries_empty": true,
+  "same_actual_debts": true,
+  "exact_checkpoint": true,
+  "exact_paid": true,
+  "exact_event_bytes": true,
+  "pause_after_quote": 175,
+  "second_pause": 183,
+  "primary_discovery": false
+}

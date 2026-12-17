@@ -1,0 +1,42 @@
+[
+  {
+    "source": "versions/V127/psolve/procedures.py",
+    "git_blob": "a5ab8fb43fc74495cf2ff0711a9ee96d42e9f3fc",
+    "sha256": "6b112a85b9210f55311d8ea78c3e1e3445927c813790fe39e7138de29cb30c5f",
+    "section": "Procedure.core/name/expand and compose",
+    "target": "strategy_tasks.py; discovery.py; task_runtime.py; worklets.py",
+    "scope": "Canonical register bodies, checked structural composition, no mathematical binding enumeration."
+  },
+  {
+    "source": "versions/V128/psolve/definitions.py",
+    "git_blob": "481a30cfe36d9b0e710cc30488e7a0c6a6e06fe1",
+    "sha256": "2d6bec558bd42230ba9ad665b4095787201838d433a11f0d59076eb62a9717a4",
+    "section": "Contract.__post_init__/bind and invoke",
+    "target": "strategy_tasks.py; discovery.py; task_runtime.py; worklets.py",
+    "scope": "Exact typed inputs and new bindings, no scalar/domain/math algorithms."
+  },
+  {
+    "source": "versions/V160/psolve/task_names.py",
+    "git_blob": "ff43f89f6f5d95c1251e5abfa18f279c4b76701c",
+    "sha256": "10b7e97dbc55e3e4ab3492ab9f9f87c8d9dc6a2d8f02c2b0a1872c288e5de981",
+    "section": "type_of/make_name/Names.expand",
+    "target": "strategy_tasks.py; discovery.py; task_runtime.py; worklets.py",
+    "scope": "Acquired typed strategy object definition, no old evaluator or row algebra."
+  },
+  {
+    "source": "versions/V160/psolve/task_population.py",
+    "git_blob": "4b6d960ddd5f77ba75fcac94282d22dd0af36eb5",
+    "sha256": "bef0ba5cb20743c9a2ebbb628784d4658dfe414d0edb2ae5ceaacca1007154c1",
+    "section": "Population.submit_many/snapshot/step/advance",
+    "target": "strategy_tasks.py; discovery.py; task_runtime.py; worklets.py",
+    "scope": "Recursive checked dependency population, no native relational selector."
+  },
+  {
+    "source": "v204_development/psolve/b_dispatch.py",
+    "git_blob": "7b925b0dedc9b1c3912be85f2d6789e164a871b7",
+    "sha256": "f0ec0aebad16f651e7e570596fed2d9d80b6bec90706f07f5166d83784aaa295",
+    "section": "Dispatch.ready/advance",
+    "target": "strategy_tasks.py; discovery.py; task_runtime.py; worklets.py",
+    "scope": "Ordinary registered B continuation and checked dependent task; historical callback registry/evaluator excluded."
+  }
+]

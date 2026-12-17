@@ -3,8 +3,8 @@
 Adapted to exact B identity and the F3 explicit equality proof format.
 No V121 polynomial interpretation, rewrite schemes, or semantic evaluator.
 Only checked *closed numeric equality* is admitted; no sampled agreement.
-Congruence/transport as proof rules and class-aware dispatch are not yet
-implemented. Alias retention is mandatory; a profile comparison may propose
+The scoped matching consumer extends path replay without introducing a
+new logical rule. Alias retention is mandatory; a profile comparison may propose
 deferral but never certifies mathematical impossibility.
 """
 from collections import deque
@@ -56,6 +56,12 @@ class EqualityGraph:
         Q.replay(a,m,g,p)
         return self._merge(l,r,p)
 
+    def edge_goal(self,p):return O.need(p,'proof/step',4)[0]
+
+    def replay_edge(self,g,p):Q.replay(self.a,self.m,g,p)
+
+    def path_scope(self):return self.a.call('logic/empty')
+
     def explain(self,l,r):
         """V122 Graph.explain path, with explicit prior equality certificates.
 
@@ -75,14 +81,14 @@ class EqualityGraph:
         if j not in prev:raise Invalid('class without equality explanation')
         path=[];v=j
         while v!=i:
-            u,p=prev[v];g=O.need(p,'proof/step',4)[0]
+            u,p=prev[v];g=self.edge_goal(p)
             x,y=O.need(g,'term/eq',2)
             if not ((x is self.nodes[u] and y is self.nodes[v]) or (y is self.nodes[u] and x is self.nodes[v])):
                 raise Invalid('foreign equality edge')
-            Q.replay(a,m,g,p)
+            self.replay_edge(g,p)
             path.append(a.call('evidence/equality-link',self.nodes[u],self.nodes[v],p))
             v=u
-        return a.call('evidence/equality-path',a.call('logic/empty'),l,r,a.seq(*reversed(path)))
+        return a.call('evidence/equality-path',self.path_scope(),l,r,a.seq(*reversed(path)))
 
     def snapshot(self):
         # Record all aliases including a checked reflexive singleton, and
