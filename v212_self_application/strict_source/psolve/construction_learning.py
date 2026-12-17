@@ -178,6 +178,26 @@ def graph_origin(a,m,p,use,examples,prior,bundles):
     return a.call('definition/choice-origin-graph',r,program,p,use)
 
 
+def cut_origin(a,m,p,use,examples,prior,bundles):
+    from . import cut_interfaces as CI,durable_fragments as DF
+    inherited,receipt=O.need(use,'cut/use',2)
+    ix,ie=catalogue_parts(inherited);ib=DF.catalogue_bundles(inherited)
+    if not ie or tuple(examples[:len(ix)])!=ix or tuple(prior[:len(ie)])!=ie or tuple(bundles[:len(ib)])!=ib:
+        raise Invalid('cut foreign prior catalogue')
+    g,r,payload=source(a,m,p)
+    plan,returns,proof=O.need(receipt,'cut/execution',3)
+    t=C.task(a,g)
+    if proof is not p or plan.args[0] is not t or type(plan.args[7].atom) is not bool or CI.execute(a,m,t,inherited,plan) is not receipt:
+        raise Invalid('cut unconsumed proof receipt')
+    program=a.call('definition/B-construction',shape(a,m,g),GD.wrap(a,plan.args[2]),shape(a,m,payload))
+    if execute(a,m,program,g) is not payload:raise Invalid('cut construction rehearsal')
+    return a.call('definition/choice-origin-cut',r,program,p,use)
+
+def check_cut_mode(entries,cut,wide):
+    for e in entries:
+        if e.op=='definition/choice-origin-cut' and (not cut or (e.args[3].args[1].args[0].args[7].atom and not wide)):
+            raise Invalid('foreign cut origin mode')
+
 def catalogue_parts(c):
     fields=O.need(c,'session/choices')
     if len(fields) not in (2,3):raise Invalid('choice catalogue arity')
@@ -202,7 +222,7 @@ def verify_catalogue(a,m,c,cap):
     from . import durable_fragments as DF
     bundles=DF.catalogue_bundles(c)
     for e in entries:
-        if e.op not in ('definition/choice-origin','definition/choice-origin-single','definition/choice-origin-composed','definition/choice-origin-induced','definition/choice-origin-graph'):raise Invalid('foreign choice origin')
+        if e.op not in ('definition/choice-origin','definition/choice-origin-single','definition/choice-origin-composed','definition/choice-origin-induced','definition/choice-origin-graph','definition/choice-origin-cut'):raise Invalid('foreign choice origin')
         rule,program,p,q=O.need(e,e.op,4)
         if (rule,program) in names or p not in examples:raise Invalid('unrehearsed construction origin')
         if e.op=='definition/choice-origin':
@@ -213,6 +233,8 @@ def verify_catalogue(a,m,c,cap):
             if induced_origin(a,m,p,q,examples[:examples.index(p)],prior,bundles) is not e:raise Invalid('unrehearsed induced construction origin')
         elif e.op=='definition/choice-origin-graph':
             if graph_origin(a,m,p,q,examples[:examples.index(p)],prior,bundles) is not e:raise Invalid('unrehearsed graph construction origin')
+        elif e.op=='definition/choice-origin-cut':
+            if cut_origin(a,m,p,q,examples[:examples.index(p)],prior,bundles) is not e:raise Invalid('unrehearsed cut construction origin')
         elif composed_origin(a,m,p,q,prior) is not e:raise Invalid('unrehearsed composed construction origin')
         names.add((rule,program));prior.append(e)
     if len(c.args)==3:
@@ -222,10 +244,10 @@ def verify_catalogue(a,m,c,cap):
 
 
 class Book:
-    def __init__(self,a,m,cap,enabled=False,durable=False,induced=False,graph=False):
+    def __init__(self,a,m,cap,enabled=False,durable=False,induced=False,graph=False,cut=False,cut_wide=False):
         self.a,self.m,self.cap,self.enabled=a,m,min(cap,MAX_NAMES),enabled
         self.inherited=empty(a);self.examples=[];self.entries=[];self.durable=durable;self.bundles=[];self.bundle_attempts=[]
-        self.offers={};self.used={};self.retired={};self.induced=induced;self.induced_use=None;self.graph_use=None;self.graph=graph
+        self.offers={};self.used={};self.retired={};self.induced=induced;self.induced_use=None;self.graph_use=None;self.graph=graph;self.cut_use=None;self.cut=cut;self.cut_wide=cut_wide
     def catalogue(self):
         return self.a.call('session/choices',self.a.seq(*self.examples),self.a.seq(*self.entries),*((self.a.seq(*self.bundles),) if self.bundles else ()))
     def has_state(self):return bool(self.examples or self.entries or self.offers or self.bundles)
@@ -234,6 +256,7 @@ class Book:
         # Input catalogue is an internally published and verified region;
         # independently rehearse its exact origins before each activation.
         ex,es=verify_catalogue(self.a,self.m,c,self.cap)
+        check_cut_mode(es,self.cut,self.cut_wide)
         if not self.graph and any(e.op=='definition/choice-origin-graph' for e in es):raise Invalid('foreign graph origin mode')
         from . import durable_fragments as DF
         bundles=DF.catalogue_bundles(c)
@@ -269,6 +292,9 @@ class Book:
                 if not any(z.args[:2]==e.args[:2] for z in self.entries):self.entries.append(e);new.append(e)
             if self.graph_use is not None and self.graph_use.args[1].args[2] is q and len(self.entries)<self.cap:
                 e=graph_origin(a,m,q,self.graph_use,self.examples,self.entries,self.bundles)
+                if not any(z.args[:2]==e.args[:2] for z in self.entries):self.entries.append(e);new.append(e)
+            if self.cut_use is not None and self.cut_use.args[1].args[2] is q and len(self.entries)<self.cap:
+                e=cut_origin(a,m,q,self.cut_use,self.examples,self.entries,self.bundles)
                 if not any(z.args[:2]==e.args[:2] for z in self.entries):self.entries.append(e);new.append(e)
             for old in self.examples:
                 if len(self.entries)>=self.cap:break
@@ -321,10 +347,10 @@ class Book:
             self.retired[j.key]=self.offers[j.key]
     def snapshot(self):
         a=self.a
-        return a.call('library/choice-state',self.inherited,self.catalogue(),a.seq(*self.offers.values()),a.seq(*self.used.values()),a.seq(*self.retired.values()),*((self.induced_use or self.graph_use,) if self.induced_use is not None or self.graph_use is not None else ()))
+        return a.call('library/choice-state',self.inherited,self.catalogue(),a.seq(*self.offers.values()),a.seq(*self.used.values()),a.seq(*self.retired.values()),*((self.induced_use or self.graph_use or self.cut_use,) if self.induced_use is not None or self.graph_use is not None or self.cut_use is not None else ()))
     @classmethod
-    def restore(cls,a,m,cap,enabled,wire,memo,agenda,trusted=None,cert=None,durable=False,induced=False,graph=False):
-        b=cls(a,m,cap,enabled,durable,induced,graph)
+    def restore(cls,a,m,cap,enabled,wire,memo,agenda,trusted=None,cert=None,durable=False,induced=False,graph=False,cut=False,cut_wide=False):
+        b=cls(a,m,cap,enabled,durable,induced,graph,cut,cut_wide)
         if wire is None:
             if trusted is not None and trusted is not empty(a):raise Invalid('missing construction inheritance')
             return b
@@ -334,6 +360,7 @@ class Book:
         inherited,cat,offers,uses,retired=fields[:5]
         if inherited is not (trusted if trusted is not None else empty(a)):raise Invalid('unearned inherited construction')
         ix,ie=verify_catalogue(a,m,inherited,cap);ex,es=verify_catalogue(a,m,cat,cap)
+        check_cut_mode(es,cut,cut_wide)
         if not graph and any(e.op=='definition/choice-origin-graph' for e in es):raise Invalid('checkpoint graph origin disabled')
         if ex[:len(ix)]!=ix or es[:len(ie)]!=ie:raise Invalid('changed construction inheritance')
         recent=ex[len(ix):]
@@ -353,10 +380,14 @@ class Book:
         if len(fields)==6:
             use=fields[5]
             if use.op=='graph/use' and not graph:raise Invalid('checkpoint graph disabled')
-            ic,receipt=O.need(use,'graph/use' if graph and use.op=='graph/use' else 'induction/use',2)
+            if use.op=='cut/use' and not cut:raise Invalid('checkpoint cut disabled')
+            ic,receipt=O.need(use,use.op if use.op in ('graph/use','cut/use') else 'induction/use',2)
             if ic is not inherited or cert is None or receipt.args[2] is not cert or key_record(memo,C.task(a,cert.args[0]),cert) is None:
                 raise Invalid('checkpoint induced consuming proof')
-            if use.op=='graph/use':
+            if use.op=='cut/use':
+                if receipt.args[0].args[7].atom and not cut_wide:raise Invalid('checkpoint wider cut disabled')
+                cut_origin(a,m,cert,use,ix,ie,ib);b.cut_use=use
+            elif use.op=='graph/use':
                 graph_origin(a,m,cert,use,ix,ie,ib);b.graph_use=use
             else:
                 induced_origin(a,m,cert,use,ix,ie,ib);b.induced_use=use

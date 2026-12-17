@@ -23,7 +23,7 @@ def at(source,path):
         source=source.children[i]
     return source
 
-def boundary(a,m,source,base,focus,accept):
+def boundary(a,m,source,base,focus,accept,source_cap=MAX_SEEDS,occurrences=False):
     """Generic B-child boundary around a shared open object.
 
     Visit outer sibling groups before descending into the open subgraph.
@@ -39,17 +39,17 @@ def boundary(a,m,source,base,focus,accept):
         result=x is focus or any(contains(y,d+1) for y in x.children)
         cache[x]=result;return result
     def closed(x,path):
-        if len(rows)>=MAX_SEEDS or len(path)>MAX_DEPTH:return
+        if len(rows)>=source_cap or len(path)>MAX_DEPTH:return
         m.pay('goal_boundary_closed')
         if contains(x,len(path)):return
         ty=accept(x)
         if ty is not None:
-            if x not in seen:
+            if occurrences or x not in seen:
                 seen.add(x);rows.append(a.call('goal/source',a.datum(path),ty))
             return
         for i,y in enumerate(x.children):closed(y,(*path,i))
     def opened(x,path):
-        if x is focus or len(rows)>=MAX_SEEDS:return
+        if x is focus or len(rows)>=source_cap:return
         if len(path)>MAX_DEPTH:raise Invalid('goal open depth')
         open_children=[]
         for i,y in enumerate(x.children):
@@ -62,7 +62,7 @@ def boundary(a,m,source,base,focus,accept):
     opened(root,base)
     return tuple(rows)
 
-def proof_demand(a,m,t):
+def proof_demand(a,m,t,source_cap=MAX_SEEDS,occurrences=False):
     """Narrow live adapter; the tree planner below is domain independent."""
     g,c=O.need(t,'task/prove',2)
     if c is not C.empty(a) or g.op!='term/exists':return None
@@ -71,7 +71,7 @@ def proof_demand(a,m,t):
     def accept(x):
         try:return ty if C.numeric_syntax(a,m,x) else None
         except Invalid:return None
-    sources=boundary(a,m,g,(3,),focus,accept)
+    sources=boundary(a,m,g,(3,),focus,accept,source_cap,occurrences)
     if len(sources)<2:return None
     # This is the existing typed elementary grammar (syntax only).
     # No head is selected on mathematical meaning or desired result.
@@ -79,9 +79,9 @@ def proof_demand(a,m,t):
                     for head,(ins,out) in E.SIGNATURES.items() if out==ty.atom and len(ins)<=MAX_LEAVES))
     return a.call('goal/demand',g,a.seq(*sources),grammar,ty)
 
-def parts(a,m,d):
+def parts(a,m,d,source_cap=MAX_SEEDS):
     source,seeds,grammar,out=O.need(d,'goal/demand',4)
-    if seeds.kind!='tuple' or not 1<=len(seeds.args)<=MAX_SEEDS or grammar.kind!='tuple' or not 1<=len(grammar.args)<=16 or out.kind!='symbol':
+    if seeds.kind!='tuple' or not 1<=len(seeds.args)<=source_cap or grammar.kind!='tuple' or not 1<=len(grammar.args)<=16 or out.kind!='symbol':
         raise Invalid('goal demand shape')
     paths=set()
     for row in seeds.args:
@@ -144,14 +144,14 @@ def plans(a,m,d,limit=MAX_RECIPES):
                     if len(rows)>=limit:return a.seq(*rows)
     return a.seq(*rows)
 
-def verify_code(a,m,d,code,revision=False,widen=False):
+def verify_code(a,m,d,code,revision=False,widen=False,source_cap=MAX_SEEDS):
     """Check arbitrary recipe against its admitted typed grammar and sources."""
-    source,seeds,grammar,out=parts(a,m,d);used=set();count=0;leaves=0
-    limit=4 if revision or widen else MAX_LEAVES
+    source,seeds,grammar,out=parts(a,m,d,source_cap);used=set();count=0;leaves=0
+    limit=source_cap if source_cap>MAX_SEEDS else 4 if revision or widen else MAX_LEAVES
     def go(e,depth,wanted):
         nonlocal count,leaves
         count+=1;m.pay('goal_recipe_verify')
-        if count>(20 if revision or widen else 16):raise Invalid('goal recipe node bound')
+        if count>(32 if source_cap>MAX_SEEDS else 20 if revision or widen else 16):raise Invalid('goal recipe node bound')
         if depth>limit:raise Invalid('goal recipe depth')
         if e.op=='choice/project':
             path,=O.need(e,e.op,1)

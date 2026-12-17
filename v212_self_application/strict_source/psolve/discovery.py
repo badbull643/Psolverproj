@@ -19,14 +19,14 @@ from .alias_evidence import AliasEvidence
 from .program_kernel import Invalid
 from .residual_unified import Stop
 from . import completion_tasks as CT, completion_feedback as CF, completion_population as PF
-from . import proof_transfer as PT, durable_fragments as DF, induced_interfaces as IF, hypothesis_runtime as HR, cold_runtime as CR, cold_composition as CC, graph_interfaces as GI
+from . import proof_transfer as PT, durable_fragments as DF, induced_interfaces as IF, hypothesis_runtime as HR, cold_runtime as CR, cold_composition as CC, graph_interfaces as GI, cut_interfaces as CI
 
 
 class Discovery:
     def __init__(self,a,m,task,config):
         self.a,self.m,self.task,self.config=a,m,task,config
         a.evidence_enabled=config.get('structural_representation_optimization',True)
-        self.choices=CL.Book(a,m,config['library_cap'],config.get('construction_learning',False),config.get('durable_fragments',False),config.get('induced_interfaces',False),config.get('graph_interfaces',False))
+        self.choices=CL.Book(a,m,config['library_cap'],config.get('construction_learning',False),config.get('durable_fragments',False),config.get('induced_interfaces',False),config.get('graph_interfaces',False),config.get('cut_interfaces',False),config.get('cut_wide',False))
         self.goal_choices=GD.Book(a,m,config.get('goal_construction',False))
         self.composed_choices=CO.Book(a,m,config.get('construction_composition',False),config.get('construction_revision',False))
         self.growth=None;self.learn=L.Programs(a,m,config['library_cap']);self.recursive=R.Book(a,m);self.information=I.Book(a,m);self.services=SL.Book(a,m,config['library_cap'])
@@ -152,6 +152,12 @@ class Discovery:
             # A bounded first opportunity, not pruning: ordinary producers
             # remain ready and compete after the structural priority credit.
             priority+=R.PROBE_CREDIT
+        if self.config.get('cut_interfaces',False) and t is self.root_task and self.choices.inherited is not CL.empty(a):
+            cps=CI.plans(a,self.m,t,self.choices.inherited,self.config.get('cut_wide',False))
+            if cps.args:
+                self.agenda.spawn(t,'cut-transfer','producer',CI.initial(a,cps),priority)
+                priority+=CI.CREDIT
+                self.log(dict(status='cut_transfer_offered',task=a.pack_evidence(t),plans=a.pack_evidence(cps),credit=CI.CREDIT,paid=self.m.paid))
         transfer_available=False
         if self.config.get('proof_transfer',False) and t is self.root_task and self.choices.inherited is not CL.empty(a):
             try:plans=self.proof_plans(t)
@@ -338,6 +344,15 @@ class Discovery:
                     self.log(dict(status='graph_interface_refused',entry=a.pack_evidence(e),reason=str(exc),paid=m.paid));continue
                 self.log(dict(status='graph_interface_acquired',graph=a.pack_evidence(g),compilation_paid=m.paid-start,paid=m.paid))
 
+        if self.config.get('cut_interfaces',False):
+            for e in self.choices.entries:
+                if e.op not in ('definition/choice-origin-single','definition/choice-origin-graph','definition/choice-origin-cut') or e.args[2] is not self.certificate:continue
+                start=m.paid
+                try:b=CI.compile_origin(a,m,e)
+                except Invalid as exc:
+                    self.log(dict(status='cut_interface_refused',entry=a.pack_evidence(e),reason=str(exc),paid=m.paid));continue
+                self.log(dict(status='cut_interface_acquired',bundle=a.pack_evidence(b),compilation_paid=m.paid-start,paid=m.paid))
+
     def try_rule(self,j,rule,payload,choice=None,goal=None,composition=None):
         a=self.a;m=self.m;g=self.tasks.goal(j.task)
         m.pay('proof_candidate');self.attempts+=1
@@ -464,6 +479,19 @@ class Discovery:
         proof=proofs.args[k.atom]
         C.replay(a,m,j.task,proof)
         self.settle(j,proof)
+
+    def cut_transfer_step(self,j):
+        a,m=self.a,self.m
+        (status,out,obs),cost=HR.measured(a,m,CI.advance,j.state)
+        self.log(dict(status='cut_transfer_step',outcome=status,observation=a.pack_evidence(obs),step_paid=cost,paid=m.paid))
+        if status in ('active','refused'):j.state=out;return
+        if status=='exhausted':self.finish_job(j);return
+        if status!='checked':raise Invalid('foreign cut outcome')
+        self.settle(j,out.args[2],learned=True)
+        result=self.tasks.memo[j.task]
+        if result.args[2] is not out.args[2]:raise Invalid('cut consumer binding')
+        self.choices.cut_use=a.call('cut/use',self.choices.inherited,out)
+        self.log(dict(status='cut_transfer_used',receipt=a.pack_evidence(out),result=a.pack_evidence(result),paid=m.paid))
 
     def graph_transfer_step(self,j):
         a,m=self.a,self.m
@@ -1640,6 +1668,7 @@ class Discovery:
             elif j.lane=='repair':self.repair_step(j)
             elif j.lane=='proof-transfer':self.proof_transfer_producer(j)
             elif j.lane=='graph-transfer':self.graph_transfer_step(j)
+            elif j.lane=='cut-transfer':self.cut_transfer_step(j)
             elif j.lane=='cold-search':self.cold_search_step(j)
             elif j.lane=='cold-return':self.cold_return_step(j)
             elif j.lane in ('goal','goal-revision'):self.goal_producer(j)
@@ -1741,7 +1770,7 @@ class Discovery:
             obj.contexts[space.c]=space
         obj.agenda=Worklets.restore(a,m,config['frontier_states'],obj.log,agenda,checked_continuations=config.get('checked_continuations',False),memo=obj.tasks.memo)
         obj.goal_choices=GD.Book.restore(a,m,config.get('goal_construction',False),goal_wire,obj.tasks.memo,obj.agenda,config.get('goal_revision',False),config.get('body_feedback',False),config.get('cold_composition',False))
-        obj.choices=CL.Book.restore(a,m,config['library_cap'],config.get('construction_learning',False),choice_wire,obj.tasks.memo,obj.agenda,trusted_choices,cert,config.get('durable_fragments',False),config.get('induced_interfaces',False),config.get('graph_interfaces',False))
+        obj.choices=CL.Book.restore(a,m,config['library_cap'],config.get('construction_learning',False),choice_wire,obj.tasks.memo,obj.agenda,trusted_choices,cert,config.get('durable_fragments',False),config.get('induced_interfaces',False),config.get('graph_interfaces',False),config.get('cut_interfaces',False),config.get('cut_wide',False))
         obj.composed_choices=CO.Book.restore(a,m,config.get('construction_composition',False),composed_wire,obj.tasks.memo,obj.agenda,obj.choices.entries,config.get('construction_revision',False))
         inherited_entries=CL.catalogue_parts(obj.choices.inherited)[1]
         for entry in obj.choices.entries:
@@ -2159,6 +2188,9 @@ class Discovery:
                     if type(k.atom) is not int or not 0<=k.atom<len(needs.args) or needs.args[k.atom] is not j.task:
                         raise Invalid('checkpoint cold return binding')
                     C.replay(a,m,j.task,proofs.args[k.atom])
+                elif j.lane=='cut-transfer':
+                    if not config.get('cut_interfaces',False) or j.task is not root_task:raise Invalid('checkpoint cut transfer task')
+                    CI.validate(a,m,j.task,obj.choices.inherited,j.state,config.get('cut_wide',False))
                 elif j.lane=='graph-transfer':
                     if not config.get('graph_interfaces',False) or j.task is not root_task:raise Invalid('checkpoint graph transfer task')
                     GI.validate(a,m,j.task,obj.choices.inherited,j.state)

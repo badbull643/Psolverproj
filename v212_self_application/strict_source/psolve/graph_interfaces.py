@@ -29,9 +29,14 @@ def compile_origin(a,m,e):
         if CL.graph_origin(a,m,p,use,ex,es,DF.catalogue_bundles(cat)) is not e:raise Invalid('graph transfer source origin')
         t,_,_,code,_,_=receipt.args[0].args
     d=GD.proof_demand(a,m,t)
+    return compile_checked(a,m,e,t,code,d)
+
+def compile_checked(a,m,e,t,code,d,source_cap=GD.MAX_SEEDS):
+    # Internal builder: callers must re-admit the consumed origin first.
+    p=e.args[2]
     if d is None:raise Invalid('graph source demand')
-    if GD.verify_code(a,m,d,code,widen=True) is not p.args[2].args[0]:raise Invalid('graph source recipe')
-    _,seeds,_,_=GD.parts(a,m,d)
+    if GD.verify_code(a,m,d,code,widen=True,source_cap=source_cap) is not p.args[2].args[0]:raise Invalid('graph source recipe')
+    _,seeds,_,_=GD.parts(a,m,d,source_cap)
     rec=[];ri={}
     def recipe(x):
         if x in ri:return ri[x]
