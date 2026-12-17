@@ -446,6 +446,7 @@ class Curriculum:
             grammar_generated=sum(en.growth.used.get(n,0) for n in gnames),
             grammar_used=sum(r.args[0].args[0].atom in gnames for r in en.growth.use_evidence.values()),
             prior_policy_proposed=cat.args[3].kind!='atom',setup_paid=self.setup_paid,search_paid=search_paid,
+            **(dict(composition_demands=len(en.composed_choices.demands),composition_offers=len(en.composed_choices.offers),composition_uses=len(en.composed_choices.used)) if en.composed_choices.enabled else {}),
             **(dict(goal_construction_demands=len(en.goal_choices.demands),goal_construction_offers=len(en.goal_choices.offers),goal_construction_uses=len(en.goal_choices.used),goal_construction_blocked=len(en.goal_choices.blocked)) if en.goal_choices.enabled else {}),
             **(dict(construction_definitions=len(en.choices.entries),construction_offers=len(en.choices.offers),construction_uses=len(en.choices.used),construction_inherited_uses=sum(z.args[0].args[1] in CL.catalogue_parts(en.choices.inherited)[1] for z in en.choices.used.values())) if en.choices.enabled else {}),
             **(dict(inherited_recursive=len(en.recursive.inherited),recursive_offers=sum(q.args[1] in en.recursive.inherited.values() for q in en.recursive.offers),

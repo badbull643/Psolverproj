@@ -8,7 +8,7 @@ the ordinary proof checker remains responsible for every premise.
 from collections import deque
 from . import base_objects as O, proof_rules as Q, scoped_proof as C
 from .program_kernel import Invalid
-from . import goal_construction as GD
+from . import goal_construction as GD, construction_composition as CO
 
 MAX_NODES=192
 MAX_DEPTH=16
@@ -135,6 +135,15 @@ def single_origin(a,m,p,use):
     return a.call('definition/choice-origin-single',r,program,p,use)
 
 
+def composed_origin(a,m,p,use,entries):
+    g,r,payload=source(a,m,p)
+    t,code,proof=CO.use_parts(a,m,use,entries)
+    if proof is not p or t is not C.task(a,g):raise Invalid('foreign composed construction source')
+    program=a.call('definition/B-construction',shape(a,m,g),GD.wrap(a,code),shape(a,m,payload))
+    if execute(a,m,program,g) is not payload:raise Invalid('composed construction rehearsal')
+    return a.call('definition/choice-origin-composed',r,program,p,use)
+
+
 def catalogue_parts(c):
     examples,entries=O.need(c,'session/choices',2)
     if examples.kind!='tuple' or entries.kind!='tuple' or len(examples.args)>MAX_EXAMPLES or len(entries.args)>MAX_NAMES:
@@ -150,15 +159,17 @@ def verify_catalogue(a,m,c,cap):
     if len(entries)>min(cap,MAX_NAMES) or len(set(examples))!=len(examples):raise Invalid('duplicate construction examples')
     for p in examples:source(a,m,p)
     if len({p.args[0] for p in examples})!=len(examples):raise Invalid('duplicate construction source goals')
-    names=set()
+    names=set();prior=[]
     for e in entries:
-        if e.op not in ('definition/choice-origin','definition/choice-origin-single'):raise Invalid('foreign choice origin')
+        if e.op not in ('definition/choice-origin','definition/choice-origin-single','definition/choice-origin-composed'):raise Invalid('foreign choice origin')
         rule,program,p,q=O.need(e,e.op,4)
         if (rule,program) in names or p not in examples:raise Invalid('unrehearsed construction origin')
         if e.op=='definition/choice-origin':
             if q not in examples or examples.index(p)>=examples.index(q) or origin(a,m,p,q) is not e:raise Invalid('unrehearsed construction origin')
-        elif single_origin(a,m,p,q) is not e:raise Invalid('unrehearsed single construction origin')
-        names.add((rule,program))
+        elif e.op=='definition/choice-origin-single':
+            if single_origin(a,m,p,q) is not e:raise Invalid('unrehearsed single construction origin')
+        elif composed_origin(a,m,p,q,prior) is not e:raise Invalid('unrehearsed composed construction origin')
+        names.add((rule,program));prior.append(e)
     return examples,entries
 
 
@@ -176,7 +187,7 @@ class Book:
         # independently rehearse its exact origins before each activation.
         ex,es=verify_catalogue(self.a,self.m,c,self.cap)
         self.inherited=c;self.examples=list(ex);self.entries=list(es)
-    def observe_tree(self,p,memo,goal_uses=()):
+    def observe_tree(self,p,memo,goal_uses=(),composed_uses=()):
         if not self.enabled or not self.cap:return ()
         a,m=self.a,self.m;new=[];todo=[p];seen=set()
         while todo and len(seen)<MAX_NODES and len(self.examples)<MAX_EXAMPLES:
@@ -193,6 +204,12 @@ class Book:
                 if len(self.entries)>=self.cap:break
                 if use.args[1].args[2] is not q:continue
                 e=single_origin(a,m,q,use)
+                if not any(z.args[:2]==e.args[:2] for z in self.entries):self.entries.append(e);new.append(e)
+            for use in composed_uses:
+                if len(self.entries)>=self.cap:break
+                if use.args[1].args[2] is not q:continue
+                try:e=composed_origin(a,m,q,use,self.entries)
+                except Invalid:continue
                 if not any(z.args[:2]==e.args[:2] for z in self.entries):self.entries.append(e);new.append(e)
             for old in self.examples:
                 if len(self.entries)>=self.cap:break

@@ -15,7 +15,7 @@ MAX_DEPTH=8
 TYPES=('type/object','type/proof-request','type/return-request','type/receipt','type/name-receipt',
        'type/atom','type/symbol','type/tuple','type/tagged','type/service',
        'type/b-index','type/b-vector','type/observation','type/operation','type/operation-of',
-       'type/type','type/callable','type/relation','type/service-request','type/service-result','type/result-of','type/variant')
+       'type/type','type/callable','type/relation','type/service-request','type/service-result','type/result-of','type/variant','type/numeric-syntax')
 
 
 def type_shape(a,t,depth=0):
@@ -68,6 +68,9 @@ def typecheck(a,m,t,v,memo,depth=0):
     if depth>=MAX_DEPTH:raise Invalid('structural value type depth')
     if m is not None:m.pay('B_service_typecheck')
     if t.op=='type/object':return
+    if t.op=='type/numeric-syntax':
+        if not C.numeric_syntax(a,m if m is not None else a,v):raise Invalid('not closed numeric syntax')
+        return
     if t.op=='type/b-index' and v.kind=='atom' and type(v.atom) is int and v.atom>=0:return
     if t.op=='type/b-vector' and v.kind=='tuple':return
     if t.op in ('type/observation','type/operation','type/operation-of'):
@@ -175,6 +178,10 @@ def instantiate(a,e,args,n,depth=0):
         k,xs=O.need(e,e.op,2)
         if xs.kind!='tuple' or len(xs.args)>MAX_STEPS:raise Invalid('B observation operands')
         r=a.call(e.op,k,a.seq(*(instantiate(a,x,args,n,depth+1) for x in xs.args)))
+    elif e.op=='build/B-make':
+        k,xs=O.need(e,e.op,2)
+        if xs.kind!='tuple' or len(xs.args)>MAX_STEPS:raise Invalid('B constructor vector')
+        r=a.call(e.op,k,a.seq(*(instantiate(a,x,args,n,depth+1) for x in xs.args)))
     elif e.op=='build/tuple':
         xs,=O.need(e,e.op,1)
         if xs.kind!='tuple' or len(xs.args)>MAX_STEPS:raise Invalid('service tuple bound')
@@ -246,6 +253,12 @@ def validate(e,n,depth=0):
         x,i=O.need(e,'build/project',2)
         if type(i.atom) is not int or not 0<=i.atom<MAX_STEPS:raise Invalid('construction projection index')
         validate(x,n,depth+1);return
+    if e.op=='build/B-make':
+        k,xs=O.need(e,e.op,2)
+        if k.kind!='symbol' or k.atom not in ('apply','tuple','list','set','record','pair') or xs.kind!='tuple' or len(xs.args)>MAX_STEPS:raise Invalid('B constructor contract')
+        if (k.atom=='apply' and not xs.args) or (k.atom=='pair' and len(xs.args)!=2):raise Invalid('B constructor arity')
+        for x in xs.args:validate(x,n,depth+1)
+        return
     if e.op=='build/tuple':
         xs,=O.need(e,'build/tuple',1)
         if xs.kind!='tuple' or len(xs.args)>MAX_STEPS:raise Invalid('construction tuple bound')
@@ -303,6 +316,8 @@ def resolve(a,m,e,rows,memo):
         x=resolve(a,m,e.args[0],rows,memo);i=e.args[1].atom
         if x.kind not in ('apply','tuple') or i>=len(x.args):raise Invalid('construction projection absent')
         return x.args[i]
+    if e.op=='build/B-make':
+        k,xs=e.args;return a.make(k.atom,tuple(resolve(a,m,x,rows,memo) for x in xs.args))
     if e.op=='build/tuple':return a.seq(*(resolve(a,m,x,rows,memo) for x in e.args[0].args))
     if e.op=='build/name':
         t,v,_=checked(resolve(a,m,e.args[0],rows,memo),memo)
@@ -510,7 +525,7 @@ def abstract_plan(a,t,outtype):
         if e.op=='build/tuple':return a.call(e.op,a.seq(*(go(x) for x in e.args[0].args)))
         if e.op in ('build/name','build/subtask'):return a.call(e.op,go(e.args[0]))
         if e.op=='build/return-request':return a.call('build/checked-return',operand(e.args[0]),go(e.args[1]),go(e.args[2]))
-        if e.op in ('build/record','build/b-observe'):return a.call(e.op,e.args[0],a.seq(*(go(x) for x in e.args[1].args)))
+        if e.op in ('build/record','build/b-observe','build/B-make'):return a.call(e.op,e.args[0],a.seq(*(go(x) for x in e.args[1].args)))
         if e.op=='build/operation-catalogue':return e
         if e.op in ('build/observed-value','build/operation-of'):return a.call(e.op,go(e.args[0]))
         if e.op=='build/choose-tag':return a.call(e.op,go(e.args[0]),e.args[1],go(e.args[2]),go(e.args[3]))

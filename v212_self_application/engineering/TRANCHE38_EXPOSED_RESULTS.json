@@ -1,0 +1,236 @@
+{
+  "schema": "psolver-cp38-exposed-results-1",
+  "primary_discovery": false,
+  "source": "b72652f22549039624f5f7bce168256990333cfc8ed72f95fa4b38acad7b7b79",
+  "branch_paid_cap": 8000000,
+  "branch_steps": 10000,
+  "training_acquisition": [
+    "one checked B constructor with two explicit arguments",
+    "compound four-argument recipe acquired via three actual checked service calls"
+  ],
+  "transfer": "one actual acquired compound call per fresh successful positive case",
+  "branches": [
+    {
+      "branch": 0,
+      "role": "train",
+      "arm": "train",
+      "status": "certified",
+      "paid": 56730,
+      "telemetry": {
+        "composition_demands": 0,
+        "composition_offers": 0,
+        "composition_uses": 0,
+        "construction_definitions": 1,
+        "construction_inherited_uses": 0,
+        "construction_offers": 0,
+        "construction_uses": 0,
+        "goal_construction_blocked": 3,
+        "goal_construction_demands": 1,
+        "goal_construction_offers": 4,
+        "goal_construction_uses": 1
+      }
+    },
+    {
+      "branch": 1,
+      "role": "practice",
+      "arm": "train",
+      "status": "bounded",
+      "paid": 10901,
+      "telemetry": {
+        "composition_demands": 0,
+        "composition_offers": 0,
+        "composition_uses": 0,
+        "construction_definitions": 1,
+        "construction_inherited_uses": 0,
+        "construction_offers": 0,
+        "construction_uses": 0,
+        "goal_construction_blocked": 0,
+        "goal_construction_demands": 0,
+        "goal_construction_offers": 0,
+        "goal_construction_uses": 0
+      }
+    },
+    {
+      "branch": 2,
+      "role": "train",
+      "arm": "train",
+      "status": "certified",
+      "paid": 609620,
+      "telemetry": {
+        "composition_demands": 1,
+        "composition_offers": 5,
+        "composition_uses": 1,
+        "construction_definitions": 2,
+        "construction_inherited_uses": 0,
+        "construction_offers": 0,
+        "construction_uses": 0,
+        "goal_construction_blocked": 27,
+        "goal_construction_demands": 1,
+        "goal_construction_offers": 27,
+        "goal_construction_uses": 0
+      }
+    },
+    {
+      "branch": 3,
+      "role": "validate",
+      "arm": "cold",
+      "status": "bounded",
+      "paid": 882333,
+      "telemetry": {
+        "composition_demands": 0,
+        "composition_offers": 0,
+        "composition_uses": 0,
+        "construction_definitions": 0,
+        "construction_inherited_uses": 0,
+        "construction_offers": 0,
+        "construction_uses": 0,
+        "goal_construction_blocked": 56,
+        "goal_construction_demands": 1,
+        "goal_construction_offers": 57,
+        "goal_construction_uses": 0
+      }
+    },
+    {
+      "branch": 4,
+      "role": "validate",
+      "arm": "candidate",
+      "status": "certified",
+      "paid": 138284,
+      "telemetry": {
+        "composition_demands": 1,
+        "composition_offers": 1,
+        "composition_uses": 1,
+        "construction_definitions": 3,
+        "construction_inherited_uses": 0,
+        "construction_offers": 0,
+        "construction_uses": 0,
+        "goal_construction_blocked": 2,
+        "goal_construction_demands": 1,
+        "goal_construction_offers": 3,
+        "goal_construction_uses": 0
+      }
+    },
+    {
+      "branch": 5,
+      "role": "transfer",
+      "arm": "cold",
+      "status": "bounded",
+      "paid": 848593,
+      "telemetry": {
+        "composition_demands": 0,
+        "composition_offers": 0,
+        "composition_uses": 0,
+        "construction_definitions": 0,
+        "construction_inherited_uses": 0,
+        "construction_offers": 0,
+        "construction_uses": 0,
+        "goal_construction_blocked": 52,
+        "goal_construction_demands": 1,
+        "goal_construction_offers": 53,
+        "goal_construction_uses": 0
+      }
+    },
+    {
+      "branch": 6,
+      "role": "transfer",
+      "arm": "candidate",
+      "status": "certified",
+      "paid": 138734,
+      "telemetry": {
+        "composition_demands": 1,
+        "composition_offers": 1,
+        "composition_uses": 1,
+        "construction_definitions": 3,
+        "construction_inherited_uses": 0,
+        "construction_offers": 0,
+        "construction_uses": 0,
+        "goal_construction_blocked": 2,
+        "goal_construction_demands": 1,
+        "goal_construction_offers": 3,
+        "goal_construction_uses": 0
+      }
+    },
+    {
+      "branch": 7,
+      "role": "transfer",
+      "arm": "cold",
+      "status": "bounded",
+      "paid": 844686,
+      "telemetry": {
+        "composition_demands": 0,
+        "composition_offers": 0,
+        "composition_uses": 0,
+        "construction_definitions": 0,
+        "construction_inherited_uses": 0,
+        "construction_offers": 0,
+        "construction_uses": 0,
+        "goal_construction_blocked": 53,
+        "goal_construction_demands": 1,
+        "goal_construction_offers": 54,
+        "goal_construction_uses": 0
+      }
+    },
+    {
+      "branch": 8,
+      "role": "transfer",
+      "arm": "candidate",
+      "status": "bounded",
+      "paid": 1590640,
+      "telemetry": {
+        "composition_demands": 1,
+        "composition_offers": 8,
+        "composition_uses": 0,
+        "construction_definitions": 2,
+        "construction_inherited_uses": 0,
+        "construction_offers": 0,
+        "construction_uses": 0,
+        "goal_construction_blocked": 42,
+        "goal_construction_demands": 1,
+        "goal_construction_offers": 43,
+        "goal_construction_uses": 0
+      }
+    }
+  ],
+  "comparison_no_composition": [
+    "certified",
+    "bounded",
+    "bounded",
+    "bounded",
+    "bounded",
+    "bounded",
+    "bounded",
+    "bounded",
+    "bounded"
+  ],
+  "paid": 5136695,
+  "ticks": 46684,
+  "negative": "bounded is not a refutation",
+  "initial_mathematical_library_empty": true,
+  "worker_control": {
+    "status": "completed",
+    "source": "b72652f22549039624f5f7bce168256990333cfc8ed72f95fa4b38acad7b7b79",
+    "paid": 2697002,
+    "ticks": 26680,
+    "completed": 7,
+    "comparison": [
+      0,
+      1,
+      882333,
+      138284,
+      true
+    ],
+    "composition_use_branches": [
+      2,
+      4,
+      6
+    ],
+    "empty_initial_catalogue": true,
+    "resumed_completed_at_pause": 0,
+    "exact_resume": true,
+    "fixture": "exposed engineering control",
+    "primary_discovery": false
+  },
+  "meter_note": "Instrumented exposed probe: diagnostic reads between branches add outer-meter work. Separate exact-resume run completed 46684 transitions at 5136104 paid units.",
+  "open_service_exact_resume": true,
+  "baseline_comparison_verified": true
+}
