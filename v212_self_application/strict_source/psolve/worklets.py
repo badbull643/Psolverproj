@@ -13,7 +13,7 @@ from .residual_unified import Stop
 
 KINDS=('producer','edge','program','return','support','cut','build','repair-build','recursive-demand','recursive-call','information-demand','information-profile','representation-profile','synthesis','construction-policy','strategy-request','strategy-node','policy-request','policy-trial','portfolio-request','portfolio-trial')
 RETURN_INTERVAL=4
-LANES=('primitive','learned','context','return','support','cut','repair','recursive','information','meta','choice','goal','compose','compose-revision')
+LANES=('primitive','learned','context','return','support','cut','repair','recursive','information','meta','choice','goal','compose','compose-revision','goal-revision','proof-transfer')
 
 def agenda_parts(s):
     parts=O.need(s,'worklet/agenda')

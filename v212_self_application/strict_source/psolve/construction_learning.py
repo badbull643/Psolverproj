@@ -145,7 +145,12 @@ def composed_origin(a,m,p,use,entries):
 
 
 def catalogue_parts(c):
-    examples,entries=O.need(c,'session/choices',2)
+    fields=O.need(c,'session/choices')
+    if len(fields) not in (2,3):raise Invalid('choice catalogue arity')
+    examples,entries=fields[:2]
+    if len(fields)==3:
+        from . import durable_fragments as DF
+        DF.catalogue_bundles(c)
     if examples.kind!='tuple' or entries.kind!='tuple' or len(examples.args)>MAX_EXAMPLES or len(entries.args)>MAX_NAMES:
         raise Invalid('construction catalogue bound')
     return examples.args,entries.args
@@ -170,23 +175,29 @@ def verify_catalogue(a,m,c,cap):
             if single_origin(a,m,p,q) is not e:raise Invalid('unrehearsed single construction origin')
         elif composed_origin(a,m,p,q,prior) is not e:raise Invalid('unrehearsed composed construction origin')
         names.add((rule,program));prior.append(e)
+    if len(c.args)==3:
+        from . import durable_fragments as DF
+        DF.verify_bundles(a,m,entries,DF.catalogue_bundles(c))
     return examples,entries
 
 
 class Book:
-    def __init__(self,a,m,cap,enabled=False):
+    def __init__(self,a,m,cap,enabled=False,durable=False):
         self.a,self.m,self.cap,self.enabled=a,m,min(cap,MAX_NAMES),enabled
-        self.inherited=empty(a);self.examples=[];self.entries=[]
+        self.inherited=empty(a);self.examples=[];self.entries=[];self.durable=durable;self.bundles=[];self.bundle_attempts=[]
         self.offers={};self.used={};self.retired={}
     def catalogue(self):
-        return self.a.call('session/choices',self.a.seq(*self.examples),self.a.seq(*self.entries))
-    def has_state(self):return bool(self.examples or self.entries or self.offers)
+        return self.a.call('session/choices',self.a.seq(*self.examples),self.a.seq(*self.entries),*((self.a.seq(*self.bundles),) if self.bundles else ()))
+    def has_state(self):return bool(self.examples or self.entries or self.offers or self.bundles)
     def inherit(self,c):
         if not self.enabled or self.has_state():raise Invalid('foreign construction inheritance')
         # Input catalogue is an internally published and verified region;
         # independently rehearse its exact origins before each activation.
         ex,es=verify_catalogue(self.a,self.m,c,self.cap)
-        self.inherited=c;self.examples=list(ex);self.entries=list(es)
+        from . import durable_fragments as DF
+        bundles=DF.catalogue_bundles(c)
+        if bundles and not self.durable:raise Invalid('durable fragments disabled')
+        self.inherited=c;self.examples=list(ex);self.entries=list(es);self.bundles=list(bundles)
     def observe_tree(self,p,memo,goal_uses=(),composed_uses=()):
         if not self.enabled or not self.cap:return ()
         a,m=self.a,self.m;new=[];todo=[p];seen=set()
@@ -218,6 +229,16 @@ class Book:
                 if any(z.args[:2]==e.args[:2] for z in self.entries):continue
                 self.entries.append(e);new.append(e)
             self.examples.append(q)
+        self.bundle_attempts=[]
+        if self.durable:
+            from . import durable_fragments as DF
+            for e in new:
+                if len(self.bundles)>=DF.MAX_BUNDLES:break
+                before=m.paid
+                try:b=DF.compile_origin(a,m,e);reason='' if b is not None else 'unsupported construction origin'
+                except Invalid as exc:b=None;reason=str(exc)
+                self.bundle_attempts.append((e,b,reason,m.paid-before))
+                if b is not None:self.bundles.append(b)
         return tuple(new)
     def candidates(self,t):
         if not self.enabled or not self.entries or len(self.offers)>=MAX_OFFERS:return ()
@@ -254,8 +275,8 @@ class Book:
         a=self.a
         return a.call('library/choice-state',self.inherited,self.catalogue(),a.seq(*self.offers.values()),a.seq(*self.used.values()),a.seq(*self.retired.values()))
     @classmethod
-    def restore(cls,a,m,cap,enabled,wire,memo,agenda,trusted=None,cert=None):
-        b=cls(a,m,cap,enabled)
+    def restore(cls,a,m,cap,enabled,wire,memo,agenda,trusted=None,cert=None,durable=False):
+        b=cls(a,m,cap,enabled,durable)
         if wire is None:
             if trusted is not None and trusted is not empty(a):raise Invalid('missing construction inheritance')
             return b
@@ -273,7 +294,11 @@ class Book:
                 seen.add(p);todo.extend(reversed(p.args[3].args))
             for p in recent:
                 if p not in seen or key_record(memo,C.task(a,p.args[0]),p) is None:raise Invalid('unobserved local construction')
-        b.inherited=inherited;b.examples=list(ex);b.entries=list(es)
+        from . import durable_fragments as DF
+        ib=DF.catalogue_bundles(inherited);bs=DF.catalogue_bundles(cat)
+        if bs[:len(ib)]!=ib or (bs and not durable) or any(row.args[0] not in es[len(ie):] for row in bs[len(ib):]):
+            raise Invalid('changed fragment inheritance')
+        b.inherited=inherited;b.examples=list(ex);b.entries=list(es);b.bundles=list(bs)
         if any(z.kind!='tuple' for z in (offers,uses,retired)) or len(offers.args)>MAX_OFFERS:raise Invalid('construction checkpoint bound')
         for o in offers.args:
             t,e,k,edge=O.need(o,'choice/offer',4);r,pl,ns=O.need(edge,'agenda/edge',3)

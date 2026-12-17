@@ -1,0 +1,17 @@
+test_checked_constraint_and_portable_replay (tranche46_controls.BodyControls.test_checked_constraint_and_portable_replay) ... FAIL
+
+======================================================================
+FAIL: test_checked_constraint_and_portable_replay (tranche46_controls.BodyControls.test_checked_constraint_and_portable_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8334137aafc3/v212_self_application/engineering/tranche46_controls.py", line 36, in test_checked_constraint_and_portable_replay
+    e=obtain();a,m,t=e.a,e.m,e.root_task
+      ^^^^^^^^
+  File "/workspace/scratch/8334137aafc3/v212_self_application/engineering/tranche46_controls.py", line 32, in obtain
+    raise AssertionError('no revision: '+e.status)
+AssertionError: no revision: certificate_candidate
+
+----------------------------------------------------------------------
+Ran 1 test in 0.070s
+
+FAILED (failures=1)

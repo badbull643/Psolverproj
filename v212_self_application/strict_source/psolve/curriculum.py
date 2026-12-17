@@ -6,7 +6,7 @@ Source receipts are not proof memo entries in a later branch.
 """
 from collections import Counter
 from . import base_objects as O,base_engine as B,mission as M,scoped_proof as C,proof_rules as Q
-from . import discovery as D,program_learning as L,induce_core as I,definition_growth as G,construction_learning as CL
+from . import discovery as D,program_learning as L,induce_core as I,definition_growth as G,construction_learning as CL,durable_fragments as DF
 from . import meta_policy as MP,task_composition as F,acquisition_evidence as AE,selective_activation as SA,meta_economics as EC,recursive_programs as R
 from .structural_runtime import RuntimeArena
 from .program_kernel import Invalid
@@ -448,6 +448,7 @@ class Curriculum:
             prior_policy_proposed=cat.args[3].kind!='atom',setup_paid=self.setup_paid,search_paid=search_paid,
             **(dict(composition_demands=len(en.composed_choices.demands),composition_offers=len(en.composed_choices.offers),composition_uses=len(en.composed_choices.used)) if en.composed_choices.enabled else {}),
             **(dict(goal_construction_demands=len(en.goal_choices.demands),goal_construction_offers=len(en.goal_choices.offers),goal_construction_uses=len(en.goal_choices.used),goal_construction_blocked=len(en.goal_choices.blocked)) if en.goal_choices.enabled else {}),
+            **(dict(fragment_bundles=len(en.choices.bundles),inherited_fragment_bundles=len(DF.catalogue_bundles(en.choices.inherited))) if en.choices.durable else {}),
             **(dict(construction_definitions=len(en.choices.entries),construction_offers=len(en.choices.offers),construction_uses=len(en.choices.used),construction_inherited_uses=sum(z.args[0].args[1] in CL.catalogue_parts(en.choices.inherited)[1] for z in en.choices.used.values())) if en.choices.enabled else {}),
             **(dict(inherited_recursive=len(en.recursive.inherited),recursive_offers=sum(q.args[1] in en.recursive.inherited.values() for q in en.recursive.offers),
                     recursive_hits=sum(q.args[1] in en.recursive.inherited.values() for q in en.recursive.successes),
@@ -461,13 +462,21 @@ class Curriculum:
             self.flush_engine()
         before=self.active_prior;after=self.catalogue;cert=a.atom(None);origin=a.atom(None);proposals=a.seq();telemetry=a.datum({})
         search_paid=max(0,bm.paid-self.setup_paid)
+        separate=self.config.get('proof_transfer',False)
+        verified=False;replay_paid=0;acquisition_paid=0;acquisition_start=None
         if safe:
             try:
                 self.release()
                 telemetry=self.telemetry(en,before,search_paid)
                 if status=='certified':
+                    before_replay=bm.paid
                     C.replay(b,bm,en.root_task,en.certificate)
                     cert=a.unpack(b.pack(en.certificate))
+                    replay_paid=bm.paid-before_replay;verified=True
+                    if separate:
+                        acquisition_start=bm.paid
+                        en.acquire_root_choices()
+                        telemetry=self.telemetry(en,before,search_paid)
                 if self.selector is not None and self.selector.economics is not None:
                     proposals=self.selector.economics.records()
                 if role.atom in ('train','practice'):
@@ -487,7 +496,14 @@ class Curriculum:
                 if global_stop(exc):raise
                 # A local publication or replay cutoff does not authorize
                 # a new catalogue or an unverified claim.
-                status='bounded';reason=str(exc);cert=a.atom(None);after=self.catalogue;origin=a.atom(None);proposals=a.seq()
+                if separate and verified:
+                    reason='post-certificate acquisition bounded: '+str(exc)
+                    after=self.catalogue;origin=a.atom(None);proposals=a.seq()
+                else:
+                    status='bounded';reason=str(exc);cert=a.atom(None);after=self.catalogue;origin=a.atom(None);proposals=a.seq()
+        if separate and safe:
+            if acquisition_start is not None:acquisition_paid=bm.paid-acquisition_start
+            telemetry=a.datum(dict(a.value(telemetry),certificate_replay_paid=replay_paid,post_certificate_paid=acquisition_paid))
         if en is not None:self.flush_engine()
         if role.atom in ('train','practice'):
             if after is not self.catalogue:
@@ -580,6 +596,8 @@ class Curriculum:
                 p0,owner,ordinal=O.need(receipt,'session/source-receipt',3)
                 if receipt not in old_receipts and (role.atom not in ('train','practice') or owner is not q or ordinal.atom!=i):raise Invalid('foreign curriculum receipt')
             oldx,olde=CL.catalogue_parts(choice_catalogue(a,prior));newx,newe=CL.catalogue_parts(choice_catalogue(a,new))
+            oldb=DF.catalogue_bundles(choice_catalogue(a,prior));newb=DF.catalogue_bundles(choice_catalogue(a,new))
+            if newb[:len(oldb)]!=oldb or (newb and not config.get('durable_fragments',False)) or any(b.args[0] not in newe[len(olde):] for b in newb[len(oldb):]):raise Invalid('fragment history lineage')
             if newx[:len(oldx)]!=oldx or newe[:len(olde)]!=olde:raise Invalid('changed construction catalogue lineage')
             if newx[len(oldx):]:
                 if role.atom not in ('train','practice') or status.atom!='certified':raise Invalid('unearned construction examples')

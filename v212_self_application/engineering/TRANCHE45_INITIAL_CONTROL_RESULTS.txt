@@ -1,0 +1,25 @@
+test_guard_and_natural_false_no_certificate (tranche45_controls.RevisionControls.test_guard_and_natural_false_no_certificate) ... FAIL
+test_live_new_witness_recipe_and_named_replay (tranche45_controls.RevisionControls.test_live_new_witness_recipe_and_named_replay) ... FAIL
+
+======================================================================
+FAIL: test_guard_and_natural_false_no_certificate (tranche45_controls.RevisionControls.test_guard_and_natural_false_no_certificate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8334137aafc3/v212_self_application/engineering/tranche45_controls.py", line 84, in test_guard_and_natural_false_no_certificate
+    else:self.fail('missing revision')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: missing revision
+
+======================================================================
+FAIL: test_live_new_witness_recipe_and_named_replay (tranche45_controls.RevisionControls.test_live_new_witness_recipe_and_named_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8334137aafc3/v212_self_application/engineering/tranche45_controls.py", line 34, in test_live_new_witness_recipe_and_named_replay
+    if e.status!='searching':self.fail('no actual revision demand: '+e.status)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: no actual revision demand: certificate_candidate
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.976s
+
+FAILED (failures=2)
