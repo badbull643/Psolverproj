@@ -1,0 +1,15 @@
+test_checked_constraint_and_portable_replay (tranche46_controls.BodyControls.test_checked_constraint_and_portable_replay) ... ERROR
+
+======================================================================
+ERROR: test_checked_constraint_and_portable_replay (tranche46_controls.BodyControls.test_checked_constraint_and_portable_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8334137aafc3/v212_self_application/engineering/tranche46_controls.py", line 58, in test_checked_constraint_and_portable_replay
+    use=next(u for u in e.goal_choices.used.values() if u.args[0].args[1] is d)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+
+----------------------------------------------------------------------
+Ran 1 test in 0.451s
+
+FAILED (errors=1)
