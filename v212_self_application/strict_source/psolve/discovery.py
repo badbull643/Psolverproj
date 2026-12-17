@@ -12,7 +12,7 @@ from . import scoped_proof as C,context_space as CS,support_tasks as S,dependent
 from .worklets import Worklets
 from . import construction as GC, reasoning_bridge as RB, construction_policy as SP, construction_economics as EC
 from . import meta_policy as M,task_composition as F,meta_portfolio as MP, strategy_episode as SE, strategy_tasks as ST
-from . import strategy_handoff as SH
+from . import strategy_handoff as SH, construction_learning as CL
 from .proof_frontier import ProofFrontier
 from .equivalence_graph import EqualityGraph
 from .alias_evidence import AliasEvidence
@@ -24,6 +24,7 @@ class Discovery:
     def __init__(self,a,m,task,config):
         self.a,self.m,self.task,self.config=a,m,task,config
         a.evidence_enabled=config.get('structural_representation_optimization',True)
+        self.choices=CL.Book(a,m,config['library_cap'],config.get('construction_learning',False))
         self.growth=None;self.learn=L.Programs(a,m,config['library_cap']);self.recursive=R.Book(a,m);self.information=I.Book(a,m);self.services=SL.Book(a,m,config['library_cap'])
         self.events=[];self.tasks=TaskRuntime(a,m,config['frontier_states'],self.log,config.get('structural_strategy_composition',True),config)
         self.root=self.tasks.goal(self.tasks.leaf(task));self.contexts={};self.cut_attempted=False
@@ -183,6 +184,7 @@ class Discovery:
                 row=self.class_matches.retire(t,offer,record,self.tasks.memo)
                 self.log(dict(status='class_match_covered_by_other_route' if record is not None else 'class_match_cancelled_unmeasured',
                               evidence=self.a.pack_evidence(row),paid=self.m.paid))
+            if j is not winner:self.choices.retire(j)
             child=self.agenda.remove(j,cancel=j is not winner,wake=False)
             if child is not None:
                 if self.tasks.detach(key) is not child:raise Invalid('cancelled dependency mismatch')
@@ -202,6 +204,7 @@ class Discovery:
                           reason=reason,goal=self.a.pack_evidence(self.tasks.goal(j.task)),paid=self.m.paid))
         t=j.task
         self.fragments.discard(j.key)
+        self.choices.retire(j)
         if self.agenda.remove(j) is not None:raise Invalid('finishing suspended worklet')
         group=self.agenda.groups[t]
         if group.jobs:return
@@ -220,6 +223,8 @@ class Discovery:
         original=C.claim_task(a,t);rule,payload,children=C.proof_parts(a,original,p)
         if p.op=='proof/step':self.equivalence.observe(p)
         record=self.tasks.complete_proof(t,p)
+        consumed=self.choices.consume(j,record,self.tasks.memo)
+        if consumed is not None:self.log(dict(status='construction_choice_used',evidence=a.pack_evidence(consumed),paid=m.paid))
         if p.op!='proof/step' and t.op=='task/prove' and g.op=='term/eq' and self.class_matches.observe(record,self.tasks.memo):
             self.log(dict(status='scoped_equality_link_checked',result=a.pack_evidence(record),paid=m.paid))
         if learned:
@@ -234,7 +239,10 @@ class Discovery:
             bound=self.tasks.result(self.task)
             if bound is None or O.need(bound,'task/result',3)[0] is not self.task or self.tasks.active:
                 raise Invalid('root not fully settled')
-            self.certificate=p;self.status='certificate_candidate';return
+            self.certificate=p;self.status='certificate_candidate'
+            for entry in self.choices.observe_tree(p,self.tasks.memo):
+                self.log(dict(status='construction_choice_acquired',entry=a.pack_evidence(entry),paid=m.paid))
+            return
         # Never admit a conditional derivation into F3's unscoped library
         # or grammar/equality acquisition. Scope-aware acquisition is pending.
         if p.op!='proof/step':return
@@ -245,7 +253,7 @@ class Discovery:
         entry=self.recursive.observe(self.tasks.memo[t],self.tasks.memo,self.learn) if self.learn.cap else None
         if entry is not None:self.log(dict(status='acquired_recursive_definition',entry=a.pack_evidence(entry),paid=m.paid))
 
-    def try_rule(self,j,rule,payload):
+    def try_rule(self,j,rule,payload,choice=None):
         a=self.a;m=self.m;g=self.tasks.goal(j.task)
         m.pay('proof_candidate');self.attempts+=1
         event=dict(attempt=self.attempts,expansion=self.expansions,goal=a.pack_evidence(g),rule=rule,payload=a.pack_evidence(a.seq(*payload)))
@@ -257,7 +265,10 @@ class Discovery:
             self.frontier.append(g,rule,payload,tuple(self.tasks.goal(t) for t in needs))
         else:self.frontier.append_scoped(j.task,rule,payload,needs)
         edge=a.call('agenda/edge',a.symbol(rule),a.seq(*payload),a.seq(*needs))
-        self.agenda.spawn(j.task,j.lane,'edge',a.call('worklet/edge',edge,a.atom(0)),j.priority)
+        child=self.agenda.spawn(j.task,'choice' if choice is not None else j.lane,'edge',a.call('worklet/edge',edge,a.atom(0)),j.priority)
+        if choice is not None:
+            o=self.choices.offer(j.task,choice,a.seq(*payload),child)
+            self.log(dict(status='construction_choice_proposed',offer=a.pack_evidence(o),paid=m.paid))
         event.update(status='admitted',paid=m.paid);self.log(event);return True
 
     def primitive(self,j):
@@ -269,6 +280,11 @@ class Discovery:
             admitted=self.try_rule(j,rules.args[cursor].atom,())
             cursor+=1;specific=specific or admitted
         elif g.op=='term/exists':
+            # Rehearsed input-to-output constructions offer ordinary proof
+            # edges before the syntax cursor; the primitive route remains.
+            if wcursor==0:
+                for entry,payload in self.choices.candidates(j.task):
+                    self.try_rule(j,entry.args[0].atom,payload.args,choice=entry)
             # F3 progressive compositional syntax, unchanged witness source.
             if self.acquisition is not None:self.acquisition.grammar(j,wcursor)
             w=self.growth.get(wcursor)
@@ -1179,7 +1195,7 @@ class Discovery:
         meta=a.call('meta/state',a.atom(self.meta_attempted),self.meta_job or none,a.atom(self.meta_lease),
                     self.meta_incumbent or none,self.meta_selection or none,a.atom(self.meta_used))
         return a.call('search/v212-fusion-snapshot',self.task,self.root,self.root_task,
-            self.growth.snapshot(),a.call('library/program-bundle',self.learn.snapshot(),self.recursive.snapshot(),*((self.services.snapshot(),) if self.services.has_state() else ())),self.agenda.snapshot(),self.tasks.snapshot(),
+            self.growth.snapshot(),a.call('library/program-bundle',self.learn.snapshot(),self.recursive.snapshot(),*((self.services.snapshot(),) if self.services.has_state() else ()),*((self.choices.snapshot(),) if self.choices.has_state() else ())),self.agenda.snapshot(),self.tasks.snapshot(),
             self.frontier.snapshot(),(a.call('evidence/equality-runtime',self.equivalence.snapshot(),self.class_matches.snapshot()) if self.class_matches.has_state() else self.equivalence.snapshot()),
             a.seq(*(a.seq(t,a.datum(d)) for t,d in self.fail_scope.items())),
             a.datum(self.stats()),self.certificate if self.certificate is not None else a.atom(None),a.cache_state(),
@@ -1196,15 +1212,17 @@ class Discovery:
         return cls.restore_object(a,m,task,config,a.unpack(wire))
 
     @classmethod
-    def restore_object(cls,a,m,task,config,s,trusted_recursive=None):
+    def restore_object(cls,a,m,task,config,s,trusted_recursive=None,trusted_choices=None):
         t,root,root_task,growth,library,agenda,tasks,frontier,equivalence,fail_scope,statistics,cert,cache,contexts,cut,aliases,meta,fragments=O.need(s,'search/v212-fusion-snapshot',18)
         if t is not task:
             raise Invalid('foreign structural checkpoint')
         obj=cls.__new__(cls);obj.a,obj.m,obj.task,obj.config=a,m,task,config;obj.root=root;obj.root_task=root_task
         obj.growth=G.Growth.restore(a,m,root,config['syntax_cost'],config['syntax_terms'],growth)
         bundle=O.need(library,'library/program-bundle')
-        if len(bundle) not in (2,3):raise Invalid('checkpoint program bundle arity')
-        library,recursive=bundle[:2];service_wire=bundle[2] if len(bundle)==3 else None
+        if len(bundle) not in (2,3,4):raise Invalid('checkpoint program bundle arity')
+        library,recursive=bundle[:2];extras={x.op:x for x in bundle[2:]}
+        if len(extras)!=len(bundle)-2 or set(extras)-{'library/service-traces','library/choice-state'}:raise Invalid('foreign program bundle')
+        service_wire=extras.get('library/service-traces');choice_wire=extras.get('library/choice-state')
         obj.learn=L.Programs.restore(a,m,config['library_cap'],library);obj.events=[];obj.acquisition=None
         obj.tasks=TaskRuntime.restore(a,m,config['frontier_states'],obj.log,tasks,config.get('structural_strategy_composition',True),config)
         obj.recursive=R.Book.restore(a,m,recursive,obj.tasks.memo,trusted_recursive)
@@ -1227,6 +1245,7 @@ class Discovery:
             if space.c in obj.contexts or space.c is C.empty(a):raise Invalid('foreign context space')
             obj.contexts[space.c]=space
         obj.agenda=Worklets.restore(a,m,config['frontier_states'],obj.log,agenda)
+        obj.choices=CL.Book.restore(a,m,config['library_cap'],config.get('construction_learning',False),choice_wire,obj.tasks.memo,obj.agenda,trusted_choices,cert)
         attempted,job,lease,inc,selection,used=O.need(meta,'meta/state',6);none=a.atom(None)
         if type(attempted.atom) is not bool or type(used.atom) is not bool or type(lease.atom) is not int or not 0<=lease.atom<=M.HORIZON:
             raise Invalid('checkpoint meta state')
@@ -1304,8 +1323,9 @@ class Discovery:
             if j.kind=='edge':
                 edge,k=O.need(j.state,'worklet/edge',2)
                 rule,payload,needs=O.need(edge,'agenda/edge',3)
-                if j.lane not in ('primitive','context','repair') or rule.kind!='symbol' or rule.atom not in (*Q.HEADS,*C.CONTEXT_RULES,C.TRANSPORT_RULE) or payload.kind!='tuple' or needs.kind!='tuple' or type(k.atom) is not int or not 0<=k.atom<=len(needs.args):
+                if j.lane not in ('primitive','context','repair','choice') or rule.kind!='symbol' or rule.atom not in (*Q.HEADS,*C.CONTEXT_RULES,C.TRANSPORT_RULE) or payload.kind!='tuple' or needs.kind!='tuple' or type(k.atom) is not int or not 0<=k.atom<=len(needs.args):
                     raise Invalid('checkpoint inference continuation')
+                if j.lane=='choice' and j.key not in obj.choices.offers:raise Invalid('unadmitted choice edge')
                 if j.lane=='repair':
                     if j.task is not root_task or rule.atom!='exists-intro' or not repair_tasks or repair_tasks[0] not in obj.tasks.memo:
                         raise Invalid('checkpoint repair edge source')
@@ -1570,6 +1590,8 @@ class Discovery:
             repair_attempted=self.repair_attempted,meta_attempted=self.meta_attempted,meta_policy_active=bool(self.meta_lease),meta_lease_remaining=self.meta_lease,
             task_fragment_names=len(self.fragments.names),task_fragment_probes=sum(len(v) for v in self.fragments.probes.values()),
             task_fragment_closed=len(self.fragments.closed))
+        if self.choices.enabled:
+            out.update(construction_examples=len(self.choices.examples),construction_definitions=len(self.choices.entries),construction_offers=len(self.choices.offers),construction_uses=len(self.choices.used),construction_retired=len(self.choices.retired))
         if self.class_matches.has_state():
             out.update(scoped_equality_links=len(self.class_matches.sources),scoped_equality_scopes=len(self.class_matches.graphs),class_match_offers=len(self.class_matches.offers),class_match_uses=len(self.class_matches.uses),class_match_retired=len(self.class_matches.retired))
         if self.services.has_state():

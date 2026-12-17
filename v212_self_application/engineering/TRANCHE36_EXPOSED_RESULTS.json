@@ -1,0 +1,136 @@
+{
+  "fixture": "Exposed CP36 construction learning control; no blind claims",
+  "branches": [
+    {
+      "branch": 0,
+      "role": "train",
+      "arm": "train",
+      "status": "certified",
+      "paid": 212926,
+      "definitions": 0,
+      "choice_offers": 0,
+      "choice_uses": 0,
+      "inherited_uses": 0
+    },
+    {
+      "branch": 1,
+      "role": "practice",
+      "arm": "train",
+      "status": "bounded",
+      "paid": 5257,
+      "definitions": 0,
+      "choice_offers": 0,
+      "choice_uses": 0,
+      "inherited_uses": 0
+    },
+    {
+      "branch": 2,
+      "role": "train",
+      "arm": "train",
+      "status": "certified",
+      "paid": 207617,
+      "definitions": 1,
+      "choice_offers": 0,
+      "choice_uses": 0,
+      "inherited_uses": 0
+    },
+    {
+      "branch": 3,
+      "role": "validate",
+      "arm": "cold",
+      "status": "certified",
+      "paid": 187584,
+      "definitions": 0,
+      "choice_offers": 0,
+      "choice_uses": 0,
+      "inherited_uses": 0
+    },
+    {
+      "branch": 4,
+      "role": "validate",
+      "arm": "candidate",
+      "status": "certified",
+      "paid": 18527,
+      "definitions": 1,
+      "choice_offers": 1,
+      "choice_uses": 1,
+      "inherited_uses": 1
+    },
+    {
+      "branch": 5,
+      "role": "transfer",
+      "arm": "cold",
+      "status": "certified",
+      "paid": 187589,
+      "definitions": 0,
+      "choice_offers": 0,
+      "choice_uses": 0,
+      "inherited_uses": 0
+    },
+    {
+      "branch": 6,
+      "role": "transfer",
+      "arm": "candidate",
+      "status": "certified",
+      "paid": 18448,
+      "definitions": 1,
+      "choice_offers": 1,
+      "choice_uses": 1,
+      "inherited_uses": 1
+    },
+    {
+      "branch": 7,
+      "role": "transfer",
+      "arm": "cold",
+      "status": "bounded",
+      "paid": 245174,
+      "definitions": 0,
+      "choice_offers": 0,
+      "choice_uses": 0,
+      "inherited_uses": 0
+    },
+    {
+      "branch": 8,
+      "role": "transfer",
+      "arm": "candidate",
+      "status": "bounded",
+      "paid": 373539,
+      "definitions": 1,
+      "choice_offers": 1,
+      "choice_uses": 0,
+      "inherited_uses": 0
+    }
+  ],
+  "paid": 1463182,
+  "ticks": 16171,
+  "worker": {
+    "status": "completed",
+    "source": "dee67a935055e112f5fe722a95ecfb5c57ded3d4ab163907058dd87812ca78e4",
+    "paid": 1463188,
+    "ticks": 16171,
+    "completed": 9,
+    "comparison": [
+      1,
+      1,
+      187584,
+      18527,
+      true
+    ],
+    "choice_use_branches": [
+      4,
+      6
+    ],
+    "empty_initial_catalogue": true,
+    "resumed_completed_at_pause": 7,
+    "exact_resume": true,
+    "fixture": "exposed engineering control",
+    "primary_discovery": false
+  },
+  "controls": {
+    "inherited_passed": 267,
+    "cp36_passed": 4,
+    "standalone_worker_exact_resume": true,
+    "active_choice_exact_resume": true,
+    "static_audit": true
+  }
+}

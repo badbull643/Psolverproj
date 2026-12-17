@@ -6,7 +6,7 @@ Source receipts are not proof memo entries in a later branch.
 """
 from collections import Counter
 from . import base_objects as O,base_engine as B,mission as M,scoped_proof as C,proof_rules as Q
-from . import discovery as D,program_learning as L,induce_core as I,definition_growth as G
+from . import discovery as D,program_learning as L,induce_core as I,definition_growth as G,construction_learning as CL
 from . import meta_policy as MP,task_composition as F,acquisition_evidence as AE,selective_activation as SA,meta_economics as EC,recursive_programs as R
 from .structural_runtime import RuntimeArena
 from .program_kernel import Invalid
@@ -90,9 +90,18 @@ def program_key(learn,p,key):
     return i
 
 
+def grammar_parts(a,grammar):
+    fields=O.need(grammar,'session/grammar')
+    if len(fields) not in (3,4):raise Invalid('grammar catalogue shape')
+    choices=fields[3] if len(fields)==4 else CL.empty(a)
+    CL.catalogue_parts(choices)
+    return (*fields[:3],choices)
+
+def choice_catalogue(a,cat):return grammar_parts(a,cat.args[1])[3]
+
 def proof_sources(a,program_state,grammar_state,recursive=None):
     entries,examples,stats,keys,vid,portfolios=O.need(program_state,'library/program-state',6)
-    origins,gexamples,acquisitions=O.need(grammar_state,'session/grammar',3)
+    origins,gexamples,acquisitions,choices=grammar_parts(a,grammar_state)
     out={}
     for entry in entries.args:
         r,e0,e1,key=O.need(entry,'definition/program-origin',4)
@@ -106,6 +115,7 @@ def proof_sources(a,program_state,grammar_state,recursive=None):
     for row in gexamples.args:
         if row.kind!='tuple' or len(row.args)!=2:raise Invalid('grammar example shape')
         out[O.need(row.args[1],'grammar/example',3)[0]]=None
+    for p in CL.catalogue_parts(choices)[0]:out[p]=None
     if recursive is not None:
         if len(recursive.args[0].args)>R.MAX_NAMES:raise Invalid('recursive publication cap')
         for row in recursive.args[0].args:
@@ -140,7 +150,7 @@ def sanitized_program(a,learn):
 def verify_catalogue(a,m,cat,engine,prior_regions=None):
     ps,gs,receipts,policy,recursive=AE.catalogue_parts(cat)
     entries,examples,stats,keys,vid,portfolios=O.need(ps,'library/program-state',6)
-    origins,gexamples,acquisitions=O.need(gs,'session/grammar',3)
+    origins,gexamples,acquisitions,choices=grammar_parts(a,gs)
     if any(x.kind!='tuple' for x in (entries,examples,stats,keys,portfolios,origins,gexamples,acquisitions,receipts)):
         raise Invalid('catalogue containers')
     if len(entries.args)>engine.config['library_cap'] or len(examples.args)>4*engine.config['library_cap'] or len(origins.args)>24 or len(gexamples.args)>96:
@@ -194,6 +204,9 @@ def verify_catalogue(a,m,cat,engine,prior_regions=None):
         if origin not in origins.args or name in acq or type(paid.atom) is not int or paid.atom<0:raise Invalid('foreign grammar acquisition')
         acq[name]=row
     if set(acq)!=set(defs):raise Invalid('missing grammar acquisition')
+    if choices is not CL.empty(a):
+        if not engine.choices.enabled:raise Invalid('construction catalogue disabled')
+        CL.verify_catalogue(a,m,choices,engine.config['library_cap'])
     chosen=None
     if policy is not a.atom(None):
         owner,selection=O.need(policy,'session/policy-origin',2)
@@ -209,6 +222,7 @@ def verify_catalogue(a,m,cat,engine,prior_regions=None):
 def install(a,m,cat,en):
     learned,defs,examples,acq,chosen=verify_catalogue(a,m,cat,en)
     check_inherited(a,en,recursive_rows(cat))
+    if en.choices.inherited is not choice_catalogue(a,cat):raise Invalid('foreign construction activation')
     return activate(a,en,cat.args[1],learned,defs,examples,acq,chosen)
 
 def activate(a,en,grammar,learned,defs,examples,acq,chosen):
@@ -227,7 +241,8 @@ def install_checked_projection(a,m,projection,en):
     ps,gs,chosen,recursive=AE.activation_parts(projection)
     check_inherited(a,en,None if recursive is None else recursive.args[0])
     learned=L.Programs.restore(a,m,en.config['library_cap'],ps)
-    origins,examples,acquisitions=O.need(gs,'session/grammar',3)
+    origins,examples,acquisitions,choices=grammar_parts(a,gs)
+    if en.choices.inherited is not choices:raise Invalid('foreign construction projection')
     defs={}
     for row in origins.args:
         name,body,n,_,_=O.need(row,'definition/grammar-origin-v212',5)
@@ -254,7 +269,9 @@ def publish(a,m,en,prior,ordinal,prior_regions=None):
                 if en.tasks.memo.get(record.args[0]) is not record:raise Invalid('unobserved recursive source cannot transfer')
         recursive=a.call('session/recursive',carried)
     ps=sanitized_program(a,en.learn)
-    gs=a.call('session/grammar',a.seq(*en.growth.provenance),a.seq(*(a.seq(k,v) for k,v in en.growth.examples.items())),a.seq(*en.growth.acquisitions.values()))
+    choices=en.choices.catalogue()
+    if en.choices.inherited is not choice_catalogue(a,prior):raise Invalid('foreign construction publication lineage')
+    gs=a.call('session/grammar',a.seq(*en.growth.provenance),a.seq(*(a.seq(k,v) for k,v in en.growth.examples.items())),a.seq(*en.growth.acquisitions.values()),*((choices,) if choices is not CL.empty(a) else ()))
     known={r.args[0]:r for r in prior.args[2].args};receipts=[]
     actual={r.args[2] for q,r in en.tasks.memo.items() if q.op=='task/prove' and r.args[2].op=='proof/step'}
     if en.status=='certificate_candidate' and en.certificate.op=='proof/step':actual.add(en.certificate)
@@ -385,6 +402,8 @@ class Curriculum:
             carried=recursive_rows(self.active_prior)
             if carried is not None:
                 self.active.recursive=R.Book.from_transfer(b,self.bm,b.unpack(a.pack(carried)))
+            choices=choice_catalogue(a,self.active_prior)
+            if choices is not CL.empty(a):self.active.choices.inherit(b.unpack(a.pack(choices)))
             self.active.initialize()
             record=self.regions.lookup(self.active_prior)
             if record is None:
@@ -406,7 +425,7 @@ class Curriculum:
             self.emit('curriculum_task_start',role=role.atom,mode=mode.atom,task=a.pack(q),
                       inherited_programs=len(self.active.learn.entries),inherited_grammar=len(self.active.growth.defs),
                       initial_checked_tasks=len(self.active.tasks.memo),initial_fragment_names=len(self.active.fragments.names),
-                      inherited_recursive=len(self.active.recursive.inherited))
+                      inherited_recursive=len(self.active.recursive.inherited),**(dict(inherited_constructions=len(self.active.choices.entries),inherited_construction_examples=len(self.active.choices.examples)) if self.active.choices.enabled else {}))
             self.flush_engine();self.setup_paid=self.bm.paid
         except Stop as exc:
             if global_stop(exc):raise
@@ -427,6 +446,7 @@ class Curriculum:
             grammar_generated=sum(en.growth.used.get(n,0) for n in gnames),
             grammar_used=sum(r.args[0].args[0].atom in gnames for r in en.growth.use_evidence.values()),
             prior_policy_proposed=cat.args[3].kind!='atom',setup_paid=self.setup_paid,search_paid=search_paid,
+            **(dict(construction_definitions=len(en.choices.entries),construction_offers=len(en.choices.offers),construction_uses=len(en.choices.used),construction_inherited_uses=sum(z.args[0].args[1] in CL.catalogue_parts(en.choices.inherited)[1] for z in en.choices.used.values())) if en.choices.enabled else {}),
             **(dict(inherited_recursive=len(en.recursive.inherited),recursive_offers=sum(q.args[1] in en.recursive.inherited.values() for q in en.recursive.offers),
                     recursive_hits=sum(q.args[1] in en.recursive.inherited.values() for q in en.recursive.successes),
                     recursive_failures=sum(q.args[1] in en.recursive.inherited.values() for q in en.recursive.failures)) if en.recursive.inherited else {}),
@@ -557,6 +577,16 @@ class Curriculum:
             for receipt in new.args[2].args:
                 p0,owner,ordinal=O.need(receipt,'session/source-receipt',3)
                 if receipt not in old_receipts and (role.atom not in ('train','practice') or owner is not q or ordinal.atom!=i):raise Invalid('foreign curriculum receipt')
+            oldx,olde=CL.catalogue_parts(choice_catalogue(a,prior));newx,newe=CL.catalogue_parts(choice_catalogue(a,new))
+            if newx[:len(oldx)]!=oldx or newe[:len(olde)]!=olde:raise Invalid('changed construction catalogue lineage')
+            if newx[len(oldx):]:
+                if role.atom not in ('train','practice') or status.atom!='certified':raise Invalid('unearned construction examples')
+                seen=set();todo=[cert]
+                while todo:
+                    proof=todo.pop();m.pay('construction_lineage_visit')
+                    if proof in seen:continue
+                    seen.add(proof);todo.extend(proof.args[3].args)
+                if any(p0 not in seen or not any(r0.args[0] is p0 for r0 in new.args[2].args) for p0 in newx[len(oldx):]):raise Invalid('construction source not in certified episode')
             prev_rec=recursive_rows(prior);new_rec=recursive_rows(new)
             if prev_rec is not None or new_rec is not None:
                 prev_dict={} if prev_rec is None else dict(row.args for row in prev_rec.args)
@@ -595,7 +625,8 @@ class Curriculum:
             bstate=b.unpack(a.pack(state));task=b.unpack(a.pack(expected[o.index].args[1]))
             inherited=recursive_rows(prior)
             trusted=None if inherited is None else b.unpack(a.pack(inherited))
-            en=D.Discovery.restore_object(b,bm,task,config,bstate,trusted)
+            choices=choice_catalogue(a,prior);trusted_choices=None if choices is CL.empty(a) else b.unpack(a.pack(choices))
+            en=D.Discovery.restore_object(b,bm,task,config,bstate,trusted,trusted_choices)
             count=a.value(counts)
             if type(count) is not dict or any(type(x) is not int or x<0 for x in count.values()) or sum(count.values())!=paid.atom:raise Invalid('branch ledger mismatch')
             base0=b.unpack(a.pack(base));prior0=b.unpack(a.pack(prior))

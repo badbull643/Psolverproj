@@ -1,0 +1,266 @@
+"""CP36: checked dataflow induction for constructed B results.
+
+V208 joint-vector projection (induce_core) and V210 B constructors.  A
+construction is executable syntax, not a solver, trusted host or theorem.
+The live adapter records the chosen payload of a successful inference;
+the ordinary proof checker remains responsible for every premise.
+"""
+from collections import deque
+from . import base_objects as O, proof_rules as Q, scoped_proof as C
+from .program_kernel import Invalid
+
+MAX_NODES=192
+MAX_DEPTH=16
+MAX_EXAMPLES=16
+MAX_NAMES=8
+MAX_OFFERS=64
+KINDS=('atom','symbol','apply','tuple','list','set','record','pair')
+
+
+def shape(a,m,x):
+    """Rigid constructor spine, typed atom leaves; no task-valued literals."""
+    count=0
+    def go(u,depth):
+        nonlocal count
+        m.pay('choice_shape');count+=1
+        if count>MAX_NODES or depth>MAX_DEPTH:raise Invalid('construction shape bound')
+        if u.kind=='atom':return a.call('choice/atom-type',a.symbol(type(u.atom).__name__))
+        if u.kind=='symbol':return a.call('choice/symbol',u)
+        return a.call('choice/shape',a.symbol(u.kind),a.seq(*(go(y,depth+1) for y in u.children)))
+    return go(x,0)
+
+
+def paths(a,m,left,right):
+    """Aligned B-child vectors, including application heads. No carrier walk."""
+    q=deque([(left,right,())]);out={};seen=set()
+    while q:
+        x,y,path=q.popleft();m.pay('choice_input_vector')
+        if (x,y) in seen:continue
+        seen.add((x,y))
+        if len(seen)>MAX_NODES or len(path)>MAX_DEPTH:raise Invalid('construction input bound')
+        out[x,y]=path
+        if x.kind==y.kind and len(x.children)==len(y.children):
+            for i,(u,v) in enumerate(zip(x.children,y.children)):
+                q.append((u,v,(*path,i)))
+    return out
+
+
+def execute(a,m,program,source):
+    guard,body,result_shape=O.need(program,'definition/B-construction',3)
+    if shape(a,m,source) is not guard:raise Invalid('construction input shape')
+    count=0
+    def go(e,depth):
+        nonlocal count
+        m.pay('choice_execute');count+=1
+        if count>MAX_NODES or depth>MAX_DEPTH:raise Invalid('construction executable bound')
+        if e.op=='choice/project':
+            indices,=O.need(e,e.op,1)
+            if indices.kind!='tuple' or len(indices.args)>MAX_DEPTH:raise Invalid('construction path')
+            u=source
+            for ix in indices.args:
+                m.pay('choice_project');i=ix.atom
+                if type(i) is not int or not 0<=i<len(u.children):raise Invalid('construction path')
+                u=u.children[i]
+            return u
+        if e.op=='choice/make':
+            k,children=O.need(e,e.op,2)
+            if k.kind!='symbol' or k.atom not in KINDS[2:] or children.kind!='tuple':raise Invalid('construction operator')
+            xs=[]
+            for i,r in enumerate(children.args):
+                if r.op=='choice/head':
+                    s,=O.need(r,r.op,1)
+                    if i!=0 or k.atom!='apply' or s.kind!='symbol':raise Invalid('construction literal head')
+                    xs.append(s)
+                else:xs.append(go(r,depth+1))
+            return a.make(k.atom,tuple(xs))
+        raise Invalid('unknown construction instruction')
+    output=go(body,0)
+    if shape(a,m,output) is not result_shape:raise Invalid('construction output shape')
+    return output
+
+
+def derive(a,m,x,y,u,v):
+    """Induce one executable from distinct aligned input/output pairs.
+
+    The only fixed leaves allowed in a body are observed application heads.
+    All other data must be projected from the new input; agreeing on two
+    examples is not a universal correctness claim.
+    """
+    if x is y or u is v:raise Invalid('construction needs distinct episodes')
+    g=shape(a,m,x);out=shape(a,m,u)
+    if shape(a,m,y) is not g or shape(a,m,v) is not out:raise Invalid('unaligned construction episodes')
+    routes=paths(a,m,x,y);count=0
+    def go(l,r,depth):
+        nonlocal count
+        m.pay('choice_induce');count+=1
+        if count>MAX_NODES or depth>MAX_DEPTH:raise Invalid('construction induction bound')
+        path=routes.get((l,r))
+        if path is not None:return a.call('choice/project',a.datum(path))
+        if l.kind!=r.kind or l.kind not in KINDS[2:] or len(l.children)!=len(r.children):
+            raise Invalid('unexplained construction data')
+        children=[]
+        for i,(p,q) in enumerate(zip(l.children,r.children)):
+            if l.kind=='apply' and i==0 and p is q and p.kind=='symbol' and (p,q) not in routes:
+                children.append(a.call('choice/head',p))
+            else:children.append(go(p,q,depth+1))
+        return a.call('choice/make',a.symbol(l.kind),a.seq(*children))
+    program=a.call('definition/B-construction',g,go(u,v,0),out)
+    if execute(a,m,program,x) is not u or execute(a,m,program,y) is not v:raise Invalid('construction rehearsal mismatch')
+    return program
+
+
+def source(a,m,p,replay=True):
+    g,r,payload,children=O.need(p,'proof/step',4)
+    # This adapter selects a proof's actual explicit nonlocal choice.
+    # Neither the host nor this adapter generates a mathematical answer.
+    if r is not a.symbol('exists-intro') or payload.kind!='tuple' or len(payload.args)!=1:raise Invalid('not an observed construction choice')
+    if replay:Q.replay(a,m,g,p)
+    return g,r,payload
+
+
+def origin(a,m,p,q):
+    x,r,u=source(a,m,p);y,s,v=source(a,m,q)
+    if r is not s:raise Invalid('construction choice interface')
+    return a.call('definition/choice-origin',r,derive(a,m,x,y,u,v),p,q)
+
+
+def catalogue_parts(c):
+    examples,entries=O.need(c,'session/choices',2)
+    if examples.kind!='tuple' or entries.kind!='tuple' or len(examples.args)>MAX_EXAMPLES or len(entries.args)>MAX_NAMES:
+        raise Invalid('construction catalogue bound')
+    return examples.args,entries.args
+
+
+def empty(a):return a.call('session/choices',a.seq(),a.seq())
+
+
+def verify_catalogue(a,m,c,cap):
+    examples,entries=catalogue_parts(c)
+    if len(entries)>min(cap,MAX_NAMES) or len(set(examples))!=len(examples):raise Invalid('duplicate construction examples')
+    for p in examples:source(a,m,p)
+    if len({p.args[0] for p in examples})!=len(examples):raise Invalid('duplicate construction source goals')
+    names=set()
+    for e in entries:
+        rule,program,p,q=O.need(e,'definition/choice-origin',4)
+        if (rule,program) in names or p not in examples or q not in examples or examples.index(p)>=examples.index(q) or origin(a,m,p,q) is not e:
+            raise Invalid('unrehearsed construction origin')
+        names.add((rule,program))
+    return examples,entries
+
+
+class Book:
+    def __init__(self,a,m,cap,enabled=False):
+        self.a,self.m,self.cap,self.enabled=a,m,min(cap,MAX_NAMES),enabled
+        self.inherited=empty(a);self.examples=[];self.entries=[]
+        self.offers={};self.used={};self.retired={}
+    def catalogue(self):
+        return self.a.call('session/choices',self.a.seq(*self.examples),self.a.seq(*self.entries))
+    def has_state(self):return bool(self.examples or self.entries or self.offers)
+    def inherit(self,c):
+        if not self.enabled or self.has_state():raise Invalid('foreign construction inheritance')
+        # Input catalogue is an internally published and verified region;
+        # independently rehearse its exact origins before each activation.
+        ex,es=verify_catalogue(self.a,self.m,c,self.cap)
+        self.inherited=c;self.examples=list(ex);self.entries=list(es)
+    def observe_tree(self,p,memo):
+        if not self.enabled or not self.cap:return ()
+        a,m=self.a,self.m;new=[];todo=[p];seen=set()
+        while todo and len(seen)<MAX_NODES and len(self.examples)<MAX_EXAMPLES:
+            q=todo.pop();m.pay('choice_proof_visit')
+            if q in seen:continue
+            seen.add(q)
+            if q.op not in ('proof/step','proof/scoped-step'):continue
+            g,r,pl,cs=q.args;todo.extend(reversed(cs.args))
+            if q.op!='proof/step' or r is not a.symbol('exists-intro'):continue
+            if any(z.args[0] is g for z in self.examples):continue
+            if key_record(memo,C.task(a,g),q) is None:continue
+            source(a,m,q)
+            for old in self.examples:
+                if len(self.entries)>=self.cap:break
+                try:e=origin(a,m,old,q)
+                except Invalid:continue
+                if any(z.args[:2]==e.args[:2] for z in self.entries):continue
+                self.entries.append(e);new.append(e)
+            self.examples.append(q)
+        return tuple(new)
+    def candidates(self,t):
+        if not self.enabled or not self.entries or len(self.offers)>=MAX_OFFERS:return ()
+        a,m=self.a,self.m;g,c=O.need(t,'task/prove',2)
+        if c is not C.empty(a):return ()
+        out=[];seen=set()
+        for e in self.entries:
+            if len(out)>=min(4,MAX_OFFERS-len(self.offers)):break
+            r,program,p,q=e.args
+            if g in (p.args[0],q.args[0]):continue
+            if any(o.args[:2]==(t,e) for o in self.offers.values()):continue
+            try:payload=execute(a,m,program,g)
+            except Invalid:continue
+            if payload in seen:continue
+            seen.add(payload);out.append((e,payload))
+        return tuple(out)
+    def offer(self,t,entry,payload,j):
+        a,m=self.a,self.m
+        if entry not in self.entries or j.key in self.offers or len(self.offers)>=MAX_OFFERS:raise Invalid('foreign construction offer')
+        edge,k=O.need(j.state,'worklet/edge',2);r,pl,ns=edge.args
+        if j.task is not t or j.lane!='choice' or k.atom!=0 or r is not entry.args[0] or pl is not payload or execute(a,m,entry.args[1],t.args[0]) is not payload or ns.args!=C.checked_premises(a,m,t,r.atom,pl.args):
+            raise Invalid('unbound construction offer')
+        o=a.call('choice/offer',t,entry,j.key,edge);self.offers[j.key]=o;return o
+    def consume(self,j,record,memo):
+        if j.key not in self.offers:return None
+        a=self.a;o=self.offers[j.key];t,e,k,edge=o.args
+        if j.lane!='choice' or key_record(memo,t,record.args[2]) is not record or record.args[2].args[1:3]!=edge.args[:2] or j.state.args!=(edge,a.atom(len(edge.args[2].args))):
+            raise Invalid('construction was not the consuming proof route')
+        row=a.call('choice/use',o,record);self.used[k]=row;return row
+    def retire(self,j):
+        if j.key in self.offers and j.key not in self.used:
+            self.retired[j.key]=self.offers[j.key]
+    def snapshot(self):
+        a=self.a
+        return a.call('library/choice-state',self.inherited,self.catalogue(),a.seq(*self.offers.values()),a.seq(*self.used.values()),a.seq(*self.retired.values()))
+    @classmethod
+    def restore(cls,a,m,cap,enabled,wire,memo,agenda,trusted=None,cert=None):
+        b=cls(a,m,cap,enabled)
+        if wire is None:
+            if trusted is not None and trusted is not empty(a):raise Invalid('missing construction inheritance')
+            return b
+        if not enabled:raise Invalid('construction checkpoint disabled')
+        inherited,cat,offers,uses,retired=O.need(wire,'library/choice-state',5)
+        if inherited is not (trusted if trusted is not None else empty(a)):raise Invalid('unearned inherited construction')
+        ix,ie=verify_catalogue(a,m,inherited,cap);ex,es=verify_catalogue(a,m,cat,cap)
+        if ex[:len(ix)]!=ix or es[:len(ie)]!=ie:raise Invalid('changed construction inheritance')
+        recent=ex[len(ix):]
+        if recent:
+            todo=[] if cert is None or cert.kind=='atom' else [cert];seen=set()
+            while todo and len(seen)<MAX_NODES:
+                p=todo.pop();m.pay('choice_checkpoint_source_visit')
+                if p in seen:continue
+                seen.add(p);todo.extend(reversed(p.args[3].args))
+            for p in recent:
+                if p not in seen or key_record(memo,C.task(a,p.args[0]),p) is None:raise Invalid('unobserved local construction')
+        b.inherited=inherited;b.examples=list(ex);b.entries=list(es)
+        if any(z.kind!='tuple' for z in (offers,uses,retired)) or len(offers.args)>MAX_OFFERS:raise Invalid('construction checkpoint bound')
+        for o in offers.args:
+            t,e,k,edge=O.need(o,'choice/offer',4);r,pl,ns=O.need(edge,'agenda/edge',3)
+            n,=O.need(k,'worklet/id',1)
+            if e not in es or k in b.offers or type(n.atom) is not int or not 0<=n.atom<agenda.next_id or t.op!='task/prove' or r is not e.args[0] or execute(a,m,e.args[1],t.args[0]) is not pl or ns.args!=C.checked_premises(a,m,t,r.atom,pl.args):
+                raise Invalid('foreign construction offer state')
+            b.offers[k]=o
+        for row in uses.args:
+            o,record=O.need(row,'choice/use',2);t,e,k,edge=O.need(o,'choice/offer',4)
+            if b.offers.get(k) is not o or k in b.used or key_record(memo,t,record.args[2]) is not record or record.args[2].args[1:3]!=edge.args[:2]:raise Invalid('foreign construction use')
+            b.used[k]=row
+        for o in retired.args:
+            _,_,k,_=O.need(o,'choice/offer',4)
+            if b.offers.get(k) is not o or k in b.used or k in b.retired:raise Invalid('foreign construction retirement')
+            b.retired[k]=o
+        for k,o in b.offers.items():
+            j=agenda.jobs.get(k)
+            if j is None:
+                if k not in b.used and k not in b.retired:raise Invalid('missing construction outcome')
+            elif k in b.used or k in b.retired or j.task is not o.args[0] or j.kind!='edge' or j.lane!='choice' or j.state.args[0] is not o.args[3]:raise Invalid('foreign construction worklet')
+        return b
+
+
+def key_record(memo,t,p):
+    r=memo.get(t)
+    return r if r is not None and r.args[2] is p else None

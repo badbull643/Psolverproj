@@ -120,7 +120,8 @@ def run_trial(e,t,policy):
     try:
         s=b.unpack(wire);task=s.args[0]
         trusted=b.unpack(e.a.pack(e.recursive.inherited_rows())) if e.recursive.inherited else None
-        fork=Discovery.restore_object(b,tm,task,e.config,s,trusted)
+        choice_trusted=b.unpack(e.a.pack(e.choices.inherited)) if e.choices.enabled else None
+        fork=Discovery.restore_object(b,tm,task,e.config,s,trusted,choice_trusted)
         if not fork.meta_attempted or fork.meta_job is not None:raise Invalid('recursive policy fork')
         start_checked=set(fork.tasks.memo)
         clone_paid=tm.paid;cloned=True
