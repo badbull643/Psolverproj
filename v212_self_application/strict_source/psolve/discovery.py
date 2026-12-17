@@ -26,7 +26,7 @@ class Discovery:
         a.evidence_enabled=config.get('structural_representation_optimization',True)
         self.choices=CL.Book(a,m,config['library_cap'],config.get('construction_learning',False))
         self.goal_choices=GD.Book(a,m,config.get('goal_construction',False))
-        self.composed_choices=CO.Book(a,m,config.get('construction_composition',False))
+        self.composed_choices=CO.Book(a,m,config.get('construction_composition',False),config.get('construction_revision',False))
         self.growth=None;self.learn=L.Programs(a,m,config['library_cap']);self.recursive=R.Book(a,m);self.information=I.Book(a,m);self.services=SL.Book(a,m,config['library_cap'])
         self.events=[];self.tasks=TaskRuntime(a,m,config['frontier_states'],self.log,config.get('structural_strategy_composition',True),config)
         self.root=self.tasks.goal(self.tasks.leaf(task));self.contexts={};self.cut_attempted=False
@@ -298,13 +298,16 @@ class Discovery:
         rows=space.args[3].args
         if index.atom>=len(rows) or len(self.composed_choices.offers)>=CO.MAX_OFFERS:
             self.finish_job(j);return
-        plan=rows[index.atom];q=plan.args[1]
+        plan=self.composed_choices.plan_at(space,index.atom);q=plan.args[1]
+        if self.composed_choices.revision and self.composed_choices.already_offered(j.task,plan):
+            j.state=a.call('worklet/composed-choice',space,a.atom(index.atom+1));return
         kind,record=self.need_task(j,q,record=True)
         if kind in ('open','pending'):return
         j.state=a.call('worklet/composed-choice',space,a.atom(index.atom+1))
         if kind!='solved':
             self.log(dict(status='construction_composition_bounded',task=a.pack_evidence(q),reason=kind,paid=m.paid));return
         value=CO.checked_service(a,m,record,q,self.tasks.memo)
+        if space.op=='compose/revision-space':self.log(dict(status='construction_revision_service_checked',task=a.pack_evidence(q),paid=m.paid))
         self.log(dict(status='construction_composition_service_checked',task=a.pack_evidence(q),calls=len(plan.args[3].args),paid=m.paid))
         self.try_rule(j,'exists-intro',(value,),composition=(space,plan,index.atom,record))
 
@@ -553,6 +556,10 @@ class Discovery:
         elif kind not in ('open','pending'):
             blocked=self.goal_choices.fail(j,k,self.tasks.unresolved)
             if blocked is not None:self.log(dict(status='goal_construction_blocked',evidence=a.pack_evidence(blocked),paid=self.m.paid))
+            revision=self.composed_choices.revise(j,k,self.tasks.memo,self.tasks.unresolved) if kind=='unresolved' and 'compose-revision' not in self.agenda.groups[j.task].producers else None
+            if revision is not None:
+                self.agenda.spawn(j.task,'compose-revision','producer',a.call('worklet/composed-choice',revision,a.atom(0)),j.priority)
+                self.log(dict(status='construction_revision_generated',evidence=a.pack_evidence(revision.args[4]),plans=len(revision.args[3].args),paid=self.m.paid))
             self.propose_cut(j,needs.args,k,kind)
             self.propose_repair(j,edge,k,kind)
             self.propose_information(j,edge,k,kind)
@@ -1210,7 +1217,7 @@ class Discovery:
             if j.lane=='primitive':self.primitive(j)
             elif j.lane=='repair':self.repair_step(j)
             elif j.lane=='goal':self.goal_producer(j)
-            elif j.lane=='compose':self.composition_producer(j)
+            elif j.lane in ('compose','compose-revision'):self.composition_producer(j)
             elif j.lane=='context':self.context_producer(j)
             else:self.library_producer(j)
         elif j.kind=='edge':self.edge_step(j)
@@ -1309,7 +1316,7 @@ class Discovery:
         obj.agenda=Worklets.restore(a,m,config['frontier_states'],obj.log,agenda,checked_continuations=config.get('checked_continuations',False),memo=obj.tasks.memo)
         obj.goal_choices=GD.Book.restore(a,m,config.get('goal_construction',False),goal_wire,obj.tasks.memo,obj.agenda)
         obj.choices=CL.Book.restore(a,m,config['library_cap'],config.get('construction_learning',False),choice_wire,obj.tasks.memo,obj.agenda,trusted_choices,cert)
-        obj.composed_choices=CO.Book.restore(a,m,config.get('construction_composition',False),composed_wire,obj.tasks.memo,obj.agenda,obj.choices.entries)
+        obj.composed_choices=CO.Book.restore(a,m,config.get('construction_composition',False),composed_wire,obj.tasks.memo,obj.agenda,obj.choices.entries,config.get('construction_revision',False))
         inherited_entries=CL.catalogue_parts(obj.choices.inherited)[1]
         for entry in obj.choices.entries:
             if entry.op=='definition/choice-origin-single' and entry not in inherited_entries and entry.args[3] not in obj.goal_choices.used.values():raise Invalid('unobserved goal construction origin')
@@ -1391,11 +1398,11 @@ class Discovery:
             if j.kind=='edge':
                 edge,k=O.need(j.state,'worklet/edge',2)
                 rule,payload,needs=O.need(edge,'agenda/edge',3)
-                if j.lane not in ('primitive','context','repair','choice','goal','compose') or rule.kind!='symbol' or rule.atom not in (*Q.HEADS,*C.CONTEXT_RULES,C.TRANSPORT_RULE) or payload.kind!='tuple' or needs.kind!='tuple' or type(k.atom) is not int or not 0<=k.atom<=len(needs.args):
+                if j.lane not in ('primitive','context','repair','choice','goal','compose','compose-revision') or rule.kind!='symbol' or rule.atom not in (*Q.HEADS,*C.CONTEXT_RULES,C.TRANSPORT_RULE) or payload.kind!='tuple' or needs.kind!='tuple' or type(k.atom) is not int or not 0<=k.atom<=len(needs.args):
                     raise Invalid('checkpoint inference continuation')
                 if j.lane=='choice' and j.key not in obj.choices.offers:raise Invalid('unadmitted choice edge')
                 if j.lane=='goal' and j.key not in obj.goal_choices.offers:raise Invalid('unadmitted goal edge')
-                if j.lane=='compose' and j.key not in obj.composed_choices.offers:raise Invalid('unadmitted composed edge')
+                if j.lane in ('compose','compose-revision') and j.key not in obj.composed_choices.offers:raise Invalid('unadmitted composed edge')
                 if j.lane=='repair':
                     if j.task is not root_task or rule.atom!='exists-intro' or not repair_tasks or repair_tasks[0] not in obj.tasks.memo:
                         raise Invalid('checkpoint repair edge source')
@@ -1592,10 +1599,10 @@ class Discovery:
                     if obj.tasks.memo.get(lift) is not first or C.return_request(a,j.task,first) is not second:
                         raise Invalid('checkpoint foreign return')
                     need=second
-            elif j.kind=='producer' and j.lane=='compose':
+            elif j.kind=='producer' and j.lane in ('compose','compose-revision'):
                 space,i=O.need(j.state,'worklet/composed-choice',2)
-                if obj.composed_choices.demands.get(j.task) is not space or type(i.atom) is not int or not 0<=i.atom<=len(space.args[3].args):raise Invalid('foreign composition producer')
-                if i.atom<len(space.args[3].args):need=space.args[3].args[i.atom].args[1]
+                if j.lane!=CO.space_lane(space) or not obj.composed_choices.valid_space(j.task,space) or type(i.atom) is not int or not 0<=i.atom<=len(space.args[3].args):raise Invalid('foreign composition producer')
+                if i.atom<len(space.args[3].args):need=obj.composed_choices.plan_at(space,i.atom).args[1]
             elif j.kind=='producer' and j.lane=='repair':
                 q,r,i=O.need(j.state,'worklet/repair',3)
                 if j.task is not root_task or not obj.repair_attempted or TR.parts(a,None,q,obj.tasks.memo)[0] is not j.task or type(i.atom) is not int or i.atom<0:
@@ -1669,6 +1676,8 @@ class Discovery:
             task_fragment_closed=len(self.fragments.closed))
         if self.composed_choices.enabled:
             out.update(composition_demands=len(self.composed_choices.demands),composition_offers=len(self.composed_choices.offers),composition_uses=len(self.composed_choices.used))
+        if self.composed_choices.revision:
+            out.update(composition_revisions=len(self.composed_choices.revisions),revised_composition_offers=sum(o.args[4].op=='compose/revised-index' for o in self.composed_choices.offers.values()),revised_composition_uses=sum(u.args[0].args[4].op=='compose/revised-index' for u in self.composed_choices.used.values()))
         if self.goal_choices.enabled:
             out.update(goal_construction_demands=len(self.goal_choices.demands),goal_construction_offers=len(self.goal_choices.offers),goal_construction_uses=len(self.goal_choices.used),goal_construction_blocked=len(self.goal_choices.blocked))
         if self.choices.enabled:

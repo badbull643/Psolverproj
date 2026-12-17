@@ -8,6 +8,7 @@ checked. The live proof adapter uses the existing numeric syntax type.
 from itertools import combinations,permutations
 from . import base_objects as O, dependent_build as DB, scoped_proof as C, goal_construction as GD
 from .program_kernel import Invalid
+from . import construction_revision as RV
 
 MAX_PLANS=64
 MAX_DEMANDS=8
@@ -93,7 +94,7 @@ def trees(a,m,leaves,callables):
                 for child in trees(a,m,leaves[edges[i]:edges[i+1]],callables):yield from children(i+1,(*prefix,child))
             yield from children(0,())
 
-def compile_plan(a,m,t,demand,tree,callables):
+def compile_plan(a,m,t,demand,tree,callables,typ=None):
     """Compile call tree to actual ordinary service subrequests/registers.
 
     The composed service receives only fresh B operands. Its registers
@@ -101,7 +102,7 @@ def compile_plan(a,m,t,demand,tree,callables):
     Also reify exactly the flattened projected B code for later learning.
     """
     g,sources,_,_=GD.parts(a,m,demand);paths=tuple(x.args[0] for x in sources)
-    typ=a.call('type/numeric-syntax');anchor=a.call('build/input',a.atom(0))
+    typ=typ if typ is not None else a.call('type/numeric-syntax');anchor=a.call('build/input',a.atom(0))
     registers=[];used=set();calls=[];count=0
     def go(x):
         nonlocal count
@@ -188,14 +189,54 @@ def portable_service(a,m,r):
     go(r,0)
     return memo
 
-def use_parts(a,m,use,entries):
-    o,r=O.need(use,'compose/use',2)
-    t,demand,origins,plan,index,service,key,edge=O.need(o,'compose/offer',8)
-    if origins.kind!='tuple' or len(set(origins.args))!=len(origins.args) or any(e not in entries for e in origins.args):raise Invalid('unearned composition origins')
+def origin_plan(a,m,t,demand,origins,plan,index):
+    """Reconstruct original or evidence-triggered recipe admission."""
+    if index.op=='compose/revised-index':
+        observation,i=O.need(index,index.op,2)
+        parent=verify_observation(a,m,observation,t,origins)
+        rows=revision_candidates(a,m,t,parent,observation.args[4])
+        if type(i.atom) is not int or not 0<=i.atom<len(rows.args) or rows.args[i.atom].args!=(demand,plan):
+            raise Invalid('revision recipe not generated')
+        return
     GD.verify_proof_demand(a,m,t,demand)
     if type(index.atom) is not int or not 0<=index.atom<MAX_PLANS:raise Invalid('composition cursor')
     prefix=plans(a,m,t,demand,origins.args,index.atom+1)
     if len(prefix.args)!=index.atom+1 or prefix.args[-1] is not plan:raise Invalid('composition recipe not generated')
+
+def verify_observation(a,m,observation,t,origins):
+    o,k,prefix,reason,profile=O.need(observation,'compose/observation',5)
+    bound,d,os,plan,index,service,key,edge=O.need(o,'compose/offer',8)
+    # One local revision from an original offer; a later independently
+    # acquired revised constructor can itself be used in subsequent tasks.
+    if bound is not t or os is not origins or index.kind!='atom' or reason.kind!='atom' or reason.atom!='all available bounded alternatives exhausted':
+        raise Invalid('foreign revision observation')
+    origin_plan(a,m,t,d,origins,plan,index)
+    _,q,_,_=O.need(plan,'compose/plan',4)
+    value=checked_service(a,m,service,q,portable_service(a,m,service))
+    rule,payload,needs=O.need(edge,'agenda/edge',3)
+    if rule is not a.symbol('exists-intro') or payload is not a.seq(value) or C.checked_premises(a,m,t,rule.atom,payload.args)!=needs.args:
+        raise Invalid('revision consumer binding')
+    if type(k.atom) is not int or not 0<=k.atom<len(needs.args) or prefix.kind!='tuple' or len(prefix.args)!=k.atom:
+        raise Invalid('revision checked prefix')
+    for q,row in zip(needs.args,prefix.args):
+        r,v,p=O.need(row,'task/result',3)
+        if q is not r or v is not C.result_value(a,q):raise Invalid('revision foreign prefix')
+        C.replay(a,m,q,p)
+    paths=tuple(x.args[0] for x in d.args[1].args)
+    if profile is not RV.support_profile(a,m,plan.args[0],paths):raise Invalid('revision support profile')
+    # The bounded failure label is an observation, not a proof of falsity.
+    return o
+
+def revision_candidates(a,m,t,parent,profile):
+    _,d,origins,plan,_,_,_,_=O.need(parent,'compose/offer',8)
+    rows=catalogue(a,m,origins.args);typ=a.call('type/numeric-syntax')
+    return RV.candidates(a,m,d,plan,rows,typ,trees,lambda v,tree:compile_plan(a,m,t,v,tree,rows,typ),profile=profile)
+
+def use_parts(a,m,use,entries):
+    o,r=O.need(use,'compose/use',2)
+    t,demand,origins,plan,index,service,key,edge=O.need(o,'compose/offer',8)
+    if origins.kind!='tuple' or len(set(origins.args))!=len(origins.args) or any(e not in entries for e in origins.args):raise Invalid('unearned composition origins')
+    origin_plan(a,m,t,demand,origins,plan,index)
     _,task,code,calls=O.need(plan,'compose/plan',4)
     memo=portable_service(a,m,service);value=checked_service(a,m,service,task,memo)
     rule,payload,needs=O.need(edge,'agenda/edge',3)
@@ -204,10 +245,13 @@ def use_parts(a,m,use,entries):
     C.replay(a,m,t,p)
     return t,code,p
 
+def space_lane(space):return 'compose-revision' if space.op=='compose/revision-space' else 'compose'
+def offer_lane(o):return 'compose-revision' if o.args[4].op=='compose/revised-index' else 'compose'
+
 class Book:
-    def __init__(self,a,m,enabled=False):
-        self.a,self.m,self.enabled=a,m,enabled
-        self.demands={};self.offers={};self.used={};self.retired={}
+    def __init__(self,a,m,enabled=False,revision=False):
+        self.a,self.m,self.enabled,self.revision=a,m,enabled,revision
+        self.demands={};self.offers={};self.used={};self.retired={};self.revisions={}
     def create(self,t,entries):
         if not self.enabled or not entries or len(self.demands)>=MAX_DEMANDS or t in self.demands:return None
         a,m=self.a,self.m
@@ -218,39 +262,85 @@ class Book:
         except Invalid:return None
         if not rows.args:return None
         space=a.call('compose/space',t,d,a.seq(*entries),rows);self.demands[t]=space;return space
+    def valid_space(self,t,space):
+        if self.demands.get(t) is space:return True
+        if space.op!='compose/revision-space' or len(space.args)!=5:return False
+        return any(s is space and s.args[0] is t for s in self.revisions.values())
+    def already_offered(self,t,plan):
+        self.m.pay('revision_offer_dedup',1+len(self.offers))
+        return any(o.args[0] is t and o.args[3].args[2] is plan.args[2] for o in self.offers.values())
+    def plan_at(self,space,i):
+        row=space.args[3].args[i]
+        return row.args[1] if space.op=='compose/revision-space' else row
+    def revise(self,j,k,memo,failures):
+        if not self.revision or j.key not in self.offers or j.key in self.revisions:return None
+        a,m=self.a,self.m;o=self.offers[j.key]
+        t,d,origins,plan,index,service,key,edge=o.args
+        if index.kind!='atom' or sum(s.args[0] is t for s in self.revisions.values())>=RV.MAX_ROUNDS:return None
+        needs=edge.args[2].args;reason=failures.get(needs[k])
+        if reason is not a.atom('all available bounded alternatives exhausted') or any(q not in memo for q in needs[:k]):return None
+        paths=tuple(x.args[0] for x in d.args[1].args)
+        profile=RV.support_profile(a,m,plan.args[0],paths)
+        obs=a.call('compose/observation',o,a.atom(k),a.seq(*(memo[q] for q in needs[:k])),reason,profile)
+        verify_observation(a,m,obs,t,origins)
+        rows=revision_candidates(a,m,t,o,profile)
+        if not rows.args:return None
+        space=a.call('compose/revision-space',t,d,origins,rows,obs)
+        self.revisions[key]=space
+        return space
     def offer(self,j,space,plan,i,record,memo):
-        a,m=self.a,self.m;t,d,origins,rows=O.need(space,'compose/space',4)
+        a,m=self.a,self.m;t,d,origins,rows=space.args[:4]
         edge,k=O.need(j.state,'worklet/edge',2)
         rule,payload,needs=O.need(edge,'agenda/edge',3)
         value=checked_service(a,m,record,plan.args[1],memo)
-        if self.demands.get(t) is not space or type(i) is not int or not 0<=i<len(rows.args) or rows.args[i] is not plan or j.lane!='compose' or j.task is not t or k.atom!=0 or j.key in self.offers or len(self.offers)>=MAX_OFFERS or rule is not a.symbol('exists-intro') or payload is not a.seq(value) or needs.args!=C.checked_premises(a,m,t,rule.atom,payload.args):raise Invalid('unbound composed offer')
-        o=a.call('compose/offer',t,d,origins,plan,a.atom(i),record,j.key,edge);self.offers[j.key]=o;return o
+        if not self.valid_space(t,space) or type(i) is not int or not 0<=i<len(rows.args) or self.plan_at(space,i) is not plan or j.lane!=space_lane(space) or j.task is not t or k.atom!=0 or j.key in self.offers or len(self.offers)>=MAX_OFFERS or rule is not a.symbol('exists-intro') or payload is not a.seq(value) or needs.args!=C.checked_premises(a,m,t,rule.atom,payload.args):raise Invalid('unbound composed offer')
+        index=a.atom(i)
+        if space.op=='compose/revision-space':
+            d=rows.args[i].args[0];index=a.call('compose/revised-index',space.args[4],index)
+        o=a.call('compose/offer',t,d,origins,plan,index,record,j.key,edge);self.offers[j.key]=o;return o
     def consume(self,j,record,memo):
         if j.key not in self.offers:return None
         a,m=self.a,self.m;o=self.offers[j.key];t,d,origins,plan,index,service,key,edge=o.args
-        if j.lane!='compose' or memo.get(t) is not record or memo.get(plan.args[1]) is not service or record.args[2].args[1:3]!=edge.args[:2] or j.state.args!=(edge,a.atom(len(edge.args[2].args))):raise Invalid('composition not consuming route')
+        if j.lane!=offer_lane(o) or memo.get(t) is not record or memo.get(plan.args[1]) is not service or record.args[2].args[1:3]!=edge.args[:2] or j.state.args!=(edge,a.atom(len(edge.args[2].args))):raise Invalid('composition not consuming route')
         use=a.call('compose/use',o,record);self.used[key]=use;return use
     def retire(self,j):
         if j.key in self.offers and j.key not in self.used:self.retired[j.key]=self.offers[j.key]
     def has_state(self):return bool(self.demands)
     def snapshot(self):
         a=self.a
-        return a.call('library/composed-choice-state',a.seq(*self.demands.values()),a.seq(*self.offers.values()),a.seq(*self.used.values()),a.seq(*self.retired.values()))
+        return a.call('library/composed-choice-state',a.seq(*self.demands.values()),a.seq(*self.offers.values()),a.seq(*self.used.values()),a.seq(*self.retired.values()),*((a.seq(*self.revisions.values()),) if self.revisions else ()))
     @classmethod
-    def restore(cls,a,m,enabled,s,memo,agenda,entries):
-        b=cls(a,m,enabled)
+    def restore(cls,a,m,enabled,s,memo,agenda,entries,revision=False):
+        b=cls(a,m,enabled,revision)
         if s is None:return b
         if not enabled:raise Invalid('composition disabled')
-        demands,offers,uses,retired=O.need(s,'library/composed-choice-state',4)
+        fields=O.need(s,'library/composed-choice-state')
+        if len(fields) not in (4,5) or (len(fields)==5 and not revision):raise Invalid('composition revision checkpoint')
+        demands,offers,uses,retired=fields[:4]
+        revisions=fields[4] if len(fields)==5 else a.seq()
         if any(x.kind!='tuple' for x in (demands,offers,uses,retired)) or len(demands.args)>MAX_DEMANDS or len(offers.args)>MAX_OFFERS:raise Invalid('composition checkpoint cap')
         for space in demands.args:
             t,d,origins,rows=O.need(space,'compose/space',4);GD.verify_proof_demand(a,m,t,d)
             if t in b.demands or origins.kind!='tuple' or len(set(origins.args))!=len(origins.args) or any(e not in entries for e in origins.args) or plans(a,m,t,d,origins.args) is not rows:raise Invalid('foreign composition space')
             b.demands[t]=space
+        if revisions.kind!='tuple' or len(revisions.args)>MAX_DEMANDS*RV.MAX_ROUNDS:raise Invalid('revision space cap')
+        for space in revisions.args:
+            t,d,origins,rows,obs=O.need(space,'compose/revision-space',5)
+            base=b.demands.get(t)
+            if base is None or base.args[1:3]!=(d,origins):raise Invalid('revision base space')
+            parent=verify_observation(a,m,obs,t,origins);key=parent.args[6]
+            if key in b.revisions or sum(s.args[0] is t for s in b.revisions.values())>=RV.MAX_ROUNDS or rows is not revision_candidates(a,m,t,parent,obs.args[4]) or not rows.args:raise Invalid('revision generated space')
+            if any(memo.get(r.args[0]) is not r for r in obs.args[2].args):raise Invalid('revision prefix not checked in runtime')
+            b.revisions[key]=space
         for o in offers.args:
             t,d,origins,plan,i,r,key,edge=O.need(o,'compose/offer',8);space=b.demands.get(t)
             n,=O.need(key,'worklet/id',1);rule,payload,needs=O.need(edge,'agenda/edge',3)
-            if space is None or space.args[1:3]!=(d,origins) or type(i.atom) is not int or not 0<=i.atom<len(space.args[3].args) or space.args[3].args[i.atom] is not plan or key in b.offers or type(n.atom) is not int or not 0<=n.atom<agenda.next_id or rule is not a.symbol('exists-intro') or payload is not a.seq(checked_service(a,m,r,plan.args[1],memo)) or needs.args!=C.checked_premises(a,m,t,rule.atom,payload.args):raise Invalid('foreign composition offer')
+            if i.op=='compose/revised-index':
+                obs,nr=O.need(i,i.op,2);rev=b.revisions.get(obs.args[0].args[6])
+                admitted=rev is not None and rev.args[4] is obs and rev.args[2] is origins and type(nr.atom) is int and 0<=nr.atom<len(rev.args[3].args) and rev.args[3].args[nr.atom].args==(d,plan)
+            else:
+                admitted=space is not None and space.args[1:3]==(d,origins) and type(i.atom) is int and 0<=i.atom<len(space.args[3].args) and space.args[3].args[i.atom] is plan
+            if not admitted or key in b.offers or type(n.atom) is not int or not 0<=n.atom<agenda.next_id or rule is not a.symbol('exists-intro') or payload is not a.seq(checked_service(a,m,r,plan.args[1],memo)) or needs.args!=C.checked_premises(a,m,t,rule.atom,payload.args):raise Invalid('foreign composition offer')
             b.offers[key]=o
         for u in uses.args:
             o,r=O.need(u,'compose/use',2);key=o.args[6]
@@ -261,9 +351,11 @@ class Book:
             key=o.args[6]
             if b.offers.get(key) is not o or key in b.used or key in b.retired:raise Invalid('foreign composition retirement')
             b.retired[key]=o
+        for key,space in b.revisions.items():
+            if b.retired.get(key) is not space.args[4].args[0]:raise Invalid('revision parent not retired')
         for key,o in b.offers.items():
             j=agenda.jobs.get(key)
             if j is None:
                 if key not in b.used and key not in b.retired:raise Invalid('missing composed outcome')
-            elif key in b.used or key in b.retired or j.task is not o.args[0] or j.kind!='edge' or j.lane!='compose' or j.state.args[0] is not o.args[7]:raise Invalid('foreign composed worklet')
+            elif key in b.used or key in b.retired or j.task is not o.args[0] or j.kind!='edge' or j.lane!=offer_lane(o) or j.state.args[0] is not o.args[7]:raise Invalid('foreign composed worklet')
         return b
