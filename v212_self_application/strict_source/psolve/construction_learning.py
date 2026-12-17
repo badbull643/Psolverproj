@@ -161,6 +161,23 @@ def induced_origin(a,m,p,use,examples,prior,bundles):
     return a.call('definition/choice-origin-induced',r,program,p,use)
 
 
+def graph_origin(a,m,p,use,examples,prior,bundles):
+    from . import graph_interfaces as GI, durable_fragments as DF
+    inherited,receipt=O.need(use,'graph/use',2)
+    ix,ie=catalogue_parts(inherited);ib=DF.catalogue_bundles(inherited)
+    if not ie or tuple(examples[:len(ix)])!=ix or tuple(prior[:len(ie)])!=ie or tuple(bundles[:len(ib)])!=ib:
+        raise Invalid('graph foreign prior catalogue')
+    g,r,payload=source(a,m,p)
+    plan,returns,proof=O.need(receipt,'graph/execution',3)
+    t=C.task(a,g)
+    if proof is not p or plan.args[0] is not t or GI.execute(a,m,t,inherited,plan) is not receipt:
+        raise Invalid('graph unconsumed proof receipt')
+    code=plan.args[3]
+    program=a.call('definition/B-construction',shape(a,m,g),GD.wrap(a,code),shape(a,m,payload))
+    if execute(a,m,program,g) is not payload:raise Invalid('graph construction rehearsal')
+    return a.call('definition/choice-origin-graph',r,program,p,use)
+
+
 def catalogue_parts(c):
     fields=O.need(c,'session/choices')
     if len(fields) not in (2,3):raise Invalid('choice catalogue arity')
@@ -185,7 +202,7 @@ def verify_catalogue(a,m,c,cap):
     from . import durable_fragments as DF
     bundles=DF.catalogue_bundles(c)
     for e in entries:
-        if e.op not in ('definition/choice-origin','definition/choice-origin-single','definition/choice-origin-composed','definition/choice-origin-induced'):raise Invalid('foreign choice origin')
+        if e.op not in ('definition/choice-origin','definition/choice-origin-single','definition/choice-origin-composed','definition/choice-origin-induced','definition/choice-origin-graph'):raise Invalid('foreign choice origin')
         rule,program,p,q=O.need(e,e.op,4)
         if (rule,program) in names or p not in examples:raise Invalid('unrehearsed construction origin')
         if e.op=='definition/choice-origin':
@@ -194,6 +211,8 @@ def verify_catalogue(a,m,c,cap):
             if single_origin(a,m,p,q) is not e:raise Invalid('unrehearsed single construction origin')
         elif e.op=='definition/choice-origin-induced':
             if induced_origin(a,m,p,q,examples[:examples.index(p)],prior,bundles) is not e:raise Invalid('unrehearsed induced construction origin')
+        elif e.op=='definition/choice-origin-graph':
+            if graph_origin(a,m,p,q,examples[:examples.index(p)],prior,bundles) is not e:raise Invalid('unrehearsed graph construction origin')
         elif composed_origin(a,m,p,q,prior) is not e:raise Invalid('unrehearsed composed construction origin')
         names.add((rule,program));prior.append(e)
     if len(c.args)==3:
@@ -203,10 +222,10 @@ def verify_catalogue(a,m,c,cap):
 
 
 class Book:
-    def __init__(self,a,m,cap,enabled=False,durable=False,induced=False):
+    def __init__(self,a,m,cap,enabled=False,durable=False,induced=False,graph=False):
         self.a,self.m,self.cap,self.enabled=a,m,min(cap,MAX_NAMES),enabled
         self.inherited=empty(a);self.examples=[];self.entries=[];self.durable=durable;self.bundles=[];self.bundle_attempts=[]
-        self.offers={};self.used={};self.retired={};self.induced=induced;self.induced_use=None
+        self.offers={};self.used={};self.retired={};self.induced=induced;self.induced_use=None;self.graph_use=None;self.graph=graph
     def catalogue(self):
         return self.a.call('session/choices',self.a.seq(*self.examples),self.a.seq(*self.entries),*((self.a.seq(*self.bundles),) if self.bundles else ()))
     def has_state(self):return bool(self.examples or self.entries or self.offers or self.bundles)
@@ -215,6 +234,7 @@ class Book:
         # Input catalogue is an internally published and verified region;
         # independently rehearse its exact origins before each activation.
         ex,es=verify_catalogue(self.a,self.m,c,self.cap)
+        if not self.graph and any(e.op=='definition/choice-origin-graph' for e in es):raise Invalid('foreign graph origin mode')
         from . import durable_fragments as DF
         bundles=DF.catalogue_bundles(c)
         if bundles and not self.durable:raise Invalid('durable fragments disabled')
@@ -246,6 +266,9 @@ class Book:
                 if not any(z.args[:2]==e.args[:2] for z in self.entries):self.entries.append(e);new.append(e)
             if self.induced_use is not None and self.induced_use.args[1].args[2] is q and len(self.entries)<self.cap:
                 e=induced_origin(a,m,q,self.induced_use,self.examples,self.entries,self.bundles)
+                if not any(z.args[:2]==e.args[:2] for z in self.entries):self.entries.append(e);new.append(e)
+            if self.graph_use is not None and self.graph_use.args[1].args[2] is q and len(self.entries)<self.cap:
+                e=graph_origin(a,m,q,self.graph_use,self.examples,self.entries,self.bundles)
                 if not any(z.args[:2]==e.args[:2] for z in self.entries):self.entries.append(e);new.append(e)
             for old in self.examples:
                 if len(self.entries)>=self.cap:break
@@ -298,10 +321,10 @@ class Book:
             self.retired[j.key]=self.offers[j.key]
     def snapshot(self):
         a=self.a
-        return a.call('library/choice-state',self.inherited,self.catalogue(),a.seq(*self.offers.values()),a.seq(*self.used.values()),a.seq(*self.retired.values()),*((self.induced_use,) if self.induced_use is not None else ()))
+        return a.call('library/choice-state',self.inherited,self.catalogue(),a.seq(*self.offers.values()),a.seq(*self.used.values()),a.seq(*self.retired.values()),*((self.induced_use or self.graph_use,) if self.induced_use is not None or self.graph_use is not None else ()))
     @classmethod
-    def restore(cls,a,m,cap,enabled,wire,memo,agenda,trusted=None,cert=None,durable=False,induced=False):
-        b=cls(a,m,cap,enabled,durable,induced)
+    def restore(cls,a,m,cap,enabled,wire,memo,agenda,trusted=None,cert=None,durable=False,induced=False,graph=False):
+        b=cls(a,m,cap,enabled,durable,induced,graph)
         if wire is None:
             if trusted is not None and trusted is not empty(a):raise Invalid('missing construction inheritance')
             return b
@@ -311,6 +334,7 @@ class Book:
         inherited,cat,offers,uses,retired=fields[:5]
         if inherited is not (trusted if trusted is not None else empty(a)):raise Invalid('unearned inherited construction')
         ix,ie=verify_catalogue(a,m,inherited,cap);ex,es=verify_catalogue(a,m,cat,cap)
+        if not graph and any(e.op=='definition/choice-origin-graph' for e in es):raise Invalid('checkpoint graph origin disabled')
         if ex[:len(ix)]!=ix or es[:len(ie)]!=ie:raise Invalid('changed construction inheritance')
         recent=ex[len(ix):]
         if recent:
@@ -327,11 +351,15 @@ class Book:
             raise Invalid('changed fragment inheritance')
         if any((row.op=='definition/induced-bundle')!=induced for row in bs):raise Invalid('checkpoint foreign interface mode')
         if len(fields)==6:
-            ic,receipt=O.need(fields[5],'induction/use',2)
+            use=fields[5]
+            if use.op=='graph/use' and not graph:raise Invalid('checkpoint graph disabled')
+            ic,receipt=O.need(use,'graph/use' if graph and use.op=='graph/use' else 'induction/use',2)
             if ic is not inherited or cert is None or receipt.args[2] is not cert or key_record(memo,C.task(a,cert.args[0]),cert) is None:
                 raise Invalid('checkpoint induced consuming proof')
-            induced_origin(a,m,cert,fields[5],ix,ie,ib)
-            b.induced_use=fields[5]
+            if use.op=='graph/use':
+                graph_origin(a,m,cert,use,ix,ie,ib);b.graph_use=use
+            else:
+                induced_origin(a,m,cert,use,ix,ie,ib);b.induced_use=use
         b.inherited=inherited;b.examples=list(ex);b.entries=list(es);b.bundles=list(bs)
         if any(z.kind!='tuple' for z in (offers,uses,retired)) or len(offers.args)>MAX_OFFERS:raise Invalid('construction checkpoint bound')
         for o in offers.args:
