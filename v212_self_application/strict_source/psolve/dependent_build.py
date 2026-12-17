@@ -12,7 +12,7 @@ MAX_DEPTH=8
 # V192 reified task names; V128 explicit input/output contract. A service
 # name is the canonical B object containing its entire body, not a host
 # method name, an oracle pointer, or evidence that any call will succeed.
-TYPES=('type/object','type/proof-request','type/return-request','type/receipt','type/name-receipt',
+TYPES=('type/object','type/task-request','type/proof-request','type/return-request','type/receipt','type/name-receipt',
        'type/atom','type/symbol','type/tuple','type/tagged','type/service',
        'type/b-index','type/b-vector','type/observation','type/operation','type/operation-of',
        'type/type','type/callable','type/relation','type/service-request','type/service-result','type/result-of','type/variant','type/numeric-syntax')
@@ -48,7 +48,7 @@ def type_shape(a,t,depth=0):
         q,value=O.need(t,t.op,2)
         # A dependent envelope identifies an existing runtime request.
         # This descriptor alone never opens or certifies that request.
-        if q.op not in ('task/prove','task/return','task/subtask','task/name','task/build','task/service','task/synthesize','task/recursive-call','task/support','task/information','task/representation','task/policy','task/portfolio','task/construction-policy'):
+        if q.op not in ('task/prove','task/return','task/subtask','task/name','task/build','task/service','task/synthesize','task/recursive-call','task/support','task/information','task/representation','task/policy','task/portfolio','task/construction-policy','task/complete','task/completion-information','task/completion-representation','task/completion-population'):
             raise Invalid('dependent result request kind')
         type_shape(a,value,depth+1)
     elif t.op=='type/variant':
@@ -59,6 +59,16 @@ def type_shape(a,t,depth=0):
     else:O.need(t,t.op,0)
 
 
+def public_request_shape(q):
+    for _ in range(MAX_DEPTH):
+        if q.op=='task/subtask':q,=O.need(q,q.op,1)
+        elif q.op=='task/name':q,_=O.need(O.need(q,q.op,1)[0],'claim',2)
+        elif q.op in ('task/prove','task/return','task/service','task/build','task/synthesize','task/support','task/complete','task/completion-information','task/completion-representation','task/completion-population'):
+            O.need(q,q.op,2 if q.op in ('task/prove','task/return','task/completion-information','task/completion-representation','task/completion-population') else 4 if q.op=='task/synthesize' else 3)
+            return q
+        else:raise Invalid('unadmitted public task request type')
+    raise Invalid('public task wrapper depth')
+
 def callable_check(a,t,d):
     types,_,_,ot=template_shape(a,d)
     if t.args!=(types,ot):raise Invalid('callable signature mismatch')
@@ -68,6 +78,8 @@ def typecheck(a,m,t,v,memo,depth=0):
     if depth>=MAX_DEPTH:raise Invalid('structural value type depth')
     if m is not None:m.pay('B_service_typecheck')
     if t.op=='type/object':return
+    if t.op=='type/task-request':
+        public_request_shape(v);return
     if t.op=='type/numeric-syntax':
         if not C.numeric_syntax(a,m if m is not None else a,v):raise Invalid('not closed numeric syntax')
         return
@@ -170,7 +182,7 @@ def instantiate(a,e,args,n,depth=0):
         validate(e,n,depth);return e
     if e.op=='build/project':
         x,i=O.need(e,e.op,2);r=a.call(e.op,instantiate(a,x,args,n,depth+1),i)
-    elif e.op in ('build/name','build/subtask','build/observed-value','build/operation-of'):
+    elif e.op in ('build/name','build/subtask','build/observed-value','build/operation-of','build/resume-completion','build/completion-information','build/completion-representation','build/completion-population'):
         x,=O.need(e,e.op,1);r=a.call(e.op,instantiate(a,x,args,n,depth+1))
     elif e.op=='build/operation-catalogue':
         O.need(e,e.op,0);r=e
@@ -193,13 +205,13 @@ def instantiate(a,e,args,n,depth=0):
     elif e.op=='build/choose-tag':
         x,tag,yes,no=O.need(e,e.op,4)
         r=a.call(e.op,instantiate(a,x,args,n,depth+1),tag,instantiate(a,yes,args,n,depth+1),instantiate(a,no,args,n,depth+1))
-    elif e.op in ('build/checked-return','build/invoke','build/proof-request','build/record','build/define-service','build/typed-invoke','build/typed-value','build/learn-service','build/record-from','build/type','build/synthesize','build/operation-call'):
+    elif e.op in ('build/checked-return','build/invoke','build/proof-request','build/record','build/define-service','build/typed-invoke','build/typed-value','build/learn-service','build/record-from','build/type','build/synthesize','build/operation-call','build/complete'):
         if e.op=='build/record':
             tag,xs=O.need(e,e.op,2)
             if xs.kind!='tuple' or len(xs.args)>MAX_STEPS:raise Invalid('service object bound')
             r=a.call(e.op,tag,a.seq(*(instantiate(a,x,args,n,depth+1) for x in xs.args)))
         else:
-            xs=O.need(e,e.op,2 if e.op in ('build/proof-request','build/typed-value','build/learn-service','build/record-from','build/type') else 4 if e.op in ('build/define-service','build/typed-invoke','build/synthesize') else 3)
+            xs=O.need(e,e.op,2 if e.op in ('build/proof-request','build/typed-value','build/learn-service','build/record-from','build/type','build/complete') else 4 if e.op in ('build/define-service','build/typed-invoke','build/synthesize') else 3)
             r=a.call(e.op,*(instantiate(a,x,args,n,depth+1) for x in xs))
     else:raise Invalid('unsupported service template expression')
     validate(r,n,depth);return r
@@ -223,10 +235,14 @@ def scope_request(a,anchor,q):
         a.pay('B_service_scope_visit')
         if q.op=='task/subtask':q,=O.need(q,q.op,1)
         elif q.op=='task/name':q,_=O.need(O.need(q,q.op,1)[0],'claim',2)
-        elif q.op in ('task/prove','task/return','task/service','task/synthesize'):
-            local=O.need(q,'task/service',3)[0] if q.op=='task/service' else O.need(q,'task/synthesize',4)[0] if q.op=='task/synthesize' else C.claim_task(a,q)
+        elif q.op in ('task/prove','task/return','task/service','task/synthesize','task/support','task/complete'):
+            local=O.need(q,'task/service',3)[0] if q.op=='task/service' else O.need(q,'task/synthesize',4)[0] if q.op=='task/synthesize' else O.need(q,q.op,3)[0] if q.op in ('task/support','task/complete') else C.claim_task(a,q)
             C.validate_task(a,local)
             if C.goal_context(a,anchor)[1] is not C.goal_context(a,local)[1]:raise Invalid('service request foreign proof context')
+            return
+        elif q.op in ('task/completion-information','task/completion-representation','task/completion-population'):
+            local,_=O.need(q,q.op,2);C.validate_task(a,local)
+            if C.goal_context(a,anchor)[1] is not C.goal_context(a,local)[1]:raise Invalid('service feedback foreign scope')
             return
         else:raise Invalid('service request unadmitted kind')
     raise Invalid('service wrapper depth')
@@ -271,7 +287,7 @@ def validate(e,n,depth=0):
         if k.kind!='symbol' or k.atom not in A.SPECS or k.atom in A.DIRECT or xs.kind!='tuple' or len(xs.args)!=len(A.SPECS[k.atom][1]):raise Invalid('B observation syntax')
         for x in xs.args:validate(x,n,depth+1)
         return
-    if e.op in ('build/name','build/subtask','build/observed-value','build/operation-of'):
+    if e.op in ('build/name','build/subtask','build/observed-value','build/operation-of','build/resume-completion','build/completion-information','build/completion-representation','build/completion-population'):
         x,=O.need(e,e.op,1);validate(x,n,depth+1);return
     if e.op=='build/return-request':
         t,x,named=O.need(e,e.op,3);O.need(t,'task/return',2)
@@ -284,8 +300,8 @@ def validate(e,n,depth=0):
         if tag.kind!='symbol' or not tag.atom.startswith('object/'):raise Invalid('structural choice tag')
         for y in (x,yes,no):validate(y,n,depth+1)
         return
-    if e.op in ('build/invoke','build/checked-return','build/proof-request','build/define-service','build/typed-invoke','build/typed-value','build/learn-service','build/record-from','build/type','build/synthesize','build/operation-call'):
-        for x in O.need(e,e.op,2 if e.op in ('build/proof-request','build/typed-value','build/learn-service','build/record-from','build/type') else 4 if e.op in ('build/define-service','build/typed-invoke','build/synthesize') else 3):validate(x,n,depth+1)
+    if e.op in ('build/invoke','build/checked-return','build/proof-request','build/define-service','build/typed-invoke','build/typed-value','build/learn-service','build/record-from','build/type','build/synthesize','build/operation-call','build/complete'):
+        for x in O.need(e,e.op,2 if e.op in ('build/proof-request','build/typed-value','build/learn-service','build/record-from','build/type','build/complete') else 4 if e.op in ('build/define-service','build/typed-invoke','build/synthesize') else 3):validate(x,n,depth+1)
         return
     if e.op=='build/record':
         tag,xs=O.need(e,e.op,2)
@@ -310,6 +326,22 @@ def resolve(a,m,e,rows,memo):
         if e.op=='build/operation-of':return A.from_receipt(a,resolve(a,m,e.args[0],rows,memo),memo)
         anchor,op,args=(resolve(a,m,x,rows,memo) for x in e.args)
         return A.operation_request(a,anchor,op,args,memo)
+    if e.op=='build/completion-population':
+        from . import completion_population as PF
+        rs=resolve(a,m,e.args[0],rows,memo)
+        if rs.kind!='tuple' or not rs.args:raise Invalid('population input vector')
+        q,_,_=checked(rs.args[0],memo)
+        return PF.request(a,O.need(q,'task/complete',3)[0],rs.args)
+    if e.op in ('build/completion-information','build/completion-representation'):
+        from . import completion_feedback as CF
+        r=resolve(a,m,e.args[0],rows,memo);checked(r,memo)
+        return CF.info_task(a,r) if e.op=='build/completion-information' else CF.rep_task(a,r)
+    if e.op in ('build/complete','build/resume-completion'):
+        from . import completion_tasks as CT
+        if e.op=='build/resume-completion':return CT.resume(a,m,resolve(a,m,e.args[0],rows,memo),memo)
+        plan,prefix=(resolve(a,m,x,rows,memo) for x in e.args)
+        if prefix.kind!='tuple':raise Invalid('completion prefix vector')
+        q=CT.request(a,plan,prefix.args);CT.parts(a,m,q,memo);return q
     if e.op=='build/literal':return e.args[0]
     if e.op=='build/ref':return rows[e.args[0].atom]
     if e.op=='build/project':
@@ -408,7 +440,16 @@ def request_expr(a,m,e,rows,memo):
         elif leaf.op=='task/synthesize':
             from . import construction as GC
             GC.parts(a,leaf,memo);return q
-        elif leaf.op in ('task/prove','task/return','task/build'):return q
+        elif leaf.op=='task/complete':
+            from . import completion_tasks as CT
+            CT.parts(a,m,leaf,memo);return q
+        elif leaf.op in ('task/prove','task/return','task/build','task/support'):return q
+        elif leaf.op=='task/completion-population':
+            from . import completion_population as PF
+            PF.parts(a,a,leaf,memo);return q
+        elif leaf.op in ('task/completion-information','task/completion-representation'):
+            from . import completion_feedback as CF
+            CF.parts(a,a,leaf,memo);return q
         else:raise Invalid('unsupported construction request type')
     raise Invalid('construction wrapper depth')
 
@@ -434,6 +475,7 @@ def recursive_service_request(a,t,q):
     for _ in range(MAX_DEPTH):
         if leaf.op=='task/subtask':leaf,=O.need(leaf,'task/subtask',1)
         elif leaf.op=='task/name':leaf,_=O.need(O.need(leaf,'task/name',1)[0],'claim',2)
+        elif leaf.op=='task/complete':leaf=O.need(leaf,'task/complete',3)[1]
         else:break
     if leaf.op!='task/service' or leaf.args[1] is not t.args[1] or leaf is t:return
     if leaf.args[0] is not t.args[0] or len(leaf.args[2].args)!=len(t.args[2].args):
@@ -523,14 +565,14 @@ def abstract_plan(a,t,outtype):
         if e.op=='build/ref':return e
         if e.op=='build/project':return a.call(e.op,go(e.args[0]),e.args[1])
         if e.op=='build/tuple':return a.call(e.op,a.seq(*(go(x) for x in e.args[0].args)))
-        if e.op in ('build/name','build/subtask'):return a.call(e.op,go(e.args[0]))
+        if e.op in ('build/name','build/subtask','build/resume-completion','build/completion-information','build/completion-representation','build/completion-population'):return a.call(e.op,go(e.args[0]))
         if e.op=='build/return-request':return a.call('build/checked-return',operand(e.args[0]),go(e.args[1]),go(e.args[2]))
         if e.op in ('build/record','build/b-observe','build/B-make'):return a.call(e.op,e.args[0],a.seq(*(go(x) for x in e.args[1].args)))
         if e.op=='build/operation-catalogue':return e
         if e.op in ('build/observed-value','build/operation-of'):return a.call(e.op,go(e.args[0]))
         if e.op=='build/choose-tag':return a.call(e.op,go(e.args[0]),e.args[1],go(e.args[2]),go(e.args[3]))
         if e.op=='build/choose-identical':return a.call(e.op,*(go(x) for x in e.args))
-        if e.op in ('build/invoke','build/checked-return','build/proof-request','build/define-service','build/typed-invoke','build/typed-value','build/learn-service','build/record-from','build/type','build/synthesize','build/operation-call'):
+        if e.op in ('build/invoke','build/checked-return','build/proof-request','build/define-service','build/typed-invoke','build/typed-value','build/learn-service','build/record-from','build/type','build/synthesize','build/operation-call','build/complete'):
             return a.call(e.op,*(go(x) for x in e.args))
         raise Invalid('unsupported structural abstraction')
     body=tuple(go(x) for x in steps);result=go(out)

@@ -1,0 +1,46 @@
+{
+  "base_commit": "adc62e31e55bb1aeab78e78d0e2341dbf9a99526",
+  "origins": {
+    "worklets": {
+      "path": "v212_self_application/strict_source/psolve/worklets.py",
+      "sha256": "5cd20290a814ec4eb86c0c72eef91e87d45de1fb81e64b68bf0f771bc0955012"
+    },
+    "task_runtime": {
+      "path": "v212_self_application/strict_source/psolve/task_runtime.py",
+      "sha256": "d4287db81da0a86c7632a6bce06adff2739519e6bd050f3145ca7f51e83ead50"
+    },
+    "dependent_build": {
+      "path": "v212_self_application/strict_source/psolve/dependent_build.py",
+      "sha256": "994138d9e9050202c8bcfbc13af2d56938c1fb4b160b82a3bc0f6f14cdac9295"
+    },
+    "strategy_handoff": {
+      "path": "v212_self_application/strict_source/psolve/strategy_handoff.py",
+      "sha256": "6833d5b036227f91a7cac54eb83482b88ec86d190b6ac1db7bdb8cfb69ced549"
+    },
+    "meta_policy": {
+      "path": "v212_self_application/strict_source/psolve/meta_policy.py",
+      "sha256": "bb54030c4c29b96021d21ed441f383a9e3d3ef44b4123d1cc6df6a9a4deddb2f"
+    },
+    "meta_portfolio": {
+      "path": "v212_self_application/strict_source/psolve/meta_portfolio.py",
+      "sha256": "8602a723778744ac5a20cf51673773969781f5eb5c330fb24fdd60ff4cc0fffa"
+    },
+    "strategy_episode": {
+      "path": "v212_self_application/strict_source/psolve/strategy_episode.py",
+      "sha256": "6a0da2418980a47dd5f2cdee43516cf47f1ade2760052211c988777495aa160c"
+    },
+    "selective_activation": {
+      "path": "v212_self_application/strict_source/psolve/selective_activation.py",
+      "sha256": "612948149a568f88ee41c65571b8eeb8e5d082453d5e5dffca05995b213a245a"
+    },
+    "discovery": {
+      "path": "v212_self_application/strict_source/psolve/discovery.py",
+      "sha256": "98943ae659f958ea801ea008455424bc8e48dc278f3ce07998d4d0bf1d2e8edd"
+    },
+    "worker": {
+      "path": "v212_self_application/strict_source/psolve/worker.py",
+      "sha256": "66d57feab54e7f9c44d244b1b80985059d545ffa1d1c7fe9965a4a16e72c5fd2"
+    }
+  },
+  "implementation": "Reuse active typed TaskRuntime and checked wake/paid-worklet machinery; no archive mathematical code imported. CP39 CP40_NEXT diagnosis is the design origin."
+}

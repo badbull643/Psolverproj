@@ -234,13 +234,13 @@ class Book:
         self.a,self.m=a,m;self.pending={};self.offers=[];self.attempted=[]
     def observe(self,e,j,edge,k,reason):
         a=self.a;m=self.m;t=j.task
-        if len(self.attempted)>=MAX_OFFERS or t in self.attempted or t.op!='task/prove' or j.lane not in ('primitive','context','compose') or reason!='unresolved' or any(q.args[0] is t for q in self.offers):return None
+        if len(self.attempted)>=MAX_OFFERS or t in self.attempted or t.op!='task/prove' or j.lane not in ('primitive','context','compose','compose-revision') or reason!='unresolved' or any(q.args[0] is t for q in self.offers):return None
         r,p,needs=O.need(edge,'agenda/edge',3)
         # Compare distinct inference controls, not successive witness
         # instances or orders of a single local replacement. Those have
         # their own grammar, repair and equivalence economics. This cheap
         # applicability test uses the actually declared head table.
-        if j.lane=='compose' and r.atom!='exists-intro':return None
+        if j.lane in ('compose','compose-revision') and r.atom!='exists-intro':return None
         if j.lane=='primitive':
             head=Q.HEADS.get(r.atom)
             if not isinstance(head,list) or sum(isinstance(h,list) and h[0]==head[0] for h in Q.HEADS.values())<2:return None
@@ -254,7 +254,7 @@ class Book:
                        and w.state.args[0].args[0].atom!='elementary-replace' for w in (e.agenda.jobs[x] for x in jobs)):
                 return None
         elif old is not None and old.args[0].args[1] is r:
-            if j.lane!='compose' or r.atom!='exists-intro' or old.args[0].args[2] is p:return None
+            if j.lane not in ('compose','compose-revision') or r.atom!='exists-intro' or old.args[0].args[2] is p:return None
         end=needs.args[k];failure=e.tasks.unresolved.get(end)
         if failure is None:return None
         # Check membership in the actual observed frontier, not just the

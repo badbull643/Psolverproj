@@ -64,6 +64,11 @@ def compute(a,m,t,memo):
     anchor,record,q,p=parts(a,t)
     if memo.get(q) is not record:raise Invalid('representation requires actual information result')
     boundary,vs,nprofiles=vectors(a,m,p)
+    return a.call('evidence/representation',t,*analyse(a,m,boundary,vs,nprofiles))
+
+def analyse(a,m,boundary,vs,nprofiles):
+    """General structural representation analysis of a supplied route vector.
+    The caller binds the vector to its own checked source evidence."""
     # Projection by forgetting exact request coordinates. Exhaust every
     # paired structural scenario once. If toggling a coordinate can change
     # even one retained route component, forgetting it loses information.
@@ -115,7 +120,7 @@ def compute(a,m,t,memo):
                         interactions.append(a.call('representation/interaction',b,c,a.symbol(label),a.atom(s),a.atom(bits)))
     # Preserve every exact boundary identity and any checked transport
     # receipt in the frozen CP16 record. The quotient is not a task merger.
-    return a.call('evidence/representation',t,projection,quotient,contrast,a.seq(*questions),a.seq(*interactions))
+    return projection,quotient,contrast,a.seq(*questions),a.seq(*interactions)
 
 
 def binding(a,t,p):
