@@ -1,0 +1,34 @@
+Cap 720
+separate cursor max training work 889345 tape [0, 1, 0, 0, 0, 1, 1, 1]
+shared cursor max training work 336052 tape [0, 1, 1, 1, 1, 1, 1, 1]
+arm wins work fees switches resumed mixed_nodes mixed_wins schedules
+fifo 14 133337 0 0 0 0 0 0
+priority 13 133567 0 0 0 0 0 0
+split 15 134056 0 185 0 0 0 0
+separate_alternate 15 134866 0 1313 1121 0 0 1
+separate_tape 15 134686 0 569 377 0 0 1
+separate_live 15 134791 3363 601 409 0 0 3
+shared_alternate 27 129325 0 1257 1065 17701 26 1
+shared_tape 24 128647 0 192 0 26058 24 1
+shared_live 22 129131 3174 338 146 21708 22 7
+shared_live vs split gained 18 lost 11
+shared_live vs shared_alternate gained 4 lost 9
+shared_live vs shared_tape gained 1 lost 3
+shared_live vs separate_live gained 18 lost 11
+Cap 2880
+separate distance min training work 3078335 tape [0, 1, 0, 1, 1, 1, 1, 1]
+shared growth min training work 1080723 tape [0, 1, 1, 1, 1, 1, 1, 1]
+arm wins work fees switches resumed mixed_nodes mixed_wins schedules
+fifo 40 481612 0 0 0 0 0 0
+priority 40 483518 0 0 0 0 0 0
+split 52 476622 0 165 0 0 0 0
+separate_alternate 52 476262 0 1153 968 0 0 1
+separate_tape 42 481026 0 532 347 0 0 1
+separate_live 50 478103 6804 514 329 0 0 44
+shared_alternate 64 454339 0 1105 914 30339 59 1
+shared_tape 58 447021 0 191 0 52620 57 1
+shared_live 58 447276 2667 215 24 51216 57 8
+shared_live vs split gained 29 lost 23
+shared_live vs shared_alternate gained 11 lost 17
+shared_live vs shared_tape gained 0 lost 0
+shared_live vs separate_live gained 31 lost 23
