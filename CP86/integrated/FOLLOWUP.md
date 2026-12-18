@@ -17,3 +17,14 @@ including repeats of structures. No blind, real-world or independent claims.
 Compare both against shared as the follow-up question. Require more correct
 outcomes for an advantage, reporting gains and losses separately along with
 work and every family. Neither study can promote a default automatically.
+
+## Failed launcher and replacement freeze
+
+First invocation at local 4b7235f stopped before any solver call. The launcher
+passed an extra cap argument to evaluate, whose three-argument interface
+uses the original constant. Python raised TypeError (four positional arguments
+given, expected three). Exit 1, zero stdout bytes and zero scored outcomes.
+This replacement checks that the saved cap equals the original constant and
+calls the existing interface correctly. No changes to the generator, seed,
+configuration, learner, evaluator or evidence. Treat the replacement as a
+separate run.

@@ -2,7 +2,7 @@
 from pathlib import Path
 import random,json
 from itertools import product
-from experiment import evaluate,ARMS
+from experiment import evaluate,ARMS,CAP
 from panel import datasets
 
 BASE=Path(__file__).resolve().parent
@@ -77,6 +77,8 @@ def panel():
 
 if __name__=='__main__':
     original=json.loads((BASE/'records.json').read_text())
+    if original["cap"]!=CAP:
+        raise ValueError("cap mismatch")
     rows=panel()
-    print(json.dumps({arm:evaluate(original['state'],rows,arm,original['cap'])
+    print(json.dumps({arm:evaluate(original['state'],rows,arm)
                       for arm in ARMS},separators=(',',':')))
