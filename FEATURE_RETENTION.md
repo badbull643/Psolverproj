@@ -28,3 +28,11 @@ tested live rule from active development. Its evidence remains available
 at [CP86/allocation](CP86/allocation/README.md). Use
 `python3 CP86/allocation/verify_allocation.py` for this experiment.
 Future versions can leave retired mechanisms in Git history.
+
+## CP86 integrated prototype
+
+[Six more entries](CP86/integrated/features.tsv) describe the common B
+runtime and controls. Run `python3 CP86/integrated/verify.py` to reproduce
+the [integrated comparison](CP86/integrated/README.md). Keep the simple
+FIFO control. The new fixed library and combined configuration do not
+earn promotion. Previous experimental schedulers were not reinstated.
