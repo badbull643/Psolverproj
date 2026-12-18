@@ -9,3 +9,13 @@ Daniel's standing request, 18 December 2026. Keep every capability accounted for
 5. Preserve proofs and their scope. A budget miss or an absent route in an observed graph cannot establish a mathematical impossibility. Keep engine-authored changes distinct from external design.
 
 Start with [the CP19 catalogue](v212_self_application/docs/CP19_FEATURE_RECONCILIATION.tsv), [CP23 updates](v212_self_application/docs/CP23_FEATURE_PROGRESS.tsv) and [CP86 register](CP86/features.tsv). Run `python3 CP86/verify.py` from the project root. This checks the inventory, pinned controls and scoped behaviour tests. Run `python3 CP86/verify.py --full` for end-to-end replay in temporary storage. See [the decision record](CP86/README.md) for observed use, failed comparisons and limits. It cannot detect a capability that nobody recorded, or certify all historical behaviours. Add the next checkpoint's register and test command here.
+
+## CP86 cost and self-application extension
+
+The [six new capability entries](CP86/value/features.tsv) extend the existing
+register. Keep the old register and controls pinned. Use
+`python3 CP86/value/verify_value.py` for the combined quick checks or add
+`--full` to regenerate the complete comparison. Retain the wins-only,
+single-application, always-consult and equal-sharing controls. The
+[decision record](CP86/value/README.md) includes failed comparisons and
+zero-use cases. No experiment replaces the default engine by implication.
