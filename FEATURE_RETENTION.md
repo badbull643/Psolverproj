@@ -1,0 +1,11 @@
+# Keep the engine intact between experiments
+
+Daniel's standing request, 18 December 2026. Keep every capability accounted for as the engine develops. A smaller test configuration must never silently become the whole engine.
+
+1. Start from the last integrated revision. Identify the parent, active engine and experiment entry point. Extend the register for every new feature, including the supplied mechanisms and costs.
+2. Test removal by disabling a feature in a named arm. Keep its implementation, evidence, enabled control and restoration command. Record what was disabled, why and for how long. Keep failure cases.
+3. Distinguish present, reachable, invoked, used in a decision and beneficial. Record trigger, direct test, negative case, use counts, changes to decisions and measured payoff separately. Zero activations call for investigation. They do not establish uselessness.
+4. Run the relevant old checks and the new comparison before promoting an experiment. When changing an existing capability retain the previous revision, document the replacement and compare on the same tasks. A regression or missing check must be disclosed. Do not drop an entry to make a check green.
+5. Preserve proofs and their scope. A budget miss or an absent route in an observed graph cannot establish a mathematical impossibility. Keep engine-authored changes distinct from external design.
+
+Start with [the CP19 catalogue](v212_self_application/docs/CP19_FEATURE_RECONCILIATION.tsv), [CP23 updates](v212_self_application/docs/CP23_FEATURE_PROGRESS.tsv) and [CP86 register](CP86/features.tsv). Run `python3 CP86/retain.py` from the project root. This checks the local inventory and pinned controls. It cannot detect a capability that nobody recorded, or certify all historical behaviours. Add the next checkpoint's register and test command here.
