@@ -50,7 +50,7 @@ def leaves(value, path=()):
             yield from leaves(child, path + (i,))
 
 
-def collect(a, pool, tasks, selected=None, *, orders=None):
+def collect(a, pool, tasks, selected=None, *, orders=None, after_task=None):
     """None explores the schema. Otherwise stream only requested reductions."""
     full = selected is None
     sources = {} if full else {name: [] for name, _, _ in selected}
@@ -86,12 +86,19 @@ def collect(a, pool, tasks, selected=None, *, orders=None):
         with monitor(CODES if full else sources, receive):
             if orders is None:
                 orders = [range(len(pool))] * len(tasks)
+            reads = checks = 0
             for task, order in zip(tasks, orders, strict=True):
                 for index in order[:LIMIT]:
                     term = pool[index]
-                    ok, _ = finite.check(a, task, term, Counter())
+                    meter = Counter()
+                    ok, _ = finite.check(a, task, term, meter)
+                    if after_task is not None:
+                        checks += 1
+                        reads += meter['cell_reads']
                     if ok:
                         break
+                if after_task is not None and not after_task(columns, counts, checks, reads):
+                    break
     return {k: tuple(x or 0 for x in col) for k, col in columns.items()}, dict(counts)
 
 
