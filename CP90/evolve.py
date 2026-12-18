@@ -26,14 +26,14 @@ def initial(a):
     return a.atom('index'), a.call('graft', *(a.atom(x) for x in DRAWS[:4]))
 
 
-def edit(a, editor, target, draws):
+def edit(a, editor, target, draws, fields=FIELDS):
     """Interpret graft(position, constructor, left, right) on either program."""
     meta = target.op == 'graft'
     nodes = [(p, n) for p, n in sites(target) if p or not meta]
     env = dict(zip(DRAWS, (*draws, len(nodes)), strict=True))
     pos, op, x, y = (evaluate(arg, env) for arg in editor.args)
     path = nodes[pos % len(nodes)][0]
-    leaves = (*(DRAWS if meta else FIELDS), -1, 0, 1, 2)
+    leaves = (*(DRAWS if meta else fields), -1, 0, 1, 2)
     bank = [n for _, n in nodes] + [a.atom(k) for k in leaves]
     left, right = bank[x % len(bank)], bank[y % len(bank)]
     form = op % (len(OPS) + 1)
@@ -54,7 +54,8 @@ def quality(score):
     return -score['solved'], score['cost']
 
 
-def evolve(a, bench, features, seed, adaptive, budgets=None):
+def evolve(a, bench, features, seed, adaptive, budgets=None, *,
+           fields=FIELDS, ordering=rank, all_slots=False):
     rng = Random(seed)
     extra = Random(seed + 1000)
     parent, editor = initial(a)
@@ -73,10 +74,10 @@ def evolve(a, bench, features, seed, adaptive, budgets=None):
         else:
             draws = draws[:BATCH]
         contests = []
-        for generator in dict.fromkeys(editors):
-            candidates = [parent] + [edit(a, generator, parent, d)
+        for generator in (editors if all_slots else dict.fromkeys(editors)):
+            candidates = [parent] + [edit(a, generator, parent, d, fields)
                                      for d in draws]
-            results = [(bench.run(*rank(child, features))[0], child)
+            results = [(bench.run(*ordering(child, features))[0], child)
                        for child in candidates]
             score, winner = min(results, key=lambda pair: quality(pair[0]))
             # Keep the incumbent on ties. Secondary criterion rewards
