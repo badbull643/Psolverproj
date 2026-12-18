@@ -74,10 +74,13 @@ def distance(t,g):
     return sum(mass(x)+mass(y) for _,x,y in gaps(t,g))
 
 
-def search(case,mode,cap):
+def search(case,mode,cap,rule_order=None):
     a=Arena()
     start,target=make(a,case['start']),make(a,case['goal'])
     rules=[(make(a,l),make(a,r)) for l,r in case['rules']]
+    numbered=list(enumerate(rules))
+    if rule_order is not None:
+        numbered=[numbered[i] for i in rule_order]
     fifo=deque()
     heap=[]
     seen={}
@@ -105,7 +108,7 @@ def search(case,mode,cap):
             return dict(steps=seen[t],witness={k:raw(v) for k,v in env.items()},
                         expansions=work,attempts=attempts)
         for path,obj in sites(t):
-            for j,(l,r) in enumerate(rules):
+            for j,(l,r) in numbered:
                 for rev,(src,dst) in enumerate(((l,r),(r,l))):
                     attempts+=1
                     env={}

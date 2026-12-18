@@ -7,7 +7,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(1, str(HERE.parent / 'CP94'))
-from engine import (Arena, TERMS, Problem, search, source, evaluate, raw, size,
+sys.path.insert(1, str(HERE.parent))
+from CP94.engine import (Arena, TERMS, Problem, search, source, evaluate, raw, size,
                     baseline, OPS, edit, initial, sites)
 
 NAMES = (*TERMS, -1, 0, 1, 2)

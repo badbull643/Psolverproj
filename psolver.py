@@ -41,12 +41,18 @@ def natural(n):
 
 
 class Workspace:
-    def __init__(self, arm='shared', numeric='both', prior=None):
+    def __init__(self, arm='shared', numeric='both', prior=None, learning='off', horizon=1):
         require(numeric in campaign.ARMS)
         self.session = finite.Session.restore(prior) if prior is not None else finite.Session(lab.Arena(), arm, [], bare=True)
         self.a = a = self.session.a
         self.config = a.call('config', a.atom(self.session.arm), a.atom(numeric),
                              a.unpack(prior) if prior else a.atom(None), self.session.seed)
+        self.learning = None
+        self.controller = None
+        if learning != 'off':
+            from CP98.core import Learner, MODES
+            require(learning in MODES, 'invalid CP98 mode')
+            self.learning = Learner(a, learning, natural(horizon))
         self.numbers = campaign.Campaign(a)
         self.numeric = numeric
         self.series = sequence.Research()
@@ -89,7 +95,11 @@ class Workspace:
         require(size <= finite.LIMIT)
         rounds = natural(row.get('slices', 3))
         s.todo.append(task)
-        e = s.step(bool(previous), size, history=previous)
+        if self.controller is None:
+            e = s.step(bool(previous), size, history=previous)
+        else:
+            with self.controller.monitor():
+                e = s.step(bool(previous), size, history=previous, learner=self.controller)
         answer = e.args[3]
         stats = a.value(e.args[4])
         if answer is not a.atom(None):
@@ -160,7 +170,7 @@ class Workspace:
     def integer(self, row):
         a = self.a
         t = engine.goal(a, row['inputs'], row['outputs'])
-        s = self.numbers.solve(t, natural(row.get('cap', 1600)), self.numeric)
+        s = self.numbers.solve(t, natural(row.get('cap', 1600)), self.numeric, learner=self.controller)
         work = dict(work=s.spent, rules=len(s.library.args), counts=dict(s.count))
         if s.answer is None:
             return 'miss', None, work, s.receipt()
@@ -196,7 +206,23 @@ class Workspace:
             count = natural(row['forecast'])
             before, cost = len(r.bank), r.cost
             r.add([data])
-            r.step(cap)
+            if self.controller is None:
+                r.step(cap)
+            else:
+                prior = r.plan
+                options = prior[1:]
+                perm, handle = self.controller.menu([a.datum(t) for t in options])
+                r.plan = ('chain', *(options[i] for i in perm))
+                changes = len(r.changes)
+                r.step(cap)
+                matched = r.events[-1][-1]
+                if len(r.changes) == changes or not r.changes[-1][4]:
+                    r.plan = prior
+                if matched is not None:
+                    for i in perm:
+                        self.controller.attempt(handle, i, options[i] == matched, 1)
+                        if options[i] == matched:
+                            break
             # The outer queue owns unsolved requests.
             r.pending.clear()
             stats = dict(work=r.cost-cost, version=before)
@@ -217,14 +243,22 @@ class Workspace:
                 except ValueError:
                     continue
                 return 'proved', cert, dict(reused=True), b
-            cert, spent = conversion.solve(row, cap)
+            cert, spent = conversion.solve(row, cap, learner=self.controller)
             if cert is not None:
                 self.proofs.append(conversion.learn(a, row, cert))
             return 'proved' if cert is not None else 'miss', cert, dict(expansions=spent), a.datum(cert)
         def holes(t):
             return {u.atom for _, u in lab.sites(lab.make(a, t)) if lab.hole(u)}
         require(not holes(row['start']) and all(holes(x) == holes(y) for x,y in row['rules']))
-        rec = lab.search(row, 'fair', cap)
+        if self.controller is None:
+            rec = lab.search(row, 'fair', cap)
+        else:
+            perm, handle = self.controller.menu([a.datum(rule) for rule in row['rules']])
+            rec = lab.search(row, 'fair', cap, rule_order=perm)
+            used = {step[0] for step in rec['steps'] or []}
+            if rec['attempts']:
+                for i in perm:
+                    self.controller.attempt(handle, i, i in used, rec['expansions'])
         ok = rec['steps'] is not None
         if ok:
             lab.audit(row, rec)
@@ -235,7 +269,12 @@ class Workspace:
         job = self.queue.popleft()
         row = self.row(job)
         kind = row['kind']
+        if self.learning:
+            self.controller = self.learning.begin(kind)
         status, answer, stats, evidence = self.dispatch(row, job)
+        if self.learning:
+            stats['cp98'] = self.learning.finish(job,kind,status)
+            self.controller = None
         self.journal.append(a.call('result', job, a.atom(status), a.datum(answer), a.datum(stats), evidence))
         if job.args[1].atom is not None and status != 'continue':
             parent = next(e.args[0] for e in self.journal if e.op == 'submit'
@@ -256,9 +295,11 @@ class Workspace:
 
     def save(self):
         a = self.a
-        return a.pack(a.call('psolver/v1', self.config, a.seq(*self.journal), a.seq(*self.queue),
-                             self.numbers.library, self.numbers.method, self.numbers.reflection,
-                             a.unpack(self.series.save())))
+        parts = (self.config, a.seq(*self.journal), a.seq(*self.queue), self.numbers.library,
+                 self.numbers.method, self.numbers.reflection, a.unpack(self.series.save()))
+        if self.learning:
+            return a.pack(a.call('psolver/v2', *parts, self.learning.snapshot()))
+        return a.pack(a.call('psolver/v1', *parts))
 
     @classmethod
     def restore(cls, wire):
@@ -266,10 +307,16 @@ class Workspace:
         # generated questions, answers, costs and remaining queue must match.
         a = lab.Arena()
         root = a.unpack(wire)
-        require(root.op == 'psolver/v1', 'expected psolver/v1')
+        require(root.op in ('psolver/v1','psolver/v2'), 'expected psolver checkpoint')
         config, log, *_ = root.args
         arm, numeric, prior, _ = config.args
-        obj = cls(arm.atom, numeric.atom, None if prior is a.atom(None) else a.pack(prior))
+        mode,horizon = 'off',1
+        if root.op == 'psolver/v2':
+            saved = root.args[-1]
+            require(saved.op == 'cp98', 'expected CP98 state')
+            mode,horizon = (x.atom for x in saved.args[:2])
+        obj = cls(arm.atom, numeric.atom, None if prior is a.atom(None) else a.pack(prior),
+                  mode, horizon)
         for e in log.args[len(obj.journal):]:
             job = e.args[0]
             if e.op == 'submit' and job.args[1].atom is None:
@@ -289,6 +336,8 @@ def main():
     source.add_argument('--import-finite', type=Path)
     parser.add_argument('--save', type=Path)
     parser.add_argument('--steps', type=int)
+    parser.add_argument('--learning', choices=('off','frozen','isolated','shared'))
+    parser.add_argument('--horizon', type=int, help='anticipated number of requests for CP93')
     parser.add_argument('--arm', choices=finite.ARMS)
     parser.add_argument('--numeric', choices=campaign.ARMS)
     parser.add_argument('--predict', type=int, help='panel id, tasks file contains bare tables')
@@ -296,14 +345,15 @@ def main():
     if args.steps is not None and args.steps < 0:
         parser.error('steps must be nonnegative')
     if args.state:
-        if args.arm or args.numeric:
+        if args.arm or args.numeric or args.learning or args.horizon is not None:
             parser.error('saved controls cannot be overridden')
         w = Workspace.restore(json.loads(args.state.read_text()))
     else:
         if args.import_finite and args.arm:
             parser.error('imported memory already has a retrieval arm')
         prior = json.loads(args.import_finite.read_text()) if args.import_finite else None
-        w = Workspace(args.arm or 'shared', args.numeric or 'both', prior)
+        w = Workspace(args.arm or 'shared', args.numeric or 'both', prior,
+                      args.learning or 'off', args.horizon if args.horizon is not None else 1)
     batch = json.loads(args.tasks.read_text()) if args.tasks else []
     require(type(batch) is list, 'expected a JSON array')
     if args.predict is not None:

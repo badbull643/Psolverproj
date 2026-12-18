@@ -99,7 +99,7 @@ class Session:
         key=tag,origin if self.arm=='isolated' else '*'
         bank=self.index.get(key,{})
         for t in reversed(bank):yield t,bank[t]
-    def step(self,resume=False,allowance=LIMIT,*,history=None):
+    def step(self,resume=False,allowance=LIMIT,*,history=None,learner=None):
         task=self.todo[0]
         a=self.a
         null=a.atom(None)
@@ -119,11 +119,15 @@ class Session:
         offset=len(checked)
         end=offset+allowance
         answer=null
-        def attempt(t,via,src=-1):
+        def attempt(t,via,src=-1,handle=None,position=None):
             nonlocal answer
             if t in checked:return False
             checked.add(t)
+            if learner is not None:
+                prior=m['cell_reads']+m['cells']
             ok,detail=check(a,task,t,m)
+            if learner is not None:
+                learner.attempt(handle,position,ok,1+m['cell_reads']+m['cells']-prior,detail)
             m['tests']+=1
             if src>=0 and via!='procedure':m['retrieved']+=1
             logs.append(a.call('trial',t,a.atom(ok),a.datum(detail),a.atom(src),a.atom(via)))
@@ -134,8 +138,19 @@ class Session:
                 m['via_'+via]=1
                 if src>=0 and task.op!=self.events[src].args[0].op:m['cross']=1
             return ok
-        for t,(src,role) in self.retrieve(task.op,task.op):
-            if attempt(t,role,src) or len(checked)>=min(end,offset+24):break
+        def ranked(stream):
+            if learner is None:
+                for t,source in stream:
+                    yield t,source,None,None
+                return
+            from itertools import islice
+            pending=iter((t,info) for t,info in stream if t not in checked)
+            while block:=list(islice(pending,64)):
+                order,handle=learner.menu([t for t,_ in block])
+                for i in order:
+                    yield *block[i],handle,i
+        for t,(src,role),handle,i in ranked(self.retrieve(task.op,task.op)):
+            if attempt(t,role,src,handle,i) or len(checked)>=min(end,offset+24):break
         if answer is null:
             prim=primitives(a,self.seed)
             queue=deque([(null,-1)]+[(p,-1) for p in prim])
@@ -154,9 +169,9 @@ class Session:
                     m['grammars']+=1
                     key=g,task.op
                     if key not in self.compiled:self.compiled[key]=draw(a,g,task.op)
-                    for t in self.compiled[key]:
+                    for t,_,handle,i in ranked((t,None) for t in self.compiled[key]):
                         m['candidate_visits']+=1
-                        if attempt(t,'procedure' if old>=0 else 'generated',old) or len(checked)==end:break
+                        if attempt(t,'procedure' if old>=0 else 'generated',old,handle,i) or len(checked)==end:break
                     if prog is not null:editlog.append(a.call('edit',prog,g,a.atom(answer is not null)))
                     if answer is not null:break
                 if old<0 and prog is not null and g not in expanded and depth(prog)<3:

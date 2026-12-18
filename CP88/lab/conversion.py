@@ -93,7 +93,7 @@ def check(p,cert):
     require(type(side)==int and side in (0,1) and '?answer' not in str(terms[side]))
     audit(dict(start=terms[side],goal=terms[1-side],rules=equations+p['laws']),cert['proof'])
 
-def solve(p,cap=128):
+def solve(p,cap=128,learner=None):
     validate(p)
     if p['goal'] in p['facts']:
         return {'given':p['facts'].index(p['goal'])},0
@@ -110,6 +110,9 @@ def solve(p,cap=128):
             options.append((i,*item))
     # Try increasingly large subsets. Identical symbols break ties only.
     options.sort(key=lambda x:-len(set(p['facts'][x[0]])&set(p['goal'])))
+    if learner is not None:
+        perm,handle=learner.menu([learner.a.datum(p['facts'][i]) for i,_,_ in options])
+        options=[options[i] for i in perm]
     spent=0
     for size in range(len(options)+1):
         for block in combinations(options,size):
@@ -120,6 +123,10 @@ def solve(p,cap=128):
                           rules=[e for i,path,e in block]+p['laws'])
                 out=search(case,'fair',min(24,cap-spent))
                 spent+=out['expansions']
+                if learner is not None:
+                    for option in block:
+                        learner.attempt(handle,perm[options.index(option)],out['steps'] is not None,
+                                        out['expansions'])
                 if out['steps'] is not None:
                     cert=dict(use=[[i,path] for i,path,e in block],route=route,
                               side=side,proof=out)

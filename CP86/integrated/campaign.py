@@ -15,13 +15,14 @@ class Campaign:
         self.reflection = self.a.atom(None)
         self.selected = 'shared'
 
-    def solve(self,task,cap=1600,arm=None):
+    def solve(self,task,cap=1600,arm=None,learner=None):
         arm = arm or self.selected
         if arm not in ARMS:
             raise ValueError('unknown arm')
         lib = self.library if arm in ('rules','both') else self.a.seq()
         method = self.method if arm in ('policy','both') else self.default
         s = Search(self.a,task,lib,method,arm if arm in ('fifo','plain') else 'shared',cap)
+        s.learner=learner
         s.solve()
         return s
 

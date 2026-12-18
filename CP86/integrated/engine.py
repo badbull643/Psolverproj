@@ -216,14 +216,28 @@ class Search:
                     order.remove(k)
                     order.insert(0,k)
                     break
-        for k in order:
+        learner=getattr(self,'learner',None)
+        if learner is not None:
+            perm,handle=learner.menu([self.nodes[k][1] for k in order[:64]])
+            order=[order[i] for i in perm]+order[64:]
+        for pos,k in enumerate(order):
+            before=self.spent
             for x,y in ([(idx,k)] if idx==k else [(idx,k),(k,idx)]):
                 if (x,y) in self.done:
                     continue
                 self.done.add((x,y))
-                self.propose(x,y,lane)
+                try:
+                    self.propose(x,y,lane)
+                except StopIteration:
+                    if learner is not None and pos<len(perm):
+                        learner.attempt(handle,perm[pos],False,self.spent-before)
+                    raise
                 if self.answer is not None:
+                    if learner is not None and pos<len(perm):
+                        learner.attempt(handle,perm[pos],True,self.spent-before)
                     return
+            if learner is not None and pos<len(perm) and self.spent>before:
+                learner.attempt(handle,perm[pos],False,self.spent-before)
 
     def solve(self):
         bad=conflict(self.xs,self.ys)
