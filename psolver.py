@@ -49,7 +49,10 @@ class Workspace:
                              a.unpack(prior) if prior else a.atom(None), self.session.seed)
         self.learning = None
         self.controller = None
-        if learning != 'off':
+        if learning == 'adaptive':
+            from CP99.router import Router
+            self.learning = Router(a, natural(horizon))
+        elif learning != 'off':
             from CP98.core import Learner, MODES
             require(learning in MODES, 'invalid CP98 mode')
             self.learning = Learner(a, learning, natural(horizon))
@@ -269,10 +272,16 @@ class Workspace:
         job = self.queue.popleft()
         row = self.row(job)
         kind = row['kind']
-        if self.learning:
+        adaptive = self.learning and self.learning.mode == 'adaptive'
+        if adaptive:
+            self.controller = self.learning.prepare(self,kind)
+        elif self.learning:
             self.controller = self.learning.begin(kind)
         status, answer, stats, evidence = self.dispatch(row, job)
-        if self.learning:
+        if adaptive:
+            stats['cp98'] = self.learning.complete(job,kind,status,stats)
+            self.controller = None
+        elif self.learning:
             stats['cp98'] = self.learning.finish(job,kind,status)
             self.controller = None
         self.journal.append(a.call('result', job, a.atom(status), a.datum(answer), a.datum(stats), evidence))
@@ -313,7 +322,7 @@ class Workspace:
         mode,horizon = 'off',1
         if root.op == 'psolver/v2':
             saved = root.args[-1]
-            require(saved.op == 'cp98', 'expected CP98 state')
+            require(saved.op in ('cp98','cp99'), 'expected learning state')
             mode,horizon = (x.atom for x in saved.args[:2])
         obj = cls(arm.atom, numeric.atom, None if prior is a.atom(None) else a.pack(prior),
                   mode, horizon)
@@ -336,7 +345,7 @@ def main():
     source.add_argument('--import-finite', type=Path)
     parser.add_argument('--save', type=Path)
     parser.add_argument('--steps', type=int)
-    parser.add_argument('--learning', choices=('off','frozen','isolated','shared'))
+    parser.add_argument('--learning', choices=('off','frozen','isolated','shared','adaptive'))
     parser.add_argument('--horizon', type=int, help='anticipated number of requests for CP93')
     parser.add_argument('--arm', choices=finite.ARMS)
     parser.add_argument('--numeric', choices=campaign.ARMS)
