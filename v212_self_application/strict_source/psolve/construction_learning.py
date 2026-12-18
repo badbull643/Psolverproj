@@ -144,6 +144,60 @@ def composed_origin(a,m,p,use,entries):
     return a.call('definition/choice-origin-composed',r,program,p,use)
 
 
+def induced_origin(a,m,p,use,examples,prior,bundles):
+    from . import induced_interfaces as IF, durable_fragments as DF
+    inherited,receipt=O.need(use,'induction/use',2)
+    ix,ie=catalogue_parts(inherited);ib=DF.catalogue_bundles(inherited)
+    if not ib or tuple(examples[:len(ix)])!=ix or tuple(prior[:len(ie)])!=ie or tuple(bundles[:len(ib)])!=ib:
+        raise Invalid('induction foreign prior catalogue')
+    g,r,payload=source(a,m,p)
+    plan,receipts,proof=O.need(receipt,'induction/execution',3)
+    t=C.task(a,g)
+    if proof is not p or plan.args[0] is not t or plan not in IF.plans(a,m,t,inherited).args or IF.execute(a,m,t,inherited,plan) is not receipt:
+        raise Invalid('induction unconsumed proof receipt')
+    code=plan.args[2]
+    program=a.call('definition/B-construction',shape(a,m,g),GD.wrap(a,code),shape(a,m,payload))
+    if execute(a,m,program,g) is not payload:raise Invalid('induction construction rehearsal')
+    return a.call('definition/choice-origin-induced',r,program,p,use)
+
+
+def graph_origin(a,m,p,use,examples,prior,bundles):
+    from . import graph_interfaces as GI, durable_fragments as DF
+    inherited,receipt=O.need(use,'graph/use',2)
+    ix,ie=catalogue_parts(inherited);ib=DF.catalogue_bundles(inherited)
+    if not ie or tuple(examples[:len(ix)])!=ix or tuple(prior[:len(ie)])!=ie or tuple(bundles[:len(ib)])!=ib:
+        raise Invalid('graph foreign prior catalogue')
+    g,r,payload=source(a,m,p)
+    plan,returns,proof=O.need(receipt,'graph/execution',3)
+    t=C.task(a,g)
+    if proof is not p or plan.args[0] is not t or GI.execute(a,m,t,inherited,plan) is not receipt:
+        raise Invalid('graph unconsumed proof receipt')
+    code=plan.args[3]
+    program=a.call('definition/B-construction',shape(a,m,g),GD.wrap(a,code),shape(a,m,payload))
+    if execute(a,m,program,g) is not payload:raise Invalid('graph construction rehearsal')
+    return a.call('definition/choice-origin-graph',r,program,p,use)
+
+
+def cut_origin(a,m,p,use,examples,prior,bundles):
+    from . import cut_interfaces as CI,durable_fragments as DF
+    inherited,receipt=O.need(use,'cut/use',2)
+    ix,ie=catalogue_parts(inherited);ib=DF.catalogue_bundles(inherited)
+    if not ie or tuple(examples[:len(ix)])!=ix or tuple(prior[:len(ie)])!=ie or tuple(bundles[:len(ib)])!=ib:
+        raise Invalid('cut foreign prior catalogue')
+    g,r,payload=source(a,m,p)
+    plan,returns,proof=O.need(receipt,'cut/execution',3)
+    t=C.task(a,g)
+    if proof is not p or plan.args[0] is not t or type(plan.args[7].atom) is not bool or CI.execute(a,m,t,inherited,plan) is not receipt:
+        raise Invalid('cut unconsumed proof receipt')
+    program=a.call('definition/B-construction',shape(a,m,g),GD.wrap(a,plan.args[2]),shape(a,m,payload))
+    if execute(a,m,program,g) is not payload:raise Invalid('cut construction rehearsal')
+    return a.call('definition/choice-origin-cut',r,program,p,use)
+
+def check_cut_mode(entries,cut,wide):
+    for e in entries:
+        if e.op=='definition/choice-origin-cut' and (not cut or (e.args[3].args[1].args[0].args[7].atom and not wide)):
+            raise Invalid('foreign cut origin mode')
+
 def catalogue_parts(c):
     fields=O.need(c,'session/choices')
     if len(fields) not in (2,3):raise Invalid('choice catalogue arity')
@@ -165,14 +219,22 @@ def verify_catalogue(a,m,c,cap):
     for p in examples:source(a,m,p)
     if len({p.args[0] for p in examples})!=len(examples):raise Invalid('duplicate construction source goals')
     names=set();prior=[]
+    from . import durable_fragments as DF
+    bundles=DF.catalogue_bundles(c)
     for e in entries:
-        if e.op not in ('definition/choice-origin','definition/choice-origin-single','definition/choice-origin-composed'):raise Invalid('foreign choice origin')
+        if e.op not in ('definition/choice-origin','definition/choice-origin-single','definition/choice-origin-composed','definition/choice-origin-induced','definition/choice-origin-graph','definition/choice-origin-cut'):raise Invalid('foreign choice origin')
         rule,program,p,q=O.need(e,e.op,4)
         if (rule,program) in names or p not in examples:raise Invalid('unrehearsed construction origin')
         if e.op=='definition/choice-origin':
             if q not in examples or examples.index(p)>=examples.index(q) or origin(a,m,p,q) is not e:raise Invalid('unrehearsed construction origin')
         elif e.op=='definition/choice-origin-single':
             if single_origin(a,m,p,q) is not e:raise Invalid('unrehearsed single construction origin')
+        elif e.op=='definition/choice-origin-induced':
+            if induced_origin(a,m,p,q,examples[:examples.index(p)],prior,bundles) is not e:raise Invalid('unrehearsed induced construction origin')
+        elif e.op=='definition/choice-origin-graph':
+            if graph_origin(a,m,p,q,examples[:examples.index(p)],prior,bundles) is not e:raise Invalid('unrehearsed graph construction origin')
+        elif e.op=='definition/choice-origin-cut':
+            if cut_origin(a,m,p,q,examples[:examples.index(p)],prior,bundles) is not e:raise Invalid('unrehearsed cut construction origin')
         elif composed_origin(a,m,p,q,prior) is not e:raise Invalid('unrehearsed composed construction origin')
         names.add((rule,program));prior.append(e)
     if len(c.args)==3:
@@ -182,10 +244,10 @@ def verify_catalogue(a,m,c,cap):
 
 
 class Book:
-    def __init__(self,a,m,cap,enabled=False,durable=False):
+    def __init__(self,a,m,cap,enabled=False,durable=False,induced=False,graph=False,cut=False,cut_wide=False):
         self.a,self.m,self.cap,self.enabled=a,m,min(cap,MAX_NAMES),enabled
         self.inherited=empty(a);self.examples=[];self.entries=[];self.durable=durable;self.bundles=[];self.bundle_attempts=[]
-        self.offers={};self.used={};self.retired={}
+        self.offers={};self.used={};self.retired={};self.induced=induced;self.induced_use=None;self.graph_use=None;self.graph=graph;self.cut_use=None;self.cut=cut;self.cut_wide=cut_wide
     def catalogue(self):
         return self.a.call('session/choices',self.a.seq(*self.examples),self.a.seq(*self.entries),*((self.a.seq(*self.bundles),) if self.bundles else ()))
     def has_state(self):return bool(self.examples or self.entries or self.offers or self.bundles)
@@ -194,9 +256,12 @@ class Book:
         # Input catalogue is an internally published and verified region;
         # independently rehearse its exact origins before each activation.
         ex,es=verify_catalogue(self.a,self.m,c,self.cap)
+        check_cut_mode(es,self.cut,self.cut_wide)
+        if not self.graph and any(e.op=='definition/choice-origin-graph' for e in es):raise Invalid('foreign graph origin mode')
         from . import durable_fragments as DF
         bundles=DF.catalogue_bundles(c)
         if bundles and not self.durable:raise Invalid('durable fragments disabled')
+        if any((b.op=='definition/induced-bundle')!=self.induced for b in bundles):raise Invalid('foreign interface catalogue mode')
         self.inherited=c;self.examples=list(ex);self.entries=list(es);self.bundles=list(bundles)
     def observe_tree(self,p,memo,goal_uses=(),composed_uses=()):
         if not self.enabled or not self.cap:return ()
@@ -222,6 +287,15 @@ class Book:
                 try:e=composed_origin(a,m,q,use,self.entries)
                 except Invalid:continue
                 if not any(z.args[:2]==e.args[:2] for z in self.entries):self.entries.append(e);new.append(e)
+            if self.induced_use is not None and self.induced_use.args[1].args[2] is q and len(self.entries)<self.cap:
+                e=induced_origin(a,m,q,self.induced_use,self.examples,self.entries,self.bundles)
+                if not any(z.args[:2]==e.args[:2] for z in self.entries):self.entries.append(e);new.append(e)
+            if self.graph_use is not None and self.graph_use.args[1].args[2] is q and len(self.entries)<self.cap:
+                e=graph_origin(a,m,q,self.graph_use,self.examples,self.entries,self.bundles)
+                if not any(z.args[:2]==e.args[:2] for z in self.entries):self.entries.append(e);new.append(e)
+            if self.cut_use is not None and self.cut_use.args[1].args[2] is q and len(self.entries)<self.cap:
+                e=cut_origin(a,m,q,self.cut_use,self.examples,self.entries,self.bundles)
+                if not any(z.args[:2]==e.args[:2] for z in self.entries):self.entries.append(e);new.append(e)
             for old in self.examples:
                 if len(self.entries)>=self.cap:break
                 try:e=origin(a,m,old,q)
@@ -231,11 +305,11 @@ class Book:
             self.examples.append(q)
         self.bundle_attempts=[]
         if self.durable:
-            from . import durable_fragments as DF
+            from . import durable_fragments as DF, induced_interfaces as IF
             for e in new:
                 if len(self.bundles)>=DF.MAX_BUNDLES:break
                 before=m.paid
-                try:b=DF.compile_origin(a,m,e);reason='' if b is not None else 'unsupported construction origin'
+                try:b=(IF if self.induced else DF).compile_origin(a,m,e);reason='' if b is not None else 'unsupported construction origin'
                 except Invalid as exc:b=None;reason=str(exc)
                 self.bundle_attempts.append((e,b,reason,m.paid-before))
                 if b is not None:self.bundles.append(b)
@@ -273,17 +347,21 @@ class Book:
             self.retired[j.key]=self.offers[j.key]
     def snapshot(self):
         a=self.a
-        return a.call('library/choice-state',self.inherited,self.catalogue(),a.seq(*self.offers.values()),a.seq(*self.used.values()),a.seq(*self.retired.values()))
+        return a.call('library/choice-state',self.inherited,self.catalogue(),a.seq(*self.offers.values()),a.seq(*self.used.values()),a.seq(*self.retired.values()),*((self.induced_use or self.graph_use or self.cut_use,) if self.induced_use is not None or self.graph_use is not None or self.cut_use is not None else ()))
     @classmethod
-    def restore(cls,a,m,cap,enabled,wire,memo,agenda,trusted=None,cert=None,durable=False):
-        b=cls(a,m,cap,enabled,durable)
+    def restore(cls,a,m,cap,enabled,wire,memo,agenda,trusted=None,cert=None,durable=False,induced=False,graph=False,cut=False,cut_wide=False):
+        b=cls(a,m,cap,enabled,durable,induced,graph,cut,cut_wide)
         if wire is None:
             if trusted is not None and trusted is not empty(a):raise Invalid('missing construction inheritance')
             return b
         if not enabled:raise Invalid('construction checkpoint disabled')
-        inherited,cat,offers,uses,retired=O.need(wire,'library/choice-state',5)
+        fields=O.need(wire,'library/choice-state')
+        if len(fields) not in ((5,6) if induced else (5,)):raise Invalid('construction checkpoint arity')
+        inherited,cat,offers,uses,retired=fields[:5]
         if inherited is not (trusted if trusted is not None else empty(a)):raise Invalid('unearned inherited construction')
         ix,ie=verify_catalogue(a,m,inherited,cap);ex,es=verify_catalogue(a,m,cat,cap)
+        check_cut_mode(es,cut,cut_wide)
+        if not graph and any(e.op=='definition/choice-origin-graph' for e in es):raise Invalid('checkpoint graph origin disabled')
         if ex[:len(ix)]!=ix or es[:len(ie)]!=ie:raise Invalid('changed construction inheritance')
         recent=ex[len(ix):]
         if recent:
@@ -298,6 +376,21 @@ class Book:
         ib=DF.catalogue_bundles(inherited);bs=DF.catalogue_bundles(cat)
         if bs[:len(ib)]!=ib or (bs and not durable) or any(row.args[0] not in es[len(ie):] for row in bs[len(ib):]):
             raise Invalid('changed fragment inheritance')
+        if any((row.op=='definition/induced-bundle')!=induced for row in bs):raise Invalid('checkpoint foreign interface mode')
+        if len(fields)==6:
+            use=fields[5]
+            if use.op=='graph/use' and not graph:raise Invalid('checkpoint graph disabled')
+            if use.op=='cut/use' and not cut:raise Invalid('checkpoint cut disabled')
+            ic,receipt=O.need(use,use.op if use.op in ('graph/use','cut/use') else 'induction/use',2)
+            if ic is not inherited or cert is None or receipt.args[2] is not cert or key_record(memo,C.task(a,cert.args[0]),cert) is None:
+                raise Invalid('checkpoint induced consuming proof')
+            if use.op=='cut/use':
+                if receipt.args[0].args[7].atom and not cut_wide:raise Invalid('checkpoint wider cut disabled')
+                cut_origin(a,m,cert,use,ix,ie,ib);b.cut_use=use
+            elif use.op=='graph/use':
+                graph_origin(a,m,cert,use,ix,ie,ib);b.graph_use=use
+            else:
+                induced_origin(a,m,cert,use,ix,ie,ib);b.induced_use=use
         b.inherited=inherited;b.examples=list(ex);b.entries=list(es);b.bundles=list(bs)
         if any(z.kind!='tuple' for z in (offers,uses,retired)) or len(offers.args)>MAX_OFFERS:raise Invalid('construction checkpoint bound')
         for o in offers.args:

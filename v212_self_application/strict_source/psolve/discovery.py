@@ -19,14 +19,14 @@ from .alias_evidence import AliasEvidence
 from .program_kernel import Invalid
 from .residual_unified import Stop
 from . import completion_tasks as CT, completion_feedback as CF, completion_population as PF
-from . import proof_transfer as PT, durable_fragments as DF
+from . import proof_transfer as PT, durable_fragments as DF, induced_interfaces as IF, hypothesis_runtime as HR, cold_runtime as CR, cold_composition as CC, graph_interfaces as GI, cut_interfaces as CI
 
 
 class Discovery:
     def __init__(self,a,m,task,config):
         self.a,self.m,self.task,self.config=a,m,task,config
         a.evidence_enabled=config.get('structural_representation_optimization',True)
-        self.choices=CL.Book(a,m,config['library_cap'],config.get('construction_learning',False),config.get('durable_fragments',False))
+        self.choices=CL.Book(a,m,config['library_cap'],config.get('construction_learning',False),config.get('durable_fragments',False),config.get('induced_interfaces',False),config.get('graph_interfaces',False),config.get('cut_interfaces',False),config.get('cut_wide',False))
         self.goal_choices=GD.Book(a,m,config.get('goal_construction',False))
         self.composed_choices=CO.Book(a,m,config.get('construction_composition',False),config.get('construction_revision',False))
         self.growth=None;self.learn=L.Programs(a,m,config['library_cap']);self.recursive=R.Book(a,m);self.information=I.Book(a,m);self.services=SL.Book(a,m,config['library_cap'])
@@ -59,6 +59,11 @@ class Discovery:
     def log(self,event):self.events.append(event)
 
     def revision(self):return len(self.learn.entries)+len(self.growth.defs)+len(self.recursive.entries)
+
+    def proof_plans(self,t):
+        a,m,cat=self.a,self.m,self.choices.inherited
+        if self.config.get('induced_interfaces',False):return IF.plans(a,m,t,cat,self.config.get('induced_hypotheses',True))
+        return (DF if self.config.get('durable_fragments',False) else PT).plans(a,m,t,cat)
 
     def open_group(self,t,depth,priority):
         a=self.a;g=self.tasks.goal(t);self.m.pay('agenda_open')
@@ -147,12 +152,47 @@ class Discovery:
             # A bounded first opportunity, not pruning: ordinary producers
             # remain ready and compete after the structural priority credit.
             priority+=R.PROBE_CREDIT
+        if self.config.get('cut_interfaces',False) and t is self.root_task and self.choices.inherited is not CL.empty(a):
+            cps=CI.plans(a,self.m,t,self.choices.inherited,self.config.get('cut_wide',False))
+            if cps.args:
+                self.agenda.spawn(t,'cut-transfer','producer',CI.initial(a,cps),priority)
+                priority+=CI.CREDIT
+                self.log(dict(status='cut_transfer_offered',task=a.pack_evidence(t),plans=a.pack_evidence(cps),credit=CI.CREDIT,paid=self.m.paid))
+        transfer_available=False
         if self.config.get('proof_transfer',False) and t is self.root_task and self.choices.inherited is not CL.empty(a):
-            try:plans=(DF if self.config.get('durable_fragments',False) else PT).plans(a,self.m,t,self.choices.inherited)
+            try:plans=self.proof_plans(t)
             except Invalid:plans=a.seq()
             if plans.args:
-                self.agenda.spawn(t,'proof-transfer','producer',a.call('worklet/proof-transfer',plans,a.atom(0)),priority)
+                transfer_available=True
+                if self.config.get('hypothesis_program',False):
+                    state=HR.initial(a,self.m,t,self.choices.inherited,plans,self.config.get('hypothesis_policy',False))
+                    self.agenda.spawn(t,'proof-transfer','producer',state,priority)
+                    self.log(dict(status='hypothesis_policy_selected',task=a.pack_evidence(t),policy=a.pack_evidence(state.args[1]),paid=self.m.paid))
+                    priority+=state.args[1].args[3].atom
+                else:
+                    self.agenda.spawn(t,'proof-transfer','producer',a.call('worklet/proof-transfer',plans,a.atom(0)),priority)
+                    if self.config.get('induced_interfaces',False) and any(not row.args[5].atom for plan in plans.args for row in plan.args[5].args):
+                        # A bounded paid-priority opportunity for actual incomplete interfaces.
+                        # Other worklets remain runnable; no route is pruned.
+                        priority+=IF.PROBE_CREDIT
                 self.log(dict(status='proof_transfer_offered',task=a.pack_evidence(t),plans=a.pack_evidence(plans),paid=self.m.paid))
+        if self.config.get('graph_interfaces',False) and t is self.root_task and self.choices.inherited is not CL.empty(a):
+            gps=GI.plans(a,self.m,t,self.choices.inherited)
+            if gps.args:
+                self.agenda.spawn(t,'graph-transfer','producer',GI.initial(a,gps),priority)
+                priority+=GI.CREDIT
+                self.log(dict(status='graph_transfer_offered',task=a.pack_evidence(t),plans=a.pack_evidence(gps),credit=GI.CREDIT,paid=self.m.paid))
+        cold_space=None
+        if self.config.get('cold_acquisition',False) and t is self.root_task and not transfer_available:
+            cold_space=self.goal_choices.create(t)
+            if cold_space is not None:
+                learn=self.config.get('cold_policy',True)
+                compose=self.config.get('cold_composition',False) and CC.eligible(cold_space)
+                search=CC.initial(a,cold_space,learn,self.config.get('cold_purchase',False)) if compose else CR.initial(a,cold_space,learn)
+                self.agenda.spawn(t,'cold-search','producer',search,priority)
+                credit=CR.credit(cold_space);priority+=credit
+                if compose:self.log(dict(status='cold_composition_offered',task=a.pack_evidence(t),adaptive=self.config.get('cold_purchase',False),paid=self.m.paid))
+                self.log(dict(status='cold_acquisition_offered',task=a.pack_evidence(t),recipes=len(cold_space.args[2].args),credit=credit,learned=self.config.get('cold_policy',True),paid=self.m.paid))
         rules=[]
         for rule in Q.HEADS:
             self.m.pay('agenda_rule_head')
@@ -170,7 +210,7 @@ class Discovery:
             if composed is not None:
                 self.agenda.spawn(t,'compose','producer',a.call('worklet/composed-choice',composed,a.atom(0)),priority)
                 self.log(dict(status='construction_composition_demand',demand=a.pack_evidence(composed.args[1]),plans=len(composed.args[3].args),paid=self.m.paid))
-            space=self.goal_choices.create(t)
+            space=cold_space or self.goal_choices.create(t)
             if space is not None:
                 self.agenda.spawn(t,'goal','producer',a.call('worklet/goal-choice',space,a.atom(0)),priority)
                 self.log(dict(status='goal_construction_demand',demand=a.pack_evidence(space.args[1]),recipes=len(space.args[2].args),paid=self.m.paid))
@@ -295,6 +335,24 @@ class Discovery:
             if bundle is None:self.log(dict(status='proof_fragment_refused',entry=a.pack_evidence(entry),reason=reason,compilation_paid=cost,paid=m.paid))
             else:self.log(dict(status='proof_fragment_acquired',bundle=a.pack_evidence(bundle),compilation_paid=cost,acquisition_paid=m.paid-start,paid=m.paid))
 
+        if self.config.get('graph_interfaces',False):
+            for e in self.choices.entries:
+                if e.op not in ('definition/choice-origin-single','definition/choice-origin-graph') or e.args[2] is not self.certificate:continue
+                start=m.paid
+                try:g=GI.compile_origin(a,m,e)
+                except Invalid as exc:
+                    self.log(dict(status='graph_interface_refused',entry=a.pack_evidence(e),reason=str(exc),paid=m.paid));continue
+                self.log(dict(status='graph_interface_acquired',graph=a.pack_evidence(g),compilation_paid=m.paid-start,paid=m.paid))
+
+        if self.config.get('cut_interfaces',False):
+            for e in self.choices.entries:
+                if e.op not in ('definition/choice-origin-single','definition/choice-origin-graph','definition/choice-origin-cut') or e.args[2] is not self.certificate:continue
+                start=m.paid
+                try:b=CI.compile_origin(a,m,e)
+                except Invalid as exc:
+                    self.log(dict(status='cut_interface_refused',entry=a.pack_evidence(e),reason=str(exc),paid=m.paid));continue
+                self.log(dict(status='cut_interface_acquired',bundle=a.pack_evidence(b),compilation_paid=m.paid-start,paid=m.paid))
+
     def try_rule(self,j,rule,payload,choice=None,goal=None,composition=None):
         a=self.a;m=self.m;g=self.tasks.goal(j.task)
         m.pay('proof_candidate');self.attempts+=1
@@ -307,7 +365,7 @@ class Discovery:
             self.frontier.append(g,rule,payload,tuple(self.tasks.goal(t) for t in needs))
         else:self.frontier.append_scoped(j.task,rule,payload,needs)
         edge=a.call('agenda/edge',a.symbol(rule),a.seq(*payload),a.seq(*needs))
-        child=self.agenda.spawn(j.task,'choice' if choice is not None else j.lane,'edge',a.call('worklet/edge',edge,a.atom(0)),j.priority)
+        child=self.agenda.spawn(j.task,'choice' if choice is not None else 'goal' if j.lane=='cold-search' and goal is not None else j.lane,'edge',a.call('worklet/edge',edge,a.atom(0)),j.priority)
         if choice is not None:
             o=self.choices.offer(j.task,choice,a.seq(*payload),child)
             self.log(dict(status='construction_choice_proposed',offer=a.pack_evidence(o),paid=m.paid))
@@ -351,19 +409,147 @@ class Discovery:
         j.state=a.call('worklet/goal-choice',space,a.atom(index.atom+1))
         self.try_rule(j,'exists-intro',(value,),goal=(space,recipe))
 
+    def cold_search_step(self,j):
+        a,m=self.a,self.m
+        if j.state.op=='worklet/cold-composed':
+            before=m.paid
+            kind,state,observation,quote,wire=CC.advance(a,m,j.state)
+            if kind=='exhausted':
+                self.finish_job(j,'cold composition bound');return
+            # A measured quote buys only this producer a bounded priority
+            # offset. Other ready worklets remain runnable; no proof is pruned.
+            grant=min(quote,j.priority)
+            j.priority-=grant
+            self.log(dict(status='cold_composition_step',observation=wire,
+                          step=state.args[2].atom,quote=quote,grant=grant,step_paid=m.paid-before,paid=m.paid))
+            j.state=state
+            if kind=='winner':
+                search=CC.winner(state);space=search.args[0]
+                if space.args[1].op=='goal/widen-demand':self.goal_choices.admit_widened(space)
+                j.state=a.call('worklet/cold-deliver',search,a.atom(0),state)
+                self.log(dict(status='cold_candidate_replayed',winner=a.pack_evidence(search.args[4]),paid=m.paid))
+            return
+        if j.state.op=='worklet/cold-search':
+            before=m.paid
+            kind,state,observation=CR.advance(a,m,j.state)
+            if kind=='exhausted':
+                self.finish_job(j,'cold rehearsal bound');return
+            self.log(dict(status='cold_rehearsal_'+observation.op.split('/')[1],observation=a.pack_evidence(observation),
+                          step=state.args[5].atom,step_paid=m.paid-before,paid=m.paid))
+            j.state=state
+            if kind=='winner':
+                j.state=a.call('worklet/cold-deliver',state,a.atom(0))
+                self.log(dict(status='cold_candidate_replayed',winner=a.pack_evidence(state.args[4]),paid=m.paid))
+            return
+        fields=O.need(j.state,'worklet/cold-deliver')
+        if len(fields) not in (2,3):raise Invalid('cold delivery shape')
+        search,index=fields[:2]
+        recipe,needs,proofs,_=CR.winner_parts(a,search)
+        k=index.atom
+        if k==len(needs.args):
+            # Actual ordinary goal offer, with checked TaskRuntime dependencies;
+            # original GD.use_parts verifies the consumed recipe and root proof.
+            if len(self.goal_choices.offers)<GD.MAX_OFFERS:
+                self.try_rule(j,'exists-intro',(recipe.args[1],),goal=(search.args[0],recipe))
+                self.log(dict(status='cold_candidate_handed_off',recipe=a.pack_evidence(recipe),paid=m.paid))
+            self.finish_job(j);return
+        t=needs.args[k]
+        if t in self.tasks.unresolved:
+            # A newly replayed proof is positive evidence allowing reopening.
+            self.tasks.reopen(t);self.fail_scope.pop(t,None)
+        kind,value=self._need_task(j,t)
+        if kind in ('open','pending'):
+            group=self.agenda.groups[t]
+            if 'cold-return' not in group.producers:
+                self.agenda.spawn(t,'cold-return','producer',a.call('worklet/cold-return',j.key,search,a.atom(k)),j.priority)
+            return
+        if kind!='solved':
+            self.finish_job(j,'cold delivery '+kind);return
+        self.log(dict(status='cold_premise_consumed',result=a.pack_evidence(self.tasks.memo[t]),paid=m.paid))
+        j.state=a.call('worklet/cold-deliver',search,a.atom(k+1),*fields[2:])
+
+    def cold_return_step(self,j):
+        a,m=self.a,self.m
+        owner,search,k=O.need(j.state,'worklet/cold-return',3)
+        caller=self.agenda.jobs.get(owner)
+        if caller is None or (caller.state.op!='worklet/cold-deliver' or caller.state.args[:2]!=(search,k)) or self.tasks.links.get(owner)!=(caller.task,j.task):
+            raise Invalid('cold return without consuming task')
+        _,needs,proofs,_=CR.winner_parts(a,search)
+        if needs.args[k.atom] is not j.task:raise Invalid('foreign cold return request')
+        proof=proofs.args[k.atom]
+        C.replay(a,m,j.task,proof)
+        self.settle(j,proof)
+
+    def cut_transfer_step(self,j):
+        a,m=self.a,self.m
+        (status,out,obs),cost=HR.measured(a,m,CI.advance,j.state)
+        self.log(dict(status='cut_transfer_step',outcome=status,observation=a.pack_evidence(obs),step_paid=cost,paid=m.paid))
+        if status in ('active','refused'):j.state=out;return
+        if status=='exhausted':self.finish_job(j);return
+        if status!='checked':raise Invalid('foreign cut outcome')
+        self.settle(j,out.args[2],learned=True)
+        result=self.tasks.memo[j.task]
+        if result.args[2] is not out.args[2]:raise Invalid('cut consumer binding')
+        self.choices.cut_use=a.call('cut/use',self.choices.inherited,out)
+        self.log(dict(status='cut_transfer_used',receipt=a.pack_evidence(out),result=a.pack_evidence(result),paid=m.paid))
+
+    def graph_transfer_step(self,j):
+        a,m=self.a,self.m
+        (status,out,obs),cost=HR.measured(a,m,GI.advance,j.state)
+        self.log(dict(status='graph_transfer_step',outcome=status,observation=a.pack_evidence(obs),step_paid=cost,paid=m.paid))
+        if status in ('active','refused'):j.state=out;return
+        if status=='exhausted':self.finish_job(j);return
+        if status!='checked':raise Invalid('foreign graph outcome')
+        self.settle(j,out.args[2],learned=True)
+        result=self.tasks.memo[j.task]
+        if result.args[2] is not out.args[2]:raise Invalid('graph consumer binding')
+        self.choices.graph_use=a.call('graph/use',self.choices.inherited,out)
+        self.log(dict(status='graph_transfer_used',receipt=a.pack_evidence(out),result=a.pack_evidence(result),paid=m.paid))
+
     def proof_transfer_producer(self,j):
         a,m=self.a,self.m
+        if self.config.get('hypothesis_program',False):
+            self.hypothesis_program_step(j);return
         plans,i=O.need(j.state,'worklet/proof-transfer',2)
         if i.atom>=len(plans.args):self.finish_job(j);return
         plan=plans.args[i.atom];before=m.paid
-        try:receipt=(DF if self.config.get('durable_fragments',False) else PT).execute(a,m,j.task,self.choices.inherited,plan)
+        try:receipt=(IF if self.config.get('induced_interfaces',False) else DF if self.config.get('durable_fragments',False) else PT).execute(a,m,j.task,self.choices.inherited,plan)
         except Invalid as exc:
             j.state=a.call('worklet/proof-transfer',plans,a.atom(i.atom+1))
             self.log(dict(status='proof_transfer_refused',plan=a.pack_evidence(plan),reason=str(exc),execution_paid=m.paid-before,paid=m.paid));return
-        self.log(dict(status='proof_transfer_replayed',receipt=a.pack_evidence(receipt),execution_paid=m.paid-before,paid=m.paid))
+        self.consume_transfer(j,receipt,m.paid-before)
+
+    def hypothesis_program_step(self,j):
+        a,m=self.a,self.m
+        plans,policy,failed,active,spent=O.need(j.state,'worklet/hypothesis-program',5)
+        if active is a.atom(None):
+            plan=HR.pick(a,m,plans,policy,failed)
+            if plan is None:self.finish_job(j);return
+            (status,out,observation),cost=HR.measured(a,m,HR.begin,j.task,self.choices.inherited,plan)
+            self.log(dict(status='hypothesis_candidate_started',plan=a.pack_evidence(plan),observation=a.pack_evidence(observation),step_paid=cost,paid=m.paid))
+        else:
+            plan=active.args[0]
+            (status,out,observation),cost=HR.measured(a,m,HR.advance,active)
+            self.log(dict(status='hypothesis_program_step',observation=a.pack_evidence(observation),step=active.args[7].atom+1,step_paid=cost,paid=m.paid))
+        total=spent.atom+cost
+        if status=='active':
+            j.state=HR.state(a,plans,policy,failed,out,total);return
+        if status=='refused':
+            bad=a.call('hypothesis/refusal-record',out,a.atom(total))
+            j.state=HR.state(a,plans,policy,a.seq(*failed.args,bad),None,0)
+            self.log(dict(status='hypothesis_checked_refusal',refusal=a.pack_evidence(bad),paid=m.paid))
+            self.log(dict(status='proof_transfer_refused',plan=a.pack_evidence(plan),reason=out.args[3].atom,execution_paid=total,paid=m.paid));return
+        if status!='checked':raise Invalid('foreign hypothesis program outcome')
+        self.consume_transfer(j,out,total)
+
+    def consume_transfer(self,j,receipt,execution_paid):
+        a,m=self.a,self.m
+        self.log(dict(status='proof_transfer_replayed',receipt=a.pack_evidence(receipt),execution_paid=execution_paid,paid=m.paid))
         self.settle(j,receipt.args[2],learned=True)
         record=self.tasks.memo[j.task]
         if record.args[2] is not receipt.args[2]:raise Invalid('transfer result binding')
+        if self.config.get('induced_interfaces',False):
+            self.choices.induced_use=a.call('induction/use',self.choices.inherited,receipt)
         self.log(dict(status='proof_transfer_used',receipt=a.pack_evidence(receipt),result=a.pack_evidence(record),paid=m.paid))
 
     def primitive(self,j):
@@ -1481,6 +1667,10 @@ class Discovery:
             if j.lane=='primitive':self.primitive(j)
             elif j.lane=='repair':self.repair_step(j)
             elif j.lane=='proof-transfer':self.proof_transfer_producer(j)
+            elif j.lane=='graph-transfer':self.graph_transfer_step(j)
+            elif j.lane=='cut-transfer':self.cut_transfer_step(j)
+            elif j.lane=='cold-search':self.cold_search_step(j)
+            elif j.lane=='cold-return':self.cold_return_step(j)
             elif j.lane in ('goal','goal-revision'):self.goal_producer(j)
             elif j.lane in ('compose','compose-revision'):self.composition_producer(j)
             elif j.lane=='context':self.context_producer(j)
@@ -1579,12 +1769,13 @@ class Discovery:
             if space.c in obj.contexts or space.c is C.empty(a):raise Invalid('foreign context space')
             obj.contexts[space.c]=space
         obj.agenda=Worklets.restore(a,m,config['frontier_states'],obj.log,agenda,checked_continuations=config.get('checked_continuations',False),memo=obj.tasks.memo)
-        obj.goal_choices=GD.Book.restore(a,m,config.get('goal_construction',False),goal_wire,obj.tasks.memo,obj.agenda,config.get('goal_revision',False),config.get('body_feedback',False))
-        obj.choices=CL.Book.restore(a,m,config['library_cap'],config.get('construction_learning',False),choice_wire,obj.tasks.memo,obj.agenda,trusted_choices,cert,config.get('durable_fragments',False))
+        obj.goal_choices=GD.Book.restore(a,m,config.get('goal_construction',False),goal_wire,obj.tasks.memo,obj.agenda,config.get('goal_revision',False),config.get('body_feedback',False),config.get('cold_composition',False))
+        obj.choices=CL.Book.restore(a,m,config['library_cap'],config.get('construction_learning',False),choice_wire,obj.tasks.memo,obj.agenda,trusted_choices,cert,config.get('durable_fragments',False),config.get('induced_interfaces',False),config.get('graph_interfaces',False),config.get('cut_interfaces',False),config.get('cut_wide',False))
         obj.composed_choices=CO.Book.restore(a,m,config.get('construction_composition',False),composed_wire,obj.tasks.memo,obj.agenda,obj.choices.entries,config.get('construction_revision',False))
         inherited_entries=CL.catalogue_parts(obj.choices.inherited)[1]
         for entry in obj.choices.entries:
             if entry.op=='definition/choice-origin-single' and entry not in inherited_entries and entry.args[3] not in obj.goal_choices.used.values():raise Invalid('unobserved goal construction origin')
+            if entry.op=='definition/choice-origin-induced' and entry not in inherited_entries and entry.args[3] is not obj.choices.induced_use:raise Invalid('unobserved induced construction origin')
             if entry.op=='definition/choice-origin-composed' and entry not in inherited_entries and entry.args[3] not in obj.composed_choices.used.values():raise Invalid('unobserved composed construction origin')
         attempted,job,lease,inc,selection,used=O.need(meta,'meta/state',6);none=a.atom(None)
         if type(attempted.atom) is not bool or type(used.atom) is not bool or type(lease.atom) is not int or not 0<=lease.atom<=M.HORIZON:
@@ -1954,15 +2145,62 @@ class Discovery:
                     rows,=O.need(r.args[1],'result/repair-candidates',1)
                     if i.atom>len(rows.args):raise Invalid('checkpoint repair cursor')
             else:
-                if j.status=='waiting':raise Invalid('producer cannot await proof')
+                if j.status=='waiting' and j.lane!='cold-search':raise Invalid('producer cannot await proof')
                 if j.lane=='primitive':
                     rs,st=O.need(j.state,'worklet/primitive',2)
                     cursor,wcursor,specific,fallback=a.value(st)
                     if rs.kind!='tuple' or type(cursor) is not int or not 0<=cursor<=len(rs.args) or type(wcursor) is not int or wcursor<0 or type(specific) is not bool or type(fallback) is not bool:
                         raise Invalid('checkpoint primitive producer')
+                elif j.lane=='cold-search':
+                    if not config.get('cold_acquisition',False) or j.task is not root_task:
+                        raise Invalid('checkpoint cold acquisition task')
+                    delivery=j.state.op=='worklet/cold-deliver'
+                    fields=O.need(j.state,'worklet/cold-deliver') if delivery else (j.state,None)
+                    if len(fields) not in (2,3):raise Invalid('checkpoint cold delivery shape')
+                    search,k=fields[:2]
+                    space=obj.goal_choices.demands.get(j.task)
+                    if space is None or obj.proof_plans(j.task).args:
+                        raise Invalid('checkpoint cold acquisition origin')
+                    compose=config.get('cold_composition',False) and CC.eligible(space)
+                    if compose:
+                        controller=fields[2] if delivery and len(fields)==3 else j.state
+                        inner=CC.validate(a,m,space,controller,config.get('cold_policy',True),config.get('cold_purchase',False))
+                        if delivery and (inner is not search or not obj.goal_choices.valid_space(j.task,inner.args[0])):
+                            raise Invalid('checkpoint cold composition delivery origin')
+                        active=inner.args[4]
+                    else:
+                        if len(fields)!=2:raise Invalid('checkpoint unexpected cold composition')
+                        active=CR.validate(a,m,space,search,config.get('cold_policy',True))
+                    if delivery:
+                        _,needs,_,_=O.need(active,'cold/winner',4)
+                        if type(k.atom) is not int or not 0<=k.atom<=len(needs.args) or any(q not in obj.tasks.memo for q in needs.args[:k.atom]):
+                            raise Invalid('checkpoint cold delivery cursor')
+                        if k.atom<len(needs.args):need=needs.args[k.atom]
+                    elif active.op=='cold/winner' or j.status=='waiting':
+                        raise Invalid('checkpoint cold search state')
+                elif j.lane=='cold-return':
+                    if not config.get('cold_acquisition',False) or j.status=='waiting':raise Invalid('checkpoint cold return mode')
+                    owner,search,k=O.need(j.state,'worklet/cold-return',3)
+                    caller=obj.agenda.jobs.get(owner)
+                    if caller is None or caller.lane!='cold-search' or caller.task is not root_task or (caller.state.op!='worklet/cold-deliver' or caller.state.args[:2]!=(search,k)) or obj.tasks.links.get(owner)!=(root_task,j.task):
+                        raise Invalid('checkpoint cold return origin')
+                    _,needs,proofs,_=CR.winner_parts(a,search)
+                    if type(k.atom) is not int or not 0<=k.atom<len(needs.args) or needs.args[k.atom] is not j.task:
+                        raise Invalid('checkpoint cold return binding')
+                    C.replay(a,m,j.task,proofs.args[k.atom])
+                elif j.lane=='cut-transfer':
+                    if not config.get('cut_interfaces',False) or j.task is not root_task:raise Invalid('checkpoint cut transfer task')
+                    CI.validate(a,m,j.task,obj.choices.inherited,j.state,config.get('cut_wide',False))
+                elif j.lane=='graph-transfer':
+                    if not config.get('graph_interfaces',False) or j.task is not root_task:raise Invalid('checkpoint graph transfer task')
+                    GI.validate(a,m,j.task,obj.choices.inherited,j.state)
                 elif j.lane=='proof-transfer':
-                    ps,i=O.need(j.state,'worklet/proof-transfer',2)
-                    if not config.get('proof_transfer',False) or j.task is not root_task or ps is not (DF if config.get('durable_fragments',False) else PT).plans(a,m,j.task,obj.choices.inherited) or not ps.args or type(i.atom) is not int or not 0<=i.atom<=len(ps.args):raise Invalid('checkpoint proof transfer producer')
+                    if not config.get('proof_transfer',False) or j.task is not root_task:raise Invalid('checkpoint proof transfer task')
+                    if config.get('hypothesis_program',False):
+                        HR.validate(a,m,j.task,obj.choices.inherited,obj.proof_plans(j.task),j.state,config.get('hypothesis_policy',False))
+                    else:
+                        ps,i=O.need(j.state,'worklet/proof-transfer',2)
+                        if ps is not obj.proof_plans(j.task) or not ps.args or type(i.atom) is not int or not 0<=i.atom<=len(ps.args):raise Invalid('checkpoint proof transfer producer')
                 elif j.lane in ('goal','goal-revision'):
                     space,i=O.need(j.state,'worklet/goal-choice',2)
                     if not obj.goal_choices.valid_space(j.task,space) or j.lane!=('goal-revision' if GD.is_revision(space.args[1]) else 'goal') or type(i.atom) is not int or not 0<=i.atom<=len(space.args[2].args):raise Invalid('checkpoint goal producer')

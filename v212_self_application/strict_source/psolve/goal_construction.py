@@ -23,7 +23,7 @@ def at(source,path):
         source=source.children[i]
     return source
 
-def boundary(a,m,source,base,focus,accept):
+def boundary(a,m,source,base,focus,accept,source_cap=MAX_SEEDS,occurrences=False):
     """Generic B-child boundary around a shared open object.
 
     Visit outer sibling groups before descending into the open subgraph.
@@ -39,17 +39,17 @@ def boundary(a,m,source,base,focus,accept):
         result=x is focus or any(contains(y,d+1) for y in x.children)
         cache[x]=result;return result
     def closed(x,path):
-        if len(rows)>=MAX_SEEDS or len(path)>MAX_DEPTH:return
+        if len(rows)>=source_cap or len(path)>MAX_DEPTH:return
         m.pay('goal_boundary_closed')
         if contains(x,len(path)):return
         ty=accept(x)
         if ty is not None:
-            if x not in seen:
+            if occurrences or x not in seen:
                 seen.add(x);rows.append(a.call('goal/source',a.datum(path),ty))
             return
         for i,y in enumerate(x.children):closed(y,(*path,i))
     def opened(x,path):
-        if x is focus or len(rows)>=MAX_SEEDS:return
+        if x is focus or len(rows)>=source_cap:return
         if len(path)>MAX_DEPTH:raise Invalid('goal open depth')
         open_children=[]
         for i,y in enumerate(x.children):
@@ -62,7 +62,7 @@ def boundary(a,m,source,base,focus,accept):
     opened(root,base)
     return tuple(rows)
 
-def proof_demand(a,m,t):
+def proof_demand(a,m,t,source_cap=MAX_SEEDS,occurrences=False):
     """Narrow live adapter; the tree planner below is domain independent."""
     g,c=O.need(t,'task/prove',2)
     if c is not C.empty(a) or g.op!='term/exists':return None
@@ -71,7 +71,7 @@ def proof_demand(a,m,t):
     def accept(x):
         try:return ty if C.numeric_syntax(a,m,x) else None
         except Invalid:return None
-    sources=boundary(a,m,g,(3,),focus,accept)
+    sources=boundary(a,m,g,(3,),focus,accept,source_cap,occurrences)
     if len(sources)<2:return None
     # This is the existing typed elementary grammar (syntax only).
     # No head is selected on mathematical meaning or desired result.
@@ -79,9 +79,9 @@ def proof_demand(a,m,t):
                     for head,(ins,out) in E.SIGNATURES.items() if out==ty.atom and len(ins)<=MAX_LEAVES))
     return a.call('goal/demand',g,a.seq(*sources),grammar,ty)
 
-def parts(a,m,d):
+def parts(a,m,d,source_cap=MAX_SEEDS):
     source,seeds,grammar,out=O.need(d,'goal/demand',4)
-    if seeds.kind!='tuple' or not 1<=len(seeds.args)<=MAX_SEEDS or grammar.kind!='tuple' or not 1<=len(grammar.args)<=16 or out.kind!='symbol':
+    if seeds.kind!='tuple' or not 1<=len(seeds.args)<=source_cap or grammar.kind!='tuple' or not 1<=len(grammar.args)<=16 or out.kind!='symbol':
         raise Invalid('goal demand shape')
     paths=set()
     for row in seeds.args:
@@ -144,14 +144,14 @@ def plans(a,m,d,limit=MAX_RECIPES):
                     if len(rows)>=limit:return a.seq(*rows)
     return a.seq(*rows)
 
-def verify_code(a,m,d,code,revision=False):
+def verify_code(a,m,d,code,revision=False,widen=False,source_cap=MAX_SEEDS):
     """Check arbitrary recipe against its admitted typed grammar and sources."""
-    source,seeds,grammar,out=parts(a,m,d);used=set();count=0;leaves=0
-    limit=4 if revision else MAX_LEAVES
+    source,seeds,grammar,out=parts(a,m,d,source_cap);used=set();count=0;leaves=0
+    limit=source_cap if source_cap>MAX_SEEDS else 4 if revision or widen else MAX_LEAVES
     def go(e,depth,wanted):
         nonlocal count,leaves
         count+=1;m.pay('goal_recipe_verify')
-        if count>(20 if revision else 16):raise Invalid('goal recipe node bound')
+        if count>(32 if source_cap>MAX_SEEDS else 20 if revision or widen else 16):raise Invalid('goal recipe node bound')
         if depth>limit:raise Invalid('goal recipe depth')
         if e.op=='choice/project':
             path,=O.need(e,e.op,1)
@@ -181,6 +181,9 @@ def verify_proof_demand(a,m,t,d):
 def is_revision(d):return d.op in ('goal/revision-demand','goal/body-demand')
 
 def space_rows(a,m,t,d,limit=None):
+    if d.op=='goal/widen-demand':
+        from . import cold_composition as CC
+        return CC.candidates(a,m,t,d,limit)
     if d.op=='goal/body-demand':
         from . import body_feedback as BF
         return BF.candidates(a,m,t,d,BF.MAX_RECIPES if limit is None else limit)
@@ -191,6 +194,8 @@ def space_rows(a,m,t,d,limit=None):
     return plans(a,m,d,MAX_RECIPES if limit is None else limit)
 
 def recipe_value(a,m,t,d,code):
+    if d.op=='goal/widen-demand':
+        return verify_code(a,m,d.args[0],code,widen=True)
     if d.op=='goal/body-demand':
         from . import body_feedback as BF
         base,_,_=BF.parts(a,m,t,d)
@@ -222,7 +227,7 @@ class Book:
     """Independent candidate worklets and exact consuming proof receipts."""
     def __init__(self,a,m,enabled=False):
         self.a,self.m,self.enabled=a,m,enabled
-        self.demands={};self.revisions={};self.offers={};self.used={};self.retired={};self.blocked={}
+        self.demands={};self.revisions={};self.widened={};self.offers={};self.used={};self.retired={};self.blocked={}
     def create(self,t):
         if not self.enabled or len(self.demands)>=MAX_DEMANDS or t in self.demands:return None
         a,m=self.a,self.m
@@ -251,8 +256,15 @@ class Book:
         if not rows.args:return None
         space=a.call('goal/space',t,d,rows);self.revisions[t]=space
         return space
+    def book_for(self,d):
+        return self.widened if d.op=='goal/widen-demand' else self.revisions if is_revision(d) else self.demands
+    def admit_widened(self,space):
+        t,d,rows=O.need(space,'goal/space',3)
+        if d.op!='goal/widen-demand' or t not in self.demands or t in self.widened or d.args[0] is not self.demands[t].args[1] or space_rows(self.a,self.m,t,d) is not rows:
+            raise Invalid('foreign cold composition space')
+        self.widened[t]=space
     def valid_space(self,t,space):
-        return (self.revisions if is_revision(space.args[1]) else self.demands).get(t) is space
+        return self.book_for(space.args[1]).get(t) is space
     def offer(self,j,space,recipe):
         a,m=self.a,self.m
         t,d,rows=O.need(space,'goal/space',3)
@@ -280,13 +292,17 @@ class Book:
     def has_state(self):return bool(self.demands or self.revisions)
     def snapshot(self):
         a=self.a
-        return a.call('library/goal-choice-state',a.seq(*self.demands.values()),a.seq(*self.offers.values()),a.seq(*self.used.values()),a.seq(*self.retired.values()),a.seq(*self.blocked.values()),*((a.seq(*self.revisions.values()),) if self.revisions else ()))
+        return a.call('library/goal-choice-state',a.seq(*self.demands.values()),a.seq(*self.offers.values()),a.seq(*self.used.values()),a.seq(*self.retired.values()),a.seq(*self.blocked.values()),*((a.seq(*self.revisions.values()),) if self.revisions else ()),*((a.call('library/goal-widened',a.seq(*self.widened.values())),) if self.widened else ()))
     @classmethod
-    def restore(cls,a,m,enabled,s,memo,agenda,revision=False,body=False):
+    def restore(cls,a,m,enabled,s,memo,agenda,revision=False,body=False,widen=False):
         b=cls(a,m,enabled)
         if s is None:return b
         if not enabled:raise Invalid('disabled goal construction checkpoint')
         fields=O.need(s,'library/goal-choice-state')
+        wide=None
+        if len(fields)>5 and fields[-1].op=='library/goal-widened':
+            if not widen:raise Invalid('disabled cold composition checkpoint')
+            wide,=O.need(fields[-1],'library/goal-widened',1);fields=fields[:-1]
         if len(fields) not in ((5,6) if revision else (5,)):raise Invalid('goal checkpoint arity')
         demands,offers,uses,retired,blocked=fields[:5]
         if len(fields)==6:
@@ -308,10 +324,13 @@ class Book:
             verify_proof_demand(a,m,t,d)
             if t in b.demands or plans(a,m,d) is not rows:raise Invalid('foreign goal space')
             b.demands[t]=space
+        if wide is not None:
+            if wide.kind!='tuple' or not 1<=len(wide.args)<=MAX_DEMANDS:raise Invalid('cold composition checkpoint cap')
+            for space in wide.args:b.admit_widened(space)
         for o in offers.args:
             t,d,recipe,key,edge,i=O.need(o,'goal/offer',6)
             n,=O.need(key,'worklet/id',1);r,p,ns=O.need(edge,'agenda/edge',3);code,value=O.need(recipe,'goal/recipe',2)
-            space=(b.revisions if is_revision(d) else b.demands).get(t)
+            space=b.book_for(d).get(t)
             if space is None or space.args[1] is not d or type(i.atom) is not int or not 0<=i.atom<len(space.args[2].args) or space.args[2].args[i.atom] is not recipe or key in b.offers or type(n.atom) is not int or not 0<=n.atom<agenda.next_id or r is not a.symbol('exists-intro') or p is not a.seq(value) or recipe_value(a,m,t,d,code) is not value or ns.args!=C.checked_premises(a,m,t,r.atom,p.args):
                 raise Invalid('foreign goal offer')
             b.offers[key]=o

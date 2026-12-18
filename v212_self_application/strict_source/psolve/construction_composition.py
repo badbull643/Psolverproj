@@ -57,7 +57,7 @@ def lift(a,m,body,source,ty):
     return d,a.seq(*slots),output
 
 def callable_origin(a,m,e):
-    if e.op not in ('definition/choice-origin','definition/choice-origin-single','definition/choice-origin-composed'):
+    if e.op not in ('definition/choice-origin','definition/choice-origin-single','definition/choice-origin-composed','definition/choice-origin-induced'):
         raise Invalid('not acquired constructor origin')
     _,program,p,_=O.need(e,e.op,4)
     g,r,payload,_=O.need(p,'proof/step',4)
