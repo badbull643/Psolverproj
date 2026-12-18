@@ -50,7 +50,7 @@ def leaves(value, path=()):
             yield from leaves(child, path + (i,))
 
 
-def collect(a, pool, tasks, selected=None):
+def collect(a, pool, tasks, selected=None, *, orders=None):
     """None explores the schema. Otherwise stream only requested reductions."""
     full = selected is None
     sources = {} if full else {name: [] for name, _, _ in selected}
@@ -84,8 +84,11 @@ def collect(a, pool, tasks, selected=None):
     # Re-execute the cold search directly. No saved trace is needed.
     if full or selected:
         with monitor(CODES if full else sources, receive):
-            for task in tasks:
-                for index, term in enumerate(pool[:LIMIT]):
+            if orders is None:
+                orders = [range(len(pool))] * len(tasks)
+            for task, order in zip(tasks, orders, strict=True):
+                for index in order[:LIMIT]:
+                    term = pool[index]
                     ok, _ = finite.check(a, task, term, Counter())
                     if ok:
                         break
