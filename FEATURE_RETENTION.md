@@ -51,3 +51,7 @@ Base fa301d8 plus the tracked lab at 2388483. The ten common CP85 files compared
 | Sequence synthesis and mutation | sequence runs CP85 Research with its program bank and shadow evaluation. Demo checks a forecast. | A single job enters at a time. The historical multi-job scheduler and repair remain standalone. No claim of mutation benefit. |
 
 Keep negative results with the implementation. Distinguish presence, activation, use and measured benefit. Record any later omission or retirement and keep a reproducible control. The numeric tie and unresolved panel in CP88/measure.txt are part of this checkpoint.
+
+## CP89 extended campaign
+
+Parent 92eddd8. The engine and defaults are unchanged. [The report](CP89/README.md) records all arms, failures, longer continuation, the externally found witness and the single-example intervention. This campaign exercises finite candidate memory, grammar editing, automatic child requests, observation reuse, integer templates and reflection. CP85 standalone sequence mutation, symbolic proofs and comparison remain available outside its scope. Never replace those capabilities silently with this narrower benchmark. Run python3 CP89/verify.py for record checks and python3 -m unittest test_psolver for the integration tests.

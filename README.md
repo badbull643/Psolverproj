@@ -173,3 +173,4 @@ Archive SHA-256: `a286ae6d2eed01f71409ae1fb0efff958fa9bca76fc0ccecf12e62ee9dfd90
 ## PSolver research checkpoints
 
 - [CP88 integrated engine and reproduction commands](CP88/README.md)
+- [CP89 extended campaign, evidence, and saved states](CP89/README.md)
