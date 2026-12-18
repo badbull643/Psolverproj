@@ -1,0 +1,23 @@
+panel waiting {'initial': 1, 'ambiguity': 1, 'mixed': 1, 'replay': {}, 'child': 2, 'pair': [0, 1]}
+separate continue {'candidate_visits': 187, 'cell_reads': 3463, 'grafts': 15, 'grammars': 6, 'instructions': 7, 'tests': 96}
+separate verified {'candidate_visits': 268, 'cell_reads': 6067, 'grafts': 12, 'grammars': 6, 'instructions': 7, 'previous_tests': 96, 'receipts_scanned': 1, 'solved': 1, 'tests': 77, 'via_generated': 1}
+panel verified {'initial': 1, 'ambiguity': 0, 'mixed': 0, 'replay': {'cell_reads': 296}, 'columns': 1, 'work': 21, 'rules': 0, 'counts': {'mixed_solution': 0, 'reused_solution': 0}, 'reflection_work': 0}
+remaining (label, prediction) [((0, 0), 40), ((0, 1), 314), ((1, 0), 40), ((1, 1), 3700)]
+correct 3740 constant 1 3740
+panel waiting {'initial': 353, 'ambiguity': 353, 'mixed': 2, 'replay': {}, 'child': 2, 'pair': [7, 1]}
+separate continue {'candidate_visits': 187, 'cell_reads': 3463, 'grafts': 15, 'grammars': 6, 'instructions': 7, 'tests': 96}
+separate verified {'candidate_visits': 268, 'cell_reads': 6067, 'grafts': 12, 'grammars': 6, 'instructions': 7, 'previous_tests': 96, 'receipts_scanned': 1, 'solved': 1, 'tests': 77, 'via_generated': 1}
+panel waiting {'initial': 353, 'ambiguity': 337, 'mixed': 2, 'replay': {'cell_reads': 194828}, 'child': 3, 'pair': [54, 1]}
+separate continue {'candidate_visits': 72, 'cell_reads': 3996, 'grammars': 1, 'instructions': 2, 'retrieved': 24, 'tests': 96}
+separate miss {'candidate_visits': 339, 'cell_reads': 3877, 'grafts': 18, 'grammars': 7, 'instructions': 11, 'previous_tests': 96, 'receipts_scanned': 1, 'retrieved': 24, 'tests': 96}
+panel waiting {'initial': 353, 'ambiguity': 337, 'mixed': 2, 'replay': {'cell_reads': 194828}, 'child': 4, 'pair': [54, 1317]}
+separate verified {'cell_reads': 713, 'retrieved': 21, 'solved': 1, 'tests': 21, 'via_tested': 1}
+panel ambiguous {'initial': 353, 'ambiguity': 337, 'mixed': 3, 'replay': {'cell_reads': 302236}}
+panel waiting {'initial': 353, 'ambiguity': 337, 'mixed': 2, 'replay': {'cell_reads': 194828}, 'child': 4, 'pair': [54, 1]}
+separate continue {'candidate_visits': 72, 'cell_reads': 3996, 'grammars': 1, 'instructions': 2, 'retrieved': 24, 'tests': 96}
+separate miss {'candidate_visits': 339, 'cell_reads': 3877, 'grafts': 18, 'grammars': 7, 'instructions': 11, 'previous_tests': 96, 'receipts_scanned': 1, 'retrieved': 24, 'tests': 96}
+panel waiting {'initial': 353, 'ambiguity': 337, 'mixed': 2, 'replay': {'cell_reads': 194828}, 'child': 5, 'pair': [54, 1317]}
+separate verified {'cell_reads': 713, 'retrieved': 21, 'solved': 1, 'tests': 21, 'via_tested': 1}
+panel waiting {'initial': 353, 'ambiguity': 337, 'mixed': 3, 'replay': {'cell_reads': 302236}, 'child': 6, 'pair': [63, 9]}
+separate verified {'candidate_visits': 9, 'cell_reads': 1385, 'grammars': 1, 'instructions': 2, 'retrieved': 24, 'solved': 1, 'tests': 33, 'via_procedure': 1}
+panel ambiguous {'initial': 353, 'ambiguity': 337, 'mixed': 4, 'replay': {'cell_reads': 343516}}

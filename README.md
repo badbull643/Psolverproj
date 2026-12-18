@@ -169,3 +169,7 @@ One general solver entry now composes finite residual-state counting, additive c
 - [Frozen engine](engines/psolve_V176)
 
 Archive SHA-256: `a286ae6d2eed01f71409ae1fb0efff958fa9bca76fc0ccecf12e62ee9dfd902e`. 232 CLI runs and 2,016 internal checksummed files.
+
+## PSolver research checkpoints
+
+- [CP88 integrated engine and reproduction commands](CP88/README.md)

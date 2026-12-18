@@ -36,3 +36,18 @@ runtime and controls. Run `python3 CP86/integrated/verify.py` to reproduce
 the [integrated comparison](CP86/integrated/README.md). Keep the simple
 FIFO control. The new fixed library and combined configuration do not
 earn promotion. Previous experimental schedulers were not reinstated.
+
+## CP88 integrated workspace
+
+Base fa301d8 plus the tracked lab at 2388483. The ten common CP85 files compared byte-for-byte equal. CP88/lab keeps that experiment history with optional bare initialization and per-job continuation in continuous.py. CP86/integrated/campaign.py exposes its vote-based reflection for incremental use. The previous standalone entry points remain. Run python3 CP88/verify.py and add --history for the older checks.
+
+| Feature | Trigger and evidence | Boundary or control |
+|---|---|---|
+| B state, queue and replay | All jobs. test_restore_across_processes compares complete bytes. test_proof_reuse_and_rejection rejects altered results. | Trusted input. Replays from the initial state. |
+| Grammar growth, composition, reuse, continuation | fit and separate. measure.txt records distinct tests, grafts, misses and use of a former trial and procedure. | Five retrieval arms. Reset preserves within-job continuation. Archived editor selection experiments remain separate. |
+| Information and generated requests | panel groups conflicting labels, generates a child, rechecks equations, then fits a classifier when possible. | test_stops_without_evidence retains conflicts. Historical C1 learning, support and route studies remain lab experiments. |
+| Integer rules and reflection | integer and separable panels. test_mixed records a macro tried without use in the answer. test_controls runs all six choices. | Default both is experimental. Reflection cost recorded separately. CP86 value and allocation remain independent controls. |
+| Structural comparison, proof, abstraction | compare, equality, relation. Tests check a conflicting substitution, contextual proof, renamed reuse and corrupted certificate. | The relation route supplies witness semantics. Comparison alone cannot certify equivalence. |
+| Sequence synthesis and mutation | sequence runs CP85 Research with its program bank and shadow evaluation. Demo checks a forecast. | A single job enters at a time. The historical multi-job scheduler and repair remain standalone. No claim of mutation benefit. |
+
+Keep negative results with the implementation. Distinguish presence, activation, use and measured benefit. Record any later omission or retirement and keep a reproducible control. The numeric tie and unresolved panel in CP88/measure.txt are part of this checkpoint.

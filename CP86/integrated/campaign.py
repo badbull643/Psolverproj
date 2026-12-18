@@ -38,6 +38,9 @@ class Campaign:
             for f,y in s.reflections():
                 labels[f].append(y)
         self.library=acquire(self.a,solved)
+        self.reflect(labels,cap)
+
+    def reflect(self,labels,cap):
         # Keep the votes. Split ties are unresolved, never added as both labels.
         observations=[(f,int(sum(v)*2>len(v))) for f,v in labels.items()
                       if 2*sum(v)!=len(v)]
@@ -47,7 +50,8 @@ class Campaign:
             # Reuse the same solver and acquired constructions on a question
             # generated from the engine's own work. Partial fit is a heuristic.
             s=self.solve(task,cap,'rules')
-            self.method=s.best[1]
+            if s.best[1] is not None:
+                self.method=s.best[1]
             self.reflection=self.a.call('reflection',self.a.datum(list(labels.items())),
                                         s.receipt(),self.a.atom(s.best[0]))
         else:
