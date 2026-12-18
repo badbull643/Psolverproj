@@ -19,3 +19,12 @@ register. Keep the old register and controls pinned. Use
 single-application, always-consult and equal-sharing controls. The
 [decision record](CP86/value/README.md) includes failed comparisons and
 zero-use cases. No experiment replaces the default engine by implication.
+
+## CP86 allocation decision
+
+[Four capability decisions](CP86/allocation/features.tsv) record which
+mechanisms to keep or retire. Keep shared work as a candidate. Retire the
+tested live rule from active development. Its evidence remains available
+at [CP86/allocation](CP86/allocation/README.md). Use
+`python3 CP86/allocation/verify_allocation.py` for this experiment.
+Future versions can leave retired mechanisms in Git history.
