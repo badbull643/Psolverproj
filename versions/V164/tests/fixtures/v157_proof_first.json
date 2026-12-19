@@ -1,0 +1,15 @@
+{
+  "variant_radius": 16,
+  "variant_cap": 32,
+  "stage_trials": 1536,
+  "context_trials": 3072,
+  "request_trial_cap": 3072,
+  "first_cap": 128,
+  "transfer_cap": 8,
+  "request_wall_seconds": 60,
+  "optimizer_nodes": 3000,
+  "optimizer_quantum": 512,
+  "cap_set": [3, 4, 5],
+  "unrelated": ["binary_cube_independent", "binary_cube_dominating"],
+  "adversarial": "small singleton conditions become distinct-pair restrictions"
+}

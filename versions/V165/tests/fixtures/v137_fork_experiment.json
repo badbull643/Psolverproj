@@ -1,0 +1,12 @@
+{
+ "description":"Predeclared exposed fork and cost gate experiment. First eligible distinct pending selection at pop >=2, structural support screen, two equal capped fork pilots adopt a checked branch or charged incumbent fallback. Fit routes only on training; select on validation.",
+ "base_fixture":"tests/fixtures/v133_adaptive_strategy.json",
+ "families":["named_chain","scaled_chain","four_named","shared_scaled","independent_named","fork_named","three_shared","joint_wrong","wide_wrong","late_guard"],
+ "partitions":{"train":["FA","FB"],"validation":["FV"],"transfer":["FT","FU"]},
+ "additional_transfer":["joint_shared","two_independent_scaled","nested_named_chain","quantified_leaf"],
+ "limits":{"depth":4,"trials":1024,"states":256,"nodes":512,"solutions":1,"leaf_trials":128,"leaf_depth":2,"max_premises":3},
+ "quota":{"trials":128,"guard_trials":128,"states":96,"nodes":64,"expansions":48},
+ "candidates":["skip","always","screen","gated"],
+ "support":2,
+ "controls":["archived_exact_equivalence","fork_isolation","prefix_not_replayed","adoption","charged_fallback","remaining_caps","support_screen","unknown_abstention","ordinary_minimum","historical_replay"]
+}

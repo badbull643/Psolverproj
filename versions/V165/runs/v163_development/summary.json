@@ -1,0 +1,488 @@
+{
+ "acquisition": {
+  "candidates": 80,
+  "name": {
+   "definition": [
+    "tuple",
+    [
+     [
+      "int",
+      4
+     ],
+     [
+      "tuple",
+      [
+       [
+        "int",
+        2
+       ]
+      ]
+     ],
+     [
+      "tuple",
+      [
+       [
+        "tuple",
+        [
+         [
+          "str",
+          "neg"
+         ],
+         [
+          "tuple",
+          [
+           [
+            "str",
+            "div"
+           ],
+           [
+            "tuple",
+            [
+             [
+              "str",
+              "field"
+             ],
+             [
+              "int",
+              1
+             ]
+            ]
+           ],
+           [
+            "tuple",
+            [
+             [
+              "str",
+              "field"
+             ],
+             [
+              "int",
+              2
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "tuple",
+        [
+         [
+          "str",
+          "field"
+         ],
+         [
+          "int",
+          0
+         ]
+        ]
+       ]
+      ]
+     ],
+     [
+      "int",
+      0
+     ]
+    ]
+   ],
+   "name": "preference_6e212a9c843a66e7d3f39bfa29bde2b86f2513081a1f5bb09f7e113ac39236d3"
+  },
+  "pair_evaluations": 3520,
+  "pairs": 44,
+  "seconds": 0.29920006600059423,
+  "status": "reconstructed",
+  "steps": [
+   {
+    "expression": [
+     "tuple",
+     [
+      [
+       "str",
+       "neg"
+      ],
+      [
+       "tuple",
+       [
+        [
+         "str",
+         "div"
+        ],
+        [
+         "tuple",
+         [
+          [
+           "str",
+           "field"
+          ],
+          [
+           "int",
+           1
+          ]
+         ]
+        ],
+        [
+         "tuple",
+         [
+          [
+           "str",
+           "field"
+          ],
+          [
+           "int",
+           2
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    "remaining": 1,
+    "resolved": 43,
+    "task": "6aaf7a900d6db7cbf9cc37173b4baea0d7b36421cdf5b49f63a7dd6aa3b71eff"
+   },
+   {
+    "expression": [
+     "tuple",
+     [
+      [
+       "str",
+       "field"
+      ],
+      [
+       "int",
+       0
+      ]
+     ]
+    ],
+    "remaining": 0,
+    "resolved": 1,
+    "task": "e6b8886178f508ef2623461e0bba96be18526ddde10c72bb0437d9b6c08d84cd"
+   }
+  ],
+  "support": "e19530b4d61e2a96fb000330f667c53ed846f9c3e22f139f6c54a92d03c710f3",
+  "task_transitions": 82,
+  "unresolved": 0
+ },
+ "rounding_diagnostic": {
+  "V162": -1,
+  "learned": 0,
+  "rows": [
+   [
+    -1,
+    1,
+    1000000000,
+    1
+   ],
+   [
+    0,
+    1,
+    999999999,
+    2
+   ]
+  ]
+ },
+ "training": {
+  "grid6": {
+   "decisions": 17,
+   "paid": 113172,
+   "projection_seconds": 0.18839161399955628,
+   "verified": {
+    "exact": true,
+    "lower": 12,
+    "replay": {
+     "cache_hits": 11,
+     "replay_entries": 64,
+     "verified_nodes": 2
+    },
+    "upper": 12
+   }
+  },
+  "interval29": {
+   "decisions": 17,
+   "paid": 191972,
+   "projection_seconds": 0.08152868500019395,
+   "verified": {
+    "exact": false,
+    "lower": 11,
+    "replay": {
+     "cache_hits": 1,
+     "replay_entries": 4128,
+     "replay_nodes": 2640,
+     "verified_nodes": 3
+    },
+    "upper": 13
+   }
+  },
+  "random160": {
+   "decisions": 13,
+   "paid": 191956,
+   "projection_seconds": 0.0002674150000530062,
+   "verified": {
+    "exact": false,
+    "lower": 16,
+    "replay": {
+     "replay_nodes": 2875,
+     "verified_nodes": 1
+    },
+    "upper": 23
+   }
+  }
+ },
+ "training_observations": 47,
+ "transfer": {
+  "cap3": {
+   "V162": {
+    "decision_contexts": {
+     "joint_evidence": 21
+    },
+    "nodes": 2903,
+    "paid": 125753,
+    "seconds": 0.19477207500040095,
+    "term_tasks": 12,
+    "verified": {
+     "exact": false,
+     "lower": 9,
+     "replay": {
+      "cache_hits": 8,
+      "replay_entries": 512,
+      "verified_nodes": 2
+     },
+     "upper": 12
+    }
+   },
+   "learned": {
+    "decision_contexts": {
+     "joint_evidence": 21
+    },
+    "nodes": 2903,
+    "paid": 125753,
+    "seconds": 0.19572577500002808,
+    "term_tasks": 12,
+    "verified": {
+     "exact": false,
+     "lower": 9,
+     "replay": {
+      "cache_hits": 8,
+      "replay_entries": 512,
+      "verified_nodes": 2
+     },
+     "upper": 12
+    }
+   },
+   "projection_seconds": 0.11056563100009953,
+   "trace_parity": {
+    "matches": 21,
+    "mismatches": [],
+    "total": 21
+   }
+  },
+  "coupled35": {
+   "V162": {
+    "decision_contexts": {},
+    "nodes": 31,
+    "paid": 4264,
+    "seconds": 0.006607052999243024,
+    "term_tasks": 0,
+    "verified": {
+     "exact": true,
+     "lower": 15,
+     "replay": {
+      "replay_nodes": 31,
+      "verified_nodes": 1
+     },
+     "upper": 15
+    }
+   },
+   "learned": {
+    "decision_contexts": {},
+    "nodes": 31,
+    "paid": 4264,
+    "seconds": 0.0062597169999207836,
+    "term_tasks": 0,
+    "verified": {
+     "exact": true,
+     "lower": 15,
+     "replay": {
+      "replay_nodes": 31,
+      "verified_nodes": 1
+     },
+     "upper": 15
+    }
+   },
+   "projection_seconds": 0.008970095999757177,
+   "trace_parity": {
+    "matches": 0,
+    "mismatches": [],
+    "total": 0
+   }
+  },
+  "grid7": {
+   "V162": {
+    "decision_contexts": {
+     "joint_evidence": 19
+    },
+    "nodes": 2585,
+    "paid": 148808,
+    "seconds": 1.1950899810008195,
+    "term_tasks": 11,
+    "verified": {
+     "exact": true,
+     "lower": 14,
+     "replay": {
+      "cache_hits": 13,
+      "replay_entries": 128,
+      "verified_nodes": 2
+     },
+     "upper": 14
+    }
+   },
+   "learned": {
+    "decision_contexts": {
+     "joint_evidence": 19
+    },
+    "nodes": 2585,
+    "paid": 148808,
+    "seconds": 1.1960060069995961,
+    "term_tasks": 11,
+    "verified": {
+     "exact": true,
+     "lower": 14,
+     "replay": {
+      "cache_hits": 13,
+      "replay_entries": 128,
+      "verified_nodes": 2
+     },
+     "upper": 14
+    }
+   },
+   "projection_seconds": 0.5209671410002557,
+   "trace_parity": {
+    "matches": 19,
+    "mismatches": [],
+    "total": 19
+   }
+  },
+  "random161": {
+   "V162": {
+    "decision_contexts": {
+     "joint_evidence": 13
+    },
+    "nodes": 2885,
+    "paid": 191968,
+    "seconds": 0.6199324549997982,
+    "term_tasks": 7,
+    "verified": {
+     "exact": false,
+     "lower": 17,
+     "replay": {
+      "replay_nodes": 2885,
+      "verified_nodes": 1
+     },
+     "upper": 23
+    }
+   },
+   "learned": {
+    "decision_contexts": {
+     "joint_evidence": 13
+    },
+    "nodes": 2885,
+    "paid": 191968,
+    "seconds": 0.5810147820002385,
+    "term_tasks": 7,
+    "verified": {
+     "exact": false,
+     "lower": 17,
+     "replay": {
+      "replay_nodes": 2885,
+      "verified_nodes": 1
+     },
+     "upper": 23
+    }
+   },
+   "projection_seconds": 0.00025270199967053486,
+   "trace_parity": {
+    "matches": 13,
+    "mismatches": [],
+    "total": 13
+   }
+  },
+  "random162": {
+   "V162": {
+    "decision_contexts": {
+     "joint_evidence": 14
+    },
+    "nodes": 2859,
+    "paid": 191985,
+    "seconds": 0.35232482900028117,
+    "term_tasks": 8,
+    "verified": {
+     "exact": false,
+     "lower": 16,
+     "replay": {
+      "replay_nodes": 2859,
+      "verified_nodes": 1
+     },
+     "upper": 18
+    }
+   },
+   "learned": {
+    "decision_contexts": {
+     "joint_evidence": 14
+    },
+    "nodes": 2859,
+    "paid": 191985,
+    "seconds": 0.37379980700006854,
+    "term_tasks": 8,
+    "verified": {
+     "exact": false,
+     "lower": 16,
+     "replay": {
+      "replay_nodes": 2859,
+      "verified_nodes": 1
+     },
+     "upper": 18
+    }
+   },
+   "projection_seconds": 0.00019153900029778015,
+   "trace_parity": {
+    "matches": 14,
+    "mismatches": [],
+    "total": 14
+   }
+  },
+  "source_cap2": {
+   "V162": {
+    "decision_contexts": {
+     "source_probe": 2
+    },
+    "nodes": 0,
+    "paid": 178,
+    "seconds": 0.01452047099974152,
+    "term_tasks": 2,
+    "verified": {
+     "upper": 6
+    }
+   },
+   "learned": {
+    "decision_contexts": {
+     "source_probe": 2
+    },
+    "nodes": 0,
+    "paid": 178,
+    "seconds": 0.015439351000168244,
+    "term_tasks": 2,
+    "verified": {
+     "upper": 6
+    }
+   },
+   "projection_seconds": 0,
+   "trace_parity": {
+    "matches": 2,
+    "mismatches": [],
+    "total": 2
+   }
+  }
+ }
+}

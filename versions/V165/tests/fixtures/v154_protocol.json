@@ -1,0 +1,17 @@
+{
+  "description": "V154 fixed prefix profiles, exact symbolic selection, held-out future environments and independent actual term workflow. No tuned thresholds.",
+  "capacity": 4,
+  "evidence_cap": 512,
+  "key_cap": 16384,
+  "train_snapshots": 4,
+  "holdout_snapshots": 12,
+  "exposure_bounds": [64, 512, 4096, 16384],
+  "novel_bound": 2048,
+  "lane_warmup": 24,
+  "lane_groups": ["old_positive", "old_null", "fresh_quad_residue", "fresh_quad_weighted"],
+  "fresh_group": {"id":"quad_weighted_gap", "sizes":[5,6], "resume_cap":6145, "templates":true},
+  "workflow_rounds": 12,
+  "workflow_warmup": 15,
+  "workflow_bound": 4096,
+  "workflow_sources_per_round": 4
+}
