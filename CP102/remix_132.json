@@ -1,0 +1,1187 @@
+{
+  "alt": {
+    "events": "91a651182e7c286be500d5e0761e21ca0a681131bd792f4d00e9e1d41d049ba8",
+    "grades": {
+      "compare": [
+        "compared",
+        "compared"
+      ],
+      "equality": [
+        "proved",
+        "proved"
+      ],
+      "fit": [
+        "verified",
+        "verified",
+        "verified",
+        "verified",
+        "verified",
+        "verified",
+        "verified",
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "integer": [
+        "ok",
+        "miss",
+        "miss",
+        "ok",
+        "ok",
+        "ok",
+        "miss",
+        "ok",
+        "wrong",
+        "miss",
+        "ok",
+        "miss",
+        "miss",
+        "miss",
+        "wrong",
+        "ok",
+        "miss",
+        "miss",
+        "miss",
+        "wrong"
+      ],
+      "panel": [
+        "verified"
+      ],
+      "relation": [
+        "proved",
+        "proved"
+      ],
+      "separate": [
+        "verified",
+        "verified",
+        "verified",
+        "verified",
+        "verified",
+        "verified",
+        "verified",
+        "verified",
+        "verified",
+        "miss"
+      ],
+      "sequence": [
+        "miss",
+        "ok"
+      ]
+    },
+    "panel": 41,
+    "work": {
+      "compare": {},
+      "equality": {
+        "expansions": 23
+      },
+      "fit": {
+        "cells": 6123,
+        "tests": 419
+      },
+      "integer": {
+        "reflection_work": 16000,
+        "work": 20315
+      },
+      "panel": {
+        "reflection_work": 1597,
+        "work": 128
+      },
+      "relation": {},
+      "separate": {
+        "cell_reads": 26526,
+        "tests": 578
+      },
+      "sequence": {
+        "work": 5554
+      }
+    }
+  },
+  "alternative": "native",
+  "base": {
+    "events": "539322bad9d2c44ea843f85d26435e25811c42802f420510d79721de5f9aac11",
+    "grades": {
+      "compare": [
+        "compared",
+        "compared"
+      ],
+      "equality": [
+        "proved",
+        "proved"
+      ],
+      "fit": [
+        "verified",
+        "verified",
+        "verified",
+        "verified",
+        "verified",
+        "verified",
+        "verified",
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "integer": [
+        "ok",
+        "miss",
+        "miss",
+        "ok",
+        "ok",
+        "ok",
+        "miss",
+        "ok",
+        "wrong",
+        "miss",
+        "ok",
+        "miss",
+        "miss",
+        "miss",
+        "wrong",
+        "miss",
+        "miss",
+        "miss",
+        "miss",
+        "wrong"
+      ],
+      "panel": [
+        "verified"
+      ],
+      "relation": [
+        "proved",
+        "proved"
+      ],
+      "separate": [
+        "verified",
+        "verified",
+        "verified",
+        "verified",
+        "verified",
+        "verified",
+        "verified",
+        "verified",
+        "verified",
+        "miss"
+      ],
+      "sequence": [
+        "miss",
+        "ok"
+      ]
+    },
+    "panel": 41,
+    "work": {
+      "compare": {},
+      "equality": {
+        "expansions": 23
+      },
+      "fit": {
+        "cells": 5666,
+        "tests": 286
+      },
+      "integer": {
+        "reflection_work": 14400,
+        "work": 20518
+      },
+      "panel": {
+        "reflection_work": 1597,
+        "work": 128
+      },
+      "relation": {},
+      "separate": {
+        "cell_reads": 29878,
+        "tests": 659
+      },
+      "sequence": {
+        "work": 5554
+      }
+    }
+  },
+  "block": 2,
+  "kind": "separate",
+  "live": "fit@8",
+  "step": 132,
+  "swaps": {
+    "evaluator": {
+      "forward": {
+        "events": "3b6ceea9a86b4953a391d6a86fd8fdab5579ce22d2780ee5e924ef816d2990ac",
+        "grades": {
+          "compare": [
+            "compared",
+            "compared"
+          ],
+          "equality": [
+            "proved",
+            "proved"
+          ],
+          "fit": [
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified"
+          ],
+          "integer": [
+            "ok",
+            "miss",
+            "miss",
+            "ok",
+            "ok",
+            "ok",
+            "miss",
+            "ok",
+            "wrong",
+            "miss",
+            "ok",
+            "miss",
+            "miss",
+            "miss",
+            "wrong",
+            "miss",
+            "miss",
+            "miss",
+            "miss",
+            "wrong"
+          ],
+          "panel": [
+            "verified"
+          ],
+          "relation": [
+            "proved",
+            "proved"
+          ],
+          "separate": [
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "miss"
+          ],
+          "sequence": [
+            "miss",
+            "ok"
+          ]
+        },
+        "panel": 41,
+        "work": {
+          "compare": {},
+          "equality": {
+            "expansions": 23
+          },
+          "fit": {
+            "cells": 5653,
+            "tests": 283
+          },
+          "integer": {
+            "reflection_work": 14400,
+            "work": 20495
+          },
+          "panel": {
+            "reflection_work": 1597,
+            "work": 128
+          },
+          "relation": {},
+          "separate": {
+            "cell_reads": 34407,
+            "tests": 741
+          },
+          "sequence": {
+            "work": 5554
+          }
+        }
+      },
+      "reverse": {
+        "events": "a2100290d11b4b2bd9a8f890482ef7fbcb39c7bdc6f6a07be27b98b06c5754ba",
+        "grades": {
+          "compare": [
+            "compared",
+            "compared"
+          ],
+          "equality": [
+            "proved",
+            "proved"
+          ],
+          "fit": [
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified"
+          ],
+          "integer": [
+            "ok",
+            "miss",
+            "miss",
+            "ok",
+            "ok",
+            "ok",
+            "miss",
+            "ok",
+            "wrong",
+            "miss",
+            "ok",
+            "miss",
+            "miss",
+            "miss",
+            "wrong",
+            "ok",
+            "miss",
+            "miss",
+            "miss",
+            "wrong"
+          ],
+          "panel": [
+            "verified"
+          ],
+          "relation": [
+            "proved",
+            "proved"
+          ],
+          "separate": [
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "miss"
+          ],
+          "sequence": [
+            "miss",
+            "ok"
+          ]
+        },
+        "panel": 41,
+        "work": {
+          "compare": {},
+          "equality": {
+            "expansions": 23
+          },
+          "fit": {
+            "cells": 5913,
+            "tests": 387
+          },
+          "integer": {
+            "reflection_work": 16000,
+            "work": 20315
+          },
+          "panel": {
+            "reflection_work": 1597,
+            "work": 128
+          },
+          "relation": {},
+          "separate": {
+            "cell_reads": 28184,
+            "tests": 585
+          },
+          "sequence": {
+            "work": 5554
+          }
+        }
+      }
+    },
+    "finite": {
+      "forward": {
+        "events": "a11a74c7a9be53bf035bee6d5936686022e4493d78c0511f10bacc1e31f5a81c",
+        "grades": {
+          "compare": [
+            "compared",
+            "compared"
+          ],
+          "equality": [
+            "proved",
+            "proved"
+          ],
+          "fit": [
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified"
+          ],
+          "integer": [
+            "ok",
+            "miss",
+            "miss",
+            "ok",
+            "ok",
+            "ok",
+            "miss",
+            "ok",
+            "wrong",
+            "miss",
+            "ok",
+            "miss",
+            "miss",
+            "miss",
+            "wrong",
+            "miss",
+            "miss",
+            "miss",
+            "miss",
+            "wrong"
+          ],
+          "panel": [
+            "verified"
+          ],
+          "relation": [
+            "proved",
+            "proved"
+          ],
+          "separate": [
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "miss"
+          ],
+          "sequence": [
+            "miss",
+            "ok"
+          ]
+        },
+        "panel": 41,
+        "work": {
+          "compare": {},
+          "equality": {
+            "expansions": 23
+          },
+          "fit": {
+            "cells": 5670,
+            "tests": 287
+          },
+          "integer": {
+            "reflection_work": 14400,
+            "work": 20518
+          },
+          "panel": {
+            "reflection_work": 1597,
+            "work": 128
+          },
+          "relation": {},
+          "separate": {
+            "cell_reads": 32545,
+            "tests": 731
+          },
+          "sequence": {
+            "work": 5554
+          }
+        }
+      },
+      "reverse": {
+        "events": "4a61a411dfc34bb4e04ea66546663a68a99767ea934391b91043f54e3e2f0f71",
+        "grades": {
+          "compare": [
+            "compared",
+            "compared"
+          ],
+          "equality": [
+            "proved",
+            "proved"
+          ],
+          "fit": [
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified"
+          ],
+          "integer": [
+            "ok",
+            "miss",
+            "miss",
+            "ok",
+            "ok",
+            "ok",
+            "miss",
+            "ok",
+            "wrong",
+            "miss",
+            "ok",
+            "miss",
+            "miss",
+            "miss",
+            "wrong",
+            "ok",
+            "miss",
+            "miss",
+            "miss",
+            "wrong"
+          ],
+          "panel": [
+            "verified"
+          ],
+          "relation": [
+            "proved",
+            "proved"
+          ],
+          "separate": [
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "miss"
+          ],
+          "sequence": [
+            "miss",
+            "ok"
+          ]
+        },
+        "panel": 41,
+        "work": {
+          "compare": {},
+          "equality": {
+            "expansions": 23
+          },
+          "fit": {
+            "cells": 6069,
+            "tests": 415
+          },
+          "integer": {
+            "reflection_work": 16000,
+            "work": 20315
+          },
+          "panel": {
+            "reflection_work": 1597,
+            "work": 128
+          },
+          "relation": {},
+          "separate": {
+            "cell_reads": 28582,
+            "tests": 582
+          },
+          "sequence": {
+            "work": 5554
+          }
+        }
+      }
+    },
+    "history": {
+      "forward": {
+        "events": "0630f071924a057fe2d36ca8d42d5211b3028c8624d55093255a7aa647345d97",
+        "grades": {
+          "compare": [
+            "compared",
+            "compared"
+          ],
+          "equality": [
+            "proved",
+            "proved"
+          ],
+          "fit": [
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified"
+          ],
+          "integer": [
+            "ok",
+            "miss",
+            "miss",
+            "ok",
+            "ok",
+            "ok",
+            "miss",
+            "ok",
+            "wrong",
+            "miss",
+            "ok",
+            "miss",
+            "miss",
+            "miss",
+            "wrong",
+            "miss",
+            "miss",
+            "miss",
+            "miss",
+            "wrong"
+          ],
+          "panel": [
+            "verified"
+          ],
+          "relation": [
+            "proved",
+            "proved"
+          ],
+          "separate": [
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "miss"
+          ],
+          "sequence": [
+            "miss",
+            "ok"
+          ]
+        },
+        "panel": 41,
+        "work": {
+          "compare": {},
+          "equality": {
+            "expansions": 23
+          },
+          "fit": {
+            "cells": 5666,
+            "tests": 286
+          },
+          "integer": {
+            "reflection_work": 14400,
+            "work": 20518
+          },
+          "panel": {
+            "reflection_work": 1597,
+            "work": 128
+          },
+          "relation": {},
+          "separate": {
+            "cell_reads": 34004,
+            "tests": 730
+          },
+          "sequence": {
+            "work": 5554
+          }
+        }
+      },
+      "reverse": {
+        "events": "91a651182e7c286be500d5e0761e21ca0a681131bd792f4d00e9e1d41d049ba8",
+        "grades": {
+          "compare": [
+            "compared",
+            "compared"
+          ],
+          "equality": [
+            "proved",
+            "proved"
+          ],
+          "fit": [
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified"
+          ],
+          "integer": [
+            "ok",
+            "miss",
+            "miss",
+            "ok",
+            "ok",
+            "ok",
+            "miss",
+            "ok",
+            "wrong",
+            "miss",
+            "ok",
+            "miss",
+            "miss",
+            "miss",
+            "wrong",
+            "ok",
+            "miss",
+            "miss",
+            "miss",
+            "wrong"
+          ],
+          "panel": [
+            "verified"
+          ],
+          "relation": [
+            "proved",
+            "proved"
+          ],
+          "separate": [
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "miss"
+          ],
+          "sequence": [
+            "miss",
+            "ok"
+          ]
+        },
+        "panel": 41,
+        "work": {
+          "compare": {},
+          "equality": {
+            "expansions": 23
+          },
+          "fit": {
+            "cells": 6123,
+            "tests": 419
+          },
+          "integer": {
+            "reflection_work": 16000,
+            "work": 20315
+          },
+          "panel": {
+            "reflection_work": 1597,
+            "work": 128
+          },
+          "relation": {},
+          "separate": {
+            "cell_reads": 26526,
+            "tests": 578
+          },
+          "sequence": {
+            "work": 5554
+          }
+        }
+      }
+    },
+    "local": {
+      "forward": {
+        "events": "e3ad51fb572bcd8d14ee6f9d07978a7edf8b3c0d573d9334c50c149a5fad1b70",
+        "grades": {
+          "compare": [
+            "compared",
+            "compared"
+          ],
+          "equality": [
+            "proved",
+            "proved"
+          ],
+          "fit": [
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified"
+          ],
+          "integer": [
+            "ok",
+            "miss",
+            "miss",
+            "ok",
+            "ok",
+            "ok",
+            "miss",
+            "ok",
+            "wrong",
+            "miss",
+            "ok",
+            "miss",
+            "miss",
+            "miss",
+            "wrong",
+            "miss",
+            "miss",
+            "miss",
+            "miss",
+            "wrong"
+          ],
+          "panel": [
+            "verified"
+          ],
+          "relation": [
+            "proved",
+            "proved"
+          ],
+          "separate": [
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "miss"
+          ],
+          "sequence": [
+            "miss",
+            "ok"
+          ]
+        },
+        "panel": 41,
+        "work": {
+          "compare": {},
+          "equality": {
+            "expansions": 23
+          },
+          "fit": {
+            "cells": 5666,
+            "tests": 286
+          },
+          "integer": {
+            "reflection_work": 14400,
+            "work": 20518
+          },
+          "panel": {
+            "reflection_work": 1597,
+            "work": 128
+          },
+          "relation": {},
+          "separate": {
+            "cell_reads": 35492,
+            "tests": 731
+          },
+          "sequence": {
+            "work": 5554
+          }
+        }
+      },
+      "reverse": {
+        "events": "1cd8eb36f3e16b4f17690e5725aa1a2cc91f151ec1abd211b678edffea79d217",
+        "grades": {
+          "compare": [
+            "compared",
+            "compared"
+          ],
+          "equality": [
+            "proved",
+            "proved"
+          ],
+          "fit": [
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified"
+          ],
+          "integer": [
+            "ok",
+            "miss",
+            "miss",
+            "ok",
+            "ok",
+            "ok",
+            "miss",
+            "ok",
+            "wrong",
+            "miss",
+            "ok",
+            "miss",
+            "miss",
+            "miss",
+            "wrong",
+            "ok",
+            "miss",
+            "miss",
+            "miss",
+            "wrong"
+          ],
+          "panel": [
+            "verified"
+          ],
+          "relation": [
+            "proved",
+            "proved"
+          ],
+          "separate": [
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "miss"
+          ],
+          "sequence": [
+            "miss",
+            "ok"
+          ]
+        },
+        "panel": 41,
+        "work": {
+          "compare": {},
+          "equality": {
+            "expansions": 23
+          },
+          "fit": {
+            "cells": 6123,
+            "tests": 419
+          },
+          "integer": {
+            "reflection_work": 16000,
+            "work": 20315
+          },
+          "panel": {
+            "reflection_work": 1597,
+            "work": 128
+          },
+          "relation": {},
+          "separate": {
+            "cell_reads": 28549,
+            "tests": 582
+          },
+          "sequence": {
+            "work": 5554
+          }
+        }
+      }
+    },
+    "routing": {
+      "forward": {
+        "events": "79a99f91ecc6a40421d58dbb23a9a7212fdf65b7a0bc3e89f244555dac540148",
+        "grades": {
+          "compare": [
+            "compared",
+            "compared"
+          ],
+          "equality": [
+            "proved",
+            "proved"
+          ],
+          "fit": [
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified"
+          ],
+          "integer": [
+            "ok",
+            "miss",
+            "miss",
+            "ok",
+            "ok",
+            "ok",
+            "miss",
+            "ok",
+            "wrong",
+            "miss",
+            "ok",
+            "miss",
+            "miss",
+            "miss",
+            "wrong",
+            "ok",
+            "miss",
+            "miss",
+            "miss",
+            "wrong"
+          ],
+          "panel": [
+            "verified"
+          ],
+          "relation": [
+            "proved",
+            "proved"
+          ],
+          "separate": [
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "miss"
+          ],
+          "sequence": [
+            "miss",
+            "ok"
+          ]
+        },
+        "panel": 41,
+        "work": {
+          "compare": {},
+          "equality": {
+            "expansions": 23
+          },
+          "fit": {
+            "cells": 5897,
+            "tests": 386
+          },
+          "integer": {
+            "reflection_work": 16000,
+            "work": 20315
+          },
+          "panel": {
+            "reflection_work": 1597,
+            "work": 128
+          },
+          "relation": {},
+          "separate": {
+            "cell_reads": 27771,
+            "tests": 595
+          },
+          "sequence": {
+            "work": 5554
+          }
+        }
+      },
+      "reverse": {
+        "events": "deb46994823dea862769de34384033150d32dc83fb69d118978b758a0fee50f6",
+        "grades": {
+          "compare": [
+            "compared",
+            "compared"
+          ],
+          "equality": [
+            "proved",
+            "proved"
+          ],
+          "fit": [
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified"
+          ],
+          "integer": [
+            "ok",
+            "miss",
+            "miss",
+            "ok",
+            "ok",
+            "ok",
+            "miss",
+            "ok",
+            "wrong",
+            "miss",
+            "ok",
+            "miss",
+            "miss",
+            "miss",
+            "wrong",
+            "ok",
+            "miss",
+            "miss",
+            "miss",
+            "wrong"
+          ],
+          "panel": [
+            "verified"
+          ],
+          "relation": [
+            "proved",
+            "proved"
+          ],
+          "separate": [
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "miss"
+          ],
+          "sequence": [
+            "miss",
+            "ok"
+          ]
+        },
+        "panel": 41,
+        "work": {
+          "compare": {},
+          "equality": {
+            "expansions": 23
+          },
+          "fit": {
+            "cells": 5657,
+            "tests": 284
+          },
+          "integer": {
+            "reflection_work": 16000,
+            "work": 20292
+          },
+          "panel": {
+            "reflection_work": 1597,
+            "work": 128
+          },
+          "relation": {},
+          "separate": {
+            "cell_reads": 34407,
+            "tests": 741
+          },
+          "sequence": {
+            "work": 5554
+          }
+        }
+      }
+    }
+  },
+  "whole": [
+    "91a651182e7c286be500d5e0761e21ca0a681131bd792f4d00e9e1d41d049ba8",
+    "539322bad9d2c44ea843f85d26435e25811c42802f420510d79721de5f9aac11"
+  ]
+}
