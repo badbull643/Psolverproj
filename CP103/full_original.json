@@ -1,0 +1,4349 @@
+{
+  "adopted": [
+    "routing"
+  ],
+  "events": "1e0c782e8c288cfceb724246b16c9f79155d4a423bd867036e38673cf8517a12",
+  "extra": {
+    "branch_steps": 142,
+    "intervention_steps": 701,
+    "validation_steps": 143
+  },
+  "families": {
+    "arithmetic": {
+      "miss": 9,
+      "ok": 15
+    },
+    "constraint": {
+      "miss": 16,
+      "ok": 8
+    },
+    "graph": {
+      "miss": 24
+    },
+    "logic": {
+      "miss": 16,
+      "ok": 5,
+      "wrong": 3
+    },
+    "sequence": {
+      "miss": 24
+    }
+  },
+  "grades": {
+    "compare": [
+      "compared",
+      "compared",
+      "compared",
+      "compared",
+      "compared",
+      "compared",
+      "compared",
+      "compared",
+      "compared",
+      "compared",
+      "compared",
+      "compared"
+    ],
+    "equality": [
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved"
+    ],
+    "fit": [
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified"
+    ],
+    "integer": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "miss",
+      "ok",
+      "miss",
+      "ok",
+      "miss",
+      "ok",
+      "ok",
+      "miss",
+      "miss",
+      "ok",
+      "miss",
+      "ok",
+      "miss",
+      "ok",
+      "miss",
+      "ok",
+      "ok",
+      "miss",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "miss",
+      "ok",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "ok",
+      "miss",
+      "miss",
+      "miss",
+      "ok",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "ok",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "ok",
+      "ok",
+      "miss",
+      "miss",
+      "wrong",
+      "miss",
+      "miss",
+      "miss",
+      "ok",
+      "wrong",
+      "miss",
+      "miss",
+      "miss",
+      "ok",
+      "miss",
+      "miss",
+      "wrong",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "panel": [
+      "ambiguous",
+      "verified",
+      "ambiguous",
+      "verified",
+      "ambiguous",
+      "verified"
+    ],
+    "relation": [
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved"
+    ],
+    "separate": [
+      "miss",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "miss",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "miss",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "miss",
+      "verified",
+      "verified",
+      "verified",
+      "miss",
+      "verified",
+      "miss",
+      "verified",
+      "verified",
+      "verified",
+      "miss",
+      "verified",
+      "verified",
+      "miss",
+      "verified",
+      "verified"
+    ],
+    "sequence": [
+      "ok",
+      "miss",
+      "miss",
+      "ok",
+      "miss",
+      "miss",
+      "miss",
+      "ok",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ]
+  },
+  "interventions": 29,
+  "kinds": {
+    "compare": {
+      "compared": 12,
+      "requests": 12
+    },
+    "equality": {
+      "expansions": 126,
+      "proved": 12,
+      "requests": 12
+    },
+    "fit": {
+      "cells": 31474,
+      "changed": 104,
+      "requests": 60,
+      "tests": 2146,
+      "verified": 60
+    },
+    "integer": {
+      "changed": 52,
+      "miss": 89,
+      "ok": 28,
+      "reflection_work": 49592,
+      "requests": 120,
+      "work": 151782,
+      "wrong": 3
+    },
+    "panel": {
+      "ambiguous": 3,
+      "correct": 122,
+      "held": 245,
+      "predictions": 122,
+      "reflection_work": 4799,
+      "requests": 6,
+      "verified": 3,
+      "work": 1215
+    },
+    "relation": {
+      "expansions": 45,
+      "proved": 12,
+      "requests": 12
+    },
+    "separate": {
+      "cell_reads": 603038,
+      "changed": 176,
+      "child_steps": 34,
+      "miss": 8,
+      "requests": 60,
+      "tests": 7063,
+      "verified": 52
+    },
+    "sequence": {
+      "miss": 9,
+      "ok": 3,
+      "requests": 12,
+      "work": 32980
+    }
+  },
+  "live_steps": 364,
+  "log": [
+    {
+      "phase": "collect",
+      "steps": 15
+    },
+    {
+      "phase": "collect",
+      "steps": 18
+    },
+    {
+      "choice": {
+        "actual": [
+          1,
+          1
+        ],
+        "challenge": "separate@16",
+        "coverage": 0,
+        "examples": 0,
+        "job": 18,
+        "kind": "separate",
+        "n": 4,
+        "next": "native",
+        "prediction": 0,
+        "saving": 13,
+        "selected": "native",
+        "shadow": [
+          1,
+          6
+        ]
+      },
+      "early": {
+        "fit.candidate_visits": 19,
+        "fit.cells": 265,
+        "fit.cp98.checks": 32,
+        "fit.cp98.menus": 1,
+        "fit.cp98.rank_units": 174,
+        "fit.cp98.ranked": 29,
+        "fit.cp98.reads": 297,
+        "fit.grammars": 1,
+        "fit.instructions": 2,
+        "fit.retrieved": 13,
+        "fit.tests": 32,
+        "fit.via_component": -1,
+        "fit.via_procedure": 1,
+        "separate.candidate_visits": -77,
+        "separate.cell_reads": -3147,
+        "separate.cp98.changed": 3,
+        "separate.cp98.checks": -92,
+        "separate.cp98.first_changed": 3,
+        "separate.cp98.menus": -3,
+        "separate.cp98.rank_units": -1346,
+        "separate.cp98.ranked": -174,
+        "separate.cp98.reads": -3239,
+        "separate.grammars": -1,
+        "separate.instructions": -2,
+        "separate.previous_tests": -96,
+        "separate.receipts_scanned": -1,
+        "separate.retrieved": -15,
+        "separate.status.continue": -1,
+        "separate.tests": -92
+      },
+      "eligible": [
+        "finite",
+        "history",
+        "local+routing"
+      ],
+      "forecast": {
+        "fit.cells": -1,
+        "fit.cp98.checks": 1,
+        "fit.cp98.menus": -1,
+        "fit.cp98.rank_units": 1,
+        "fit.cp98.reads": 0,
+        "fit.retrieved": -1,
+        "fit.tests": -1,
+        "integer.counts.macro_attempts": 0,
+        "integer.counts.new_from_macro": 0,
+        "integer.cp98.changed": 0,
+        "integer.cp98.checks": 0,
+        "integer.cp98.contrasts": 0,
+        "integer.cp98.first_changed": 0,
+        "integer.cp98.reads": 1,
+        "integer.status.verified": 0,
+        "integer.work": 0,
+        "separate.cell_reads": -1,
+        "separate.cp98.changed": -1,
+        "separate.cp98.first_changed": 1,
+        "separate.cp98.menus": -1,
+        "separate.cp98.rank_units": 1,
+        "separate.cp98.ranked": -1,
+        "separate.grammars": -1,
+        "separate.receipts_scanned": 1,
+        "separate.status.continue": 0
+      },
+      "phase": "forecast",
+      "steps": 13,
+      "tests": [
+        "finite",
+        "history",
+        "local+routing"
+      ]
+    },
+    {
+      "accepted": null,
+      "alternative": {
+        "grades": {
+          "fit": [
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "integer": [
+            "miss",
+            "ok",
+            "miss",
+            "ok",
+            "miss",
+            "ok"
+          ],
+          "separate": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        },
+        "panel": 0,
+        "work": {
+          "fit": 132,
+          "integer": 9819,
+          "separate": 41
+        }
+      },
+      "base": {
+        "grades": {
+          "fit": [
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "integer": [
+            "miss",
+            "ok",
+            "miss",
+            "ok",
+            "miss",
+            "ok"
+          ],
+          "separate": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        },
+        "panel": 0,
+        "work": {
+          "fit": 72,
+          "integer": 10037,
+          "separate": 122
+        }
+      },
+      "observed": {
+        "fit.cells": 1,
+        "fit.cp98.checks": 1,
+        "fit.cp98.menus": 1,
+        "fit.cp98.rank_units": 1,
+        "fit.cp98.reads": 1,
+        "fit.retrieved": 1,
+        "fit.tests": 1,
+        "integer.counts.macro_attempts": 1,
+        "integer.counts.new_from_macro": -1,
+        "integer.cp98.changed": -1,
+        "integer.cp98.checks": 1,
+        "integer.cp98.contrasts": 0,
+        "integer.cp98.first_changed": -1,
+        "integer.cp98.reads": -1,
+        "integer.status.verified": 0,
+        "integer.work": -1,
+        "separate.cell_reads": -1,
+        "separate.cp98.changed": 1,
+        "separate.cp98.first_changed": 1,
+        "separate.cp98.menus": -1,
+        "separate.cp98.rank_units": -1,
+        "separate.cp98.ranked": -1,
+        "separate.grammars": -1,
+        "separate.receipts_scanned": -1,
+        "separate.status.continue": -1
+      },
+      "phase": "validate",
+      "steps": 13,
+      "tests": {
+        "finite": {
+          "forward": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "ok",
+                "miss",
+                "ok",
+                "miss",
+                "ok"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 119,
+              "integer": 10037,
+              "separate": 117
+            }
+          },
+          "paired_gains": [],
+          "paired_savings": [
+            "separate"
+          ],
+          "reverse": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "ok",
+                "miss",
+                "ok",
+                "miss",
+                "ok"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 137,
+              "integer": 9819,
+              "separate": 217
+            }
+          },
+          "supported": false
+        },
+        "history": {
+          "forward": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "ok",
+                "miss",
+                "ok",
+                "miss",
+                "ok"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 72,
+              "integer": 10037,
+              "separate": 122
+            }
+          },
+          "paired_gains": [],
+          "paired_savings": [],
+          "reverse": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "ok",
+                "miss",
+                "ok",
+                "miss",
+                "ok"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 132,
+              "integer": 9819,
+              "separate": 41
+            }
+          },
+          "supported": false
+        },
+        "local+routing": {
+          "forward": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "ok",
+                "miss",
+                "ok",
+                "miss",
+                "ok"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 137,
+              "integer": 9819,
+              "separate": 217
+            }
+          },
+          "paired_gains": [],
+          "paired_savings": [
+            "integer"
+          ],
+          "reverse": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "ok",
+                "miss",
+                "ok",
+                "miss",
+                "ok"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 119,
+              "integer": 10037,
+              "separate": 117
+            }
+          },
+          "supported": false
+        }
+      }
+    },
+    {
+      "choice": {
+        "actual": [
+          1,
+          1
+        ],
+        "challenge": "separate@24",
+        "coverage": 0,
+        "examples": 3,
+        "job": 42,
+        "kind": "separate",
+        "n": 4,
+        "next": "separate@24",
+        "prediction": 1,
+        "saving": -7,
+        "selected": "native",
+        "shadow": [
+          1,
+          11
+        ]
+      },
+      "early": {},
+      "eligible": [
+        "routing"
+      ],
+      "forecast": {
+        "fit.cells": 0,
+        "fit.cp98.checks": 0,
+        "fit.cp98.menus": 0,
+        "fit.cp98.rank_units": 0,
+        "fit.cp98.reads": 0,
+        "fit.retrieved": 0,
+        "fit.tests": 0,
+        "integer.counts.macro_attempts": 0,
+        "integer.counts.new_from_macro": 0,
+        "integer.cp98.changed": 0,
+        "integer.cp98.checks": 0,
+        "integer.cp98.contrasts": 0,
+        "integer.cp98.first_changed": 0,
+        "integer.cp98.reads": 0,
+        "integer.status.verified": 0,
+        "integer.work": 0,
+        "separate.cell_reads": 0,
+        "separate.cp98.changed": 0,
+        "separate.cp98.first_changed": 0,
+        "separate.cp98.menus": 0,
+        "separate.cp98.rank_units": 0,
+        "separate.cp98.ranked": 0,
+        "separate.grammars": 0,
+        "separate.receipts_scanned": 0,
+        "separate.status.continue": 0
+      },
+      "phase": "forecast",
+      "steps": 12,
+      "tests": [
+        "routing"
+      ]
+    },
+    {
+      "accepted": null,
+      "alternative": {
+        "grades": {
+          "panel": [
+            "ok"
+          ]
+        },
+        "panel": 0,
+        "work": {
+          "panel": 2415
+        }
+      },
+      "base": {
+        "grades": {
+          "panel": [
+            "ok"
+          ]
+        },
+        "panel": 0,
+        "work": {
+          "panel": 2415
+        }
+      },
+      "observed": {
+        "fit.cells": 0,
+        "fit.cp98.checks": 0,
+        "fit.cp98.menus": 0,
+        "fit.cp98.rank_units": 0,
+        "fit.cp98.reads": 0,
+        "fit.retrieved": 0,
+        "fit.tests": 0,
+        "integer.counts.macro_attempts": 0,
+        "integer.counts.new_from_macro": 0,
+        "integer.cp98.changed": 0,
+        "integer.cp98.checks": 0,
+        "integer.cp98.contrasts": 0,
+        "integer.cp98.first_changed": 0,
+        "integer.cp98.reads": 0,
+        "integer.status.verified": 0,
+        "integer.work": 0,
+        "separate.cell_reads": 0,
+        "separate.cp98.changed": 0,
+        "separate.cp98.first_changed": 0,
+        "separate.cp98.menus": 0,
+        "separate.cp98.rank_units": 0,
+        "separate.cp98.ranked": 0,
+        "separate.grammars": 0,
+        "separate.receipts_scanned": 0,
+        "separate.status.continue": 0
+      },
+      "phase": "validate",
+      "steps": 1,
+      "tests": {
+        "routing": {
+          "forward": {
+            "grades": {
+              "panel": [
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "panel": 2415
+            }
+          },
+          "paired_gains": [],
+          "paired_savings": [],
+          "reverse": {
+            "grades": {
+              "panel": [
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "panel": 2415
+            }
+          },
+          "supported": false
+        }
+      }
+    },
+    {
+      "choice": {
+        "actual": [
+          1,
+          39
+        ],
+        "challenge": "integer@8",
+        "coverage": 0,
+        "examples": 4,
+        "job": 57,
+        "kind": "fit",
+        "n": 4,
+        "next": "integer@8",
+        "prediction": 1,
+        "saving": 17,
+        "selected": "native",
+        "shadow": [
+          1,
+          31
+        ]
+      },
+      "early": {
+        "fit.candidate_visits": 7,
+        "fit.cells": -16,
+        "fit.cp98.changed": -3,
+        "fit.cp98.checks": 8,
+        "fit.cp98.menus": 1,
+        "fit.cp98.rank_units": 129,
+        "fit.cp98.ranked": 19,
+        "fit.cp98.reads": -8,
+        "fit.grammars": 1,
+        "fit.instructions": 2,
+        "fit.retrieved": 1,
+        "fit.tests": 8,
+        "fit.via_procedure": 1,
+        "fit.via_tested": -1
+      },
+      "eligible": [
+        "finite",
+        "local",
+        "routing",
+        "history"
+      ],
+      "forecast": {
+        "fit.cells": 1,
+        "fit.cp98.checks": 1,
+        "fit.cp98.menus": 0,
+        "fit.cp98.rank_units": 1,
+        "fit.cp98.reads": 0,
+        "fit.retrieved": 0,
+        "fit.tests": 0,
+        "integer.counts.macro_attempts": 0,
+        "integer.counts.new_from_macro": 0,
+        "integer.cp98.changed": 0,
+        "integer.cp98.checks": 0,
+        "integer.cp98.contrasts": 0,
+        "integer.cp98.first_changed": 0,
+        "integer.cp98.reads": 0,
+        "integer.status.verified": 0,
+        "integer.work": 0,
+        "separate.cell_reads": 0,
+        "separate.cp98.changed": 0,
+        "separate.cp98.first_changed": 0,
+        "separate.cp98.menus": 0,
+        "separate.cp98.rank_units": 0,
+        "separate.cp98.ranked": 0,
+        "separate.grammars": 0,
+        "separate.receipts_scanned": 0,
+        "separate.status.continue": 0
+      },
+      "phase": "forecast",
+      "steps": 12,
+      "tests": [
+        "local",
+        "finite",
+        "history"
+      ]
+    },
+    {
+      "accepted": null,
+      "alternative": {
+        "grades": {
+          "fit": [
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "integer": [
+            "ok",
+            "ok",
+            "ok",
+            "miss",
+            "ok",
+            "miss"
+          ],
+          "separate": [
+            "miss",
+            "ok",
+            "ok"
+          ]
+        },
+        "panel": 0,
+        "work": {
+          "fit": 142,
+          "integer": 12500,
+          "separate": 291
+        }
+      },
+      "base": {
+        "grades": {
+          "fit": [
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "integer": [
+            "ok",
+            "ok",
+            "ok",
+            "miss",
+            "ok",
+            "miss"
+          ],
+          "separate": [
+            "miss",
+            "ok",
+            "ok"
+          ]
+        },
+        "panel": 0,
+        "work": {
+          "fit": 130,
+          "integer": 12500,
+          "separate": 291
+        }
+      },
+      "observed": {
+        "fit.cells": 1,
+        "fit.cp98.checks": 1,
+        "fit.cp98.menus": 0,
+        "fit.cp98.rank_units": 1,
+        "fit.cp98.reads": 1,
+        "fit.retrieved": 0,
+        "fit.tests": 1,
+        "integer.counts.macro_attempts": 0,
+        "integer.counts.new_from_macro": 0,
+        "integer.cp98.changed": 0,
+        "integer.cp98.checks": 0,
+        "integer.cp98.contrasts": 0,
+        "integer.cp98.first_changed": 0,
+        "integer.cp98.reads": 0,
+        "integer.status.verified": 0,
+        "integer.work": 0,
+        "separate.cell_reads": 0,
+        "separate.cp98.changed": 0,
+        "separate.cp98.first_changed": 0,
+        "separate.cp98.menus": 0,
+        "separate.cp98.rank_units": 0,
+        "separate.cp98.ranked": 0,
+        "separate.grammars": 0,
+        "separate.receipts_scanned": 0,
+        "separate.status.continue": 0
+      },
+      "phase": "validate",
+      "steps": 14,
+      "tests": {
+        "finite": {
+          "forward": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "ok",
+                "ok",
+                "ok",
+                "miss",
+                "ok",
+                "miss"
+              ],
+              "separate": [
+                "miss",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 130,
+              "integer": 12500,
+              "separate": 291
+            }
+          },
+          "paired_gains": [],
+          "paired_savings": [],
+          "reverse": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "ok",
+                "ok",
+                "ok",
+                "miss",
+                "ok",
+                "miss"
+              ],
+              "separate": [
+                "miss",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 142,
+              "integer": 12500,
+              "separate": 291
+            }
+          },
+          "supported": false
+        },
+        "history": {
+          "forward": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "ok",
+                "ok",
+                "ok",
+                "miss",
+                "ok",
+                "miss"
+              ],
+              "separate": [
+                "miss",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 130,
+              "integer": 12500,
+              "separate": 291
+            }
+          },
+          "paired_gains": [],
+          "paired_savings": [],
+          "reverse": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "ok",
+                "ok",
+                "ok",
+                "miss",
+                "ok",
+                "miss"
+              ],
+              "separate": [
+                "miss",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 142,
+              "integer": 12500,
+              "separate": 291
+            }
+          },
+          "supported": false
+        },
+        "local": {
+          "forward": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "ok",
+                "ok",
+                "ok",
+                "miss",
+                "ok",
+                "miss"
+              ],
+              "separate": [
+                "miss",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 130,
+              "integer": 12500,
+              "separate": 291
+            }
+          },
+          "paired_gains": [],
+          "paired_savings": [],
+          "reverse": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "ok",
+                "ok",
+                "ok",
+                "miss",
+                "ok",
+                "miss"
+              ],
+              "separate": [
+                "miss",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 142,
+              "integer": 12500,
+              "separate": 291
+            }
+          },
+          "supported": false
+        }
+      }
+    },
+    {
+      "choice": {
+        "actual": [
+          0,
+          1594
+        ],
+        "challenge": "fit@16",
+        "coverage": 0,
+        "examples": 8,
+        "job": 84,
+        "kind": "integer",
+        "n": 4,
+        "next": "native",
+        "prediction": 0,
+        "saving": 0,
+        "selected": "native",
+        "shadow": [
+          0,
+          1594
+        ]
+      },
+      "early": {},
+      "eligible": [
+        "routing",
+        "history"
+      ],
+      "forecast": {
+        "fit.cells": 0,
+        "fit.cp98.checks": 0,
+        "fit.cp98.menus": 0,
+        "fit.cp98.rank_units": 0,
+        "fit.cp98.reads": 0,
+        "fit.retrieved": 0,
+        "fit.tests": 0,
+        "integer.counts.macro_attempts": 0,
+        "integer.counts.new_from_macro": 0,
+        "integer.cp98.changed": 0,
+        "integer.cp98.checks": 0,
+        "integer.cp98.contrasts": 0,
+        "integer.cp98.first_changed": 0,
+        "integer.cp98.reads": 0,
+        "integer.status.verified": 0,
+        "integer.work": 0,
+        "separate.cell_reads": 0,
+        "separate.cp98.changed": 0,
+        "separate.cp98.first_changed": 0,
+        "separate.cp98.menus": 0,
+        "separate.cp98.rank_units": 0,
+        "separate.cp98.ranked": 0,
+        "separate.grammars": 0,
+        "separate.receipts_scanned": 0,
+        "separate.status.continue": 0
+      },
+      "phase": "forecast",
+      "steps": 13,
+      "tests": [
+        "routing"
+      ]
+    },
+    {
+      "accepted": null,
+      "alternative": {
+        "grades": {
+          "compare": [
+            "ok",
+            "ok"
+          ],
+          "equality": [
+            "ok",
+            "ok"
+          ],
+          "fit": [
+            "ok"
+          ],
+          "integer": [
+            "miss",
+            "miss"
+          ],
+          "relation": [
+            "ok",
+            "ok"
+          ],
+          "separate": [
+            "ok"
+          ],
+          "sequence": [
+            "miss",
+            "ok"
+          ]
+        },
+        "panel": 0,
+        "work": {
+          "compare": 0,
+          "equality": 15,
+          "fit": 35,
+          "integer": 3200,
+          "relation": 9,
+          "separate": 38,
+          "sequence": 4949
+        }
+      },
+      "base": {
+        "grades": {
+          "compare": [
+            "ok",
+            "ok"
+          ],
+          "equality": [
+            "ok",
+            "ok"
+          ],
+          "fit": [
+            "ok"
+          ],
+          "integer": [
+            "miss",
+            "miss"
+          ],
+          "relation": [
+            "ok",
+            "ok"
+          ],
+          "separate": [
+            "ok"
+          ],
+          "sequence": [
+            "miss",
+            "ok"
+          ]
+        },
+        "panel": 0,
+        "work": {
+          "compare": 0,
+          "equality": 15,
+          "fit": 35,
+          "integer": 3200,
+          "relation": 9,
+          "separate": 38,
+          "sequence": 4949
+        }
+      },
+      "observed": {
+        "fit.cells": 0,
+        "fit.cp98.checks": 0,
+        "fit.cp98.menus": 0,
+        "fit.cp98.rank_units": 0,
+        "fit.cp98.reads": 0,
+        "fit.retrieved": 0,
+        "fit.tests": 0,
+        "integer.counts.macro_attempts": 0,
+        "integer.counts.new_from_macro": 0,
+        "integer.cp98.changed": 0,
+        "integer.cp98.checks": 0,
+        "integer.cp98.contrasts": 0,
+        "integer.cp98.first_changed": 0,
+        "integer.cp98.reads": 0,
+        "integer.status.verified": 0,
+        "integer.work": 0,
+        "separate.cell_reads": 0,
+        "separate.cp98.changed": 0,
+        "separate.cp98.first_changed": 0,
+        "separate.cp98.menus": 0,
+        "separate.cp98.rank_units": 0,
+        "separate.cp98.ranked": 0,
+        "separate.grammars": 0,
+        "separate.receipts_scanned": 0,
+        "separate.status.continue": 0
+      },
+      "phase": "validate",
+      "steps": 12,
+      "tests": {
+        "routing": {
+          "forward": {
+            "grades": {
+              "compare": [
+                "ok",
+                "ok"
+              ],
+              "equality": [
+                "ok",
+                "ok"
+              ],
+              "fit": [
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss"
+              ],
+              "relation": [
+                "ok",
+                "ok"
+              ],
+              "separate": [
+                "ok"
+              ],
+              "sequence": [
+                "miss",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "compare": 0,
+              "equality": 15,
+              "fit": 35,
+              "integer": 3200,
+              "relation": 9,
+              "separate": 38,
+              "sequence": 4949
+            }
+          },
+          "paired_gains": [],
+          "paired_savings": [],
+          "reverse": {
+            "grades": {
+              "compare": [
+                "ok",
+                "ok"
+              ],
+              "equality": [
+                "ok",
+                "ok"
+              ],
+              "fit": [
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss"
+              ],
+              "relation": [
+                "ok",
+                "ok"
+              ],
+              "separate": [
+                "ok"
+              ],
+              "sequence": [
+                "miss",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "compare": 0,
+              "equality": 15,
+              "fit": 35,
+              "integer": 3200,
+              "relation": 9,
+              "separate": 38,
+              "sequence": 4949
+            }
+          },
+          "supported": false
+        }
+      }
+    },
+    {
+      "choice": {
+        "actual": [
+          0,
+          96
+        ],
+        "challenge": "separate@40",
+        "coverage": 0,
+        "examples": 11,
+        "job": 104,
+        "kind": "separate",
+        "n": 4,
+        "next": "integer@32",
+        "prediction": -1,
+        "saving": 6,
+        "selected": "integer@32",
+        "shadow": [
+          0,
+          96
+        ]
+      },
+      "early": {
+        "separate.cell_reads": 45,
+        "separate.cp98.changed": 1,
+        "separate.cp98.first_changed": 2,
+        "separate.cp98.menus": 1,
+        "separate.cp98.rank_units": 839,
+        "separate.cp98.ranked": 47,
+        "separate.cp98.reads": 55,
+        "separate.grammars": 2,
+        "separate.instructions": 12,
+        "separate.invalid": 1
+      },
+      "eligible": [
+        "finite",
+        "local",
+        "routing",
+        "history"
+      ],
+      "forecast": {
+        "fit.cells": -1,
+        "fit.cp98.checks": 0,
+        "fit.cp98.menus": 1,
+        "fit.cp98.rank_units": 0,
+        "fit.cp98.reads": 0,
+        "fit.retrieved": 1,
+        "fit.tests": 1,
+        "integer.counts.macro_attempts": 0,
+        "integer.counts.new_from_macro": 0,
+        "integer.cp98.changed": 0,
+        "integer.cp98.checks": 0,
+        "integer.cp98.contrasts": 0,
+        "integer.cp98.first_changed": 0,
+        "integer.cp98.reads": 0,
+        "integer.status.verified": 0,
+        "integer.work": 0,
+        "separate.cell_reads": -1,
+        "separate.cp98.changed": -1,
+        "separate.cp98.first_changed": 1,
+        "separate.cp98.menus": 0,
+        "separate.cp98.rank_units": 1,
+        "separate.cp98.ranked": 0,
+        "separate.grammars": 0,
+        "separate.receipts_scanned": 0,
+        "separate.status.continue": 0
+      },
+      "phase": "forecast",
+      "steps": 17,
+      "tests": [
+        "finite",
+        "history",
+        "local"
+      ]
+    },
+    {
+      "accepted": null,
+      "alternative": {
+        "grades": {
+          "fit": [
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "integer": [
+            "ok",
+            "miss",
+            "miss",
+            "miss",
+            "ok",
+            "miss"
+          ],
+          "separate": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        },
+        "panel": 0,
+        "work": {
+          "fit": 89,
+          "integer": 9841,
+          "separate": 19
+        }
+      },
+      "base": {
+        "grades": {
+          "fit": [
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "integer": [
+            "ok",
+            "miss",
+            "miss",
+            "miss",
+            "ok",
+            "miss"
+          ],
+          "separate": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        },
+        "panel": 0,
+        "work": {
+          "fit": 93,
+          "integer": 9841,
+          "separate": 16
+        }
+      },
+      "observed": {
+        "fit.cells": -1,
+        "fit.cp98.checks": -1,
+        "fit.cp98.menus": 0,
+        "fit.cp98.rank_units": 0,
+        "fit.cp98.reads": -1,
+        "fit.retrieved": -1,
+        "fit.tests": -1,
+        "integer.counts.macro_attempts": 0,
+        "integer.counts.new_from_macro": 0,
+        "integer.cp98.changed": 0,
+        "integer.cp98.checks": 0,
+        "integer.cp98.contrasts": 0,
+        "integer.cp98.first_changed": 0,
+        "integer.cp98.reads": 0,
+        "integer.status.verified": 0,
+        "integer.work": 0,
+        "separate.cell_reads": -1,
+        "separate.cp98.changed": 0,
+        "separate.cp98.first_changed": 0,
+        "separate.cp98.menus": 0,
+        "separate.cp98.rank_units": 0,
+        "separate.cp98.ranked": 0,
+        "separate.grammars": 0,
+        "separate.receipts_scanned": 0,
+        "separate.status.continue": 0
+      },
+      "phase": "validate",
+      "steps": 12,
+      "tests": {
+        "finite": {
+          "forward": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "ok",
+                "miss",
+                "miss",
+                "miss",
+                "ok",
+                "miss"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 89,
+              "integer": 9841,
+              "separate": 19
+            }
+          },
+          "paired_gains": [],
+          "paired_savings": [
+            "fit"
+          ],
+          "reverse": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "ok",
+                "miss",
+                "miss",
+                "miss",
+                "ok",
+                "miss"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 93,
+              "integer": 9841,
+              "separate": 16
+            }
+          },
+          "supported": false
+        },
+        "history": {
+          "forward": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "ok",
+                "miss",
+                "miss",
+                "miss",
+                "ok",
+                "miss"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 93,
+              "integer": 9841,
+              "separate": 16
+            }
+          },
+          "paired_gains": [],
+          "paired_savings": [],
+          "reverse": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "ok",
+                "miss",
+                "miss",
+                "miss",
+                "ok",
+                "miss"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 89,
+              "integer": 9841,
+              "separate": 19
+            }
+          },
+          "supported": false
+        },
+        "local": {
+          "forward": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "ok",
+                "miss",
+                "miss",
+                "miss",
+                "ok",
+                "miss"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 93,
+              "integer": 9841,
+              "separate": 16
+            }
+          },
+          "paired_gains": [],
+          "paired_savings": [],
+          "reverse": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "ok",
+                "miss",
+                "miss",
+                "miss",
+                "ok",
+                "miss"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 89,
+              "integer": 9841,
+              "separate": 19
+            }
+          },
+          "supported": false
+        }
+      }
+    },
+    {
+      "choice": {
+        "actual": [
+          0,
+          1599
+        ],
+        "challenge": "panel@8",
+        "coverage": 0,
+        "examples": 13,
+        "job": 121,
+        "kind": "integer",
+        "n": 4,
+        "next": "integer@32",
+        "prediction": 0,
+        "saving": -21,
+        "selected": "integer@32",
+        "shadow": [
+          0,
+          1600
+        ]
+      },
+      "early": {
+        "integer.counts.macro_attempts": -177,
+        "integer.counts.new_from_macro": -60,
+        "integer.cp98.checks": -22,
+        "integer.cp98.reads": -1264,
+        "integer.reflection_work": 1600,
+        "integer.status.miss": -1,
+        "integer.status.verified": 1,
+        "integer.work": -1264
+      },
+      "eligible": [
+        "acquisition",
+        "local",
+        "routing",
+        "history"
+      ],
+      "forecast": {
+        "fit.cells": 0,
+        "fit.cp98.checks": 0,
+        "fit.cp98.menus": 0,
+        "fit.cp98.rank_units": 0,
+        "fit.cp98.reads": 0,
+        "fit.retrieved": 0,
+        "fit.tests": 0,
+        "integer.counts.macro_attempts": 1,
+        "integer.counts.new_from_macro": 1,
+        "integer.cp98.changed": 1,
+        "integer.cp98.checks": 1,
+        "integer.cp98.contrasts": 0,
+        "integer.cp98.first_changed": 0,
+        "integer.cp98.reads": -1,
+        "integer.status.verified": -1,
+        "integer.work": 1,
+        "separate.cell_reads": 0,
+        "separate.cp98.changed": 0,
+        "separate.cp98.first_changed": 0,
+        "separate.cp98.menus": 0,
+        "separate.cp98.rank_units": 0,
+        "separate.cp98.ranked": 0,
+        "separate.grammars": 0,
+        "separate.receipts_scanned": 0,
+        "separate.status.continue": 0
+      },
+      "phase": "forecast",
+      "steps": 12,
+      "tests": [
+        "acquisition",
+        "routing",
+        "history"
+      ]
+    },
+    {
+      "accepted": "routing",
+      "alternative": {
+        "grades": {
+          "fit": [
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "integer": [
+            "miss",
+            "miss",
+            "miss",
+            "ok",
+            "ok",
+            "miss"
+          ],
+          "separate": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        },
+        "panel": 0,
+        "work": {
+          "fit": 129,
+          "integer": 10170,
+          "separate": 3
+        }
+      },
+      "base": {
+        "grades": {
+          "fit": [
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "integer": [
+            "miss",
+            "miss",
+            "miss",
+            "ok",
+            "ok",
+            "miss"
+          ],
+          "separate": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        },
+        "panel": 0,
+        "work": {
+          "fit": 129,
+          "integer": 10178,
+          "separate": 3
+        }
+      },
+      "observed": {
+        "fit.cells": 0,
+        "fit.cp98.checks": 0,
+        "fit.cp98.menus": 0,
+        "fit.cp98.rank_units": 0,
+        "fit.cp98.reads": 0,
+        "fit.retrieved": 0,
+        "fit.tests": 0,
+        "integer.counts.macro_attempts": -1,
+        "integer.counts.new_from_macro": 1,
+        "integer.cp98.changed": 0,
+        "integer.cp98.checks": -1,
+        "integer.cp98.contrasts": 0,
+        "integer.cp98.first_changed": 0,
+        "integer.cp98.reads": -1,
+        "integer.status.verified": 0,
+        "integer.work": -1,
+        "separate.cell_reads": 0,
+        "separate.cp98.changed": 0,
+        "separate.cp98.first_changed": 0,
+        "separate.cp98.menus": 0,
+        "separate.cp98.rank_units": 0,
+        "separate.cp98.ranked": 0,
+        "separate.grammars": 0,
+        "separate.receipts_scanned": 0,
+        "separate.status.continue": 0
+      },
+      "phase": "validate",
+      "steps": 12,
+      "tests": {
+        "acquisition": {
+          "forward": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss",
+                "miss",
+                "ok",
+                "ok",
+                "miss"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 129,
+              "integer": 10178,
+              "separate": 3
+            }
+          },
+          "paired_gains": [],
+          "paired_savings": [],
+          "reverse": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss",
+                "miss",
+                "ok",
+                "ok",
+                "miss"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 129,
+              "integer": 10170,
+              "separate": 3
+            }
+          },
+          "supported": false
+        },
+        "history": {
+          "forward": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss",
+                "miss",
+                "ok",
+                "ok",
+                "miss"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 129,
+              "integer": 10178,
+              "separate": 3
+            }
+          },
+          "paired_gains": [],
+          "paired_savings": [],
+          "reverse": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss",
+                "miss",
+                "ok",
+                "ok",
+                "miss"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 129,
+              "integer": 10170,
+              "separate": 3
+            }
+          },
+          "supported": false
+        },
+        "routing": {
+          "forward": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss",
+                "miss",
+                "ok",
+                "ok",
+                "miss"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 129,
+              "integer": 10170,
+              "separate": 3
+            }
+          },
+          "paired_gains": [],
+          "paired_savings": [
+            "integer"
+          ],
+          "reverse": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss",
+                "miss",
+                "ok",
+                "ok",
+                "miss"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 129,
+              "integer": 10178,
+              "separate": 3
+            }
+          },
+          "supported": true
+        }
+      }
+    },
+    {
+      "choice": {
+        "actual": [
+          1,
+          2198
+        ],
+        "challenge": "separate@56",
+        "coverage": 0,
+        "examples": 17,
+        "job": 147,
+        "kind": "integer",
+        "n": 4,
+        "next": "fit@24",
+        "prediction": 0,
+        "saving": 0,
+        "selected": "fit@24",
+        "shadow": [
+          1,
+          2198
+        ]
+      },
+      "early": {},
+      "eligible": [
+        "routing"
+      ],
+      "forecast": {
+        "fit.cells": 0,
+        "fit.cp98.checks": 0,
+        "fit.cp98.menus": 0,
+        "fit.cp98.rank_units": 0,
+        "fit.cp98.reads": 0,
+        "fit.retrieved": 0,
+        "fit.tests": 0,
+        "integer.counts.macro_attempts": 0,
+        "integer.counts.new_from_macro": 0,
+        "integer.cp98.changed": 0,
+        "integer.cp98.checks": 0,
+        "integer.cp98.contrasts": 0,
+        "integer.cp98.first_changed": 0,
+        "integer.cp98.reads": 0,
+        "integer.status.verified": 0,
+        "integer.work": 0,
+        "separate.cell_reads": 0,
+        "separate.cp98.changed": 0,
+        "separate.cp98.first_changed": 0,
+        "separate.cp98.menus": 0,
+        "separate.cp98.rank_units": 0,
+        "separate.cp98.ranked": 0,
+        "separate.grammars": 0,
+        "separate.receipts_scanned": 0,
+        "separate.status.continue": 0
+      },
+      "phase": "forecast",
+      "steps": 12,
+      "tests": [
+        "routing"
+      ]
+    },
+    {
+      "accepted": null,
+      "alternative": {
+        "grades": {
+          "panel": [
+            "ok"
+          ]
+        },
+        "panel": 0,
+        "work": {
+          "panel": 1813
+        }
+      },
+      "base": {
+        "grades": {
+          "panel": [
+            "ok"
+          ]
+        },
+        "panel": 0,
+        "work": {
+          "panel": 1813
+        }
+      },
+      "observed": {
+        "fit.cells": 0,
+        "fit.cp98.checks": 0,
+        "fit.cp98.menus": 0,
+        "fit.cp98.rank_units": 0,
+        "fit.cp98.reads": 0,
+        "fit.retrieved": 0,
+        "fit.tests": 0,
+        "integer.counts.macro_attempts": 0,
+        "integer.counts.new_from_macro": 0,
+        "integer.cp98.changed": 0,
+        "integer.cp98.checks": 0,
+        "integer.cp98.contrasts": 0,
+        "integer.cp98.first_changed": 0,
+        "integer.cp98.reads": 0,
+        "integer.status.verified": 0,
+        "integer.work": 0,
+        "separate.cell_reads": 0,
+        "separate.cp98.changed": 0,
+        "separate.cp98.first_changed": 0,
+        "separate.cp98.menus": 0,
+        "separate.cp98.rank_units": 0,
+        "separate.cp98.ranked": 0,
+        "separate.grammars": 0,
+        "separate.receipts_scanned": 0,
+        "separate.status.continue": 0
+      },
+      "phase": "validate",
+      "steps": 1,
+      "tests": {
+        "routing": {
+          "forward": {
+            "grades": {
+              "panel": [
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "panel": 1813
+            }
+          },
+          "paired_gains": [],
+          "paired_savings": [],
+          "reverse": {
+            "grades": {
+              "panel": [
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "panel": 1813
+            }
+          },
+          "supported": false
+        }
+      }
+    },
+    {
+      "choice": {
+        "actual": [
+          1,
+          62
+        ],
+        "challenge": "separate@56",
+        "coverage": 0,
+        "examples": 18,
+        "job": 157,
+        "kind": "separate",
+        "n": 4,
+        "next": "fit@16",
+        "prediction": 0,
+        "saving": 51,
+        "selected": "fit@16",
+        "shadow": [
+          1,
+          7
+        ]
+      },
+      "early": {
+        "fit.candidate_visits": -7,
+        "fit.cells": -104,
+        "fit.cp98.changed": -1,
+        "fit.cp98.checks": -22,
+        "fit.cp98.menus": -1,
+        "fit.cp98.rank_units": -102,
+        "fit.cp98.ranked": -17,
+        "fit.cp98.reads": -126,
+        "fit.cross": 1,
+        "fit.grammars": -1,
+        "fit.instructions": -2,
+        "fit.retrieved": -15,
+        "fit.tests": -22,
+        "fit.via_component": 1,
+        "fit.via_procedure": -1,
+        "separate.cell_reads": 101,
+        "separate.cp98.changed": 2,
+        "separate.cp98.checks": 8,
+        "separate.cp98.contrasts": 2,
+        "separate.cp98.first_changed": 2,
+        "separate.cp98.reads": 109,
+        "separate.retrieved": 8,
+        "separate.tests": 8
+      },
+      "eligible": [
+        "finite",
+        "local",
+        "routing",
+        "history"
+      ],
+      "forecast": {
+        "fit.cells": -1,
+        "fit.cp98.checks": 1,
+        "fit.cp98.menus": 1,
+        "fit.cp98.rank_units": -1,
+        "fit.cp98.reads": 0,
+        "fit.retrieved": 1,
+        "fit.tests": 1,
+        "integer.counts.macro_attempts": 0,
+        "integer.counts.new_from_macro": 0,
+        "integer.cp98.changed": 0,
+        "integer.cp98.checks": 0,
+        "integer.cp98.contrasts": 0,
+        "integer.cp98.first_changed": 0,
+        "integer.cp98.reads": 1,
+        "integer.status.verified": 0,
+        "integer.work": 0,
+        "separate.cell_reads": -1,
+        "separate.cp98.changed": -1,
+        "separate.cp98.first_changed": 1,
+        "separate.cp98.menus": 1,
+        "separate.cp98.rank_units": 1,
+        "separate.cp98.ranked": 1,
+        "separate.grammars": 1,
+        "separate.receipts_scanned": 1,
+        "separate.status.continue": 0
+      },
+      "phase": "forecast",
+      "steps": 12,
+      "tests": [
+        "finite",
+        "local",
+        "history"
+      ]
+    },
+    {
+      "accepted": null,
+      "alternative": {
+        "grades": {
+          "fit": [
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "integer": [
+            "miss",
+            "miss",
+            "ok",
+            "miss",
+            "miss",
+            "ok"
+          ],
+          "separate": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        },
+        "panel": 0,
+        "work": {
+          "fit": 117,
+          "integer": 11085,
+          "separate": 97
+        }
+      },
+      "base": {
+        "grades": {
+          "fit": [
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "integer": [
+            "miss",
+            "miss",
+            "ok",
+            "miss",
+            "miss",
+            "ok"
+          ],
+          "separate": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        },
+        "panel": 0,
+        "work": {
+          "fit": 103,
+          "integer": 11085,
+          "separate": 69
+        }
+      },
+      "observed": {
+        "fit.cells": -1,
+        "fit.cp98.checks": 1,
+        "fit.cp98.menus": 0,
+        "fit.cp98.rank_units": -1,
+        "fit.cp98.reads": -1,
+        "fit.retrieved": 1,
+        "fit.tests": 1,
+        "integer.counts.macro_attempts": 0,
+        "integer.counts.new_from_macro": 0,
+        "integer.cp98.changed": 0,
+        "integer.cp98.checks": 0,
+        "integer.cp98.contrasts": 0,
+        "integer.cp98.first_changed": 0,
+        "integer.cp98.reads": 0,
+        "integer.status.verified": 0,
+        "integer.work": 0,
+        "separate.cell_reads": 1,
+        "separate.cp98.changed": 1,
+        "separate.cp98.first_changed": 1,
+        "separate.cp98.menus": 1,
+        "separate.cp98.rank_units": 1,
+        "separate.cp98.ranked": 1,
+        "separate.grammars": 0,
+        "separate.receipts_scanned": 0,
+        "separate.status.continue": 0
+      },
+      "phase": "validate",
+      "steps": 12,
+      "tests": {
+        "finite": {
+          "forward": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss",
+                "ok",
+                "miss",
+                "miss",
+                "ok"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 115,
+              "integer": 11085,
+              "separate": 78
+            }
+          },
+          "paired_gains": [],
+          "paired_savings": [],
+          "reverse": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss",
+                "ok",
+                "miss",
+                "miss",
+                "ok"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 117,
+              "integer": 11085,
+              "separate": 97
+            }
+          },
+          "supported": false
+        },
+        "history": {
+          "forward": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss",
+                "ok",
+                "miss",
+                "miss",
+                "ok"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 103,
+              "integer": 11085,
+              "separate": 69
+            }
+          },
+          "paired_gains": [],
+          "paired_savings": [],
+          "reverse": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss",
+                "ok",
+                "miss",
+                "miss",
+                "ok"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 117,
+              "integer": 11085,
+              "separate": 97
+            }
+          },
+          "supported": false
+        },
+        "local": {
+          "forward": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss",
+                "ok",
+                "miss",
+                "miss",
+                "ok"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 103,
+              "integer": 11085,
+              "separate": 69
+            }
+          },
+          "paired_gains": [],
+          "paired_savings": [],
+          "reverse": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss",
+                "ok",
+                "miss",
+                "miss",
+                "ok"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 117,
+              "integer": 11085,
+              "separate": 97
+            }
+          },
+          "supported": false
+        }
+      }
+    },
+    {
+      "choice": {
+        "actual": [
+          0,
+          1599
+        ],
+        "challenge": "native",
+        "coverage": 0,
+        "examples": 20,
+        "job": 182,
+        "kind": "integer",
+        "n": 4,
+        "next": "fit@24",
+        "prediction": 0,
+        "saving": 0,
+        "selected": "fit@24",
+        "shadow": [
+          0,
+          1599
+        ]
+      },
+      "early": {},
+      "eligible": [
+        "routing",
+        "history"
+      ],
+      "forecast": {
+        "fit.cells": 0,
+        "fit.cp98.checks": 0,
+        "fit.cp98.menus": 0,
+        "fit.cp98.rank_units": 0,
+        "fit.cp98.reads": 0,
+        "fit.retrieved": 0,
+        "fit.tests": 0,
+        "integer.counts.macro_attempts": 0,
+        "integer.counts.new_from_macro": 0,
+        "integer.cp98.changed": 0,
+        "integer.cp98.checks": 0,
+        "integer.cp98.contrasts": 0,
+        "integer.cp98.first_changed": 0,
+        "integer.cp98.reads": 0,
+        "integer.status.verified": 0,
+        "integer.work": 0,
+        "separate.cell_reads": 0,
+        "separate.cp98.changed": 0,
+        "separate.cp98.first_changed": 0,
+        "separate.cp98.menus": 0,
+        "separate.cp98.rank_units": 0,
+        "separate.cp98.ranked": 0,
+        "separate.grammars": 0,
+        "separate.receipts_scanned": 0,
+        "separate.status.continue": 0
+      },
+      "phase": "forecast",
+      "steps": 12,
+      "tests": [
+        "routing"
+      ]
+    },
+    {
+      "accepted": null,
+      "alternative": {
+        "grades": {
+          "compare": [
+            "ok",
+            "ok"
+          ],
+          "equality": [
+            "ok",
+            "ok"
+          ],
+          "fit": [
+            "ok"
+          ],
+          "integer": [
+            "miss",
+            "miss"
+          ],
+          "relation": [
+            "ok",
+            "ok"
+          ],
+          "separate": [
+            "miss"
+          ],
+          "sequence": [
+            "miss",
+            "ok"
+          ]
+        },
+        "panel": 0,
+        "work": {
+          "compare": 0,
+          "equality": 23,
+          "fit": 54,
+          "integer": 3197,
+          "relation": 0,
+          "separate": 288,
+          "sequence": 5554
+        }
+      },
+      "base": {
+        "grades": {
+          "compare": [
+            "ok",
+            "ok"
+          ],
+          "equality": [
+            "ok",
+            "ok"
+          ],
+          "fit": [
+            "ok"
+          ],
+          "integer": [
+            "miss",
+            "miss"
+          ],
+          "relation": [
+            "ok",
+            "ok"
+          ],
+          "separate": [
+            "miss"
+          ],
+          "sequence": [
+            "miss",
+            "ok"
+          ]
+        },
+        "panel": 0,
+        "work": {
+          "compare": 0,
+          "equality": 23,
+          "fit": 54,
+          "integer": 3197,
+          "relation": 0,
+          "separate": 288,
+          "sequence": 5554
+        }
+      },
+      "observed": {
+        "fit.cells": 0,
+        "fit.cp98.checks": 0,
+        "fit.cp98.menus": 0,
+        "fit.cp98.rank_units": 0,
+        "fit.cp98.reads": 0,
+        "fit.retrieved": 0,
+        "fit.tests": 0,
+        "integer.counts.macro_attempts": 0,
+        "integer.counts.new_from_macro": 0,
+        "integer.cp98.changed": 0,
+        "integer.cp98.checks": 0,
+        "integer.cp98.contrasts": 0,
+        "integer.cp98.first_changed": 0,
+        "integer.cp98.reads": 0,
+        "integer.status.verified": 0,
+        "integer.work": 0,
+        "separate.cell_reads": 0,
+        "separate.cp98.changed": 0,
+        "separate.cp98.first_changed": 0,
+        "separate.cp98.menus": 0,
+        "separate.cp98.rank_units": 0,
+        "separate.cp98.ranked": 0,
+        "separate.grammars": 0,
+        "separate.receipts_scanned": 0,
+        "separate.status.continue": 0
+      },
+      "phase": "validate",
+      "steps": 14,
+      "tests": {
+        "routing": {
+          "forward": {
+            "grades": {
+              "compare": [
+                "ok",
+                "ok"
+              ],
+              "equality": [
+                "ok",
+                "ok"
+              ],
+              "fit": [
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss"
+              ],
+              "relation": [
+                "ok",
+                "ok"
+              ],
+              "separate": [
+                "miss"
+              ],
+              "sequence": [
+                "miss",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "compare": 0,
+              "equality": 23,
+              "fit": 54,
+              "integer": 3197,
+              "relation": 0,
+              "separate": 288,
+              "sequence": 5554
+            }
+          },
+          "paired_gains": [],
+          "paired_savings": [],
+          "reverse": {
+            "grades": {
+              "compare": [
+                "ok",
+                "ok"
+              ],
+              "equality": [
+                "ok",
+                "ok"
+              ],
+              "fit": [
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss"
+              ],
+              "relation": [
+                "ok",
+                "ok"
+              ],
+              "separate": [
+                "miss"
+              ],
+              "sequence": [
+                "miss",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "compare": 0,
+              "equality": 23,
+              "fit": 54,
+              "integer": 3197,
+              "relation": 0,
+              "separate": 288,
+              "sequence": 5554
+            }
+          },
+          "supported": false
+        }
+      }
+    },
+    {
+      "choice": {
+        "actual": [
+          0,
+          96
+        ],
+        "challenge": "fit@32",
+        "coverage": 0,
+        "examples": 22,
+        "job": 206,
+        "kind": "separate",
+        "n": 4,
+        "next": "panel@8",
+        "prediction": 0,
+        "saving": 0,
+        "selected": "panel@8",
+        "shadow": [
+          0,
+          96
+        ]
+      },
+      "early": {},
+      "eligible": [
+        "routing",
+        "history"
+      ],
+      "forecast": {
+        "fit.cells": 0,
+        "fit.cp98.checks": 0,
+        "fit.cp98.menus": 0,
+        "fit.cp98.rank_units": 0,
+        "fit.cp98.reads": 0,
+        "fit.retrieved": 0,
+        "fit.tests": 0,
+        "integer.counts.macro_attempts": 0,
+        "integer.counts.new_from_macro": 0,
+        "integer.cp98.changed": 0,
+        "integer.cp98.checks": 0,
+        "integer.cp98.contrasts": 0,
+        "integer.cp98.first_changed": 0,
+        "integer.cp98.reads": 0,
+        "integer.status.verified": 0,
+        "integer.work": 0,
+        "separate.cell_reads": 0,
+        "separate.cp98.changed": 0,
+        "separate.cp98.first_changed": 0,
+        "separate.cp98.menus": 0,
+        "separate.cp98.rank_units": 0,
+        "separate.cp98.ranked": 0,
+        "separate.grammars": 0,
+        "separate.receipts_scanned": 0,
+        "separate.status.continue": 0
+      },
+      "phase": "forecast",
+      "steps": 17,
+      "tests": [
+        "history"
+      ]
+    },
+    {
+      "accepted": null,
+      "alternative": {
+        "grades": {
+          "fit": [
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "integer": [
+            "miss",
+            "miss",
+            "miss",
+            "miss",
+            "miss",
+            "miss"
+          ],
+          "separate": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        },
+        "panel": 0,
+        "work": {
+          "fit": 81,
+          "integer": 9593,
+          "separate": 128
+        }
+      },
+      "base": {
+        "grades": {
+          "fit": [
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "integer": [
+            "miss",
+            "miss",
+            "miss",
+            "miss",
+            "miss",
+            "miss"
+          ],
+          "separate": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        },
+        "panel": 0,
+        "work": {
+          "fit": 81,
+          "integer": 9593,
+          "separate": 128
+        }
+      },
+      "observed": {
+        "fit.cells": 0,
+        "fit.cp98.checks": 0,
+        "fit.cp98.menus": 0,
+        "fit.cp98.rank_units": 0,
+        "fit.cp98.reads": 0,
+        "fit.retrieved": 0,
+        "fit.tests": 0,
+        "integer.counts.macro_attempts": 0,
+        "integer.counts.new_from_macro": 0,
+        "integer.cp98.changed": 0,
+        "integer.cp98.checks": 0,
+        "integer.cp98.contrasts": 0,
+        "integer.cp98.first_changed": 0,
+        "integer.cp98.reads": 0,
+        "integer.status.verified": 0,
+        "integer.work": 0,
+        "separate.cell_reads": 0,
+        "separate.cp98.changed": 0,
+        "separate.cp98.first_changed": 0,
+        "separate.cp98.menus": 0,
+        "separate.cp98.rank_units": 0,
+        "separate.cp98.ranked": 0,
+        "separate.grammars": 0,
+        "separate.receipts_scanned": 0,
+        "separate.status.continue": 0
+      },
+      "phase": "validate",
+      "steps": 13,
+      "tests": {
+        "history": {
+          "forward": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss",
+                "miss",
+                "miss",
+                "miss",
+                "miss"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 81,
+              "integer": 9593,
+              "separate": 128
+            }
+          },
+          "paired_gains": [],
+          "paired_savings": [],
+          "reverse": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss",
+                "miss",
+                "miss",
+                "miss",
+                "miss"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 81,
+              "integer": 9593,
+              "separate": 128
+            }
+          },
+          "supported": false
+        }
+      }
+    },
+    {
+      "choice": {
+        "actual": [
+          1,
+          23
+        ],
+        "challenge": "panel@16",
+        "coverage": 0,
+        "examples": 25,
+        "job": 222,
+        "kind": "separate",
+        "n": 4,
+        "next": "separate@80",
+        "prediction": 0,
+        "saving": 10,
+        "selected": "separate@80",
+        "shadow": [
+          1,
+          15
+        ]
+      },
+      "early": {
+        "fit.candidate_visits": -6,
+        "fit.cells": -12,
+        "fit.cp98.checks": -6,
+        "fit.cp98.rank_units": -63,
+        "fit.cp98.ranked": -6,
+        "fit.cp98.reads": -18,
+        "fit.cross": -1,
+        "fit.tests": -6,
+        "separate.bank.policy_changes": -1,
+        "separate.bank.proposals": 13,
+        "separate.candidate_visits": -2,
+        "separate.cell_reads": -16,
+        "separate.cp98.changed": -1,
+        "separate.cp98.checks": -14,
+        "separate.cp98.first_changed": 3,
+        "separate.cp98.menus": -1,
+        "separate.cp98.rank_units": -1862,
+        "separate.cp98.ranked": -53,
+        "separate.cp98.reads": -30,
+        "separate.cross": -1,
+        "separate.grammars": -1,
+        "separate.instructions": -2,
+        "separate.retrieved": -12,
+        "separate.tests": -14,
+        "separate.via_procedure": -1,
+        "separate.via_tested": 1
+      },
+      "eligible": [
+        "finite",
+        "local",
+        "routing",
+        "evaluator",
+        "history"
+      ],
+      "forecast": {
+        "fit.cells": -1,
+        "fit.cp98.checks": 1,
+        "fit.cp98.menus": -1,
+        "fit.cp98.rank_units": -1,
+        "fit.cp98.reads": -1,
+        "fit.retrieved": -1,
+        "fit.tests": -1,
+        "integer.counts.macro_attempts": 0,
+        "integer.counts.new_from_macro": 0,
+        "integer.cp98.changed": 0,
+        "integer.cp98.checks": 0,
+        "integer.cp98.contrasts": 0,
+        "integer.cp98.first_changed": 0,
+        "integer.cp98.reads": 1,
+        "integer.status.verified": -1,
+        "integer.work": 0,
+        "separate.cell_reads": -1,
+        "separate.cp98.changed": -1,
+        "separate.cp98.first_changed": -1,
+        "separate.cp98.menus": -1,
+        "separate.cp98.rank_units": -1,
+        "separate.cp98.ranked": -1,
+        "separate.grammars": -1,
+        "separate.receipts_scanned": 1,
+        "separate.status.continue": 0
+      },
+      "phase": "forecast",
+      "steps": 14,
+      "tests": [
+        "evaluator",
+        "finite",
+        "local"
+      ]
+    },
+    {
+      "accepted": null,
+      "alternative": {
+        "grades": {
+          "fit": [
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "integer": [
+            "miss",
+            "miss",
+            "miss",
+            "miss",
+            "miss",
+            "miss"
+          ],
+          "separate": [
+            "ok",
+            "ok",
+            "miss"
+          ]
+        },
+        "panel": 0,
+        "work": {
+          "fit": 127,
+          "integer": 9594,
+          "separate": 292
+        }
+      },
+      "base": {
+        "grades": {
+          "fit": [
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "integer": [
+            "miss",
+            "miss",
+            "miss",
+            "miss",
+            "miss",
+            "miss"
+          ],
+          "separate": [
+            "ok",
+            "ok",
+            "miss"
+          ]
+        },
+        "panel": 0,
+        "work": {
+          "fit": 128,
+          "integer": 9594,
+          "separate": 290
+        }
+      },
+      "observed": {
+        "fit.cells": -1,
+        "fit.cp98.checks": -1,
+        "fit.cp98.menus": 0,
+        "fit.cp98.rank_units": 0,
+        "fit.cp98.reads": -1,
+        "fit.retrieved": 0,
+        "fit.tests": -1,
+        "integer.counts.macro_attempts": 0,
+        "integer.counts.new_from_macro": 0,
+        "integer.cp98.changed": 0,
+        "integer.cp98.checks": 0,
+        "integer.cp98.contrasts": 0,
+        "integer.cp98.first_changed": 0,
+        "integer.cp98.reads": 0,
+        "integer.status.verified": 0,
+        "integer.work": 0,
+        "separate.cell_reads": 1,
+        "separate.cp98.changed": 0,
+        "separate.cp98.first_changed": 1,
+        "separate.cp98.menus": 0,
+        "separate.cp98.rank_units": 1,
+        "separate.cp98.ranked": 1,
+        "separate.grammars": 0,
+        "separate.receipts_scanned": 0,
+        "separate.status.continue": 0
+      },
+      "phase": "validate",
+      "steps": 14,
+      "tests": {
+        "evaluator": {
+          "forward": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss",
+                "miss",
+                "miss",
+                "miss",
+                "miss"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "miss"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 128,
+              "integer": 9594,
+              "separate": 290
+            }
+          },
+          "paired_gains": [],
+          "paired_savings": [],
+          "reverse": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss",
+                "miss",
+                "miss",
+                "miss",
+                "miss"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "miss"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 127,
+              "integer": 9594,
+              "separate": 292
+            }
+          },
+          "supported": false
+        },
+        "finite": {
+          "forward": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss",
+                "miss",
+                "miss",
+                "miss",
+                "miss"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "miss"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 127,
+              "integer": 9594,
+              "separate": 290
+            }
+          },
+          "paired_gains": [],
+          "paired_savings": [],
+          "reverse": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss",
+                "miss",
+                "miss",
+                "miss",
+                "miss"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "miss"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 126,
+              "integer": 9594,
+              "separate": 292
+            }
+          },
+          "supported": false
+        },
+        "local": {
+          "forward": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss",
+                "miss",
+                "miss",
+                "miss",
+                "miss"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "miss"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 128,
+              "integer": 9594,
+              "separate": 290
+            }
+          },
+          "paired_gains": [],
+          "paired_savings": [],
+          "reverse": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss",
+                "miss",
+                "miss",
+                "miss",
+                "miss"
+              ],
+              "separate": [
+                "ok",
+                "ok",
+                "miss"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 127,
+              "integer": 9594,
+              "separate": 292
+            }
+          },
+          "supported": false
+        }
+      }
+    },
+    {
+      "phase": "collect",
+      "steps": 12
+    },
+    {
+      "phase": "collect",
+      "steps": 1
+    },
+    {
+      "choice": {
+        "actual": [
+          0,
+          1600
+        ],
+        "challenge": "fit@48",
+        "coverage": 0,
+        "examples": 29,
+        "job": 260,
+        "kind": "integer",
+        "n": 4,
+        "next": "fit@24",
+        "prediction": 0,
+        "saving": -1,
+        "selected": "fit@24",
+        "shadow": [
+          0,
+          1600
+        ]
+      },
+      "early": {
+        "integer.counts.macro_attempts": 3,
+        "integer.counts.new_from_macro": 1,
+        "integer.cp98.changed": -4,
+        "integer.cp98.reads": 1,
+        "integer.work": 1
+      },
+      "eligible": [
+        "local",
+        "routing",
+        "history"
+      ],
+      "forecast": {
+        "fit.cells": 0,
+        "fit.cp98.checks": 0,
+        "fit.cp98.menus": 0,
+        "fit.cp98.rank_units": 0,
+        "fit.cp98.reads": 0,
+        "fit.retrieved": 0,
+        "fit.tests": 0,
+        "integer.counts.macro_attempts": -1,
+        "integer.counts.new_from_macro": -1,
+        "integer.cp98.changed": -1,
+        "integer.cp98.checks": -1,
+        "integer.cp98.contrasts": 0,
+        "integer.cp98.first_changed": 0,
+        "integer.cp98.reads": 1,
+        "integer.status.verified": 0,
+        "integer.work": -1,
+        "separate.cell_reads": 0,
+        "separate.cp98.changed": 0,
+        "separate.cp98.first_changed": 0,
+        "separate.cp98.menus": 0,
+        "separate.cp98.rank_units": 0,
+        "separate.cp98.ranked": 0,
+        "separate.grammars": 0,
+        "separate.receipts_scanned": 0,
+        "separate.status.continue": 0
+      },
+      "phase": "forecast",
+      "steps": 14,
+      "tests": [
+        "routing",
+        "history",
+        "local"
+      ]
+    },
+    {
+      "accepted": null,
+      "alternative": {
+        "grades": {
+          "fit": [
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "integer": [
+            "miss",
+            "miss",
+            "miss",
+            "miss",
+            "miss",
+            "miss"
+          ],
+          "separate": [
+            "ok",
+            "miss",
+            "ok"
+          ]
+        },
+        "panel": 0,
+        "work": {
+          "fit": 152,
+          "integer": 9596,
+          "separate": 301
+        }
+      },
+      "base": {
+        "grades": {
+          "fit": [
+            "ok",
+            "ok",
+            "ok"
+          ],
+          "integer": [
+            "miss",
+            "miss",
+            "miss",
+            "miss",
+            "miss",
+            "miss"
+          ],
+          "separate": [
+            "ok",
+            "miss",
+            "ok"
+          ]
+        },
+        "panel": 0,
+        "work": {
+          "fit": 152,
+          "integer": 9596,
+          "separate": 301
+        }
+      },
+      "observed": {
+        "fit.cells": 0,
+        "fit.cp98.checks": 0,
+        "fit.cp98.menus": 0,
+        "fit.cp98.rank_units": 0,
+        "fit.cp98.reads": 0,
+        "fit.retrieved": 0,
+        "fit.tests": 0,
+        "integer.counts.macro_attempts": 0,
+        "integer.counts.new_from_macro": 0,
+        "integer.cp98.changed": 0,
+        "integer.cp98.checks": 0,
+        "integer.cp98.contrasts": 0,
+        "integer.cp98.first_changed": 0,
+        "integer.cp98.reads": 0,
+        "integer.status.verified": 0,
+        "integer.work": 0,
+        "separate.cell_reads": 0,
+        "separate.cp98.changed": 0,
+        "separate.cp98.first_changed": 0,
+        "separate.cp98.menus": 0,
+        "separate.cp98.rank_units": 0,
+        "separate.cp98.ranked": 0,
+        "separate.grammars": 0,
+        "separate.receipts_scanned": 0,
+        "separate.status.continue": 0
+      },
+      "phase": "validate",
+      "steps": 14,
+      "tests": {
+        "history": {
+          "forward": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss",
+                "miss",
+                "miss",
+                "miss",
+                "miss"
+              ],
+              "separate": [
+                "ok",
+                "miss",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 152,
+              "integer": 9596,
+              "separate": 301
+            }
+          },
+          "paired_gains": [],
+          "paired_savings": [],
+          "reverse": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss",
+                "miss",
+                "miss",
+                "miss",
+                "miss"
+              ],
+              "separate": [
+                "ok",
+                "miss",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 152,
+              "integer": 9596,
+              "separate": 301
+            }
+          },
+          "supported": false
+        },
+        "local": {
+          "forward": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss",
+                "miss",
+                "miss",
+                "miss",
+                "miss"
+              ],
+              "separate": [
+                "ok",
+                "miss",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 152,
+              "integer": 9596,
+              "separate": 301
+            }
+          },
+          "paired_gains": [],
+          "paired_savings": [],
+          "reverse": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss",
+                "miss",
+                "miss",
+                "miss",
+                "miss"
+              ],
+              "separate": [
+                "ok",
+                "miss",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 152,
+              "integer": 9596,
+              "separate": 301
+            }
+          },
+          "supported": false
+        },
+        "routing": {
+          "forward": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss",
+                "miss",
+                "miss",
+                "miss",
+                "miss"
+              ],
+              "separate": [
+                "ok",
+                "miss",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 152,
+              "integer": 9596,
+              "separate": 301
+            }
+          },
+          "paired_gains": [],
+          "paired_savings": [],
+          "reverse": {
+            "grades": {
+              "fit": [
+                "ok",
+                "ok",
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss",
+                "miss",
+                "miss",
+                "miss",
+                "miss"
+              ],
+              "separate": [
+                "ok",
+                "miss",
+                "ok"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "fit": 152,
+              "integer": 9596,
+              "separate": 301
+            }
+          },
+          "supported": false
+        }
+      }
+    },
+    {
+      "choice": {
+        "actual": [
+          0,
+          1600
+        ],
+        "challenge": "integer@104",
+        "coverage": 0,
+        "examples": 33,
+        "job": 284,
+        "kind": "integer",
+        "n": 4,
+        "next": "fit@24",
+        "prediction": -1,
+        "saving": 0,
+        "selected": "fit@24",
+        "shadow": [
+          0,
+          1599
+        ]
+      },
+      "early": {
+        "integer.counts.macro_attempts": -33,
+        "integer.counts.new_from_macro": 13,
+        "integer.cp98.changed": 5,
+        "integer.cp98.checks": -6,
+        "integer.cp98.first_changed": 10,
+        "integer.cp98.reads": -1,
+        "integer.work": -1
+      },
+      "eligible": [
+        "local",
+        "routing",
+        "history"
+      ],
+      "forecast": {
+        "fit.cells": 0,
+        "fit.cp98.checks": 0,
+        "fit.cp98.menus": 0,
+        "fit.cp98.rank_units": 0,
+        "fit.cp98.reads": -1,
+        "fit.retrieved": 0,
+        "fit.tests": 0,
+        "integer.counts.macro_attempts": 1,
+        "integer.counts.new_from_macro": 1,
+        "integer.cp98.changed": 1,
+        "integer.cp98.checks": 1,
+        "integer.cp98.contrasts": 0,
+        "integer.cp98.first_changed": 0,
+        "integer.cp98.reads": 1,
+        "integer.status.verified": -1,
+        "integer.work": 1,
+        "separate.cell_reads": 0,
+        "separate.cp98.changed": 0,
+        "separate.cp98.first_changed": 0,
+        "separate.cp98.menus": 0,
+        "separate.cp98.rank_units": 0,
+        "separate.cp98.ranked": 0,
+        "separate.grammars": 0,
+        "separate.receipts_scanned": 0,
+        "separate.status.continue": 0
+      },
+      "phase": "forecast",
+      "steps": 14,
+      "tests": [
+        "history",
+        "local",
+        "routing"
+      ]
+    },
+    {
+      "accepted": null,
+      "alternative": {
+        "grades": {
+          "compare": [
+            "ok",
+            "ok"
+          ],
+          "equality": [
+            "ok",
+            "ok"
+          ],
+          "fit": [
+            "ok"
+          ],
+          "integer": [
+            "miss",
+            "miss"
+          ],
+          "relation": [
+            "ok",
+            "ok"
+          ],
+          "separate": [
+            "ok"
+          ],
+          "sequence": [
+            "miss",
+            "miss"
+          ]
+        },
+        "panel": 0,
+        "work": {
+          "compare": 0,
+          "equality": 31,
+          "fit": 60,
+          "integer": 3199,
+          "relation": 9,
+          "separate": 44,
+          "sequence": 6000
+        }
+      },
+      "base": {
+        "grades": {
+          "compare": [
+            "ok",
+            "ok"
+          ],
+          "equality": [
+            "ok",
+            "ok"
+          ],
+          "fit": [
+            "ok"
+          ],
+          "integer": [
+            "miss",
+            "miss"
+          ],
+          "relation": [
+            "ok",
+            "ok"
+          ],
+          "separate": [
+            "ok"
+          ],
+          "sequence": [
+            "miss",
+            "miss"
+          ]
+        },
+        "panel": 0,
+        "work": {
+          "compare": 0,
+          "equality": 31,
+          "fit": 60,
+          "integer": 3199,
+          "relation": 9,
+          "separate": 44,
+          "sequence": 6000
+        }
+      },
+      "observed": {
+        "fit.cells": 0,
+        "fit.cp98.checks": 0,
+        "fit.cp98.menus": 0,
+        "fit.cp98.rank_units": 0,
+        "fit.cp98.reads": 0,
+        "fit.retrieved": 0,
+        "fit.tests": 0,
+        "integer.counts.macro_attempts": -1,
+        "integer.counts.new_from_macro": 1,
+        "integer.cp98.changed": 1,
+        "integer.cp98.checks": -1,
+        "integer.cp98.contrasts": 0,
+        "integer.cp98.first_changed": 1,
+        "integer.cp98.reads": 0,
+        "integer.status.verified": 0,
+        "integer.work": 0,
+        "separate.cell_reads": 0,
+        "separate.cp98.changed": 0,
+        "separate.cp98.first_changed": 0,
+        "separate.cp98.menus": 0,
+        "separate.cp98.rank_units": 0,
+        "separate.cp98.ranked": 0,
+        "separate.grammars": 0,
+        "separate.receipts_scanned": 0,
+        "separate.status.continue": 0
+      },
+      "phase": "validate",
+      "steps": 12,
+      "tests": {
+        "history": {
+          "forward": {
+            "grades": {
+              "compare": [
+                "ok",
+                "ok"
+              ],
+              "equality": [
+                "ok",
+                "ok"
+              ],
+              "fit": [
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss"
+              ],
+              "relation": [
+                "ok",
+                "ok"
+              ],
+              "separate": [
+                "ok"
+              ],
+              "sequence": [
+                "miss",
+                "miss"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "compare": 0,
+              "equality": 31,
+              "fit": 60,
+              "integer": 3199,
+              "relation": 9,
+              "separate": 44,
+              "sequence": 6000
+            }
+          },
+          "paired_gains": [],
+          "paired_savings": [],
+          "reverse": {
+            "grades": {
+              "compare": [
+                "ok",
+                "ok"
+              ],
+              "equality": [
+                "ok",
+                "ok"
+              ],
+              "fit": [
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss"
+              ],
+              "relation": [
+                "ok",
+                "ok"
+              ],
+              "separate": [
+                "ok"
+              ],
+              "sequence": [
+                "miss",
+                "miss"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "compare": 0,
+              "equality": 31,
+              "fit": 60,
+              "integer": 3199,
+              "relation": 9,
+              "separate": 44,
+              "sequence": 6000
+            }
+          },
+          "supported": false
+        },
+        "local": {
+          "forward": {
+            "grades": {
+              "compare": [
+                "ok",
+                "ok"
+              ],
+              "equality": [
+                "ok",
+                "ok"
+              ],
+              "fit": [
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss"
+              ],
+              "relation": [
+                "ok",
+                "ok"
+              ],
+              "separate": [
+                "ok"
+              ],
+              "sequence": [
+                "miss",
+                "miss"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "compare": 0,
+              "equality": 31,
+              "fit": 60,
+              "integer": 3199,
+              "relation": 9,
+              "separate": 44,
+              "sequence": 6000
+            }
+          },
+          "paired_gains": [],
+          "paired_savings": [],
+          "reverse": {
+            "grades": {
+              "compare": [
+                "ok",
+                "ok"
+              ],
+              "equality": [
+                "ok",
+                "ok"
+              ],
+              "fit": [
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss"
+              ],
+              "relation": [
+                "ok",
+                "ok"
+              ],
+              "separate": [
+                "ok"
+              ],
+              "sequence": [
+                "miss",
+                "miss"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "compare": 0,
+              "equality": 31,
+              "fit": 60,
+              "integer": 3199,
+              "relation": 9,
+              "separate": 44,
+              "sequence": 6000
+            }
+          },
+          "supported": false
+        },
+        "routing": {
+          "forward": {
+            "grades": {
+              "compare": [
+                "ok",
+                "ok"
+              ],
+              "equality": [
+                "ok",
+                "ok"
+              ],
+              "fit": [
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss"
+              ],
+              "relation": [
+                "ok",
+                "ok"
+              ],
+              "separate": [
+                "ok"
+              ],
+              "sequence": [
+                "miss",
+                "miss"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "compare": 0,
+              "equality": 31,
+              "fit": 60,
+              "integer": 3199,
+              "relation": 9,
+              "separate": 44,
+              "sequence": 6000
+            }
+          },
+          "paired_gains": [],
+          "paired_savings": [],
+          "reverse": {
+            "grades": {
+              "compare": [
+                "ok",
+                "ok"
+              ],
+              "equality": [
+                "ok",
+                "ok"
+              ],
+              "fit": [
+                "ok"
+              ],
+              "integer": [
+                "miss",
+                "miss"
+              ],
+              "relation": [
+                "ok",
+                "ok"
+              ],
+              "separate": [
+                "ok"
+              ],
+              "sequence": [
+                "miss",
+                "miss"
+              ]
+            },
+            "panel": 0,
+            "work": {
+              "compare": 0,
+              "equality": 31,
+              "fit": 60,
+              "integer": 3199,
+              "relation": 9,
+              "separate": 44,
+              "sequence": 6000
+            }
+          },
+          "supported": false
+        }
+      }
+    }
+  ]
+}

@@ -1,3 +1,9 @@
+# PSolver integrated engine • CP103
+
+**[Start here for the full engine](START_HERE.md)** on branch `psolver-cp86-information`. Run [full_engine.py](full_engine.py) for CP90–102 working together. The [portable ZIP](CP103/PSolver.zip) includes the runnable source, learned models, experiment reports and three resumable checkpoints. The older research notes follow.
+
+---
+
 # The Shape of a Problem
 
 A research programme on **the shape of a problem**: how a task's structure, interactions, representation, available information and cost model govern the work needed to solve it. The current thesis (V63–V76) is that when a solver's operations provably cannot settle a problem, the certified reason for the failure says what to build next, cheaply enough to be worth it.
