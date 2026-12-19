@@ -1,0 +1,431 @@
+{
+ "admission": {
+  "assignments": 117649,
+  "env": [
+   [
+    "N",
+    7
+   ]
+  ],
+  "ground": 49,
+  "reason": "literal training cap",
+  "state": "proof_only",
+  "table_rows": 562949953421312
+ },
+ "attempts": [
+  {
+   "accepted": true,
+   "name": "composition_e7f088e64f3d0b740922",
+   "origin": "4f48cc7f62bfdb7af17bee7c88d811b97593584afe19b26b2198c8b46e5596aa",
+   "paid": true,
+   "proof": "4e7e423feff54df449a5c29143f6971d9b57a1a2d028931dc5ae7a644b998bdc",
+   "rejection": null,
+   "selector": "88618712924530ff4c400c0037a73e77a8b4b5725d58881a22edb61b95740787"
+  }
+ ],
+ "candidates": [
+  {
+   "assignments": 117649,
+   "env": [
+    [
+     "N",
+     7
+    ]
+   ],
+   "ground": 49,
+   "reason": "literal training cap",
+   "state": "proof_only",
+   "table_rows": 562949953421312
+  },
+  {
+   "assignments": 46656,
+   "env": [
+    [
+     "N",
+     6
+    ]
+   ],
+   "ground": 36,
+   "reason": "literal training cap",
+   "state": "proof_only",
+   "table_rows": 68719476736
+  },
+  {
+   "assignments": 15625,
+   "env": [
+    [
+     "N",
+     5
+    ]
+   ],
+   "ground": 25,
+   "reason": "literal training cap",
+   "state": "proof_only",
+   "table_rows": 33554432
+  },
+  {
+   "assignments": 4096,
+   "env": [
+    [
+     "N",
+     4
+    ]
+   ],
+   "ground": 16,
+   "reason": "literal training cap",
+   "state": "proof_only",
+   "table_rows": 65536
+  },
+  {
+   "assignments": 729,
+   "env": [
+    [
+     "N",
+     3
+    ]
+   ],
+   "ground": 9,
+   "reason": "",
+   "state": "trainable",
+   "table_rows": 512
+  },
+  {
+   "assignments": 64,
+   "env": [
+    [
+     "N",
+     2
+    ]
+   ],
+   "ground": 4,
+   "reason": "",
+   "state": "trainable",
+   "table_rows": 16
+  },
+  {
+   "assignments": 1,
+   "env": [
+    [
+     "N",
+     1
+    ]
+   ],
+   "ground": 1,
+   "reason": "",
+   "state": "trainable",
+   "table_rows": 2
+  },
+  {
+   "assignments": 0,
+   "env": [
+    [
+     "N",
+     0
+    ]
+   ],
+   "ground": 0,
+   "reason": "",
+   "state": "trainable",
+   "table_rows": 1
+  }
+ ],
+ "incompatible": {},
+ "last_stop": null,
+ "parameters": {
+  "N": 7
+ },
+ "proof": "4e7e423feff54df449a5c29143f6971d9b57a1a2d028931dc5ae7a644b998bdc",
+ "spent": 1536,
+ "status": "represented",
+ "trace": [
+  {
+   "choice": [
+    "tuple",
+    [
+     [
+      "int",
+      -512
+     ],
+     [
+      "int",
+      4
+     ],
+     [
+      "int",
+      4
+     ]
+    ]
+   ],
+   "kind": "choose_training",
+   "rows": [
+    "tuple",
+    [
+     [
+      "tuple",
+      [
+       [
+        "int",
+        0
+       ],
+       [
+        "str",
+        "proof_only"
+       ],
+       [
+        "int",
+        562949953421312
+       ],
+       [
+        "int",
+        0
+       ],
+       [
+        "bool",
+        true
+       ],
+       [
+        "int",
+        0
+       ]
+      ]
+     ],
+     [
+      "tuple",
+      [
+       [
+        "int",
+        1
+       ],
+       [
+        "str",
+        "proof_only"
+       ],
+       [
+        "int",
+        68719476736
+       ],
+       [
+        "int",
+        1
+       ],
+       [
+        "bool",
+        true
+       ],
+       [
+        "int",
+        0
+       ]
+      ]
+     ],
+     [
+      "tuple",
+      [
+       [
+        "int",
+        2
+       ],
+       [
+        "str",
+        "proof_only"
+       ],
+       [
+        "int",
+        33554432
+       ],
+       [
+        "int",
+        2
+       ],
+       [
+        "bool",
+        true
+       ],
+       [
+        "int",
+        0
+       ]
+      ]
+     ],
+     [
+      "tuple",
+      [
+       [
+        "int",
+        3
+       ],
+       [
+        "str",
+        "proof_only"
+       ],
+       [
+        "int",
+        65536
+       ],
+       [
+        "int",
+        3
+       ],
+       [
+        "bool",
+        true
+       ],
+       [
+        "int",
+        0
+       ]
+      ]
+     ],
+     [
+      "tuple",
+      [
+       [
+        "int",
+        4
+       ],
+       [
+        "str",
+        "trainable"
+       ],
+       [
+        "int",
+        512
+       ],
+       [
+        "int",
+        4
+       ],
+       [
+        "bool",
+        true
+       ],
+       [
+        "int",
+        0
+       ]
+      ]
+     ],
+     [
+      "tuple",
+      [
+       [
+        "int",
+        5
+       ],
+       [
+        "str",
+        "trainable"
+       ],
+       [
+        "int",
+        16
+       ],
+       [
+        "int",
+        5
+       ],
+       [
+        "bool",
+        true
+       ],
+       [
+        "int",
+        0
+       ]
+      ]
+     ],
+     [
+      "tuple",
+      [
+       [
+        "int",
+        6
+       ],
+       [
+        "str",
+        "trainable"
+       ],
+       [
+        "int",
+        2
+       ],
+       [
+        "int",
+        6
+       ],
+       [
+        "bool",
+        true
+       ],
+       [
+        "int",
+        0
+       ]
+      ]
+     ],
+     [
+      "tuple",
+      [
+       [
+        "int",
+        7
+       ],
+       [
+        "str",
+        "trainable"
+       ],
+       [
+        "int",
+        1
+       ],
+       [
+        "int",
+        7
+       ],
+       [
+        "bool",
+        true
+       ],
+       [
+        "int",
+        0
+       ]
+      ]
+     ]
+    ]
+   ],
+   "task": "ece0fea1231a6ddeaae16107a7163a318dedfa4bb298a6603616359947c2bc87"
+  },
+  {
+   "best": [
+    8,
+    24,
+    7
+   ],
+   "charged": 1536,
+   "context": [
+    "tuple",
+    [
+     [
+      "tuple",
+      [
+       [
+        "str",
+        "N"
+       ],
+       [
+        "int",
+        3
+       ]
+      ]
+     ]
+    ]
+   ],
+   "kind": "train",
+   "proof": "4f48cc7f62bfdb7af17bee7c88d811b97593584afe19b26b2198c8b46e5596aa",
+   "spent": 1536,
+   "start": 0,
+   "stop": "trial_cutoff"
+  }
+ ]
+}
