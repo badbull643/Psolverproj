@@ -1,0 +1,5736 @@
+{
+  "cost": {
+    "equality": {
+      "challenge_work": 126,
+      "followup_work": 100,
+      "followups": 8
+    },
+    "fit": {
+      "challenge_work": 2006,
+      "followup_work": 2049,
+      "followups": 52
+    },
+    "integer": {
+      "challenge_work": 185869,
+      "followup_work": 181936,
+      "followups": 105
+    },
+    "panel": {
+      "challenge_work": 4803
+    },
+    "relation": {
+      "challenge_work": 45,
+      "followup_work": 9,
+      "followups": 1
+    },
+    "separate": {
+      "challenge_work": 6538,
+      "followup_work": 6634,
+      "followups": 102
+    },
+    "sequence": {
+      "challenge_work": 33715,
+      "followup_work": 24288,
+      "followups": 8
+    }
+  },
+  "events": "48a73c37aa8a02ae86e6db326caa83636978150f559b788dca47039fc8c2e95e",
+  "examples": 42,
+  "families": {
+    "arithmetic": {
+      "miss": 10,
+      "ok": 14
+    },
+    "constraint": {
+      "miss": 8,
+      "ok": 15,
+      "wrong": 1
+    },
+    "graph": {
+      "miss": 24
+    },
+    "logic": {
+      "miss": 12,
+      "ok": 7,
+      "wrong": 5
+    },
+    "sequence": {
+      "miss": 22,
+      "ok": 2
+    }
+  },
+  "grades": {
+    "compare": [
+      "compared",
+      "compared",
+      "compared",
+      "compared",
+      "compared",
+      "compared",
+      "compared",
+      "compared",
+      "compared",
+      "compared",
+      "compared",
+      "compared"
+    ],
+    "equality": [
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved"
+    ],
+    "fit": [
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified"
+    ],
+    "integer": [
+      "miss",
+      "miss",
+      "miss",
+      "ok",
+      "wrong",
+      "ok",
+      "ok",
+      "ok",
+      "wrong",
+      "miss",
+      "miss",
+      "miss",
+      "wrong",
+      "miss",
+      "ok",
+      "miss",
+      "ok",
+      "miss",
+      "miss",
+      "miss",
+      "ok",
+      "ok",
+      "ok",
+      "miss",
+      "miss",
+      "ok",
+      "ok",
+      "miss",
+      "ok",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "ok",
+      "miss",
+      "miss",
+      "miss",
+      "wrong",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "wrong",
+      "miss",
+      "ok",
+      "ok",
+      "ok",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "ok",
+      "miss",
+      "ok",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "ok",
+      "miss",
+      "ok",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "ok",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "ok",
+      "miss",
+      "wrong",
+      "miss",
+      "miss",
+      "ok",
+      "miss",
+      "ok",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "ok",
+      "miss",
+      "ok",
+      "miss",
+      "ok",
+      "miss",
+      "ok",
+      "miss",
+      "miss",
+      "ok",
+      "miss",
+      "miss",
+      "ok",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "ok",
+      "ok",
+      "ok",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "ok",
+      "miss",
+      "ok",
+      "miss",
+      "ok",
+      "ok",
+      "ok"
+    ],
+    "panel": [
+      "ambiguous",
+      "verified",
+      "ambiguous",
+      "verified",
+      "ambiguous",
+      "verified"
+    ],
+    "relation": [
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved"
+    ],
+    "separate": [
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "miss",
+      "verified",
+      "verified",
+      "miss",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "miss",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "miss",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "miss",
+      "verified",
+      "miss",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "miss",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "miss"
+    ],
+    "sequence": [
+      "ok",
+      "miss",
+      "miss",
+      "ok",
+      "miss",
+      "miss",
+      "miss",
+      "ok",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ]
+  },
+  "kinds": {
+    "compare": {
+      "compared": 12,
+      "requests": 12
+    },
+    "equality": {
+      "expansions": 126,
+      "proved": 12,
+      "requests": 12
+    },
+    "fit": {
+      "cells": 32536,
+      "changed": 54,
+      "requests": 60,
+      "tests": 2340,
+      "verified": 60
+    },
+    "integer": {
+      "changed": 66,
+      "miss": 76,
+      "ok": 38,
+      "reflection_work": 59644,
+      "requests": 120,
+      "work": 135455,
+      "wrong": 6
+    },
+    "panel": {
+      "ambiguous": 3,
+      "correct": 122,
+      "held": 245,
+      "predictions": 122,
+      "reflection_work": 4610,
+      "requests": 6,
+      "verified": 3,
+      "work": 412
+    },
+    "relation": {
+      "expansions": 45,
+      "proved": 12,
+      "requests": 12
+    },
+    "separate": {
+      "cell_reads": 604813,
+      "changed": 108,
+      "child_steps": 36,
+      "miss": 8,
+      "requests": 60,
+      "tests": 7510,
+      "verified": 52
+    },
+    "sequence": {
+      "miss": 9,
+      "ok": 3,
+      "requests": 12,
+      "work": 32980
+    }
+  },
+  "predictions": [
+    {
+      "coverage": 0,
+      "cp99": true,
+      "deployed": "native",
+      "end": 52,
+      "examples": 0,
+      "future": [
+        [
+          [
+            1,
+            60
+          ],
+          [
+            1,
+            55
+          ]
+        ],
+        [
+          [
+            1,
+            50
+          ],
+          [
+            1,
+            48
+          ]
+        ],
+        [
+          [
+            1,
+            34
+          ],
+          [
+            1,
+            32
+          ]
+        ],
+        [
+          [
+            1,
+            30
+          ],
+          [
+            1,
+            27
+          ]
+        ]
+      ],
+      "kind": "fit",
+      "left": "native",
+      "polarity": 1,
+      "prediction": 0,
+      "program": 0,
+      "right": "integer@8",
+      "saving": 12,
+      "step": 38,
+      "target": 1
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "native",
+      "end": 47,
+      "examples": 0,
+      "future": [
+        [
+          [
+            1,
+            2633
+          ],
+          [
+            1,
+            2713
+          ]
+        ],
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1598
+          ]
+        ],
+        [
+          [
+            1,
+            1464
+          ],
+          [
+            1,
+            1474
+          ]
+        ],
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1599
+          ]
+        ]
+      ],
+      "kind": "integer",
+      "left": "native",
+      "polarity": 1,
+      "prediction": 0,
+      "program": 0,
+      "right": "integer@8",
+      "saving": -87,
+      "step": 39,
+      "target": -1
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "native",
+      "end": 55,
+      "examples": 1,
+      "future": [
+        [
+          [
+            1,
+            1522
+          ],
+          [
+            1,
+            1522
+          ]
+        ],
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1600
+          ]
+        ],
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1600
+          ]
+        ],
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1600
+          ]
+        ]
+      ],
+      "kind": "integer",
+      "left": "native",
+      "polarity": -1,
+      "prediction": 0,
+      "program": "local",
+      "right": "fit@8",
+      "saving": 0,
+      "step": 47,
+      "target": 0
+    },
+    {
+      "coverage": 0,
+      "cp99": true,
+      "deployed": "fit@8",
+      "end": 86,
+      "examples": 2,
+      "future": [
+        [
+          [
+            1,
+            35
+          ],
+          [
+            1,
+            43
+          ]
+        ],
+        [
+          [
+            1,
+            22
+          ],
+          [
+            1,
+            33
+          ]
+        ],
+        [
+          [
+            1,
+            64
+          ],
+          [
+            1,
+            64
+          ]
+        ],
+        [
+          [
+            1,
+            9
+          ],
+          [
+            1,
+            37
+          ]
+        ]
+      ],
+      "kind": "fit",
+      "left": "native",
+      "polarity": -1,
+      "prediction": 1,
+      "program": "version_4_work_sum",
+      "right": "fit@8",
+      "saving": -47,
+      "step": 52,
+      "target": -1
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "native",
+      "end": 77,
+      "examples": 2,
+      "future": [
+        [
+          [
+            1,
+            1582
+          ],
+          [
+            1,
+            1582
+          ]
+        ],
+        [
+          [
+            1,
+            1540
+          ],
+          [
+            1,
+            1540
+          ]
+        ],
+        [
+          [
+            0,
+            1597
+          ],
+          [
+            0,
+            1597
+          ]
+        ],
+        [
+          [
+            0,
+            1599
+          ],
+          [
+            0,
+            1599
+          ]
+        ]
+      ],
+      "kind": "integer",
+      "left": "native",
+      "polarity": -1,
+      "prediction": 0,
+      "program": "version_4_work_sum",
+      "right": "separate@16",
+      "saving": 0,
+      "step": 55,
+      "target": 0
+    },
+    {
+      "coverage": 0,
+      "cp99": true,
+      "deployed": "integer@8",
+      "end": 74,
+      "examples": 2,
+      "future": [
+        [
+          [
+            1,
+            79
+          ],
+          [
+            1,
+            19
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        [
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            95
+          ]
+        ],
+        [
+          [
+            1,
+            24
+          ],
+          [
+            1,
+            13
+          ]
+        ]
+      ],
+      "kind": "separate",
+      "left": "native",
+      "polarity": -1,
+      "prediction": 1,
+      "program": "version_4_work_sum",
+      "right": "integer@8",
+      "saving": -22,
+      "step": 65,
+      "target": -1
+    },
+    {
+      "coverage": 0,
+      "cp99": true,
+      "deployed": "native",
+      "end": 84,
+      "examples": 3,
+      "future": [
+        [
+          [
+            1,
+            13
+          ],
+          [
+            1,
+            10
+          ]
+        ],
+        [
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            1,
+            20
+          ],
+          [
+            1,
+            37
+          ]
+        ]
+      ],
+      "kind": "separate",
+      "left": "integer@8",
+      "polarity": -1,
+      "prediction": 1,
+      "program": [
+        "add",
+        "version_1_changed_sum",
+        "source_16_work_max"
+      ],
+      "right": "native",
+      "saving": -11,
+      "step": 74,
+      "target": -1
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "integer@16",
+      "end": 85,
+      "examples": 3,
+      "future": [
+        [
+          [
+            1,
+            2040
+          ],
+          [
+            1,
+            2128
+          ]
+        ],
+        [
+          [
+            1,
+            1685
+          ],
+          [
+            1,
+            1626
+          ]
+        ],
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1599
+          ]
+        ],
+        [
+          [
+            1,
+            1811
+          ],
+          [
+            1,
+            1736
+          ]
+        ]
+      ],
+      "kind": "integer",
+      "left": "native",
+      "polarity": -1,
+      "prediction": 1,
+      "program": [
+        "add",
+        "version_1_changed_sum",
+        "source_16_work_max"
+      ],
+      "right": "integer@16",
+      "saving": 47,
+      "step": 77,
+      "target": 1
+    },
+    {
+      "coverage": 1,
+      "cp99": true,
+      "deployed": "native",
+      "end": 100,
+      "examples": 4,
+      "future": [
+        [
+          [
+            0,
+            96
+          ],
+          [
+            1,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            68
+          ]
+        ],
+        [
+          [
+            1,
+            65
+          ],
+          [
+            1,
+            23
+          ]
+        ]
+      ],
+      "kind": "separate",
+      "left": "native",
+      "polarity": 1,
+      "prediction": -1,
+      "program": [
+        "sub",
+        "version_2_work_sum",
+        "version_4_work_sum"
+      ],
+      "right": "fit@8",
+      "saving": -22,
+      "step": 84,
+      "target": null
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "native",
+      "end": 93,
+      "examples": 5,
+      "future": [
+        [
+          [
+            0,
+            1598
+          ],
+          [
+            0,
+            1600
+          ]
+        ],
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1600
+          ]
+        ],
+        [
+          [
+            0,
+            1598
+          ],
+          [
+            0,
+            1600
+          ]
+        ],
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1600
+          ]
+        ]
+      ],
+      "kind": "integer",
+      "left": "integer@16",
+      "polarity": 1,
+      "prediction": 1,
+      "program": [
+        "sub",
+        "version_2_work_sum",
+        "version_4_work_sum"
+      ],
+      "right": "native",
+      "saving": -4,
+      "step": 85,
+      "target": -1
+    },
+    {
+      "coverage": 0,
+      "cp99": true,
+      "deployed": "native",
+      "end": 102,
+      "examples": 6,
+      "future": [
+        [
+          [
+            1,
+            57
+          ],
+          [
+            1,
+            50
+          ]
+        ],
+        [
+          [
+            1,
+            10
+          ],
+          [
+            1,
+            10
+          ]
+        ],
+        [
+          [
+            1,
+            37
+          ],
+          [
+            1,
+            18
+          ]
+        ],
+        [
+          [
+            1,
+            44
+          ],
+          [
+            1,
+            31
+          ]
+        ]
+      ],
+      "kind": "fit",
+      "left": "fit@8",
+      "polarity": 1,
+      "prediction": 1,
+      "program": [
+        "sub",
+        "version_2_work_sum",
+        "version_4_work_sum"
+      ],
+      "right": "native",
+      "saving": 39,
+      "step": 86,
+      "target": 1
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "native",
+      "end": 101,
+      "examples": 7,
+      "future": [
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1600
+          ]
+        ],
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1600
+          ]
+        ],
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1600
+          ]
+        ],
+        [
+          [
+            1,
+            1811
+          ],
+          [
+            1,
+            1811
+          ]
+        ]
+      ],
+      "kind": "integer",
+      "left": "native",
+      "polarity": 1,
+      "prediction": 0,
+      "program": [
+        "add",
+        "version_4_work_min",
+        "version_2_changed_min"
+      ],
+      "right": "fit@16",
+      "saving": 0,
+      "step": 93,
+      "target": 0
+    },
+    {
+      "coverage": 0,
+      "cp99": true,
+      "deployed": "native",
+      "end": 119,
+      "examples": 7,
+      "future": [
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ]
+      ],
+      "kind": "separate",
+      "left": "native",
+      "polarity": 1,
+      "prediction": -1,
+      "program": [
+        "add",
+        "version_4_work_min",
+        "version_2_changed_min"
+      ],
+      "right": "separate@24",
+      "saving": 0,
+      "step": 100,
+      "target": 0
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "native",
+      "end": 140,
+      "examples": 7,
+      "future": [
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1600
+          ]
+        ],
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1600
+          ]
+        ],
+        [
+          [
+            0,
+            1598
+          ],
+          [
+            0,
+            1598
+          ]
+        ],
+        [
+          [
+            1,
+            2850
+          ],
+          [
+            1,
+            2850
+          ]
+        ]
+      ],
+      "kind": "integer",
+      "left": "native",
+      "polarity": 1,
+      "prediction": 0,
+      "program": [
+        "add",
+        "version_4_work_min",
+        "version_2_changed_min"
+      ],
+      "right": "separate@24",
+      "saving": 0,
+      "step": 101,
+      "target": 0
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "separate@24",
+      "end": 147,
+      "examples": 8,
+      "future": [
+        [
+          [
+            1,
+            35
+          ],
+          [
+            1,
+            29
+          ]
+        ],
+        [
+          [
+            1,
+            20
+          ],
+          [
+            1,
+            20
+          ]
+        ],
+        [
+          [
+            1,
+            10
+          ],
+          [
+            1,
+            10
+          ]
+        ],
+        [
+          [
+            1,
+            53
+          ],
+          [
+            1,
+            61
+          ]
+        ]
+      ],
+      "kind": "fit",
+      "left": "native",
+      "polarity": -1,
+      "prediction": 1,
+      "program": [
+        "add",
+        "source_1_work_sum",
+        "version_4_first_changed_sum"
+      ],
+      "right": "separate@24",
+      "saving": -2,
+      "step": 102,
+      "target": -1
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "native",
+      "end": 234,
+      "examples": 8,
+      "future": [
+        [
+          [
+            0,
+            3000
+          ],
+          [
+            0,
+            3000
+          ]
+        ],
+        [
+          [
+            0,
+            3000
+          ],
+          [
+            0,
+            3000
+          ]
+        ],
+        [
+          [
+            0,
+            3000
+          ],
+          [
+            0,
+            3000
+          ]
+        ],
+        [
+          [
+            1,
+            2554
+          ],
+          [
+            1,
+            3288
+          ]
+        ]
+      ],
+      "kind": "sequence",
+      "left": "native",
+      "polarity": -1,
+      "prediction": -1,
+      "program": [
+        "add",
+        "source_1_work_sum",
+        "version_4_first_changed_sum"
+      ],
+      "right": "integer@16",
+      "saving": -734,
+      "step": 112,
+      "target": -1
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "native",
+      "end": 235,
+      "examples": 8,
+      "future": [
+        [
+          [
+            1,
+            9
+          ],
+          [
+            1,
+            9
+          ]
+        ],
+        [
+          [
+            1,
+            10
+          ],
+          [
+            1,
+            10
+          ]
+        ],
+        [
+          [
+            1,
+            11
+          ],
+          [
+            1,
+            11
+          ]
+        ],
+        [
+          [
+            1,
+            12
+          ],
+          [
+            1,
+            12
+          ]
+        ]
+      ],
+      "kind": "equality",
+      "left": "native",
+      "polarity": -1,
+      "prediction": 0,
+      "program": [
+        "add",
+        "source_1_work_sum",
+        "version_4_first_changed_sum"
+      ],
+      "right": "integer@16",
+      "saving": 0,
+      "step": 113,
+      "target": 0
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "native",
+      "end": 124,
+      "examples": 8,
+      "future": [
+        [
+          [
+            1,
+            84
+          ],
+          [
+            1,
+            81
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ]
+      ],
+      "kind": "separate",
+      "left": "native",
+      "polarity": -1,
+      "prediction": -1,
+      "program": [
+        "add",
+        "source_1_work_sum",
+        "version_4_first_changed_sum"
+      ],
+      "right": "integer@40",
+      "saving": 3,
+      "step": 119,
+      "target": 1
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "fit@16",
+      "end": 129,
+      "examples": 9,
+      "future": [
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ]
+      ],
+      "kind": "separate",
+      "left": "native",
+      "polarity": 1,
+      "prediction": 1,
+      "program": [
+        "sub",
+        "source_16_work_min",
+        [
+          "sub",
+          "version_2_menus_sum",
+          "source_8_changed_max"
+        ]
+      ],
+      "right": "fit@16",
+      "saving": 0,
+      "step": 124,
+      "target": 0
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "panel@8",
+      "end": 135,
+      "examples": 9,
+      "future": [
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ]
+      ],
+      "kind": "separate",
+      "left": "fit@16",
+      "polarity": 1,
+      "prediction": 1,
+      "program": [
+        "sub",
+        "source_16_work_min",
+        [
+          "sub",
+          "version_2_menus_sum",
+          "source_8_changed_max"
+        ]
+      ],
+      "right": "panel@8",
+      "saving": 0,
+      "step": 129,
+      "target": 0
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "panel@8",
+      "end": 143,
+      "examples": 9,
+      "future": [
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            11
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "kind": "separate",
+      "left": "panel@8",
+      "polarity": 1,
+      "prediction": -1,
+      "program": [
+        "sub",
+        "source_16_work_min",
+        [
+          "sub",
+          "version_2_menus_sum",
+          "source_8_changed_max"
+        ]
+      ],
+      "right": "native",
+      "saving": -9,
+      "step": 135,
+      "target": -1
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "native",
+      "end": 148,
+      "examples": 9,
+      "future": [
+        [
+          [
+            0,
+            1598
+          ],
+          [
+            0,
+            1599
+          ]
+        ],
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1600
+          ]
+        ],
+        [
+          [
+            0,
+            1599
+          ],
+          [
+            0,
+            1600
+          ]
+        ],
+        [
+          [
+            0,
+            1599
+          ],
+          [
+            0,
+            1598
+          ]
+        ]
+      ],
+      "kind": "integer",
+      "left": "native",
+      "polarity": 1,
+      "prediction": -1,
+      "program": [
+        "sub",
+        "source_16_work_min",
+        [
+          "sub",
+          "version_2_menus_sum",
+          "source_8_changed_max"
+        ]
+      ],
+      "right": "integer@32",
+      "saving": -1,
+      "step": 140,
+      "target": -1
+    },
+    {
+      "coverage": -1,
+      "cp99": false,
+      "deployed": "panel@8",
+      "end": 161,
+      "examples": 10,
+      "future": [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            11
+          ]
+        ],
+        [
+          [
+            1,
+            59
+          ],
+          [
+            1,
+            26
+          ]
+        ],
+        [
+          [
+            1,
+            11
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            95
+          ],
+          [
+            0,
+            96
+          ]
+        ]
+      ],
+      "kind": "separate",
+      "left": "panel@8",
+      "polarity": 1,
+      "prediction": 0,
+      "program": [
+        "sub",
+        "source_16_work_min",
+        [
+          "sub",
+          "version_2_menus_sum",
+          "source_8_changed_max"
+        ]
+      ],
+      "right": "separate@40",
+      "saving": 32,
+      "step": 143,
+      "target": null
+    },
+    {
+      "coverage": 0,
+      "cp99": true,
+      "deployed": "separate@24",
+      "end": 157,
+      "examples": 11,
+      "future": [
+        [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        [
+          [
+            1,
+            24
+          ],
+          [
+            1,
+            41
+          ]
+        ],
+        [
+          [
+            1,
+            31
+          ],
+          [
+            1,
+            32
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "kind": "fit",
+      "left": "separate@24",
+      "polarity": 1,
+      "prediction": -1,
+      "program": [
+        "max",
+        "source_count",
+        "source_16_changed_sum"
+      ],
+      "right": "integer@32",
+      "saving": -19,
+      "step": 147,
+      "target": -1
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "native",
+      "end": 156,
+      "examples": 12,
+      "future": [
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1600
+          ]
+        ],
+        [
+          [
+            1,
+            2595
+          ],
+          [
+            1,
+            3009
+          ]
+        ],
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1600
+          ]
+        ],
+        [
+          [
+            1,
+            1692
+          ],
+          [
+            1,
+            1692
+          ]
+        ]
+      ],
+      "kind": "integer",
+      "left": "native",
+      "polarity": 1,
+      "prediction": -1,
+      "program": [
+        "max",
+        "source_count",
+        "source_16_changed_sum"
+      ],
+      "right": "panel@8",
+      "saving": -414,
+      "step": 148,
+      "target": -1
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "native",
+      "end": 164,
+      "examples": 13,
+      "future": [
+        [
+          [
+            1,
+            1878
+          ],
+          [
+            1,
+            1878
+          ]
+        ],
+        [
+          [
+            1,
+            3039
+          ],
+          [
+            1,
+            3039
+          ]
+        ],
+        [
+          [
+            0,
+            1598
+          ],
+          [
+            0,
+            1598
+          ]
+        ],
+        [
+          [
+            0,
+            1599
+          ],
+          [
+            0,
+            1599
+          ]
+        ]
+      ],
+      "kind": "integer",
+      "left": "native",
+      "polarity": 1,
+      "prediction": -1,
+      "program": [
+        "max",
+        "source_count",
+        "source_16_changed_sum"
+      ],
+      "right": "fit@24",
+      "saving": 0,
+      "step": 156,
+      "target": 0
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "separate@24",
+      "end": 194,
+      "examples": 14,
+      "future": [
+        [
+          [
+            1,
+            18
+          ],
+          [
+            1,
+            18
+          ]
+        ],
+        [
+          [
+            1,
+            55
+          ],
+          [
+            1,
+            55
+          ]
+        ],
+        [
+          [
+            1,
+            22
+          ],
+          [
+            1,
+            22
+          ]
+        ],
+        [
+          [
+            1,
+            31
+          ],
+          [
+            1,
+            31
+          ]
+        ]
+      ],
+      "kind": "fit",
+      "left": "separate@24",
+      "polarity": 1,
+      "prediction": -1,
+      "program": [
+        "max",
+        [
+          "max",
+          "source_4_changed_min",
+          "version_count"
+        ],
+        [
+          "sub",
+          "source_16_changed_sum",
+          "version_1_changed_sum"
+        ]
+      ],
+      "right": "panel@8",
+      "saving": 0,
+      "step": 157,
+      "target": 0
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "panel@8",
+      "end": 175,
+      "examples": 14,
+      "future": [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            41
+          ]
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            42
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            40
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "kind": "separate",
+      "left": "panel@8",
+      "polarity": 1,
+      "prediction": -1,
+      "program": [
+        "max",
+        [
+          "max",
+          "source_4_changed_min",
+          "version_count"
+        ],
+        [
+          "sub",
+          "source_16_changed_sum",
+          "version_1_changed_sum"
+        ]
+      ],
+      "right": "integer@40",
+      "saving": -118,
+      "step": 161,
+      "target": -1
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "native",
+      "end": 172,
+      "examples": 14,
+      "future": [
+        [
+          [
+            0,
+            1599
+          ],
+          [
+            0,
+            1599
+          ]
+        ],
+        [
+          [
+            0,
+            1598
+          ],
+          [
+            0,
+            1598
+          ]
+        ],
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1600
+          ]
+        ],
+        [
+          [
+            1,
+            1683
+          ],
+          [
+            1,
+            1683
+          ]
+        ]
+      ],
+      "kind": "integer",
+      "left": "native",
+      "polarity": 1,
+      "prediction": -1,
+      "program": [
+        "max",
+        [
+          "max",
+          "source_4_changed_min",
+          "version_count"
+        ],
+        [
+          "sub",
+          "source_16_changed_sum",
+          "version_1_changed_sum"
+        ]
+      ],
+      "right": "separate@48",
+      "saving": 0,
+      "step": 164,
+      "target": 0
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "integer@48",
+      "end": 191,
+      "examples": 14,
+      "future": [
+        [
+          [
+            0,
+            1598
+          ],
+          [
+            0,
+            1600
+          ]
+        ],
+        [
+          [
+            1,
+            1814
+          ],
+          [
+            1,
+            2186
+          ]
+        ],
+        [
+          [
+            0,
+            1599
+          ],
+          [
+            0,
+            1600
+          ]
+        ],
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1598
+          ]
+        ]
+      ],
+      "kind": "integer",
+      "left": "native",
+      "polarity": 1,
+      "prediction": 1,
+      "program": [
+        "max",
+        [
+          "max",
+          "source_4_changed_min",
+          "version_count"
+        ],
+        [
+          "sub",
+          "source_16_changed_sum",
+          "version_1_changed_sum"
+        ]
+      ],
+      "right": "integer@48",
+      "saving": -373,
+      "step": 172,
+      "target": -1
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "panel@8",
+      "end": 190,
+      "examples": 15,
+      "future": [
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "kind": "separate",
+      "left": "panel@8",
+      "polarity": 1,
+      "prediction": -1,
+      "program": [
+        "max",
+        [
+          "max",
+          "source_4_changed_min",
+          "version_count"
+        ],
+        [
+          "sub",
+          "source_16_changed_sum",
+          "version_1_changed_sum"
+        ]
+      ],
+      "right": "fit@24",
+      "saving": 5,
+      "step": 175,
+      "target": 1
+    },
+    {
+      "cp99": false,
+      "deployed": "native",
+      "examples": 15,
+      "future": [
+        [
+          [
+            1,
+            9
+          ],
+          [
+            1,
+            9
+          ]
+        ]
+      ],
+      "kind": "relation",
+      "left": "native",
+      "polarity": 1,
+      "prediction": 0,
+      "program": [
+        "max",
+        [
+          "max",
+          "source_4_changed_min",
+          "version_count"
+        ],
+        [
+          "sub",
+          "source_16_changed_sum",
+          "version_1_changed_sum"
+        ]
+      ],
+      "right": "integer@16",
+      "step": 181
+    },
+    {
+      "coverage": 0,
+      "cp99": true,
+      "deployed": "panel@8",
+      "end": 204,
+      "examples": 16,
+      "future": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            37
+          ],
+          [
+            1,
+            52
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            26
+          ],
+          [
+            1,
+            42
+          ]
+        ]
+      ],
+      "kind": "separate",
+      "left": "panel@8",
+      "polarity": 1,
+      "prediction": -1,
+      "program": [
+        "max",
+        [
+          "max",
+          "source_4_changed_min",
+          "version_count"
+        ],
+        [
+          "sub",
+          "source_16_changed_sum",
+          "version_1_changed_sum"
+        ]
+      ],
+      "right": "native",
+      "saving": -30,
+      "step": 190,
+      "target": -1
+    },
+    {
+      "coverage": 0,
+      "cp99": true,
+      "deployed": "integer@48",
+      "end": 199,
+      "examples": 17,
+      "future": [
+        [
+          [
+            0,
+            1599
+          ],
+          [
+            0,
+            1598
+          ]
+        ],
+        [
+          [
+            0,
+            1599
+          ],
+          [
+            0,
+            1597
+          ]
+        ],
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1600
+          ]
+        ],
+        [
+          [
+            1,
+            1767
+          ],
+          [
+            1,
+            1609
+          ]
+        ]
+      ],
+      "kind": "integer",
+      "left": "integer@48",
+      "polarity": 1,
+      "prediction": -1,
+      "program": [
+        "max",
+        [
+          "max",
+          [
+            "mod",
+            1,
+            [
+              "max",
+              "size",
+              "source_16_changed_sum"
+            ]
+          ],
+          "version_count"
+        ],
+        [
+          "sub",
+          "source_16_changed_sum",
+          [
+            "sub",
+            "source_16_changed_max",
+            "source_2_changed_min"
+          ]
+        ]
+      ],
+      "right": "native",
+      "saving": 161,
+      "step": 191,
+      "target": 1
+    },
+    {
+      "coverage": 0,
+      "cp99": true,
+      "deployed": "separate@24",
+      "end": 218,
+      "examples": 17,
+      "future": [
+        [
+          [
+            1,
+            49
+          ],
+          [
+            1,
+            51
+          ]
+        ],
+        [
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            17
+          ]
+        ],
+        [
+          [
+            1,
+            54
+          ],
+          [
+            1,
+            61
+          ]
+        ],
+        [
+          [
+            1,
+            63
+          ],
+          [
+            1,
+            56
+          ]
+        ]
+      ],
+      "kind": "fit",
+      "left": "separate@24",
+      "polarity": 1,
+      "prediction": -1,
+      "program": [
+        "max",
+        [
+          "max",
+          [
+            "mod",
+            1,
+            [
+              "max",
+              "size",
+              "source_16_changed_sum"
+            ]
+          ],
+          "version_count"
+        ],
+        [
+          "sub",
+          "source_16_changed_sum",
+          [
+            "sub",
+            "source_16_changed_max",
+            "source_2_changed_min"
+          ]
+        ]
+      ],
+      "right": "fit@24",
+      "saving": -14,
+      "step": 194,
+      "target": -1
+    },
+    {
+      "coverage": -1,
+      "cp99": true,
+      "deployed": "integer@48",
+      "end": 207,
+      "examples": 18,
+      "future": [
+        [
+          [
+            0,
+            1599
+          ],
+          [
+            0,
+            1600
+          ]
+        ],
+        [
+          [
+            1,
+            2316
+          ],
+          [
+            0,
+            1600
+          ]
+        ],
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1600
+          ]
+        ],
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1600
+          ]
+        ]
+      ],
+      "kind": "integer",
+      "left": "integer@48",
+      "polarity": 1,
+      "prediction": -1,
+      "program": [
+        "max",
+        [
+          "max",
+          "source_4_success_min",
+          "version_count"
+        ],
+        [
+          "sub",
+          "source_16_changed_sum",
+          [
+            "sub",
+            "source_16_changed_max",
+            "source_2_changed_min"
+          ]
+        ]
+      ],
+      "right": "panel@8",
+      "saving": 715,
+      "step": 199,
+      "target": null
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "panel@8",
+      "end": 214,
+      "examples": 19,
+      "future": [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            27
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            30
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            1,
+            13
+          ],
+          [
+            1,
+            13
+          ]
+        ]
+      ],
+      "kind": "separate",
+      "left": "panel@8",
+      "polarity": 1,
+      "prediction": -1,
+      "program": [
+        "max",
+        [
+          "max",
+          "source_4_success_min",
+          "version_count"
+        ],
+        [
+          "sub",
+          "source_16_changed_sum",
+          [
+            "sub",
+            "source_16_changed_max",
+            "source_2_changed_min"
+          ]
+        ]
+      ],
+      "right": "separate@56",
+      "saving": -55,
+      "step": 204,
+      "target": -1
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "integer@48",
+      "end": 215,
+      "examples": 19,
+      "future": [
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1597
+          ]
+        ],
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1600
+          ]
+        ],
+        [
+          [
+            1,
+            1804
+          ],
+          [
+            1,
+            1804
+          ]
+        ],
+        [
+          [
+            0,
+            1597
+          ],
+          [
+            0,
+            1599
+          ]
+        ]
+      ],
+      "kind": "integer",
+      "left": "integer@48",
+      "polarity": 1,
+      "prediction": -1,
+      "program": [
+        "max",
+        [
+          "max",
+          "source_4_success_min",
+          "version_count"
+        ],
+        [
+          "sub",
+          "source_16_changed_sum",
+          [
+            "sub",
+            "source_16_changed_max",
+            "source_2_changed_min"
+          ]
+        ]
+      ],
+      "right": "fit@32",
+      "saving": 1,
+      "step": 207,
+      "target": 1
+    },
+    {
+      "coverage": 0,
+      "cp99": true,
+      "deployed": "integer@64",
+      "end": 238,
+      "examples": 20,
+      "future": [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ]
+      ],
+      "kind": "separate",
+      "left": "panel@8",
+      "polarity": 1,
+      "prediction": 1,
+      "program": [
+        "max",
+        [
+          "max",
+          "source_4_success_min",
+          "version_count"
+        ],
+        [
+          "sub",
+          "source_16_changed_sum",
+          [
+            "sub",
+            "source_16_changed_max",
+            "source_2_changed_min"
+          ]
+        ]
+      ],
+      "right": "integer@64",
+      "saving": 0,
+      "step": 214,
+      "target": 0
+    },
+    {
+      "coverage": 0,
+      "cp99": true,
+      "deployed": "integer@48",
+      "end": 223,
+      "examples": 21,
+      "future": [
+        [
+          [
+            0,
+            1597
+          ],
+          [
+            0,
+            1600
+          ]
+        ],
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1599
+          ]
+        ],
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1599
+          ]
+        ],
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1597
+          ]
+        ]
+      ],
+      "kind": "integer",
+      "left": "integer@48",
+      "polarity": 1,
+      "prediction": -1,
+      "program": [
+        "max",
+        [
+          "max",
+          "source_4_success_min",
+          "version_count"
+        ],
+        [
+          "sub",
+          "source_16_changed_sum",
+          2
+        ]
+      ],
+      "right": "separate@64",
+      "saving": 2,
+      "step": 215,
+      "target": 1
+    },
+    {
+      "coverage": 0,
+      "cp99": true,
+      "deployed": "native",
+      "end": 260,
+      "examples": 22,
+      "future": [
+        [
+          [
+            1,
+            53
+          ],
+          [
+            1,
+            57
+          ]
+        ],
+        [
+          [
+            1,
+            63
+          ],
+          [
+            1,
+            51
+          ]
+        ],
+        [
+          [
+            1,
+            46
+          ],
+          [
+            1,
+            47
+          ]
+        ],
+        [
+          [
+            1,
+            44
+          ],
+          [
+            1,
+            51
+          ]
+        ]
+      ],
+      "kind": "fit",
+      "left": "separate@24",
+      "polarity": -1,
+      "prediction": 1,
+      "program": [
+        "add",
+        "source_2_work_max",
+        [
+          "min",
+          "source_2_changed_sum",
+          "version_2_work_sum"
+        ]
+      ],
+      "right": "native",
+      "saving": 0,
+      "step": 218,
+      "target": 0
+    },
+    {
+      "coverage": 1,
+      "cp99": false,
+      "deployed": "integer@48",
+      "end": 261,
+      "examples": 23,
+      "future": [
+        [
+          [
+            1,
+            1898
+          ],
+          [
+            1,
+            2222
+          ]
+        ],
+        [
+          [
+            0,
+            1599
+          ],
+          [
+            0,
+            1599
+          ]
+        ],
+        [
+          [
+            1,
+            1759
+          ],
+          [
+            1,
+            1759
+          ]
+        ],
+        [
+          [
+            0,
+            1598
+          ],
+          [
+            1,
+            3199
+          ]
+        ]
+      ],
+      "kind": "integer",
+      "left": "integer@48",
+      "polarity": -1,
+      "prediction": 0,
+      "program": [
+        "add",
+        "source_2_work_max",
+        [
+          "min",
+          "source_2_changed_sum",
+          "version_2_work_sum"
+        ]
+      ],
+      "right": "integer@72",
+      "saving": -1925,
+      "step": 223,
+      "target": null
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "native",
+      "end": 360,
+      "examples": 24,
+      "future": [
+        [
+          [
+            0,
+            3000
+          ],
+          [
+            0,
+            3000
+          ]
+        ],
+        [
+          [
+            0,
+            3000
+          ],
+          [
+            0,
+            3000
+          ]
+        ],
+        [
+          [
+            0,
+            3000
+          ],
+          [
+            0,
+            3000
+          ]
+        ],
+        [
+          [
+            0,
+            3000
+          ],
+          [
+            0,
+            3000
+          ]
+        ]
+      ],
+      "kind": "sequence",
+      "left": "native",
+      "polarity": -1,
+      "prediction": 0,
+      "program": [
+        "add",
+        "source_2_work_max",
+        [
+          "min",
+          "source_2_changed_sum",
+          "version_2_work_sum"
+        ]
+      ],
+      "right": "fit@24",
+      "saving": 0,
+      "step": 234,
+      "target": 0
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "native",
+      "end": 361,
+      "examples": 24,
+      "future": [
+        [
+          [
+            1,
+            13
+          ],
+          [
+            1,
+            13
+          ]
+        ],
+        [
+          [
+            1,
+            14
+          ],
+          [
+            1,
+            14
+          ]
+        ],
+        [
+          [
+            1,
+            15
+          ],
+          [
+            1,
+            15
+          ]
+        ],
+        [
+          [
+            1,
+            16
+          ],
+          [
+            1,
+            16
+          ]
+        ]
+      ],
+      "kind": "equality",
+      "left": "native",
+      "polarity": -1,
+      "prediction": 0,
+      "program": [
+        "add",
+        "source_2_work_max",
+        [
+          "min",
+          "source_2_changed_sum",
+          "version_2_work_sum"
+        ]
+      ],
+      "right": "fit@24",
+      "saving": 0,
+      "step": 235,
+      "target": 0
+    },
+    {
+      "coverage": 1,
+      "cp99": false,
+      "deployed": "integer@64",
+      "end": 242,
+      "examples": 24,
+      "future": [
+        [
+          [
+            0,
+            96
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            66
+          ],
+          [
+            1,
+            29
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            1,
+            33
+          ],
+          [
+            1,
+            29
+          ]
+        ]
+      ],
+      "kind": "separate",
+      "left": "integer@64",
+      "polarity": -1,
+      "prediction": 0,
+      "program": [
+        "add",
+        "source_2_work_max",
+        [
+          "min",
+          "source_2_changed_sum",
+          "version_2_work_sum"
+        ]
+      ],
+      "right": "panel@8",
+      "saving": 135,
+      "step": 238,
+      "target": 1
+    },
+    {
+      "coverage": 0,
+      "cp99": true,
+      "deployed": "sequence@8",
+      "end": 248,
+      "examples": 25,
+      "future": [
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ]
+      ],
+      "kind": "separate",
+      "left": "integer@64",
+      "polarity": -1,
+      "prediction": 1,
+      "program": [
+        "add",
+        "source_2_work_max",
+        [
+          "add",
+          "version_4_menus_sum",
+          [
+            "add",
+            "source_2_work_max",
+            [
+              "max",
+              "version_4_changed_sum",
+              "version_2_changed_max"
+            ]
+          ]
+        ]
+      ],
+      "right": "sequence@8",
+      "saving": 0,
+      "step": 242,
+      "target": 0
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "fit@32",
+      "end": 253,
+      "examples": 25,
+      "future": [
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ]
+      ],
+      "kind": "separate",
+      "left": "sequence@8",
+      "polarity": -1,
+      "prediction": 1,
+      "program": [
+        "add",
+        "source_2_work_max",
+        [
+          "add",
+          "version_4_menus_sum",
+          [
+            "add",
+            "source_2_work_max",
+            [
+              "max",
+              "version_4_changed_sum",
+              "version_2_changed_max"
+            ]
+          ]
+        ]
+      ],
+      "right": "fit@32",
+      "saving": 0,
+      "step": 248,
+      "target": 0
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "fit@32",
+      "end": 258,
+      "examples": 25,
+      "future": [
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ]
+      ],
+      "kind": "separate",
+      "left": "fit@32",
+      "polarity": -1,
+      "prediction": 0,
+      "program": [
+        "add",
+        "source_2_work_max",
+        [
+          "add",
+          "version_4_menus_sum",
+          [
+            "add",
+            "source_2_work_max",
+            [
+              "max",
+              "version_4_changed_sum",
+              "version_2_changed_max"
+            ]
+          ]
+        ]
+      ],
+      "right": "native",
+      "saving": 0,
+      "step": 253,
+      "target": 0
+    },
+    {
+      "coverage": 1,
+      "cp99": false,
+      "deployed": "fit@32",
+      "end": 278,
+      "examples": 25,
+      "future": [
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            1,
+            90
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            1,
+            62
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "kind": "separate",
+      "left": "fit@32",
+      "polarity": -1,
+      "prediction": -1,
+      "program": [
+        "add",
+        "source_2_work_max",
+        [
+          "add",
+          "version_4_menus_sum",
+          [
+            "add",
+            "source_2_work_max",
+            [
+              "max",
+              "version_4_changed_sum",
+              "version_2_changed_max"
+            ]
+          ]
+        ]
+      ],
+      "right": "separate@80",
+      "saving": 67,
+      "step": 258,
+      "target": 1
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "native",
+      "end": 268,
+      "examples": 25,
+      "future": [
+        [
+          [
+            1,
+            64
+          ],
+          [
+            1,
+            64
+          ]
+        ],
+        [
+          [
+            1,
+            58
+          ],
+          [
+            1,
+            58
+          ]
+        ],
+        [
+          [
+            1,
+            57
+          ],
+          [
+            1,
+            57
+          ]
+        ],
+        [
+          [
+            1,
+            43
+          ],
+          [
+            1,
+            43
+          ]
+        ]
+      ],
+      "kind": "fit",
+      "left": "native",
+      "polarity": -1,
+      "prediction": 0,
+      "program": [
+        "add",
+        "source_2_work_max",
+        [
+          "add",
+          "version_4_menus_sum",
+          [
+            "add",
+            "source_2_work_max",
+            [
+              "max",
+              "version_4_changed_sum",
+              "version_2_changed_max"
+            ]
+          ]
+        ]
+      ],
+      "right": "separate@72",
+      "saving": 0,
+      "step": 260,
+      "target": 0
+    },
+    {
+      "coverage": 1,
+      "cp99": false,
+      "deployed": "native",
+      "end": 269,
+      "examples": 25,
+      "future": [
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1598
+          ]
+        ],
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            1,
+            1910
+          ]
+        ],
+        [
+          [
+            0,
+            1597
+          ],
+          [
+            0,
+            1600
+          ]
+        ],
+        [
+          [
+            1,
+            2187
+          ],
+          [
+            1,
+            2025
+          ]
+        ]
+      ],
+      "kind": "integer",
+      "left": "integer@48",
+      "polarity": -1,
+      "prediction": 1,
+      "program": [
+        "add",
+        "source_2_work_max",
+        [
+          "add",
+          "version_4_menus_sum",
+          [
+            "add",
+            "source_2_work_max",
+            [
+              "max",
+              "version_4_changed_sum",
+              "version_2_changed_max"
+            ]
+          ]
+        ]
+      ],
+      "right": "native",
+      "saving": -149,
+      "step": 261,
+      "target": null
+    },
+    {
+      "coverage": 0,
+      "cp99": true,
+      "deployed": "native",
+      "end": 294,
+      "examples": 25,
+      "future": [
+        [
+          [
+            1,
+            55
+          ],
+          [
+            1,
+            52
+          ]
+        ],
+        [
+          [
+            1,
+            16
+          ],
+          [
+            1,
+            14
+          ]
+        ],
+        [
+          [
+            1,
+            66
+          ],
+          [
+            1,
+            60
+          ]
+        ],
+        [
+          [
+            1,
+            62
+          ],
+          [
+            1,
+            56
+          ]
+        ]
+      ],
+      "kind": "fit",
+      "left": "native",
+      "polarity": -1,
+      "prediction": -1,
+      "program": [
+        "add",
+        "source_2_work_max",
+        [
+          "add",
+          "version_4_menus_sum",
+          [
+            "add",
+            "source_2_work_max",
+            [
+              "max",
+              "version_4_changed_sum",
+              "version_2_changed_max"
+            ]
+          ]
+        ]
+      ],
+      "right": "sequence@8",
+      "saving": 17,
+      "step": 268,
+      "target": 1
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "native",
+      "end": 277,
+      "examples": 25,
+      "future": [
+        [
+          [
+            0,
+            1599
+          ],
+          [
+            0,
+            1600
+          ]
+        ],
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1599
+          ]
+        ],
+        [
+          [
+            0,
+            1598
+          ],
+          [
+            0,
+            1600
+          ]
+        ],
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1599
+          ]
+        ]
+      ],
+      "kind": "integer",
+      "left": "native",
+      "polarity": -1,
+      "prediction": -1,
+      "program": [
+        "add",
+        "source_2_work_max",
+        [
+          "add",
+          "version_4_menus_sum",
+          [
+            "add",
+            "source_2_work_max",
+            [
+              "max",
+              "version_4_changed_sum",
+              "version_2_changed_max"
+            ]
+          ]
+        ]
+      ],
+      "right": "sequence@8",
+      "saving": -1,
+      "step": 269,
+      "target": -1
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "native",
+      "end": 285,
+      "examples": 26,
+      "future": [
+        [
+          [
+            1,
+            1761
+          ],
+          [
+            1,
+            1825
+          ]
+        ],
+        [
+          [
+            0,
+            1599
+          ],
+          [
+            0,
+            1598
+          ]
+        ],
+        [
+          [
+            1,
+            2808
+          ],
+          [
+            1,
+            2097
+          ]
+        ],
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1598
+          ]
+        ]
+      ],
+      "kind": "integer",
+      "left": "native",
+      "polarity": -1,
+      "prediction": -1,
+      "program": [
+        "add",
+        [
+          "div",
+          "source_8_first_changed_min",
+          "version_4_success_min"
+        ],
+        [
+          "add",
+          "version_4_menus_sum",
+          [
+            "add",
+            "source_2_work_max",
+            [
+              "max",
+              "version_4_changed_sum",
+              "version_2_changed_max"
+            ]
+          ]
+        ]
+      ],
+      "right": "panel@16",
+      "saving": 650,
+      "step": 277,
+      "target": 1
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "fit@32",
+      "end": 290,
+      "examples": 27,
+      "future": [
+        [
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            28
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            28
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            28
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            37
+          ]
+        ]
+      ],
+      "kind": "separate",
+      "left": "fit@32",
+      "polarity": -1,
+      "prediction": -1,
+      "program": [
+        "add",
+        [
+          "div",
+          "source_8_first_changed_min",
+          "version_4_success_min"
+        ],
+        [
+          "add",
+          "version_4_menus_sum",
+          [
+            "add",
+            "source_2_work_max",
+            [
+              "max",
+              "version_4_changed_sum",
+              "version_2_changed_max"
+            ]
+          ]
+        ]
+      ],
+      "right": "integer@80",
+      "saving": -110,
+      "step": 278,
+      "target": -1
+    },
+    {
+      "coverage": 0,
+      "cp99": true,
+      "deployed": "fit@40",
+      "end": 293,
+      "examples": 28,
+      "future": [
+        [
+          [
+            1,
+            1777
+          ],
+          [
+            1,
+            1777
+          ]
+        ],
+        [
+          [
+            0,
+            1598
+          ],
+          [
+            0,
+            1599
+          ]
+        ],
+        [
+          [
+            1,
+            1829
+          ],
+          [
+            1,
+            1829
+          ]
+        ],
+        [
+          [
+            0,
+            1599
+          ],
+          [
+            0,
+            1600
+          ]
+        ]
+      ],
+      "kind": "integer",
+      "left": "native",
+      "polarity": -1,
+      "prediction": 1,
+      "program": [
+        "add",
+        [
+          "div",
+          "source_8_first_changed_min",
+          "version_4_success_min"
+        ],
+        [
+          "add",
+          "version_4_menus_sum",
+          [
+            "add",
+            "source_2_work_max",
+            [
+              "max",
+              "version_4_changed_sum",
+              "version_2_changed_max"
+            ]
+          ]
+        ]
+      ],
+      "right": "fit@40",
+      "saving": -2,
+      "step": 285,
+      "target": -1
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "fit@32",
+      "end": 308,
+      "examples": 29,
+      "future": [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            33
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            27
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ]
+      ],
+      "kind": "separate",
+      "left": "fit@32",
+      "polarity": -1,
+      "prediction": -1,
+      "program": [
+        "add",
+        [
+          "div",
+          "source_8_first_changed_min",
+          "version_4_success_min"
+        ],
+        [
+          "add",
+          "version_4_menus_sum",
+          [
+            "add",
+            "source_2_work_max",
+            [
+              "max",
+              "version_4_changed_sum",
+              "version_2_changed_max"
+            ]
+          ]
+        ]
+      ],
+      "right": "panel@16",
+      "saving": -58,
+      "step": 290,
+      "target": -1
+    },
+    {
+      "coverage": 0,
+      "cp99": true,
+      "deployed": "fit@40",
+      "end": 317,
+      "examples": 30,
+      "future": [
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1600
+          ]
+        ],
+        [
+          [
+            1,
+            2636
+          ],
+          [
+            1,
+            2980
+          ]
+        ],
+        [
+          [
+            0,
+            1599
+          ],
+          [
+            0,
+            1598
+          ]
+        ],
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1597
+          ]
+        ]
+      ],
+      "kind": "integer",
+      "left": "fit@40",
+      "polarity": -1,
+      "prediction": 0,
+      "program": [
+        "add",
+        [
+          "div",
+          "source_8_first_changed_min",
+          "version_4_success_min"
+        ],
+        [
+          "add",
+          "version_4_menus_sum",
+          [
+            "add",
+            "source_2_work_max",
+            [
+              "max",
+              "version_4_changed_sum",
+              "version_2_changed_max"
+            ]
+          ]
+        ]
+      ],
+      "right": "separate@96",
+      "saving": -340,
+      "step": 293,
+      "target": -1
+    },
+    {
+      "coverage": 0,
+      "cp99": true,
+      "deployed": "integer@80",
+      "end": 322,
+      "examples": 31,
+      "future": [
+        [
+          [
+            1,
+            58
+          ],
+          [
+            1,
+            54
+          ]
+        ],
+        [
+          [
+            1,
+            51
+          ],
+          [
+            1,
+            12
+          ]
+        ],
+        [
+          [
+            1,
+            66
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            46
+          ],
+          [
+            1,
+            23
+          ]
+        ]
+      ],
+      "kind": "fit",
+      "left": "native",
+      "polarity": -1,
+      "prediction": 1,
+      "program": [
+        "add",
+        [
+          "div",
+          "source_8_first_changed_min",
+          "version_4_success_min"
+        ],
+        [
+          "add",
+          "version_4_menus_sum",
+          [
+            "add",
+            "source_2_work_max",
+            [
+              "max",
+              "version_4_changed_sum",
+              "version_2_changed_max"
+            ]
+          ]
+        ]
+      ],
+      "right": "integer@80",
+      "saving": 129,
+      "step": 294,
+      "target": 1
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "fit@32",
+      "end": 312,
+      "examples": 32,
+      "future": [
+        [
+          [
+            1,
+            59
+          ],
+          [
+            1,
+            31
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ]
+      ],
+      "kind": "separate",
+      "left": "fit@32",
+      "polarity": -1,
+      "prediction": -1,
+      "program": [
+        "add",
+        [
+          "div",
+          "source_8_first_changed_min",
+          "version_4_success_min"
+        ],
+        [
+          "add",
+          "version_4_menus_sum",
+          [
+            "add",
+            "source_2_work_max",
+            [
+              "max",
+              [
+                "add",
+                "version_2_success_min",
+                "source_8_changed_max"
+              ],
+              [
+                "lt",
+                2,
+                "source_4_success_min"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "right": "sequence@8",
+      "saving": 28,
+      "step": 308,
+      "target": 1
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "fit@32",
+      "end": 328,
+      "examples": 33,
+      "future": [
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            1,
+            51
+          ],
+          [
+            1,
+            51
+          ]
+        ],
+        [
+          [
+            1,
+            31
+          ],
+          [
+            1,
+            31
+          ]
+        ]
+      ],
+      "kind": "separate",
+      "left": "fit@32",
+      "polarity": -1,
+      "prediction": 0,
+      "program": [
+        "add",
+        [
+          "div",
+          "source_8_first_changed_min",
+          "version_4_success_min"
+        ],
+        [
+          "add",
+          "version_4_menus_sum",
+          [
+            "add",
+            "source_2_work_max",
+            [
+              "max",
+              [
+                "add",
+                "version_2_success_min",
+                "source_8_changed_max"
+              ],
+              [
+                "lt",
+                2,
+                "source_4_success_min"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "right": "fit@48",
+      "saving": 0,
+      "step": 312,
+      "target": 0
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "fit@40",
+      "end": 327,
+      "examples": 34,
+      "future": [
+        [
+          [
+            0,
+            1598
+          ],
+          [
+            0,
+            1600
+          ]
+        ],
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1599
+          ]
+        ],
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1600
+          ]
+        ],
+        [
+          [
+            0,
+            1599
+          ],
+          [
+            0,
+            1599
+          ]
+        ]
+      ],
+      "kind": "integer",
+      "left": "fit@40",
+      "polarity": -1,
+      "prediction": -1,
+      "program": [
+        "add",
+        [
+          "div",
+          "source_8_first_changed_min",
+          "version_4_success_min"
+        ],
+        [
+          "add",
+          "version_4_menus_sum",
+          [
+            "add",
+            "source_2_work_max",
+            [
+              "max",
+              [
+                "add",
+                "version_2_success_min",
+                "source_8_changed_max"
+              ],
+              [
+                "sub",
+                [
+                  "div",
+                  "source_4_menus_sum",
+                  "source_2_success_sum"
+                ],
+                "source_1_work_sum"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "right": "integer@96",
+      "saving": -1,
+      "step": 317,
+      "target": -1
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "integer@80",
+      "end": 336,
+      "examples": 35,
+      "future": [
+        [
+          [
+            1,
+            50
+          ],
+          [
+            1,
+            40
+          ]
+        ],
+        [
+          [
+            1,
+            19
+          ],
+          [
+            1,
+            52
+          ]
+        ],
+        [
+          [
+            1,
+            45
+          ],
+          [
+            1,
+            13
+          ]
+        ],
+        [
+          [
+            1,
+            31
+          ],
+          [
+            1,
+            24
+          ]
+        ]
+      ],
+      "kind": "fit",
+      "left": "integer@80",
+      "polarity": -1,
+      "prediction": -1,
+      "program": [
+        "add",
+        [
+          "div",
+          [
+            "div",
+            "source_4_first_changed_sum",
+            "source_8_first_changed_sum"
+          ],
+          "version_4_success_min"
+        ],
+        [
+          "add",
+          "version_4_menus_sum",
+          [
+            "add",
+            "source_2_work_max",
+            [
+              "max",
+              [
+                "add",
+                [
+                  "sub",
+                  "version_4_first_changed_sum",
+                  "source_2_first_changed_min"
+                ],
+                "source_8_changed_max"
+              ],
+              [
+                "sub",
+                [
+                  "div",
+                  "source_4_menus_sum",
+                  "source_2_success_sum"
+                ],
+                "source_1_work_sum"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "right": "panel@16",
+      "saving": 16,
+      "step": 322,
+      "target": 1
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "native",
+      "end": 335,
+      "examples": 36,
+      "future": [
+        [
+          [
+            1,
+            2810
+          ],
+          [
+            1,
+            2112
+          ]
+        ],
+        [
+          [
+            1,
+            1650
+          ],
+          [
+            1,
+            1650
+          ]
+        ],
+        [
+          [
+            1,
+            1628
+          ],
+          [
+            1,
+            1628
+          ]
+        ],
+        [
+          [
+            0,
+            1599
+          ],
+          [
+            0,
+            1600
+          ]
+        ]
+      ],
+      "kind": "integer",
+      "left": "fit@40",
+      "polarity": -1,
+      "prediction": 1,
+      "program": [
+        "add",
+        [
+          "div",
+          [
+            "div",
+            "source_4_first_changed_sum",
+            "source_8_first_changed_sum"
+          ],
+          "version_4_success_min"
+        ],
+        [
+          "add",
+          "version_4_menus_sum",
+          [
+            "add",
+            "source_2_work_max",
+            [
+              "max",
+              [
+                "add",
+                [
+                  "sub",
+                  "version_4_first_changed_sum",
+                  "source_2_first_changed_min"
+                ],
+                "source_8_changed_max"
+              ],
+              [
+                "sub",
+                [
+                  "div",
+                  "source_4_menus_sum",
+                  "source_2_success_sum"
+                ],
+                "source_1_work_sum"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "right": "native",
+      "saving": 697,
+      "step": 327,
+      "target": 1
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "fit@32",
+      "end": 346,
+      "examples": 36,
+      "future": [
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            1,
+            52
+          ],
+          [
+            1,
+            52
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "kind": "separate",
+      "left": "fit@32",
+      "polarity": -1,
+      "prediction": 0,
+      "program": [
+        "add",
+        [
+          "div",
+          [
+            "div",
+            "source_4_first_changed_sum",
+            "source_8_first_changed_sum"
+          ],
+          "version_4_success_min"
+        ],
+        [
+          "add",
+          "version_4_menus_sum",
+          [
+            "add",
+            "source_2_work_max",
+            [
+              "max",
+              [
+                "add",
+                [
+                  "sub",
+                  "version_4_first_changed_sum",
+                  "source_2_first_changed_min"
+                ],
+                "source_8_changed_max"
+              ],
+              [
+                "sub",
+                [
+                  "div",
+                  "source_4_menus_sum",
+                  "source_2_success_sum"
+                ],
+                "source_1_work_sum"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "right": "native",
+      "saving": 0,
+      "step": 328,
+      "target": 0
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "native",
+      "end": 345,
+      "examples": 37,
+      "future": [
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1598
+          ]
+        ],
+        [
+          [
+            0,
+            1598
+          ],
+          [
+            0,
+            1599
+          ]
+        ],
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1600
+          ]
+        ],
+        [
+          [
+            0,
+            1599
+          ],
+          [
+            0,
+            1599
+          ]
+        ]
+      ],
+      "kind": "integer",
+      "left": "native",
+      "polarity": -1,
+      "prediction": -1,
+      "program": [
+        "add",
+        [
+          "div",
+          [
+            "div",
+            [
+              "div",
+              "version_count",
+              "source_8_work_min"
+            ],
+            "source_8_first_changed_sum"
+          ],
+          "version_4_success_min"
+        ],
+        [
+          "add",
+          "version_4_menus_sum",
+          [
+            "add",
+            "source_2_work_max",
+            [
+              "max",
+              [
+                "add",
+                [
+                  "sub",
+                  "version_4_first_changed_sum",
+                  "source_2_first_changed_min"
+                ],
+                "source_8_changed_max"
+              ],
+              [
+                "sub",
+                [
+                  "div",
+                  "source_4_menus_sum",
+                  "source_2_success_sum"
+                ],
+                "source_1_work_sum"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "right": "sequence@8",
+      "saving": 1,
+      "step": 335,
+      "target": 1
+    },
+    {
+      "coverage": 0,
+      "cp99": true,
+      "deployed": "fit@48",
+      "end": 354,
+      "examples": 38,
+      "future": [
+        [
+          [
+            1,
+            17
+          ],
+          [
+            1,
+            59
+          ]
+        ],
+        [
+          [
+            1,
+            54
+          ],
+          [
+            1,
+            6
+          ]
+        ],
+        [
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            60
+          ]
+        ],
+        [
+          [
+            1,
+            64
+          ],
+          [
+            1,
+            58
+          ]
+        ]
+      ],
+      "kind": "fit",
+      "left": "integer@80",
+      "polarity": -1,
+      "prediction": 1,
+      "program": [
+        "add",
+        [
+          "div",
+          [
+            "div",
+            [
+              "div",
+              "version_count",
+              "source_8_work_min"
+            ],
+            "source_8_first_changed_sum"
+          ],
+          "version_4_success_min"
+        ],
+        [
+          "add",
+          "version_4_menus_sum",
+          [
+            "add",
+            "source_2_work_max",
+            [
+              "max",
+              [
+                "add",
+                [
+                  "sub",
+                  "version_4_first_changed_sum",
+                  "source_2_first_changed_min"
+                ],
+                "source_8_changed_max"
+              ],
+              [
+                "sub",
+                [
+                  "div",
+                  "source_4_menus_sum",
+                  "source_2_success_sum"
+                ],
+                "source_1_work_sum"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "right": "fit@48",
+      "saving": -41,
+      "step": 336,
+      "target": -1
+    },
+    {
+      "coverage": 0,
+      "cp99": false,
+      "deployed": "native",
+      "end": 353,
+      "examples": 39,
+      "future": [
+        [
+          [
+            1,
+            2014
+          ],
+          [
+            1,
+            1904
+          ]
+        ],
+        [
+          [
+            0,
+            1600
+          ],
+          [
+            0,
+            1600
+          ]
+        ],
+        [
+          [
+            1,
+            1666
+          ],
+          [
+            1,
+            1724
+          ]
+        ],
+        [
+          [
+            1,
+            1711
+          ],
+          [
+            1,
+            1640
+          ]
+        ]
+      ],
+      "kind": "integer",
+      "left": "native",
+      "polarity": -1,
+      "prediction": -1,
+      "program": [
+        "add",
+        [
+          "div",
+          [
+            "div",
+            [
+              "div",
+              "version_count",
+              "source_8_work_min"
+            ],
+            "source_8_first_changed_sum"
+          ],
+          "version_4_success_min"
+        ],
+        [
+          "add",
+          "version_4_menus_sum",
+          [
+            "add",
+            "source_2_work_max",
+            [
+              "max",
+              [
+                "add",
+                [
+                  "sub",
+                  "version_4_first_changed_sum",
+                  "source_2_first_changed_min"
+                ],
+                "source_8_changed_max"
+              ],
+              [
+                "sub",
+                [
+                  "div",
+                  "source_4_menus_sum",
+                  "source_2_success_sum"
+                ],
+                "source_1_work_sum"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "right": "panel@16",
+      "saving": 123,
+      "step": 345,
+      "target": 1
+    },
+    {
+      "coverage": 2,
+      "cp99": true,
+      "deployed": "separate@104",
+      "end": 365,
+      "examples": 39,
+      "future": [
+        [
+          [
+            0,
+            96
+          ],
+          [
+            1,
+            89
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            1,
+            13
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            25
+          ]
+        ]
+      ],
+      "kind": "separate",
+      "left": "fit@32",
+      "polarity": -1,
+      "prediction": 1,
+      "program": [
+        "add",
+        [
+          "div",
+          [
+            "div",
+            [
+              "div",
+              "version_count",
+              "source_8_work_min"
+            ],
+            "source_8_first_changed_sum"
+          ],
+          "version_4_success_min"
+        ],
+        [
+          "add",
+          "version_4_menus_sum",
+          [
+            "add",
+            "source_2_work_max",
+            [
+              "max",
+              [
+                "add",
+                [
+                  "sub",
+                  "version_4_first_changed_sum",
+                  "source_2_first_changed_min"
+                ],
+                "source_8_changed_max"
+              ],
+              [
+                "sub",
+                [
+                  "div",
+                  "source_4_menus_sum",
+                  "source_2_success_sum"
+                ],
+                "source_1_work_sum"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "right": "separate@104",
+      "saving": 66,
+      "step": 346,
+      "target": 1
+    },
+    {
+      "cp99": false,
+      "deployed": "native",
+      "examples": 40,
+      "future": [
+        [
+          [
+            1,
+            1613
+          ],
+          [
+            1,
+            1613
+          ]
+        ]
+      ],
+      "kind": "integer",
+      "left": "native",
+      "polarity": -1,
+      "prediction": -1,
+      "program": [
+        "add",
+        [
+          "div",
+          [
+            "div",
+            [
+              "div",
+              "version_count",
+              "source_8_work_min"
+            ],
+            "source_8_first_changed_sum"
+          ],
+          "version_4_success_min"
+        ],
+        [
+          "add",
+          "version_4_menus_sum",
+          [
+            "add",
+            "source_2_work_max",
+            [
+              "max",
+              [
+                "add",
+                [
+                  "sub",
+                  "version_4_first_changed_sum",
+                  "source_2_first_changed_min"
+                ],
+                "source_8_changed_max"
+              ],
+              [
+                "sub",
+                [
+                  "div",
+                  "source_4_menus_sum",
+                  "source_2_success_sum"
+                ],
+                "source_1_work_sum"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "right": "fit@56",
+      "step": 353
+    },
+    {
+      "cp99": false,
+      "deployed": "native",
+      "examples": 41,
+      "future": [],
+      "kind": "fit",
+      "left": "fit@48",
+      "polarity": -1,
+      "prediction": 1,
+      "program": [
+        "add",
+        [
+          "div",
+          [
+            "mod",
+            "source_4_menus_sum",
+            "size"
+          ],
+          "version_4_success_min"
+        ],
+        [
+          "add",
+          [
+            "div",
+            "source_4_changed_max",
+            "source_2_work_max"
+          ],
+          [
+            "add",
+            "source_2_work_max",
+            [
+              "max",
+              [
+                "add",
+                [
+                  "sub",
+                  [
+                    "lt",
+                    "source_2_changed_min",
+                    "source_2_changed_max"
+                  ],
+                  "source_2_first_changed_min"
+                ],
+                "source_8_changed_max"
+              ],
+              [
+                "sub",
+                [
+                  "div",
+                  "source_4_menus_sum",
+                  "source_2_success_sum"
+                ],
+                "source_1_work_sum"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "right": "native",
+      "step": 354
+    },
+    {
+      "cp99": false,
+      "deployed": "native",
+      "examples": 41,
+      "future": [],
+      "kind": "sequence",
+      "left": "native",
+      "polarity": -1,
+      "prediction": -1,
+      "program": [
+        "add",
+        [
+          "div",
+          [
+            "mod",
+            "source_4_menus_sum",
+            "size"
+          ],
+          "version_4_success_min"
+        ],
+        [
+          "add",
+          [
+            "div",
+            "source_4_changed_max",
+            "source_2_work_max"
+          ],
+          [
+            "add",
+            "source_2_work_max",
+            [
+              "max",
+              [
+                "add",
+                [
+                  "sub",
+                  [
+                    "lt",
+                    "source_2_changed_min",
+                    "source_2_changed_max"
+                  ],
+                  "source_2_first_changed_min"
+                ],
+                "source_8_changed_max"
+              ],
+              [
+                "sub",
+                [
+                  "div",
+                  "source_4_menus_sum",
+                  "source_2_success_sum"
+                ],
+                "source_1_work_sum"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "right": "separate@96",
+      "step": 360
+    },
+    {
+      "cp99": false,
+      "deployed": "native",
+      "examples": 41,
+      "future": [],
+      "kind": "equality",
+      "left": "native",
+      "polarity": -1,
+      "prediction": -1,
+      "program": [
+        "add",
+        [
+          "div",
+          [
+            "mod",
+            "source_4_menus_sum",
+            "size"
+          ],
+          "version_4_success_min"
+        ],
+        [
+          "add",
+          [
+            "div",
+            "source_4_changed_max",
+            "source_2_work_max"
+          ],
+          [
+            "add",
+            "source_2_work_max",
+            [
+              "max",
+              [
+                "add",
+                [
+                  "sub",
+                  [
+                    "lt",
+                    "source_2_changed_min",
+                    "source_2_changed_max"
+                  ],
+                  "source_2_first_changed_min"
+                ],
+                "source_8_changed_max"
+              ],
+              [
+                "sub",
+                [
+                  "div",
+                  "source_4_menus_sum",
+                  "source_2_success_sum"
+                ],
+                "source_1_work_sum"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "right": "separate@96",
+      "step": 361
+    },
+    {
+      "cp99": true,
+      "deployed": "integer@112",
+      "examples": 42,
+      "future": [
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        [
+          [
+            0,
+            96
+          ],
+          [
+            0,
+            96
+          ]
+        ]
+      ],
+      "kind": "separate",
+      "left": "separate@104",
+      "polarity": -1,
+      "prediction": 1,
+      "program": [
+        "add",
+        [
+          "div",
+          [
+            "mod",
+            "source_4_menus_sum",
+            "size"
+          ],
+          "version_4_success_min"
+        ],
+        [
+          "add",
+          [
+            "div",
+            "source_4_changed_max",
+            "source_2_work_max"
+          ],
+          [
+            "add",
+            "source_2_work_max",
+            [
+              "max",
+              [
+                "add",
+                [
+                  "sub",
+                  [
+                    "lt",
+                    "source_2_changed_min",
+                    "source_2_changed_max"
+                  ],
+                  "source_2_first_changed_min"
+                ],
+                "source_8_changed_max"
+              ],
+              [
+                "sub",
+                [
+                  "div",
+                  "source_4_menus_sum",
+                  "source_2_success_sum"
+                ],
+                "source_1_work_sum"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "right": "integer@112",
+      "step": 365
+    }
+  ],
+  "proposals": 10093,
+  "summary": {
+    "adopted_loss": 8,
+    "adopted_tie": 6,
+    "adopted_win": 6,
+    "challenger_better": 19,
+    "conflict": 5,
+    "cp99_adopt": 16,
+    "cp99_correct": 21,
+    "cp99_good_adopt": 7,
+    "decisive": 42,
+    "keep_adopt": 0,
+    "keep_correct": 23,
+    "keep_good_adopt": 0,
+    "no_signal": 4,
+    "predictive_adopt": 13,
+    "predictive_correct": 20,
+    "predictive_good_adopt": 5,
+    "tie": 21,
+    "unfinished": 6
+  },
+  "switches": 22
+}

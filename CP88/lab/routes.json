@@ -1,0 +1,908 @@
+{
+  "either": {
+    "blockers": [
+      [
+        "addition associative",
+        "minimum associative"
+      ],
+      [
+        "addition associative",
+        "minimum definition"
+      ],
+      [
+        "increment definition",
+        "minimum associative"
+      ],
+      [
+        "increment definition",
+        "minimum definition"
+      ],
+      [
+        "minimum associative",
+        "nonnegative closure"
+      ],
+      [
+        "minimum definition",
+        "nonnegative closure"
+      ]
+    ],
+    "minimal": [
+      [
+        "addition associative",
+        "increment definition",
+        "nonnegative closure"
+      ],
+      [
+        "minimum associative",
+        "minimum definition"
+      ]
+    ]
+  },
+  "only_increment": {
+    "blockers": [
+      [
+        "addition associative"
+      ],
+      [
+        "increment definition"
+      ],
+      [
+        "nonnegative closure"
+      ]
+    ],
+    "minimal": [
+      [
+        "addition associative",
+        "increment definition",
+        "nonnegative closure"
+      ]
+    ]
+  },
+  "proofs": [
+    {
+      "certificate": {
+        "proof": {
+          "steps": [
+            [
+              1,
+              0,
+              [],
+              [
+                "plus",
+                "b",
+                "@1"
+              ]
+            ],
+            [
+              0,
+              0,
+              [
+                0
+              ],
+              [
+                "plus",
+                [
+                  "plus",
+                  "a",
+                  "@0"
+                ],
+                "@1"
+              ]
+            ],
+            [
+              2,
+              0,
+              [],
+              [
+                "plus",
+                "a",
+                [
+                  "plus",
+                  "@0",
+                  "@1"
+                ]
+              ]
+            ]
+          ],
+          "witness": {
+            "?answer": [
+              "plus",
+              "@0",
+              "@1"
+            ]
+          }
+        },
+        "routes": [
+          {
+            "code": [
+              [
+                1
+              ],
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1
+                ]
+              ],
+              [
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0
+                ]
+              ]
+            ],
+            "index": 0,
+            "out": [
+              "exists",
+              [
+                "=",
+                "b",
+                [
+                  "plus",
+                  "a",
+                  "#"
+                ]
+              ]
+            ]
+          },
+          {
+            "code": [
+              [
+                1
+              ],
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1
+                ]
+              ],
+              [
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0
+                ]
+              ]
+            ],
+            "index": 0,
+            "out": [
+              "exists",
+              [
+                "=",
+                "c",
+                [
+                  "plus",
+                  "b",
+                  "#"
+                ]
+              ]
+            ]
+          },
+          {
+            "code": [
+              [
+                1
+              ],
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1
+                ]
+              ],
+              [
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0
+                ]
+              ]
+            ],
+            "index": 0,
+            "out": [
+              "exists",
+              [
+                "=",
+                "c",
+                [
+                  "plus",
+                  "a",
+                  "#"
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "equation": true,
+      "membership": [
+        "closed",
+        "nonnegative",
+        "plus",
+        [
+          "given",
+          "nonnegative",
+          "@0"
+        ],
+        [
+          "given",
+          "nonnegative",
+          "@1"
+        ]
+      ],
+      "path": [
+        [
+          1,
+          0,
+          []
+        ],
+        [
+          0,
+          0,
+          [
+            0
+          ]
+        ],
+        [
+          2,
+          0,
+          []
+        ]
+      ],
+      "proved": true,
+      "witness": [
+        "plus",
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "steps": [
+        [
+          0,
+          1,
+          [
+            0
+          ],
+          [
+            "minimum",
+            [
+              "minimum",
+              "a",
+              "b"
+            ],
+            "c"
+          ]
+        ],
+        [
+          2,
+          0,
+          [],
+          [
+            "minimum",
+            "a",
+            [
+              "minimum",
+              "b",
+              "c"
+            ]
+          ]
+        ],
+        [
+          1,
+          0,
+          [
+            1
+          ],
+          [
+            "minimum",
+            "a",
+            "b"
+          ]
+        ],
+        [
+          0,
+          0,
+          [],
+          "a"
+        ]
+      ],
+      "witness": {}
+    }
+  ],
+  "table": [
+    {
+      "available": [],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "increment definition"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "addition associative"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "addition associative",
+        "increment definition"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "nonnegative closure"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "increment definition",
+        "nonnegative closure"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "addition associative",
+        "nonnegative closure"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "addition associative",
+        "increment definition",
+        "nonnegative closure"
+      ],
+      "increment": true,
+      "minimum": false
+    },
+    {
+      "available": [
+        "minimum definition"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "increment definition",
+        "minimum definition"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "addition associative",
+        "minimum definition"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "addition associative",
+        "increment definition",
+        "minimum definition"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "minimum definition",
+        "nonnegative closure"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "increment definition",
+        "minimum definition",
+        "nonnegative closure"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "addition associative",
+        "minimum definition",
+        "nonnegative closure"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "addition associative",
+        "increment definition",
+        "minimum definition",
+        "nonnegative closure"
+      ],
+      "increment": true,
+      "minimum": false
+    },
+    {
+      "available": [
+        "minimum associative"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "increment definition",
+        "minimum associative"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "addition associative",
+        "minimum associative"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "addition associative",
+        "increment definition",
+        "minimum associative"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "minimum associative",
+        "nonnegative closure"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "increment definition",
+        "minimum associative",
+        "nonnegative closure"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "addition associative",
+        "minimum associative",
+        "nonnegative closure"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "addition associative",
+        "increment definition",
+        "minimum associative",
+        "nonnegative closure"
+      ],
+      "increment": true,
+      "minimum": false
+    },
+    {
+      "available": [
+        "minimum associative",
+        "minimum definition"
+      ],
+      "increment": false,
+      "minimum": true
+    },
+    {
+      "available": [
+        "increment definition",
+        "minimum associative",
+        "minimum definition"
+      ],
+      "increment": false,
+      "minimum": true
+    },
+    {
+      "available": [
+        "addition associative",
+        "minimum associative",
+        "minimum definition"
+      ],
+      "increment": false,
+      "minimum": true
+    },
+    {
+      "available": [
+        "addition associative",
+        "increment definition",
+        "minimum associative",
+        "minimum definition"
+      ],
+      "increment": false,
+      "minimum": true
+    },
+    {
+      "available": [
+        "minimum associative",
+        "minimum definition",
+        "nonnegative closure"
+      ],
+      "increment": false,
+      "minimum": true
+    },
+    {
+      "available": [
+        "increment definition",
+        "minimum associative",
+        "minimum definition",
+        "nonnegative closure"
+      ],
+      "increment": false,
+      "minimum": true
+    },
+    {
+      "available": [
+        "addition associative",
+        "minimum associative",
+        "minimum definition",
+        "nonnegative closure"
+      ],
+      "increment": false,
+      "minimum": true
+    },
+    {
+      "available": [
+        "addition associative",
+        "increment definition",
+        "minimum associative",
+        "minimum definition",
+        "nonnegative closure"
+      ],
+      "increment": true,
+      "minimum": true
+    },
+    {
+      "available": [
+        "irrelevant"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "increment definition",
+        "irrelevant"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "addition associative",
+        "irrelevant"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "addition associative",
+        "increment definition",
+        "irrelevant"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "irrelevant",
+        "nonnegative closure"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "increment definition",
+        "irrelevant",
+        "nonnegative closure"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "addition associative",
+        "irrelevant",
+        "nonnegative closure"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "addition associative",
+        "increment definition",
+        "irrelevant",
+        "nonnegative closure"
+      ],
+      "increment": true,
+      "minimum": false
+    },
+    {
+      "available": [
+        "irrelevant",
+        "minimum definition"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "increment definition",
+        "irrelevant",
+        "minimum definition"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "addition associative",
+        "irrelevant",
+        "minimum definition"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "addition associative",
+        "increment definition",
+        "irrelevant",
+        "minimum definition"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "irrelevant",
+        "minimum definition",
+        "nonnegative closure"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "increment definition",
+        "irrelevant",
+        "minimum definition",
+        "nonnegative closure"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "addition associative",
+        "irrelevant",
+        "minimum definition",
+        "nonnegative closure"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "addition associative",
+        "increment definition",
+        "irrelevant",
+        "minimum definition",
+        "nonnegative closure"
+      ],
+      "increment": true,
+      "minimum": false
+    },
+    {
+      "available": [
+        "irrelevant",
+        "minimum associative"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "increment definition",
+        "irrelevant",
+        "minimum associative"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "addition associative",
+        "irrelevant",
+        "minimum associative"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "addition associative",
+        "increment definition",
+        "irrelevant",
+        "minimum associative"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "irrelevant",
+        "minimum associative",
+        "nonnegative closure"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "increment definition",
+        "irrelevant",
+        "minimum associative",
+        "nonnegative closure"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "addition associative",
+        "irrelevant",
+        "minimum associative",
+        "nonnegative closure"
+      ],
+      "increment": false,
+      "minimum": false
+    },
+    {
+      "available": [
+        "addition associative",
+        "increment definition",
+        "irrelevant",
+        "minimum associative",
+        "nonnegative closure"
+      ],
+      "increment": true,
+      "minimum": false
+    },
+    {
+      "available": [
+        "irrelevant",
+        "minimum associative",
+        "minimum definition"
+      ],
+      "increment": false,
+      "minimum": true
+    },
+    {
+      "available": [
+        "increment definition",
+        "irrelevant",
+        "minimum associative",
+        "minimum definition"
+      ],
+      "increment": false,
+      "minimum": true
+    },
+    {
+      "available": [
+        "addition associative",
+        "irrelevant",
+        "minimum associative",
+        "minimum definition"
+      ],
+      "increment": false,
+      "minimum": true
+    },
+    {
+      "available": [
+        "addition associative",
+        "increment definition",
+        "irrelevant",
+        "minimum associative",
+        "minimum definition"
+      ],
+      "increment": false,
+      "minimum": true
+    },
+    {
+      "available": [
+        "irrelevant",
+        "minimum associative",
+        "minimum definition",
+        "nonnegative closure"
+      ],
+      "increment": false,
+      "minimum": true
+    },
+    {
+      "available": [
+        "increment definition",
+        "irrelevant",
+        "minimum associative",
+        "minimum definition",
+        "nonnegative closure"
+      ],
+      "increment": false,
+      "minimum": true
+    },
+    {
+      "available": [
+        "addition associative",
+        "irrelevant",
+        "minimum associative",
+        "minimum definition",
+        "nonnegative closure"
+      ],
+      "increment": false,
+      "minimum": true
+    },
+    {
+      "available": [
+        "addition associative",
+        "increment definition",
+        "irrelevant",
+        "minimum associative",
+        "minimum definition",
+        "nonnegative closure"
+      ],
+      "increment": true,
+      "minimum": true
+    }
+  ]
+}

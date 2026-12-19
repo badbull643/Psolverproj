@@ -1,0 +1,39 @@
+fit 19 38 work 38511
+acquired 6 selected shared excluded []
+rule add(x0,mul(x1,x1)) 2 ports 2 sources
+rule mul(sub(x0,x1),sub(x0,x1)) 2 ports 2 sources
+rule add(x0,sub(x1,1)) 2 ports 1 sources
+rule sub(0,add(x0,x1)) 2 ports 1 sources
+rule sub(1,mul(x0,x1)) 2 ports 1 sources
+rule sub(lt(x0,1),x1) 2 ports 1 sources
+priority x2 23 of 34 work 1600
+validation 27
+arm ok wrong overflow misses work mixed reused requested resolved redirected
+fifo 4 0 0 23 37579 0 0 0 0 0
+plain 7 0 0 20 36158 5 0 0 0 0
+shared 7 0 0 20 36146 5 0 15 15 6
+rules 4 0 0 23 40158 2 2 9 9 4
+policy 4 0 0 23 38012 3 0 8 8 8
+both 4 0 0 23 38697 2 2 6 6 6
+exam 42
+arm ok wrong overflow misses work mixed reused requested resolved redirected
+fifo 7 2 1 32 54426 0 0 0 0 0
+plain 7 2 1 32 56560 4 0 0 0 0
+shared 7 2 1 32 56584 4 0 37 37 21
+rules 5 0 1 36 61163 5 3 24 24 18
+policy 7 2 1 32 55424 6 0 27 27 27
+both 13 1 1 27 51199 10 8 20 20 20
+family n fifo plain shared rules policy both
+sequence 16 3 2 2 2 3 4
+arithmetic 8 2 3 3 3 3 6
+logic 6 0 1 1 0 0 2
+graph 6 0 0 0 0 0 0
+constraint 6 2 1 1 0 1 1
+follow-up | arm ok wrong overflow miss work gained lost vs shared
+fifo 66 7 0 47 105323 24 5
+plain 47 11 0 62 122554 0 0
+shared 47 11 0 62 122516 0 0
+rules 34 4 0 82 151944 5 18
+policy 59 7 0 54 112158 16 4
+both 39 7 0 74 133331 5 13
+verified both studies and portable state

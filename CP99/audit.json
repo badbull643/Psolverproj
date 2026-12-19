@@ -1,0 +1,436 @@
+{
+  "original": {
+    "counts": {
+      "incomplete": 1,
+      "loss": 8,
+      "tie": 2,
+      "win": 7
+    },
+    "windows": [
+      {
+        "coverage": 0,
+        "kind": "integer",
+        "n": 4,
+        "previous": "native",
+        "promoted": "integer@8",
+        "saving": -193,
+        "step": 39
+      },
+      {
+        "coverage": 0,
+        "kind": "separate",
+        "n": 4,
+        "previous": "native",
+        "promoted": "integer@8",
+        "saving": 13,
+        "step": 44
+      },
+      {
+        "coverage": 0,
+        "kind": "integer",
+        "n": 4,
+        "previous": "integer@8",
+        "promoted": "native",
+        "saving": 31,
+        "step": 47
+      },
+      {
+        "coverage": 0,
+        "kind": "integer",
+        "n": 4,
+        "previous": "native",
+        "promoted": "separate@32",
+        "saving": -3,
+        "step": 100
+      },
+      {
+        "coverage": 0,
+        "kind": "integer",
+        "n": 4,
+        "previous": "separate@32",
+        "promoted": "native",
+        "saving": 7,
+        "step": 108
+      },
+      {
+        "coverage": 0,
+        "kind": "separate",
+        "n": 4,
+        "previous": "integer@8",
+        "promoted": "separate@32",
+        "saving": 0,
+        "step": 124
+      },
+      {
+        "coverage": 0,
+        "kind": "fit",
+        "n": 4,
+        "previous": "native",
+        "promoted": "separate@48",
+        "saving": 6,
+        "step": 156
+      },
+      {
+        "coverage": 0,
+        "kind": "separate",
+        "n": 4,
+        "previous": "separate@32",
+        "promoted": "native",
+        "saving": -6,
+        "step": 211
+      },
+      {
+        "coverage": 0,
+        "kind": "fit",
+        "n": 4,
+        "previous": "separate@48",
+        "promoted": "integer@64",
+        "saving": -1,
+        "step": 213
+      },
+      {
+        "coverage": 0,
+        "kind": "separate",
+        "n": 4,
+        "previous": "native",
+        "promoted": "separate@64",
+        "saving": -3,
+        "step": 227
+      },
+      {
+        "coverage": 0,
+        "kind": "separate",
+        "n": 4,
+        "previous": "separate@64",
+        "promoted": "sequence@8",
+        "saving": 0,
+        "step": 243
+      },
+      {
+        "coverage": 0,
+        "kind": "integer",
+        "n": 4,
+        "previous": "native",
+        "promoted": "integer@72",
+        "saving": 2,
+        "step": 264
+      },
+      {
+        "coverage": 0,
+        "kind": "fit",
+        "n": 4,
+        "previous": "integer@64",
+        "promoted": "sequence@8",
+        "saving": -88,
+        "step": 273
+      },
+      {
+        "coverage": 0,
+        "kind": "separate",
+        "n": 4,
+        "previous": "sequence@8",
+        "promoted": "separate@88",
+        "saving": 35,
+        "step": 291
+      },
+      {
+        "coverage": 0,
+        "kind": "integer",
+        "n": 4,
+        "previous": "integer@72",
+        "promoted": "sequence@8",
+        "saving": -2,
+        "step": 334
+      },
+      {
+        "coverage": 0,
+        "kind": "fit",
+        "n": 4,
+        "previous": "sequence@8",
+        "promoted": "fit@48",
+        "saving": 35,
+        "step": 335
+      },
+      {
+        "coverage": 0,
+        "kind": "integer",
+        "n": 4,
+        "previous": "sequence@8",
+        "promoted": "panel@16",
+        "saving": -1,
+        "step": 342
+      },
+      {
+        "coverage": 0,
+        "kind": "fit",
+        "n": 0,
+        "previous": "fit@48",
+        "promoted": "integer@112",
+        "saving": 0,
+        "step": 351
+      }
+    ]
+  },
+  "shuffle": {
+    "counts": {
+      "incomplete": 2,
+      "loss": 13,
+      "tie": 3,
+      "win": 10
+    },
+    "windows": [
+      {
+        "coverage": 0,
+        "kind": "fit",
+        "n": 4,
+        "previous": "native",
+        "promoted": "integer@8",
+        "saving": 13,
+        "step": 38
+      },
+      {
+        "coverage": 0,
+        "kind": "separate",
+        "n": 4,
+        "previous": "native",
+        "promoted": "integer@8",
+        "saving": -22,
+        "step": 65
+      },
+      {
+        "coverage": 0,
+        "kind": "separate",
+        "n": 4,
+        "previous": "integer@8",
+        "promoted": "native",
+        "saving": -11,
+        "step": 74
+      },
+      {
+        "coverage": 1,
+        "kind": "separate",
+        "n": 4,
+        "previous": "native",
+        "promoted": "fit@8",
+        "saving": 21,
+        "step": 84
+      },
+      {
+        "coverage": 0,
+        "kind": "integer",
+        "n": 4,
+        "previous": "native",
+        "promoted": "separate@24",
+        "saving": 0,
+        "step": 93
+      },
+      {
+        "coverage": 0,
+        "kind": "separate",
+        "n": 4,
+        "previous": "fit@8",
+        "promoted": "separate@24",
+        "saving": 0,
+        "step": 100
+      },
+      {
+        "coverage": 0,
+        "kind": "separate",
+        "n": 4,
+        "previous": "separate@24",
+        "promoted": "separate@40",
+        "saving": 3,
+        "step": 149
+      },
+      {
+        "coverage": 0,
+        "kind": "integer",
+        "n": 4,
+        "previous": "separate@24",
+        "promoted": "separate@48",
+        "saving": -3,
+        "step": 162
+      },
+      {
+        "coverage": -1,
+        "kind": "separate",
+        "n": 4,
+        "previous": "separate@40",
+        "promoted": "integer@48",
+        "saving": 70,
+        "step": 169
+      },
+      {
+        "coverage": 0,
+        "kind": "separate",
+        "n": 4,
+        "previous": "integer@48",
+        "promoted": "panel@8",
+        "saving": -3,
+        "step": 185
+      },
+      {
+        "coverage": 0,
+        "kind": "separate",
+        "n": 4,
+        "previous": "panel@8",
+        "promoted": "native",
+        "saving": -6,
+        "step": 190
+      },
+      {
+        "coverage": 0,
+        "kind": "separate",
+        "n": 4,
+        "previous": "native",
+        "promoted": "fit@24",
+        "saving": 7,
+        "step": 204
+      },
+      {
+        "coverage": 0,
+        "kind": "separate",
+        "n": 4,
+        "previous": "fit@24",
+        "promoted": "separate@64",
+        "saving": 5,
+        "step": 214
+      },
+      {
+        "coverage": 0,
+        "kind": "fit",
+        "n": 4,
+        "previous": "integer@8",
+        "promoted": "fit@32",
+        "saving": 51,
+        "step": 218
+      },
+      {
+        "coverage": 0,
+        "kind": "separate",
+        "n": 4,
+        "previous": "separate@64",
+        "promoted": "integer@72",
+        "saving": -5,
+        "step": 238
+      },
+      {
+        "coverage": 0,
+        "kind": "separate",
+        "n": 4,
+        "previous": "integer@72",
+        "promoted": "sequence@8",
+        "saving": 0,
+        "step": 243
+      },
+      {
+        "coverage": -1,
+        "kind": "integer",
+        "n": 4,
+        "previous": "separate@48",
+        "promoted": "integer@72",
+        "saving": 599,
+        "step": 259
+      },
+      {
+        "coverage": 0,
+        "kind": "integer",
+        "n": 4,
+        "previous": "integer@72",
+        "promoted": "sequence@8",
+        "saving": -10,
+        "step": 267
+      },
+      {
+        "coverage": 1,
+        "kind": "integer",
+        "n": 4,
+        "previous": "sequence@8",
+        "promoted": "panel@16",
+        "saving": -1014,
+        "step": 275
+      },
+      {
+        "coverage": 0,
+        "kind": "separate",
+        "n": 4,
+        "previous": "sequence@8",
+        "promoted": "separate@88",
+        "saving": -17,
+        "step": 282
+      },
+      {
+        "coverage": -2,
+        "kind": "integer",
+        "n": 4,
+        "previous": "panel@16",
+        "promoted": "separate@88",
+        "saving": 2196,
+        "step": 291
+      },
+      {
+        "coverage": 0,
+        "kind": "fit",
+        "n": 4,
+        "previous": "fit@32",
+        "promoted": "integer@80",
+        "saving": -55,
+        "step": 292
+      },
+      {
+        "coverage": 0,
+        "kind": "fit",
+        "n": 4,
+        "previous": "integer@80",
+        "promoted": "panel@16",
+        "saving": -2,
+        "step": 319
+      },
+      {
+        "coverage": 0,
+        "kind": "separate",
+        "n": 4,
+        "previous": "separate@88",
+        "promoted": "panel@16",
+        "saving": 5,
+        "step": 321
+      },
+      {
+        "coverage": 0,
+        "kind": "fit",
+        "n": 4,
+        "previous": "panel@16",
+        "promoted": "native",
+        "saving": 4,
+        "step": 333
+      },
+      {
+        "coverage": 0,
+        "kind": "integer",
+        "n": 4,
+        "previous": "separate@88",
+        "promoted": "panel@16",
+        "saving": 83,
+        "step": 342
+      },
+      {
+        "coverage": 0,
+        "kind": "fit",
+        "n": 0,
+        "previous": "native",
+        "promoted": "fit@56",
+        "saving": 0,
+        "step": 351
+      },
+      {
+        "coverage": 0,
+        "kind": "separate",
+        "n": 3,
+        "previous": "panel@16",
+        "promoted": "fit@56",
+        "saving": 7,
+        "step": 361
+      }
+    ]
+  }
+}

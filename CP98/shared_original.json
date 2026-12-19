@@ -1,0 +1,4015 @@
+{
+  "banks": {
+    "*": {
+      "activity": {
+        "changed": 579,
+        "checks": 14066,
+        "collecting": 4,
+        "contrasts": 150,
+        "first_changed": 510,
+        "grafts": 704,
+        "menus": 705,
+        "other_kinds": 727,
+        "policy_changes": 32,
+        "proposals": 2790,
+        "rank_units": 570404,
+        "ranked": 28877,
+        "reads": 758635,
+        "revisions": 31,
+        "updates": 126167
+      },
+      "classes": 60,
+      "ticks": 361,
+      "updates": [
+        {
+          "changed": false,
+          "editor": [
+            "graft",
+            "u",
+            "v",
+            "w",
+            "z"
+          ],
+          "grafts": 0,
+          "kinds": [],
+          "program": "index",
+          "proposals": 0,
+          "reassigned": 334,
+          "tick": 8
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            "u",
+            "v",
+            "w",
+            "z"
+          ],
+          "grafts": 16,
+          "kinds": [
+            "separate"
+          ],
+          "program": "group",
+          "proposals": 74,
+          "reassigned": 0,
+          "tick": 16
+        },
+        {
+          "changed": false,
+          "editor": [
+            "graft",
+            "u",
+            "v",
+            "w",
+            "z"
+          ],
+          "grafts": 16,
+          "kinds": [
+            "fit",
+            "integer",
+            "separate"
+          ],
+          "program": "group",
+          "proposals": 77,
+          "reassigned": 0,
+          "tick": 24
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            [
+              "add",
+              "z",
+              2
+            ],
+            "v",
+            "w",
+            "z"
+          ],
+          "grafts": 16,
+          "kinds": [
+            "fit",
+            "integer",
+            "separate"
+          ],
+          "program": [
+            "div",
+            "reads",
+            "index"
+          ],
+          "proposals": 74,
+          "reassigned": 465,
+          "tick": 32
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            [
+              "add",
+              "z",
+              2
+            ],
+            "v",
+            "w",
+            "z"
+          ],
+          "grafts": 16,
+          "kinds": [
+            "fit",
+            "integer",
+            "separate"
+          ],
+          "program": [
+            "div",
+            [
+              "div",
+              [
+                "div",
+                "reads",
+                "index"
+              ],
+              "group"
+            ],
+            "index"
+          ],
+          "proposals": 82,
+          "reassigned": 458,
+          "tick": 40
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            [
+              "add",
+              "z",
+              2
+            ],
+            "v",
+            "w",
+            "z"
+          ],
+          "grafts": 16,
+          "kinds": [
+            "fit",
+            "integer",
+            "separate"
+          ],
+          "program": [
+            "div",
+            [
+              "sub",
+              [
+                "div",
+                "reads",
+                "index"
+              ],
+              "obs0_mul"
+            ],
+            "index"
+          ],
+          "proposals": 83,
+          "reassigned": 451,
+          "tick": 48
+        },
+        {
+          "changed": false,
+          "editor": [
+            "graft",
+            [
+              "add",
+              "z",
+              2
+            ],
+            "v",
+            "w",
+            "z"
+          ],
+          "grafts": 16,
+          "kinds": [
+            "fit",
+            "integer",
+            "separate"
+          ],
+          "program": [
+            "div",
+            [
+              "sub",
+              [
+                "div",
+                "reads",
+                "index"
+              ],
+              "obs0_mul"
+            ],
+            "index"
+          ],
+          "proposals": 84,
+          "reassigned": 0,
+          "tick": 56
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            [
+              "add",
+              "z",
+              2
+            ],
+            "v",
+            "w",
+            "z"
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "div",
+            [
+              "sub",
+              [
+                "div",
+                "reads",
+                "index"
+              ],
+              "obs0_mul"
+            ],
+            [
+              "add",
+              "obs2_min",
+              "group"
+            ]
+          ],
+          "proposals": 84,
+          "reassigned": 567,
+          "tick": 64
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            [
+              "add",
+              "z",
+              2
+            ],
+            "v",
+            [
+              "mod",
+              [
+                "add",
+                "z",
+                2
+              ],
+              "w"
+            ],
+            "z"
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "div",
+            [
+              "sub",
+              [
+                "div",
+                "reads",
+                [
+                  "min",
+                  "index",
+                  "obs1_max"
+                ]
+              ],
+              "obs0_mul"
+            ],
+            [
+              "sub",
+              "abstract",
+              "obs2_lt"
+            ]
+          ],
+          "proposals": 81,
+          "reassigned": 556,
+          "tick": 72
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            [
+              "add",
+              "z",
+              2
+            ],
+            "v",
+            [
+              "mod",
+              [
+                "add",
+                "z",
+                2
+              ],
+              "w"
+            ],
+            "z"
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "lt",
+            2,
+            "group"
+          ],
+          "proposals": 68,
+          "reassigned": 0,
+          "tick": 80
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            [
+              "add",
+              "z",
+              2
+            ],
+            "v",
+            [
+              "mod",
+              2,
+              "w"
+            ],
+            "z"
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "div",
+            "trials",
+            [
+              "div",
+              "group",
+              2
+            ]
+          ],
+          "proposals": 79,
+          "reassigned": 529,
+          "tick": 88
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            [
+              "add",
+              "z",
+              2
+            ],
+            "v",
+            [
+              "mod",
+              2,
+              "w"
+            ],
+            "z"
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "min",
+            "obs2_mod",
+            "group"
+          ],
+          "proposals": 83,
+          "reassigned": 314,
+          "tick": 96
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            [
+              "add",
+              "z",
+              2
+            ],
+            "v",
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            "z"
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "mul",
+            [
+              "min",
+              "obs2_mod",
+              "group"
+            ],
+            "index"
+          ],
+          "proposals": 70,
+          "reassigned": 229,
+          "tick": 104
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            "v",
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "mul",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  "size"
+                ],
+                2
+              ],
+              "size"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "mul",
+            [
+              "mul",
+              [
+                "min",
+                [
+                  "mul",
+                  [
+                    "mul",
+                    [
+                      "min",
+                      "obs2_mod",
+                      "group"
+                    ],
+                    "index"
+                  ],
+                  "index"
+                ],
+                "group"
+              ],
+              "index"
+            ],
+            "index"
+          ],
+          "proposals": 86,
+          "reassigned": 0,
+          "tick": 112
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            "v",
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "mul",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  [
+                    "add",
+                    [
+                      "max",
+                      [
+                        "add",
+                        "z",
+                        2
+                      ],
+                      "size"
+                    ],
+                    2
+                  ]
+                ],
+                2
+              ],
+              "size"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "mul",
+            [
+              "mul",
+              [
+                "min",
+                [
+                  "mul",
+                  [
+                    "mul",
+                    [
+                      "min",
+                      "obs2_mod",
+                      "group"
+                    ],
+                    "index"
+                  ],
+                  "index"
+                ],
+                [
+                  "add",
+                  [
+                    "mul",
+                    [
+                      "mul",
+                      [
+                        "min",
+                        [
+                          "mul",
+                          [
+                            "mul",
+                            [
+                              "min",
+                              "obs2_mod",
+                              "group"
+                            ],
+                            "index"
+                          ],
+                          "index"
+                        ],
+                        "group"
+                      ],
+                      "index"
+                    ],
+                    "index"
+                  ],
+                  "index"
+                ]
+              ],
+              "index"
+            ],
+            "index"
+          ],
+          "proposals": 64,
+          "reassigned": 0,
+          "tick": 120
+        },
+        {
+          "changed": false,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            "v",
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "mul",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  [
+                    "add",
+                    [
+                      "max",
+                      [
+                        "add",
+                        "z",
+                        2
+                      ],
+                      "size"
+                    ],
+                    2
+                  ]
+                ],
+                2
+              ],
+              "size"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "mul",
+            [
+              "mul",
+              [
+                "min",
+                [
+                  "mul",
+                  [
+                    "mul",
+                    [
+                      "min",
+                      "obs2_mod",
+                      "group"
+                    ],
+                    "index"
+                  ],
+                  "index"
+                ],
+                [
+                  "add",
+                  [
+                    "mul",
+                    [
+                      "mul",
+                      [
+                        "min",
+                        [
+                          "mul",
+                          [
+                            "mul",
+                            [
+                              "min",
+                              "obs2_mod",
+                              "group"
+                            ],
+                            "index"
+                          ],
+                          "index"
+                        ],
+                        "group"
+                      ],
+                      "index"
+                    ],
+                    "index"
+                  ],
+                  "index"
+                ]
+              ],
+              "index"
+            ],
+            "index"
+          ],
+          "proposals": 46,
+          "reassigned": 0,
+          "tick": 128
+        },
+        {
+          "changed": false,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            "v",
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "mul",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  [
+                    "add",
+                    [
+                      "max",
+                      [
+                        "add",
+                        "z",
+                        2
+                      ],
+                      "size"
+                    ],
+                    2
+                  ]
+                ],
+                2
+              ],
+              "size"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "mul",
+            [
+              "mul",
+              [
+                "min",
+                [
+                  "mul",
+                  [
+                    "mul",
+                    [
+                      "min",
+                      "obs2_mod",
+                      "group"
+                    ],
+                    "index"
+                  ],
+                  "index"
+                ],
+                [
+                  "add",
+                  [
+                    "mul",
+                    [
+                      "mul",
+                      [
+                        "min",
+                        [
+                          "mul",
+                          [
+                            "mul",
+                            [
+                              "min",
+                              "obs2_mod",
+                              "group"
+                            ],
+                            "index"
+                          ],
+                          "index"
+                        ],
+                        "group"
+                      ],
+                      "index"
+                    ],
+                    "index"
+                  ],
+                  "index"
+                ]
+              ],
+              "index"
+            ],
+            "index"
+          ],
+          "proposals": 44,
+          "reassigned": 547,
+          "tick": 136
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            "v",
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "mul",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  [
+                    "add",
+                    [
+                      "max",
+                      [
+                        "add",
+                        "z",
+                        2
+                      ],
+                      "size"
+                    ],
+                    2
+                  ]
+                ],
+                2
+              ],
+              "size"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": "trials",
+          "proposals": 55,
+          "reassigned": 465,
+          "tick": 144
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            "v",
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "mul",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  [
+                    "add",
+                    [
+                      "max",
+                      [
+                        "add",
+                        "z",
+                        2
+                      ],
+                      "size"
+                    ],
+                    2
+                  ]
+                ],
+                2
+              ],
+              "size"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": "index",
+          "proposals": 56,
+          "reassigned": 399,
+          "tick": 152
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            "v",
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "mul",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  [
+                    "add",
+                    [
+                      "max",
+                      [
+                        "add",
+                        "z",
+                        2
+                      ],
+                      "size"
+                    ],
+                    2
+                  ]
+                ],
+                2
+              ],
+              "size"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "sub",
+            "[\"check\",null,\"div\"]",
+            "group"
+          ],
+          "proposals": 61,
+          "reassigned": 0,
+          "tick": 160
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            "v",
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "mul",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  [
+                    "add",
+                    [
+                      "max",
+                      [
+                        "add",
+                        "z",
+                        2
+                      ],
+                      "size"
+                    ],
+                    2
+                  ]
+                ],
+                2
+              ],
+              "size"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "sub",
+            "[\"check\",null,\"div\"]",
+            [
+              "min",
+              [
+                "sub",
+                "[\"check\",null,\"div\"]",
+                "group"
+              ],
+              "group"
+            ]
+          ],
+          "proposals": 60,
+          "reassigned": 705,
+          "tick": 168
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            "v",
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "mul",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  [
+                    "add",
+                    [
+                      "max",
+                      [
+                        "add",
+                        "z",
+                        2
+                      ],
+                      "size"
+                    ],
+                    2
+                  ]
+                ],
+                2
+              ],
+              "size"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "sub",
+            "obs1_mod",
+            "group"
+          ],
+          "proposals": 51,
+          "reassigned": 0,
+          "tick": 176
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            "v",
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "mul",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  [
+                    "add",
+                    [
+                      "max",
+                      [
+                        "add",
+                        "z",
+                        2
+                      ],
+                      "size"
+                    ],
+                    2
+                  ]
+                ],
+                2
+              ],
+              "size"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "mod",
+            "reads",
+            "abstract"
+          ],
+          "proposals": 55,
+          "reassigned": 0,
+          "tick": 184
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            "v",
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "mul",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  [
+                    "add",
+                    [
+                      "max",
+                      [
+                        "add",
+                        "z",
+                        2
+                      ],
+                      "size"
+                    ],
+                    2
+                  ]
+                ],
+                2
+              ],
+              "size"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "mod",
+            "reads",
+            [
+              "min",
+              [
+                "min",
+                [
+                  "mod",
+                  "reads",
+                  [
+                    "min",
+                    [
+                      "mod",
+                      "reads",
+                      "abstract"
+                    ],
+                    "group"
+                  ]
+                ],
+                "reads"
+              ],
+              "group"
+            ]
+          ],
+          "proposals": 59,
+          "reassigned": 715,
+          "tick": 192
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            "v",
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "add",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  "size"
+                ],
+                2
+              ],
+              "v"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "div",
+            [
+              "div",
+              [
+                "div",
+                "group",
+                "reads"
+              ],
+              "reads"
+            ],
+            "reads"
+          ],
+          "proposals": 71,
+          "reassigned": 654,
+          "tick": 200
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            "v",
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "add",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  "size"
+                ],
+                2
+              ],
+              "v"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "sub",
+            "trials",
+            [
+              "min",
+              "abstract",
+              "group"
+            ]
+          ],
+          "proposals": 76,
+          "reassigned": 445,
+          "tick": 208
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            "v",
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "add",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "div",
+                    [
+                      "add",
+                      [
+                        "max",
+                        [
+                          "add",
+                          "z",
+                          2
+                        ],
+                        "size"
+                      ],
+                      2
+                    ],
+                    [
+                      "div",
+                      2,
+                      "w"
+                    ]
+                  ],
+                  "size"
+                ],
+                2
+              ],
+              "v"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "div",
+            [
+              "sub",
+              [
+                "sub",
+                [
+                  "div",
+                  [
+                    "sub",
+                    "trials",
+                    [
+                      "min",
+                      "abstract",
+                      "group"
+                    ]
+                  ],
+                  [
+                    "min",
+                    "abstract",
+                    "group"
+                  ]
+                ],
+                "prediction"
+              ],
+              [
+                "min",
+                "abstract",
+                "group"
+              ]
+            ],
+            [
+              "min",
+              "abstract",
+              "group"
+            ]
+          ],
+          "proposals": 62,
+          "reassigned": 472,
+          "tick": 216
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            "v",
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "add",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "div",
+                    [
+                      "add",
+                      [
+                        "max",
+                        [
+                          "add",
+                          "z",
+                          2
+                        ],
+                        "size"
+                      ],
+                      2
+                    ],
+                    [
+                      "div",
+                      2,
+                      "w"
+                    ]
+                  ],
+                  "size"
+                ],
+                2
+              ],
+              "v"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "div",
+            [
+              "sub",
+              [
+                "sub",
+                [
+                  "div",
+                  [
+                    "sub",
+                    "trials",
+                    [
+                      "min",
+                      "abstract",
+                      "group"
+                    ]
+                  ],
+                  [
+                    "min",
+                    "abstract",
+                    "group"
+                  ]
+                ],
+                [
+                  "mod",
+                  [
+                    "min",
+                    "abstract",
+                    "group"
+                  ],
+                  "group"
+                ]
+              ],
+              [
+                "min",
+                "abstract",
+                "group"
+              ]
+            ],
+            [
+              "min",
+              "abstract",
+              "group"
+            ]
+          ],
+          "proposals": 45,
+          "reassigned": 772,
+          "tick": 224
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            "v",
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "add",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "div",
+                    [
+                      "add",
+                      [
+                        "max",
+                        [
+                          "add",
+                          "z",
+                          2
+                        ],
+                        "size"
+                      ],
+                      2
+                    ],
+                    [
+                      "div",
+                      2,
+                      "w"
+                    ]
+                  ],
+                  "size"
+                ],
+                2
+              ],
+              "v"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "div",
+            [
+              "sub",
+              [
+                "sub",
+                [
+                  "div",
+                  [
+                    "sub",
+                    "trials",
+                    [
+                      "min",
+                      "abstract",
+                      [
+                        "mul",
+                        -1,
+                        "group"
+                      ]
+                    ]
+                  ],
+                  [
+                    "min",
+                    "abstract",
+                    "group"
+                  ]
+                ],
+                [
+                  "mod",
+                  [
+                    "min",
+                    "abstract",
+                    "group"
+                  ],
+                  "group"
+                ]
+              ],
+              [
+                "min",
+                "abstract",
+                "group"
+              ]
+            ],
+            [
+              "min",
+              "abstract",
+              "group"
+            ]
+          ],
+          "proposals": 43,
+          "reassigned": 285,
+          "tick": 232
+        },
+        {
+          "changed": false,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            "v",
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "add",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "div",
+                    [
+                      "add",
+                      [
+                        "max",
+                        [
+                          "add",
+                          "z",
+                          2
+                        ],
+                        "size"
+                      ],
+                      2
+                    ],
+                    [
+                      "div",
+                      2,
+                      "w"
+                    ]
+                  ],
+                  "size"
+                ],
+                2
+              ],
+              "v"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "div",
+            [
+              "sub",
+              [
+                "sub",
+                [
+                  "div",
+                  [
+                    "sub",
+                    "trials",
+                    [
+                      "min",
+                      "abstract",
+                      [
+                        "mul",
+                        -1,
+                        "group"
+                      ]
+                    ]
+                  ],
+                  [
+                    "min",
+                    "abstract",
+                    "group"
+                  ]
+                ],
+                [
+                  "mod",
+                  [
+                    "min",
+                    "abstract",
+                    "group"
+                  ],
+                  "group"
+                ]
+              ],
+              [
+                "min",
+                "abstract",
+                "group"
+              ]
+            ],
+            [
+              "min",
+              "abstract",
+              "group"
+            ]
+          ],
+          "proposals": 37,
+          "reassigned": 0,
+          "tick": 240
+        },
+        {
+          "changed": false,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            "v",
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "add",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "div",
+                    [
+                      "add",
+                      [
+                        "max",
+                        [
+                          "add",
+                          "z",
+                          2
+                        ],
+                        "size"
+                      ],
+                      2
+                    ],
+                    [
+                      "div",
+                      2,
+                      "w"
+                    ]
+                  ],
+                  "size"
+                ],
+                2
+              ],
+              "v"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "div",
+            [
+              "sub",
+              [
+                "sub",
+                [
+                  "div",
+                  [
+                    "sub",
+                    "trials",
+                    [
+                      "min",
+                      "abstract",
+                      [
+                        "mul",
+                        -1,
+                        "group"
+                      ]
+                    ]
+                  ],
+                  [
+                    "min",
+                    "abstract",
+                    "group"
+                  ]
+                ],
+                [
+                  "mod",
+                  [
+                    "min",
+                    "abstract",
+                    "group"
+                  ],
+                  "group"
+                ]
+              ],
+              [
+                "min",
+                "abstract",
+                "group"
+              ]
+            ],
+            [
+              "min",
+              "abstract",
+              "group"
+            ]
+          ],
+          "proposals": 37,
+          "reassigned": 0,
+          "tick": 248
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            "v",
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "add",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "div",
+                    [
+                      "add",
+                      [
+                        "max",
+                        [
+                          "add",
+                          "z",
+                          2
+                        ],
+                        "size"
+                      ],
+                      2
+                    ],
+                    [
+                      "div",
+                      2,
+                      "w"
+                    ]
+                  ],
+                  "size"
+                ],
+                2
+              ],
+              "v"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "div",
+            [
+              "sub",
+              [
+                "sub",
+                [
+                  "div",
+                  [
+                    "sub",
+                    "trials",
+                    [
+                      "min",
+                      "abstract",
+                      [
+                        "mul",
+                        -1,
+                        "group"
+                      ]
+                    ]
+                  ],
+                  [
+                    "min",
+                    "abstract",
+                    "group"
+                  ]
+                ],
+                [
+                  "mod",
+                  [
+                    "min",
+                    "abstract",
+                    "group"
+                  ],
+                  "group"
+                ]
+              ],
+              [
+                "min",
+                "abstract",
+                "group"
+              ]
+            ],
+            [
+              "min",
+              "abstract",
+              [
+                "mul",
+                "group",
+                "group"
+              ]
+            ]
+          ],
+          "proposals": 45,
+          "reassigned": 0,
+          "tick": 256
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            "v",
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "add",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "div",
+                    [
+                      "add",
+                      [
+                        "max",
+                        [
+                          "add",
+                          "z",
+                          2
+                        ],
+                        "size"
+                      ],
+                      2
+                    ],
+                    [
+                      "div",
+                      2,
+                      "w"
+                    ]
+                  ],
+                  "size"
+                ],
+                2
+              ],
+              "v"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "div",
+            [
+              "div",
+              "group",
+              2
+            ],
+            2
+          ],
+          "proposals": 63,
+          "reassigned": 771,
+          "tick": 264
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            "v",
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "max",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  "size"
+                ],
+                2
+              ],
+              "u"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "div",
+            [
+              "div",
+              [
+                "div",
+                "group",
+                2
+              ],
+              2
+            ],
+            2
+          ],
+          "proposals": 80,
+          "reassigned": 752,
+          "tick": 272
+        },
+        {
+          "changed": false,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            "v",
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "max",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  "size"
+                ],
+                2
+              ],
+              "u"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "div",
+            [
+              "div",
+              [
+                "div",
+                "group",
+                2
+              ],
+              2
+            ],
+            2
+          ],
+          "proposals": 84,
+          "reassigned": 0,
+          "tick": 280
+        },
+        {
+          "changed": false,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            "v",
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "max",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  "size"
+                ],
+                2
+              ],
+              "u"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "div",
+            [
+              "div",
+              [
+                "div",
+                "group",
+                2
+              ],
+              2
+            ],
+            2
+          ],
+          "proposals": 83,
+          "reassigned": 771,
+          "tick": 288
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            "v",
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "max",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  "size"
+                ],
+                2
+              ],
+              "u"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "div",
+            [
+              "div",
+              [
+                "div",
+                [
+                  "min",
+                  [
+                    "div",
+                    [
+                      "div",
+                      [
+                        "div",
+                        "group",
+                        2
+                      ],
+                      2
+                    ],
+                    2
+                  ],
+                  "group"
+                ],
+                2
+              ],
+              2
+            ],
+            2
+          ],
+          "proposals": 80,
+          "reassigned": 581,
+          "tick": 296
+        },
+        {
+          "changed": false,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            "v",
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "max",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  "size"
+                ],
+                2
+              ],
+              "u"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "div",
+            [
+              "div",
+              [
+                "div",
+                [
+                  "min",
+                  [
+                    "div",
+                    [
+                      "div",
+                      [
+                        "div",
+                        "group",
+                        2
+                      ],
+                      2
+                    ],
+                    2
+                  ],
+                  "group"
+                ],
+                2
+              ],
+              2
+            ],
+            2
+          ],
+          "proposals": 80,
+          "reassigned": 472,
+          "tick": 304
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            [
+              "min",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  "size"
+                ],
+                2
+              ],
+              "size"
+            ],
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "max",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  "size"
+                ],
+                2
+              ],
+              "u"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "div",
+            [
+              "div",
+              [
+                "div",
+                [
+                  "div",
+                  [
+                    "div",
+                    [
+                      "div",
+                      [
+                        "min",
+                        [
+                          "min",
+                          [
+                            "div",
+                            [
+                              "div",
+                              [
+                                "div",
+                                [
+                                  "min",
+                                  [
+                                    "div",
+                                    [
+                                      "div",
+                                      [
+                                        "div",
+                                        "group",
+                                        2
+                                      ],
+                                      2
+                                    ],
+                                    2
+                                  ],
+                                  "group"
+                                ],
+                                2
+                              ],
+                              2
+                            ],
+                            2
+                          ],
+                          "obs0_min"
+                        ],
+                        "group"
+                      ],
+                      2
+                    ],
+                    2
+                  ],
+                  2
+                ],
+                "obs0_min"
+              ],
+              2
+            ],
+            2
+          ],
+          "proposals": 67,
+          "reassigned": 721,
+          "tick": 312
+        },
+        {
+          "changed": false,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            [
+              "min",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  "size"
+                ],
+                2
+              ],
+              "size"
+            ],
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "max",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  "size"
+                ],
+                2
+              ],
+              "u"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "div",
+            [
+              "div",
+              [
+                "div",
+                [
+                  "div",
+                  [
+                    "div",
+                    [
+                      "div",
+                      [
+                        "min",
+                        [
+                          "min",
+                          [
+                            "div",
+                            [
+                              "div",
+                              [
+                                "div",
+                                [
+                                  "min",
+                                  [
+                                    "div",
+                                    [
+                                      "div",
+                                      [
+                                        "div",
+                                        "group",
+                                        2
+                                      ],
+                                      2
+                                    ],
+                                    2
+                                  ],
+                                  "group"
+                                ],
+                                2
+                              ],
+                              2
+                            ],
+                            2
+                          ],
+                          "obs0_min"
+                        ],
+                        "group"
+                      ],
+                      2
+                    ],
+                    2
+                  ],
+                  2
+                ],
+                "obs0_min"
+              ],
+              2
+            ],
+            2
+          ],
+          "proposals": 36,
+          "reassigned": 480,
+          "tick": 320
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            [
+              "min",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  "size"
+                ],
+                2
+              ],
+              "size"
+            ],
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "max",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  "size"
+                ],
+                2
+              ],
+              "u"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "div",
+            [
+              "div",
+              [
+                "div",
+                [
+                  "div",
+                  [
+                    "div",
+                    [
+                      "div",
+                      [
+                        "min",
+                        [
+                          "div",
+                          "obs0_min",
+                          "group"
+                        ],
+                        "group"
+                      ],
+                      2
+                    ],
+                    2
+                  ],
+                  2
+                ],
+                "obs0_min"
+              ],
+              2
+            ],
+            2
+          ],
+          "proposals": 40,
+          "reassigned": 720,
+          "tick": 328
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            [
+              "min",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  "size"
+                ],
+                2
+              ],
+              "size"
+            ],
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "max",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  "size"
+                ],
+                2
+              ],
+              "u"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "div",
+            [
+              "min",
+              [
+                "div",
+                [
+                  "div",
+                  [
+                    "div",
+                    [
+                      "div",
+                      [
+                        "div",
+                        [
+                          "div",
+                          [
+                            "div",
+                            [
+                              "div",
+                              [
+                                "div",
+                                [
+                                  "min",
+                                  [
+                                    "div",
+                                    "obs0_min",
+                                    "group"
+                                  ],
+                                  "group"
+                                ],
+                                2
+                              ],
+                              2
+                            ],
+                            2
+                          ],
+                          "obs0_min"
+                        ],
+                        2
+                      ],
+                      2
+                    ],
+                    "obs0_min"
+                  ],
+                  2
+                ],
+                2
+              ],
+              "obs2_lt"
+            ],
+            2
+          ],
+          "proposals": 57,
+          "reassigned": 735,
+          "tick": 336
+        },
+        {
+          "changed": false,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            [
+              "min",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  "size"
+                ],
+                2
+              ],
+              "size"
+            ],
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "max",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  "size"
+                ],
+                2
+              ],
+              "u"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "div",
+            [
+              "min",
+              [
+                "div",
+                [
+                  "div",
+                  [
+                    "div",
+                    [
+                      "div",
+                      [
+                        "div",
+                        [
+                          "div",
+                          [
+                            "div",
+                            [
+                              "div",
+                              [
+                                "div",
+                                [
+                                  "min",
+                                  [
+                                    "div",
+                                    "obs0_min",
+                                    "group"
+                                  ],
+                                  "group"
+                                ],
+                                2
+                              ],
+                              2
+                            ],
+                            2
+                          ],
+                          "obs0_min"
+                        ],
+                        2
+                      ],
+                      2
+                    ],
+                    "obs0_min"
+                  ],
+                  2
+                ],
+                2
+              ],
+              "obs2_lt"
+            ],
+            2
+          ],
+          "proposals": 35,
+          "reassigned": 666,
+          "tick": 344
+        },
+        {
+          "changed": true,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            [
+              "min",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  "size"
+                ],
+                2
+              ],
+              "size"
+            ],
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "max",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  "size"
+                ],
+                2
+              ],
+              "u"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "div",
+            [
+              "min",
+              [
+                "div",
+                [
+                  "div",
+                  1,
+                  "group"
+                ],
+                2
+              ],
+              "obs2_lt"
+            ],
+            2
+          ],
+          "proposals": 41,
+          "reassigned": 502,
+          "tick": 352
+        },
+        {
+          "changed": false,
+          "editor": [
+            "graft",
+            [
+              "add",
+              [
+                "max",
+                [
+                  "add",
+                  "z",
+                  2
+                ],
+                "size"
+              ],
+              2
+            ],
+            [
+              "min",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  "size"
+                ],
+                2
+              ],
+              "size"
+            ],
+            [
+              "mod",
+              2,
+              [
+                "div",
+                2,
+                "w"
+              ]
+            ],
+            [
+              "max",
+              [
+                "add",
+                [
+                  "max",
+                  [
+                    "add",
+                    "z",
+                    2
+                  ],
+                  "size"
+                ],
+                2
+              ],
+              "u"
+            ]
+          ],
+          "grafts": 16,
+          "kinds": [
+            "equality",
+            "fit",
+            "integer",
+            "panel",
+            "relation",
+            "separate"
+          ],
+          "program": [
+            "div",
+            [
+              "min",
+              [
+                "div",
+                [
+                  "div",
+                  1,
+                  "group"
+                ],
+                2
+              ],
+              "obs2_lt"
+            ],
+            2
+          ],
+          "proposals": 52,
+          "reassigned": 653,
+          "tick": 360
+        }
+      ]
+    }
+  },
+  "cost": {
+    "probe_units": 71724,
+    "trees": 921
+  },
+  "events": "11156c301aa559a2256823ede6677e6c1a595294fe9e8eb91d861a2717e0988b",
+  "families": {
+    "arithmetic": {
+      "miss": 9,
+      "ok": 15
+    },
+    "constraint": {
+      "miss": 10,
+      "ok": 13,
+      "wrong": 1
+    },
+    "graph": {
+      "miss": 23,
+      "ok": 1
+    },
+    "logic": {
+      "miss": 10,
+      "ok": 9,
+      "wrong": 5
+    },
+    "sequence": {
+      "miss": 24
+    }
+  },
+  "grades": {
+    "compare": [
+      "compared",
+      "compared",
+      "compared",
+      "compared",
+      "compared",
+      "compared",
+      "compared",
+      "compared",
+      "compared",
+      "compared",
+      "compared",
+      "compared"
+    ],
+    "equality": [
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved"
+    ],
+    "fit": [
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified"
+    ],
+    "integer": [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "miss",
+      "ok",
+      "miss",
+      "ok",
+      "miss",
+      "ok",
+      "ok",
+      "miss",
+      "miss",
+      "ok",
+      "miss",
+      "ok",
+      "miss",
+      "ok",
+      "miss",
+      "ok",
+      "ok",
+      "miss",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "miss",
+      "ok",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "ok",
+      "ok",
+      "miss",
+      "ok",
+      "miss",
+      "ok",
+      "wrong",
+      "ok",
+      "miss",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "miss",
+      "miss",
+      "ok",
+      "miss",
+      "miss",
+      "ok",
+      "miss",
+      "ok",
+      "wrong",
+      "ok",
+      "miss",
+      "wrong",
+      "wrong",
+      "miss",
+      "ok",
+      "ok",
+      "wrong",
+      "miss",
+      "ok",
+      "ok",
+      "ok",
+      "miss",
+      "miss",
+      "wrong",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "ok",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ],
+    "panel": [
+      "ambiguous",
+      "verified",
+      "ambiguous",
+      "verified",
+      "ambiguous",
+      "verified"
+    ],
+    "relation": [
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved",
+      "proved"
+    ],
+    "separate": [
+      "miss",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "miss",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "miss",
+      "verified",
+      "verified",
+      "verified",
+      "verified",
+      "miss",
+      "verified",
+      "verified",
+      "verified",
+      "miss",
+      "verified",
+      "miss",
+      "verified",
+      "verified",
+      "verified",
+      "miss",
+      "verified",
+      "verified",
+      "miss",
+      "verified",
+      "verified"
+    ],
+    "sequence": [
+      "miss",
+      "miss",
+      "miss",
+      "ok",
+      "miss",
+      "miss",
+      "miss",
+      "ok",
+      "miss",
+      "miss",
+      "miss",
+      "miss"
+    ]
+  },
+  "kinds": {
+    "compare": {
+      "compared": 12,
+      "requests": 12
+    },
+    "equality": {
+      "changed": 12,
+      "expansions": 126,
+      "proved": 12,
+      "requests": 12
+    },
+    "fit": {
+      "cells": 31729,
+      "changed": 105,
+      "requests": 60,
+      "tests": 2104,
+      "verified": 60
+    },
+    "integer": {
+      "changed": 253,
+      "miss": 76,
+      "ok": 38,
+      "reflection_work": 70376,
+      "requests": 120,
+      "work": 133959,
+      "wrong": 6
+    },
+    "panel": {
+      "ambiguous": 3,
+      "changed": 4,
+      "correct": 122,
+      "held": 245,
+      "predictions": 122,
+      "reflection_work": 4798,
+      "requests": 6,
+      "verified": 3,
+      "work": 316
+    },
+    "relation": {
+      "changed": 4,
+      "expansions": 54,
+      "proved": 12,
+      "requests": 12
+    },
+    "separate": {
+      "cell_reads": 583516,
+      "changed": 191,
+      "child_steps": 34,
+      "miss": 8,
+      "requests": 60,
+      "tests": 6700,
+      "verified": 52
+    },
+    "sequence": {
+      "changed": 10,
+      "miss": 10,
+      "ok": 2,
+      "requests": 12,
+      "work": 33018
+    }
+  }
+}

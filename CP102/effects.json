@@ -1,0 +1,814 @@
+{
+  "components": {
+    "acquisition": {
+      "complete": 1,
+      "forward_effect": 2,
+      "integer_paired": 6,
+      "reverse_effect": 2,
+      "side_effects": 0,
+      "tested": 5
+    },
+    "evaluator": {
+      "complete": 1,
+      "forward_effect": 1,
+      "integer_paired": 1,
+      "reverse_effect": 2,
+      "side_effects": 0,
+      "tested": 5
+    },
+    "finite": {
+      "forward_effect": 0,
+      "reverse_effect": 0,
+      "side_effects": 0,
+      "tested": 4
+    },
+    "history": {
+      "forward_effect": 2,
+      "reverse_effect": 1,
+      "side_effects": 1,
+      "tested": 9
+    },
+    "local": {
+      "forward_effect": 0,
+      "reverse_effect": 0,
+      "side_effects": 0,
+      "tested": 9
+    },
+    "method": {
+      "forward_effect": 1,
+      "panel_labels_paired": 1,
+      "panel_paired": 1,
+      "reverse_effect": 1,
+      "side_effects": 0,
+      "tested": 4
+    },
+    "routing": {
+      "complete": 2,
+      "forward_effect": 4,
+      "integer_paired": 3,
+      "reverse_effect": 6,
+      "side_effects": 2,
+      "tested": 9
+    },
+    "votes": {
+      "complete": 1,
+      "forward_effect": 2,
+      "integer_paired": 6,
+      "reverse_effect": 3,
+      "side_effects": 1,
+      "tested": 4
+    }
+  },
+  "reports": {
+    "original_109": {
+      "components": {
+        "acquisition": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "history": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {
+            "integer/14": "ok"
+          },
+          "reverse_match": true,
+          "side_effects": []
+        },
+        "local": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "routing": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {
+            "integer/14": "ok"
+          },
+          "reverse_match": true,
+          "side_effects": []
+        }
+      },
+      "kind": "integer",
+      "outcomes": {
+        "integer/14": {
+          "after": "miss",
+          "before": "ok",
+          "delta": -1,
+          "forward_only": [],
+          "paired": [],
+          "reverse_only": [
+            "history",
+            "routing"
+          ]
+        }
+      },
+      "step": 109
+    },
+    "original_39": {
+      "components": {
+        "acquisition": {
+          "forward_effects": {
+            "integer/13": "miss",
+            "integer/14": "miss",
+            "integer/16": "miss",
+            "integer/17": "miss",
+            "integer/19": "miss"
+          },
+          "forward_match": false,
+          "reverse_effects": {
+            "integer/13": "ok",
+            "integer/14": "ok",
+            "integer/16": "ok",
+            "integer/17": "ok",
+            "integer/19": "ok"
+          },
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "history": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "local": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "method": {
+          "forward_effects": {
+            "panel/1": "miss",
+            "panel_labels": 0
+          },
+          "forward_match": false,
+          "reverse_effects": {
+            "panel/1": "verified",
+            "panel_labels": 38
+          },
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "routing": {
+          "forward_effects": {
+            "integer/17": "miss",
+            "integer/19": "miss"
+          },
+          "forward_match": false,
+          "reverse_effects": {
+            "integer/14": "ok",
+            "integer/16": "ok",
+            "integer/17": "ok"
+          },
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "votes": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {
+            "integer/14": "ok",
+            "integer/16": "ok"
+          },
+          "reverse_match": false,
+          "side_effects": []
+        }
+      },
+      "kind": "integer",
+      "outcomes": {
+        "integer/13": {
+          "after": "miss",
+          "before": "ok",
+          "delta": -1,
+          "forward_only": [],
+          "paired": [
+            "acquisition"
+          ],
+          "reverse_only": []
+        },
+        "integer/14": {
+          "after": "miss",
+          "before": "ok",
+          "delta": -1,
+          "forward_only": [],
+          "paired": [
+            "acquisition"
+          ],
+          "reverse_only": [
+            "routing",
+            "votes"
+          ]
+        },
+        "integer/16": {
+          "after": "miss",
+          "before": "ok",
+          "delta": -1,
+          "forward_only": [],
+          "paired": [
+            "acquisition"
+          ],
+          "reverse_only": [
+            "routing",
+            "votes"
+          ]
+        },
+        "integer/17": {
+          "after": "miss",
+          "before": "ok",
+          "delta": -1,
+          "forward_only": [],
+          "paired": [
+            "acquisition",
+            "routing"
+          ],
+          "reverse_only": []
+        },
+        "integer/19": {
+          "after": "miss",
+          "before": "ok",
+          "delta": -1,
+          "forward_only": [
+            "routing"
+          ],
+          "paired": [
+            "acquisition"
+          ],
+          "reverse_only": []
+        },
+        "panel/1": {
+          "after": "miss",
+          "before": "verified",
+          "delta": -1,
+          "forward_only": [],
+          "paired": [
+            "method"
+          ],
+          "reverse_only": []
+        },
+        "panel_labels": {
+          "after": 0,
+          "before": 38,
+          "delta": -38,
+          "forward_only": [],
+          "paired": [
+            "method"
+          ],
+          "reverse_only": []
+        }
+      },
+      "step": 39
+    },
+    "original_85": {
+      "components": {
+        "acquisition": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "evaluator": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {
+            "integer/18": "ok"
+          },
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "finite": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "history": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "local": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "method": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "routing": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {
+            "integer/18": "ok",
+            "integer/4": "miss"
+          },
+          "reverse_match": false,
+          "side_effects": [
+            "integer/4"
+          ]
+        },
+        "votes": {
+          "forward_effects": {
+            "integer/12": "ok",
+            "integer/14": "miss",
+            "integer/17": "miss",
+            "integer/18": "wrong",
+            "integer/20": "miss",
+            "integer/6": "miss",
+            "integer/7": "miss"
+          },
+          "forward_match": false,
+          "reverse_effects": {
+            "integer/14": "ok",
+            "integer/17": "wrong",
+            "integer/18": "wrong",
+            "integer/20": "wrong",
+            "integer/6": "ok",
+            "integer/7": "ok"
+          },
+          "reverse_match": false,
+          "side_effects": [
+            "integer/12"
+          ]
+        }
+      },
+      "kind": "integer",
+      "outcomes": {
+        "integer/14": {
+          "after": "miss",
+          "before": "ok",
+          "delta": -1,
+          "forward_only": [],
+          "paired": [
+            "votes"
+          ],
+          "reverse_only": []
+        },
+        "integer/17": {
+          "after": "miss",
+          "before": "ok",
+          "delta": -1,
+          "forward_only": [
+            "votes"
+          ],
+          "paired": [],
+          "reverse_only": []
+        },
+        "integer/18": {
+          "after": "miss",
+          "before": "ok",
+          "delta": -1,
+          "forward_only": [],
+          "paired": [],
+          "reverse_only": [
+            "evaluator",
+            "routing"
+          ]
+        },
+        "integer/20": {
+          "after": "miss",
+          "before": "wrong",
+          "delta": 0,
+          "forward_only": [],
+          "paired": [
+            "votes"
+          ],
+          "reverse_only": []
+        },
+        "integer/6": {
+          "after": "miss",
+          "before": "ok",
+          "delta": -1,
+          "forward_only": [],
+          "paired": [
+            "votes"
+          ],
+          "reverse_only": []
+        },
+        "integer/7": {
+          "after": "miss",
+          "before": "ok",
+          "delta": -1,
+          "forward_only": [],
+          "paired": [
+            "votes"
+          ],
+          "reverse_only": []
+        }
+      },
+      "step": 85
+    },
+    "remix_132": {
+      "components": {
+        "evaluator": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "finite": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "history": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "local": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "routing": {
+          "forward_effects": {
+            "integer/16": "ok"
+          },
+          "forward_match": true,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        }
+      },
+      "kind": "separate",
+      "outcomes": {
+        "integer/16": {
+          "after": "ok",
+          "before": "miss",
+          "delta": 1,
+          "forward_only": [
+            "routing"
+          ],
+          "paired": [],
+          "reverse_only": []
+        }
+      },
+      "step": 132
+    },
+    "remix_151": {
+      "components": {
+        "evaluator": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "history": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "local": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "routing": {
+          "forward_effects": {
+            "integer/16": "ok"
+          },
+          "forward_match": true,
+          "reverse_effects": {
+            "integer/16": "miss"
+          },
+          "reverse_match": true,
+          "side_effects": []
+        }
+      },
+      "kind": "integer",
+      "outcomes": {
+        "integer/16": {
+          "after": "ok",
+          "before": "miss",
+          "delta": 1,
+          "forward_only": [],
+          "paired": [
+            "routing"
+          ],
+          "reverse_only": []
+        }
+      },
+      "step": 151
+    },
+    "remix_169": {
+      "components": {
+        "finite": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "history": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "local": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "routing": {
+          "forward_effects": {
+            "integer/16": "ok"
+          },
+          "forward_match": true,
+          "reverse_effects": {
+            "integer/16": "miss"
+          },
+          "reverse_match": true,
+          "side_effects": []
+        }
+      },
+      "kind": "separate",
+      "outcomes": {
+        "integer/16": {
+          "after": "ok",
+          "before": "miss",
+          "delta": 1,
+          "forward_only": [],
+          "paired": [
+            "routing"
+          ],
+          "reverse_only": []
+        }
+      },
+      "step": 169
+    },
+    "shuffle_156": {
+      "components": {
+        "acquisition": {
+          "forward_effects": {
+            "integer/20": "miss"
+          },
+          "forward_match": true,
+          "reverse_effects": {
+            "integer/20": "wrong"
+          },
+          "reverse_match": true,
+          "side_effects": []
+        },
+        "history": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "local": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "method": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "routing": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "votes": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        }
+      },
+      "kind": "integer",
+      "outcomes": {
+        "integer/20": {
+          "after": "miss",
+          "before": "wrong",
+          "delta": 0,
+          "forward_only": [],
+          "paired": [
+            "acquisition"
+          ],
+          "reverse_only": []
+        }
+      },
+      "step": 156
+    },
+    "shuffle_199": {
+      "components": {
+        "acquisition": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "evaluator": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "history": {
+          "forward_effects": {
+            "integer/3": "miss"
+          },
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": [
+            "integer/3"
+          ]
+        },
+        "local": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "method": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "routing": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {
+            "integer/12": "ok",
+            "integer/3": "miss"
+          },
+          "reverse_match": false,
+          "side_effects": [
+            "integer/3"
+          ]
+        },
+        "votes": {
+          "forward_effects": {
+            "integer/12": "miss",
+            "integer/19": "miss"
+          },
+          "forward_match": true,
+          "reverse_effects": {
+            "integer/12": "ok",
+            "integer/19": "ok"
+          },
+          "reverse_match": true,
+          "side_effects": []
+        }
+      },
+      "kind": "integer",
+      "outcomes": {
+        "integer/12": {
+          "after": "miss",
+          "before": "ok",
+          "delta": -1,
+          "forward_only": [],
+          "paired": [
+            "votes"
+          ],
+          "reverse_only": [
+            "routing"
+          ]
+        },
+        "integer/19": {
+          "after": "miss",
+          "before": "ok",
+          "delta": -1,
+          "forward_only": [],
+          "paired": [
+            "votes"
+          ],
+          "reverse_only": []
+        }
+      },
+      "step": 199
+    },
+    "shuffle_65": {
+      "components": {
+        "evaluator": {
+          "forward_effects": {
+            "integer/11": "miss"
+          },
+          "forward_match": true,
+          "reverse_effects": {
+            "integer/11": "ok"
+          },
+          "reverse_match": true,
+          "side_effects": []
+        },
+        "finite": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "history": {
+          "forward_effects": {
+            "integer/11": "miss"
+          },
+          "forward_match": true,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "local": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        },
+        "routing": {
+          "forward_effects": {},
+          "forward_match": false,
+          "reverse_effects": {},
+          "reverse_match": false,
+          "side_effects": []
+        }
+      },
+      "kind": "separate",
+      "outcomes": {
+        "integer/11": {
+          "after": "miss",
+          "before": "ok",
+          "delta": -1,
+          "forward_only": [
+            "history"
+          ],
+          "paired": [
+            "evaluator"
+          ],
+          "reverse_only": []
+        }
+      },
+      "step": 65
+    }
+  },
+  "totals": {
+    "any_paired": 7,
+    "cases": 9,
+    "complete": 5,
+    "integer_changes": 19,
+    "integer_gain": 3,
+    "integer_loss": 14,
+    "integer_paired": 15,
+    "integer_paired_gain": 2,
+    "integer_paired_loss": 11,
+    "panel_changes": 1,
+    "panel_labels_changes": 1,
+    "panel_labels_loss": 1,
+    "panel_labels_paired": 1,
+    "panel_labels_paired_loss": 1,
+    "panel_loss": 1,
+    "panel_paired": 1,
+    "panel_paired_loss": 1
+  }
+}

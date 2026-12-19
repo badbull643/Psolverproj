@@ -1,3 +1,9 @@
+# PSolver integrated engine • CP103
+
+**[Start here for the full engine](START_HERE.md)** on branch `psolver-cp86-information`. Run [full_engine.py](full_engine.py) for CP90–102 working together. The [portable ZIP](CP103/PSolver.zip) includes the runnable source, learned models, experiment reports and three resumable checkpoints. The older research notes follow.
+
+---
+
 # The Shape of a Problem
 
 A research programme on **the shape of a problem**: how a task's structure, interactions, representation, available information and cost model govern the work needed to solve it. The current thesis (V63–V76) is that when a solver's operations provably cannot settle a problem, the certified reason for the failure says what to build next, cheaply enough to be worth it.
@@ -169,3 +175,8 @@ One general solver entry now composes finite residual-state counting, additive c
 - [Frozen engine](engines/psolve_V176)
 
 Archive SHA-256: `a286ae6d2eed01f71409ae1fb0efff958fa9bca76fc0ccecf12e62ee9dfd902e`. 232 CLI runs and 2,016 internal checksummed files.
+
+## PSolver research checkpoints
+
+- [CP88 integrated engine and reproduction commands](CP88/README.md)
+- [CP89 extended campaign, evidence, and saved states](CP89/README.md)

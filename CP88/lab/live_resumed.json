@@ -1,0 +1,526 @@
+[
+  {
+    "after_replay": 353,
+    "final": 313,
+    "initial": 353,
+    "n": 4,
+    "observation_work": {
+      "cell_reads": 609600
+    },
+    "size": 4096,
+    "steps": [
+      {
+        "answer": null,
+        "before": 353,
+        "groups": 2,
+        "pair": [
+          7,
+          1
+        ],
+        "work": {
+          "candidate_visits": 187,
+          "cell_reads": 3463,
+          "grafts": 15,
+          "grammars": 6,
+          "instructions": 7,
+          "tests": 96
+        }
+      },
+      {
+        "answer": [
+          "A",
+          "p0",
+          [
+            "A",
+            "p1",
+            [
+              "A",
+              "p2",
+              [
+                "=",
+                [
+                  "F",
+                  [
+                    "F",
+                    "p0",
+                    "p1"
+                  ],
+                  "p2"
+                ],
+                [
+                  "F",
+                  [
+                    "F",
+                    "p1",
+                    "p0"
+                  ],
+                  "p2"
+                ]
+              ]
+            ]
+          ]
+        ],
+        "before": 353,
+        "groups": 2,
+        "pair": [
+          7,
+          1
+        ],
+        "work": {
+          "candidate_visits": 268,
+          "cell_reads": 6067,
+          "grafts": 12,
+          "grammars": 6,
+          "instructions": 7,
+          "previous_tests": 96,
+          "receipts_scanned": 1,
+          "solved": 1,
+          "tests": 77,
+          "via_generated": 1
+        }
+      },
+      {
+        "answer": null,
+        "before": 337,
+        "groups": 2,
+        "pair": [
+          54,
+          1
+        ],
+        "work": {
+          "candidate_visits": 72,
+          "cell_reads": 3996,
+          "grammars": 1,
+          "instructions": 2,
+          "retrieved": 24,
+          "tests": 96
+        }
+      },
+      {
+        "answer": null,
+        "before": 337,
+        "groups": 2,
+        "pair": [
+          54,
+          1
+        ],
+        "work": {
+          "candidate_visits": 339,
+          "cell_reads": 3877,
+          "grafts": 18,
+          "grammars": 7,
+          "instructions": 11,
+          "previous_tests": 96,
+          "receipts_scanned": 3,
+          "retrieved": 24,
+          "tests": 96
+        }
+      },
+      {
+        "answer": [
+          "A",
+          "p0",
+          [
+            "A",
+            "p1",
+            [
+              "A",
+              "p2",
+              [
+                "=",
+                [
+                  "F",
+                  "p0",
+                  [
+                    "F",
+                    "p1",
+                    "p2"
+                  ]
+                ],
+                [
+                  "F",
+                  "p1",
+                  [
+                    "F",
+                    "p0",
+                    "p2"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "before": 337,
+        "groups": 2,
+        "pair": [
+          54,
+          1
+        ],
+        "work": {
+          "candidate_visits": 402,
+          "cell_reads": 3973,
+          "grafts": 15,
+          "grammars": 7,
+          "instructions": 11,
+          "previous_tests": 192,
+          "receipts_scanned": 4,
+          "solved": 1,
+          "tests": 61,
+          "via_generated": 1
+        }
+      },
+      {
+        "answer": [
+          "A",
+          "p0",
+          [
+            "A",
+            "p1",
+            [
+              "A",
+              "p2",
+              [
+                "=",
+                [
+                  "F",
+                  "p0",
+                  [
+                    "F",
+                    "p1",
+                    "p0"
+                  ]
+                ],
+                [
+                  "F",
+                  "p0",
+                  [
+                    "F",
+                    "p2",
+                    "p0"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "before": 313,
+        "groups": 1,
+        "pair": [
+          54,
+          9
+        ],
+        "work": {
+          "cell_reads": 1704,
+          "retrieved": 23,
+          "solved": 1,
+          "tests": 23,
+          "via_tested": 1
+        }
+      },
+      {
+        "answer": null,
+        "before": 313,
+        "groups": 2,
+        "pair": [
+          54,
+          10
+        ],
+        "work": {
+          "candidate_visits": 72,
+          "cell_reads": 3157,
+          "grammars": 1,
+          "instructions": 2,
+          "retrieved": 24,
+          "tests": 96
+        }
+      },
+      {
+        "answer": null,
+        "before": 313,
+        "groups": 2,
+        "pair": [
+          54,
+          10
+        ],
+        "work": {
+          "candidate_visits": 206,
+          "cell_reads": 3053,
+          "grammars": 2,
+          "instructions": 4,
+          "previous_tests": 96,
+          "receipts_scanned": 7,
+          "retrieved": 24,
+          "tests": 96
+        }
+      }
+    ]
+  },
+  {
+    "after_replay": 230,
+    "final": 3,
+    "initial": 268,
+    "n": 5,
+    "observation_work": {
+      "cell_reads": 1149108
+    },
+    "size": 1926,
+    "steps": [
+      {
+        "answer": [
+          "A",
+          "p0",
+          [
+            "A",
+            "p1",
+            [
+              "=",
+              [
+                "F",
+                [
+                  "F",
+                  "p0",
+                  "p1"
+                ],
+                "p0"
+              ],
+              [
+                "F",
+                [
+                  "F",
+                  "p0",
+                  "p1"
+                ],
+                "p1"
+              ]
+            ]
+          ]
+        ],
+        "before": 230,
+        "groups": 1,
+        "pair": [
+          1,
+          2
+        ],
+        "work": {
+          "cell_reads": 460,
+          "retrieved": 22,
+          "solved": 1,
+          "tests": 22,
+          "via_tested": 1
+        }
+      },
+      {
+        "answer": null,
+        "before": 230,
+        "groups": 2,
+        "pair": [
+          1,
+          13
+        ],
+        "work": {
+          "candidate_visits": 72,
+          "cell_reads": 2712,
+          "grammars": 1,
+          "instructions": 2,
+          "retrieved": 24,
+          "tests": 96
+        }
+      },
+      {
+        "answer": [
+          "A",
+          "p0",
+          [
+            "A",
+            "p1",
+            [
+              "A",
+              "p2",
+              [
+                "=",
+                [
+                  "F",
+                  "p0",
+                  [
+                    "F",
+                    "p1",
+                    "p2"
+                  ]
+                ],
+                [
+                  "F",
+                  "p0",
+                  [
+                    "F",
+                    "p2",
+                    "p1"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "before": 230,
+        "groups": 2,
+        "pair": [
+          1,
+          13
+        ],
+        "work": {
+          "candidate_visits": 131,
+          "cell_reads": 2628,
+          "grammars": 1,
+          "instructions": 2,
+          "previous_tests": 96,
+          "receipts_scanned": 10,
+          "retrieved": 24,
+          "solved": 1,
+          "tests": 83,
+          "via_procedure": 1
+        }
+      },
+      {
+        "answer": null,
+        "before": 206,
+        "groups": 2,
+        "pair": [
+          28,
+          13
+        ],
+        "work": {
+          "candidate_visits": 72,
+          "cell_reads": 2967,
+          "grammars": 1,
+          "instructions": 2,
+          "retrieved": 24,
+          "tests": 96
+        }
+      },
+      {
+        "answer": null,
+        "before": 206,
+        "groups": 2,
+        "pair": [
+          28,
+          13
+        ],
+        "work": {
+          "candidate_visits": 206,
+          "cell_reads": 3609,
+          "grammars": 2,
+          "instructions": 4,
+          "previous_tests": 96,
+          "receipts_scanned": 12,
+          "retrieved": 24,
+          "tests": 96
+        }
+      },
+      {
+        "answer": null,
+        "before": 206,
+        "groups": 2,
+        "pair": [
+          28,
+          13
+        ],
+        "work": {
+          "candidate_visits": 675,
+          "cell_reads": 5040,
+          "grafts": 21,
+          "grammars": 10,
+          "instructions": 31,
+          "invalid": 2,
+          "previous_tests": 192,
+          "receipts_scanned": 13,
+          "retrieved": 24,
+          "tests": 96
+        }
+      },
+      {
+        "answer": null,
+        "before": 206,
+        "groups": 2,
+        "pair": [
+          28,
+          13
+        ],
+        "work": {
+          "candidate_visits": 1101,
+          "cell_reads": 1448,
+          "grafts": 21,
+          "grammars": 12,
+          "instructions": 43,
+          "invalid": 3,
+          "previous_tests": 288,
+          "receipts_scanned": 14,
+          "tests": 96
+        }
+      },
+      {
+        "answer": [
+          "A",
+          "p0",
+          [
+            "A",
+            "p1",
+            [
+              "A",
+              "p2",
+              [
+                "=",
+                [
+                  "F",
+                  "p0",
+                  [
+                    "F",
+                    "p1",
+                    "p2"
+                  ]
+                ],
+                [
+                  "F",
+                  [
+                    "F",
+                    "p0",
+                    "p1"
+                  ],
+                  "p2"
+                ]
+              ]
+            ]
+          ]
+        ],
+        "before": 206,
+        "groups": 2,
+        "pair": [
+          28,
+          13
+        ],
+        "work": {
+          "candidate_visits": 1212,
+          "cell_reads": 1672,
+          "grafts": 21,
+          "grammars": 12,
+          "instructions": 43,
+          "invalid": 3,
+          "previous_tests": 384,
+          "receipts_scanned": 15,
+          "solved": 1,
+          "tests": 68,
+          "via_generated": 1
+        }
+      }
+    ]
+  },
+  {
+    "after_replay": 0,
+    "final": 0,
+    "initial": 17,
+    "n": 6,
+    "observation_work": {
+      "cell_reads": 295104
+    },
+    "size": 123,
+    "steps": []
+  }
+]

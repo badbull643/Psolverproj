@@ -1,0 +1,5 @@
+id	capability	disposition	evidence	boundary
+R01.86A	Suspend and resume inside an expansion	keep	test_allocation.py	In-memory state, no crash recovery
+S04.86A	Share work across search orders	keep for comparison	test_result.py and followup.txt	Shared bank and expansion ownership change together
+S02.86A	Choose a route from live scalar signals	retire from active development	summary.txt and followup.txt	Only this supplied policy family and training protocol
+S03.86A	Replay the most common training actions	archive as control	summary.txt	Diagnostic control only

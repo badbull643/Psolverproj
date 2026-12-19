@@ -1,0 +1,818 @@
+{
+  "fit": {
+    "donor": {
+      "*": {
+        "activity": {
+          "changed": 10,
+          "checks": 798,
+          "collecting": 0,
+          "contrasts": 23,
+          "first_changed": 6,
+          "grafts": 48,
+          "menus": 52,
+          "other_kinds": 0,
+          "policy_changes": 3,
+          "proposals": 225,
+          "rank_units": 16125,
+          "ranked": 1993,
+          "reads": 8422,
+          "revisions": 1
+        },
+        "classes": 4,
+        "ticks": 24,
+        "updates": [
+          {
+            "changed": true,
+            "editor": [
+              "graft",
+              "u",
+              "v",
+              "w",
+              "z"
+            ],
+            "grafts": 16,
+            "kinds": [
+              "fit"
+            ],
+            "program": "group",
+            "proposals": 68,
+            "reassigned": 66,
+            "tick": 8
+          },
+          {
+            "changed": true,
+            "editor": [
+              "graft",
+              "u",
+              "v",
+              "w",
+              "z"
+            ],
+            "grafts": 16,
+            "kinds": [
+              "fit"
+            ],
+            "program": [
+              "div",
+              "group",
+              "group"
+            ],
+            "proposals": 77,
+            "reassigned": 0,
+            "tick": 16
+          },
+          {
+            "changed": true,
+            "editor": [
+              "graft",
+              "u",
+              [
+                "add",
+                "u",
+                "w"
+              ],
+              "w",
+              "z"
+            ],
+            "grafts": 16,
+            "kinds": [
+              "fit"
+            ],
+            "program": [
+              "lt",
+              "obs0_lt",
+              "group"
+            ],
+            "proposals": 80,
+            "reassigned": 0,
+            "tick": 24
+          }
+        ]
+      }
+    },
+    "targets": {
+      "integer": {
+        "reset": {
+          "events": "c9dfacc81f14d249767f81cc0a592835afece4578c4cd4c514d9649baea770e2",
+          "families": {
+            "sequence": {
+              "miss": 18,
+              "ok": 6
+            }
+          },
+          "grades": {
+            "integer": [
+              "miss",
+              "miss",
+              "ok",
+              "miss",
+              "miss",
+              "miss",
+              "miss",
+              "miss",
+              "miss",
+              "ok",
+              "miss",
+              "ok",
+              "ok",
+              "miss",
+              "miss",
+              "miss",
+              "miss",
+              "miss",
+              "miss",
+              "miss",
+              "ok",
+              "miss",
+              "ok",
+              "miss"
+            ]
+          },
+          "kinds": {
+            "integer": {
+              "miss": 18,
+              "ok": 6,
+              "reflection_work": 9348,
+              "requests": 24,
+              "work": 32970
+            }
+          }
+        },
+        "retained": {
+          "events": "5fd7033895901352f0a594fe3c1e7b78b1dab58985cfcd0d312af5249058e290",
+          "families": {
+            "sequence": {
+              "miss": 18,
+              "ok": 6
+            }
+          },
+          "grades": {
+            "integer": [
+              "miss",
+              "miss",
+              "ok",
+              "miss",
+              "miss",
+              "miss",
+              "miss",
+              "miss",
+              "miss",
+              "ok",
+              "miss",
+              "ok",
+              "ok",
+              "miss",
+              "miss",
+              "miss",
+              "miss",
+              "miss",
+              "miss",
+              "miss",
+              "ok",
+              "miss",
+              "ok",
+              "miss"
+            ]
+          },
+          "kinds": {
+            "integer": {
+              "changed": 8,
+              "miss": 18,
+              "ok": 6,
+              "reflection_work": 9348,
+              "requests": 24,
+              "work": 32971
+            }
+          }
+        }
+      },
+      "separate": {
+        "reset": {
+          "events": "342d9fac0a55ccf40513324b758aac526f47598f540d27ef3bb2ecf1277db347",
+          "families": {},
+          "grades": {
+            "separate": [
+              "verified",
+              "verified",
+              "verified",
+              "miss",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "miss",
+              "verified",
+              "verified",
+              "verified",
+              "miss",
+              "verified",
+              "miss",
+              "verified",
+              "verified",
+              "verified",
+              "miss",
+              "verified",
+              "verified",
+              "miss",
+              "verified",
+              "verified"
+            ]
+          },
+          "kinds": {
+            "separate": {
+              "cell_reads": 256252,
+              "miss": 6,
+              "requests": 24,
+              "tests": 2414,
+              "verified": 18
+            }
+          }
+        },
+        "retained": {
+          "events": "cdf803638115e196fb3e945a3d55659e697be8312de1dae8de9a61edc1161e36",
+          "families": {},
+          "grades": {
+            "separate": [
+              "verified",
+              "verified",
+              "verified",
+              "miss",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "miss",
+              "verified",
+              "verified",
+              "verified",
+              "miss",
+              "verified",
+              "miss",
+              "verified",
+              "verified",
+              "verified",
+              "miss",
+              "verified",
+              "verified",
+              "miss",
+              "verified",
+              "verified"
+            ]
+          },
+          "kinds": {
+            "separate": {
+              "cell_reads": 255103,
+              "changed": 41,
+              "miss": 6,
+              "requests": 24,
+              "tests": 2270,
+              "verified": 18
+            }
+          }
+        }
+      }
+    }
+  },
+  "integer": {
+    "donor": {
+      "*": {
+        "activity": {
+          "changed": 34,
+          "checks": 707,
+          "collecting": 0,
+          "contrasts": 7,
+          "first_changed": 19,
+          "grafts": 48,
+          "menus": 49,
+          "other_kinds": 0,
+          "policy_changes": 3,
+          "proposals": 223,
+          "rank_units": 9022,
+          "ranked": 1169,
+          "reads": 18377,
+          "revisions": 2
+        },
+        "classes": 9,
+        "ticks": 24,
+        "updates": [
+          {
+            "changed": true,
+            "editor": [
+              "graft",
+              "u",
+              "v",
+              "w",
+              "z"
+            ],
+            "grafts": 16,
+            "kinds": [
+              "integer"
+            ],
+            "program": "group",
+            "proposals": 68,
+            "reassigned": 65,
+            "tick": 8
+          },
+          {
+            "changed": true,
+            "editor": [
+              "graft",
+              "u",
+              "v",
+              "w",
+              "z"
+            ],
+            "grafts": 16,
+            "kinds": [
+              "integer"
+            ],
+            "program": [
+              "sub",
+              "[\"check\",null,\"div\"]",
+              "trials"
+            ],
+            "proposals": 78,
+            "reassigned": 0,
+            "tick": 16
+          },
+          {
+            "changed": true,
+            "editor": [
+              "graft",
+              "u",
+              "v",
+              "w",
+              [
+                "div",
+                "z",
+                2
+              ]
+            ],
+            "grafts": 16,
+            "kinds": [
+              "integer"
+            ],
+            "program": [
+              "min",
+              "obs0_div",
+              "group"
+            ],
+            "proposals": 77,
+            "reassigned": 172,
+            "tick": 24
+          }
+        ]
+      }
+    },
+    "targets": {
+      "fit": {
+        "reset": {
+          "events": "c1a47820160ddf14d754ef541d468c55f114bcbe576be4e40b35ceb578228388",
+          "families": {},
+          "grades": {
+            "fit": [
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified"
+            ]
+          },
+          "kinds": {
+            "fit": {
+              "cells": 16295,
+              "requests": 24,
+              "tests": 745,
+              "verified": 24
+            }
+          }
+        },
+        "retained": {
+          "events": "ec1223b88e28c73e5df0125043a3a9e8f7f42e535bf3a4121da958c760e720f9",
+          "families": {},
+          "grades": {
+            "fit": [
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified"
+            ]
+          },
+          "kinds": {
+            "fit": {
+              "cells": 16295,
+              "requests": 24,
+              "tests": 745,
+              "verified": 24
+            }
+          }
+        }
+      },
+      "separate": {
+        "reset": {
+          "events": "250122228afd86187935de517c0e6831301772ade2c0a1e0a28eca4957b41961",
+          "families": {},
+          "grades": {
+            "separate": [
+              "verified",
+              "verified",
+              "verified",
+              "miss",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "miss",
+              "verified",
+              "verified",
+              "verified",
+              "miss",
+              "verified",
+              "miss",
+              "verified",
+              "verified",
+              "verified",
+              "miss",
+              "verified",
+              "verified",
+              "miss",
+              "verified",
+              "verified"
+            ]
+          },
+          "kinds": {
+            "separate": {
+              "cell_reads": 263193,
+              "miss": 6,
+              "requests": 24,
+              "tests": 2356,
+              "verified": 18
+            }
+          }
+        },
+        "retained": {
+          "events": "918565cd488ad5f5e721d8f6950c8ba946c0b2a9baaf75dac782f4da0b3a8177",
+          "families": {},
+          "grades": {
+            "separate": [
+              "verified",
+              "verified",
+              "verified",
+              "miss",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "miss",
+              "verified",
+              "verified",
+              "verified",
+              "miss",
+              "verified",
+              "miss",
+              "verified",
+              "verified",
+              "verified",
+              "miss",
+              "verified",
+              "verified",
+              "miss",
+              "verified",
+              "verified"
+            ]
+          },
+          "kinds": {
+            "separate": {
+              "cell_reads": 263193,
+              "miss": 6,
+              "requests": 24,
+              "tests": 2356,
+              "verified": 18
+            }
+          }
+        }
+      }
+    }
+  },
+  "separate": {
+    "donor": {
+      "*": {
+        "activity": {
+          "changed": 56,
+          "checks": 1691,
+          "collecting": 0,
+          "contrasts": 19,
+          "first_changed": 38,
+          "grafts": 64,
+          "menus": 93,
+          "other_kinds": 0,
+          "policy_changes": 3,
+          "proposals": 297,
+          "rank_units": 31395,
+          "ranked": 3982,
+          "reads": 84693,
+          "revisions": 4
+        },
+        "classes": 19,
+        "ticks": 37,
+        "updates": [
+          {
+            "changed": true,
+            "editor": [
+              "graft",
+              "u",
+              "v",
+              "w",
+              "z"
+            ],
+            "grafts": 16,
+            "kinds": [
+              "separate"
+            ],
+            "program": "trials",
+            "proposals": 68,
+            "reassigned": 159,
+            "tick": 8
+          },
+          {
+            "changed": true,
+            "editor": [
+              "graft",
+              "u",
+              "v",
+              "w",
+              "z"
+            ],
+            "grafts": 16,
+            "kinds": [
+              "separate"
+            ],
+            "program": [
+              "sub",
+              "[\"check\",null,\"div\"]",
+              "trials"
+            ],
+            "proposals": 78,
+            "reassigned": 159,
+            "tick": 16
+          },
+          {
+            "changed": true,
+            "editor": [
+              "graft",
+              "u",
+              "v",
+              "w",
+              "z"
+            ],
+            "grafts": 16,
+            "kinds": [
+              "separate"
+            ],
+            "program": "group",
+            "proposals": 78,
+            "reassigned": 113,
+            "tick": 24
+          },
+          {
+            "changed": false,
+            "editor": [
+              "graft",
+              "u",
+              "v",
+              "w",
+              "z"
+            ],
+            "grafts": 16,
+            "kinds": [
+              "separate"
+            ],
+            "program": "group",
+            "proposals": 73,
+            "reassigned": 213,
+            "tick": 32
+          }
+        ]
+      }
+    },
+    "targets": {
+      "fit": {
+        "reset": {
+          "events": "625f35ee65d4a60da161527203313cd1430ce22f25ccb9ab492acff128c98d3e",
+          "families": {},
+          "grades": {
+            "fit": [
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified"
+            ]
+          },
+          "kinds": {
+            "fit": {
+              "cells": 16291,
+              "requests": 24,
+              "tests": 759,
+              "verified": 24
+            }
+          }
+        },
+        "retained": {
+          "events": "8057ee1db16f482a27f979cab4e998059366bf1eb2c5acda50c6ab5a744f8bf2",
+          "families": {},
+          "grades": {
+            "fit": [
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified",
+              "verified"
+            ]
+          },
+          "kinds": {
+            "fit": {
+              "cells": 16541,
+              "changed": 51,
+              "requests": 24,
+              "tests": 888,
+              "verified": 24
+            }
+          }
+        }
+      },
+      "integer": {
+        "reset": {
+          "events": "c9dfacc81f14d249767f81cc0a592835afece4578c4cd4c514d9649baea770e2",
+          "families": {
+            "sequence": {
+              "miss": 18,
+              "ok": 6
+            }
+          },
+          "grades": {
+            "integer": [
+              "miss",
+              "miss",
+              "ok",
+              "miss",
+              "miss",
+              "miss",
+              "miss",
+              "miss",
+              "miss",
+              "ok",
+              "miss",
+              "ok",
+              "ok",
+              "miss",
+              "miss",
+              "miss",
+              "miss",
+              "miss",
+              "miss",
+              "miss",
+              "ok",
+              "miss",
+              "ok",
+              "miss"
+            ]
+          },
+          "kinds": {
+            "integer": {
+              "miss": 18,
+              "ok": 6,
+              "reflection_work": 9348,
+              "requests": 24,
+              "work": 32970
+            }
+          }
+        },
+        "retained": {
+          "events": "21ebc36979142a3beb680633e1aa19ea59c068805226f90beb8c9a1376c8758a",
+          "families": {
+            "sequence": {
+              "miss": 18,
+              "ok": 6
+            }
+          },
+          "grades": {
+            "integer": [
+              "miss",
+              "miss",
+              "ok",
+              "miss",
+              "miss",
+              "miss",
+              "miss",
+              "miss",
+              "miss",
+              "ok",
+              "miss",
+              "ok",
+              "ok",
+              "miss",
+              "miss",
+              "miss",
+              "miss",
+              "miss",
+              "miss",
+              "miss",
+              "ok",
+              "miss",
+              "ok",
+              "miss"
+            ]
+          },
+          "kinds": {
+            "integer": {
+              "changed": 8,
+              "miss": 18,
+              "ok": 6,
+              "reflection_work": 9348,
+              "requests": 24,
+              "work": 32971
+            }
+          }
+        }
+      }
+    }
+  }
+}
