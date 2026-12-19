@@ -1,0 +1,1801 @@
+{
+  "models": {
+    "fit.cells": {
+      "default": 0,
+      "polarity": -1,
+      "program": {
+        "nodes": [
+          [
+            "symbol",
+            [
+              "str",
+              "add"
+            ],
+            []
+          ],
+          [
+            "atom",
+            [
+              "str",
+              "fit.cp98.changed"
+            ],
+            []
+          ],
+          [
+            "atom",
+            [
+              "str",
+              "separate.cp98.first_changed"
+            ],
+            []
+          ],
+          [
+            "apply",
+            [
+              "none"
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ]
+        ],
+        "root": 3
+      },
+      "train_gain": 4
+    },
+    "fit.cp98.checks": {
+      "default": 0,
+      "polarity": 1,
+      "program": {
+        "nodes": [
+          [
+            "symbol",
+            [
+              "str",
+              "add"
+            ],
+            []
+          ],
+          [
+            "symbol",
+            [
+              "str",
+              "mul"
+            ],
+            []
+          ],
+          [
+            "atom",
+            [
+              "str",
+              "separate.cell_reads"
+            ],
+            []
+          ],
+          [
+            "atom",
+            [
+              "str",
+              "separate.cp98.checks"
+            ],
+            []
+          ],
+          [
+            "apply",
+            [
+              "none"
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          [
+            "atom",
+            [
+              "str",
+              "fit.instructions"
+            ],
+            []
+          ],
+          [
+            "apply",
+            [
+              "none"
+            ],
+            [
+              0,
+              4,
+              5
+            ]
+          ]
+        ],
+        "root": 6
+      },
+      "train_gain": 4
+    },
+    "fit.cp98.menus": {
+      "default": 0,
+      "polarity": 1,
+      "program": {
+        "nodes": [
+          [
+            "atom",
+            [
+              "str",
+              "separate.cell_reads"
+            ],
+            []
+          ]
+        ],
+        "root": 0
+      },
+      "train_gain": 3
+    },
+    "fit.cp98.rank_units": {
+      "default": 0,
+      "polarity": -1,
+      "program": {
+        "nodes": [
+          [
+            "symbol",
+            [
+              "str",
+              "sub"
+            ],
+            []
+          ],
+          [
+            "atom",
+            [
+              "str",
+              "integer.cp98.rank_units"
+            ],
+            []
+          ],
+          [
+            "atom",
+            [
+              "str",
+              "fit.cp98.rank_units"
+            ],
+            []
+          ],
+          [
+            "apply",
+            [
+              "none"
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ]
+        ],
+        "root": 3
+      },
+      "train_gain": 4
+    },
+    "fit.cp98.reads": {
+      "default": 0,
+      "polarity": -1,
+      "program": {
+        "nodes": [
+          [
+            "symbol",
+            [
+              "str",
+              "add"
+            ],
+            []
+          ],
+          [
+            "atom",
+            [
+              "str",
+              "separate.via_tested"
+            ],
+            []
+          ],
+          [
+            "symbol",
+            [
+              "str",
+              "max"
+            ],
+            []
+          ],
+          [
+            "atom",
+            [
+              "str",
+              "integer.cp98.first_changed"
+            ],
+            []
+          ],
+          [
+            "atom",
+            [
+              "str",
+              "integer.cp98.changed"
+            ],
+            []
+          ],
+          [
+            "apply",
+            [
+              "none"
+            ],
+            [
+              2,
+              3,
+              4
+            ]
+          ],
+          [
+            "apply",
+            [
+              "none"
+            ],
+            [
+              0,
+              1,
+              5
+            ]
+          ]
+        ],
+        "root": 6
+      },
+      "train_gain": 4
+    },
+    "fit.retrieved": {
+      "default": 0,
+      "polarity": 1,
+      "program": {
+        "nodes": [
+          [
+            "atom",
+            [
+              "str",
+              "separate.cell_reads"
+            ],
+            []
+          ]
+        ],
+        "root": 0
+      },
+      "train_gain": 3
+    },
+    "fit.tests": {
+      "default": 0,
+      "polarity": 1,
+      "program": {
+        "nodes": [
+          [
+            "symbol",
+            [
+              "str",
+              "div"
+            ],
+            []
+          ],
+          [
+            "atom",
+            [
+              "str",
+              "separate.cp98.reads"
+            ],
+            []
+          ],
+          [
+            "atom",
+            [
+              "str",
+              "integer.cp98.contrasts"
+            ],
+            []
+          ],
+          [
+            "apply",
+            [
+              "none"
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ]
+        ],
+        "root": 3
+      },
+      "train_gain": 4
+    },
+    "integer.counts.macro_attempts": {
+      "default": 0,
+      "polarity": -1,
+      "program": {
+        "nodes": [
+          [
+            "symbol",
+            [
+              "str",
+              "add"
+            ],
+            []
+          ],
+          [
+            "atom",
+            [
+              "str",
+              "integer.cp98.rank_units"
+            ],
+            []
+          ],
+          [
+            "atom",
+            [
+              "str",
+              "integer.work"
+            ],
+            []
+          ],
+          [
+            "apply",
+            [
+              "none"
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ]
+        ],
+        "root": 3
+      },
+      "train_gain": 5
+    },
+    "integer.counts.new_from_macro": {
+      "default": -1,
+      "polarity": -1,
+      "program": {
+        "nodes": [
+          [
+            "atom",
+            [
+              "str",
+              "integer.cp98.reads"
+            ],
+            []
+          ]
+        ],
+        "root": 0
+      },
+      "train_gain": 3
+    },
+    "integer.cp98.changed": {
+      "default": -1,
+      "polarity": -1,
+      "program": {
+        "nodes": [
+          [
+            "atom",
+            [
+              "str",
+              "integer.cp98.reads"
+            ],
+            []
+          ]
+        ],
+        "root": 0
+      },
+      "train_gain": 3
+    },
+    "integer.cp98.checks": {
+      "default": 0,
+      "polarity": -1,
+      "program": {
+        "nodes": [
+          [
+            "atom",
+            [
+              "str",
+              "integer.cp98.reads"
+            ],
+            []
+          ]
+        ],
+        "root": 0
+      },
+      "train_gain": 3
+    },
+    "integer.cp98.contrasts": {
+      "default": 0,
+      "polarity": -1,
+      "program": {
+        "nodes": [
+          [
+            "symbol",
+            [
+              "str",
+              "mul"
+            ],
+            []
+          ],
+          [
+            "atom",
+            [
+              "str",
+              "integer.counts.reused_solution"
+            ],
+            []
+          ],
+          [
+            "apply",
+            [
+              "none"
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        ],
+        "root": 2
+      },
+      "train_gain": 3
+    },
+    "integer.cp98.first_changed": {
+      "default": 0,
+      "polarity": 1,
+      "program": {
+        "nodes": [
+          [
+            "atom",
+            [
+              "str",
+              "integer.counts.reused_solution"
+            ],
+            []
+          ]
+        ],
+        "root": 0
+      },
+      "train_gain": 2
+    },
+    "integer.cp98.reads": {
+      "default": 0,
+      "polarity": -1,
+      "program": {
+        "nodes": [
+          [
+            "symbol",
+            [
+              "str",
+              "sub"
+            ],
+            []
+          ],
+          [
+            "symbol",
+            [
+              "str",
+              "min"
+            ],
+            []
+          ],
+          [
+            "atom",
+            [
+              "str",
+              "fit.instructions"
+            ],
+            []
+          ],
+          [
+            "atom",
+            [
+              "str",
+              "separate.tests"
+            ],
+            []
+          ],
+          [
+            "atom",
+            [
+              "str",
+              "integer.counts.macro_attempts"
+            ],
+            []
+          ],
+          [
+            "apply",
+            [
+              "none"
+            ],
+            [
+              1,
+              3,
+              4
+            ]
+          ],
+          [
+            "apply",
+            [
+              "none"
+            ],
+            [
+              1,
+              2,
+              5
+            ]
+          ],
+          [
+            "atom",
+            [
+              "str",
+              "integer.work"
+            ],
+            []
+          ],
+          [
+            "apply",
+            [
+              "none"
+            ],
+            [
+              0,
+              6,
+              7
+            ]
+          ]
+        ],
+        "root": 8
+      },
+      "train_gain": 5
+    },
+    "integer.status.verified": {
+      "default": 0,
+      "polarity": 1,
+      "program": {
+        "nodes": [
+          [
+            "symbol",
+            [
+              "str",
+              "min"
+            ],
+            []
+          ],
+          [
+            "atom",
+            [
+              "str",
+              "separate.cross"
+            ],
+            []
+          ],
+          [
+            "atom",
+            [
+              "str",
+              "integer.counts.macro_attempts"
+            ],
+            []
+          ],
+          [
+            "apply",
+            [
+              "none"
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ]
+        ],
+        "root": 3
+      },
+      "train_gain": 3
+    },
+    "integer.work": {
+      "default": 0,
+      "polarity": -1,
+      "program": {
+        "nodes": [
+          [
+            "atom",
+            [
+              "str",
+              "integer.counts.macro_attempts"
+            ],
+            []
+          ]
+        ],
+        "root": 0
+      },
+      "train_gain": 4
+    },
+    "separate.cell_reads": {
+      "default": 0,
+      "polarity": -1,
+      "program": {
+        "nodes": [
+          [
+            "symbol",
+            [
+              "str",
+              "sub"
+            ],
+            []
+          ],
+          [
+            "atom",
+            [
+              "str",
+              "separate.cp98.first_changed"
+            ],
+            []
+          ],
+          [
+            "atom",
+            [
+              "str",
+              "integer.rules"
+            ],
+            []
+          ],
+          [
+            "apply",
+            [
+              "none"
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ]
+        ],
+        "root": 3
+      },
+      "train_gain": 5
+    },
+    "separate.cp98.changed": {
+      "default": 0,
+      "polarity": -1,
+      "program": {
+        "nodes": [
+          [
+            "symbol",
+            [
+              "str",
+              "mod"
+            ],
+            []
+          ],
+          [
+            "atom",
+            [
+              "str",
+              "separate.cp98.first_changed"
+            ],
+            []
+          ],
+          [
+            "atom",
+            [
+              "str",
+              "separate.cp98.reads"
+            ],
+            []
+          ],
+          [
+            "apply",
+            [
+              "none"
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ]
+        ],
+        "root": 3
+      },
+      "train_gain": 4
+    },
+    "separate.cp98.first_changed": {
+      "default": 0,
+      "polarity": 1,
+      "program": {
+        "nodes": [
+          [
+            "symbol",
+            [
+              "str",
+              "div"
+            ],
+            []
+          ],
+          [
+            "atom",
+            [
+              "str",
+              "separate.cell_reads"
+            ],
+            []
+          ],
+          [
+            "atom",
+            [
+              "str",
+              "fit.via_component"
+            ],
+            []
+          ],
+          [
+            "apply",
+            [
+              "none"
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ]
+        ],
+        "root": 3
+      },
+      "train_gain": 4
+    },
+    "separate.cp98.menus": {
+      "default": 0,
+      "polarity": 1,
+      "program": {
+        "nodes": [
+          [
+            "atom",
+            [
+              "str",
+              "separate.cp98.checks"
+            ],
+            []
+          ]
+        ],
+        "root": 0
+      },
+      "train_gain": 2
+    },
+    "separate.cp98.rank_units": {
+      "default": 0,
+      "polarity": 1,
+      "program": {
+        "nodes": [
+          [
+            "atom",
+            [
+              "str",
+              "separate.cp98.changed"
+            ],
+            []
+          ]
+        ],
+        "root": 0
+      },
+      "train_gain": 3
+    },
+    "separate.cp98.ranked": {
+      "default": 0,
+      "polarity": 1,
+      "program": {
+        "nodes": [
+          [
+            "atom",
+            [
+              "str",
+              "separate.cp98.checks"
+            ],
+            []
+          ]
+        ],
+        "root": 0
+      },
+      "train_gain": 2
+    },
+    "separate.grammars": {
+      "default": 0,
+      "polarity": 1,
+      "program": {
+        "nodes": [
+          [
+            "atom",
+            [
+              "str",
+              "separate.cp98.checks"
+            ],
+            []
+          ]
+        ],
+        "root": 0
+      },
+      "train_gain": 2
+    },
+    "separate.receipts_scanned": {
+      "default": 0,
+      "polarity": 1,
+      "program": {
+        "nodes": [
+          [
+            "symbol",
+            [
+              "str",
+              "lt"
+            ],
+            []
+          ],
+          [
+            "atom",
+            [
+              "str",
+              "separate.cp98.rank_units"
+            ],
+            []
+          ],
+          [
+            "atom",
+            [
+              "str",
+              "separate.cp98.checks"
+            ],
+            []
+          ],
+          [
+            "apply",
+            [
+              "none"
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ]
+        ],
+        "root": 3
+      },
+      "train_gain": 2
+    },
+    "separate.status.continue": {
+      "default": 0,
+      "polarity": 1,
+      "program": {
+        "nodes": [
+          [
+            "symbol",
+            [
+              "str",
+              "mod"
+            ],
+            []
+          ],
+          [
+            "atom",
+            [
+              "str",
+              "separate.via_answer"
+            ],
+            []
+          ],
+          [
+            "atom",
+            [
+              "str",
+              "separate.cp98.reads"
+            ],
+            []
+          ],
+          [
+            "apply",
+            [
+              "none"
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ]
+        ],
+        "root": 3
+      },
+      "train_gain": 2
+    }
+  },
+  "search": {
+    "expressions": 13023,
+    "fields": 61,
+    "outputs": 87
+  },
+  "validation": {
+    "fit.bank.policy_changes": {
+      "constant": 12,
+      "correct": 12,
+      "gain": 0,
+      "negative": 1,
+      "positive": 0,
+      "predicted_changes": 0,
+      "right_direction": 0,
+      "unchanged": 12
+    },
+    "fit.bank.proposals": {
+      "constant": 11,
+      "correct": 10,
+      "gain": -1,
+      "negative": 0,
+      "positive": 2,
+      "predicted_changes": 2,
+      "right_direction": 0,
+      "unchanged": 11
+    },
+    "fit.bank.revisions": {
+      "constant": 11,
+      "correct": 9,
+      "gain": -2,
+      "negative": 1,
+      "positive": 1,
+      "predicted_changes": 2,
+      "right_direction": 0,
+      "unchanged": 11
+    },
+    "fit.candidate_visits": {
+      "constant": 7,
+      "correct": 7,
+      "gain": 0,
+      "negative": 4,
+      "positive": 2,
+      "predicted_changes": 8,
+      "right_direction": 4,
+      "unchanged": 7
+    },
+    "fit.cells": {
+      "constant": 7,
+      "correct": 8,
+      "gain": 1,
+      "negative": 3,
+      "positive": 3,
+      "predicted_changes": 6,
+      "right_direction": 2,
+      "unchanged": 7
+    },
+    "fit.cp98.changed": {
+      "constant": 7,
+      "correct": 7,
+      "gain": 0,
+      "negative": 1,
+      "positive": 5,
+      "predicted_changes": 0,
+      "right_direction": 0,
+      "unchanged": 7
+    },
+    "fit.cp98.checks": {
+      "constant": 7,
+      "correct": 8,
+      "gain": 1,
+      "negative": 3,
+      "positive": 3,
+      "predicted_changes": 4,
+      "right_direction": 2,
+      "unchanged": 7
+    },
+    "fit.cp98.contrasts": {
+      "constant": 12,
+      "correct": 8,
+      "gain": -4,
+      "negative": 1,
+      "positive": 0,
+      "predicted_changes": 5,
+      "right_direction": 0,
+      "unchanged": 12
+    },
+    "fit.cp98.first_changed": {
+      "constant": 8,
+      "correct": 7,
+      "gain": -1,
+      "negative": 2,
+      "positive": 3,
+      "predicted_changes": 4,
+      "right_direction": 1,
+      "unchanged": 8
+    },
+    "fit.cp98.menus": {
+      "constant": 11,
+      "correct": 12,
+      "gain": 1,
+      "negative": 1,
+      "positive": 1,
+      "predicted_changes": 3,
+      "right_direction": 2,
+      "unchanged": 11
+    },
+    "fit.cp98.rank_units": {
+      "constant": 5,
+      "correct": 8,
+      "gain": 3,
+      "negative": 5,
+      "positive": 3,
+      "predicted_changes": 7,
+      "right_direction": 4,
+      "unchanged": 5
+    },
+    "fit.cp98.ranked": {
+      "constant": 8,
+      "correct": 6,
+      "gain": -2,
+      "negative": 3,
+      "positive": 2,
+      "predicted_changes": 6,
+      "right_direction": 1,
+      "unchanged": 8
+    },
+    "fit.cp98.reads": {
+      "constant": 7,
+      "correct": 8,
+      "gain": 1,
+      "negative": 4,
+      "positive": 2,
+      "predicted_changes": 5,
+      "right_direction": 3,
+      "unchanged": 7
+    },
+    "fit.cross": {
+      "constant": 10,
+      "correct": 7,
+      "gain": -3,
+      "negative": 2,
+      "positive": 1,
+      "predicted_changes": 5,
+      "right_direction": 0,
+      "unchanged": 10
+    },
+    "fit.grammars": {
+      "constant": 11,
+      "correct": 9,
+      "gain": -2,
+      "negative": 1,
+      "positive": 1,
+      "predicted_changes": 4,
+      "right_direction": 1,
+      "unchanged": 11
+    },
+    "fit.instructions": {
+      "constant": 11,
+      "correct": 11,
+      "gain": 0,
+      "negative": 1,
+      "positive": 1,
+      "predicted_changes": 3,
+      "right_direction": 1,
+      "unchanged": 11
+    },
+    "fit.retrieved": {
+      "constant": 9,
+      "correct": 10,
+      "gain": 1,
+      "negative": 1,
+      "positive": 3,
+      "predicted_changes": 3,
+      "right_direction": 1,
+      "unchanged": 9
+    },
+    "fit.tests": {
+      "constant": 7,
+      "correct": 8,
+      "gain": 1,
+      "negative": 3,
+      "positive": 3,
+      "predicted_changes": 3,
+      "right_direction": 1,
+      "unchanged": 7
+    },
+    "fit.via_component": {
+      "constant": 12,
+      "correct": 11,
+      "gain": -1,
+      "negative": 0,
+      "positive": 1,
+      "predicted_changes": 3,
+      "right_direction": 1,
+      "unchanged": 12
+    },
+    "fit.via_procedure": {
+      "constant": 12,
+      "correct": 11,
+      "gain": -1,
+      "negative": 0,
+      "positive": 1,
+      "predicted_changes": 3,
+      "right_direction": 1,
+      "unchanged": 12
+    },
+    "fit.via_tested": {
+      "constant": 12,
+      "correct": 10,
+      "gain": -2,
+      "negative": 1,
+      "positive": 0,
+      "predicted_changes": 3,
+      "right_direction": 0,
+      "unchanged": 12
+    },
+    "integer.bank.policy_changes": {
+      "constant": 10,
+      "correct": 9,
+      "gain": -1,
+      "negative": 2,
+      "positive": 1,
+      "predicted_changes": 2,
+      "right_direction": 0,
+      "unchanged": 10
+    },
+    "integer.bank.proposals": {
+      "constant": 8,
+      "correct": 8,
+      "gain": 0,
+      "negative": 1,
+      "positive": 4,
+      "predicted_changes": 2,
+      "right_direction": 0,
+      "unchanged": 8
+    },
+    "integer.bank.revisions": {
+      "constant": 9,
+      "correct": 8,
+      "gain": -1,
+      "negative": 2,
+      "positive": 2,
+      "predicted_changes": 3,
+      "right_direction": 0,
+      "unchanged": 9
+    },
+    "integer.counts.macro_attempts": {
+      "constant": 5,
+      "correct": 8,
+      "gain": 3,
+      "negative": 3,
+      "positive": 5,
+      "predicted_changes": 5,
+      "right_direction": 3,
+      "unchanged": 5
+    },
+    "integer.counts.mixed_solution": {
+      "constant": 10,
+      "correct": 9,
+      "gain": -1,
+      "negative": 3,
+      "positive": 0,
+      "predicted_changes": 1,
+      "right_direction": 0,
+      "unchanged": 10
+    },
+    "integer.counts.new_from_macro": {
+      "constant": 3,
+      "correct": 8,
+      "gain": 5,
+      "negative": 3,
+      "positive": 5,
+      "predicted_changes": 5,
+      "right_direction": 3,
+      "unchanged": 5
+    },
+    "integer.counts.redirected": {
+      "constant": 12,
+      "correct": 10,
+      "gain": -2,
+      "negative": 0,
+      "positive": 1,
+      "predicted_changes": 2,
+      "right_direction": 0,
+      "unchanged": 12
+    },
+    "integer.counts.requested": {
+      "constant": 12,
+      "correct": 10,
+      "gain": -2,
+      "negative": 0,
+      "positive": 1,
+      "predicted_changes": 2,
+      "right_direction": 0,
+      "unchanged": 12
+    },
+    "integer.counts.resolved": {
+      "constant": 12,
+      "correct": 10,
+      "gain": -2,
+      "negative": 0,
+      "positive": 1,
+      "predicted_changes": 2,
+      "right_direction": 0,
+      "unchanged": 12
+    },
+    "integer.counts.reused_solution": {
+      "constant": 10,
+      "correct": 9,
+      "gain": -1,
+      "negative": 3,
+      "positive": 0,
+      "predicted_changes": 2,
+      "right_direction": 0,
+      "unchanged": 10
+    },
+    "integer.cp98.changed": {
+      "constant": 4,
+      "correct": 8,
+      "gain": 4,
+      "negative": 4,
+      "positive": 4,
+      "predicted_changes": 5,
+      "right_direction": 3,
+      "unchanged": 5
+    },
+    "integer.cp98.checks": {
+      "constant": 5,
+      "correct": 7,
+      "gain": 2,
+      "negative": 1,
+      "positive": 7,
+      "predicted_changes": 5,
+      "right_direction": 2,
+      "unchanged": 5
+    },
+    "integer.cp98.contrasts": {
+      "constant": 9,
+      "correct": 11,
+      "gain": 2,
+      "negative": 4,
+      "positive": 0,
+      "predicted_changes": 2,
+      "right_direction": 2,
+      "unchanged": 9
+    },
+    "integer.cp98.first_changed": {
+      "constant": 6,
+      "correct": 7,
+      "gain": 1,
+      "negative": 4,
+      "positive": 3,
+      "predicted_changes": 2,
+      "right_direction": 1,
+      "unchanged": 6
+    },
+    "integer.cp98.menus": {
+      "constant": 12,
+      "correct": 10,
+      "gain": -2,
+      "negative": 0,
+      "positive": 1,
+      "predicted_changes": 2,
+      "right_direction": 0,
+      "unchanged": 12
+    },
+    "integer.cp98.rank_units": {
+      "constant": 8,
+      "correct": 8,
+      "gain": 0,
+      "negative": 4,
+      "positive": 1,
+      "predicted_changes": 2,
+      "right_direction": 0,
+      "unchanged": 8
+    },
+    "integer.cp98.ranked": {
+      "constant": 9,
+      "correct": 9,
+      "gain": 0,
+      "negative": 2,
+      "positive": 2,
+      "predicted_changes": 3,
+      "right_direction": 1,
+      "unchanged": 9
+    },
+    "integer.cp98.reads": {
+      "constant": 5,
+      "correct": 10,
+      "gain": 5,
+      "negative": 1,
+      "positive": 7,
+      "predicted_changes": 6,
+      "right_direction": 5,
+      "unchanged": 5
+    },
+    "integer.reflection_work": {
+      "constant": 7,
+      "correct": 7,
+      "gain": 0,
+      "negative": 6,
+      "positive": 0,
+      "predicted_changes": 5,
+      "right_direction": 1,
+      "unchanged": 7
+    },
+    "integer.rules": {
+      "constant": 12,
+      "correct": 12,
+      "gain": 0,
+      "negative": 1,
+      "positive": 0,
+      "predicted_changes": 2,
+      "right_direction": 1,
+      "unchanged": 12
+    },
+    "integer.status.miss": {
+      "constant": 10,
+      "correct": 10,
+      "gain": 0,
+      "negative": 0,
+      "positive": 3,
+      "predicted_changes": 2,
+      "right_direction": 1,
+      "unchanged": 10
+    },
+    "integer.status.verified": {
+      "constant": 10,
+      "correct": 11,
+      "gain": 1,
+      "negative": 3,
+      "positive": 0,
+      "predicted_changes": 3,
+      "right_direction": 2,
+      "unchanged": 10
+    },
+    "integer.work": {
+      "constant": 5,
+      "correct": 6,
+      "gain": 1,
+      "negative": 1,
+      "positive": 7,
+      "predicted_changes": 5,
+      "right_direction": 1,
+      "unchanged": 5
+    },
+    "panel.counts.macro_attempts": {
+      "constant": 11,
+      "correct": 9,
+      "gain": -2,
+      "negative": 1,
+      "positive": 1,
+      "predicted_changes": 2,
+      "right_direction": 0,
+      "unchanged": 11
+    },
+    "panel.counts.new_from_macro": {
+      "constant": 11,
+      "correct": 9,
+      "gain": -2,
+      "negative": 1,
+      "positive": 1,
+      "predicted_changes": 2,
+      "right_direction": 0,
+      "unchanged": 11
+    },
+    "panel.counts.redirected": {
+      "constant": 13,
+      "correct": 11,
+      "gain": -2,
+      "negative": 0,
+      "positive": 0,
+      "predicted_changes": 2,
+      "right_direction": 0,
+      "unchanged": 13
+    },
+    "panel.counts.requested": {
+      "constant": 13,
+      "correct": 11,
+      "gain": -2,
+      "negative": 0,
+      "positive": 0,
+      "predicted_changes": 2,
+      "right_direction": 0,
+      "unchanged": 13
+    },
+    "panel.counts.resolved": {
+      "constant": 13,
+      "correct": 11,
+      "gain": -2,
+      "negative": 0,
+      "positive": 0,
+      "predicted_changes": 2,
+      "right_direction": 0,
+      "unchanged": 13
+    },
+    "panel.cp98.checks": {
+      "constant": 11,
+      "correct": 9,
+      "gain": -2,
+      "negative": 0,
+      "positive": 2,
+      "predicted_changes": 2,
+      "right_direction": 0,
+      "unchanged": 11
+    },
+    "panel.cp98.contrasts": {
+      "constant": 12,
+      "correct": 10,
+      "gain": -2,
+      "negative": 0,
+      "positive": 1,
+      "predicted_changes": 2,
+      "right_direction": 0,
+      "unchanged": 12
+    },
+    "panel.cp98.menus": {
+      "constant": 13,
+      "correct": 11,
+      "gain": -2,
+      "negative": 0,
+      "positive": 0,
+      "predicted_changes": 2,
+      "right_direction": 0,
+      "unchanged": 13
+    },
+    "panel.cp98.rank_units": {
+      "constant": 13,
+      "correct": 11,
+      "gain": -2,
+      "negative": 0,
+      "positive": 0,
+      "predicted_changes": 2,
+      "right_direction": 0,
+      "unchanged": 13
+    },
+    "panel.cp98.ranked": {
+      "constant": 13,
+      "correct": 11,
+      "gain": -2,
+      "negative": 0,
+      "positive": 0,
+      "predicted_changes": 2,
+      "right_direction": 0,
+      "unchanged": 13
+    },
+    "panel.cp98.reads": {
+      "constant": 11,
+      "correct": 9,
+      "gain": -2,
+      "negative": 0,
+      "positive": 2,
+      "predicted_changes": 2,
+      "right_direction": 0,
+      "unchanged": 11
+    },
+    "panel.cp98.updates": {
+      "constant": 11,
+      "correct": 9,
+      "gain": -2,
+      "negative": 0,
+      "positive": 2,
+      "predicted_changes": 2,
+      "right_direction": 0,
+      "unchanged": 11
+    },
+    "panel.reflection_work": {
+      "constant": 11,
+      "correct": 9,
+      "gain": -2,
+      "negative": 2,
+      "positive": 0,
+      "predicted_changes": 2,
+      "right_direction": 0,
+      "unchanged": 11
+    },
+    "panel.replay.cell_reads": {
+      "constant": 11,
+      "correct": 11,
+      "gain": 0,
+      "negative": 1,
+      "positive": 1,
+      "predicted_changes": 1,
+      "right_direction": 0,
+      "unchanged": 11
+    },
+    "panel.rules": {
+      "constant": 13,
+      "correct": 11,
+      "gain": -2,
+      "negative": 0,
+      "positive": 0,
+      "predicted_changes": 2,
+      "right_direction": 0,
+      "unchanged": 13
+    },
+    "panel.status.miss": {
+      "constant": 13,
+      "correct": 11,
+      "gain": -2,
+      "negative": 0,
+      "positive": 0,
+      "predicted_changes": 2,
+      "right_direction": 0,
+      "unchanged": 13
+    },
+    "panel.status.verified": {
+      "constant": 13,
+      "correct": 11,
+      "gain": -2,
+      "negative": 0,
+      "positive": 0,
+      "predicted_changes": 2,
+      "right_direction": 0,
+      "unchanged": 13
+    },
+    "panel.work": {
+      "constant": 11,
+      "correct": 9,
+      "gain": -2,
+      "negative": 0,
+      "positive": 2,
+      "predicted_changes": 2,
+      "right_direction": 0,
+      "unchanged": 11
+    },
+    "separate.bank.policy_changes": {
+      "constant": 12,
+      "correct": 10,
+      "gain": -2,
+      "negative": 0,
+      "positive": 1,
+      "predicted_changes": 2,
+      "right_direction": 0,
+      "unchanged": 12
+    },
+    "separate.bank.proposals": {
+      "constant": 11,
+      "correct": 10,
+      "gain": -1,
+      "negative": 0,
+      "positive": 2,
+      "predicted_changes": 1,
+      "right_direction": 0,
+      "unchanged": 11
+    },
+    "separate.bank.revisions": {
+      "constant": 11,
+      "correct": 8,
+      "gain": -3,
+      "negative": 2,
+      "positive": 0,
+      "predicted_changes": 3,
+      "right_direction": 0,
+      "unchanged": 11
+    },
+    "separate.candidate_visits": {
+      "constant": 6,
+      "correct": 6,
+      "gain": 0,
+      "negative": 4,
+      "positive": 3,
+      "predicted_changes": 1,
+      "right_direction": 0,
+      "unchanged": 6
+    },
+    "separate.cell_reads": {
+      "constant": 4,
+      "correct": 5,
+      "gain": 1,
+      "negative": 4,
+      "positive": 5,
+      "predicted_changes": 3,
+      "right_direction": 1,
+      "unchanged": 4
+    },
+    "separate.cp98.changed": {
+      "constant": 6,
+      "correct": 9,
+      "gain": 3,
+      "negative": 4,
+      "positive": 3,
+      "predicted_changes": 3,
+      "right_direction": 3,
+      "unchanged": 6
+    },
+    "separate.cp98.checks": {
+      "constant": 4,
+      "correct": 4,
+      "gain": 0,
+      "negative": 5,
+      "positive": 4,
+      "predicted_changes": 1,
+      "right_direction": 0,
+      "unchanged": 4
+    },
+    "separate.cp98.contrasts": {
+      "constant": 11,
+      "correct": 10,
+      "gain": -1,
+      "negative": 0,
+      "positive": 2,
+      "predicted_changes": 1,
+      "right_direction": 0,
+      "unchanged": 11
+    },
+    "separate.cp98.first_changed": {
+      "constant": 5,
+      "correct": 7,
+      "gain": 2,
+      "negative": 3,
+      "positive": 5,
+      "predicted_changes": 3,
+      "right_direction": 2,
+      "unchanged": 5
+    },
+    "separate.cp98.menus": {
+      "constant": 7,
+      "correct": 8,
+      "gain": 1,
+      "negative": 3,
+      "positive": 3,
+      "predicted_changes": 3,
+      "right_direction": 1,
+      "unchanged": 7
+    },
+    "separate.cp98.rank_units": {
+      "constant": 5,
+      "correct": 8,
+      "gain": 3,
+      "negative": 5,
+      "positive": 3,
+      "predicted_changes": 3,
+      "right_direction": 3,
+      "unchanged": 5
+    },
+    "separate.cp98.ranked": {
+      "constant": 5,
+      "correct": 6,
+      "gain": 1,
+      "negative": 5,
+      "positive": 3,
+      "predicted_changes": 3,
+      "right_direction": 1,
+      "unchanged": 5
+    },
+    "separate.cp98.reads": {
+      "constant": 4,
+      "correct": 4,
+      "gain": 0,
+      "negative": 4,
+      "positive": 5,
+      "predicted_changes": 3,
+      "right_direction": 0,
+      "unchanged": 4
+    },
+    "separate.cross": {
+      "constant": 10,
+      "correct": 8,
+      "gain": -2,
+      "negative": 2,
+      "positive": 1,
+      "predicted_changes": 2,
+      "right_direction": 0,
+      "unchanged": 10
+    },
+    "separate.grammars": {
+      "constant": 7,
+      "correct": 9,
+      "gain": 2,
+      "negative": 4,
+      "positive": 2,
+      "predicted_changes": 3,
+      "right_direction": 2,
+      "unchanged": 7
+    },
+    "separate.instructions": {
+      "constant": 8,
+      "correct": 8,
+      "gain": 0,
+      "negative": 3,
+      "positive": 2,
+      "predicted_changes": 3,
+      "right_direction": 1,
+      "unchanged": 8
+    },
+    "separate.invalid": {
+      "constant": 11,
+      "correct": 9,
+      "gain": -2,
+      "negative": 1,
+      "positive": 1,
+      "predicted_changes": 2,
+      "right_direction": 0,
+      "unchanged": 11
+    },
+    "separate.previous_tests": {
+      "constant": 9,
+      "correct": 9,
+      "gain": 0,
+      "negative": 2,
+      "positive": 2,
+      "predicted_changes": 0,
+      "right_direction": 0,
+      "unchanged": 9
+    },
+    "separate.receipts_scanned": {
+      "constant": 9,
+      "correct": 10,
+      "gain": 1,
+      "negative": 2,
+      "positive": 2,
+      "predicted_changes": 2,
+      "right_direction": 1,
+      "unchanged": 9
+    },
+    "separate.retrieved": {
+      "constant": 8,
+      "correct": 8,
+      "gain": 0,
+      "negative": 2,
+      "positive": 3,
+      "predicted_changes": 4,
+      "right_direction": 1,
+      "unchanged": 8
+    },
+    "separate.status.continue": {
+      "constant": 9,
+      "correct": 10,
+      "gain": 1,
+      "negative": 2,
+      "positive": 2,
+      "predicted_changes": 1,
+      "right_direction": 1,
+      "unchanged": 9
+    },
+    "separate.tests": {
+      "constant": 6,
+      "correct": 6,
+      "gain": 0,
+      "negative": 4,
+      "positive": 3,
+      "predicted_changes": 2,
+      "right_direction": 0,
+      "unchanged": 6
+    },
+    "separate.via_answer": {
+      "constant": 12,
+      "correct": 12,
+      "gain": 0,
+      "negative": 0,
+      "positive": 1,
+      "predicted_changes": 0,
+      "right_direction": 0,
+      "unchanged": 12
+    },
+    "separate.via_procedure": {
+      "constant": 9,
+      "correct": 9,
+      "gain": 0,
+      "negative": 3,
+      "positive": 1,
+      "predicted_changes": 0,
+      "right_direction": 0,
+      "unchanged": 9
+    },
+    "separate.via_tested": {
+      "constant": 8,
+      "correct": 7,
+      "gain": -1,
+      "negative": 2,
+      "positive": 3,
+      "predicted_changes": 3,
+      "right_direction": 1,
+      "unchanged": 8
+    }
+  }
+}

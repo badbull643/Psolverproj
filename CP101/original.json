@@ -1,0 +1,2907 @@
+{
+  "events": "419551a931d979f333fc30216e9f74c3a51fe6d497002291824acb7e592fd7cb",
+  "order": "original",
+  "records": [
+    {
+      "alt": {
+        "compare": [
+          "compared",
+          "compared"
+        ],
+        "equality": [
+          "proved",
+          "proved"
+        ],
+        "fit": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "integer": [
+          "ok",
+          "miss",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "miss",
+          "ok",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "panel": [
+          "miss"
+        ],
+        "relation": [
+          "proved",
+          "proved"
+        ],
+        "separate": [
+          "verified",
+          "verified",
+          "verified",
+          "miss",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "sequence": [
+          "miss",
+          "ok"
+        ]
+      },
+      "alternative": "integer@8",
+      "base": {
+        "compare": [
+          "compared",
+          "compared"
+        ],
+        "equality": [
+          "proved",
+          "proved"
+        ],
+        "fit": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "integer": [
+          "ok",
+          "miss",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "miss",
+          "ok",
+          "miss",
+          "ok",
+          "ok",
+          "miss",
+          "ok",
+          "ok",
+          "miss",
+          "ok",
+          "miss"
+        ],
+        "panel": [
+          "verified"
+        ],
+        "relation": [
+          "proved",
+          "proved"
+        ],
+        "separate": [
+          "verified",
+          "verified",
+          "verified",
+          "miss",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "sequence": [
+          "miss",
+          "ok"
+        ]
+      },
+      "block": 0,
+      "candidate": "integer@8",
+      "early": {
+        "integer.bank.policy_changes": 1,
+        "integer.bank.proposals": 2,
+        "integer.counts.macro_attempts": -258,
+        "integer.counts.new_from_macro": 25,
+        "integer.counts.reused_solution": 1,
+        "integer.cp98.changed": 9,
+        "integer.cp98.checks": -48,
+        "integer.cp98.first_changed": 9,
+        "integer.cp98.rank_units": 392,
+        "integer.cp98.reads": 195,
+        "integer.reflection_work": -1,
+        "integer.rules": 6,
+        "integer.work": 219
+      },
+      "incumbent": "native",
+      "kind": "integer",
+      "later": {
+        "fit.bank.proposals": 3,
+        "fit.candidate_visits": -9,
+        "fit.cp98.checks": -4,
+        "fit.cp98.menus": -1,
+        "fit.cp98.rank_units": -174,
+        "fit.cp98.ranked": -22,
+        "fit.cp98.reads": -4,
+        "fit.cross": -1,
+        "fit.grammars": -1,
+        "fit.instructions": -2,
+        "fit.retrieved": 5,
+        "fit.tests": -4,
+        "fit.via_procedure": -1,
+        "fit.via_tested": 1,
+        "integer.bank.policy_changes": 1,
+        "integer.bank.proposals": 16,
+        "integer.counts.macro_attempts": -731,
+        "integer.counts.mixed_solution": -6,
+        "integer.counts.new_from_macro": -385,
+        "integer.counts.redirected": 2,
+        "integer.counts.requested": 4,
+        "integer.counts.resolved": 4,
+        "integer.counts.reused_solution": -4,
+        "integer.cp98.changed": -30,
+        "integer.cp98.checks": -82,
+        "integer.cp98.contrasts": -5,
+        "integer.cp98.first_changed": -9,
+        "integer.cp98.menus": -2,
+        "integer.cp98.rank_units": 1794,
+        "integer.cp98.ranked": -136,
+        "integer.cp98.reads": 5002,
+        "integer.reflection_work": -8000,
+        "integer.rules": 7,
+        "integer.status.miss": 5,
+        "integer.status.verified": -5,
+        "integer.work": 5234,
+        "panel.counts.macro_attempts": 277,
+        "panel.counts.new_from_macro": 39,
+        "panel.counts.redirected": 1,
+        "panel.counts.requested": 1,
+        "panel.counts.resolved": 1,
+        "panel.cp98.checks": 46,
+        "panel.cp98.contrasts": -1,
+        "panel.cp98.menus": 1,
+        "panel.cp98.rank_units": 512,
+        "panel.cp98.ranked": 64,
+        "panel.cp98.reads": 1314,
+        "panel.cp98.updates": 1104,
+        "panel.reflection_work": -1600,
+        "panel.rules": 1,
+        "panel.status.miss": 1,
+        "panel.status.verified": -1,
+        "panel.work": 1331,
+        "separate.bank.policy_changes": 1,
+        "separate.bank.proposals": 2,
+        "separate.bank.revisions": 1,
+        "separate.candidate_visits": 24,
+        "separate.cell_reads": 5859,
+        "separate.cp98.changed": -9,
+        "separate.cp98.checks": 83,
+        "separate.cp98.contrasts": 1,
+        "separate.cp98.menus": 1,
+        "separate.cp98.rank_units": 1156,
+        "separate.cp98.ranked": 18,
+        "separate.cp98.reads": 5942,
+        "separate.previous_tests": 96,
+        "separate.receipts_scanned": 1,
+        "separate.retrieved": 59,
+        "separate.status.continue": 1,
+        "separate.tests": 83,
+        "separate.via_procedure": -1,
+        "separate.via_tested": 1
+      },
+      "live": "native",
+      "panel": [
+        38,
+        0
+      ],
+      "queued": 28,
+      "shadow_events": "b52c5da5eaa71584f8870d1f0877295f6051728d8487e1f8813d6eac9b0b0fbb",
+      "shadow_kinds": {
+        "compare": {
+          "compared": 2,
+          "requests": 2
+        },
+        "equality": {
+          "expansions": 15,
+          "proved": 2,
+          "requests": 2
+        },
+        "fit": {
+          "cells": 3799,
+          "requests": 10,
+          "tests": 345,
+          "verified": 10
+        },
+        "integer": {
+          "changed": 4,
+          "miss": 11,
+          "ok": 9,
+          "reflection_work": 14395,
+          "requests": 20,
+          "work": 22875
+        },
+        "panel": {
+          "held": 38,
+          "miss": 1,
+          "requests": 1,
+          "work": 1600
+        },
+        "relation": {
+          "expansions": 9,
+          "proved": 2,
+          "requests": 2
+        },
+        "separate": {
+          "cell_reads": 38981,
+          "changed": 10,
+          "miss": 1,
+          "requests": 10,
+          "tests": 525,
+          "verified": 9
+        },
+        "sequence": {
+          "miss": 1,
+          "ok": 1,
+          "requests": 2,
+          "work": 4949
+        }
+      },
+      "step": 39
+    },
+    {
+      "alt": {
+        "compare": [
+          "compared",
+          "compared"
+        ],
+        "equality": [
+          "proved",
+          "proved"
+        ],
+        "fit": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "integer": [
+          "ok",
+          "miss",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "miss",
+          "ok",
+          "miss",
+          "ok",
+          "ok",
+          "miss",
+          "ok",
+          "ok",
+          "miss",
+          "ok",
+          "miss"
+        ],
+        "panel": [
+          "verified"
+        ],
+        "relation": [
+          "proved",
+          "proved"
+        ],
+        "separate": [
+          "verified",
+          "verified",
+          "verified",
+          "miss",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "sequence": [
+          "miss",
+          "ok"
+        ]
+      },
+      "alternative": "native",
+      "base": {
+        "compare": [
+          "compared",
+          "compared"
+        ],
+        "equality": [
+          "proved",
+          "proved"
+        ],
+        "fit": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "integer": [
+          "ok",
+          "miss",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "miss",
+          "ok",
+          "miss",
+          "ok",
+          "ok",
+          "miss",
+          "ok",
+          "ok",
+          "miss",
+          "ok",
+          "miss"
+        ],
+        "panel": [
+          "verified"
+        ],
+        "relation": [
+          "proved",
+          "proved"
+        ],
+        "separate": [
+          "verified",
+          "verified",
+          "verified",
+          "miss",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "sequence": [
+          "miss",
+          "ok"
+        ]
+      },
+      "block": 0,
+      "candidate": "fit@8",
+      "early": {
+        "separate.cell_reads": -176,
+        "separate.cp98.changed": -7,
+        "separate.cp98.checks": 5,
+        "separate.cp98.first_changed": -6,
+        "separate.cp98.menus": -1,
+        "separate.cp98.rank_units": -62,
+        "separate.cp98.reads": -175,
+        "separate.retrieved": 5,
+        "separate.tests": 5,
+        "separate.via_answer": -1,
+        "separate.via_tested": 1
+      },
+      "incumbent": "native",
+      "kind": "separate",
+      "later": {
+        "fit.bank.proposals": 2,
+        "fit.bank.revisions": -1,
+        "fit.candidate_visits": -13,
+        "fit.cells": -170,
+        "fit.cp98.checks": -31,
+        "fit.cp98.menus": -1,
+        "fit.cp98.rank_units": -192,
+        "fit.cp98.ranked": -25,
+        "fit.cp98.reads": -201,
+        "fit.cross": 1,
+        "fit.grammars": -1,
+        "fit.instructions": -2,
+        "fit.retrieved": -18,
+        "fit.tests": -31,
+        "fit.via_component": 1,
+        "fit.via_procedure": -1,
+        "panel.replay.cell_reads": 17312,
+        "separate.bank.policy_changes": 1,
+        "separate.bank.proposals": 2,
+        "separate.bank.revisions": 2,
+        "separate.candidate_visits": 55,
+        "separate.cell_reads": 6142,
+        "separate.cp98.changed": -13,
+        "separate.cp98.checks": 104,
+        "separate.cp98.contrasts": 1,
+        "separate.cp98.first_changed": -4,
+        "separate.cp98.menus": 2,
+        "separate.cp98.rank_units": 1668,
+        "separate.cp98.ranked": 82,
+        "separate.cp98.reads": 6246,
+        "separate.cross": 1,
+        "separate.grammars": 1,
+        "separate.instructions": 2,
+        "separate.previous_tests": 96,
+        "separate.receipts_scanned": 1,
+        "separate.retrieved": 49,
+        "separate.status.continue": 1,
+        "separate.tests": 104
+      },
+      "live": "fit@8",
+      "panel": [
+        38,
+        38
+      ],
+      "queued": 4,
+      "shadow_events": "de641a46cb90558abcf8ab0f02f26b15099daa332684d8e841ea110cd429001c",
+      "shadow_kinds": {
+        "compare": {
+          "compared": 2,
+          "requests": 2
+        },
+        "equality": {
+          "expansions": 15,
+          "proved": 2,
+          "requests": 2
+        },
+        "fit": {
+          "cells": 3629,
+          "requests": 10,
+          "tests": 318,
+          "verified": 10
+        },
+        "integer": {
+          "changed": 34,
+          "miss": 6,
+          "ok": 14,
+          "reflection_work": 22395,
+          "requests": 20,
+          "work": 17641
+        },
+        "panel": {
+          "correct": 38,
+          "held": 38,
+          "predictions": 38,
+          "reflection_work": 1600,
+          "requests": 1,
+          "verified": 1,
+          "work": 269
+        },
+        "relation": {
+          "expansions": 9,
+          "proved": 2,
+          "requests": 2
+        },
+        "separate": {
+          "cell_reads": 39264,
+          "changed": 6,
+          "miss": 1,
+          "requests": 10,
+          "tests": 546,
+          "verified": 9
+        },
+        "sequence": {
+          "miss": 1,
+          "ok": 1,
+          "requests": 2,
+          "work": 4949
+        }
+      },
+      "step": 69
+    },
+    {
+      "alt": {
+        "compare": [
+          "compared",
+          "compared"
+        ],
+        "equality": [
+          "proved",
+          "proved"
+        ],
+        "fit": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "integer": [
+          "ok",
+          "wrong",
+          "miss",
+          "ok",
+          "ok",
+          "miss",
+          "miss",
+          "ok",
+          "miss",
+          "miss",
+          "ok",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "ok",
+          "miss",
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "panel": [
+          "ambiguous"
+        ],
+        "relation": [
+          "proved",
+          "proved"
+        ],
+        "separate": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "sequence": [
+          "miss",
+          "miss"
+        ]
+      },
+      "alternative": "native",
+      "base": {
+        "compare": [
+          "compared",
+          "compared"
+        ],
+        "equality": [
+          "proved",
+          "proved"
+        ],
+        "fit": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "integer": [
+          "ok",
+          "wrong",
+          "miss",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "miss",
+          "miss",
+          "ok",
+          "miss",
+          "miss",
+          "ok",
+          "miss",
+          "ok",
+          "ok",
+          "ok",
+          "miss",
+          "wrong"
+        ],
+        "panel": [
+          "ambiguous"
+        ],
+        "relation": [
+          "proved",
+          "proved"
+        ],
+        "separate": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "sequence": [
+          "miss",
+          "miss"
+        ]
+      },
+      "block": 1,
+      "candidate": "integer@16",
+      "early": {
+        "integer.bank.revisions": 1,
+        "integer.counts.macro_attempts": -407,
+        "integer.counts.mixed_solution": -3,
+        "integer.counts.new_from_macro": -74,
+        "integer.counts.redirected": 1,
+        "integer.counts.requested": 1,
+        "integer.counts.resolved": 1,
+        "integer.counts.reused_solution": -2,
+        "integer.cp98.changed": -34,
+        "integer.cp98.checks": -48,
+        "integer.cp98.contrasts": -3,
+        "integer.cp98.first_changed": -9,
+        "integer.cp98.menus": -2,
+        "integer.cp98.rank_units": -1280,
+        "integer.cp98.ranked": -128,
+        "integer.cp98.reads": 1639,
+        "integer.reflection_work": -3202,
+        "integer.status.miss": 2,
+        "integer.status.verified": -2,
+        "integer.work": 1704,
+        "separate.cell_reads": -34,
+        "separate.cp98.changed": -4,
+        "separate.cp98.first_changed": -4,
+        "separate.cp98.reads": -34
+      },
+      "incumbent": "native",
+      "kind": "integer",
+      "later": {
+        "fit.bank.revisions": -1,
+        "fit.candidate_visits": 68,
+        "fit.cells": 398,
+        "fit.cp98.changed": -21,
+        "fit.cp98.checks": 80,
+        "fit.cp98.first_changed": -17,
+        "fit.cp98.menus": 3,
+        "fit.cp98.rank_units": 259,
+        "fit.cp98.ranked": 39,
+        "fit.cp98.reads": 478,
+        "fit.cross": 1,
+        "fit.grammars": 3,
+        "fit.instructions": 6,
+        "fit.retrieved": 12,
+        "fit.tests": 80,
+        "fit.via_component": 1,
+        "fit.via_procedure": 1,
+        "fit.via_tested": -2,
+        "integer.bank.policy_changes": -1,
+        "integer.bank.proposals": -14,
+        "integer.bank.revisions": -1,
+        "integer.counts.macro_attempts": -616,
+        "integer.counts.mixed_solution": -2,
+        "integer.counts.new_from_macro": -69,
+        "integer.counts.redirected": 5,
+        "integer.counts.requested": 6,
+        "integer.counts.resolved": 6,
+        "integer.cp98.changed": -12,
+        "integer.cp98.checks": -78,
+        "integer.cp98.contrasts": -4,
+        "integer.cp98.first_changed": -1,
+        "integer.cp98.menus": -8,
+        "integer.cp98.rank_units": -14680,
+        "integer.cp98.ranked": -512,
+        "integer.cp98.reads": 8468,
+        "integer.reflection_work": -9600,
+        "integer.status.miss": 6,
+        "integer.status.verified": -6,
+        "integer.work": 8889,
+        "separate.bank.policy_changes": -1,
+        "separate.cell_reads": 1206,
+        "separate.cp98.changed": -6,
+        "separate.cp98.checks": 25,
+        "separate.cp98.first_changed": -3,
+        "separate.cp98.rank_units": -128,
+        "separate.cp98.reads": 1231,
+        "separate.retrieved": 25,
+        "separate.tests": 25,
+        "separate.via_answer": 1,
+        "separate.via_tested": -1
+      },
+      "live": "integer@16",
+      "panel": [
+        0,
+        0
+      ],
+      "queued": 38,
+      "shadow_events": "43ba0cd4919abc0f15583a7884bf1bde2e7aa786ea34ac87658317652d8939d3",
+      "shadow_kinds": {
+        "compare": {
+          "compared": 2,
+          "requests": 2
+        },
+        "equality": {
+          "expansions": 19,
+          "proved": 2,
+          "requests": 2
+        },
+        "fit": {
+          "cells": 5289,
+          "requests": 10,
+          "tests": 425,
+          "verified": 10
+        },
+        "integer": {
+          "changed": 7,
+          "miss": 13,
+          "ok": 6,
+          "reflection_work": 11200,
+          "requests": 20,
+          "work": 23825,
+          "wrong": 1
+        },
+        "panel": {
+          "ambiguous": 1,
+          "held": 42,
+          "requests": 1
+        },
+        "relation": {
+          "expansions": 9,
+          "proved": 2,
+          "requests": 2
+        },
+        "separate": {
+          "cell_reads": 65281,
+          "changed": 7,
+          "child_steps": 12,
+          "requests": 10,
+          "tests": 1212,
+          "verified": 10
+        },
+        "sequence": {
+          "changed": 2,
+          "miss": 2,
+          "requests": 2,
+          "work": 6000
+        }
+      },
+      "step": 85
+    },
+    {
+      "alt": {
+        "compare": [
+          "compared",
+          "compared"
+        ],
+        "equality": [
+          "proved",
+          "proved"
+        ],
+        "fit": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "integer": [
+          "ok",
+          "wrong",
+          "miss",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "miss",
+          "miss",
+          "ok",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "ok",
+          "ok",
+          "ok",
+          "miss",
+          "wrong"
+        ],
+        "panel": [
+          "ambiguous"
+        ],
+        "relation": [
+          "proved",
+          "proved"
+        ],
+        "separate": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "sequence": [
+          "miss",
+          "miss"
+        ]
+      },
+      "alternative": "fit@16",
+      "base": {
+        "compare": [
+          "compared",
+          "compared"
+        ],
+        "equality": [
+          "proved",
+          "proved"
+        ],
+        "fit": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "integer": [
+          "ok",
+          "wrong",
+          "miss",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "miss",
+          "miss",
+          "ok",
+          "miss",
+          "miss",
+          "ok",
+          "miss",
+          "ok",
+          "ok",
+          "ok",
+          "miss",
+          "wrong"
+        ],
+        "panel": [
+          "ambiguous"
+        ],
+        "relation": [
+          "proved",
+          "proved"
+        ],
+        "separate": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "sequence": [
+          "miss",
+          "miss"
+        ]
+      },
+      "block": 1,
+      "candidate": "fit@16",
+      "early": {
+        "integer.counts.macro_attempts": -4,
+        "integer.counts.new_from_macro": -3,
+        "integer.counts.reused_solution": 1,
+        "integer.cp98.changed": -8,
+        "integer.cp98.first_changed": -1,
+        "integer.cp98.reads": -28,
+        "integer.work": -28
+      },
+      "incumbent": "integer@16",
+      "kind": "integer",
+      "later": {
+        "integer.bank.proposals": 8,
+        "integer.counts.macro_attempts": 270,
+        "integer.counts.new_from_macro": 219,
+        "integer.cp98.changed": 12,
+        "integer.cp98.checks": 33,
+        "integer.cp98.contrasts": -1,
+        "integer.cp98.first_changed": 21,
+        "integer.cp98.rank_units": -3228,
+        "integer.cp98.reads": 1261,
+        "integer.reflection_work": -1600,
+        "integer.status.miss": 1,
+        "integer.status.verified": -1,
+        "integer.work": 1261
+      },
+      "live": "integer@16",
+      "panel": [
+        0,
+        0
+      ],
+      "queued": 15,
+      "shadow_events": "ac7b634f27a5d40c3930e75abe93ccda36b420c63c48a28c3b108f425e792eeb",
+      "shadow_kinds": {
+        "compare": {
+          "compared": 2,
+          "requests": 2
+        },
+        "equality": {
+          "expansions": 19,
+          "proved": 2,
+          "requests": 2
+        },
+        "fit": {
+          "cells": 4891,
+          "changed": 21,
+          "requests": 10,
+          "tests": 345,
+          "verified": 10
+        },
+        "integer": {
+          "changed": 31,
+          "miss": 8,
+          "ok": 10,
+          "reflection_work": 19200,
+          "requests": 20,
+          "work": 16197,
+          "wrong": 2
+        },
+        "panel": {
+          "ambiguous": 1,
+          "held": 42,
+          "requests": 1
+        },
+        "relation": {
+          "expansions": 9,
+          "proved": 2,
+          "requests": 2
+        },
+        "separate": {
+          "cell_reads": 64075,
+          "changed": 13,
+          "child_steps": 12,
+          "requests": 10,
+          "tests": 1187,
+          "verified": 10
+        },
+        "sequence": {
+          "changed": 2,
+          "miss": 2,
+          "requests": 2,
+          "work": 6000
+        }
+      },
+      "step": 109
+    },
+    {
+      "alt": {
+        "compare": [
+          "compared",
+          "compared"
+        ],
+        "equality": [
+          "proved",
+          "proved"
+        ],
+        "fit": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "integer": [
+          "wrong",
+          "ok",
+          "ok",
+          "ok",
+          "wrong",
+          "miss",
+          "ok",
+          "ok",
+          "ok",
+          "miss",
+          "miss",
+          "wrong",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "panel": [
+          "verified"
+        ],
+        "relation": [
+          "proved",
+          "proved"
+        ],
+        "separate": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "miss"
+        ],
+        "sequence": [
+          "miss",
+          "ok"
+        ]
+      },
+      "alternative": "integer@16",
+      "base": {
+        "compare": [
+          "compared",
+          "compared"
+        ],
+        "equality": [
+          "proved",
+          "proved"
+        ],
+        "fit": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "integer": [
+          "wrong",
+          "ok",
+          "ok",
+          "ok",
+          "wrong",
+          "miss",
+          "ok",
+          "ok",
+          "ok",
+          "miss",
+          "miss",
+          "wrong",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "panel": [
+          "verified"
+        ],
+        "relation": [
+          "proved",
+          "proved"
+        ],
+        "separate": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "miss"
+        ],
+        "sequence": [
+          "miss",
+          "ok"
+        ]
+      },
+      "block": 2,
+      "candidate": "native",
+      "early": {
+        "fit.bank.proposals": 5,
+        "fit.bank.revisions": -1,
+        "fit.candidate_visits": -35,
+        "fit.cells": 124,
+        "fit.cp98.changed": -3,
+        "fit.cp98.checks": -21,
+        "fit.cp98.contrasts": -1,
+        "fit.cp98.first_changed": 1,
+        "fit.cp98.menus": -3,
+        "fit.cp98.rank_units": 1605,
+        "fit.cp98.ranked": -52,
+        "fit.cp98.reads": 103,
+        "fit.cross": -1,
+        "fit.grammars": -3,
+        "fit.instructions": -6,
+        "fit.retrieved": 14,
+        "fit.tests": -21,
+        "fit.via_component": -1,
+        "fit.via_procedure": -1,
+        "fit.via_tested": 2,
+        "separate.cell_reads": 1326,
+        "separate.cp98.changed": 35,
+        "separate.cp98.checks": 36,
+        "separate.cp98.first_changed": 20,
+        "separate.cp98.reads": 1362,
+        "separate.retrieved": 36,
+        "separate.tests": 36,
+        "separate.via_answer": 1,
+        "separate.via_tested": -1
+      },
+      "incumbent": "integer@16",
+      "kind": "separate",
+      "later": {
+        "fit.bank.policy_changes": 2,
+        "fit.bank.proposals": 6,
+        "fit.candidate_visits": 5,
+        "fit.cells": -15,
+        "fit.cp98.changed": -5,
+        "fit.cp98.checks": 20,
+        "fit.cp98.first_changed": 4,
+        "fit.cp98.menus": 1,
+        "fit.cp98.rank_units": 7729,
+        "fit.cp98.ranked": 40,
+        "fit.cp98.reads": 5,
+        "fit.cross": 2,
+        "fit.grammars": 1,
+        "fit.instructions": 2,
+        "fit.retrieved": 15,
+        "fit.tests": 20,
+        "fit.via_procedure": 1,
+        "fit.via_tested": -1,
+        "integer.counts.macro_attempts": 3,
+        "integer.counts.new_from_macro": -1,
+        "integer.cp98.changed": -8,
+        "integer.cp98.reads": 5,
+        "integer.work": 5,
+        "panel.replay.cell_reads": -37363,
+        "separate.candidate_visits": 156,
+        "separate.cell_reads": -1541,
+        "separate.cp98.changed": -16,
+        "separate.cp98.checks": 220,
+        "separate.cp98.contrasts": 1,
+        "separate.cp98.first_changed": -8,
+        "separate.cp98.menus": 6,
+        "separate.cp98.rank_units": 5003,
+        "separate.cp98.ranked": 303,
+        "separate.cp98.reads": -1321,
+        "separate.cross": 3,
+        "separate.grammars": 4,
+        "separate.instructions": 8,
+        "separate.previous_tests": 192,
+        "separate.receipts_scanned": 2,
+        "separate.retrieved": 64,
+        "separate.status.continue": 1,
+        "separate.tests": 220,
+        "separate.via_answer": -1,
+        "separate.via_procedure": 3,
+        "separate.via_tested": -2
+      },
+      "live": "native",
+      "panel": [
+        41,
+        41
+      ],
+      "queued": 1,
+      "shadow_events": "81262a0a1274ff5a0bd6fa96d85dcee57e629f4a623697e85e7dd59bc3f89049",
+      "shadow_kinds": {
+        "compare": {
+          "compared": 2,
+          "requests": 2
+        },
+        "equality": {
+          "expansions": 23,
+          "proved": 2,
+          "requests": 2
+        },
+        "fit": {
+          "cells": 5509,
+          "changed": 11,
+          "requests": 10,
+          "tests": 314,
+          "verified": 10
+        },
+        "integer": {
+          "changed": 9,
+          "miss": 11,
+          "ok": 6,
+          "reflection_work": 14393,
+          "requests": 20,
+          "work": 20490,
+          "wrong": 3
+        },
+        "panel": {
+          "correct": 41,
+          "held": 41,
+          "predictions": 41,
+          "reflection_work": 1600,
+          "requests": 1,
+          "verified": 1,
+          "work": 110
+        },
+        "relation": {
+          "proved": 2,
+          "requests": 2
+        },
+        "separate": {
+          "cell_reads": 32859,
+          "changed": 2,
+          "miss": 1,
+          "requests": 10,
+          "tests": 656,
+          "verified": 9
+        },
+        "sequence": {
+          "changed": 2,
+          "miss": 1,
+          "ok": 1,
+          "requests": 2,
+          "work": 6288
+        }
+      },
+      "step": 129
+    },
+    {
+      "alt": {
+        "compare": [
+          "compared",
+          "compared"
+        ],
+        "equality": [
+          "proved",
+          "proved"
+        ],
+        "fit": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "integer": [
+          "wrong",
+          "ok",
+          "ok",
+          "ok",
+          "wrong",
+          "miss",
+          "ok",
+          "ok",
+          "ok",
+          "miss",
+          "miss",
+          "wrong",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "panel": [
+          "verified"
+        ],
+        "relation": [
+          "proved",
+          "proved"
+        ],
+        "separate": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "miss"
+        ],
+        "sequence": [
+          "miss",
+          "ok"
+        ]
+      },
+      "alternative": "integer@32",
+      "base": {
+        "compare": [
+          "compared",
+          "compared"
+        ],
+        "equality": [
+          "proved",
+          "proved"
+        ],
+        "fit": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "integer": [
+          "wrong",
+          "ok",
+          "ok",
+          "ok",
+          "wrong",
+          "miss",
+          "ok",
+          "ok",
+          "ok",
+          "miss",
+          "miss",
+          "wrong",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "panel": [
+          "verified"
+        ],
+        "relation": [
+          "proved",
+          "proved"
+        ],
+        "separate": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "miss"
+        ],
+        "sequence": [
+          "miss",
+          "ok"
+        ]
+      },
+      "block": 2,
+      "candidate": "panel@8",
+      "early": {
+        "integer.bank.proposals": 8,
+        "integer.bank.revisions": -1,
+        "integer.counts.macro_attempts": 278,
+        "integer.counts.new_from_macro": 221,
+        "integer.cp98.changed": 13,
+        "integer.cp98.checks": 34,
+        "integer.cp98.contrasts": -1,
+        "integer.cp98.first_changed": 21,
+        "integer.cp98.rank_units": -3228,
+        "integer.cp98.reads": 1292,
+        "integer.reflection_work": -1600,
+        "integer.status.miss": 1,
+        "integer.status.verified": -1,
+        "integer.work": 1292
+      },
+      "incumbent": "integer@32",
+      "kind": "integer",
+      "later": {
+        "integer.bank.policy_changes": -2,
+        "integer.bank.proposals": 52,
+        "integer.counts.macro_attempts": 3,
+        "integer.counts.new_from_macro": -1,
+        "integer.cp98.changed": -7,
+        "integer.cp98.rank_units": -22144,
+        "integer.cp98.reads": 5,
+        "integer.reflection_work": 7,
+        "integer.work": 5
+      },
+      "live": "panel@8",
+      "panel": [
+        41,
+        41
+      ],
+      "queued": 38,
+      "shadow_events": "6d020d02fae590208a8a633763572e1790055cffa665324b384d2b54da315c51",
+      "shadow_kinds": {
+        "compare": {
+          "compared": 2,
+          "requests": 2
+        },
+        "equality": {
+          "expansions": 23,
+          "proved": 2,
+          "requests": 2
+        },
+        "fit": {
+          "cells": 5524,
+          "changed": 16,
+          "requests": 10,
+          "tests": 294,
+          "verified": 10
+        },
+        "integer": {
+          "changed": 10,
+          "miss": 11,
+          "ok": 6,
+          "reflection_work": 14400,
+          "requests": 20,
+          "work": 20490,
+          "wrong": 3
+        },
+        "panel": {
+          "correct": 41,
+          "held": 41,
+          "predictions": 41,
+          "reflection_work": 1600,
+          "requests": 1,
+          "verified": 1,
+          "work": 110
+        },
+        "relation": {
+          "proved": 2,
+          "requests": 2
+        },
+        "separate": {
+          "cell_reads": 34400,
+          "changed": 18,
+          "miss": 1,
+          "requests": 10,
+          "tests": 436,
+          "verified": 9
+        },
+        "sequence": {
+          "changed": 2,
+          "miss": 1,
+          "ok": 1,
+          "requests": 2,
+          "work": 6288
+        }
+      },
+      "step": 152
+    },
+    {
+      "alt": {
+        "compare": [
+          "compared",
+          "compared"
+        ],
+        "equality": [
+          "proved",
+          "proved"
+        ],
+        "fit": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "integer": [
+          "wrong",
+          "ok",
+          "ok",
+          "ok",
+          "wrong",
+          "miss",
+          "ok",
+          "ok",
+          "ok",
+          "miss",
+          "miss",
+          "wrong",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "panel": [
+          "verified"
+        ],
+        "relation": [
+          "proved",
+          "proved"
+        ],
+        "separate": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "miss"
+        ],
+        "sequence": [
+          "miss",
+          "ok"
+        ]
+      },
+      "alternative": "integer@32",
+      "base": {
+        "compare": [
+          "compared",
+          "compared"
+        ],
+        "equality": [
+          "proved",
+          "proved"
+        ],
+        "fit": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "integer": [
+          "wrong",
+          "ok",
+          "ok",
+          "ok",
+          "wrong",
+          "miss",
+          "ok",
+          "ok",
+          "ok",
+          "miss",
+          "miss",
+          "wrong",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "panel": [
+          "verified"
+        ],
+        "relation": [
+          "proved",
+          "proved"
+        ],
+        "separate": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "miss"
+        ],
+        "sequence": [
+          "miss",
+          "ok"
+        ]
+      },
+      "block": 2,
+      "candidate": "panel@8",
+      "early": {
+        "fit.candidate_visits": 33,
+        "fit.cells": 228,
+        "fit.cp98.changed": 1,
+        "fit.cp98.checks": 53,
+        "fit.cp98.first_changed": 5,
+        "fit.cp98.menus": 1,
+        "fit.cp98.rank_units": 235,
+        "fit.cp98.ranked": 31,
+        "fit.cp98.reads": 281,
+        "fit.cross": -1,
+        "fit.grammars": 1,
+        "fit.instructions": 2,
+        "fit.retrieved": 20,
+        "fit.tests": 53,
+        "fit.via_component": -1,
+        "fit.via_procedure": 1
+      },
+      "incumbent": "integer@32",
+      "kind": "fit",
+      "later": {
+        "fit.bank.revisions": 1,
+        "fit.candidate_visits": 6,
+        "fit.cells": -105,
+        "fit.cp98.checks": 4,
+        "fit.cp98.contrasts": -2,
+        "fit.cp98.first_changed": 12,
+        "fit.cp98.rank_units": 215,
+        "fit.cp98.ranked": 22,
+        "fit.cp98.reads": -101,
+        "fit.cross": -1,
+        "fit.retrieved": -2,
+        "fit.tests": 4,
+        "fit.via_component": -1,
+        "fit.via_tested": 1
+      },
+      "live": "panel@8",
+      "panel": [
+        41,
+        41
+      ],
+      "queued": 17,
+      "shadow_events": "4b4bad9913b579d389beb6cb8db6cb75bc6be8c27c839b5f15bf058d4562787d",
+      "shadow_kinds": {
+        "compare": {
+          "compared": 2,
+          "requests": 2
+        },
+        "equality": {
+          "expansions": 23,
+          "proved": 2,
+          "requests": 2
+        },
+        "fit": {
+          "cells": 5419,
+          "changed": 16,
+          "requests": 10,
+          "tests": 298,
+          "verified": 10
+        },
+        "integer": {
+          "changed": 17,
+          "miss": 11,
+          "ok": 6,
+          "reflection_work": 14393,
+          "requests": 20,
+          "work": 20485,
+          "wrong": 3
+        },
+        "panel": {
+          "correct": 41,
+          "held": 41,
+          "predictions": 41,
+          "reflection_work": 1600,
+          "requests": 1,
+          "verified": 1,
+          "work": 110
+        },
+        "relation": {
+          "proved": 2,
+          "requests": 2
+        },
+        "separate": {
+          "cell_reads": 34400,
+          "changed": 18,
+          "miss": 1,
+          "requests": 10,
+          "tests": 436,
+          "verified": 9
+        },
+        "sequence": {
+          "changed": 2,
+          "miss": 1,
+          "ok": 1,
+          "requests": 2,
+          "work": 6288
+        }
+      },
+      "step": 173
+    },
+    {
+      "alt": {
+        "compare": [
+          "compared",
+          "compared"
+        ],
+        "equality": [
+          "proved",
+          "proved"
+        ],
+        "fit": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "integer": [
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "panel": [
+          "ambiguous"
+        ],
+        "relation": [
+          "proved",
+          "proved"
+        ],
+        "separate": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "miss",
+          "verified",
+          "verified",
+          "verified",
+          "miss",
+          "verified"
+        ],
+        "sequence": [
+          "miss",
+          "miss"
+        ]
+      },
+      "alternative": "separate@64",
+      "base": {
+        "compare": [
+          "compared",
+          "compared"
+        ],
+        "equality": [
+          "proved",
+          "proved"
+        ],
+        "fit": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "integer": [
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "panel": [
+          "ambiguous"
+        ],
+        "relation": [
+          "proved",
+          "proved"
+        ],
+        "separate": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "miss",
+          "verified",
+          "verified",
+          "verified",
+          "miss",
+          "verified"
+        ],
+        "sequence": [
+          "miss",
+          "miss"
+        ]
+      },
+      "block": 3,
+      "candidate": "separate@64",
+      "early": {},
+      "incumbent": "panel@8",
+      "kind": "fit",
+      "later": {},
+      "live": "panel@8",
+      "panel": [
+        0,
+        0
+      ],
+      "queued": 41,
+      "shadow_events": "1a4037b5e7c0c531e311547abc230eb5333b4de7e31ac8de9e31a930f0042a41",
+      "shadow_kinds": {
+        "compare": {
+          "compared": 2,
+          "requests": 2
+        },
+        "equality": {
+          "expansions": 27,
+          "proved": 2,
+          "requests": 2
+        },
+        "fit": {
+          "cells": 6107,
+          "requests": 10,
+          "tests": 374,
+          "verified": 10
+        },
+        "integer": {
+          "changed": 24,
+          "miss": 20,
+          "requests": 20,
+          "work": 31959
+        },
+        "panel": {
+          "ambiguous": 1,
+          "held": 43,
+          "requests": 1
+        },
+        "relation": {
+          "proved": 2,
+          "requests": 2
+        },
+        "separate": {
+          "cell_reads": 191697,
+          "changed": 72,
+          "child_steps": 12,
+          "miss": 2,
+          "requests": 10,
+          "tests": 1978,
+          "verified": 8
+        },
+        "sequence": {
+          "changed": 2,
+          "miss": 2,
+          "requests": 2,
+          "work": 6000
+        }
+      },
+      "step": 198
+    },
+    {
+      "alt": {
+        "compare": [
+          "compared",
+          "compared"
+        ],
+        "equality": [
+          "proved",
+          "proved"
+        ],
+        "fit": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "integer": [
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "panel": [
+          "ambiguous"
+        ],
+        "relation": [
+          "proved",
+          "proved"
+        ],
+        "separate": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "miss",
+          "verified",
+          "verified",
+          "verified",
+          "miss",
+          "verified"
+        ],
+        "sequence": [
+          "miss",
+          "miss"
+        ]
+      },
+      "alternative": "panel@8",
+      "base": {
+        "compare": [
+          "compared",
+          "compared"
+        ],
+        "equality": [
+          "proved",
+          "proved"
+        ],
+        "fit": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "integer": [
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "panel": [
+          "ambiguous"
+        ],
+        "relation": [
+          "proved",
+          "proved"
+        ],
+        "separate": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "miss",
+          "verified",
+          "verified",
+          "verified",
+          "miss",
+          "verified"
+        ],
+        "sequence": [
+          "miss",
+          "miss"
+        ]
+      },
+      "block": 3,
+      "candidate": "panel@8",
+      "early": {},
+      "incumbent": "separate@64",
+      "kind": "integer",
+      "later": {
+        "integer.counts.macro_attempts": -1,
+        "integer.counts.new_from_macro": -2,
+        "integer.cp98.changed": -1,
+        "integer.cp98.first_changed": -2,
+        "integer.cp98.reads": -3,
+        "integer.work": -3
+      },
+      "live": "separate@64",
+      "panel": [
+        0,
+        0
+      ],
+      "queued": 18,
+      "shadow_events": "cd4772e54e9eb14bb0ef70c876773de8febac6300e7f0ecbb60be2cfd4b6b7ae",
+      "shadow_kinds": {
+        "compare": {
+          "compared": 2,
+          "requests": 2
+        },
+        "equality": {
+          "expansions": 27,
+          "proved": 2,
+          "requests": 2
+        },
+        "fit": {
+          "cells": 6107,
+          "requests": 10,
+          "tests": 374,
+          "verified": 10
+        },
+        "integer": {
+          "changed": 23,
+          "miss": 20,
+          "requests": 20,
+          "work": 31956
+        },
+        "panel": {
+          "ambiguous": 1,
+          "held": 43,
+          "requests": 1
+        },
+        "relation": {
+          "proved": 2,
+          "requests": 2
+        },
+        "separate": {
+          "cell_reads": 191697,
+          "changed": 72,
+          "child_steps": 12,
+          "miss": 2,
+          "requests": 10,
+          "tests": 1978,
+          "verified": 8
+        },
+        "sequence": {
+          "changed": 2,
+          "miss": 2,
+          "requests": 2,
+          "work": 6000
+        }
+      },
+      "step": 221
+    },
+    {
+      "alt": {
+        "compare": [
+          "compared",
+          "compared"
+        ],
+        "equality": [
+          "proved",
+          "proved"
+        ],
+        "fit": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "integer": [
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "panel": [
+          "ambiguous"
+        ],
+        "relation": [
+          "proved",
+          "proved"
+        ],
+        "separate": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "miss",
+          "verified",
+          "verified",
+          "verified",
+          "miss",
+          "verified"
+        ],
+        "sequence": [
+          "miss",
+          "miss"
+        ]
+      },
+      "alternative": "separate@64",
+      "base": {
+        "compare": [
+          "compared",
+          "compared"
+        ],
+        "equality": [
+          "proved",
+          "proved"
+        ],
+        "fit": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "integer": [
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "panel": [
+          "ambiguous"
+        ],
+        "relation": [
+          "proved",
+          "proved"
+        ],
+        "separate": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "miss",
+          "verified",
+          "verified",
+          "verified",
+          "miss",
+          "verified"
+        ],
+        "sequence": [
+          "miss",
+          "miss"
+        ]
+      },
+      "block": 3,
+      "candidate": "separate@64",
+      "early": {},
+      "incumbent": "native",
+      "kind": "equality",
+      "later": {},
+      "live": "native",
+      "panel": [
+        0,
+        0
+      ],
+      "queued": 4,
+      "shadow_events": "f6592ca0f9e92487c0d775a0651d50e144da1fc86719a391751e36f11459d8cc",
+      "shadow_kinds": {
+        "compare": {
+          "compared": 2,
+          "requests": 2
+        },
+        "equality": {
+          "expansions": 27,
+          "proved": 2,
+          "requests": 2
+        },
+        "fit": {
+          "cells": 6107,
+          "requests": 10,
+          "tests": 374,
+          "verified": 10
+        },
+        "integer": {
+          "changed": 24,
+          "miss": 20,
+          "requests": 20,
+          "work": 31959
+        },
+        "panel": {
+          "ambiguous": 1,
+          "held": 43,
+          "requests": 1
+        },
+        "relation": {
+          "proved": 2,
+          "requests": 2
+        },
+        "separate": {
+          "cell_reads": 191697,
+          "changed": 72,
+          "child_steps": 12,
+          "miss": 2,
+          "requests": 10,
+          "tests": 1978,
+          "verified": 8
+        },
+        "sequence": {
+          "changed": 2,
+          "miss": 2,
+          "requests": 2,
+          "work": 6000
+        }
+      },
+      "step": 237
+    },
+    {
+      "alt": {
+        "compare": [
+          "compared",
+          "compared"
+        ],
+        "equality": [
+          "proved",
+          "proved"
+        ],
+        "fit": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "integer": [
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "panel": [
+          "verified"
+        ],
+        "relation": [
+          "proved",
+          "proved"
+        ],
+        "separate": [
+          "miss",
+          "verified",
+          "verified",
+          "verified",
+          "miss",
+          "verified",
+          "verified",
+          "miss",
+          "verified",
+          "verified"
+        ],
+        "sequence": [
+          "miss",
+          "miss"
+        ]
+      },
+      "alternative": "fit@32",
+      "base": {
+        "compare": [
+          "compared",
+          "compared"
+        ],
+        "equality": [
+          "proved",
+          "proved"
+        ],
+        "fit": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "integer": [
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "panel": [
+          "verified"
+        ],
+        "relation": [
+          "proved",
+          "proved"
+        ],
+        "separate": [
+          "miss",
+          "verified",
+          "verified",
+          "verified",
+          "miss",
+          "verified",
+          "verified",
+          "miss",
+          "verified",
+          "verified"
+        ],
+        "sequence": [
+          "miss",
+          "miss"
+        ]
+      },
+      "block": 4,
+      "candidate": "integer@72",
+      "early": {
+        "integer.counts.macro_attempts": 200,
+        "integer.counts.new_from_macro": -64,
+        "integer.cp98.changed": -9,
+        "integer.cp98.checks": 35,
+        "integer.cp98.first_changed": -13,
+        "integer.cp98.reads": -6,
+        "integer.work": -6
+      },
+      "incumbent": "fit@32",
+      "kind": "integer",
+      "later": {
+        "fit.bank.revisions": 1,
+        "fit.candidate_visits": 5,
+        "fit.cells": 45,
+        "fit.cp98.checks": 24,
+        "fit.cp98.menus": 1,
+        "fit.cp98.rank_units": 243,
+        "fit.cp98.ranked": 29,
+        "fit.cp98.reads": 69,
+        "fit.grammars": 1,
+        "fit.instructions": 2,
+        "fit.retrieved": 19,
+        "fit.tests": 24,
+        "fit.via_component": -1,
+        "fit.via_procedure": 1,
+        "integer.counts.macro_attempts": 93,
+        "integer.counts.new_from_macro": -10,
+        "integer.cp98.changed": -37,
+        "integer.cp98.checks": 14,
+        "integer.cp98.first_changed": -40,
+        "integer.cp98.reads": -14,
+        "integer.work": -14,
+        "separate.bank.proposals": 3,
+        "separate.bank.revisions": -1,
+        "separate.candidate_visits": 20,
+        "separate.cell_reads": -734,
+        "separate.cp98.changed": -12,
+        "separate.cp98.checks": 20,
+        "separate.cp98.contrasts": 1,
+        "separate.cp98.first_changed": -3,
+        "separate.cp98.menus": 1,
+        "separate.cp98.rank_units": 600,
+        "separate.cp98.ranked": 61,
+        "separate.cp98.reads": -692,
+        "separate.cross": 1,
+        "separate.grammars": 1,
+        "separate.instructions": 2,
+        "separate.retrieved": -1,
+        "separate.tests": 19,
+        "separate.via_answer": -2,
+        "separate.via_procedure": 1,
+        "separate.via_tested": 1
+      },
+      "live": "integer@72",
+      "panel": [
+        43,
+        43
+      ],
+      "queued": 42,
+      "shadow_events": "efd438d096f9c92d95a7e0a2224f804503817c81ccc801d2378402b212e082ba",
+      "shadow_kinds": {
+        "compare": {
+          "compared": 2,
+          "requests": 2
+        },
+        "equality": {
+          "expansions": 31,
+          "proved": 2,
+          "requests": 2
+        },
+        "fit": {
+          "cells": 8374,
+          "requests": 10,
+          "tests": 385,
+          "verified": 10
+        },
+        "integer": {
+          "changed": 3,
+          "miss": 20,
+          "requests": 20,
+          "work": 31953
+        },
+        "panel": {
+          "correct": 43,
+          "held": 43,
+          "predictions": 43,
+          "reflection_work": 1600,
+          "requests": 1,
+          "verified": 1,
+          "work": 61
+        },
+        "relation": {
+          "expansions": 9,
+          "proved": 2,
+          "requests": 2
+        },
+        "separate": {
+          "cell_reads": 149695,
+          "changed": 9,
+          "miss": 3,
+          "requests": 10,
+          "tests": 974,
+          "verified": 7
+        },
+        "sequence": {
+          "changed": 2,
+          "miss": 2,
+          "requests": 2,
+          "work": 6000
+        }
+      },
+      "step": 265
+    },
+    {
+      "alt": {
+        "compare": [
+          "compared",
+          "compared"
+        ],
+        "equality": [
+          "proved",
+          "proved"
+        ],
+        "fit": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "integer": [
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "panel": [
+          "verified"
+        ],
+        "relation": [
+          "proved",
+          "proved"
+        ],
+        "separate": [
+          "miss",
+          "verified",
+          "verified",
+          "verified",
+          "miss",
+          "verified",
+          "verified",
+          "miss",
+          "verified",
+          "verified"
+        ],
+        "sequence": [
+          "miss",
+          "miss"
+        ]
+      },
+      "alternative": "integer@88",
+      "base": {
+        "compare": [
+          "compared",
+          "compared"
+        ],
+        "equality": [
+          "proved",
+          "proved"
+        ],
+        "fit": [
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "integer": [
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss",
+          "miss"
+        ],
+        "panel": [
+          "verified"
+        ],
+        "relation": [
+          "proved",
+          "proved"
+        ],
+        "separate": [
+          "miss",
+          "verified",
+          "verified",
+          "verified",
+          "miss",
+          "verified",
+          "verified",
+          "miss",
+          "verified",
+          "verified"
+        ],
+        "sequence": [
+          "miss",
+          "miss"
+        ]
+      },
+      "block": 4,
+      "candidate": "integer@88",
+      "early": {
+        "fit.cells": -26,
+        "fit.cp98.rank_units": 48,
+        "fit.cp98.ranked": 6,
+        "fit.cp98.reads": -26,
+        "separate.candidate_visits": 57,
+        "separate.cell_reads": 3207,
+        "separate.cp98.changed": -3,
+        "separate.cp98.checks": 76,
+        "separate.cp98.first_changed": -12,
+        "separate.cp98.menus": 2,
+        "separate.cp98.rank_units": 457,
+        "separate.cp98.ranked": 84,
+        "separate.cp98.reads": 3253,
+        "separate.cross": 1,
+        "separate.grammars": 3,
+        "separate.instructions": 14,
+        "separate.invalid": 1,
+        "separate.retrieved": 20,
+        "separate.tests": 77,
+        "separate.via_procedure": 1,
+        "separate.via_tested": -1
+      },
+      "incumbent": "separate@72",
+      "kind": "separate",
+      "later": {
+        "fit.candidate_visits": 6,
+        "fit.cells": 78,
+        "fit.cp98.checks": 16,
+        "fit.cp98.menus": 1,
+        "fit.cp98.rank_units": 105,
+        "fit.cp98.ranked": 15,
+        "fit.cp98.reads": 94,
+        "fit.grammars": 1,
+        "fit.instructions": 2,
+        "fit.retrieved": 10,
+        "fit.tests": 16,
+        "fit.via_component": -1,
+        "fit.via_procedure": 1,
+        "separate.bank.proposals": 3,
+        "separate.bank.revisions": -1,
+        "separate.cell_reads": 108,
+        "separate.cp98.changed": -1,
+        "separate.cp98.checks": 1,
+        "separate.cp98.first_changed": 1,
+        "separate.cp98.menus": -1,
+        "separate.cp98.rank_units": -238,
+        "separate.cp98.ranked": -47,
+        "separate.cp98.reads": 129,
+        "separate.grammars": -2,
+        "separate.instructions": -12,
+        "separate.invalid": -1,
+        "separate.retrieved": 1,
+        "separate.tests": 1
+      },
+      "live": "separate@72",
+      "panel": [
+        43,
+        43
+      ],
+      "queued": 21,
+      "shadow_events": "67701f348ca5730f02225b31673f5e39635df99b62f10a179ddc497a7c16db47",
+      "shadow_kinds": {
+        "compare": {
+          "compared": 2,
+          "requests": 2
+        },
+        "equality": {
+          "expansions": 31,
+          "proved": 2,
+          "requests": 2
+        },
+        "fit": {
+          "cells": 8407,
+          "requests": 10,
+          "tests": 377,
+          "verified": 10
+        },
+        "integer": {
+          "changed": 40,
+          "miss": 20,
+          "requests": 20,
+          "work": 31967
+        },
+        "panel": {
+          "correct": 43,
+          "held": 43,
+          "predictions": 43,
+          "reflection_work": 1600,
+          "requests": 1,
+          "verified": 1,
+          "work": 61
+        },
+        "relation": {
+          "expansions": 9,
+          "proved": 2,
+          "requests": 2
+        },
+        "separate": {
+          "cell_reads": 150537,
+          "changed": 20,
+          "miss": 3,
+          "requests": 10,
+          "tests": 956,
+          "verified": 7
+        },
+        "sequence": {
+          "changed": 2,
+          "miss": 2,
+          "requests": 2,
+          "work": 6000
+        }
+      },
+      "step": 288
+    }
+  ]
+}
